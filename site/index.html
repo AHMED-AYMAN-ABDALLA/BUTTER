@@ -3312,21 +3312,29 @@ const Stats = (() => {
   let curCh = null, lastInput = Date.now();
   const pend = {};
   ['pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel'].forEach(ev => addEventListener(ev, () => { lastInput = Date.now(); }, { passive: true }));
-  function flush() {
-    const u = {};
+  function flush(now) {
+    const u = {}, back = {};
     Object.keys(pend).forEach(key => {
       const [cid, ch] = key.split(':'), n = Math.min(300, pend[key]);
-      if (n > 0 && /^[a-z][a-z0-9]{1,11}$/.test(cid) && validCh(ch)) u[`people/${st.id}/c/${cid}/sec/${ch}`] = { '.sv': { increment: n } };
+      if (n > 0 && /^[a-z][a-z0-9]{1,11}$/.test(cid) && validCh(ch)) {
+        u[`people/${st.id}/c/${cid}/sec/${ch}`] = { '.sv': { increment: n } };
+        u[`people/${st.id}/c/${cid}/last`] = NOW; u[me('last')] = NOW;   // studying counts as activity, so "last seen" stays live
+        back[key] = n;
+      }
       delete pend[key];
     });
-    if (Object.keys(u).length && st.name && !st.banned) queue(() => send(u));
+    if (Object.keys(u).length && st.name && !st.banned) {
+      // a failed save puts the seconds back so they are sent with the next batch instead of being lost
+      const job = async () => { if (await send(u) === 'error') Object.keys(back).forEach(k => { pend[k] = (pend[k] || 0) + back[k]; }); };
+      if (now === true) job(); else queue(job);   // leaving the page: send at once, don't wait behind the queue
+    }
   }
   setInterval(() => {
     if (curCh && document.visibilityState === 'visible' && Date.now() - lastInput < 90000) pend[curCh] = (pend[curCh] || 0) + 5;   // curCh is 'course:chapter'
-    if (Object.values(pend).reduce((a, b) => a + b, 0) >= 60) flush();
+    if (Object.values(pend).reduce((a, b) => a + b, 0) >= 15) flush();   // every ~15 s of study (was 60 s)
   }, 5000);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
-  addEventListener('pagehide', flush);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(true); });
+  addEventListener('pagehide', () => flush(true));
   function setChapter(ch) { const key = COURSE && validCh(ch) ? COURSE + ':' + ch : null; if (key !== curCh) { flush(); curCh = key; } }
 
   async function setName(raw) {
