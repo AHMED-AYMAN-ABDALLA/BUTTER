@@ -3217,11 +3217,32 @@ const Stats = (() => {
   st.bd = cleanBadges(Object.fromEntries((st.bd || []).map(b => [b.k, b])));
   /* progress the admin restored for this person (finished slides, quiz scores, where they stopped): merged into this device's
      saved progress, never lowering anything already there. Shape: { <course>: { <chapter>: { b: {slide: score}, r: {slide: parts}, x: examScore, l: lastSlideIndex } } } */
+  /* courses shown inside a frame keep one saved state per course: { seen, read, quiz, … } keyed «chapter-lesson» */
+  function applyExt(cid, chs) {
+    const x = EXT[cid]; if (!x || !x.key || !x.counts) return false;
+    let stt = null; try { stt = JSON.parse(localStorage.getItem(x.key) || 'null'); } catch (e) {}
+    if (!stt || typeof stt !== 'object') stt = {};
+    ['quiz', 'code', 'test', 'ex', 'mid', 'seen', 'read'].forEach(k => { if (!stt[k] || typeof stt[k] !== 'object') stt[k] = {}; });
+    let changed = false;
+    Object.entries(chs).forEach(([ch, d]) => {
+      const m = /^ch([0-9]{1,2})$/.exec(ch); if (!m || !d || typeof d !== 'object') return;
+      const label = Object.keys(x.counts).find(l => String(x.map && x.map[l] != null ? x.map[l] : l) === m[1]); if (!label) return;
+      const ok = n => Number.isInteger(+n) && +n >= 1 && +n <= x.counts[label];
+      const set = (bag, n) => { const k = label + '-' + n; if (!bag[k]) { bag[k] = 1; changed = true; } };
+      Object.keys(d.b || {}).forEach(n => { if (ok(n) && Number.isFinite(d.b[n])) { set(stt.quiz, n); set(stt.seen, n); } });
+      Object.keys(d.r || {}).forEach(n => { if (ok(n) && d.r[n] > 0) { set(stt.read, n); set(stt.seen, n); } });
+      Object.keys(d.o || {}).forEach(n => { if (ok(n) && d.o[n]) set(stt.seen, n); });
+    });
+    if (changed) { try { localStorage.setItem(x.key, JSON.stringify(stt)); } catch (e) { return false; } }
+    return changed;
+  }
   function applyProgress(c) {
     if (!c || typeof c !== 'object' || typeof ALL_COURSES === 'undefined') return false;
     let any = false;
     Object.entries(c).forEach(([cid, chs]) => {
-      const list = ALL_COURSES[cid]; if (!Array.isArray(list) || !chs || typeof chs !== 'object') return;
+      if (!chs || typeof chs !== 'object') return;
+      if (!ALL_COURSES[cid] && typeof EXT !== 'undefined' && EXT[cid]) { if (applyExt(cid, chs)) any = true; return; }
+      const list = ALL_COURSES[cid]; if (!Array.isArray(list)) return;
       Object.entries(chs).forEach(([ch, d]) => {
         const chap = list.find(x => x.id === ch); if (!chap || !chap.store || !d || typeof d !== 'object') return;
         let p = null; try { p = JSON.parse(localStorage.getItem(chap.store) || 'null'); } catch (e) {}
