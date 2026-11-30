@@ -3224,12 +3224,36 @@ const Stats = (() => {
     return list.sort((a, b) => b.at - a.at);
   }
   st.bd = cleanBadges(Object.fromEntries((st.bd || []).map(b => [b.k, b])));
+  /* progress the admin restored for this person (finished slides, quiz scores, where they stopped): merged into this device's
+     saved progress, never lowering anything already there. Shape: { <course>: { <chapter>: { b: {slide: score}, r: {slide: parts}, x: examScore, l: lastSlideIndex } } } */
+  function applyProgress(c) {
+    if (!c || typeof c !== 'object' || typeof ALL_COURSES === 'undefined') return false;
+    let any = false;
+    Object.entries(c).forEach(([cid, chs]) => {
+      const list = ALL_COURSES[cid]; if (!Array.isArray(list) || !chs || typeof chs !== 'object') return;
+      Object.entries(chs).forEach(([ch, d]) => {
+        const chap = list.find(x => x.id === ch); if (!chap || !chap.store || !d || typeof d !== 'object') return;
+        let p = null; try { p = JSON.parse(localStorage.getItem(chap.store) || 'null'); } catch (e) {}
+        if (!p || !p.best || !p.wrong) p = { best: {}, wrong: {}, reveal: {} };
+        if (!p.reveal) p.reveal = {};
+        let ch2 = false;
+        const slideOk = n => Number.isInteger(+n) && +n >= 1 && +n <= chap.slides.length;
+        Object.entries(d.b || {}).forEach(([n, v]) => { if (slideOk(n) && Number.isFinite(v) && v >= 0 && v <= 5 && !(p.best[n - 1] >= v)) { p.best[n - 1] = Math.round(v); ch2 = true; } });
+        Object.entries(d.r || {}).forEach(([n, v]) => { if (slideOk(n) && Number.isFinite(v) && v >= 1 && v <= 50 && !(p.reveal[n - 1] >= v)) { p.reveal[n - 1] = Math.round(v); ch2 = true; } });
+        if (Number.isFinite(d.x) && d.x >= 0 && !(p.exam >= d.x)) { p.exam = d.x; ch2 = true; }
+        if (Number.isInteger(d.l) && d.l >= 0 && d.l < chap.slides.length && p.last === undefined) { p.last = d.l; ch2 = true; }
+        if (ch2) { try { localStorage.setItem(chap.store, JSON.stringify(p)); any = true; } catch (e) {} }
+      });
+    });
+    return any;
+  }
   function loadBadges() {
     return fetch(`${STATS_DB}/badges/${st.id}.json`, { cache: 'no-store' })
       .then(r => (r.ok ? r.json() : undefined))
       .then(o => {
         if (o === undefined) return;
-        const list = cleanBadges(o), changed = JSON.stringify(list) !== JSON.stringify(st.bd);
+        const list = cleanBadges(o); let changed = JSON.stringify(list) !== JSON.stringify(st.bd);
+        if (o && o._prog && applyProgress(o._prog.c)) changed = true;
         st.bd = list; persist(); if (changed && onChange) onChange();
       }).catch(() => {});
   }
