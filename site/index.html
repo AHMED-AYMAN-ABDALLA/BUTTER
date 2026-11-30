@@ -3165,6 +3165,15 @@ const Stats = (() => {
   persist();
   const me = k => `people/${st.id}/${k}`;
   const mc = k => `people/${st.id}/c/${COURSE}/${k}`;
+  /* One student whose account already exists: when exactly her name is typed, the page switches to that account
+     (hours, quizzes, badges all continue). Exact match only, apart from extra spaces. */
+  const ADOPT = { id: 'qZhs1mhiMbQBRThGpN6Ghw', name: 'ريما الدعجاني' };
+  const isAdopted = () => st.id === ADOPT.id;
+  const adoptName = n => String(n || '').replace(/\s+/g, ' ').trim() === ADOPT.name;
+  function adopt() {
+    st.id = ADOPT.id; st.banned = false; st.f = { v: 1 }; st.bd = []; persist();   // v:1 → keep her real first-visit dates
+    checkBanned().then(b => { if (!b) { loadBadges(); loadBadgeCounts(); } if (onChange) onChange(); });
+  }
   let onChange = null;
 
   let chain = Promise.resolve();
@@ -3243,6 +3252,7 @@ const Stats = (() => {
   function visit() {
     checkBanned().then(b => { if (!b) { loadBadges(); loadBadgeCounts(); } if (!b) loadBannedWords().then(() => { if (st.name && !st.f.n) setName(st.name).then(r => { if (r.ok && onChange) onChange(); }); }); });
     if (once('study-session')) queue(async () => {
+      if (!st.f.v && isAdopted()) { st.f.v = 1; persist(); }
       if (!st.f.v) {
         const r = await send({ [me('first')]: NOW, [me('last')]: NOW, [me('visits')]: INC, [me('dev')]: device(), ...(Ident.key() ? { [me('d')]: Ident.key() } : {}) });
         if (r === 'ok') { st.f.v = 1; persist(); return; }
@@ -3258,6 +3268,7 @@ const Stats = (() => {
     const cid = COURSE, mk = k => `people/${st.id}/c/${cid}/${k}`;
     queue(async () => {
       const k = 'v:' + cid;
+      if (!st.f[k] && isAdopted()) { st.f[k] = 1; persist(); }
       if (!st.f[k]) {
         const r = await send({ [mk('first')]: NOW, [mk('last')]: NOW, [mk('visits')]: INC });
         if (r === 'ok') { st.f[k] = 1; persist(); return; }
@@ -3338,8 +3349,9 @@ const Stats = (() => {
   function setChapter(ch) { const key = COURSE && validCh(ch) ? COURSE + ':' + ch : null; if (key !== curCh) { flush(); curCh = key; } }
 
   async function setName(raw) {
-    const c = NameCheck.check(raw);
+    let c = NameCheck.check(raw);
     if (!c.ok) return c;
+    if (adoptName(c.name)) { if (!isAdopted()) adopt(); c = { ...c, name: ADOPT.name }; }
     let res = 'error';
     await queue(async () => { res = await send({ [me('name')]: c.name }); });
     if (res === 'denied') {
