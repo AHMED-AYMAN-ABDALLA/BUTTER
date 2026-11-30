@@ -3264,9 +3264,20 @@ const Stats = (() => {
 
   const once = key => { try { if (sessionStorage.getItem(key)) return false; sessionStorage.setItem(key, '1'); } catch (e) {} return true; };
 
+  /* A private link from the admin (…/?restore=<id>) puts this device on that person's account, so their saved progress comes back.
+     Only someone who has the link can use it; typing a name never does. The ID is taken out of the address bar at once. */
+  function restoreLink() {
+    let id = ''; try { id = new URLSearchParams(location.search).get('restore') || ''; } catch (e) {}
+    if (!validId(id)) return;
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+    if (st.id === id) return;
+    st.id = id; st.rs = true; st.banned = false; st.f = { v: 1 }; st.bd = []; st.name = ''; persist();
+  }
   function visit() {
+    restoreLink();
     checkBanned().then(b => { if (!b) { loadBadges(); loadBadgeCounts(); } if (!b) loadBannedWords().then(() => { if (st.name && !st.f.n) setName(st.name).then(r => { if (r.ok && onChange) onChange(); }); }); });
     if (once('study-session')) queue(async () => {
+      if (!st.f.v && st.rs) { st.f.v = 1; persist(); }
       if (!st.f.v) {
         const r = await send({ [me('first')]: NOW, [me('last')]: NOW, [me('visits')]: INC, [me('dev')]: device(), ...(Ident.key() ? { [me('d')]: Ident.key() } : {}) });
         if (r === 'ok') { st.f.v = 1; persist(); return; }
@@ -3282,6 +3293,7 @@ const Stats = (() => {
     const cid = COURSE, mk = k => `people/${st.id}/c/${cid}/${k}`;
     queue(async () => {
       const k = 'v:' + cid;
+      if (!st.f[k] && st.rs) { st.f[k] = 1; persist(); }   // restored account: keep its real first-visit dates
       if (!st.f[k]) {
         const r = await send({ [mk('first')]: NOW, [mk('last')]: NOW, [mk('visits')]: INC });
         if (r === 'ok') { st.f[k] = 1; persist(); return; }
