@@ -1168,7 +1168,8 @@ const Stats = (() => {
   function visit() {
     restoreLink();
     checkBanned().then(b => { if (!b) { loadBadges(); loadBadgeCounts(); } if (!b) loadBannedWords().then(() => { if (st.name && !st.f.n) setName(st.name).then(r => { if (r.ok && onChange) onChange(); }); }); });
-    if (once('study-session')) queue(async () => {
+    if (!once('study-session')) setTimeout(() => beat(true), 1200);   // a tab that stayed open since an earlier visit: this is still a visit, show it
+    else queue(async () => {
       if (!st.f.v && st.rs) { st.f.v = 1; persist(); }
       if (!st.f.v) {
         const r = await send({ [me('first')]: NOW, [me('last')]: NOW, [me('visits')]: INC, [me('dev')]: device(), ...(Ident.key() ? { [me('d')]: Ident.key() } : {}) });
@@ -1240,6 +1241,20 @@ const Stats = (() => {
   let curCh = null, lastInput = Date.now();
   const pend = {};
   ['pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel'].forEach(ev => addEventListener(ev, () => { lastInput = Date.now(); }, { passive: true }));
+  /* «online now»: while the page is open and the person is active, stamp «last» every ~30 s. Before, «last» was written only when the
+     browser session began, a slide opened or study time was sent, so someone browsing or returning to an open tab looked absent. */
+  let lastBeat = 0;
+  function beat(force) {
+    if (st.banned || !st.f.v) return;
+    const t = Date.now(); if (t - lastBeat < (force ? 8000 : 25000)) return;
+    lastBeat = t;
+    const u = { [me('last')]: NOW }; if (COURSE) u[mc('last')] = NOW;
+    queue(() => send(u));
+  }
+  setInterval(() => { if (document.visibilityState === 'visible' && Date.now() - lastInput < 180000) beat(); }, 30000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') beat(true); });
+  addEventListener('pageshow', () => beat(true));
+  addEventListener('focus', () => beat(true));
   function flush(now) {
     const u = {}, back = {};
     Object.keys(pend).forEach(key => {
