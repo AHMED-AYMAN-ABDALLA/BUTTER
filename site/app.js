@@ -1165,8 +1165,14 @@ const Stats = (() => {
     if (st.id === id) return;
     st.id = id; st.rs = true; st.banned = false; st.f = { v: 1 }; st.bd = []; st.name = ''; persist();
   }
+  /* a record the admin deleted or merged comes back (the device keeps its ID) without its name, because the device thinks the name is already saved:
+     send it again once per browser session. A refusal is ignored, so this can never block anything else. */
+  function syncName() {
+    if (!st.f.n || !st.name || st.banned || !once('name-sync')) return;
+    setTimeout(() => queue(() => send({ [me('name')]: st.name })), 2500);
+  }
   function visit() {
-    restoreLink();
+    restoreLink(); syncName();
     checkBanned().then(b => { if (!b) { loadBadges(); loadBadgeCounts(); } if (!b) loadBannedWords().then(() => { if (st.name && !st.f.n) setName(st.name).then(r => { if (r.ok && onChange) onChange(); }); }); });
     if (!once('study-session')) setTimeout(() => beat(true), 1200);   // a tab that stayed open since an earlier visit: this is still a visit, show it
     else queue(async () => {
