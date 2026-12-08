@@ -6894,7 +6894,9 @@ enter();
   var chOf = function (id) { for (var i = 0; i < Z.chapters.length; i++) if (Z.chapters[i].id === id) return Z.chapters[i]; return null; };
   var lastBest = {}; Z.chapters.forEach(function (c) { lastBest[c.id] = Object.assign({}, ((rd(ST + '-' + c.id) || {}).best) || {}); });
   var lastEx = Object.assign({}, ((rd(ST + '-exams') || {}).best) || {});
-  var view0 = (rd(K) || {}).view;
+  /* the course opens on the chapter list; only a chapter or exam set the platform asks for right now (st.open, once) opens directly */
+  var st0 = rd(K) || {}, view0 = st0.open;
+  if (view0) { delete st0.open; try { orig.call(localStorage, K, JSON.stringify(st0)); } catch (e) {} }
 
   function curView(old) {
     try {

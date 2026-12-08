@@ -1432,7 +1432,7 @@ window.__extHook = (type, d) => {
 function openExt(view) {
   if (view) {
     const k = EXT[COURSE].key;
-    try { const st = JSON.parse(localStorage.getItem(k) || 'null') || {}; st.view = view; if (!st.code) Object.assign(st, { quiz: {}, code: {}, test: {}, ex: {}, mid: {}, seen: {}, read: {} }); localStorage.setItem(k, JSON.stringify(st)); } catch (e) {}
+    try { const st = JSON.parse(localStorage.getItem(k) || 'null') || {}; st.view = view; st.open = view; if (!st.code) Object.assign(st, { quiz: {}, code: {}, test: {}, ex: {}, mid: {}, seen: {}, read: {} }); localStorage.setItem(k, JSON.stringify(st)); } catch (e) {}
     closeExt();
   }
   let w = document.getElementById('extwrap');
