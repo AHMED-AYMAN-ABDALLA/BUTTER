@@ -1311,14 +1311,9 @@ const Stats = (() => {
     flush();
     idleBox = document.createElement('div'); idleBox.id = 'idlebox'; idleBox.setAttribute('role', 'alertdialog'); idleBox.setAttribute('aria-modal', 'true');
     idleBox.style.cssText = 'position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,18,40,.55);backdrop-filter:blur(3px);cursor:pointer';
-    idleBox.innerHTML = `<div dir="${DIR()}" style="max-width:380px;width:100%;background:var(--card,#fff);color:var(--ink,#141842);border-radius:18px;padding:26px 22px;text-align:center;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);font:inherit">
-      <div style="font-size:2rem;line-height:1">⏸</div>
-      <h2 style="margin:.6rem 0 .4rem;font-size:1.25rem">${T('لسا تذاكر؟', 'Still studying?')}</h2>
-      <p style="margin:0 0 1rem;opacity:.8;line-height:1.7">${T('ما تحركت من 5 دقائق، فوقفنا حساب وقت المذاكرة. انقر في الشاشة عشان نكمل.', 'No activity for 5 minutes, so study time is paused. Click anywhere to continue.')}</p>
-      <button type="button" class="btn pri" style="min-width:140px">${T('انقر هنا وكمّل', 'Click to continue')}</button></div>`;
+    idleBox.innerHTML = `<div dir="${DIR()}" style="background:var(--card,#fff);color:var(--ink,#141842);border-radius:18px;padding:22px 34px;font:inherit;font-size:1.3rem;font-weight:700;box-shadow:0 24px 60px -20px rgba(0,0,0,.45)">${T('انقر على الشاشة', 'Click on the screen')}</div>`;
     idleBox.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); idleBox.remove(); idleBox = null; lastInput = Date.now(); beat(true); }, true);
     document.body.appendChild(idleBox);
-    try { idleBox.querySelector('button').focus({ preventScroll: true }); } catch (e) {}
   }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') leave(true); });
   addEventListener('blur', () => setTimeout(() => { if (studyAway()) leave(false); }, 0));   // focus moving into the course frame is not leaving
