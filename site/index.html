@@ -1644,7 +1644,8 @@ html[data-ui="en"] .bartools>.langwrap{margin-inline-end:0;margin-inline-start:a
 .pfhero .pfring .bg{stroke:rgba(255,255,255,.25)}
 .pfhero .pfring .fg{stroke:#fff}
 .pfhero .pfring b{font-size:1.15rem;color:#fff}
-.pfks{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:1rem 0}
+.pfks{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin:1rem 0}
+.pfks .pfk:first-child b{white-space:nowrap;font-size:1.15rem;line-height:1.8rem}
 .pfk{display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.8rem .4rem;border-radius:18px;border:1px solid var(--line);background:var(--surface);text-align:center}
 .pfki{font-size:1.2rem}
 .pfk b{font-size:1.5rem;font-variant-numeric:tabular-nums;line-height:1.2}
@@ -1688,7 +1689,7 @@ html[data-ui="en"] .bartools>.langwrap{margin-inline-end:0;margin-inline-start:a
   .pfbig{margin-inline-start:auto}
   .pfbig .pfring{--s:72px!important}
   .pfwho h1{font-size:1.4rem}
-  .pfks{grid-template-columns:repeat(2,1fr)}
+  .pfks{grid-template-columns:repeat(2,1fr)}.pfks .pfk:first-child{grid-column:1/-1}.pfks .pfk:first-child b{font-size:1em}
   .pfgrid{grid-template-columns:1fr}
   .pfc{flex-wrap:wrap}
   .pfc .btn{width:100%;justify-content:center}
@@ -2116,6 +2117,6 @@ window.__extLoad = cid => window.__EXT_SRC[cid] ? Promise.resolve(window.__EXT_S
 <script src="courses.js?v=0c1afb5893"></script>
 
 <!-- ===================== 3. APP ===================== -->
-<script src="app.js?v=b0a73bc645"></script>
+<script src="app.js?v=a18895d502"></script>
 </body>
 </html>

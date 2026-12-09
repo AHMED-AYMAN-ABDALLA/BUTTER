@@ -1268,7 +1268,7 @@ const Stats = (() => {
       if (n > 0 && /^[a-z][a-z0-9]{1,11}$/.test(cid) && validCh(ch)) {
         u[`people/${st.id}/c/${cid}/sec/${ch}`] = { '.sv': { increment: n } };
         u[`people/${st.id}/c/${cid}/last`] = NOW; u[me('last')] = NOW;   // studying counts as activity, so "last seen" stays live
-        back[key] = n;
+        back[key] = n; addLocalSec(n);
       }
       delete pend[key];
     });
@@ -1279,11 +1279,32 @@ const Stats = (() => {
     }
   }
   setInterval(() => {
-    if (curCh && document.visibilityState === 'visible' && Date.now() - lastInput < 90000) pend[curCh] = (pend[curCh] || 0) + 5;   // curCh is 'course:chapter'
+    if (curCh && !studyAway() && Date.now() - lastInput < 90000) pend[curCh] = (pend[curCh] || 0) + 5;   // curCh is 'course:chapter'
     if (Object.values(pend).reduce((a, b) => a + b, 0) >= 15) flush();   // every ~15 s of study (was 60 s)
   }, 5000);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(true); });
+  /* left the page (another tab or app, minimised, screen locked): stop at once, send what was counted, and wait for a new input */
+  const studyAway = () => { try { return document.visibilityState !== 'visible' || !document.hasFocus(); } catch (e) { return document.visibilityState !== 'visible'; } };
+  const leave = now => { lastInput = 0; flush(now); };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') leave(true); });
+  addEventListener('blur', () => setTimeout(() => { if (studyAway()) leave(false); }, 0));   // focus moving into the course frame is not leaving
+  addEventListener('freeze', () => leave(true));
   addEventListener('pagehide', () => flush(true));
+  /* study time for the profile: this browser's own count, and the person's total on the server */
+  const SEC_KEY = 'study-time-v1';
+  function addLocalSec(n) { try { localStorage.setItem(SEC_KEY, String((+localStorage.getItem(SEC_KEY) || 0) + n)); } catch (e) {} }
+  let serverSec = null, secAsked = 0;
+  function studySec(onChange) {
+    let local = 0; try { local = +localStorage.getItem(SEC_KEY) || 0; } catch (e) {}
+    if (validId(st.id) && Date.now() - secAsked > 60000) {
+      secAsked = Date.now();
+      fetch(`${STATS_DB}/people/${st.id}/c.json`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(o => {
+        if (!o || typeof o !== 'object') return;
+        let s = 0; Object.values(o).forEach(c => { if (c && c.sec && typeof c.sec === 'object') Object.values(c.sec).forEach(v => { if (typeof v === 'number' && v > 0) s += v; }); });
+        if (s !== serverSec) { serverSec = s; if (onChange) onChange(); }
+      }).catch(() => {});
+    }
+    return Math.max(local, serverSec || 0);
+  }
   function setChapter(ch) { const key = COURSE && validCh(ch) ? COURSE + ':' + ch : null; if (key !== curCh) { flush(); curCh = key; } }
 
   async function setName(raw) {
@@ -1305,7 +1326,7 @@ const Stats = (() => {
     persist();
     return c;
   }
-  return { visit, enterCourse, open, read: readTo, quiz, exam, review, setChapter, setName, ping: () => { lastInput = Date.now(); },
+  return { visit, enterCourse, open, read: readTo, quiz, exam, review, setChapter, setName, studySec, ping: () => { lastInput = Date.now(); },
     uid: () => st.id, post: send,
     name: () => (st.f.n ? st.name : ''), draft: () => st.name,
     badges: () => st.bd.slice(), newBadges: () => { const s0 = new Set(seenBadges()); return st.bd.filter(b => !s0.has(b.k)); }, markBadgesSeen, refreshBadges: loadBadges, badgeCounts: () => badgeCounts, banned: () => st.banned, onChange: fn => { onChange = fn; } };
@@ -3475,6 +3496,9 @@ const Profile = (() => {
     const name = Stats.name() || T('طالب', 'Student'), list = courses(), started = list.filter(x => x.pct > 0), done = list.filter(x => x.pct >= 100);
     const avg = started.length ? Math.round(started.reduce((a, x) => a + x.pct, 0) / started.length) : 0;
     const bd = Stats.badges(), stars = totalStars(), pl = planInfo();
+    const sec = Stats.studySec(() => { if (S.screen === 'profile') render(true); });
+    const hh = Math.floor(sec / 3600), mm = Math.floor(sec % 3600 / 60);
+    const hrs = !hh ? T(`${mm} د`, `${mm} min`) : hh >= 10 || !mm ? T(`${hh} س`, `${hh} h`) : T(`${hh} س ${mm} د`, `${hh} h ${mm} min`);
     const level = avg >= 80 ? T('متمكّن', 'Expert') : avg >= 50 ? T('متقدّم', 'Advanced') : started.length ? T('منطلق', 'On the way') : T('بداية الطريق', 'Getting started');
     const shown = FILTER === 'go' ? list.filter(x => x.pct > 0 && x.pct < 100) : FILTER === 'done' ? done : FILTER === 'mine' ? list.filter(x => x.mine) : list;
     const tab = (k, l, n) => `<button type="button" class="lvchip${FILTER === k ? ' on' : ''}" data-pf="f" data-x="${k}" aria-pressed="${FILTER === k}">${l} <small>${n}</small></button>`;
@@ -3489,6 +3513,7 @@ const Profile = (() => {
         <div class="pfbig">${ring(avg, 96, avg + '٪')}<small>${T('متوسط التقدم', 'Average progress')}</small></div>
       </section>
       <div class="pfks">
+        ${kpi(hrs, T('ساعات المذاكرة', 'Study hours'), '⏱')}
         ${kpi(started.length, T('مواد بدأتها', 'Courses started'), '📚')}
         ${kpi(done.length, T('مواد خلّصتها', 'Courses finished'), '✅')}
         ${kpi(bd.length, T('شارات', 'Badges'), '🏅')}
