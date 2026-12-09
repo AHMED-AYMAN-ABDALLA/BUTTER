@@ -6310,6 +6310,24 @@ const prep = q => ({ ...q, opts: q.tf ? q.o.map((t, i) => ({ t, i })) : shuffle(
 const newRun = qs => ({ qs: qs.map(prep), i: 0, picked: null, score: 0, log: [], done: false });
 const wrongCount = () => Object.keys(P.wrong).length;
 const allQuestions = () => { const a = []; SLIDES.forEach(s => s.qs.forEach(q => a.push(q))); return a; };
+
+/* the chapter's full exam: 10 questions, different each time; mistakes first, then the hardest, spread over the slides */
+const EXAM_N = 10;
+function examPick(all, N) {
+  const wrong = P.wrong || {}, best = P.best || {}, last = new Set(P.lastEx || []);
+  const hard = q => (q.t === 'tf' || q.tf || (q.opts || q.o || []).length === 2 ? 0 : q.t === 'concept' || q.t === 'def' ? 7 : 4)
+    + (q.slide !== undefined && SLIDES && q.slide >= SLIDES.length ? 6 : 0) + Math.min(8, String(q.q || '').length / 30);
+  const sc = all.map(q => {
+    const b = best[q.slide];
+    return { q, s: (wrong[q.id] ? 100 : 0) + (b === undefined ? 8 : (5 - b) * 5) + hard(q) - (last.has(q.id) ? 30 : 0) + Math.random() * 12 };
+  }).sort((a, b) => b.s - a.s);
+  const per = {}, cap = Math.max(2, Math.ceil(N / Math.max(1, SLIDES.length)) + 1), out = [];
+  sc.forEach(x => { const k = String(x.q.slide); if (out.length < N && (per[k] || 0) < cap) { out.push(x.q); per[k] = (per[k] || 0) + 1; } });
+  sc.forEach(x => { if (out.length < N && !out.includes(x.q)) out.push(x.q); });
+  P.lastEx = out.map(q => q.id);
+  return shuffle(out);
+}
+const examSize = () => Math.min(EXAM_N, allQuestions().length);
 const activeRun = () => (S.screen === 'special' ? S.special.run : S.screen === 'model' ? S.model.run : S.runs[S.slide]);
 const partsOf = i => SLIDES[i].points.length;
 const revealedOf = i => Math.min(S.reveal[i] || 1, partsOf(i));
@@ -6394,7 +6412,7 @@ function homeHTML() {
     ${PREFS.arabic && CH.intro ? `<div class="lead ar" dir="rtl">${inAr(CH.intro)}</div>` : `<p class="lead">${esc(CH.introEn || '')}</p>`}
     <div class="stats">
       <div class="stat"><b>${m}/${SLIDES.length}</b><span>Slides mastered</span><div class="tr"><i style="width:${m / SLIDES.length * 100}%"></i></div></div>
-      <div class="stat"><b>${P.exam !== undefined ? P.exam + '/' + TOTAL : '-'}</b><span>Best full exam</span></div>
+      <div class="stat"><b>${P.exam10 !== undefined ? P.exam10 + '/' + (P.examN || EXAM_N) : '-'}</b><span>Best full exam</span></div>
       <div class="stat"><b>${wc}</b><span>To review</span></div>
     </div>
     ${resume}
@@ -6402,7 +6420,7 @@ function homeHTML() {
     <ul class="slides">${rows}</ul>
     <h2 class="sec">Test yourself</h2>
     <div class="tests">
-      <button class="tcard pri" data-act="final"><b>Full exam</b><span>All ${TOTAL} questions, random order</span></button>
+      <button class="tcard pri" data-act="final"><b>Full exam</b><span>${examSize()} questions: your mistakes and the hardest first</span></button>
       <button class="tcard" data-act="review" ${wc ? '' : 'disabled'}><b>Review mistakes</b><span>${wc ? wc + ' question' + (wc === 1 ? '' : 's') + ' you missed' : 'Nothing to review yet'}</span></button>
     </div>
     <div class="foot-note"><span>Zobdah · unofficial study platform</span><button class="text" data-act="reset">${S.resetArm ? 'Click again to reset' : 'Reset progress'}</button></div>`;
@@ -6480,7 +6498,7 @@ function specialHTML() {
   const sp = S.special, n = sp.run.qs.length;
   return `${barHTML('<button class="text" data-act="home">&larr; All slides</button>')}
     <h2 style="margin-bottom:.4rem">${sp.kind === 'full' ? 'Full exam' : 'Review mistakes'}</h2>
-    <p class="lead" style="margin:0 0 1.6rem">${sp.kind === 'full' ? `All ${n} questions of chapter ${CH.num} in random order. Press 1 to 4 on the keyboard to answer.` : `${n} question${n === 1 ? '' : 's'} you missed before.`}</p>
+    <p class="lead" style="margin:0 0 1.6rem">${sp.kind === 'full' ? `${n} questions from chapter ${CH.num}, different each time: the ones you missed first, then the hardest. Press 1 to 4 on the keyboard to answer.` : `${n} question${n === 1 ? '' : 's'} you missed before.`}</p>
     <div id="qbox"></div>`;
 }
 
@@ -6743,7 +6761,7 @@ function resultHTML(run) {
   if (S.screen === 'special' && S.special.kind === 'full') {
     const by = SLIDES.map(() => ({ ok: 0, n: 0 }));
     run.qs.forEach((q, k) => { by[q.slide].n++; if (run.log[k] && run.log[k].ok) by[q.slide].ok++; });
-    breakdown = `<div class="bk"><h3>Score by slide</h3>${by.map((b, i) => `<div class="r"><span>${i + 1}</span><span>${esc(SLIDES[i].title)}</span>
+    breakdown = `<div class="bk"><h3>Score by slide</h3>${by.map((b, i) => !b.n ? '' : `<div class="r"><span>${i + 1}</span><span>${esc(SLIDES[i].title)}</span>
       <span class="${b.ok === b.n ? 'top' : b.ok <= 2 ? 'low' : ''}">${b.ok}/${b.n}</span></div>`).join('')}</div>`;
   }
   if (S.screen === 'model') return modelResultHTML(run, s, n, msg, list);
@@ -6784,7 +6802,7 @@ function goPoint(slide, k) {
 }
 function startSpecial(kind) {
   let qs;
-  if (kind === 'full') qs = shuffle(allQuestions());
+  if (kind === 'full') qs = examPick(allQuestions(), EXAM_N);
   else { const ids = Object.keys(P.wrong); qs = shuffle(allQuestions().filter(q => ids.includes(q.id))); if (!qs.length) return; }
   S.special = { kind, run: newRun(qs) }; go('special');
 }
@@ -6806,7 +6824,7 @@ function next() {
     run.done = true;
     if (S.screen === 'summary') P.best[S.slide] = Math.max(P.best[S.slide] || 0, run.score);
     else if (S.screen === 'model') saveModel();
-    else if (S.special.kind === 'full') P.exam = Math.max(P.exam || 0, run.score);
+    else if (S.special.kind === 'full') P.exam10 = Math.max(P.exam10 || 0, run.score); P.examN = run.qs.length;
     save();
   } else { run.i++; run.picked = null; }
   renderQuiz();

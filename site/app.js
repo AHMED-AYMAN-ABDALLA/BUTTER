@@ -51,6 +51,24 @@ const prep = q => ({ ...q, opts: q.tf ? q.o.map((t, i) => ({ t, i })) : shuffle(
 const newRun = qs => ({ qs: qs.map(prep), i: 0, picked: null, score: 0, log: [], done: false, showExp: false });
 const wrongCount = () => Object.keys(P.wrong).length;
 const allQuestions = () => { const a = []; SLIDES.forEach(s => s.qs.forEach(q => a.push(q))); return a; };
+
+/* the chapter's full exam: 10 questions, different each time; mistakes first, then the hardest, spread over the slides */
+const EXAM_N = 10;
+function examPick(all, N) {
+  const wrong = P.wrong || {}, best = P.best || {}, last = new Set(P.lastEx || []);
+  const hard = q => (q.t === 'tf' || q.tf || (q.opts || q.o || []).length === 2 ? 0 : q.t === 'concept' || q.t === 'def' ? 7 : 4)
+    + (q.slide !== undefined && SLIDES && q.slide >= SLIDES.length ? 6 : 0) + Math.min(8, String(q.q || '').length / 30);
+  const sc = all.map(q => {
+    const b = best[q.slide];
+    return { q, s: (wrong[q.id] ? 100 : 0) + (b === undefined ? 8 : (5 - b) * 5) + hard(q) - (last.has(q.id) ? 30 : 0) + Math.random() * 12 };
+  }).sort((a, b) => b.s - a.s);
+  const per = {}, cap = Math.max(2, Math.ceil(N / Math.max(1, SLIDES.length)) + 1), out = [];
+  sc.forEach(x => { const k = String(x.q.slide); if (out.length < N && (per[k] || 0) < cap) { out.push(x.q); per[k] = (per[k] || 0) + 1; } });
+  sc.forEach(x => { if (out.length < N && !out.includes(x.q)) out.push(x.q); });
+  P.lastEx = out.map(q => q.id);
+  return shuffle(out);
+}
+const examSize = () => Math.min(EXAM_N, allQuestions().length);
 const activeRun = () => (S.screen === 'special' ? S.special.run : S.runs[S.slide]);
 const partsOf = i => SLIDES[i].items.length;
 const revealedOf = i => Math.min(S.reveal[i] || 1, partsOf(i));
@@ -555,7 +573,7 @@ function homeHTML() {
     <p class="lead">${T('اقرأ كل سلايد على أجزاء، استكشفه، وبعدها اختبر فهمك.', 'Read each slide in small parts, explore it, then check your understanding.')}</p>
     <div class="stats">
       <div class="stat"><b>${mastered}/${SLIDES.length}</b><span>${T('سلايدات أتقنتها', 'Slides mastered')}</span><div class="tr"><i style="width:${mastered / SLIDES.length * 100}%"></i></div></div>
-      <div class="stat"><b>${P.exam !== undefined ? P.exam + '/' + TOTAL : '-'}</b><span>${T('أفضل اختبار شامل', 'Best full exam')}</span></div>
+      <div class="stat"><b>${P.exam10 !== undefined ? P.exam10 + '/' + (P.examN || EXAM_N) : '-'}</b><span>${T('أفضل اختبار شامل', 'Best full exam')}</span></div>
       <div class="stat"><b>${wc}</b><span>${T('للمراجعة', 'To review')}</span></div>
     </div>
     ${resume}
@@ -563,7 +581,7 @@ function homeHTML() {
     <ul class="slides">${rows}</ul>
     <h2 class="sec">${T('اختبر نفسك', 'Test yourself')}</h2>
     <div class="tests">
-      <button class="tcard pri" data-act="final"><b>${T('اختبار شامل', 'Full exam')}</b><span>${T(`كل الأسئلة (${TOTAL}) بترتيب عشوائي`, `All ${TOTAL} questions, random order`)}</span></button>
+      <button class="tcard pri" data-act="final"><b>${T('اختبار شامل', 'Full exam')}</b><span>${T(`${examSize()} أسئلة من الفصل، أولها أخطاءك والأصعب`, `${examSize()} questions: your mistakes and the hardest first`)}</span></button>
       <button class="tcard" data-act="review" ${wc ? '' : 'disabled'}><b>${T('راجع أخطاءك', 'Review mistakes')}</b><span>${wc ? T(`${wc} ${wc === 1 ? 'سؤال' : 'أسئلة'} غلطت فيها`, wc + ' question' + (wc === 1 ? '' : 's') + ' you missed') : T('ما فيه شي تراجعه للحين', 'Nothing to review yet')}</span></button>
     </div>
     <div class="foot-note"><span></span><button class="text" data-act="reset">${S.resetArm ? T('اضغط مرة ثانية للتأكيد', 'Click again to reset') : T('صفّر التقدم', 'Reset progress')}</button></div>`;
@@ -672,7 +690,7 @@ function specialHTML() {
   const sp = S.special, n = sp.run.qs.length;
   return `${barHTML(`<button class="text" data-act="home">&larr; ${T('كل السلايدات', 'All slides')}</button>`)}
     <h2 style="margin-bottom:.4rem">${sp.kind === 'full' ? T('اختبار شامل', 'Full exam') : T('راجع أخطاءك', 'Review mistakes')}</h2>
-    <p class="lead" style="margin:0 0 1.6rem">${sp.kind === 'full' ? T(`كل الأسئلة (${n}) بترتيب عشوائي. تقدر تجاوب بالأرقام 1 إلى 4 من الكيبورد.`, `All ${n} questions in random order. Press 1 to 4 on the keyboard to answer.`) : T(`${n} ${n === 1 ? 'سؤال' : 'أسئلة'} غلطت فيها قبل.`, `${n} question${n === 1 ? '' : 's'} you missed before.`)}</p>
+    <p class="lead" style="margin:0 0 1.6rem">${sp.kind === 'full' ? T(`${n} أسئلة من هذا الفصل تتغير كل مرة: الأسئلة اللي غلطت فيها أولًا، ثم الأصعب. تقدر تجاوب بالأرقام 1 إلى 4 من الكيبورد.`, `${n} questions from this chapter, different each time: the ones you missed first, then the hardest. Press 1 to 4 on the keyboard to answer.`) : T(`${n} ${n === 1 ? 'سؤال' : 'أسئلة'} غلطت فيها قبل.`, `${n} question${n === 1 ? '' : 's'} you missed before.`)}</p>
     <div id="qbox"></div>`;
 }
 
@@ -723,7 +741,7 @@ function resultHTML(run) {
   if (S.screen === 'special' && S.special.kind === 'full') {
     const by = SLIDES.map(() => ({ ok: 0, n: 0 }));
     run.qs.forEach((q, k) => { by[q.slide].n++; if (run.log[k] && run.log[k].ok) by[q.slide].ok++; });
-    breakdown = `<div class="bk"><h3>${T('الدرجة لكل سلايد', 'Score by slide')}</h3>${by.map((b, i) => `<div class="r"><span>${i + 1}</span><span>${esc(SLIDES[i].title)}</span>
+    breakdown = `<div class="bk"><h3>${T('الدرجة لكل سلايد', 'Score by slide')}</h3>${by.map((b, i) => !b.n ? '' : `<div class="r"><span>${i + 1}</span><span>${esc(SLIDES[i].title)}</span>
       <span class="${b.ok === b.n ? 'top' : b.ok <= 2 ? 'low' : ''}">${b.ok}/${b.n}</span></div>`).join('')}</div>`;
   }
   const acts = S.screen === 'special'
@@ -760,7 +778,7 @@ function stepMode() {
 }
 function startSpecial(kind) {
   let qs;
-  if (kind === 'full') qs = shuffle(allQuestions());
+  if (kind === 'full') qs = examPick(allQuestions(), EXAM_N);
   else { const ids = Object.keys(P.wrong); qs = shuffle(allQuestions().filter(q => ids.includes(q.id))); if (!qs.length) return; }
   S.special = { kind, run: newRun(qs) };
   go('special');
@@ -792,7 +810,7 @@ function next() {
     run.done = true;
     const qlog = run.log.map(x => ({ id: CH.id + x.id, ok: !!x.ok }));
     if (S.screen === 'summary') { P.best[S.slide] = Math.max(P.best[S.slide] || 0, run.score); Stats.quiz(CH.id, S.slide + 1, run.score, qlog); }
-    else if (S.special.kind === 'full') { P.exam = Math.max(P.exam || 0, run.score); Stats.exam(CH.id, run.score, run.qs.length, qlog); }
+    else if (S.special.kind === 'full') { P.exam10 = Math.max(P.exam10 || 0, run.score); P.examN = run.qs.length; Stats.exam(CH.id, run.score, run.qs.length, qlog); }
     else Stats.review(qlog);
     save();
   } else { run.i++; run.picked = null; run.showExp = false; }
@@ -1246,7 +1264,7 @@ const Stats = (() => {
      last 90 seconds; sent in batches of at most 300 seconds per chapter */
   let curCh = null, lastInput = Date.now();
   const pend = {};
-  ['pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel'].forEach(ev => addEventListener(ev, () => { lastInput = Date.now(); }, { passive: true }));
+  ['pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel', 'mousemove'].forEach(ev => addEventListener(ev, () => { lastInput = Date.now(); }, { passive: true }));
   /* «online now»: while the page is open and the person is active, stamp «last» every ~30 s. Before, «last» was written only when the
      browser session began, a slide opened or study time was sent, so someone browsing or returning to an open tab looked absent. */
   let lastBeat = 0;
@@ -1279,12 +1297,29 @@ const Stats = (() => {
     }
   }
   setInterval(() => {
-    if (curCh && !studyAway() && Date.now() - lastInput < 420000) pend[curCh] = (pend[curCh] || 0) + 5;   // curCh is 'course:chapter'
+    if (curCh && !studyAway() && !idleBox && lastInput && Date.now() - lastInput >= IDLE_MS) idleAsk();
+    if (curCh && !studyAway() && !idleBox && Date.now() - lastInput < IDLE_MS) pend[curCh] = (pend[curCh] || 0) + 5;   // curCh is 'course:chapter'
     if (Object.values(pend).reduce((a, b) => a + b, 0) >= 15) flush();   // every ~15 s of study (was 60 s)
   }, 5000);
   /* left the page (another tab or app, minimised, screen locked): stop at once, send what was counted, and wait for a new input */
   const studyAway = () => { try { return document.visibilityState !== 'visible' || !document.hasFocus(); } catch (e) { return document.visibilityState !== 'visible'; } };
   const leave = now => { lastInput = 0; flush(now); };
+  /* 5 minutes without any movement while studying: ask for a click; the time stops until the person clicks */
+  const IDLE_MS = 5 * 60000;
+  let idleBox = null;
+  function idleAsk() {
+    flush();
+    idleBox = document.createElement('div'); idleBox.id = 'idlebox'; idleBox.setAttribute('role', 'alertdialog'); idleBox.setAttribute('aria-modal', 'true');
+    idleBox.style.cssText = 'position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,18,40,.55);backdrop-filter:blur(3px);cursor:pointer';
+    idleBox.innerHTML = `<div dir="${DIR()}" style="max-width:380px;width:100%;background:var(--card,#fff);color:var(--ink,#141842);border-radius:18px;padding:26px 22px;text-align:center;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);font:inherit">
+      <div style="font-size:2rem;line-height:1">⏸</div>
+      <h2 style="margin:.6rem 0 .4rem;font-size:1.25rem">${T('لسا تذاكر؟', 'Still studying?')}</h2>
+      <p style="margin:0 0 1rem;opacity:.8;line-height:1.7">${T('ما تحركت من 5 دقائق، فوقفنا حساب وقت المذاكرة. انقر في الشاشة عشان نكمل.', 'No activity for 5 minutes, so study time is paused. Click anywhere to continue.')}</p>
+      <button type="button" class="btn pri" style="min-width:140px">${T('انقر هنا وكمّل', 'Click to continue')}</button></div>`;
+    idleBox.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); idleBox.remove(); idleBox = null; lastInput = Date.now(); beat(true); }, true);
+    document.body.appendChild(idleBox);
+    try { idleBox.querySelector('button').focus({ preventScroll: true }); } catch (e) {}
+  }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') leave(true); });
   addEventListener('blur', () => setTimeout(() => { if (studyAway()) leave(false); }, 0));   // focus moving into the course frame is not leaving
   addEventListener('freeze', () => leave(true));
@@ -1464,7 +1499,7 @@ function openExt(view) {
     w.innerHTML = `<div class="extbar"><button class="text" type="button" data-extback>&larr; ${pm ? esc(T(pm.ar, pm.en)) : T('الرئيسية', 'Home')}</button><span class="extname">${esc(T(m.ar, m.en))} · <span dir="ltr">${esc(m.title)}</span></span><span id="extplan"></span><span class="extuser">${esc(Stats.name())}</span></div>`;
     const f = document.createElement('iframe'); f.id = 'extframe'; f.title = m.en;
     w.appendChild(f); document.body.appendChild(w);
-    f.addEventListener('load', () => extMatchTheme(f, w));
+    f.addEventListener('load', () => { extMatchTheme(f, w); try { ['mousemove', 'pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel'].forEach(ev => f.contentWindow.addEventListener(ev, () => Stats.ping(), { passive: true, capture: true })); } catch (e) {} });
     const cid0 = COURSE, ld = document.createElement('div');   // the course page is fetched when it is opened, not shipped inside index.html
     ld.textContent = T('جاري تحميل المادة…', 'Loading the course…');
     ld.style.cssText = 'position:absolute;left:0;right:0;top:3.2rem;bottom:0;display:flex;align-items:center;justify-content:center;color:var(--ext-muted,#888);pointer-events:none';
