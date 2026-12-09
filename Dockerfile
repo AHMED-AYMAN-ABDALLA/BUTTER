@@ -1,5 +1,8 @@
 # زبدة: the site served by Nginx. The admin page is not part of the image.
-FROM nginx:1.27-alpine
+FROM nginx:1.28-alpine
+
+# the latest fixed system libraries (brotli and the rest) on every build
+RUN apk upgrade --no-cache
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY site/ /usr/share/nginx/html/
