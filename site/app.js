@@ -712,7 +712,7 @@ function feedbackHTML(run) {
   const note = q.w && q.w[mine] ? `<div class="why"><h4>${T('ليش إجابتك غلط', 'Why your answer is wrong')}</h4>${arabic(q.w[mine])}</div>` : '';
   return `<div class="verdict bad" role="status">${T('مو صح', 'Not quite')}</div>
     <div class="ans">${T('الإجابة الصحيحة:', 'Correct answer:')} ${esc(correct)}</div>
-    <div class="why"><h4>${T('الشرح', 'Explanation')}</h4>${arabic(q.e)}</div>${note}${next}`;
+    <div class="why"><h4>${T('التبرير', 'Why')}</h4>${arabic(q.j || q.e)}</div>${note}${next}`;
 }
 function questionHTML(run) {
   const q = run.qs[run.i], n = run.qs.length, answered = run.picked !== null;
