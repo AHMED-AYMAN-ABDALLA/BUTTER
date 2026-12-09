@@ -1,7 +1,1112 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>window.__LX_COURSE="calc2";</script>
+<script>window.__LX_COURSE="calc2";</script><link rel="stylesheet" href="/vendor/katex/katex.min.css"><script src="/vendor/katex/katex.min.js"></script><style>/* «زبدة» math problems: one problem at a time, its solution step by step */
+.zm{--zm-eq:var(--accent-soft);font-size:15.5px;line-height:1.75}
+.zm .katex{font-size:1.08em;direction:ltr;unicode-bidi:isolate}
+.zm .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.zm-intro{margin:0 0 12px;color:var(--muted);font-size:14px}
+.zm-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.zm-tab{font:inherit;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.zm-tab[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.zm-tab.seen:not([aria-current="true"])::after{content:"✓";color:var(--ok);font-weight:700}
+.zm-tab.t2{border-style:dashed}
+.zm-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface)}
+.zm-card+.zm-card{margin-top:14px}
+.zm-sec{margin-top:16px}
+.zm-sec:first-child{margin-top:0}
+.zm-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15px;font-weight:700;color:var(--ink)}
+.zm-h .n{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:12.5px}
+.zm-src{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--amber-soft);color:var(--amber);margin-bottom:8px}
+.zm-src.gen{background:var(--accent-soft);color:var(--accent)}
+.zm-q{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--bg);border-radius:10px;padding:12px 14px;font-size:15.5px}
+.zm-q p{margin:0}.zm-q p+p{margin-top:6px}
+.zm-gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.zm-gr>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.zm-gr b{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.zm-gr ul{margin:0;padding-inline-start:18px}
+.zm-terms{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.zm-terms li{font-size:14px}.zm-terms .tt{font-weight:700;direction:ltr;unicode-bidi:isolate}
+.zm-law{border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px;background:var(--accent-soft)}
+.zm-law .f{text-align:center;font-size:1.05em}
+.zm-law dl{margin:8px 0 0;display:grid;gap:4px}
+.zm-law dt{font-weight:700;font-size:13px;color:var(--accent)}.zm-law dd{margin:0 0 4px;font-size:14.5px}
+.zm-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.zm-prog{font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px}
+.zm-dots{display:flex;gap:4px;flex:1;min-width:80px}
+.zm-dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.zm-dots i.on{background:var(--accent)}
+.zm-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.zm-step{border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.zm-step.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.zm-step .sh{display:flex;gap:8px;align-items:baseline;font-weight:700;font-size:14.5px}
+.zm-step .sh span{font-size:12px;color:var(--accent);white-space:nowrap}
+.zm-step .eq{background:var(--zm-eq);border-radius:8px;padding:6px 10px;margin:8px 0;direction:ltr;text-align:center}
+.zm-step .ex{margin:0}
+.zm-step .wy,.zm-step .nx{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.zm-step .wy b,.zm-step .nx b{color:var(--ink)}
+.zm-step{animation:zmIn .25s ease}
+@keyframes zmIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.zm-step{animation:none}}
+.zm-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.zm .btn[disabled]{opacity:.45;cursor:default}
+.zm-ans{margin-top:12px;border:2px solid var(--ok);background:var(--ok-soft);border-radius:12px;padding:12px 14px}
+.zm-ans .l{font-size:12.5px;font-weight:700;color:var(--ok)}
+.zm-ans .v{color:var(--ink);font-size:1.12em;direction:ltr;text-align:center;margin:4px 0}
+.zm-ans .ck{margin:6px 0 0;font-size:13.5px}
+.zm-zb{border-radius:12px;padding:12px 14px;background:var(--amber-soft)}
+.zm-zb ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.zm-zb li b{color:var(--amber)}
+.zm-pr .pq{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--bg);border-radius:10px;padding:10px 12px}
+.zm-in{display:grid;gap:8px;margin-top:10px}
+.zm-in label{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:10px;align-items:center;font-size:14px}
+.zm-in label .k{direction:ltr;text-align:left}
+.zm-in input,.zm-in select{font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);direction:ltr;min-width:0}
+.zm-in input.bad,.zm-in select.bad{border-color:var(--bad);background:var(--bad-soft)}
+.zm-in input.ok,.zm-in select.ok{border-color:var(--ok);background:var(--ok-soft)}
+.zm-msg{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:14.5px}
+.zm-msg.bad{background:var(--bad-soft);color:var(--ink);border:1px solid var(--bad)}
+.zm-msg.ok{background:var(--ok-soft);border:1px solid var(--ok)}
+.zm-msg b{display:block;margin-bottom:2px}
+.zm-sol{margin-top:10px}
+.zm-sol ol{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+.zm-test .tq{direction:ltr;text-align:left;unicode-bidi:isolate;font-weight:600;margin:6px 0 10px}
+.zm-opts{display:grid;gap:8px}
+.zm-opt{font:inherit;text-align:left;direction:ltr;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.zm-opt:hover:not([disabled]){border-color:var(--accent)}
+.zm-opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.zm-opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.zm-opt[disabled]{cursor:default}
+.zm-score{font-size:1.1em;font-weight:700}
+.zm-sum{display:grid;gap:10px}
+.zm-sum .it{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.zm-sum .it h4{margin:0 0 4px;font-size:14.5px}
+.zm-sum .it .f{text-align:center;background:var(--accent-soft);border-radius:8px;padding:4px 8px;margin:6px 0}
+.zm-sum .it dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px}
+.zm-sum .it dt{font-weight:700;color:var(--muted)}.zm-sum .it dd{margin:0}
+.zm-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:14px}
+@media (max-width:620px){.zm{font-size:15px}.zm-card{padding:12px}.zm-gr{grid-template-columns:1fr}.zm-in label{grid-template-columns:1fr;gap:4px}.zm-sum .it dl{grid-template-columns:1fr}.zm-nav .btn{flex:1 1 auto}}
+</style><script>window.ZMSRC = {
+  m25a: 'الميد الأول 2025', m25b: 'الميد الثاني 2025', m24a1: 'الميد الأول 2024',
+  m24b1: 'الميد الثاني 2024 (الفصل الأول)', m24b2: 'الميد الثاني 2024 (الفصل الثاني)', m24b3: 'الميد الثاني 2024 (الفصل الثالث)', m24bs: 'الميد الثاني 2024 (الصيفي)',
+  m23b1: 'الميد الثاني 2023 (الفصل الأول)', m23b2: 'الميد الثاني 2023 (الفصل الثاني)', m23b3: 'الميد الثاني 2023 (الفصل الثالث)',
+  f24a: 'فاينل 2024 (الفصل الأول)', f24b: 'فاينل 2024 (الفصل الثاني)', f24c: 'فاينل 2024 (الفصل الثالث)', f23: 'فاينل 2023',
+  nt: 'سؤال تدريبي', ex: 'مثال من الكتاب', bk: 'تمرين من الكتاب', pr: 'نموذج تدريبي'
+};
+
+(function(){var R=String.raw;var ZMD=window.ZMD=window.ZMD||{};
+(function(){
+var TAB = { f: R`$$\int x^n\,dx=\frac{x^{n+1}}{n+1}+C\ (n\ne-1),\quad \int\frac{dx}{x}=\ln|x|+C,\quad \int\frac{dx}{1+x^2}=\tan^{-1}x+C$$`,
+  why: 'التكامل غير المحدد = عكس الاشتقاق. نقسم الدالة لحدود ونطبق جدول القوانين على كل حد.',
+  know: R`ما فيه دالة داخل دالة (ما يحتاج تعويض)، كل حد موجود في الجدول مباشرة.`,
+  when: R`$\int$ بدون حدود، والحدود بسيطة: قوى، $\frac1x$، $\frac{1}{1+x^2}$، sin، cos، $e^x$.` };
+var Z = function (trap, key) { return { law: 'جدول التكاملات الأساسية + الخطية (ثابت برا، وتكامل كل حد لحاله)', when: 'تكامل غير محدد لحدود بسيطة.', key: key || 'تكتب الدالة بصيغة الجدول (أسس، كسر مقسوم) قبل التكامل.', trap: trap, spot: R`$\int$ بدون حدود وبدون دالة مركبة.` }; };
+var CHK = R`اشتق الجواب: لازم يرجع نفس الدالة اللي داخل التكامل.`;
+ZMD['1-1'] = {
+P: [
+{ src: 'm25a', from: 'الميد الأول 2025 · السؤال 2 (2)', q: R`Evaluate $\displaystyle\int\left(\frac{2}{1+x^2}+\frac{1}{3x}\right)dx$.`,
+  ar: R`حدين، كل واحد له قانون في الجدول. نكامل كل حد لحاله.`, g: [R`$\frac{2}{1+x^2}+\frac{1}{3x}$`], r: 'التكامل غير المحدد',
+  t: [[R`$+C$`, 'ثابت التكامل: لازم يكون في أي تكامل غير محدد'], [R`$\tan^{-1}x$`, 'معكوس الظل (arctan)']], law: TAB,
+  s: [
+    { o: 'نفصل التكامل لحدين', e: R`\int\frac{2}{1+x^2}dx+\int\frac{1}{3x}dx`, x: 'تكامل المجموع = مجموع التكاملات.', n: 'نطلع الثوابت برا.' },
+    { o: 'نطلع الثوابت', e: R`2\int\frac{1}{1+x^2}dx+\frac13\int\frac{1}{x}dx`, x: R`$\frac{1}{3x}=\frac13\cdot\frac1x$.`, w: 'عشان كل تكامل يطابق الجدول بالضبط.', n: 'نطبق الجدول.' },
+    { o: 'نطبق القوانين', e: R`2\tan^{-1}x+\frac13\ln|x|+C`, x: R`$\int\frac{dx}{1+x^2}=\tan^{-1}x$ و $\int\frac{dx}{x}=\ln|x|$.` } ],
+  ans: R`2\tan^{-1}x+\frac13\ln|x|+C`, chk: R`$\frac{d}{dx}\left(2\tan^{-1}x+\frac13\ln|x|\right)=\frac{2}{1+x^2}+\frac{1}{3x}$ ✓. (حل منشور كتب $1+x^3$ بالغلط.)`,
+  zb: Z(R`$\frac{1}{3x}$ تعطي $\frac13\ln|x|$ مو $3\ln|x|$.`),
+  pr: { q: R`Evaluate $\displaystyle\int\left(\frac{5}{1+x^2}+\frac{2}{x}\right)dx$.`, in: [
+    { k: 'الجواب', opts: ['5tan⁻¹x + 2ln|x| + C', '5ln(1+x²) + 2ln|x| + C', '5tan⁻¹x − 2/x² + C', '5sin⁻¹x + 2ln|x| + C'], v: 0, st: 'تطبيق الجدول', h: R`$\int\frac{dx}{1+x^2}=\tan^{-1}x$.`, w: R`$5\tan^{-1}x$ و $2\ln|x|$.` } ],
+    s: [[R`5\tan^{-1}x+2\ln|x|+C`, '']], ans: R`$5\tan^{-1}x+2\ln|x|+C$` } },
+
+{ src: 'nt', q: R`Evaluate $\displaystyle\int x^{-3}\,dx$.`, ar: 'قانون القوى مع أس سالب.', g: [R`$x^{-3}$`], r: 'التكامل', law: TAB,
+  s: [
+    { o: R`نطبق قانون القوى مع $n=-3$`, e: R`\int x^{-3}dx=\frac{x^{-3+1}}{-3+1}+C`, x: 'نزيد الأس واحد ونقسم على الأس الجديد.', n: 'نحسب.' },
+    { o: 'نحسب', e: R`=\frac{x^{-2}}{-2}+C=-\frac{1}{2x^2}+C`, x: R`$-3+1=-2$.` } ],
+  ans: R`-\frac{1}{2x^2}+C`, chk: R`$\frac{d}{dx}(-\frac12x^{-2})=x^{-3}$ ✓`, zb: Z(R`$-3+1=-2$ مو $-4$. الاشتقاق ينقص الأس، التكامل يزيده.`),
+  pr: { q: R`Evaluate $\displaystyle\int x^{-4}\,dx$.`, in: [ { k: 'الجواب', opts: ['−1/(3x³) + C', '−4x⁻⁵ + C', 'x⁻³/3 + C', '1/(3x³) + C'], v: 0, st: 'قانون القوى', h: R`$\frac{x^{-3}}{-3}$.`, w: R`$-\frac{1}{3x^3}$.` } ], s: [[R`\frac{x^{-3}}{-3}+C`, '']], ans: R`$-\frac{1}{3x^3}+C$` } },
+
+{ src: 'nt', q: R`Evaluate $\displaystyle\int \sin(3x)\,dx$.`, ar: R`sin لـ $3x$: نكامل ونقسم على معامل $x$.`, g: [R`$\sin3x$`], r: 'التكامل',
+  law: { f: R`$$\int\sin(ax)\,dx=-\frac{\cos(ax)}{a}+C$$`, why: R`لما اللي داخل الدالة $ax$ (خطي)، نكامل عادي ونقسم على $a$.`, know: R`داخل الـ sin مضاعف لـ $x$ بس.`, when: R`$\sin(ax)$، $\cos(ax)$، $e^{ax}$.` },
+  s: [
+    { o: R`تكامل $\sin$`, e: R`\int\sin u\,du=-\cos u`, x: R`لأن $(\cos u)'=-\sin u$.`, n: 'نقسم على 3.' },
+    { o: R`نقسم على معامل $x$`, e: R`\int\sin3x\,dx=-\frac{\cos3x}{3}+C`, x: R`لو اشتقينا $\cos3x$ تطلع 3، فنقسم عليها.` } ],
+  ans: R`-\frac{\cos3x}{3}+C`, chk: R`$\frac{d}{dx}(-\frac{\cos3x}{3})=\sin3x$ ✓`, zb: Z('نقسم على 3، ما نضرب.'),
+  pr: { q: R`Evaluate $\displaystyle\int\cos(5x)\,dx$.`, in: [ { k: 'الجواب', opts: ['sin(5x)/5 + C', '5sin(5x) + C', '−sin(5x)/5 + C', 'cos²(5x)/2 + C'], v: 0, st: 'القسمة على المعامل', h: R`$\int\cos u=\sin u$.`, w: R`$\frac{\sin5x}{5}$.` } ], s: [[R`\frac{\sin5x}{5}+C`, '']], ans: R`$\frac{\sin5x}{5}+C$` } },
+
+{ src: 'bk', q: R`Evaluate $\displaystyle\int\frac{x^2+1}{x}\,dx$.`, ar: 'المقام حد واحد، فنقسم الكسر قبل التكامل.', g: [R`$\frac{x^2+1}{x}$`], r: 'التكامل', law: TAB,
+  s: [
+    { o: 'نقسم البسط على المقام', e: R`\frac{x^2+1}{x}=\frac{x^2}{x}+\frac1x=x+\frac1x`, x: 'كل حد فوق على $x$.', w: 'ما فيه قانون لتكامل كسر كذا مباشرة.', n: 'نكامل.' },
+    { o: 'نكامل كل حد', e: R`\int\left(x+\frac1x\right)dx=\frac{x^2}{2}+\ln|x|+C` } ],
+  ans: R`\frac{x^2}{2}+\ln|x|+C`, chk: CHK, zb: Z('لا تكامل البسط والمقام كل واحد لحاله.', 'تقسيم الكسر.'),
+  pr: { q: R`Evaluate $\displaystyle\int\frac{x^3+2}{x}\,dx$.`, in: [ { k: 'الجواب', opts: ['x³/3 + 2ln|x| + C', 'x³/3 + 2x + C', '(x⁴/4 + 2x)/(x²/2) + C', 'x² + 2ln|x| + C'], v: 0, st: 'التقسيم ثم التكامل', h: R`$x^2+\frac2x$.`, w: R`$\frac{x^3}{3}+2\ln|x|$.` } ], s: [[R`x^2+\frac2x`, ''], [R`\frac{x^3}{3}+2\ln|x|+C`, '']], ans: R`$\frac{x^3}{3}+2\ln|x|+C$` } },
+
+{ src: 'bk', q: R`Evaluate $\displaystyle\int\sec x\tan x\,dx$.`, ar: 'هذي من قوانين الجدول: نعرفها من الاشتقاق.', g: [R`$\sec x\tan x$`], r: 'التكامل',
+  law: { f: R`$$\frac{d}{dx}\sec x=\sec x\tan x\ \Rightarrow\ \int\sec x\tan x\,dx=\sec x+C$$`, why: 'كل قانون اشتقاق يعطينا قانون تكامل بالعكس.', know: R`$\sec x\tan x$ هي مشتقة $\sec x$ بالضبط.`, when: R`حفظ: $\int\sec^2x=\tan x$، $\int\sec x\tan x=\sec x$.` },
+  s: [ { o: 'نتذكر المشتقة', e: R`(\sec x)'=\sec x\tan x`, n: 'نعكس.' }, { o: 'نعكس', e: R`\int\sec x\tan x\,dx=\sec x+C` } ],
+  ans: R`\sec x+C`, chk: CHK, zb: Z(R`لا تخلطها مع $\int\sec^2x=\tan x$.`),
+  pr: { q: R`Evaluate $\displaystyle\int\sec^2x\,dx$.`, in: [ { k: 'الجواب', opts: ['tan x + C', 'sec x + C', 'sec³x/3 + C', '2sec x + C'], v: 0, st: 'الجدول', h: R`$(\tan x)'=\sec^2x$.`, w: R`$\tan x$.` } ], s: [[R`\tan x+C`, '']], ans: R`$\tan x+C$` } },
+
+{ src: 'nt', q: R`Evaluate $\displaystyle\int\frac{1}{\sqrt{1-x^2}}\,dx$.`, ar: 'قانون من الجدول.', g: [R`$\frac{1}{\sqrt{1-x^2}}$`], r: 'التكامل',
+  law: { f: R`$$\int\frac{dx}{\sqrt{1-x^2}}=\sin^{-1}x+C$$`, why: R`لأن $(\sin^{-1}x)'=\frac{1}{\sqrt{1-x^2}}$.`, know: 'جذر $1-x^2$ في المقام.', when: R`$\frac{1}{\sqrt{1-x^2}}$ ← $\sin^{-1}$، و $\frac{1}{1+x^2}$ ← $\tan^{-1}$.` },
+  s: [ { o: 'نطابق مع الجدول', e: R`\frac{1}{\sqrt{1-x^2}}=(\sin^{-1}x)'`, n: 'نكتب الجواب.' }, { o: 'الجواب', e: R`\sin^{-1}x+C` } ],
+  ans: R`\sin^{-1}x+C`, chk: CHK, zb: Z(R`جذر = $\sin^{-1}$، بدون جذر = $\tan^{-1}$.`),
+  pr: { q: R`Evaluate $\displaystyle\int\frac{3}{\sqrt{1-x^2}}\,dx$.`, in: [ { k: 'الجواب', opts: ['3sin⁻¹x + C', '3tan⁻¹x + C', '3ln|1−x²| + C', 'sin⁻¹(3x) + C'], v: 0, st: 'الجدول', h: 'الثابت برا.', w: R`$3\sin^{-1}x$.` } ], s: [[R`3\sin^{-1}x+C`, '']], ans: R`$3\sin^{-1}x+C$` } }
+],
+T: [
+  { src: 'm25a', q: R`$\int\left(\frac{2}{1+x^2}+\frac{1}{3x}\right)dx=$`, o: [R`$2\tan^{-1}x+\frac13\ln|x|+C$`, R`$2\tan^{-1}x+3\ln|x|+C$`, R`$2\ln(1+x^2)+\frac13\ln|x|+C$`, R`$2\sin^{-1}x+\frac13\ln|x|+C$`], a: 0,
+    s: [[R`2\int\frac{dx}{1+x^2}+\frac13\int\frac{dx}{x}`, ''], [R`2\tan^{-1}x+\frac13\ln|x|+C`, '']], w: { 1: R`$\frac{1}{3x}$ ثابتها $\frac13$.`, 2: R`ما فيه $x$ فوق، فمو ln.`, 3: R`$\sin^{-1}$ للجذر.` } },
+  { src: 'nt', q: R`$\int x^{-3}dx=$`, o: [R`$-\frac{1}{2x^2}+C$`, R`$-3x^{-4}+C$`, R`$\frac{x^{-2}}{2}+C$`, R`$\ln|x^3|+C$`], a: 0, s: [[R`\frac{x^{-2}}{-2}`, '']], w: { 1: 'هذي مشتقة مو تكامل.', 2: 'نسيت السالب.', 3: '' } },
+  { src: 'nt', q: R`$\int\sin(3x)dx=$`, o: [R`$-\frac{\cos3x}{3}+C$`, R`$\frac{\cos3x}{3}+C$`, R`$-3\cos3x+C$`, R`$\frac{\sin^23x}{2}+C$`], a: 0, s: [[R`-\frac{\cos3x}{3}+C`, '']], w: { 1: 'نسيت السالب.', 2: 'تقسم على 3 مو تضرب.', 3: '' } },
+  { src: 'bk', q: R`$\int\frac{x^2+1}{x}dx=$`, o: [R`$\frac{x^2}{2}+\ln|x|+C$`, R`$x+\frac{1}{x^2}+C$`, R`$\frac{x^2}{2}+x+C$`, R`$\frac{x^3/3+x}{x^2/2}+C$`], a: 0, s: [[R`x+\frac1x`, ''], [R`\frac{x^2}{2}+\ln|x|`, '']], w: { 1: 'ما كاملت.', 2: R`$\int\frac1x=\ln|x|$.`, 3: 'ما نكامل البسط والمقام لحالهم.' } },
+  { src: 'bk', q: R`$\int\sec x\tan x\,dx=$`, o: [R`$\sec x+C$`, R`$\tan x+C$`, R`$\sec^2x+C$`, R`$\ln|\sec x|+C$`], a: 0, s: [[R`(\sec x)'=\sec x\tan x`, '']], w: { 1: R`هذا تكامل $\sec^2x$.`, 2: '', 3: R`هذا تكامل $\tan x$.` } }
+],
+S: [
+  { n: 'قانون القوى', f: R`\int x^n dx=\frac{x^{n+1}}{n+1}+C,\ n\ne-1`, when: R`$x^n$، جذور ($x^{1/2}$)، كسور ($x^{-3}$).`, ex: R`$\int x^{-3}=-\frac{1}{2x^2}$`, note: 'حوّل الجذر والكسر لأس أول.' },
+  { n: 'قوانين الجدول', f: R`\int\frac{dx}{x}=\ln|x|,\ \int\frac{dx}{1+x^2}=\tan^{-1}x,\ \int\frac{dx}{\sqrt{1-x^2}}=\sin^{-1}x`, when: 'كل ما شفتها.', ex: R`$\int\frac{1}{3x}=\frac13\ln|x|$`, note: '' },
+  { n: 'معامل خطي داخل الدالة', f: R`\int f(ax)dx=\frac{1}{a}F(ax)+C`, when: R`$\sin(ax)$، $e^{ax}$.`, ex: R`$\int\sin3x=-\frac{\cos3x}{3}$`, note: 'تقسم على $a$.' },
+  { n: 'مثلثية', f: R`\int\sec^2x=\tan x,\ \int\sec x\tan x=\sec x`, when: '', ex: '', note: R`لا تنسى $+C$.` }
+]
+};
+})();
+
+(function(){
+var FTC = { f: R`$$\int_a^b f(x)\,dx=F(b)-F(a),\qquad F'=f$$`, why: 'النظرية الأساسية للتفاضل والتكامل (FTC): نكامل، ثم نعوض الحد الأعلى ناقص الحد الأدنى.', know: 'تكامل له حدود (definite).', when: R`أي $\int_a^b$: كامل بدون $+C$ ثم عوّض.` };
+var AREA = { f: R`$$A=\int_a^b\big[\,\text{top}-\text{bottom}\,\big]\,dx$$`, why: 'المساحة بين منحنيين = تكامل (الفوق − التحت). ولازم نعرف حدود التكامل من نقاط التقاطع.', know: '"area between" أو "region bounded by".', when: 'أي سؤال مساحة: (1) التقاطع (2) مين فوق (3) التكامل.' };
+var AREAY = { f: R`$$A=\int_c^d\big[\,\text{right}-\text{left}\,\big]\,dy$$`, why: R`لما المنحنيات مكتوبة $x=\dots$ بدلالة $y$، نكامل على $y$: اليمين − اليسار.`, know: R`المعادلات $x=g(y)$.`, when: R`$x=$ في السؤال ← كامل بـ $dy$.` };
+var ZA = function (trap) { return { law: R`$A=\int(\text{top}-\text{bottom})$`, when: 'مساحة بين منحنيين.', key: 'نقاط التقاطع ثم اختبار نقطة لمعرفة مين فوق.', trap: trap, spot: '"area between" / "bounded by" / "sketch".' }; };
+var ZF = function (trap) { return { law: R`$\int_a^bf=F(b)-F(a)$`, when: 'تكامل محدد.', key: R`$F(b)-F(a)$ بالترتيب.`, trap: trap, spot: R`$\int$ بحدود.` }; };
+ZMD['1-2'] = {
+P: [
+{ src: 'm25a', from: 'الميد الأول 2025 · السؤال 2 (1)', q: R`Evaluate $\displaystyle\int_0^1\left(2x^3+e^{2x}\right)dx$.`, ar: 'تكامل محدد: نلقى الأصلية ثم نعوض 1 و 0.', g: [R`$2x^3+e^{2x}$`, R`$[0,1]$`], r: 'قيمة التكامل', law: FTC,
+  s: [
+    { o: 'نكامل كل حد', e: R`\int(2x^3+e^{2x})dx=\frac{2x^4}{4}+\frac{e^{2x}}{2}=\frac{x^4}{2}+\frac{e^{2x}}{2}`, x: R`$e^{2x}$ نقسم على 2.`, n: 'نعوض الحدود.' },
+    { o: 'نعوض الحد الأعلى', e: R`F(1)=\frac12+\frac{e^2}{2}`, n: 'الحد الأدنى.' },
+    { o: 'نعوض الحد الأدنى', e: R`F(0)=0+\frac{e^0}{2}=\frac12`, x: R`$e^0=1$، مو صفر.`, w: 'أكثر غلط هنا.', n: 'نطرح.' },
+    { o: R`$F(1)-F(0)$`, e: R`\frac12+\frac{e^2}{2}-\frac12=\frac{e^2}{2}` } ],
+  ans: R`\frac{e^2}{2}\approx3.69`, chk: '', zb: ZF(R`$F(0)$ مو صفر: $e^0=1$.`),
+  pr: { q: R`Evaluate $\displaystyle\int_0^1\left(4x^3+e^{x}\right)dx$.`, in: [ { k: R`$F(1)$`, v: 1 + Math.E, st: 'الحد الأعلى', h: R`$x^4+e^x$ عند 1.`, w: R`$1+e$.`, ph: 'مثلاً 1+e' }, { k: R`$F(0)$`, v: 1, st: 'الحد الأدنى', h: R`$0+e^0$.`, w: '1.' }, { k: 'الجواب', v: Math.E, st: 'الطرح', h: '', w: R`$e$.`, ph: 'e' } ],
+    s: [[R`[x^4+e^x]_0^1=(1+e)-1=e`, '']], ans: R`$e$` } },
+
+{ src: 'm24a1', from: 'الميد الأول 2024 · السؤال 2 (B)', q: R`Evaluate $\displaystyle\int_1^2\left(t^2-2t\right)^2dt$.`, ar: 'ما فيه قانون لمربع مباشرة، فنفك المربع أول.', g: [R`$(t^2-2t)^2$`, R`$[1,2]$`], r: 'قيمة التكامل', law: FTC,
+  s: [
+    { o: 'نفك المربع', e: R`(t^2-2t)^2=t^4-4t^3+4t^2`, x: R`$(a-b)^2=a^2-2ab+b^2$.`, n: 'نكامل.' },
+    { o: 'نكامل', e: R`\frac{t^5}{5}-t^4+\frac{4t^3}{3}`, n: 'نعوض 2.' },
+    { o: 'عند 2', e: R`\frac{32}{5}-16+\frac{32}{3}=\frac{96-240+160}{15}=\frac{16}{15}`, n: 'عند 1.' },
+    { o: 'عند 1', e: R`\frac15-1+\frac43=\frac{3-15+20}{15}=\frac{8}{15}`, n: 'نطرح.' },
+    { o: 'نطرح', e: R`\frac{16}{15}-\frac{8}{15}=\frac{8}{15}` } ],
+  ans: R`\frac{8}{15}`, chk: '', zb: ZF(R`لا تكامل $(t^2-2t)^2$ كأنه $\frac{(\cdot)^3}{3}$. فك المربع.`),
+  pr: { q: R`Evaluate $\displaystyle\int_0^1\left(t^2-t\right)^2dt$.`, in: [ { k: 'الجواب', v: 1/30, st: 'الفك والتكامل', h: R`$t^4-2t^3+t^2$ ← $\frac15-\frac12+\frac13$.`, w: R`$\frac{6-15+10}{30}=\frac1{30}$.` } ], s: [[R`\frac15-\frac12+\frac13=\frac{1}{30}`, '']], ans: R`$\frac1{30}$` } },
+
+{ src: 'm25a', from: 'الميد الأول 2025 · السؤال 1', q: R`Sketch and compute the area of the region between $y=2x$ and $y=x^2$ for $0\le x\le2$.`, ar: 'مساحة بين خط وقطع مكافئ.', g: [R`$y=2x$`, R`$y=x^2$`, R`$0\le x\le2$`], r: 'المساحة', law: AREA,
+  s: [
+    { o: 'نقاط التقاطع', e: R`2x=x^2\Rightarrow x^2-2x=0\Rightarrow x(x-2)=0\Rightarrow x=0,\,2`, n: 'مين فوق؟' },
+    { o: R`نختبر نقطة بين 0 و 2، مثلاً $x=1$`, e: R`2(1)=2\ >\ 1^2=1\Rightarrow 2x\ \text{is on top}`, w: 'لو عكسنا يطلع سالب.', n: 'نكتب التكامل.' },
+    { o: 'التكامل', e: R`A=\int_0^2(2x-x^2)dx=\left[x^2-\frac{x^3}{3}\right]_0^2`, n: 'نعوض.' },
+    { o: 'نعوض', e: R`=4-\frac83-0=\frac43` } ],
+  ans: R`A=\frac43`, chk: 'المساحة موجبة ✓', zb: ZA('اختبر نقطة عشان تعرف مين فوق.'),
+  pr: { q: R`Find the area between $y=x$ and $y=x^2$.`, in: [ { k: 'التقاطع الثاني x =', v: 1, st: 'التقاطع', h: R`$x=x^2$.`, w: R`$x=0,1$.` }, { k: 'المساحة', v: 1/6, st: 'التكامل', h: R`$\int_0^1(x-x^2)$.`, w: R`$\frac12-\frac13=\frac16$.` } ], s: [[R`\int_0^1(x-x^2)dx=\frac16`, '']], ans: R`$\frac16$` } },
+
+{ src: 'm24a1', from: 'الميد الأول 2024 · السؤال 1', q: R`$R$ is bounded by $x=1$ and $x=2-y^2$. (1) Sketch and find the intersection points. (2) Find the area of $R$.`, ar: R`المعادلات بدلالة $y$، فنكامل على $y$.`, g: [R`$x=1$`, R`$x=2-y^2$`], r: 'نقاط التقاطع والمساحة', law: AREAY,
+  s: [
+    { o: 'التقاطع', e: R`1=2-y^2\Rightarrow y^2=1\Rightarrow y=\pm1`, x: R`النقاط $(1,1)$ و $(1,-1)$.`, n: 'مين يمين؟' },
+    { o: R`اختبار $y=0$`, e: R`2-0=2>1\Rightarrow x=2-y^2\ \text{is on the right}`, n: 'التكامل.' },
+    { o: 'التكامل', e: R`A=\int_{-1}^{1}\big[(2-y^2)-1\big]dy=\int_{-1}^1(1-y^2)dy`, n: 'نحسب.' },
+    { o: 'نحسب', e: R`\left[y-\frac{y^3}{3}\right]_{-1}^1=\frac23-\left(-\frac23\right)=\frac43` } ],
+  ans: R`(1,1),\ (1,-1);\quad A=\frac43`, chk: '', zb: ZA(R`بـ $dy$ يكون (اليمين − اليسار).`),
+  pr: { q: R`Find the area bounded by $x=0$ and $x=4-y^2$.`, in: [ { k: R`$y$ الموجب للتقاطع`, v: 2, st: 'التقاطع', h: R`$4-y^2=0$.`, w: R`$y=\pm2$.` }, { k: 'المساحة', v: 32/3, st: 'التكامل', h: R`$\int_{-2}^2(4-y^2)dy$.`, w: R`$16-\frac{16}{3}=\frac{32}{3}$.` } ], s: [[R`\int_{-2}^{2}(4-y^2)dy=\frac{32}{3}`, '']], ans: R`$\frac{32}{3}$` } },
+
+{ src: 'f24a', from: 'فاينل 2024 (الفصل الأول) · السؤال 2 (1)', q: R`Find the area of the region bounded by $y=x^2$ and $y=\sqrt{x}$.`, ar: 'ما في حدود معطاة: نطلعها من التقاطع.', g: [R`$y=x^2$`, R`$y=\sqrt x$`], r: 'المساحة', law: AREA,
+  s: [
+    { o: 'التقاطع', e: R`x^2=\sqrt x\Rightarrow x^4=x\Rightarrow x(x^3-1)=0\Rightarrow x=0,1`, n: 'مين فوق؟' },
+    { o: R`$x=\frac14$`, e: R`\sqrt{\tfrac14}=\tfrac12>\tfrac1{16}\Rightarrow \sqrt x\ \text{on top}`, n: 'التكامل.' },
+    { o: 'التكامل', e: R`\int_0^1(x^{1/2}-x^2)dx=\left[\frac{2}{3}x^{3/2}-\frac{x^3}{3}\right]_0^1=\frac23-\frac13=\frac13` } ],
+  ans: R`\frac13`, chk: '', zb: ZA(R`$\sqrt x=x^{1/2}$ وتكاملها $\frac23x^{3/2}$.`),
+  pr: { q: R`Find the area bounded by $y=x^3$ and $y=x$ for $0\le x\le1$.`, in: [ { k: 'المساحة', v: 0.25, st: 'التكامل', h: R`$x$ فوق: $\int_0^1(x-x^3)$.`, w: R`$\frac12-\frac14$.` } ], s: [[R`\frac12-\frac14=\frac14`, '']], ans: R`$\frac14$` } },
+
+{ src: 'f24c', from: 'فاينل 2024 (الفصل الثالث) · السؤال 1', q: R`Sketch $y=x^3$ and $y=x^2$, find the intersection points, and the area between them on $0\le x\le2$.`, ar: 'المنحنيين يتبادلون مكانهم عند التقاطع، فنقسم التكامل.', g: [R`$y=x^3$`, R`$y=x^2$`, R`$[0,2]$`], r: 'المساحة', law: AREA,
+  s: [
+    { o: 'التقاطع', e: R`x^3=x^2\Rightarrow x^2(x-1)=0\Rightarrow x=0,1`, n: 'مين فوق في كل جزء.' },
+    { o: 'على $[0,1]$', e: R`x=\tfrac12:\ \tfrac14>\tfrac18\Rightarrow x^2\ \text{on top}`, n: 'على $[1,2]$.' },
+    { o: 'على $[1,2]$', e: R`x=1.5:\ 3.375>2.25\Rightarrow x^3\ \text{on top}`, n: 'نكامل الجزئين.' },
+    { o: 'الجزء الأول', e: R`\int_0^1(x^2-x^3)dx=\frac13-\frac14=\frac1{12}`, n: 'الجزء الثاني.' },
+    { o: 'الجزء الثاني', e: R`\int_1^2(x^3-x^2)dx=\left(4-\tfrac83\right)-\left(\tfrac14-\tfrac13\right)=\frac{17}{12}`, n: 'نجمع.' },
+    { o: 'المجموع', e: R`\frac1{12}+\frac{17}{12}=\frac{18}{12}=\frac32` } ],
+  ans: R`(0,0),\ (1,1);\quad A=\frac32`, chk: '', zb: ZA('إذا تقاطعوا داخل الفترة، قسّم التكامل.'),
+  pr: { q: R`Find the area between $y=x$ and $y=x^2$ on $0\le x\le2$.`, in: [ { k: 'الجزء [0,1]', v: 1/6, st: 'الجزء الأول', h: R`$\int_0^1(x-x^2)$.`, w: R`$\frac16$.` }, { k: 'الجزء [1,2]', v: 5/6, st: 'الجزء الثاني', h: R`$\int_1^2(x^2-x)$.`, w: R`$\frac{5}{6}$.` }, { k: 'المجموع', v: 1, st: 'الجمع', h: '', w: '1.' } ], s: [[R`\frac16+\frac56=1`, '']], ans: '$1$' } },
+
+{ src: 'f23', from: 'فاينل 2023 · السؤال 1 (2)', q: R`Find the area of the region bounded by $y=1$ and $y=3-x^2$.`, ar: 'خط أفقي وقطع مكافئ مفتوح لتحت.', g: [R`$y=1$`, R`$y=3-x^2$`], r: 'المساحة', law: AREA,
+  s: [
+    { o: 'التقاطع', e: R`3-x^2=1\Rightarrow x^2=2\Rightarrow x=\pm\sqrt2`, n: 'مين فوق؟' },
+    { o: R`$x=0$`, e: R`3>1\Rightarrow 3-x^2\ \text{on top}`, n: 'التكامل.' },
+    { o: 'التكامل', e: R`\int_{-\sqrt2}^{\sqrt2}(2-x^2)dx=\left[2x-\frac{x^3}{3}\right]_{-\sqrt2}^{\sqrt2}`, n: 'نعوض.' },
+    { o: 'نعوض', e: R`2\left(2\sqrt2-\frac{2\sqrt2}{3}\right)=2\cdot\frac{4\sqrt2}{3}=\frac{8\sqrt2}{3}`, x: R`$(\sqrt2)^3=2\sqrt2$، والدالة زوجية فنضاعف.` } ],
+  ans: R`\frac{8\sqrt2}{3}\approx3.77`, chk: '', zb: ZA(R`$(\sqrt2)^3=2\sqrt2$.`),
+  pr: { q: R`Find the area bounded by $y=0$ and $y=4-x^2$.`, in: [ { k: 'المساحة', v: 32/3, st: 'التكامل', h: R`$\int_{-2}^2(4-x^2)dx$.`, w: R`$\frac{32}{3}$.` } ], s: [[R`2\left(8-\tfrac83\right)=\frac{32}{3}`, '']], ans: R`$\frac{32}{3}$` } },
+
+{ src: 'pr', from: 'نموذج تدريبي 2', q: R`Find the area between $y=x^2-4$ and $y=2-x$.`, ar: 'نفس الطريقة: تقاطع، مين فوق، تكامل.', g: [R`$y=x^2-4$`, R`$y=2-x$`], r: 'المساحة', law: AREA,
+  s: [
+    { o: 'التقاطع', e: R`x^2-4=2-x\Rightarrow x^2+x-6=0\Rightarrow(x+3)(x-2)=0`, x: R`$x=-3,\,2$.`, n: 'مين فوق؟' },
+    { o: R`$x=0$`, e: R`2>-4\Rightarrow 2-x\ \text{on top}`, n: 'التكامل.' },
+    { o: 'التكامل', e: R`\int_{-3}^{2}\big[(2-x)-(x^2-4)\big]dx=\int_{-3}^2(6-x-x^2)dx`, n: 'نحسب.' },
+    { o: 'نحسب', e: R`\left[6x-\frac{x^2}{2}-\frac{x^3}{3}\right]_{-3}^{2}=\frac{22}{3}-\left(-\frac{27}{2}\right)=\frac{125}{6}` } ],
+  ans: R`\frac{125}{6}`, chk: '', zb: ZA('وزّع السالب على كل القوس السفلي.'),
+  pr: { q: R`Find the area between $y=x^2$ and $y=x+2$.`, in: [ { k: 'التقاطع الأصغر', v: -1, st: 'التقاطع', h: R`$x^2-x-2=0$.`, w: R`$x=-1,2$.` }, { k: 'المساحة', v: 4.5, st: 'التكامل', h: R`$\int_{-1}^2(x+2-x^2)$.`, w: R`$\frac{10}{3}+\frac76=\frac92$.` } ], s: [[R`\int_{-1}^2(x+2-x^2)dx=\frac92`, '']], ans: R`$\frac92$` } },
+
+{ src: 'ex', q: R`Find $\dfrac{d}{dx}\displaystyle\int_1^{x^2}\sin t\,dt$.`, ar: 'مشتقة تكامل حده الأعلى دالة: الجزء الثاني من FTC مع السلسلة.', g: [R`$\int_1^{x^2}\sin t\,dt$`], r: 'المشتقة',
+  law: { f: R`$$\frac{d}{dx}\int_a^{g(x)}f(t)\,dt=f\big(g(x)\big)\cdot g'(x)$$`, why: 'التكامل والاشتقاق يلغون بعض، بس الحد الأعلى دالة فنضرب بمشتقتها.', know: R`$\frac{d}{dx}$ قبل تكامل حده فيه $x$.`, when: 'عوّض الحد الأعلى مكان $t$ واضرب بمشتقته.' },
+  s: [ { o: 'نعوض الحد الأعلى', e: R`f(g(x))=\sin(x^2)`, n: 'نضرب بالمشتقة.' }, { o: R`$g'(x)=2x$`, e: R`\sin(x^2)\cdot2x` } ],
+  ans: R`2x\sin(x^2)`, chk: '', zb: { law: R`$f(g(x))\,g'(x)$`, when: 'مشتقة تكامل بحد متغير.', key: R`لا تنسى $g'$.`, trap: R`ما نكامل! وما نطرح $\sin1$.`, spot: R`$\frac{d}{dx}\int$.` },
+  pr: { q: R`Find $\dfrac{d}{dx}\displaystyle\int_0^{x^3}\cos t\,dt$.`, in: [ { k: 'الجواب', opts: ['3x² cos(x³)', 'cos(x³)', 'sin(x³)', '3x² sin(x³)'], v: 0, st: 'السلسلة', h: R`$\cos(x^3)\cdot3x^2$.`, w: R`$3x^2\cos(x^3)$.` } ], s: [[R`\cos(x^3)\cdot3x^2`, '']], ans: R`$3x^2\cos(x^3)$` } }
+],
+T: [
+  { src: 'm25a', q: R`The area between $y=2x$ and $y=x^2$ for $0\le x\le2$ is:`, o: [R`$\frac43$`, R`$\frac83$`, '$4$', R`$\frac23$`], a: 0, s: [[R`\int_0^2(2x-x^2)=4-\frac83`, '']], w: { 1: 'هذا تكامل $x^2$ بس.', 2: 'هذا تكامل $2x$ بس.', 3: '' } },
+  { src: 'm25a', q: R`$\int_0^1(2x^3+e^{2x})dx=$`, o: [R`$\frac{e^2}{2}$`, R`$\frac{e^2}{2}+\frac12$`, R`$e^2-\frac12$`, R`$\frac12+e^2$`], a: 0, s: [[R`\left(\tfrac12+\tfrac{e^2}{2}\right)-\tfrac12`, '']], w: { 1: R`نسيت تطرح $F(0)=\frac12$.`, 2: '', 3: '' } },
+  { src: 'm24a1', q: R`The area bounded by $x=1$ and $x=2-y^2$ is:`, o: [R`$\frac43$`, R`$\frac23$`, '$2$', R`$\frac83$`], a: 0, s: [[R`\int_{-1}^1(1-y^2)dy`, '']], w: { 1: 'كاملت من 0 لـ 1 بس.', 2: '', 3: '' } },
+  { src: 'f24c', q: R`The area between $y=x^3$ and $y=x^2$ on $0\le x\le2$ is:`, o: [R`$\frac32$`, R`$\frac43$`, R`$\frac{17}{12}$`, R`$\frac1{12}$`], a: 0, s: [[R`\frac1{12}+\frac{17}{12}`, '']], w: { 1: 'ما قسمت عند $x=1$.', 2: 'الجزء الثاني بس.', 3: 'الجزء الأول بس.' } },
+  { src: 'f23', q: R`The area bounded by $y=1$ and $y=3-x^2$ is:`, o: [R`$\frac{8\sqrt2}{3}$`, R`$\frac{4\sqrt2}{3}$`, R`$2\sqrt2$`, R`$\frac83$`], a: 0, s: [[R`\int_{-\sqrt2}^{\sqrt2}(2-x^2)dx`, '']], w: { 1: 'نصف المساحة.', 2: '', 3: '' } }
+],
+S: [
+  { n: 'النظرية الأساسية (FTC)', f: R`\int_a^bf=F(b)-F(a)`, when: 'تكامل محدد.', ex: R`$\int_0^1(2x^3+e^{2x})=\frac{e^2}{2}$`, note: R`$e^0=1$، و $\ln1=0$.` },
+  { n: 'FTC الجزء الثاني', f: R`\frac{d}{dx}\int_a^{g(x)}f(t)dt=f(g(x))g'(x)`, when: R`$\frac{d}{dx}\int$.`, ex: R`$2x\sin(x^2)$`, note: '' },
+  { n: 'المساحة بـ dx', f: R`\int_a^b(\text{top}-\text{bottom})dx`, when: R`$y=$`, ex: R`$\int_0^2(2x-x^2)=\frac43$`, note: 'التقاطع ← اختبار نقطة ← تكامل.' },
+  { n: 'المساحة بـ dy', f: R`\int_c^d(\text{right}-\text{left})dy`, when: R`$x=g(y)$`, ex: R`$\int_{-1}^1(1-y^2)dy=\frac43$`, note: '' }
+]
+};
+})();
+
+(function(){
+var SUB = { f: R`$$\int f\big(g(x)\big)\,g'(x)\,dx=\int f(u)\,du,\qquad u=g(x),\ du=g'(x)\,dx$$`,
+  why: 'فيه دالة داخل دالة، ومشتقة اللي داخل موجودة (أو تقريباً موجودة) برا. التعويض يحوّل التكامل لتكامل بسيط من الجدول.',
+  know: R`لو اخترنا $u$ = اللي داخل، نلقى $du$ مضروبة في التكامل.`,
+  when: R`تشوف دالة مركبة ومشتقة الداخل معها: $\sqrt x$ و $\frac{1}{\sqrt x}$، $\frac{2}{x}$ و $\frac{1}{x^2}$، $\ln x$ و $\frac1x$.` };
+var LN = { f: R`$$\int\frac{g'(x)}{g(x)}\,dx=\ln|g(x)|+C$$`, why: R`البسط مشتقة المقام بالضبط (أو مضاعف لها)، فالتعويض $u$ = المقام يعطي $\int\frac{du}{u}$.`, know: 'اشتق المقام وقارن مع البسط.', when: 'كسر والبسط مشتقة المقام.' };
+var Z = function (trap, spot) { return { law: R`$u$ = الداخل، $du$ = مشتقته $dx$`, when: 'دالة مركبة ومشتقة الداخل موجودة.', key: R`تحسب $du$ وتعدّل الثابت لو ناقص.`, trap: trap, spot: spot || 'اشتق الجزء الداخلي: هل يظهر برا؟' }; };
+ZMD['1-3'] = {
+P: [
+{ src: 'm25a', from: 'الميد الأول 2025 · السؤال 4', q: R`Use substitution to compute $\displaystyle\int\frac{\cos(\sqrt x)}{2\sqrt x}\,dx$.`, ar: R`داخل الـ cos $\sqrt x$، ومشتقتها $\frac{1}{2\sqrt x}$ موجودة.`, g: [R`$\frac{\cos\sqrt x}{2\sqrt x}$`], r: 'التكامل', law: SUB,
+  s: [
+    { o: R`نختار $u$`, e: R`u=\sqrt x`, x: 'اللي داخل الـ cos.', n: R`نحسب $du$.` },
+    { o: R`نحسب $du$`, e: R`du=\frac{1}{2\sqrt x}\,dx`, x: R`$(\sqrt x)'=\frac{1}{2\sqrt x}$.`, w: 'نبي نشوف إذا موجودة في التكامل.', n: 'نعوض.' },
+    { o: 'نعوض', e: R`\int\cos(\sqrt x)\cdot\frac{dx}{2\sqrt x}=\int\cos u\,du`, x: R`الكسر كله صار $du$.`, n: 'نكامل.' },
+    { o: 'نكامل ونرجع لـ $x$', e: R`\sin u+C=\sin\sqrt x+C` } ],
+  ans: R`\sin\sqrt x+C`, chk: R`$(\sin\sqrt x)'=\cos\sqrt x\cdot\frac{1}{2\sqrt x}$ ✓`, zb: Z(R`لا تنسى ترجع لـ $x$ في الآخر.`),
+  pr: { q: R`Compute $\displaystyle\int\frac{\sin(\sqrt x)}{\sqrt x}\,dx$.`, in: [
+    { k: R`$du$`, opts: ['dx/(2√x)', 'dx/√x', '2√x dx'], v: 0, st: R`حساب $du$`, h: R`$u=\sqrt x$.`, w: R`$du=\frac{dx}{2\sqrt x}$، فـ $\frac{dx}{\sqrt x}=2\,du$.` },
+    { k: 'الجواب', opts: ['−2cos√x + C', '−cos√x + C', '2cos√x + C', '−cos√x/2 + C'], v: 0, st: 'التكامل', h: R`$2\int\sin u\,du$.`, w: R`$-2\cos\sqrt x$.` } ],
+    s: [[R`2\int\sin u\,du=-2\cos\sqrt x+C`, '']], ans: R`$-2\cos\sqrt x+C$` } },
+
+{ src: 'm24a1', from: 'الميد الأول 2024 · السؤال 2 (A)', q: R`Evaluate $\displaystyle\int\frac{3(2x-2)}{3x^2-6x-17}\,dx$.`, ar: 'نشتق المقام ونقارن مع البسط.', g: [R`$\frac{3(2x-2)}{3x^2-6x-17}$`], r: 'التكامل', law: LN,
+  s: [
+    { o: R`$u$ = المقام`, e: R`u=3x^2-6x-17`, n: R`$du$.` },
+    { o: R`$du$`, e: R`du=(6x-6)\,dx=3(2x-2)\,dx`, x: 'نفس البسط بالضبط.', n: 'نعوض.' },
+    { o: 'نعوض ونكامل', e: R`\int\frac{du}{u}=\ln|u|+C=\ln|3x^2-6x-17|+C` } ],
+  ans: R`\ln|3x^2-6x-17|+C`, chk: R`(الحل المنشور حط $\frac13$ زيادة بسبب ترتيب الورقة.)`, zb: Z(R`لا تنسى القيمة المطلقة داخل ln.`, 'البسط = مشتقة المقام.'),
+  pr: { q: R`Evaluate $\displaystyle\int\frac{2x+3}{x^2+3x+5}\,dx$.`, in: [ { k: 'الجواب', opts: ['ln|x² + 3x + 5| + C', '(2x+3)ln|x²+3x+5| + C', '1/(x²+3x+5) + C', '2ln|x²+3x+5| + C'], v: 0, st: 'التعويض', h: R`$(x^2+3x+5)'=2x+3$.`, w: R`$\int\frac{du}{u}$.` } ], s: [[R`u=x^2+3x+5,\ du=(2x+3)dx`, ''], [R`\ln|u|+C`, '']], ans: R`$\ln|x^2+3x+5|+C$` } },
+
+{ src: 'm24a1', from: 'الميد الأول 2024 · السؤال 3 (A)', q: R`Evaluate $\displaystyle\int\frac{\sin(2/x)}{x^2}\,dx$.`, ar: R`داخل الـ sin $\frac2x$، ومشتقتها $-\frac{2}{x^2}$ قريبة من اللي برا.`, g: [R`$\frac{\sin(2/x)}{x^2}$`], r: 'التكامل', law: SUB,
+  s: [
+    { o: R`$u=\frac2x$`, e: R`u=2x^{-1}`, n: R`$du$.` },
+    { o: R`$du$`, e: R`du=-\frac{2}{x^2}dx\ \Rightarrow\ \frac{dx}{x^2}=-\frac12du`, x: 'نعدّل الثابت عشان يطابق.', w: R`عندنا $\frac{dx}{x^2}$ بس، بدون $-2$.`, n: 'نعوض.' },
+    { o: 'نعوض', e: R`\int\sin u\cdot\left(-\frac12\right)du=-\frac12\int\sin u\,du`, n: 'نكامل.' },
+    { o: 'نكامل', e: R`-\frac12(-\cos u)+C=\frac12\cos\left(\frac2x\right)+C`, x: 'سالب في سالب = موجب.' } ],
+  ans: R`\frac12\cos\left(\frac2x\right)+C`, chk: '', zb: Z('الإشارة: سالبين يصيرون موجب.'),
+  pr: { q: R`Evaluate $\displaystyle\int\frac{\cos(3/x)}{x^2}\,dx$.`, in: [ { k: 'الجواب', opts: ['−(1/3)sin(3/x) + C', '(1/3)sin(3/x) + C', '−3sin(3/x) + C', '(1/3)cos(3/x) + C'], v: 0, st: 'تعديل الثابت', h: R`$du=-\frac{3}{x^2}dx$.`, w: R`$-\frac13\int\cos u=-\frac13\sin u$.` } ], s: [[R`-\frac13\sin\frac3x+C`, '']], ans: R`$-\frac13\sin(3/x)+C$` } },
+
+{ src: 'm24a1', from: 'الميد الأول 2024 · السؤال 4 (Bonus)', q: R`Evaluate $\displaystyle\int_2^3\frac{\ln x}{x}\,dx$.`, ar: R`$\ln x$ ومشتقتها $\frac1x$ موجودة. ومحدد: نغير الحدود.`, g: [R`$\frac{\ln x}{x}$`, R`$[2,3]$`], r: 'القيمة', law: SUB,
+  s: [
+    { o: R`$u=\ln x$`, e: R`du=\frac{dx}{x}`, n: 'نغير الحدود.' },
+    { o: 'نغير الحدود', e: R`x=2\Rightarrow u=\ln2,\quad x=3\Rightarrow u=\ln3`, w: R`عشان ما نرجع لـ $x$.`, n: 'نكامل.' },
+    { o: 'نكامل', e: R`\int_{\ln2}^{\ln3}u\,du=\left[\frac{u^2}{2}\right]_{\ln2}^{\ln3}=\frac{(\ln3)^2-(\ln2)^2}{2}` } ],
+  ans: R`\frac{(\ln3)^2-(\ln2)^2}{2}\approx0.363`, chk: '', zb: Z(R`$(\ln3)^2\ne\ln(3^2)$.`),
+  pr: { q: R`Evaluate $\displaystyle\int_1^e\frac{\ln x}{x}\,dx$.`, in: [ { k: 'الحدود الجديدة: الأعلى', v: 1, st: 'تغيير الحدود', h: R`$\ln e$.`, w: '1.' }, { k: 'الجواب', v: 0.5, st: 'التكامل', h: R`$\left[\frac{u^2}{2}\right]_0^1$.`, w: R`$\frac12$.` } ], s: [[R`\int_0^1u\,du=\frac12`, '']], ans: R`$\frac12$` } },
+
+{ src: 'm25a', from: 'الميد الأول 2025 (بطريقة أسرع)', q: R`Evaluate $\displaystyle\int x\sqrt{x^2+1}\,dx$.`, ar: R`مشتقة $x^2+1$ هي $2x$، وعندنا $x$.`, g: [R`$x\sqrt{x^2+1}$`], r: 'التكامل', law: SUB,
+  s: [
+    { o: R`$u=x^2+1$`, e: R`du=2x\,dx\Rightarrow x\,dx=\frac12du`, n: 'نعوض.' },
+    { o: 'نعوض', e: R`\frac12\int u^{1/2}du`, n: 'نكامل.' },
+    { o: 'نكامل', e: R`\frac12\cdot\frac{u^{3/2}}{3/2}=\frac13u^{3/2}=\frac{(x^2+1)^{3/2}}{3}+C` } ],
+  ans: R`\frac{(x^2+1)^{3/2}}{3}+C`, chk: '', zb: Z(R`القسمة على $\frac32$ = الضرب في $\frac23$.`),
+  pr: { q: R`Evaluate $\displaystyle\int x(x^2+4)^5\,dx$.`, in: [ { k: 'الجواب', opts: ['(x²+4)⁶/12 + C', '(x²+4)⁶/6 + C', 'x²(x²+4)⁶/12 + C', '(x²+4)⁶ + C'], v: 0, st: 'التعويض', h: R`$\frac12\int u^5du=\frac{u^6}{12}$.`, w: R`$\frac{(x^2+4)^6}{12}$.` } ], s: [[R`\frac12\cdot\frac{u^6}{6}`, '']], ans: R`$\frac{(x^2+4)^6}{12}+C$` } },
+
+{ src: 'bk', q: R`Evaluate $\displaystyle\int\frac{e^{2x}}{1+e^{2x}}\,dx$.`, ar: 'البسط تقريباً مشتقة المقام.', g: [R`$\frac{e^{2x}}{1+e^{2x}}$`], r: 'التكامل', law: LN,
+  s: [ { o: R`$u=1+e^{2x}$`, e: R`du=2e^{2x}dx\Rightarrow e^{2x}dx=\frac12du`, n: 'نعوض.' }, { o: 'نكامل', e: R`\frac12\int\frac{du}{u}=\frac12\ln(1+e^{2x})+C`, x: R`$1+e^{2x}>0$ دايماً، فما نحتاج قيمة مطلقة.` } ],
+  ans: R`\frac12\ln(1+e^{2x})+C`, chk: '', zb: Z(R`مو $\tan^{-1}$: هذاك لـ $\frac{e^x}{1+e^{2x}}$.`),
+  pr: { q: R`Evaluate $\displaystyle\int\frac{e^{x}}{3+e^{x}}\,dx$.`, in: [ { k: 'الجواب', opts: ['ln(3 + eˣ) + C', '(1/3)ln(3+eˣ) + C', 'tan⁻¹(eˣ) + C', 'eˣ/3 + C'], v: 0, st: 'التعويض', h: R`$du=e^xdx$.`, w: R`$\ln(3+e^x)$.` } ], s: [[R`\int\frac{du}{u}`, '']], ans: R`$\ln(3+e^x)+C$` } },
+
+{ src: 'nt', q: R`Evaluate $\displaystyle\int\frac{\sec^2x}{\tan x}\,dx$.`, ar: R`$(\tan x)'=\sec^2x$.`, g: [R`$\frac{\sec^2x}{\tan x}$`], r: 'التكامل', law: LN,
+  s: [ { o: R`$u=\tan x$`, e: R`du=\sec^2x\,dx`, n: 'نعوض.' }, { o: 'نكامل', e: R`\int\frac{du}{u}=\ln|\tan x|+C` } ],
+  ans: R`\ln|\tan x|+C`, chk: '', zb: Z('ln مع القيمة المطلقة.'),
+  pr: { q: R`Evaluate $\displaystyle\int\frac{\cos x}{\sin x}\,dx$.`, in: [ { k: 'الجواب', opts: ['ln|sin x| + C', 'ln|cos x| + C', '−ln|sin x| + C', 'tan x + C'], v: 0, st: 'التعويض', h: R`$(\sin x)'=\cos x$.`, w: R`$\ln|\sin x|$.` } ], s: [[R`\ln|\sin x|+C`, '']], ans: R`$\ln|\sin x|+C$` } }
+],
+T: [
+  { src: 'm25a', q: R`$\int\frac{\cos(\sqrt x)}{2\sqrt x}dx=$`, o: [R`$\sin\sqrt x+C$`, R`$\cos\sqrt x+C$`, R`$2\sin\sqrt x+C$`, R`$\frac{\sin\sqrt x}{2\sqrt x}+C$`], a: 0, s: [[R`u=\sqrt x,\ du=\frac{dx}{2\sqrt x}`, ''], [R`\int\cos u\,du=\sin u`, '']], w: { 1: R`تكامل cos = sin.`, 2: R`الـ $2$ داخلة في $du$.`, 3: '' } },
+  { src: 'm24a1', q: R`$\int\frac{3(2x-2)}{3x^2-6x-17}dx=$`, o: [R`$\ln|3x^2-6x-17|+C$`, R`$\frac13\ln|3x^2-6x-17|+C$`, R`$3\ln|3x^2-6x-17|+C$`, R`$\frac{1}{3x^2-6x-17}+C$`], a: 0, s: [[R`du=3(2x-2)dx`, '']], w: { 1: 'البسط = $du$ بالضبط.', 2: '', 3: '' } },
+  { src: 'm24a1', q: R`$\int\frac{\sin(2/x)}{x^2}dx=$`, o: [R`$\frac12\cos\frac2x+C$`, R`$-\frac12\cos\frac2x+C$`, R`$-2\cos\frac2x+C$`, R`$\cos\frac2x+C$`], a: 0, s: [[R`-\frac12\int\sin u\,du=\frac12\cos u`, '']], w: { 1: 'سالبين = موجب.', 2: '', 3: '' } },
+  { src: 'm24a1', q: R`$\int_2^3\frac{\ln x}{x}dx=$`, o: [R`$\frac{(\ln3)^2-(\ln2)^2}{2}$`, R`$\ln3-\ln2$`, R`$\frac{(\ln3-\ln2)^2}{2}$`, R`$\frac13-\frac12$`], a: 0, s: [[R`\left[\frac{u^2}{2}\right]_{\ln2}^{\ln3}`, '']], w: { 1: R`هذا $\int\frac1x$.`, 2: 'ما نطرح قبل التربيع.', 3: '' } },
+  { src: 'm25a', q: R`$\int x\sqrt{x^2+1}\,dx=$`, o: [R`$\frac{(x^2+1)^{3/2}}{3}+C$`, R`$(x^2+1)^{3/2}+C$`, R`$\frac{x^2(x^2+1)^{3/2}}{3}+C$`, R`$\frac{\sqrt{x^2+1}}{2}+C$`], a: 0, s: [[R`\frac12\cdot\frac23u^{3/2}`, '']], w: { 1: R`نسيت $\frac12\cdot\frac23$.`, 2: '', 3: '' } }
+],
+S: [
+  { n: 'التعويض u', f: R`\int f(g(x))g'(x)dx=\int f(u)du`, sym: R`$u=g(x)$`, when: 'دالة داخل دالة + مشتقة الداخل.', ex: R`$\int\frac{\cos\sqrt x}{2\sqrt x}=\sin\sqrt x$`, note: 'عدّل الثابت، وارجع لـ $x$.' },
+  { n: 'البسط مشتقة المقام', f: R`\int\frac{g'}{g}=\ln|g|+C`, when: 'كسر.', ex: R`$\int\frac{\sec^2x}{\tan x}=\ln|\tan x|$`, note: '' },
+  { n: 'تعويض مع حدود', f: R`\int_a^bf(g(x))g'(x)dx=\int_{g(a)}^{g(b)}f(u)du`, when: 'تكامل محدد.', ex: R`$\int_2^3\frac{\ln x}{x}$: الحدود $\ln2$ و $\ln3$`, note: 'غيّر الحدود.' }
+]
+};
+})();
+
+(function(){
+var IBP = { f: R`$$\int u\,dv=uv-\int v\,du\qquad \text{LIATE: Log, Inverse trig, Algebraic, Trig, Exponential}$$`,
+  why: 'التكامل حاصل ضرب دالتين من نوعين مختلفين، وما فيه تعويض يشتغل. التجزئة تنقل الاشتقاق للدالة اللي تبسط لما نشتقها.',
+  know: R`ضرب كثيرة حدود في $e^x$ أو sin/cos، أو ln أو $\sin^{-1}$ لحالها.`,
+  when: R`اختار $u$ حسب LIATE (اللي أول في الترتيب)، والباقي $dv$.` };
+var TABU = { f: R`$$\int p(x)\,e^{ax}dx:\ \text{differentiate } p \text{ until }0,\ \text{integrate } e^{ax},\ \text{signs } +,-,+,\dots$$`, why: 'لما كثيرة الحدود درجتها 2 أو أكثر، التجزئة تتكرر. الجدول يختصرها.', know: R`$x^2$ مضروبة في $e^{ax}$ أو sin/cos.`, when: R`$x^n\cdot e^{ax}$ أو $x^n\sin$ أو $x^n\cos$ مع $n\ge2$.` };
+var Z = function (trap) { return { law: R`$\int u\,dv=uv-\int v\,du$`, when: 'ضرب دالتين من نوعين مختلفين.', key: R`اختيار $u$ صح (LIATE).`, trap: trap, spot: R`$x\sin$، $xe^x$، $x^2\ln x$، $\ln x$، $\sin^{-1}x$.` }; };
+ZMD['2-1'] = {
+P: [
+{ src: 'm25a', from: 'الميد الأول 2025 · السؤال 3', q: R`Using integration by parts, evaluate $\displaystyle\int_0^{\pi}x\sin(2x)\,dx$.`, ar: R`$x$ (جبرية) مضروبة في sin. حسب LIATE: $u=x$.`, g: [R`$x\sin2x$`, R`$[0,\pi]$`], r: 'القيمة', law: IBP,
+  s: [
+    { o: R`نختار $u$ و $dv$`, e: R`u=x,\quad dv=\sin2x\,dx`, x: R`A قبل T في LIATE.`, w: R`لأن اشتقاق $x$ يعطي 1 فيبسط.`, n: R`$du$ و $v$.` },
+    { o: R`$du$ و $v$`, e: R`du=dx,\quad v=-\frac{\cos2x}{2}`, n: 'نطبق القانون.' },
+    { o: 'نطبق القانون', e: R`\left[-\frac{x\cos2x}{2}\right]_0^{\pi}+\frac12\int_0^{\pi}\cos2x\,dx`, x: R`$-\int v\,du=+\frac12\int\cos2x$.`, n: 'نحسب الجزء الأول.' },
+    { o: 'الجزء الأول', e: R`-\frac{\pi\cos2\pi}{2}-0=-\frac{\pi}{2}`, x: R`$\cos2\pi=1$.`, n: 'الجزء الثاني.' },
+    { o: 'الجزء الثاني', e: R`\frac12\cdot\left[\frac{\sin2x}{2}\right]_0^\pi=\frac14(\sin2\pi-\sin0)=0`, n: 'نجمع.' },
+    { o: 'النتيجة', e: R`-\frac{\pi}{2}+0=-\frac{\pi}{2}` } ],
+  ans: R`-\frac{\pi}{2}`, chk: 'سالب لأن الدالة سالبة أغلب الفترة الثانية وفيها $x$ أكبر.', zb: Z(R`انتبه للإشارات: $v$ سالبة، و $-\int v\,du$ تصير موجبة.`),
+  pr: { q: R`Evaluate $\displaystyle\int_0^{\pi}x\cos x\,dx$.`, in: [
+    { k: R`$v$`, opts: ['sin x', '−sin x', 'cos x'], v: 0, st: R`حساب $v$`, h: R`$dv=\cos x\,dx$.`, w: R`$v=\sin x$.` },
+    { k: 'الجواب', v: -2, st: 'التعويض', h: R`$[x\sin x+\cos x]_0^\pi$.`, w: R`$(0-1)-(0+1)=-2$.` } ], s: [[R`[x\sin x+\cos x]_0^\pi=-1-1=-2`, '']], ans: '$-2$' } },
+
+{ src: 'm24a1', from: 'الميد الأول 2024 · السؤال 3 (B)', q: R`Evaluate $\displaystyle\int x^2e^{-2x}\,dx$.`, ar: R`$x^2$ تحتاج تجزئتين، فنستخدم الجدول (tabular).`, g: [R`$x^2e^{-2x}$`], r: 'التكامل', law: TABU,
+  s: [
+    { o: R`عمود الاشتقاق ($u$)`, e: R`x^2\ \to\ 2x\ \to\ 2\ \to\ 0`, n: 'عمود التكامل.' },
+    { o: R`عمود التكامل ($dv$)`, e: R`e^{-2x}\to-\frac12e^{-2x}\to\frac14e^{-2x}\to-\frac18e^{-2x}`, x: R`كل مرة نقسم على $-2$.`, n: 'نضرب قطرياً بإشارات متناوبة.' },
+    { o: 'نضرب قطرياً بإشارات $+,-,+$', e: R`x^2\left(-\tfrac12e^{-2x}\right)-2x\left(\tfrac14e^{-2x}\right)+2\left(-\tfrac18e^{-2x}\right)`, n: 'نرتب.' },
+    { o: 'نرتب', e: R`-\left(\frac{x^2}{2}+\frac{x}{2}+\frac14\right)e^{-2x}+C` } ],
+  ans: R`-\left(\frac{x^2}{2}+\frac{x}{2}+\frac14\right)e^{-2x}+C`, chk: R`اشتق: يرجع $x^2e^{-2x}$ ✓`, zb: Z('الإشارات تتناوب، وكل خطوة تكامل تقسم على $-2$.'),
+  pr: { q: R`Evaluate $\displaystyle\int x\,e^{3x}\,dx$.`, in: [ { k: 'الجواب', opts: ['(x/3 − 1/9)e³ˣ + C', '(x/3 + 1/9)e³ˣ + C', 'x e³ˣ/3 + C', '(3x − 9)e³ˣ + C'], v: 0, st: 'التجزئة', h: R`$u=x$، $v=\frac{e^{3x}}{3}$.`, w: R`$\frac{x}{3}e^{3x}-\frac13\int e^{3x}=\frac x3e^{3x}-\frac19e^{3x}$.` } ], s: [[R`\frac{x}{3}e^{3x}-\frac{1}{9}e^{3x}+C`, '']], ans: R`$\left(\frac x3-\frac19\right)e^{3x}+C$` } },
+
+{ src: 'm24a1', from: 'الميد الأول 2024 · السؤال 4', q: R`Evaluate $\displaystyle\int\sin^{-1}x\,dx$.`, ar: R`دالة وحدة بس ما لها تكامل في الجدول. نخليها $u$ و $dv=dx$.`, g: [R`$\sin^{-1}x$`], r: 'التكامل', law: IBP,
+  s: [
+    { o: 'نختار', e: R`u=\sin^{-1}x,\quad dv=dx`, n: R`$du$ و $v$.` },
+    { o: R`$du$ و $v$`, e: R`du=\frac{dx}{\sqrt{1-x^2}},\quad v=x`, n: 'القانون.' },
+    { o: 'القانون', e: R`x\sin^{-1}x-\int\frac{x}{\sqrt{1-x^2}}dx`, n: 'التكامل الباقي بالتعويض.' },
+    { o: R`تعويض $w=1-x^2$`, e: R`\int\frac{x\,dx}{\sqrt{1-x^2}}=-\frac12\int w^{-1/2}dw=-\sqrt{1-x^2}`, n: 'نجمع.' },
+    { o: 'النتيجة', e: R`x\sin^{-1}x+\sqrt{1-x^2}+C`, x: 'ناقص في ناقص = موجب.' } ],
+  ans: R`x\sin^{-1}x+\sqrt{1-x^2}+C`, chk: '', zb: Z(R`الإشارة الأخيرة موجبة.`),
+  pr: { q: R`Evaluate $\displaystyle\int\tan^{-1}x\,dx$.`, in: [ { k: 'الجواب', opts: ['x tan⁻¹x − ½ln(1+x²) + C', 'x tan⁻¹x + ½ln(1+x²) + C', '1/(1+x²) + C', 'x tan⁻¹x − ln(1+x²) + C'], v: 0, st: 'التجزئة ثم التعويض', h: R`$\int\frac{x}{1+x^2}=\frac12\ln(1+x^2)$.`, w: R`$x\tan^{-1}x-\frac12\ln(1+x^2)$.` } ], s: [[R`x\tan^{-1}x-\int\frac{x}{1+x^2}dx`, ''], [R`x\tan^{-1}x-\tfrac12\ln(1+x^2)+C`, '']], ans: R`$x\tan^{-1}x-\frac12\ln(1+x^2)+C$` } },
+
+{ src: 'f24a', from: 'فاينل 2024 (الفصل الأول) · السؤال 1 (d)', q: R`Evaluate $\displaystyle\int_1^2x^2\ln x\,dx$.`, ar: R`ln قبل الجبرية في LIATE، فـ $u=\ln x$.`, g: [R`$x^2\ln x$`, R`$[1,2]$`], r: 'القيمة', law: IBP,
+  s: [
+    { o: 'نختار', e: R`u=\ln x,\ dv=x^2dx\ \Rightarrow\ du=\frac{dx}{x},\ v=\frac{x^3}{3}`, w: 'ما نعرف نكامل ln بسهولة، فنشتقها.', n: 'القانون.' },
+    { o: 'القانون', e: R`\left[\frac{x^3}{3}\ln x\right]_1^2-\int_1^2\frac{x^3}{3}\cdot\frac1x\,dx`, n: 'نبسط التكامل.' },
+    { o: 'التكامل الباقي', e: R`\int_1^2\frac{x^2}{3}dx=\left[\frac{x^3}{9}\right]_1^2=\frac{8-1}{9}=\frac79`, n: 'الجزء الأول.' },
+    { o: 'الجزء الأول', e: R`\frac83\ln2-\frac13\ln1=\frac83\ln2`, n: 'نطرح.' },
+    { o: 'النتيجة', e: R`\frac83\ln2-\frac79\approx1.071` } ],
+  ans: R`\frac83\ln2-\frac79`, chk: '', zb: Z(R`$\ln1=0$.`),
+  pr: { q: R`Evaluate $\displaystyle\int_1^ex\ln x\,dx$.`, in: [ { k: 'الجواب', v: (Math.E * Math.E + 1) / 4, st: 'التجزئة', h: R`$\left[\frac{x^2}{2}\ln x-\frac{x^2}{4}\right]_1^e$.`, w: R`$\frac{e^2}{2}-\frac{e^2}{4}+\frac14=\frac{e^2+1}{4}$.`, ph: '(e^2+1)/4' } ], s: [[R`\frac{e^2}{4}+\frac14`, '']], ans: R`$\frac{e^2+1}{4}$` } },
+
+{ src: 'f24b', from: 'فاينل 2024 (الفصل الثاني) · السؤال 1 (3)', q: R`Find the area between $y=0$ and $y=xe^{-2x}$ for $0\le x\le1$.`, ar: R`المساحة = تكامل الدالة (موجبة على الفترة)، وتحتاج تجزئة.`, g: [R`$xe^{-2x}$`, R`$[0,1]$`], r: 'المساحة', law: IBP,
+  s: [
+    { o: 'المساحة', e: R`A=\int_0^1xe^{-2x}dx`, x: R`$xe^{-2x}\ge0$ فما نحتاج قيمة مطلقة.`, n: 'التجزئة.' },
+    { o: 'نختار', e: R`u=x,\ dv=e^{-2x}dx\Rightarrow v=-\tfrac12e^{-2x}`, n: 'القانون.' },
+    { o: 'القانون', e: R`\left[-\frac{x}{2}e^{-2x}\right]_0^1+\frac12\int_0^1e^{-2x}dx=\left[-\frac x2e^{-2x}-\frac14e^{-2x}\right]_0^1`, n: 'نعوض.' },
+    { o: 'نعوض', e: R`\left(-\frac{1}{2e^2}-\frac{1}{4e^2}\right)-\left(0-\frac14\right)=\frac14-\frac{3}{4e^2}` } ],
+  ans: R`\frac14-\frac{3}{4e^2}\approx0.148`, chk: '', zb: Z(R`عند 0: $-\frac14e^0=-\frac14$، وطرحها يعطي $+\frac14$.`),
+  pr: { q: R`Find $\displaystyle\int_0^1xe^{-x}\,dx$.`, in: [ { k: 'الجواب', v: 1 - 2 / Math.E, st: 'التجزئة والتعويض', h: R`$[-xe^{-x}-e^{-x}]_0^1$.`, w: R`$-\frac2e+1$.`, ph: '1-2/e' } ], s: [[R`\left(-\tfrac1e-\tfrac1e\right)-(-1)=1-\tfrac2e`, '']], ans: R`$1-\frac2e$` } },
+
+{ src: 'pr', from: 'نموذج تدريبي 1 · (a)', q: R`Evaluate $\displaystyle\int x^2\cos x\,dx$.`, ar: R`$x^2$ مع cos: جدول.`, g: [R`$x^2\cos x$`], r: 'التكامل', law: TABU,
+  s: [
+    { o: 'الجدول', e: R`\begin{array}{c|c}u&dv\\ \hline x^2&\cos x\\2x&\sin x\\2&-\cos x\\0&-\sin x\end{array}`, n: 'نضرب قطرياً.' },
+    { o: 'نضرب قطرياً بإشارات $+,-,+$', e: R`x^2\sin x-2x(-\cos x)+2(-\sin x)`, n: 'نرتب.' },
+    { o: 'نرتب', e: R`x^2\sin x+2x\cos x-2\sin x+C` } ],
+  ans: R`x^2\sin x+2x\cos x-2\sin x+C`, chk: '', zb: Z('الإشارات تتناوب، وتكامل cos ثم sin يقلب الإشارات.'),
+  pr: { q: R`Evaluate $\displaystyle\int x^2\sin x\,dx$.`, in: [ { k: 'الجواب', opts: ['−x²cos x + 2x sin x + 2cos x + C', 'x²cos x − 2x sin x − 2cos x + C', '−x²cos x − 2x sin x + 2cos x + C', 'x³sin x/3 + C'], v: 0, st: 'الجدول', h: R`عمود التكامل: $-\cos x,\ -\sin x,\ \cos x$.`, w: R`$-x^2\cos x+2x\sin x+2\cos x$.` } ], s: [[R`x^2(-\cos x)-2x(-\sin x)+2\cos x`, '']], ans: R`$-x^2\cos x+2x\sin x+2\cos x+C$` } },
+
+{ src: 'bk', q: R`Show that $\displaystyle\int\ln x\,dx=x\ln x-x+C$.`, ar: R`نفس فكرة $\sin^{-1}$: $u=\ln x$ و $dv=dx$.`, g: [R`$\ln x$`], r: 'التكامل', law: IBP,
+  s: [ { o: 'نختار', e: R`u=\ln x,\ dv=dx\Rightarrow du=\frac{dx}{x},\ v=x`, n: 'القانون.' }, { o: 'القانون', e: R`x\ln x-\int x\cdot\frac1x\,dx=x\ln x-\int1\,dx=x\ln x-x+C` } ],
+  ans: R`x\ln x-x+C`, chk: R`$(x\ln x-x)'=\ln x+1-1=\ln x$ ✓`, zb: Z('احفظها: تطلع كثير.'),
+  pr: { q: R`Evaluate $\displaystyle\int_1^e\ln x\,dx$.`, in: [ { k: 'الجواب', v: 1, st: 'التعويض', h: R`$[x\ln x-x]_1^e$.`, w: R`$(e-e)-(0-1)=1$.` } ], s: [[R`(e-e)-(0-1)=1`, '']], ans: '$1$' } }
+],
+T: [
+  { src: 'm25a', q: R`$\int_0^\pi x\sin(2x)\,dx=$`, o: [R`$-\frac\pi2$`, R`$\frac\pi2$`, '$0$', R`$-\pi$`], a: 0, s: [[R`\left[-\tfrac{x\cos2x}{2}\right]_0^\pi+\tfrac12\int\cos2x`, ''], [R`-\tfrac\pi2+0`, '']], w: { 1: R`$v=-\frac{\cos2x}{2}$ سالبة.`, 2: '', 3: 'نسيت تقسم على 2.' } },
+  { src: 'm24a1', q: R`$\int x^2e^{-2x}dx=$`, o: [R`$-\left(\frac{x^2}{2}+\frac x2+\frac14\right)e^{-2x}+C$`, R`$\left(\frac{x^2}{2}+\frac x2+\frac14\right)e^{-2x}+C$`, R`$-\frac{x^2e^{-2x}}{2}+C$`, R`$-\left(\frac{x^2}{2}-\frac x2+\frac14\right)e^{-2x}+C$`], a: 0, s: [[R`\text{tabular}`, '']], w: { 1: 'الإشارة الكلية سالبة.', 2: 'جزء واحد بس.', 3: 'كل الحدود نفس الإشارة.' } },
+  { src: 'm24a1', q: R`$\int\sin^{-1}x\,dx=$`, o: [R`$x\sin^{-1}x+\sqrt{1-x^2}+C$`, R`$x\sin^{-1}x-\sqrt{1-x^2}+C$`, R`$\frac{1}{\sqrt{1-x^2}}+C$`, R`$\frac{x^2\sin^{-1}x}{2}+C$`], a: 0, s: [[R`x\sin^{-1}x-\int\frac{x}{\sqrt{1-x^2}}`, '']], w: { 1: 'سالب في سالب.', 2: 'هذي مشتقة.', 3: '' } },
+  { src: 'f24a', q: R`$\int_1^2x^2\ln x\,dx=$`, o: [R`$\frac83\ln2-\frac79$`, R`$\frac83\ln2$`, R`$8\ln2-\frac73$`, R`$\frac83\ln2+\frac79$`], a: 0, s: [[R`\left[\tfrac{x^3}{3}\ln x\right]_1^2-\left[\tfrac{x^3}{9}\right]_1^2`, '']], w: { 1: R`نسيت $-\int v\,du$.`, 2: '', 3: 'الإشارة سالبة.' } },
+  { src: 'f24b', q: R`$\int_0^1x\ln x\,dx=$`, o: [R`$-\frac14$`, R`$\frac14$`, '$0$', R`$-\frac12$`], a: 0, s: [[R`\left[\tfrac{x^2}{2}\ln x-\tfrac{x^2}{4}\right]_0^1`, R`عند 0: $x^2\ln x\to0$.`]], w: { 1: R`$\ln x<0$ على $(0,1)$.`, 2: '', 3: '' } }
+],
+S: [
+  { n: 'التكامل بالتجزئة', f: R`\int u\,dv=uv-\int v\,du`, sym: 'LIATE لاختيار $u$', when: 'ضرب نوعين مختلفين.', ex: R`$\int_0^\pi x\sin2x=-\frac\pi2$`, note: '' },
+  { n: 'الطريقة الجدولية', f: R`p(x)\cdot e^{ax}:\ \text{diagonals with } +,-,+`, when: R`$x^n$ مع $e$ أو sin/cos.`, ex: R`$\int x^2e^{-2x}$`, note: 'الإشارات تتناوب.' },
+  { n: 'ln و الدوال العكسية', f: R`\int\ln x=x\ln x-x,\quad \int\sin^{-1}x=x\sin^{-1}x+\sqrt{1-x^2}`, when: R`$dv=dx$.`, ex: '', note: '' }
+]
+};
+})();
+
+(function(){
+var ODD = { f: R`$$\sin^mx\cos^nx:\ \ n\ \text{odd}\Rightarrow u=\sin x\ \ (\text{keep one }\cos x);\quad m\ \text{odd}\Rightarrow u=\cos x;\quad \cos^2=1-\sin^2$$`,
+  why: R`لما فيه أس فردي، نحجز نسخة وحدة للـ $du$، والباقي زوجي نحوله بـ $\sin^2+\cos^2=1$.`,
+  know: R`أس واحد على الأقل فردي.`, when: R`$\sin^m\cos^n$ مع أس فردي: اختار $u$ = الثانية.` };
+var EVEN = { f: R`$$\sin^2x=\frac{1-\cos2x}{2},\qquad \cos^2x=\frac{1+\cos2x}{2},\qquad \sin x\cos x=\frac{\sin2x}{2}$$`,
+  why: 'لما الأسين زوجيين ما يشتغل التعويض، فننزل الأس بقوانين نصف الزاوية.', know: R`الأسين زوجيين (مثل $\sin^2\cos^2$).`, when: 'كل الأسس زوجية.' };
+var SEC = { f: R`$$\tan^mx\sec^nx:\ \ m\ \text{odd}\Rightarrow u=\sec x,\ du=\sec x\tan x\,dx;\quad n\ \text{even}\Rightarrow u=\tan x,\ du=\sec^2x\,dx$$`,
+  why: R`نفس الفكرة: نحجز $du$ ونحول الباقي بـ $\tan^2=\sec^2-1$.`, know: R`tan و sec مع بعض.`, when: R`tan فردي ← $u=\sec x$.` };
+var Z = function (trap, law) { return { law: law || 'الأس الفردي: احجز وحدة، حوّل الباقي، عوّض', when: R`$\sin^m\cos^n$ أو $\tan^m\sec^n$.`, key: R`اختيار $u$ حسب الأس الفردي.`, trap: trap, spot: 'قوى للدوال المثلثية.' }; };
+ZMD['2-2'] = {
+P: [
+{ src: 'm24b1', from: 'الميد الثاني 2024 (الفصل الأول) · السؤال 1 (1)', q: R`Integrate $\displaystyle\int\cos^3x\sin^4x\,dx$.`, ar: R`أس الـ cos فردي (3).`, g: [R`$\cos^3x\sin^4x$`], r: 'التكامل', law: ODD,
+  s: [
+    { o: R`نحجز $\cos x$ وحدة`, e: R`\cos^3x\sin^4x=\cos^2x\sin^4x\cdot\cos x`, n: R`نحول $\cos^2$.` },
+    { o: R`$\cos^2x=1-\sin^2x$`, e: R`(1-\sin^2x)\sin^4x\cos x`, n: 'نعوض.' },
+    { o: R`$u=\sin x,\ du=\cos x\,dx$`, e: R`\int(1-u^2)u^4du=\int(u^4-u^6)du`, n: 'نكامل.' },
+    { o: 'نكامل ونرجع', e: R`\frac{u^5}{5}-\frac{u^7}{7}+C=\frac{\sin^5x}{5}-\frac{\sin^7x}{7}+C` } ],
+  ans: R`\frac{\sin^5x}{5}-\frac{\sin^7x}{7}+C`, chk: '', zb: Z(R`نحجز من الفردي، مو من الزوجي.`),
+  pr: { q: R`Integrate $\displaystyle\int\cos^3x\sin^2x\,dx$.`, in: [ { k: 'الجواب', opts: ['sin³x/3 − sin⁵x/5 + C', 'sin³x/3 + sin⁵x/5 + C', 'cos⁴x sin³x/12 + C', '−cos⁴x/4 + C'], v: 0, st: 'التعويض', h: R`$\int(1-u^2)u^2du$.`, w: R`$\frac{u^3}{3}-\frac{u^5}{5}$.` } ], s: [[R`\int(u^2-u^4)du`, '']], ans: R`$\frac{\sin^3x}{3}-\frac{\sin^5x}{5}+C$` } },
+
+{ src: 'm25a', from: 'الميد الأول 2025 · السؤال 5 (1)', q: R`Evaluate $\displaystyle\int_0^{\pi/2}2\cos^3x\sin^2x\,dx$.`, ar: 'نفس الطريقة ومعها حدود.', g: [R`$2\cos^3x\sin^2x$`, R`$[0,\frac\pi2]$`], r: 'القيمة', law: ODD,
+  s: [
+    { o: R`$u=\sin x$`, e: R`2\int(1-\sin^2x)\sin^2x\cos x\,dx=2\int(1-u^2)u^2du`, n: 'الحدود.' },
+    { o: 'الحدود الجديدة', e: R`x=0\Rightarrow u=0,\quad x=\tfrac\pi2\Rightarrow u=1`, n: 'نكامل.' },
+    { o: 'نكامل', e: R`2\left[\frac{u^3}{3}-\frac{u^5}{5}\right]_0^1=2\left(\frac13-\frac15\right)=\frac{4}{15}` } ],
+  ans: R`\frac{4}{15}`, chk: '', zb: Z(R`لا تنسى الـ 2 برا.`),
+  pr: { q: R`Evaluate $\displaystyle\int_0^{\pi/2}\cos^3x\,dx$.`, in: [ { k: 'الجواب', v: 2/3, st: 'التعويض', h: R`$\int_0^1(1-u^2)du$.`, w: R`$1-\frac13=\frac23$.` } ], s: [[R`\int_0^1(1-u^2)du=\frac23`, '']], ans: R`$\frac23$` } },
+
+{ src: 'm24bs', from: 'الميد الثاني 2024 (الصيفي) · A، وفاينل 2024', q: R`Evaluate $\displaystyle\int\cos^2x\sin^2x\,dx$.`, ar: 'الأسين زوجيين: قوانين نصف الزاوية.', g: [R`$\cos^2x\sin^2x$`], r: 'التكامل', law: EVEN,
+  s: [
+    { o: 'نجمعهم', e: R`\sin^2x\cos^2x=(\sin x\cos x)^2=\left(\frac{\sin2x}{2}\right)^2=\frac{\sin^22x}{4}`, n: 'نصف زاوية مرة ثانية.' },
+    { o: R`$\sin^22x=\frac{1-\cos4x}{2}$`, e: R`\frac14\cdot\frac{1-\cos4x}{2}=\frac{1-\cos4x}{8}`, n: 'نكامل.' },
+    { o: 'نكامل', e: R`\int\frac{1-\cos4x}{8}dx=\frac x8-\frac{\sin4x}{32}+C`, x: R`$\int\cos4x=\frac{\sin4x}{4}$، و $\frac18\cdot\frac14=\frac1{32}$.` } ],
+  ans: R`\frac x8-\frac{\sin4x}{32}+C`, chk: '', zb: Z(R`$\sin^2(2x)$ تصير $\cos4x$ مو $\cos2x$.`, 'الأسس زوجية: نصف الزاوية'),
+  pr: { q: R`Evaluate $\displaystyle\int\sin^2x\,dx$.`, in: [ { k: 'الجواب', opts: ['x/2 − sin(2x)/4 + C', 'x/2 + sin(2x)/4 + C', 'sin³x/3 + C', '−cos²x + C'], v: 0, st: 'نصف الزاوية', h: R`$\frac{1-\cos2x}{2}$.`, w: R`$\frac x2-\frac{\sin2x}{4}$.` } ], s: [[R`\int\frac{1-\cos2x}{2}`, '']], ans: R`$\frac x2-\frac{\sin2x}{4}+C$` } },
+
+{ src: 'm24bs', from: 'الميد الثاني 2024 (الصيفي) · B', q: R`Evaluate $\displaystyle\int\tan x\sec^3x\,dx$.`, ar: R`tan أسه فردي (1)، فـ $u=\sec x$.`, g: [R`$\tan x\sec^3x$`], r: 'التكامل', law: SEC,
+  s: [
+    { o: R`نحجز $\sec x\tan x$`, e: R`\tan x\sec^3x=\sec^2x\cdot(\sec x\tan x)`, n: 'نعوض.' },
+    { o: R`$u=\sec x,\ du=\sec x\tan x\,dx$`, e: R`\int u^2du=\frac{u^3}{3}+C`, n: 'نرجع.' },
+    { o: 'نرجع', e: R`\frac{\sec^3x}{3}+C` } ],
+  ans: R`\frac{\sec^3x}{3}+C`, chk: '', zb: Z(R`$du=\sec x\tan x\,dx$ مو $\sec^2x$.`),
+  pr: { q: R`Evaluate $\displaystyle\int\tan x\sec^5x\,dx$.`, in: [ { k: 'الجواب', opts: ['sec⁵x/5 + C', 'sec⁶x/6 + C', 'tan²x/2 + C', 'sec⁴x/4 + C'], v: 0, st: 'التعويض', h: R`$\int u^4du$.`, w: R`$\frac{\sec^5x}{5}$.` } ], s: [[R`\int u^4du=\frac{u^5}{5}`, '']], ans: R`$\frac{\sec^5x}{5}+C$` } },
+
+{ src: 'f24c', from: 'فاينل 2024 (الفصل الثالث) · السؤال 2 (1)', q: R`Evaluate $\displaystyle\int\tan x\sec^4x\,dx$.`, ar: 'نفس الطريقة.', g: [R`$\tan x\sec^4x$`], r: 'التكامل', law: SEC,
+  s: [ { o: 'نحجز', e: R`\sec^3x\cdot(\sec x\tan x)`, n: 'نعوض.' }, { o: R`$u=\sec x$`, e: R`\int u^3du=\frac{\sec^4x}{4}+C`, x: R`(بـ $u=\tan x$ يطلع $\frac{\tan^2x}{2}+\frac{\tan^4x}{4}$، ويختلف بثابت بس.)` } ],
+  ans: R`\frac{\sec^4x}{4}+C`, chk: '', zb: Z('الجوابين صح، يختلفون بثابت.'),
+  pr: { q: R`Evaluate $\displaystyle\int\tan^3x\sec x\,dx$.`, in: [ { k: 'الجواب', opts: ['sec³x/3 − sec x + C', 'tan⁴x/4 + C', 'sec³x/3 + C', 'sec x − sec³x/3 + C'], v: 0, st: R`تحويل $\tan^2$`, h: R`$\tan^2=\sec^2-1$ ثم $u=\sec x$.`, w: R`$\int(u^2-1)du$.` } ], s: [[R`\int(u^2-1)du=\frac{u^3}{3}-u`, '']], ans: R`$\frac{\sec^3x}{3}-\sec x+C$` } },
+
+{ src: 'pr', from: 'نموذج تدريبي 1 · (b)', q: R`Evaluate $\displaystyle\int\sin^3x\cos^2x\,dx$.`, ar: R`sin فردي، فـ $u=\cos x$.`, g: [R`$\sin^3x\cos^2x$`], r: 'التكامل', law: ODD,
+  s: [
+    { o: R`نحجز $\sin x$`, e: R`\sin^2x\cos^2x\sin x=(1-\cos^2x)\cos^2x\sin x`, n: 'نعوض.' },
+    { o: R`$u=\cos x,\ du=-\sin x\,dx$`, e: R`-\int(1-u^2)u^2du=-\frac{u^3}{3}+\frac{u^5}{5}`, x: 'السالب من $du$.', n: 'نرجع.' },
+    { o: 'نرجع', e: R`-\frac{\cos^3x}{3}+\frac{\cos^5x}{5}+C` } ],
+  ans: R`-\frac{\cos^3x}{3}+\frac{\cos^5x}{5}+C`, chk: '', zb: Z(R`$du=-\sin x\,dx$: لا تنسى السالب.`),
+  pr: { q: R`Evaluate $\displaystyle\int\sin^3x\cos^4x\,dx$.`, in: [ { k: 'الجواب', opts: ['−cos⁵x/5 + cos⁷x/7 + C', 'cos⁵x/5 − cos⁷x/7 + C', 'sin⁴x/4 + C', '−cos⁵x/5 − cos⁷x/7 + C'], v: 0, st: 'التعويض والإشارة', h: R`$-\int(1-u^2)u^4du$.`, w: R`$-\frac{u^5}{5}+\frac{u^7}{7}$.` } ], s: [[R`-\int(u^4-u^6)du`, '']], ans: R`$-\frac{\cos^5x}{5}+\frac{\cos^7x}{7}+C$` } },
+
+{ src: 'bk', q: R`Evaluate $\displaystyle\int\sin^3x\,dx$.`, ar: R`sin فردي لحاله.`, g: [R`$\sin^3x$`], r: 'التكامل', law: ODD,
+  s: [ { o: 'نحجز', e: R`(1-\cos^2x)\sin x`, n: 'نعوض.' }, { o: R`$u=\cos x$`, e: R`-\int(1-u^2)du=-u+\frac{u^3}{3}=-\cos x+\frac{\cos^3x}{3}+C` } ],
+  ans: R`-\cos x+\frac{\cos^3x}{3}+C`, chk: '', zb: Z('السالب يطلع من $du$.'),
+  pr: { q: R`Evaluate $\displaystyle\int\cos^3x\,dx$.`, in: [ { k: 'الجواب', opts: ['sin x − sin³x/3 + C', 'cos⁴x/4 + C', '−sin x + sin³x/3 + C', 'sin³x/3 + C'], v: 0, st: 'التعويض', h: R`$u=\sin x$: $\int(1-u^2)du$.`, w: R`$u-\frac{u^3}{3}$.` } ], s: [[R`\sin x-\frac{\sin^3x}{3}+C`, '']], ans: R`$\sin x-\frac{\sin^3x}{3}+C$` } }
+],
+T: [
+  { src: 'm25a', q: R`$\int_0^{\pi/2}2\cos^3x\sin^2x\,dx=$`, o: [R`$\frac4{15}$`, R`$\frac2{15}$`, R`$\frac8{15}$`, R`$\frac1{15}$`], a: 0, s: [[R`2\left(\tfrac13-\tfrac15\right)`, '']], w: { 1: 'نسيت الـ 2.', 2: '', 3: '' } },
+  { src: 'm24b1', q: R`$\int\cos^3x\sin^4x\,dx=$`, o: [R`$\frac{\sin^5x}{5}-\frac{\sin^7x}{7}+C$`, R`$\frac{\sin^5x}{5}+\frac{\sin^7x}{7}+C$`, R`$\frac{\cos^4x}{4}\cdot\frac{\sin^5x}{5}+C$`, R`$-\frac{\cos^5x}{5}+C$`], a: 0, s: [[R`\int(u^4-u^6)du`, '']], w: { 1: R`$1-u^2$ تعطي سالب.`, 2: 'ما نكامل كل واحد لحاله.', 3: '' } },
+  { src: 'm24bs', q: R`$\int\cos^2x\sin^2x\,dx=$`, o: [R`$\frac x8-\frac{\sin4x}{32}+C$`, R`$\frac x8+\frac{\sin4x}{32}+C$`, R`$\frac{\sin^3x\cos^3x}{9}+C$`, R`$\frac x4-\frac{\sin2x}{8}+C$`], a: 0, s: [[R`\frac{1-\cos4x}{8}`, '']], w: { 1: '', 2: '', 3: R`الزاوية $4x$ مو $2x$.` } },
+  { src: 'm24bs', q: R`$\int\tan x\sec^3x\,dx=$`, o: [R`$\frac{\sec^3x}{3}+C$`, R`$\frac{\tan^2x}{2}+C$`, R`$\frac{\sec^4x}{4}+C$`, R`$\sec^2x\tan x+C$`], a: 0, s: [[R`\int u^2du`, '']], w: { 2: R`$du$ أخذ وحدة من الـ sec.` } },
+  { src: 'f24c', q: R`$\int\tan x\sec^4x\,dx=$`, o: [R`$\frac{\sec^4x}{4}+C$`, R`$\frac{\tan^4x}{4}+C$`, R`$\frac{\sec^5x}{5}+C$`, R`$\frac{\sec^3x}{3}+C$`], a: 0, s: [[R`\int u^3du`, '']], w: {} }
+],
+S: [
+  { n: R`$\sin^m\cos^n$ مع أس فردي`, f: R`n\ \text{odd}:\ u=\sin x;\quad m\ \text{odd}:\ u=\cos x`, when: 'أس فردي.', ex: R`$\int\cos^3\sin^4=\frac{\sin^5}{5}-\frac{\sin^7}{7}$`, note: R`$\cos^2=1-\sin^2$.` },
+  { n: 'الأسس الزوجية', f: R`\sin^2=\tfrac{1-\cos2x}{2},\ \cos^2=\tfrac{1+\cos2x}{2}`, when: 'كل الأسس زوجية.', ex: R`$\int\sin^2\cos^2=\frac x8-\frac{\sin4x}{32}$`, note: '' },
+  { n: R`$\tan^m\sec^n$`, f: R`m\ \text{odd}:\ u=\sec x;\quad n\ \text{even}:\ u=\tan x`, when: '', ex: R`$\int\tan\sec^3=\frac{\sec^3}{3}$`, note: R`$\tan^2=\sec^2-1$.` }
+]
+};
+})();
+
+(function(){
+var TS = { f: R`$$\sqrt{a^2-x^2}:\ x=a\sin\theta\qquad \sqrt{a^2+x^2}:\ x=a\tan\theta\qquad \sqrt{x^2-a^2}:\ x=a\sec\theta$$`,
+  why: R`الجذر ما يختفي بالتعويض العادي. التعويض المثلثي يحوّل اللي تحت الجذر لمربع كامل: $1-\sin^2=\cos^2$، $1+\tan^2=\sec^2$، $\sec^2-1=\tan^2$.`,
+  know: R`فيه $\sqrt{a^2\pm x^2}$ أو $\sqrt{x^2-a^2}$، وما فيه $x$ برا يساعد في تعويض عادي.`,
+  when: 'شكل الجذر يحدد التعويض. وفي الآخر ارسم مثلث عشان ترجع لـ $x$.' };
+var TRI = function (rel, sides) { return { o: 'نرجع لـ $x$ بالمثلث', e: rel, x: sides, w: R`الجواب لازم يكون بدلالة $x$ مو $\theta$.` }; };
+var Z = function (trap) { return { law: R`$a^2-x^2\to\sin$، $a^2+x^2\to\tan$، $x^2-a^2\to\sec$`, when: R`جذر من الأشكال الثلاثة.`, key: 'التعويض الصح ثم المثلث للرجوع لـ $x$.', trap: trap, spot: R`$\sqrt{\text{رقم}\pm x^2}$.` }; };
+ZMD['2-3'] = {
+P: [
+{ src: 'm24b1', from: 'الميد الثاني 2024 (الفصل الأول) · السؤال 1 (2)', q: R`Integrate $\displaystyle\int\frac{x^2}{\sqrt{16-x^2}}\,dx$.`, ar: R`$\sqrt{16-x^2}$ شكل $a^2-x^2$ مع $a=4$.`, g: [R`$\frac{x^2}{\sqrt{16-x^2}}$`], r: 'التكامل', law: TS,
+  s: [
+    { o: 'التعويض', e: R`x=4\sin\theta,\ dx=4\cos\theta\,d\theta,\ \sqrt{16-x^2}=4\cos\theta`, x: R`$16-16\sin^2\theta=16\cos^2\theta$.`, n: 'نعوض.' },
+    { o: 'نعوض ونختصر', e: R`\int\frac{16\sin^2\theta}{4\cos\theta}\cdot4\cos\theta\,d\theta=16\int\sin^2\theta\,d\theta`, n: 'نصف الزاوية.' },
+    { o: 'نصف الزاوية', e: R`16\int\frac{1-\cos2\theta}{2}d\theta=8\theta-4\sin2\theta=8\theta-8\sin\theta\cos\theta`, x: R`$\sin2\theta=2\sin\theta\cos\theta$.`, n: 'نرجع لـ $x$.' },
+    { o: 'المثلث', e: R`\sin\theta=\frac x4,\ \cos\theta=\frac{\sqrt{16-x^2}}{4},\ \theta=\sin^{-1}\frac x4`, n: 'نعوض.' },
+    { o: 'الجواب', e: R`8\sin^{-1}\frac x4-8\cdot\frac x4\cdot\frac{\sqrt{16-x^2}}{4}=8\sin^{-1}\frac x4-\frac x2\sqrt{16-x^2}+C` } ],
+  ans: R`8\sin^{-1}\frac x4-\frac x2\sqrt{16-x^2}+C`, chk: '', zb: Z(R`$8\cdot\frac{1}{16}=\frac12$.`),
+  pr: { q: R`Integrate $\displaystyle\int\frac{x^2}{\sqrt{9-x^2}}\,dx$.`, in: [ { k: 'التعويض', opts: ['x = 3 sin θ', 'x = 3 tan θ', 'x = 3 sec θ', 'x = 9 sin θ'], v: 0, st: 'اختيار التعويض', h: R`$a^2-x^2$.`, w: R`$x=3\sin\theta$.` }, { k: 'الجواب', opts: ['(9/2)sin⁻¹(x/3) − (x/2)√(9−x²) + C', '9sin⁻¹(x/3) − x√(9−x²) + C', '(9/2)sin⁻¹(x/3) + C', '−√(9−x²) + C'], v: 0, st: 'الرجوع لـ x', h: R`$9\int\sin^2\theta=\frac92\theta-\frac92\sin\theta\cos\theta$.`, w: '' } ], s: [[R`\frac92\theta-\frac92\sin\theta\cos\theta`, '']], ans: R`$\frac92\sin^{-1}\frac x3-\frac x2\sqrt{9-x^2}+C$` } },
+
+{ src: 'm24b3', from: 'الميد الثاني 2024 (الفصل الثالث) · السؤال 1 (B)', q: R`Evaluate $\displaystyle\int\frac{dx}{x^2\sqrt{1-x^2}}$, $0<x<1$.`, ar: R`$a=1$.`, g: [R`$\frac{1}{x^2\sqrt{1-x^2}}$`], r: 'التكامل', law: TS,
+  s: [
+    { o: 'التعويض', e: R`x=\sin\theta,\ dx=\cos\theta\,d\theta,\ \sqrt{1-x^2}=\cos\theta`, n: 'نعوض.' },
+    { o: 'نعوض', e: R`\int\frac{\cos\theta\,d\theta}{\sin^2\theta\cos\theta}=\int\csc^2\theta\,d\theta=-\cot\theta+C`, n: 'المثلث.' },
+    TRI(R`\cot\theta=\frac{\cos\theta}{\sin\theta}=\frac{\sqrt{1-x^2}}{x}`, R`المجاور $\sqrt{1-x^2}$ والمقابل $x$.`) ],
+  ans: R`-\frac{\sqrt{1-x^2}}{x}+C`, chk: '', zb: Z(R`$\int\csc^2=-\cot$ بإشارة سالبة.`),
+  pr: { q: R`Evaluate $\displaystyle\int\frac{dx}{x^2\sqrt{9-x^2}}$.`, in: [ { k: 'الجواب', opts: ['−√(9−x²)/(9x) + C', '−√(9−x²)/x + C', '√(9−x²)/(9x) + C', '−x/(9√(9−x²)) + C'], v: 0, st: 'الثابت', h: R`$x=3\sin\theta$: $\frac19\int\csc^2\theta$.`, w: R`$-\frac19\cot\theta$.` } ], s: [[R`\frac19\int\csc^2\theta=-\frac19\cdot\frac{\sqrt{9-x^2}}{x}`, '']], ans: R`$-\frac{\sqrt{9-x^2}}{9x}+C$` } },
+
+{ src: 'm24bs', from: 'الميد الثاني 2024 (الصيفي) · C', q: R`Evaluate $\displaystyle\int\frac{dx}{x^2\sqrt{4-x^2}}$.`, ar: R`$a=2$.`, g: [R`$\frac{1}{x^2\sqrt{4-x^2}}$`], r: 'التكامل', law: TS,
+  s: [
+    { o: 'التعويض', e: R`x=2\sin\varphi,\ dx=2\cos\varphi\,d\varphi,\ \sqrt{4-x^2}=2\cos\varphi`, n: 'نعوض.' },
+    { o: 'نعوض', e: R`\int\frac{2\cos\varphi\,d\varphi}{4\sin^2\varphi\cdot2\cos\varphi}=\frac14\int\csc^2\varphi\,d\varphi=-\frac14\cot\varphi`, n: 'المثلث.' },
+    TRI(R`-\frac14\cdot\frac{\sqrt{4-x^2}}{x}=-\frac{\sqrt{4-x^2}}{4x}+C`, R`(الحل المنشور وقف عند $-\frac14\cot\varphi$، والدرجة كاملة لما ترجع لـ $x$.)`) ],
+  ans: R`-\frac{\sqrt{4-x^2}}{4x}+C`, chk: '', zb: Z(R`$\frac{2}{4\cdot2}=\frac14$.`),
+  pr: { q: R`Evaluate $\displaystyle\int\frac{dx}{x^2\sqrt{25-x^2}}$.`, in: [ { k: 'الجواب', opts: ['−√(25−x²)/(25x) + C', '−√(25−x²)/(5x) + C', '√(25−x²)/(25x) + C', '−√(25−x²)/x + C'], v: 0, st: 'الثابت', h: R`$\frac{5}{25\cdot5}=\frac1{25}$.`, w: '' } ], s: [[R`-\frac1{25}\cot\theta`, '']], ans: R`$-\frac{\sqrt{25-x^2}}{25x}+C$` } },
+
+{ src: 'f24b', from: 'فاينل 2024 (الفصل الثاني) · السؤال 1 (2)', q: R`Evaluate $\displaystyle\int\frac{2}{x^2\sqrt{4-x^2}}\,dx$.`, ar: 'نفس السابق مضروب في 2.', g: [R`$\frac{2}{x^2\sqrt{4-x^2}}$`], r: 'التكامل', law: TS,
+  s: [ { o: 'نفس التعويض', e: R`x=2\sin\theta:\ 2\cdot\frac14\int\csc^2\theta\,d\theta=\frac12\int\csc^2\theta\,d\theta`, n: 'نكامل.' }, { o: 'نكامل', e: R`-\frac12\cot\theta+C`, n: 'نرجع.' }, TRI(R`-\frac{\sqrt{4-x^2}}{2x}+C`, '') ],
+  ans: R`-\frac{\sqrt{4-x^2}}{2x}+C`, chk: '', zb: Z('الثابت 2 يضاعف الجواب.'),
+  pr: { q: R`Evaluate $\displaystyle\int\frac{3}{x^2\sqrt{1-x^2}}\,dx$.`, in: [ { k: 'الجواب', opts: ['−3√(1−x²)/x + C', '−√(1−x²)/(3x) + C', '3√(1−x²)/x + C', '−3x/√(1−x²) + C'], v: 0, st: 'الثابت', h: R`$3\int\csc^2$.`, w: '' } ], s: [[R`-3\cot\theta`, '']], ans: R`$-\frac{3\sqrt{1-x^2}}{x}+C$` } },
+
+{ src: 'f24a', from: 'فاينل 2024 (الفصل الأول) · السؤال 1 (b)', q: R`Evaluate $\displaystyle\int\frac{2}{\sqrt{4+x^2}}\,dx$.`, ar: R`$a^2+x^2$ ← tan.`, g: [R`$\frac{2}{\sqrt{4+x^2}}$`], r: 'التكامل', law: TS,
+  s: [
+    { o: 'التعويض', e: R`x=2\tan\theta,\ dx=2\sec^2\theta\,d\theta,\ \sqrt{4+x^2}=2\sec\theta`, n: 'نعوض.' },
+    { o: 'نعوض', e: R`\int\frac{2\cdot2\sec^2\theta}{2\sec\theta}d\theta=2\int\sec\theta\,d\theta=2\ln|\sec\theta+\tan\theta|`, n: 'نرجع.' },
+    TRI(R`2\ln\left|\frac{\sqrt{4+x^2}}{2}+\frac x2\right|=2\ln\left|x+\sqrt{4+x^2}\right|+C`, R`الـ $\frac12$ داخل ln تطلع ثابت يندمج مع $C$.`) ],
+  ans: R`2\ln\left|x+\sqrt{4+x^2}\right|+C`, chk: '', zb: Z(R`$\int\sec\theta=\ln|\sec\theta+\tan\theta|$ احفظها.`),
+  pr: { q: R`Evaluate $\displaystyle\int\frac{dx}{\sqrt{9+x^2}}$.`, in: [ { k: 'الجواب', opts: ['ln|x + √(9+x²)| + C', 'tan⁻¹(x/3) + C', '√(9+x²) + C', 'sin⁻¹(x/3) + C'], v: 0, st: 'التعويض', h: R`$x=3\tan\theta$ ← $\int\sec\theta$.`, w: '' } ], s: [[R`\ln|\sec\theta+\tan\theta|`, '']], ans: R`$\ln|x+\sqrt{9+x^2}|+C$` } },
+
+{ src: 'f23', from: 'فاينل 2023 · السؤال 1 (1-b)', q: R`Evaluate $\displaystyle\int\frac{dx}{\sqrt{x^2-4}}$, $x>2$.`, ar: R`$x^2-a^2$ ← sec.`, g: [R`$\frac{1}{\sqrt{x^2-4}}$`], r: 'التكامل', law: TS,
+  s: [
+    { o: 'التعويض', e: R`x=2\sec\theta,\ dx=2\sec\theta\tan\theta\,d\theta,\ \sqrt{x^2-4}=2\tan\theta`, n: 'نعوض.' },
+    { o: 'نعوض', e: R`\int\frac{2\sec\theta\tan\theta}{2\tan\theta}d\theta=\int\sec\theta\,d\theta=\ln|\sec\theta+\tan\theta|`, n: 'نرجع.' },
+    TRI(R`\ln\left|\frac x2+\frac{\sqrt{x^2-4}}{2}\right|+C`, '') ],
+  ans: R`\ln\left|\frac x2+\frac{\sqrt{x^2-4}}{2}\right|+C`, chk: '', zb: Z(R`$\sec^2-1=\tan^2$.`),
+  pr: { q: R`Evaluate $\displaystyle\int\frac{dx}{\sqrt{x^2-9}}$, $x>3$.`, in: [ { k: 'التعويض', opts: ['x = 3 sec θ', 'x = 3 sin θ', 'x = 3 tan θ'], v: 0, st: 'اختيار التعويض', h: R`$x^2-a^2$.`, w: '' } ], s: [[R`\ln|\sec\theta+\tan\theta|=\ln\left|\tfrac x3+\tfrac{\sqrt{x^2-9}}{3}\right|`, '']], ans: R`$\ln\left|\frac x3+\frac{\sqrt{x^2-9}}{3}\right|+C$` } },
+
+{ src: 'pr', from: 'نموذج تدريبي 2', q: R`Evaluate $\displaystyle\int\frac{\sqrt{9-x^2}}{x^2}\,dx$.`, ar: R`$a=3$.`, g: [R`$\frac{\sqrt{9-x^2}}{x^2}$`], r: 'التكامل', law: TS,
+  s: [
+    { o: 'التعويض', e: R`x=3\sin\theta:\ \int\frac{3\cos\theta}{9\sin^2\theta}\cdot3\cos\theta\,d\theta=\int\cot^2\theta\,d\theta`, n: R`$\cot^2=\csc^2-1$.` },
+    { o: 'نحول', e: R`\int(\csc^2\theta-1)d\theta=-\cot\theta-\theta`, n: 'نرجع.' },
+    TRI(R`-\frac{\sqrt{9-x^2}}{x}-\sin^{-1}\frac x3+C`, '') ],
+  ans: R`-\frac{\sqrt{9-x^2}}{x}-\sin^{-1}\frac x3+C`, chk: '', zb: Z(R`$\cot^2\theta=\csc^2\theta-1$.`),
+  pr: { q: R`Evaluate $\displaystyle\int\frac{\sqrt{4-x^2}}{x^2}\,dx$.`, in: [ { k: 'الجواب', opts: ['−√(4−x²)/x − sin⁻¹(x/2) + C', '−√(4−x²)/x + C', '√(4−x²)/x − sin⁻¹(x/2) + C', '−√(4−x²)/(4x) − sin⁻¹(x/2) + C'], v: 0, st: 'المثلث', h: R`$\int\cot^2\theta=-\cot\theta-\theta$.`, w: '' } ], s: [[R`-\cot\theta-\theta`, '']], ans: R`$-\frac{\sqrt{4-x^2}}{x}-\sin^{-1}\frac x2+C$` } },
+
+{ src: 'm25a', from: 'الميد الأول 2025 · السؤال 5 (2)', q: R`Use trigonometric substitution to evaluate $\displaystyle\int x\sqrt{x^2+1}\,dx$.`, ar: R`السؤال يطلب تعويض مثلثي بالذات (مع إن $u=x^2+1$ أسرع).`, g: [R`$x\sqrt{x^2+1}$`], r: 'التكامل', law: TS,
+  s: [
+    { o: 'التعويض', e: R`x=\tan\varphi,\ dx=\sec^2\varphi\,d\varphi,\ \sqrt{x^2+1}=\sec\varphi`, n: 'نعوض.' },
+    { o: 'نعوض', e: R`\int\tan\varphi\sec\varphi\sec^2\varphi\,d\varphi=\int\sec^2\varphi\,(\sec\varphi\tan\varphi)\,d\varphi`, n: R`$u=\sec\varphi$.` },
+    { o: R`$u=\sec\varphi$`, e: R`\int u^2du=\frac{\sec^3\varphi}{3}`, n: 'نرجع.' },
+    TRI(R`\frac{(x^2+1)^{3/2}}{3}+C`, R`$\sec\varphi=\sqrt{x^2+1}$.`) ],
+  ans: R`\frac{(x^2+1)^{3/2}}{3}+C`, chk: R`نفس جواب التعويض $u=x^2+1$ ✓`, zb: Z('إذا السؤال حدد الطريقة لازم تستخدمها.'),
+  pr: { q: R`Use $x=2\tan\theta$ to evaluate $\displaystyle\int x\sqrt{x^2+4}\,dx$.`, in: [ { k: 'الجواب', opts: ['(x²+4)^(3/2)/3 + C', '(x²+4)^(3/2) + C', '8sec³θ/3 + C', '√(x²+4)/2 + C'], v: 0, st: 'الرجوع لـ x', h: R`$8\int\sec^2\theta(\sec\theta\tan\theta)=\frac{8\sec^3\theta}{3}$ و $\sec\theta=\frac{\sqrt{x^2+4}}{2}$.`, w: '' } ], s: [[R`\frac83\sec^3\theta=\frac83\cdot\frac{(x^2+4)^{3/2}}{8}`, '']], ans: R`$\frac{(x^2+4)^{3/2}}{3}+C$` } }
+],
+T: [
+  { src: 'm24b1', q: R`$\int\frac{x^2}{\sqrt{16-x^2}}dx=$`, o: [R`$8\sin^{-1}\frac x4-\frac x2\sqrt{16-x^2}+C$`, R`$8\sin^{-1}\frac x4+C$`, R`$16\sin^{-1}\frac x4-x\sqrt{16-x^2}+C$`, R`$-\sqrt{16-x^2}+C$`], a: 0, s: [[R`16\int\sin^2\theta=8\theta-8\sin\theta\cos\theta`, '']], w: { 1: 'نسيت الحد الثاني.', 2: 'نسيت تقسم على 2.', 3: '' } },
+  { src: 'm24b3', q: R`$\int\frac{dx}{x^2\sqrt{1-x^2}}=$`, o: [R`$-\frac{\sqrt{1-x^2}}{x}+C$`, R`$\frac{\sqrt{1-x^2}}{x}+C$`, R`$-\frac{x}{\sqrt{1-x^2}}+C$`, R`$\frac{\sin^{-1}x}{x}+C$`], a: 0, s: [[R`\int\csc^2\theta=-\cot\theta`, '']], w: { 1: 'الإشارة سالبة.', 2: R`$\cot$ = المجاور/المقابل.`, 3: '' } },
+  { src: 'm24bs', q: R`$\int\frac{dx}{x^2\sqrt{4-x^2}}=$`, o: [R`$-\frac{\sqrt{4-x^2}}{4x}+C$`, R`$-\frac{\sqrt{4-x^2}}{x}+C$`, R`$-\frac14\cot^{-1}x+C$`, R`$\frac{\sqrt{4-x^2}}{4x}+C$`], a: 0, s: [[R`\frac14\int\csc^2\varphi`, '']], w: { 1: R`نسيت $\frac14$.`, 2: '', 3: '' } },
+  { src: 'f24a', q: R`$\int\frac{2}{\sqrt{4+x^2}}dx=$`, o: [R`$2\ln|x+\sqrt{4+x^2}|+C$`, R`$2\tan^{-1}\frac x2+C$`, R`$\sqrt{4+x^2}+C$`, R`$\ln(4+x^2)+C$`], a: 0, s: [[R`2\int\sec\theta`, '']], w: { 1: R`$\tan^{-1}$ بدون جذر.`, 2: '', 3: '' } },
+  { src: 'nt', q: R`For $\sqrt{9+x^2}$ the substitution is:`, o: [R`$x=3\tan\theta$`, R`$x=3\sin\theta$`, R`$x=3\sec\theta$`, R`$x=9\tan\theta$`], a: 0, s: [[R`a^2+x^2\to\tan`, '']], w: { 1: R`sin لـ $a^2-x^2$.`, 2: R`sec لـ $x^2-a^2$.`, 3: R`$a=\sqrt9=3$.` } }
+],
+S: [
+  { n: 'التعويض المثلثي', f: R`\sqrt{a^2-x^2}:\ a\sin\theta;\ \ \sqrt{a^2+x^2}:\ a\tan\theta;\ \ \sqrt{x^2-a^2}:\ a\sec\theta`, when: 'جذر من الأشكال الثلاثة.', ex: R`$\int\frac{x^2}{\sqrt{16-x^2}}$: $x=4\sin\theta$`, note: 'ارجع لـ $x$ بالمثلث.' },
+  { n: 'تكاملات مثلثية تحتاجها', f: R`\int\csc^2=-\cot,\ \ \int\sec=\ln|\sec+\tan|,\ \ \int\sin^2=\tfrac\theta2-\tfrac{\sin2\theta}{4}`, when: '', ex: '', note: '' }
+]
+};
+})();
+
+(function(){
+var PF = { f: R`$$\frac{p(x)}{(x-a)(x-b)}=\frac{A}{x-a}+\frac{B}{x-b}\qquad \int\frac{A}{x-a}dx=A\ln|x-a|$$`,
+  why: 'كسر كثيرات حدود والمقام يتحلل. نفك الكسر لكسور بسيطة كل وحدة تكاملها ln.',
+  know: 'درجة البسط أقل من المقام، والمقام يتحلل لعوامل.',
+  when: R`(1) تأكد درجة البسط أقل (وإلا اقسم) (2) حلّل المقام (3) طلّع الثوابت بتعويض جذور المقام.` };
+var PFQ = { f: R`$$\frac{p(x)}{x(x^2+1)}=\frac{A}{x}+\frac{Bx+C}{x^2+1}\qquad \int\frac{x}{x^2+1}=\tfrac12\ln(x^2+1),\ \int\frac{1}{x^2+1}=\tan^{-1}x$$`,
+  why: R`العامل $x^2+1$ ما يتحلل، فبسطه يكون $Bx+C$.`, know: 'عامل تربيعي ما يتحلل.', when: 'قارن معاملات $x^2$ و $x$ والثابت.' };
+var PFR = { f: R`$$\frac{p(x)}{(x+1)(x-1)^2}=\frac{A}{x+1}+\frac{B}{x-1}+\frac{C}{(x-1)^2}$$`, why: 'العامل المتكرر ياخذ كسر لكل أس.', know: R`$(x-1)^2$ في المقام.`, when: R`عامل مكرر: $\frac{B}{x-1}+\frac{C}{(x-1)^2}$، و $\int\frac{C}{(x-1)^2}=-\frac{C}{x-1}$.` };
+var Z = function (trap, law) { return { law: law || R`$\frac{A}{x-a}$ لكل عامل خطي ← $A\ln|x-a|$`, when: 'كسر كثيرات حدود والمقام يتحلل.', key: R`تعويض جذور المقام في $p(x)=A(\dots)+B(\dots)$.`, trap: trap, spot: 'كسر نسبي ما ينحل بتعويض ln مباشر.' }; };
+var LIN = function (src, from, q, ar, num, fac, eqn, sols, sums, ans, trap, pr) { return { src: src, from: from, q: q, ar: ar, g: ['$' + num + '$'], r: 'التكامل', law: PF,
+  s: [ { o: 'درجة البسط أقل؟ نحلل المقام', e: fac, x: 'البسط أقل درجة، فما نحتاج قسمة.', n: 'نكتب الكسور.' },
+       { o: 'نضرب بالمقام', e: eqn, w: 'عشان نطلع معادلة بدون كسور.', n: 'نعوض جذور المقام.' } ].concat(sols).concat([ { o: 'نكامل', e: sums } ]),
+  ans: ans, chk: R`اجمع الكسور ترجع للأصل.`, zb: Z(trap), pr: pr }; };
+ZMD['2-4'] = {
+P: [
+LIN('m25b', 'الميد الثاني 2025 · السؤال 1 (1)', R`Use the partial fraction decomposition to evaluate $\displaystyle\int\frac{3x+5}{x^2+x-2}\,dx$.`, 'المقام يتحلل لعاملين خطيين.', R`\frac{3x+5}{x^2+x-2}`,
+  R`x^2+x-2=(x-1)(x+2)\ \Rightarrow\ \frac{3x+5}{(x-1)(x+2)}=\frac{A}{x-1}+\frac{B}{x+2}`, R`3x+5=A(x+2)+B(x-1)`,
+  [ { o: R`$x=1$`, e: R`8=3A\Rightarrow A=\tfrac83`, x: R`حد $B$ يصير صفر.`, n: R`$x=-2$.` }, { o: R`$x=-2$`, e: R`-1=-3B\Rightarrow B=\tfrac13`, n: 'نكامل.' } ],
+  R`\int\left(\frac{8/3}{x-1}+\frac{1/3}{x+2}\right)dx=\frac83\ln|x-1|+\frac13\ln|x+2|+C`, R`\frac83\ln|x-1|+\frac13\ln|x+2|+C`, R`لا تبدل $A$ و $B$: كل ثابت مع عامله.`,
+  { q: R`Evaluate $\displaystyle\int\frac{x+5}{x^2+x-2}\,dx$ with $\frac{A}{x-1}+\frac{B}{x+2}$.`, in: [ { k: '$A$', v: 2, st: R`تعويض $x=1$`, h: R`$6=3A$.`, w: '$A=2$.' }, { k: '$B$', v: -1, st: R`تعويض $x=-2$`, h: R`$3=-3B$.`, w: '$B=-1$.' } ], s: [[R`2\ln|x-1|-\ln|x+2|+C`, '']], ans: R`$2\ln|x-1|-\ln|x+2|+C$` }),
+LIN('pr', 'نموذج تدريبي 1', R`Evaluate $\displaystyle\int\frac{5x-1}{x^2-x-2}\,dx$. Write $A$ then $B$ in $\frac{A}{x-2}+\frac{B}{x+1}$.`, 'نفس الطريقة.', R`\frac{5x-1}{x^2-x-2}`,
+  R`x^2-x-2=(x-2)(x+1)`, R`5x-1=A(x+1)+B(x-2)`,
+  [ { o: R`$x=2$`, e: R`9=3A\Rightarrow A=3`, n: R`$x=-1$.` }, { o: R`$x=-1$`, e: R`-6=-3B\Rightarrow B=2`, n: 'نكامل.' } ],
+  R`3\ln|x-2|+2\ln|x+1|+C`, R`3\ln|x-2|+2\ln|x+1|+C`, R`$-6\div-3=+2$.`,
+  { q: R`Evaluate $\displaystyle\int\frac{4x+1}{x^2-x-2}\,dx$ with $\frac{A}{x-2}+\frac{B}{x+1}$.`, in: [ { k: '$A$', v: 3, st: R`$x=2$`, h: R`$9=3A$.`, w: '3.' }, { k: '$B$', v: 1, st: R`$x=-1$`, h: R`$-3=-3B$.`, w: '1.' } ], s: [[R`3\ln|x-2|+\ln|x+1|+C`, '']], ans: R`$3\ln|x-2|+\ln|x+1|+C$` }),
+{ src: 'm24b2', from: 'الميد الثاني 2024 (الفصل الثاني) · السؤال 1 (1)', q: R`Show that $\dfrac{1}{x^2-1}=\dfrac12\left(\dfrac{1}{x-1}-\dfrac{1}{x+1}\right)$.`, ar: 'إثبات: نوحد المقامات في الطرف اليمين.', g: ['المتطابقة'], r: 'الإثبات', law: PF,
+  s: [ { o: 'نوحد المقام', e: R`\frac{1}{x-1}-\frac{1}{x+1}=\frac{(x+1)-(x-1)}{(x-1)(x+1)}=\frac{2}{x^2-1}`, n: R`نضرب في $\frac12$.` }, { o: R`نضرب في $\frac12$`, e: R`\frac12\cdot\frac{2}{x^2-1}=\frac{1}{x^2-1}\ \checkmark`, x: R`(أو: $1=A(x+1)+B(x-1)$ ← $A=\frac12$، $B=-\frac12$.)` } ],
+  ans: R`\frac{1}{x^2-1}=\frac12\left(\frac{1}{x-1}-\frac{1}{x+1}\right)`, chk: '', zb: Z(R`$(x+1)-(x-1)=2$ مو صفر.`),
+  pr: { q: R`Write $\dfrac{1}{x^2-4}=\dfrac{A}{x-2}+\dfrac{B}{x+2}$.`, in: [ { k: '$A$', v: 0.25, st: R`$x=2$`, h: R`$1=4A$.`, w: R`$\frac14$.` }, { k: '$B$', v: -0.25, st: R`$x=-2$`, h: R`$1=-4B$.`, w: R`$-\frac14$.` } ], s: [[R`\frac14\left(\frac1{x-2}-\frac1{x+2}\right)`, '']], ans: R`$A=\frac14,\ B=-\frac14$` } },
+LIN('m24b3', 'الميد الثاني 2024 (الفصل الثالث) · السؤال 1 (A)', R`Evaluate $\displaystyle\int\frac{2}{x(x+1)(x+2)}\,dx$.`, 'ثلاث عوامل خطية.', R`\frac{2}{x(x+1)(x+2)}`,
+  R`\frac{2}{x(x+1)(x+2)}=\frac Ax+\frac{B}{x+1}+\frac{C}{x+2}`, R`2=A(x+1)(x+2)+Bx(x+2)+Cx(x+1)`,
+  [ { o: R`$x=0$`, e: R`2=2A\Rightarrow A=1`, n: R`$x=-1$.` }, { o: R`$x=-1$`, e: R`2=B(-1)(1)\Rightarrow B=-2`, n: R`$x=-2$.` }, { o: R`$x=-2$`, e: R`2=C(-2)(-1)\Rightarrow C=1`, n: 'نكامل.' } ],
+  R`\ln|x|-2\ln|x+1|+\ln|x+2|+C`, R`\ln|x|-2\ln|x+1|+\ln|x+2|+C`, 'انتبه للإشارات لما تعوض بالسالب.',
+  { q: R`Evaluate $\displaystyle\int\frac{6}{x(x+1)(x+3)}\,dx$.`, in: [ { k: '$A$ (عند x)', v: 2, st: R`$x=0$`, h: R`$6=3A$.`, w: '2.' }, { k: '$B$ (عند $x+1$)', v: -3, st: R`$x=-1$`, h: R`$6=B(-1)(2)$.`, w: '−3.' }, { k: '$C$ (عند $x+3$)', v: 1, st: R`$x=-3$`, h: R`$6=C(-3)(-2)$.`, w: '1.' } ], s: [[R`2\ln|x|-3\ln|x+1|+\ln|x+3|+C`, '']], ans: R`$2\ln|x|-3\ln|x+1|+\ln|x+3|+C$` }),
+LIN('m24bs', 'الميد الثاني 2024 (الصيفي) · السؤال 2 (A)', R`Evaluate $\displaystyle\int\frac{x+4}{x^3+3x^2+2x}\,dx$.`, R`نطلع $x$ عامل مشترك أول.`, R`\frac{x+4}{x^3+3x^2+2x}`,
+  R`x^3+3x^2+2x=x(x+1)(x+2)`, R`x+4=A(x+1)(x+2)+Bx(x+2)+Cx(x+1)`,
+  [ { o: R`$x=0$`, e: R`4=2A\Rightarrow A=2`, n: '' }, { o: R`$x=-1$`, e: R`3=-B\Rightarrow B=-3`, n: '' }, { o: R`$x=-2$`, e: R`2=2C\Rightarrow C=1`, n: 'نكامل.' } ],
+  R`2\ln|x|-3\ln|x+1|+\ln|x+2|+C`, R`2\ln|x|-3\ln|x+1|+\ln|x+2|+C`, R`ثابت $(x+1)$ هو $-3$، وثابت $(x+2)$ هو $1$.`,
+  { q: R`Evaluate $\displaystyle\int\frac{3x+2}{x(x+1)}\,dx$.`, in: [ { k: '$A$', v: 2, st: R`$x=0$`, h: '$2=A$.', w: '2.' }, { k: '$B$', v: 1, st: R`$x=-1$`, h: R`$-1=-B$.`, w: '1.' } ], s: [[R`2\ln|x|+\ln|x+1|+C`, '']], ans: R`$2\ln|x|+\ln|x+1|+C$` }),
+{ src: 'm24bs', from: 'الميد الثاني 2024 (الصيفي) · السؤال 2 (B)', q: R`Evaluate $\displaystyle\int\frac{x^3}{x^2-1}\,dx$.`, ar: 'درجة البسط (3) أكبر من المقام (2): نقسم أول.', g: [R`$\frac{x^3}{x^2-1}$`], r: 'التكامل',
+  law: { f: R`$$\deg p\ge\deg q\ \Rightarrow\ \frac pq=\text{quotient}+\frac{\text{remainder}}{q}$$`, why: 'الكسور الجزئية تشتغل بس لما البسط أقل درجة.', know: 'درجة البسط أكبر.', when: 'قسمة مطولة أول.' },
+  s: [ { o: 'نقسم', e: R`x^3=x(x^2-1)+x\Rightarrow\frac{x^3}{x^2-1}=x+\frac{x}{x^2-1}`, n: 'الكسر الباقي.' }, { o: R`$\frac{x}{x^2-1}$`, e: R`\int\frac{x}{x^2-1}dx=\frac12\ln|x^2-1|`, x: R`بالتعويض $u=x^2-1$ (أو كسور جزئية: $\frac{1/2}{x-1}+\frac{1/2}{x+1}$).`, n: 'نجمع.' }, { o: 'النتيجة', e: R`\frac{x^2}{2}+\frac12\ln|x^2-1|+C` } ],
+  ans: R`\frac{x^2}{2}+\frac12\ln|x^2-1|+C`, chk: '', zb: Z('لا تنسى الجزء $x$ من القسمة.', 'اقسم أول إذا البسط أكبر درجة'),
+  pr: { q: R`Evaluate $\displaystyle\int\frac{x^3}{x^2+1}\,dx$.`, in: [ { k: 'الجواب', opts: ['x²/2 − ½ln(x²+1) + C', 'x²/2 + ½ln(x²+1) + C', '½ln(x²+1) + C', 'x − tan⁻¹x + C'], v: 0, st: 'القسمة', h: R`$x^3=x(x^2+1)-x$.`, w: R`$x-\frac{x}{x^2+1}$.` } ], s: [[R`x-\frac{x}{x^2+1}`, '']], ans: R`$\frac{x^2}{2}-\frac12\ln(x^2+1)+C$` } },
+LIN('f23', 'فاينل 2023 · السؤال 1 (1-a)', R`Evaluate $\displaystyle\int\frac{x^2+2x}{x^3-x}\,dx$.`, R`نختصر $x$ أول.`, R`\frac{x^2+2x}{x^3-x}`,
+  R`\frac{x(x+2)}{x(x-1)(x+1)}=\frac{x+2}{(x-1)(x+1)}`, R`x+2=A(x+1)+B(x-1)`,
+  [ { o: R`$x=1$`, e: R`3=2A\Rightarrow A=\tfrac32`, n: '' }, { o: R`$x=-1$`, e: R`1=-2B\Rightarrow B=-\tfrac12`, n: 'نكامل.' } ],
+  R`\frac32\ln|x-1|-\frac12\ln|x+1|+C`, R`\frac32\ln|x-1|-\frac12\ln|x+1|+C`, R`اختصر $x$ قبل لا تفك.`,
+  { q: R`Evaluate $\displaystyle\int\frac{x^2+3x}{x^3-x}\,dx$.`, in: [ { k: '$A$ ($x-1$)', v: 2, st: R`$x=1$`, h: R`$4=2A$.`, w: '2.' }, { k: '$B$ ($x+1$)', v: -1, st: R`$x=-1$`, h: R`$2=-2B$.`, w: '−1.' } ], s: [[R`2\ln|x-1|-\ln|x+1|+C`, '']], ans: R`$2\ln|x-1|-\ln|x+1|+C$` }),
+{ src: 'm24b1', from: 'الميد الثاني 2024 (الفصل الأول) · السؤال 2 (1)', q: R`Find the partial fraction decomposition of $f(x)=\dfrac{x+2}{x^3+x}$ and evaluate its antiderivative.`, ar: R`$x^3+x=x(x^2+1)$، و $x^2+1$ ما يتحلل.`, g: [R`$\frac{x+2}{x^3+x}$`], r: 'التفكيك والتكامل', law: PFQ,
+  s: [
+    { o: 'الشكل', e: R`\frac{x+2}{x(x^2+1)}=\frac Ax+\frac{Bx+C}{x^2+1}`, n: 'نضرب.' },
+    { o: 'نضرب ونرتب', e: R`x+2=A(x^2+1)+(Bx+C)x=(A+B)x^2+Cx+A`, n: 'نقارن المعاملات.' },
+    { o: 'نقارن', e: R`A=2,\quad C=1,\quad A+B=0\Rightarrow B=-2`, x: 'الثابت: $A=2$. معامل $x$: $C=1$. معامل $x^2$: $A+B=0$.', n: 'نكامل.' },
+    { o: 'نكامل', e: R`\int\left(\frac2x-\frac{2x}{x^2+1}+\frac{1}{x^2+1}\right)dx=2\ln|x|-\ln(x^2+1)+\tan^{-1}x+C` } ],
+  ans: R`\frac2x+\frac{-2x+1}{x^2+1};\quad 2\ln|x|-\ln(x^2+1)+\tan^{-1}x+C`, chk: '', zb: Z(R`نفصل $\frac{-2x+1}{x^2+1}$ لجزء ln وجزء $\tan^{-1}$.`, R`عامل ما يتحلل ← $\frac{Bx+C}{x^2+1}$`),
+  pr: { q: R`Decompose $\dfrac{x+1}{x(x^2+1)}=\dfrac Ax+\dfrac{Bx+C}{x^2+1}$.`, in: [ { k: '$A$', v: 1, st: 'الثابت', h: 'الثابت: $A=1$.', w: '1.' }, { k: '$B$', v: -1, st: 'معامل $x^2$', h: '$A+B=0$.', w: '−1.' }, { k: '$C$', v: 1, st: 'معامل $x$', h: '$C=1$.', w: '1.' } ], s: [[R`\frac1x+\frac{-x+1}{x^2+1}`, '']], ans: R`$\ln|x|-\frac12\ln(x^2+1)+\tan^{-1}x+C$` } },
+{ src: 'pr', from: 'نموذج تدريبي 2', q: R`Evaluate $\displaystyle\int\frac{3x^2+2}{x(x^2+1)}\,dx$.`, ar: 'نفس الشكل.', g: [R`$\frac{3x^2+2}{x(x^2+1)}$`], r: 'التكامل', law: PFQ,
+  s: [ { o: 'نضرب', e: R`3x^2+2=(A+B)x^2+Cx+A`, n: 'نقارن.' }, { o: 'نقارن', e: R`A=2,\ C=0,\ B=1`, n: 'نكامل.' }, { o: 'نكامل', e: R`\int\left(\frac2x+\frac{x}{x^2+1}\right)dx=2\ln|x|+\frac12\ln(x^2+1)+C` } ],
+  ans: R`2\ln|x|+\frac12\ln(x^2+1)+C`, chk: '', zb: Z(R`$\int\frac{x}{x^2+1}=\frac12\ln$.`),
+  pr: { q: R`Evaluate $\displaystyle\int\frac{2x^2+3}{x(x^2+1)}\,dx$.`, in: [ { k: '$A$', v: 3, st: 'الثابت', h: '$A=3$.', w: '3.' }, { k: '$B$', v: -1, st: 'معامل $x^2$', h: '$A+B=2$.', w: '−1.' } ], s: [[R`3\ln|x|-\frac12\ln(x^2+1)+C`, '']], ans: R`$3\ln|x|-\frac12\ln(x^2+1)+C$` } },
+{ src: 'f24c', from: 'فاينل 2024 (الفصل الثالث) · السؤال 2 (2)', q: R`Evaluate $\displaystyle\int\frac{x^2-1}{x(x^2+1)}\,dx$.`, ar: 'نفس الشكل.', g: [R`$\frac{x^2-1}{x(x^2+1)}$`], r: 'التكامل', law: PFQ,
+  s: [ { o: 'نقارن', e: R`x^2-1=(A+B)x^2+Cx+A\Rightarrow A=-1,\ C=0,\ B=2`, n: 'نكامل.' }, { o: 'نكامل', e: R`\int\left(-\frac1x+\frac{2x}{x^2+1}\right)dx=-\ln|x|+\ln(x^2+1)+C` } ],
+  ans: R`-\ln|x|+\ln(x^2+1)+C`, chk: '', zb: Z(R`$A$ من الثابت $-1$.`),
+  pr: { q: R`Decompose $\dfrac{x^2+1}{x(x^2+4)}=\dfrac Ax+\dfrac{Bx+C}{x^2+4}$.`, in: [ { k: '$A$', v: 0.25, st: 'الثابت', h: R`$1=4A$.`, w: R`$\frac14$.` }, { k: '$B$', v: 0.75, st: 'معامل $x^2$', h: '$A+B=1$.', w: R`$\frac34$.` } ], s: [[R`\frac{1/4}{x}+\frac{3x/4}{x^2+4}`, '']], ans: R`$A=\frac14,\ B=\frac34,\ C=0$` } },
+{ src: 'f24a', from: 'فاينل 2024 (الفصل الأول) · السؤال 1 (c)', q: R`Evaluate $\displaystyle\int\frac{x^2-x+2}{(x+1)(x-1)^2}\,dx$.`, ar: 'عامل مكرر.', g: [R`$\frac{x^2-x+2}{(x+1)(x-1)^2}$`], r: 'التكامل', law: PFR,
+  s: [
+    { o: 'نضرب', e: R`x^2-x+2=A(x-1)^2+B(x+1)(x-1)+C(x+1)`, n: 'نعوض.' },
+    { o: R`$x=1$`, e: R`2=2C\Rightarrow C=1`, n: '' },
+    { o: R`$x=-1$`, e: R`4=4A\Rightarrow A=1`, n: 'معامل $x^2$.' },
+    { o: 'معامل $x^2$', e: R`1=A+B\Rightarrow B=0`, n: 'نكامل.' },
+    { o: 'نكامل', e: R`\int\left(\frac{1}{x+1}+\frac{1}{(x-1)^2}\right)dx=\ln|x+1|-\frac{1}{x-1}+C` } ],
+  ans: R`\ln|x+1|-\frac{1}{x-1}+C`, chk: '', zb: Z(R`$\int\frac{dx}{(x-1)^2}=-\frac{1}{x-1}$ مو ln.`, 'العامل المكرر ياخذ كسرين'),
+  pr: { q: R`Evaluate $\displaystyle\int\frac{x+3}{(x-1)^2}\,dx$ with $\frac{A}{x-1}+\frac{B}{(x-1)^2}$.`, in: [ { k: '$A$', v: 1, st: 'معامل $x$', h: R`$x+3=A(x-1)+B$.`, w: '1.' }, { k: '$B$', v: 4, st: R`$x=1$`, h: R`$4=B$.`, w: '4.' } ], s: [[R`\ln|x-1|-\frac{4}{x-1}+C`, '']], ans: R`$\ln|x-1|-\frac4{x-1}+C$` } },
+{ src: 'f24b', from: 'فاينل 2024 (الفصل الثاني) · السؤال 1 (1)', q: R`Evaluate $\displaystyle\int_0^1\frac{x+4}{x^2-x-2}\,dx$.`, ar: 'كسور جزئية ثم حدود.', g: [R`$\frac{x+4}{x^2-x-2}$`, R`$[0,1]$`], r: 'القيمة', law: PF,
+  s: [
+    { o: 'نفك', e: R`\frac{x+4}{(x-2)(x+1)}=\frac{A}{x-2}+\frac{B}{x+1}:\ x=2\Rightarrow A=2,\ x=-1\Rightarrow B=-1`, n: 'نكامل.' },
+    { o: 'نكامل', e: R`\big[2\ln|x-2|-\ln|x+1|\big]_0^1`, n: 'نعوض.' },
+    { o: 'نعوض', e: R`(2\ln1-\ln2)-(2\ln2-\ln1)=-\ln2-2\ln2=-3\ln2` } ],
+  ans: R`-3\ln2\approx-2.08`, chk: R`سالب لأن المقام سالب على $[0,1]$.`, zb: Z(R`$|x-2|$ عند 0 = 2.`),
+  pr: { q: R`Evaluate $\displaystyle\int_2^3\frac{x+5}{x^2+x-2}\,dx$.`, in: [ { k: 'الجواب', v: 4 * Math.log(2) - Math.log(5), st: 'التعويض', h: R`$[2\ln|x-1|-\ln|x+2|]_2^3$.`, w: R`$(2\ln2-\ln5)-(0-\ln4)=4\ln2-\ln5$.`, ph: '4ln2 - ln5 كرقم' } ], s: [[R`4\ln2-\ln5\approx1.163`, '']], ans: R`$4\ln2-\ln5$` } }
+],
+T: [
+  { src: 'm25b', q: R`$\int\frac{3x+5}{x^2+x-2}dx=$`, o: [R`$\frac83\ln|x-1|+\frac13\ln|x+2|+C$`, R`$\frac13\ln|x-1|+\frac83\ln|x+2|+C$`, R`$3\ln|x^2+x-2|+C$`, R`$\frac83\ln|x+1|+\frac13\ln|x-2|+C$`], a: 0, s: [[R`A=\tfrac83,\ B=\tfrac13`, '']], w: { 1: 'بدلت الثوابت.', 2: 'البسط مو مشتقة المقام.', 3: 'العوامل غلط.' } },
+  { src: 'm24b1', q: R`The decomposition of $\frac{x+2}{x^3+x}$ is:`, o: [R`$\frac2x+\frac{-2x+1}{x^2+1}$`, R`$\frac2x-\frac{1}{x^2+1}$`, R`$\frac1x+\frac{x+1}{x^2+1}$`, R`$\frac2x+\frac{2x+1}{x^2+1}$`], a: 0, s: [[R`A=2,\ B=-2,\ C=1`, '']], w: { 3: R`$A+B=0$ فـ $B=-2$.` } },
+  { src: 'm24b3', q: R`$\int\frac{2}{x(x+1)(x+2)}dx=$`, o: [R`$\ln|x|-2\ln|x+1|+\ln|x+2|+C$`, R`$\ln|x|+2\ln|x+1|+\ln|x+2|+C$`, R`$2\ln|x|-\ln|x+1|+C$`, R`$\ln|x(x+1)(x+2)|+C$`], a: 0, s: [[R`A=1,\ B=-2,\ C=1`, '']], w: { 1: R`$B=-2$.` } },
+  { src: 'f24a', q: R`$\int\frac{x^2-x+2}{(x+1)(x-1)^2}dx=$`, o: [R`$\ln|x+1|-\frac{1}{x-1}+C$`, R`$\ln|x+1|+\ln|x-1|+C$`, R`$\ln|x+1|+\frac{1}{x-1}+C$`, R`$2\ln|x-1|+C$`], a: 0, s: [[R`A=1,\ B=0,\ C=1`, '']], w: { 2: R`$\int(x-1)^{-2}=-(x-1)^{-1}$.` } },
+  { src: 'f24b', q: R`$\int_0^1\frac{x+4}{x^2-x-2}dx=$`, o: [R`$-3\ln2$`, R`$3\ln2$`, R`$-\ln2$`, R`$\ln3$`], a: 0, s: [[R`[2\ln|x-2|-\ln|x+1|]_0^1`, '']], w: { 1: 'الإشارة.', 2: R`نسيت $2\ln2$ عند 0.` } }
+],
+S: [
+  { n: 'عوامل خطية', f: R`\frac{p}{(x-a)(x-b)}=\frac{A}{x-a}+\frac{B}{x-b}`, when: 'المقام يتحلل.', ex: R`$\frac{3x+5}{(x-1)(x+2)}$: $A=\frac83,B=\frac13$`, note: 'عوّض جذور المقام.' },
+  { n: 'عامل ما يتحلل', f: R`\frac{A}{x}+\frac{Bx+C}{x^2+1}`, when: R`$x^2+1$.`, ex: '', note: 'قارن المعاملات.' },
+  { n: 'عامل مكرر', f: R`\frac{B}{x-1}+\frac{C}{(x-1)^2}`, when: R`$(x-1)^2$.`, ex: '', note: R`$\int\frac{1}{(x-1)^2}=-\frac{1}{x-1}$.` },
+  { n: 'قسمة أول', f: R`\deg p\ge\deg q\Rightarrow\text{divide}`, when: 'البسط أكبر درجة.', ex: R`$\frac{x^3}{x^2-1}=x+\frac{x}{x^2-1}$`, note: '' }
+]
+};
+})();
+
+(function(){
+var IMP = { f: R`$$\int_a^{\infty}f(x)\,dx=\lim_{R\to\infty}\int_a^{R}f(x)\,dx\qquad \text{finite}\Rightarrow\text{converges},\ \ \pm\infty\ \text{or DNE}\Rightarrow\text{diverges}$$`,
+  why: R`ما نقدر نعوض $\infty$. نبدله بـ $R$، نكامل عادي، ثم ناخذ النهاية.`,
+  know: R`أحد الحدود $\infty$ أو $-\infty$.`,
+  when: R`اكتب $\lim_{R\to\infty}$ في كل سطر لين تحسب النهاية، وختم بـ "converges to …" أو "diverges".` };
+var P = { f: R`$$\int_1^{\infty}\frac{dx}{x^p}\ \text{converges}\iff p>1\ \left(\text{to } \tfrac{1}{p-1}\right)$$`, why: 'قانون جاهز يوفر الحساب.', know: R`الدالة $\frac{1}{x^p}$ والحد الأدنى 1.`, when: 'p-test.' };
+var Z = function (trap) { return { law: R`$\int_a^\infty=\lim_{R\to\infty}\int_a^R$`, when: R`حد $\pm\infty$.`, key: R`حساب $\lim$ بعد التعويض.`, trap: trap, spot: R`$\infty$ في حدود التكامل.` }; };
+// value problems
+function V(src, from, q, ar, F, Rsub, lim, ans, trap, pr, extra) { return { src: src, from: from, q: q, ar: ar, g: [q.match(/\$[^$]*\$/)[0]], r: 'تتقارب أو تتباعد؟ والقيمة', law: IMP,
+  s: (extra || []).concat([ { o: R`نكتب النهاية ونكامل`, e: F, n: R`نعوض $R$ والحد الثاني.` }, { o: 'نعوض', e: Rsub, n: 'ناخذ النهاية.' }, { o: 'النهاية والحكم', e: lim } ]),
+  ans: ans, chk: '', zb: Z(trap), pr: pr }; }
+ZMD['2-5'] = {
+P: [
+V('m25b', 'الميد الثاني 2025 · السؤال 2 (1)', R`Determine whether $\displaystyle\int_1^{\infty}2xe^{-x^2}\,dx$ converges or diverges. Find its value if it converges.`, R`نكامل بالتعويض $u=-x^2$.`,
+  R`\int2xe^{-x^2}dx=-e^{-x^2}\ \Rightarrow\ \lim_{R\to\infty}\left[-e^{-x^2}\right]_1^R`, R`\lim_{R\to\infty}\left(-e^{-R^2}+e^{-1}\right)`, R`-e^{-R^2}\to0\ \Rightarrow\ 0+\frac1e=\frac1e\ \Rightarrow\ \text{converges to } \tfrac1e`,
+  R`\text{converges to } \frac1e`, R`$e^{-R^2}\to0$ مو $1$.`,
+  { q: R`Evaluate $\displaystyle\int_0^{\infty}2xe^{-x^2}\,dx$.`, in: [ { k: 'القيمة', v: 1, st: 'النهاية', h: R`$\lim[-e^{-x^2}]_0^R=0+1$.`, w: '1.' } ], s: [[R`0-(-1)=1`, '']], ans: 'converges to 1' }),
+V('m24b2', 'الميد الثاني 2024 (الفصل الثاني) · السؤال 1 (2-b)', R`Determine whether $\displaystyle\int_2^{\infty}\frac{dx}{x^2-1}$ converges or diverges.`, 'نستخدم الكسور الجزئية من الفرع السابق.',
+  R`\lim_{R\to\infty}\frac12\left[\ln\left|\frac{x-1}{x+1}\right|\right]_2^R`, R`\frac12\left(\ln\frac{R-1}{R+1}-\ln\frac13\right)`, R`\frac{R-1}{R+1}\to1,\ \ln1=0\ \Rightarrow\ \frac12\ln3`,
+  R`\text{converges to } \frac{\ln3}{2}`, R`$-\ln\frac13=+\ln3$.`,
+  { q: R`Evaluate $\displaystyle\int_3^{\infty}\frac{dx}{x^2-1}$.`, in: [ { k: 'القيمة', v: Math.log(2) / 2, st: 'النهاية', h: R`$\frac12(0-\ln\frac24)$.`, w: R`$\frac{\ln2}{2}$.`, ph: 'ln(2)/2 كرقم' } ], s: [[R`\frac12\ln2`, '']], ans: R`$\frac{\ln2}{2}$` }),
+V('m24b3', 'الميد الثاني 2024 (الفصل الثالث) · السؤال 2 (B)', R`Determine whether $\displaystyle\int_{-\infty}^{0}xe^{-x^2}\,dx$ converges; if so, find its value.`, R`الحد الأدنى $-\infty$.`,
+  R`\lim_{R\to-\infty}\left[-\tfrac12e^{-x^2}\right]_R^0`, R`-\tfrac12\left(e^0-e^{-R^2}\right)`, R`e^{-R^2}\to0\Rightarrow-\tfrac12(1-0)=-\tfrac12`,
+  R`\text{converges to } -\frac12`, 'سالب لأن الدالة سالبة على الفترة.',
+  { q: R`Evaluate $\displaystyle\int_0^{\infty}xe^{-x^2}\,dx$.`, in: [ { k: 'القيمة', v: 0.5, st: 'النهاية', h: R`$[-\frac12e^{-x^2}]_0^R$.`, w: R`$\frac12$.` } ], s: [[R`0+\frac12`, '']], ans: R`$\frac12$` }),
+V('pr', 'نموذج تدريبي 2', R`Does $\displaystyle\int_0^{\infty}xe^{-x}\,dx$ converge? Find its value.`, 'تحتاج تجزئة.',
+  R`\int xe^{-x}dx=-e^{-x}(x+1)\Rightarrow\lim_{R\to\infty}\left[-e^{-x}(x+1)\right]_0^R`, R`-\frac{R+1}{e^R}+1`, R`\frac{R+1}{e^R}\to0\ (\text{L'Hôpital})\Rightarrow1`,
+  R`\text{converges to } 1`, R`الأسية أسرع من كثيرة الحدود: $\frac{R}{e^R}\to0$.`,
+  { q: R`Evaluate $\displaystyle\int_0^{\infty}xe^{-2x}\,dx$.`, in: [ { k: 'القيمة', v: 0.25, st: 'التجزئة والنهاية', h: R`$[-\frac x2e^{-2x}-\frac14e^{-2x}]_0^\infty$.`, w: R`$\frac14$.` } ], s: [[R`0-\left(-\tfrac14\right)=\tfrac14`, '']], ans: R`$\frac14$` }),
+V('pr', 'نموذج تدريبي 2 · (b)', R`Evaluate $\displaystyle\int_1^{\infty}\frac{\ln x}{x^2}\,dx$.`, R`تجزئة: $u=\ln x$.`,
+  R`\int\frac{\ln x}{x^2}dx=-\frac{\ln x}{x}-\frac1x\Rightarrow\lim_{R\to\infty}\left[-\frac{\ln x}{x}-\frac1x\right]_1^R`, R`\left(-\frac{\ln R}{R}-\frac1R\right)-(0-1)`, R`\frac{\ln R}{R}\to0\Rightarrow0+1=1`,
+  R`\text{converges to } 1`, R`$\ln1=0$.`,
+  { q: R`Evaluate $\displaystyle\int_1^{\infty}\frac{2\ln x}{x^2}\,dx$.`, in: [ { k: 'القيمة', v: 2, st: 'الثابت', h: 'ضعف السابق.', w: '2.' } ], s: [[R`2\cdot1=2`, '']], ans: '$2$' }),
+V('pr', 'نموذج تدريبي 1', R`Determine whether $\displaystyle\int_1^{\infty}\frac{dx}{x(x+1)}$ converges, and find its value.`, 'كسور جزئية.',
+  R`\frac{1}{x(x+1)}=\frac1x-\frac1{x+1}\Rightarrow\lim_{R\to\infty}\left[\ln\left|\frac{x}{x+1}\right|\right]_1^R`, R`\ln\frac{R}{R+1}-\ln\frac12`, R`\ln1-\ln\tfrac12=\ln2`,
+  R`\text{converges to } \ln2`, R`اجمع اللوغاريتمات في ln واحد قبل النهاية: $\ln R-\ln(R+1)$ لحالهم $\infty-\infty$.`,
+  { q: R`Evaluate $\displaystyle\int_1^{\infty}\frac{dx}{x(x+2)}$.`, in: [ { k: 'القيمة', v: Math.log(3) / 2, st: 'الكسور والنهاية', h: R`$\frac12\left[\ln\frac{x}{x+2}\right]_1^\infty$.`, w: R`$\frac12(0-\ln\frac13)$.`, ph: 'ln(3)/2 كرقم' } ], s: [[R`\tfrac12\ln3`, '']], ans: R`$\frac{\ln3}{2}$` }),
+V('pr', 'نموذج تدريبي 1', R`Evaluate $\displaystyle\int_2^{\infty}\frac{3}{x^2+x-2}\,dx$.`, 'كسور جزئية.',
+  R`\frac{3}{(x-1)(x+2)}=\frac{1}{x-1}-\frac1{x+2}\Rightarrow\lim_{R\to\infty}\left[\ln\left|\frac{x-1}{x+2}\right|\right]_2^R`, R`\ln\frac{R-1}{R+2}-\ln\frac14`, R`0+\ln4=\ln4`,
+  R`\text{converges to } \ln4`, '',
+  { q: R`Evaluate $\displaystyle\int_2^{\infty}\frac{2}{x^2-1}\,dx$.`, in: [ { k: 'القيمة', v: Math.log(3), st: 'النهاية', h: R`$\left[\ln\frac{x-1}{x+1}\right]_2^\infty$.`, w: R`$0-\ln\frac13=\ln3$.`, ph: 'ln3 كرقم' } ], s: [[R`\ln3`, '']], ans: R`$\ln3$` }),
+{ src: 'm24bs', from: 'الميد الثاني 2024 (الصيفي) · السؤال 3 (B)', q: R`Determine whether $\displaystyle\int_0^{\infty}xe^{x}\,dx$ converges or diverges.`, ar: R`$e^x$ تكبر، فنتوقع تباعد.`, g: [R`$xe^x$`], r: 'الحكم', law: IMP,
+  s: [ { o: 'التجزئة', e: R`\int xe^xdx=xe^x-e^x=e^x(x-1)`, n: 'النهاية.' }, { o: 'النهاية', e: R`\lim_{R\to\infty}\left[e^x(x-1)\right]_0^R=\lim\left(e^R(R-1)+1\right)=\infty`, n: 'الحكم.' }, { o: 'الحكم', e: R`\text{diverges}` } ],
+  ans: R`\text{diverges}`, chk: '', zb: Z('إذا النهاية ∞ اكتب "diverges" بوضوح.'),
+  pr: { q: R`Does $\displaystyle\int_0^{\infty}e^{x}\,dx$ converge?`, in: [ { k: 'الحكم', opts: ['diverges', 'converges to 1', 'converges to 0'], v: 0, st: 'النهاية', h: R`$e^R-1\to\infty$.`, w: '' } ], s: [[R`e^R-1\to\infty`, '']], ans: 'diverges' } },
+{ src: 'f24a', from: 'فاينل 2024 (الفصل الأول) · السؤال 2 (2)', q: R`Does $\displaystyle\int_0^{\infty}\frac{dx}{\sqrt x+1}$ converge or diverge?`, ar: R`تعويض $u=\sqrt x$.`, g: [R`$\frac{1}{\sqrt x+1}$`], r: 'الحكم', law: IMP,
+  s: [
+    { o: R`$u=\sqrt x,\ x=u^2,\ dx=2u\,du$`, e: R`\int\frac{2u}{u+1}du=\int\left(2-\frac{2}{u+1}\right)du=2u-2\ln(u+1)`, n: 'النهاية.' },
+    { o: 'النهاية', e: R`\lim_{R\to\infty}\left(2\sqrt R-2\ln(\sqrt R+1)\right)=\infty`, x: R`$\sqrt R$ أسرع من $\ln$.`, n: 'الحكم.' },
+    { o: 'الحكم', e: R`\text{diverges}` } ],
+  ans: R`\text{diverges}`, chk: R`مقارنة: $\frac{1}{\sqrt x+1}\ge\frac{1}{2\sqrt x}$ لـ $x\ge1$ و $p=\frac12\le1$.`, zb: Z(R`$\infty-\infty$: قارن السرعات.`),
+  pr: { q: R`Does $\displaystyle\int_1^{\infty}\frac{dx}{\sqrt x}$ converge?`, in: [ { k: 'الحكم', opts: ['diverges', 'converges to 2', 'converges to 1/2'], v: 0, st: 'p-test', h: R`$p=\frac12\le1$.`, w: '' } ], s: [[R`[2\sqrt x]_1^R\to\infty`, '']], ans: 'diverges' } },
+{ src: 'f24c', from: 'فاينل 2024 (الفصل الثالث) · السؤال 3 (2)', q: R`Determine whether $\displaystyle\int_1^{\infty}\frac{x}{\sqrt{1+x^2}}\,dx$ converges.`, ar: R`تعويض $u=1+x^2$.`, g: [R`$\frac{x}{\sqrt{1+x^2}}$`], r: 'الحكم', law: IMP,
+  s: [ { o: 'نكامل', e: R`\int\frac{x}{\sqrt{1+x^2}}dx=\sqrt{1+x^2}`, n: 'النهاية.' }, { o: 'النهاية', e: R`\lim_{R\to\infty}\left(\sqrt{1+R^2}-\sqrt2\right)=\infty`, n: 'الحكم.' }, { o: 'الحكم', e: R`\text{diverges}` } ],
+  ans: R`\text{diverges}`, chk: '', zb: Z(R`الدالة تقرب من 1 مو صفر، فأكيد تتباعد.`),
+  pr: { q: R`Does $\displaystyle\int_1^{\infty}\frac{x}{1+x^2}\,dx$ converge?`, in: [ { k: 'الحكم', opts: ['diverges', 'converges to ln2/2', 'converges to 1'], v: 0, st: 'النهاية', h: R`$\frac12\ln(1+R^2)\to\infty$.`, w: '' } ], s: [[R`\tfrac12\ln(1+R^2)\to\infty`, '']], ans: 'diverges' } },
+{ src: 'bk', q: R`Does $\displaystyle\int_1^{\infty}\frac{dx}{x^{4/5}}$ converge?`, ar: 'p-test.', g: [R`$x^{-4/5}$`], r: 'الحكم', law: P,
+  s: [ { o: R`$p$`, e: R`p=\tfrac45\le1`, n: 'الحكم.' }, { o: 'الحكم (أو بالحساب)', e: R`\lim_{R\to\infty}\left[5x^{1/5}\right]_1^R=\infty\Rightarrow\text{diverges}` } ],
+  ans: R`\text{diverges}`, chk: '', zb: Z(R`$p>1$ يتقارب، $p\le1$ يتباعد.`),
+  pr: { q: R`Evaluate $\displaystyle\int_1^{\infty}\frac{dx}{x^{3/2}}$.`, in: [ { k: 'القيمة', v: 2, st: 'p-test', h: R`$\frac{1}{p-1}=\frac{1}{1/2}$.`, w: '2.' } ], s: [[R`\frac{1}{3/2-1}=2`, '']], ans: '$2$' } }
+],
+T: [
+  { src: 'm25b', q: R`$\int_1^\infty2xe^{-x^2}dx$`, o: [R`converges to $\frac1e$`, 'converges to $e$', 'diverges', 'converges to $1$'], a: 0, s: [[R`\lim\left(-e^{-R^2}+e^{-1}\right)=\tfrac1e`, '']], w: { 3: R`الحد الأدنى 1 مو 0.` } },
+  { src: 'm24b2', q: R`$\int_2^\infty\frac{dx}{x^2-1}$`, o: [R`converges to $\frac{\ln3}{2}$`, R`converges to $\ln3$`, 'diverges', R`converges to $\frac12$`], a: 0, s: [[R`\tfrac12(0-\ln\tfrac13)`, '']], w: { 1: R`نسيت $\frac12$.` } },
+  { src: 'm24b3', q: R`$\int_{-\infty}^0xe^{-x^2}dx$`, o: [R`converges to $-\frac12$`, R`converges to $\frac12$`, 'diverges', 'converges to $0$'], a: 0, s: [[R`-\tfrac12(1-0)`, '']], w: { 1: 'الإشارة.' } },
+  { src: 'm24bs', q: R`$\int_0^\infty xe^xdx$`, o: ['diverges', 'converges to $1$', 'converges to $0$', 'converges to $-1$'], a: 0, s: [[R`e^R(R-1)+1\to\infty`, '']], w: { 1: R`هذا جواب $\int xe^{-x}$.` } },
+  { src: 'f24a', q: R`$\int_0^\infty\frac{dx}{\sqrt x+1}$`, o: ['diverges', 'converges to $2$', 'converges to $1$', R`converges to $\pi$`], a: 0, s: [[R`2\sqrt R-2\ln(\sqrt R+1)\to\infty`, '']], w: {} }
+],
+S: [
+  { n: 'حد لانهائي', f: R`\int_a^\infty f=\lim_{R\to\infty}\int_a^Rf`, when: R`$\infty$ في الحدود.`, ex: R`$\int_1^\infty2xe^{-x^2}=\frac1e$`, note: 'اكتب lim في كل سطر.' },
+  { n: 'p-test', f: R`\int_1^\infty\frac{dx}{x^p}:\ p>1\ \text{conv.}\ \left(\tfrac{1}{p-1}\right),\ p\le1\ \text{div.}`, when: '', ex: R`$p=\frac45$ يتباعد`, note: '' },
+  { n: 'نهايات مفيدة', f: R`e^{-R}\to0,\ \frac{R}{e^R}\to0,\ \frac{\ln R}{R}\to0,\ \ln\frac{R-1}{R+1}\to0`, when: 'بعد التعويض.', ex: '', note: 'اجمع ln قبل النهاية.' }
+]
+};
+})();
+
+(function(){
+var VAI = { f: R`$$f\ \text{unbounded at } b:\ \int_a^bf=\lim_{R\to b^-}\int_a^Rf;\quad \text{at } a:\ \lim_{R\to a^+}\int_R^bf;\quad \text{inside } c:\ \int_a^c+\int_c^b$$`,
+  why: R`الدالة تروح لـ $\infty$ عند نقطة داخل الفترة أو على طرفها، فالتكامل معتل حتى لو الحدود أرقام.`,
+  know: R`أول خطوة: اكتب مجال الدالة $D$ وشوف هل فيه نقطة ممنوعة داخل $[a,b]$.`,
+  when: R`التكامل له حدود أرقام بس المقام يتصفر أو فيه $\ln$ عند الصفر.` };
+var Z = function (trap) { return { law: R`$\lim_{R\to b^-}\int_a^R$`, when: 'الدالة غير محدودة داخل الفترة أو على طرفها.', key: 'تحديد نقطة المشكلة من المجال.', trap: trap, spot: R`مقام يتصفر داخل $[a,b]$، أو $\ln x$ و $\frac1{\sqrt x}$ عند 0.` }; };
+var DIV = function (q) { return { q: q, in: [ { k: 'الحكم', opts: ['diverges', 'converges'], v: 0, st: 'النهاية عند نقطة المشكلة', h: R`النهاية تطلع $\pm\infty$؟`, w: R`النهاية $\pm\infty$، فيتباعد.` } ], s: [[R`\lim=\pm\infty\Rightarrow\text{diverges}`, '']], ans: 'diverges' }; };
+var NUM = function (q, v, h, w) { return { q: q, in: [ { k: 'القيمة', v: v, st: 'النهاية', h: h, w: w } ], s: [[w.replace(/\$/g, ''), '']], ans: '$' + w.replace(/\$/g, '') + '$' }; };
+ZMD['2-6'] = {
+P: [
+{ src: 'm25b', from: 'الميد الثاني 2025 · السؤال 1 (2)', q: R`Determine, using the previous question, the convergence or divergence of $\displaystyle\int_0^1\frac{3x+5}{x^2+x-2}\,dx$.`, ar: 'الأصلية جاهزة من الكسور الجزئية.', g: [R`$\int\frac{3x+5}{x^2+x-2}=\frac83\ln|x-1|+\frac13\ln|x+2|$`], r: 'الحكم', law: VAI,
+  s: [
+    { o: 'المجال ونقطة المشكلة', e: R`D=\mathbb{R}\setminus\{1,-2\},\quad x=1\ \text{is the upper limit}`, n: 'نكتب النهاية.' },
+    { o: 'النهاية', e: R`\lim_{R\to1^-}\left[\tfrac83\ln|x-1|+\tfrac13\ln|x+2|\right]_0^R`, n: 'نعوض.' },
+    { o: 'نعوض', e: R`\lim_{R\to1^-}\left(\tfrac83\ln|R-1|+\tfrac13\ln|R+2|\right)-\tfrac13\ln2`, n: 'النهاية.' },
+    { o: R`$\ln|R-1|\to-\infty$`, e: R`=-\infty\Rightarrow\text{diverges}` } ],
+  ans: R`\text{diverges}`, chk: '', zb: Z('اكتب المجال أول، الدكتور يعطيه درجة.'),
+  pr: DIV(R`Does $\displaystyle\int_0^1\frac{x+5}{x^2+x-2}\,dx$ converge? ($=2\ln|x-1|-\ln|x+2|$)`) },
+{ src: 'm24b1', from: 'الميد الثاني 2024 (الفصل الأول) · السؤال 2 (2)', q: R`Determine whether $\displaystyle\int_0^2\frac{x}{x^2-1}\,dx$ converges; if so, find its value.`, ar: R`$x=1$ داخل الفترة.`, g: [R`$\frac{x}{x^2-1}$`, R`$[0,2]$`], r: 'الحكم', law: VAI,
+  s: [
+    { o: 'المجال', e: R`D=\mathbb{R}\setminus\{\pm1\},\ 1\in[0,2]\Rightarrow\int_0^2=\int_0^1+\int_1^2`, n: 'الجزء الأول.' },
+    { o: 'الجزء الأول', e: R`\int_0^1=\lim_{R\to1^-}\left[\tfrac12\ln|x^2-1|\right]_0^R=\tfrac12\lim\ln|R^2-1|-0=-\infty`, n: 'الحكم.' },
+    { o: 'الحكم', e: R`\int_0^1\ \text{diverges}\Rightarrow\int_0^2\ \text{diverges}`, x: 'جزء واحد متباعد يكفي.' } ],
+  ans: R`\text{diverges}`, chk: '', zb: Z('لا تعوض 0 و 2 مباشرة: النقطة 1 داخل الفترة.'),
+  pr: DIV(R`Does $\displaystyle\int_0^3\frac{x}{x^2-4}\,dx$ converge?`) },
+{ src: 'm24b2', from: 'الميد الثاني 2024 (الفصل الثاني) · السؤال 1 (2-a)', q: R`Determine whether $\displaystyle\int_0^1\frac{dx}{x^2-1}$ converges or diverges.`, ar: 'المشكلة عند 1 (الطرف الأعلى).', g: [R`$\frac{1}{x^2-1}$`], r: 'الحكم', law: VAI,
+  s: [ { o: 'النهاية', e: R`\lim_{R\to1^-}\tfrac12\left[\ln\left|\frac{x-1}{x+1}\right|\right]_0^R=\tfrac12\lim\ln\left|\frac{R-1}{R+1}\right|-0`, n: 'نحسب.' }, { o: 'النتيجة', e: R`\frac{R-1}{R+1}\to0^-\Rightarrow\ln\to-\infty\Rightarrow\text{diverges}` } ],
+  ans: R`\text{diverges}`, chk: '', zb: Z(R`$\ln(\text{شي يروح لصفر})\to-\infty$.`),
+  pr: DIV(R`Does $\displaystyle\int_1^2\frac{dx}{x^2-4}$ converge?`) },
+{ src: 'm24b3', from: 'الميد الثاني 2024 (الفصل الثالث) · السؤال 2 (A)', q: R`Determine whether $\displaystyle\int_0^1\frac{x}{1-x^2}\,dx$ converges or diverges.`, ar: 'المشكلة عند 1.', g: [R`$\frac{x}{1-x^2}$`], r: 'الحكم', law: VAI,
+  s: [ { o: 'نكامل', e: R`\int\frac{x}{1-x^2}dx=-\tfrac12\ln|1-x^2|`, n: 'النهاية.' }, { o: 'النهاية', e: R`\lim_{R\to1^-}-\tfrac12\ln|1-R^2|=+\infty\Rightarrow\text{diverges}` } ],
+  ans: R`\text{diverges}`, chk: '', zb: Z(R`سالب × $(-\infty)$ = $+\infty$.`),
+  pr: NUM(R`Evaluate $\displaystyle\int_0^1\frac{x}{\sqrt{1-x^2}}\,dx$ (converges).`, 1, R`$[-\sqrt{1-x^2}]_0^1$.`, '$0+1=1$') },
+{ src: 'm24bs', from: 'الميد الثاني 2024 (الصيفي) · السؤال 3 (A)', q: R`Evaluate $\displaystyle\int_0^1\frac{dx}{\sqrt{1-x}}$.`, ar: 'المشكلة عند 1.', g: [R`$\frac{1}{\sqrt{1-x}}$`], r: 'الحكم والقيمة', law: VAI,
+  s: [ { o: 'نكامل', e: R`\int(1-x)^{-1/2}dx=-2\sqrt{1-x}`, x: 'السالب من مشتقة $1-x$.', n: 'النهاية.' }, { o: 'النهاية', e: R`\lim_{R\to1^-}\left[-2\sqrt{1-x}\right]_0^R=-2\cdot0+2=2`, n: 'الحكم.' }, { o: 'الحكم', e: R`\text{converges to } 2` } ],
+  ans: R`2`, chk: '', zb: Z(R`$p=\frac12<1$ عند نقطة المشكلة فيتقارب.`),
+  pr: NUM(R`Evaluate $\displaystyle\int_0^4\frac{dx}{\sqrt{4-x}}$.`, 4, R`$[-2\sqrt{4-x}]_0^4$.`, '$0+4=4$') },
+{ src: 'f24b', from: 'فاينل 2024 (الفصل الثاني) · السؤال 2 (1)', q: R`Determine whether $\displaystyle\int_0^{\pi/2}\sec^2x\,e^{\tan x}\,dx$ converges.`, ar: R`$\tan x\to\infty$ عند $\frac\pi2$.`, g: [R`$\sec^2x\,e^{\tan x}$`], r: 'الحكم', law: VAI,
+  s: [ { o: R`$u=\tan x$`, e: R`\int\sec^2x\,e^{\tan x}dx=e^{\tan x}`, n: 'النهاية.' }, { o: 'النهاية', e: R`\lim_{R\to\pi/2^-}\left[e^{\tan x}\right]_0^R=\lim e^{\tan R}-1=\infty\Rightarrow\text{diverges}` } ],
+  ans: R`\text{diverges}`, chk: '', zb: Z(R`المشكلة عند $\frac\pi2$ مو واضحة من الحدود.`),
+  pr: DIV(R`Does $\displaystyle\int_0^{\pi/2}\sec^2x\,dx$ converge?`) },
+{ src: 'f24b', from: 'فاينل 2024 (الفصل الثاني) · السؤال 2 (2)', q: R`Evaluate $\displaystyle\int_0^1x\ln x\,dx$.`, ar: R`$\ln x$ غير معرف عند 0.`, g: [R`$x\ln x$`], r: 'الحكم والقيمة', law: VAI,
+  s: [ { o: 'التجزئة', e: R`\int x\ln x\,dx=\frac{x^2\ln x}{2}-\frac{x^2}{4}`, n: 'النهاية.' }, { o: 'النهاية', e: R`\lim_{R\to0^+}\left[\frac{x^2\ln x}{2}-\frac{x^2}{4}\right]_R^1=\left(0-\tfrac14\right)-\lim_{R\to0^+}\left(\tfrac{R^2\ln R}{2}-\tfrac{R^2}{4}\right)`, n: R`$R^2\ln R\to0$.` }, { o: 'النتيجة', e: R`R^2\ln R\to0\Rightarrow-\frac14`, x: R`بلوبيتال: $\frac{\ln R}{R^{-2}}\to0$.` } ],
+  ans: R`\text{converges to } -\frac14`, chk: '', zb: Z(R`$R^2\ln R\to0$ مو $-\infty$.`),
+  pr: NUM(R`Evaluate $\displaystyle\int_0^1x^2\ln x\,dx$.`, -1/9, R`$\left[\frac{x^3\ln x}{3}-\frac{x^3}{9}\right]$.`, R`$-\frac19$`) },
+{ src: 'f24c', from: 'فاينل 2024 (الفصل الثالث) · السؤال 3 (1)', q: R`Evaluate $\displaystyle\int_0^1\ln x\,dx$.`, ar: 'نفس الفكرة.', g: [R`$\ln x$`], r: 'القيمة', law: VAI,
+  s: [ { o: 'الأصلية', e: R`\int\ln x=x\ln x-x`, n: 'النهاية.' }, { o: 'النهاية', e: R`\lim_{R\to0^+}[x\ln x-x]_R^1=(0-1)-\lim(R\ln R-R)=-1-0=-1` } ],
+  ans: R`\text{converges to } -1`, chk: '', zb: Z(R`$R\ln R\to0$.`),
+  pr: NUM(R`Evaluate $\displaystyle\int_0^{e}\ln x\,dx$.`, 0, R`$[x\ln x-x]_0^e$.`, '$(e-e)-0=0$') },
+{ src: 'f23', from: 'فاينل 2023 · السؤال 1 (3)', q: R`Evaluate $\displaystyle\int_{-2}^{0}\frac{dx}{\sqrt{x+2}}$.`, ar: R`المشكلة عند $-2$ (الطرف الأدنى).`, g: [R`$\frac{1}{\sqrt{x+2}}$`], r: 'القيمة', law: VAI,
+  s: [ { o: 'نكامل', e: R`\int(x+2)^{-1/2}dx=2\sqrt{x+2}`, n: 'النهاية.' }, { o: 'النهاية', e: R`\lim_{R\to-2^+}\left[2\sqrt{x+2}\right]_R^0=2\sqrt2-0=2\sqrt2` } ],
+  ans: R`2\sqrt2`, chk: '', zb: Z(R`النهاية من اليمين $R\to-2^+$.`),
+  pr: NUM(R`Evaluate $\displaystyle\int_{-1}^{3}\frac{dx}{\sqrt{x+1}}$.`, 4, R`$[2\sqrt{x+1}]_{-1}^3$.`, '$4-0=4$') },
+{ src: 'pr', from: 'نموذج تدريبي 1', q: R`Determine whether $\displaystyle\int_{-1}^{1}\frac{dx}{x^2}$ converges.`, ar: R`$x=0$ داخل الفترة، ولو عوضت مباشرة يطلع $-2$ غلط.`, g: [R`$\frac1{x^2}$`, R`$[-1,1]$`], r: 'الحكم', law: VAI,
+  s: [ { o: 'نقسم', e: R`\int_{-1}^1=\int_{-1}^0+\int_0^1`, n: 'نحسب جزء.' }, { o: R`$\int_0^1$`, e: R`\lim_{R\to0^+}\left[-\frac1x\right]_R^1=-1+\lim\frac1R=\infty`, n: 'الحكم.' }, { o: 'الحكم', e: R`\text{diverges}` } ],
+  ans: R`\text{diverges}`, chk: R`لو عوضت مباشرة: $[-\frac1x]_{-1}^1=-2$، وهذا مستحيل لأن الدالة موجبة.`, zb: Z('أخطر فخ: التعويض المباشر يعطي رقم غلط.'),
+  pr: DIV(R`Does $\displaystyle\int_{-1}^{2}\frac{dx}{x^3}$ converge?`) },
+{ src: 'pr', from: 'نموذج تدريبي 2', q: R`Does $\displaystyle\int_0^4\frac{dx}{\sqrt x}$ converge? Find its value.`, ar: 'المشكلة عند 0.', g: [R`$\frac1{\sqrt x}$`], r: 'القيمة', law: VAI,
+  s: [ { o: 'النهاية', e: R`\lim_{R\to0^+}\left[2\sqrt x\right]_R^4=4-0=4` } ],
+  ans: R`\text{converges to } 4`, chk: '', zb: Z(R`$\int_0^1\frac{dx}{x^p}$ يتقارب لـ $p<1$.`),
+  pr: NUM(R`Evaluate $\displaystyle\int_0^9\frac{dx}{\sqrt x}$.`, 6, R`$[2\sqrt x]_0^9$.`, '$6$') },
+{ src: 'pr', from: 'نموذج تدريبي 2 · (a)', q: R`Evaluate $\displaystyle\int_0^1\frac{dx}{x^{2/3}}$.`, ar: R`$p=\frac23<1$ عند الصفر.`, g: [R`$x^{-2/3}$`], r: 'القيمة', law: VAI,
+  s: [ { o: 'نكامل', e: R`\int x^{-2/3}dx=3x^{1/3}`, n: 'النهاية.' }, { o: 'النهاية', e: R`\lim_{R\to0^+}\left[3x^{1/3}\right]_R^1=3` } ],
+  ans: R`3`, chk: '', zb: Z(R`$-\frac23+1=\frac13$.`),
+  pr: NUM(R`Evaluate $\displaystyle\int_0^1\frac{dx}{x^{1/3}}$.`, 1.5, R`$\frac32x^{2/3}$.`, R`$\frac32$`) }
+],
+T: [
+  { src: 'm25b', q: R`$\int_0^1\frac{3x+5}{x^2+x-2}dx$`, o: ['diverges', R`converges to $\frac83\ln2$`, 'converges to $0$', R`converges to $\frac13\ln2$`], a: 0, s: [[R`\tfrac83\ln|R-1|\to-\infty`, '']], w: {} },
+  { src: 'm24b1', q: R`$\int_0^2\frac{x}{x^2-1}dx$`, o: ['diverges', R`converges to $\frac12\ln3$`, 'converges to $0$', R`converges to $\ln3$`], a: 0, s: [[R`\int_0^1\ \text{diverges}`, '']], w: { 1: 'عوضت مباشرة ونسيت $x=1$.' } },
+  { src: 'm24bs', q: R`$\int_0^1\frac{dx}{\sqrt{1-x}}$`, o: ['converges to $2$', 'converges to $1$', 'diverges', R`converges to $\frac12$`], a: 0, s: [[R`[-2\sqrt{1-x}]_0^1=2`, '']], w: {} },
+  { src: 'f24c', q: R`$\int_0^1\ln x\,dx$`, o: ['converges to $-1$', 'converges to $0$', 'diverges', 'converges to $1$'], a: 0, s: [[R`(0-1)-0`, '']], w: { 2: R`$R\ln R\to0$.` } },
+  { src: 'f23', q: R`$\int_{-2}^0\frac{dx}{\sqrt{x+2}}$`, o: [R`converges to $2\sqrt2$`, R`converges to $\sqrt2$`, 'diverges', 'converges to $2$'], a: 0, s: [[R`2\sqrt2-0`, '']], w: { 1: 'نسيت الـ 2.' } }
+],
+S: [
+  { n: 'دالة غير محدودة', f: R`\int_a^b=\lim_{R\to b^-}\int_a^R`, when: 'المقام يتصفر عند حد.', ex: R`$\int_0^1\frac{dx}{\sqrt{1-x}}=2$`, note: 'اكتب المجال أول.' },
+  { n: 'نقطة داخل الفترة', f: R`\int_a^b=\int_a^c+\int_c^b`, when: R`$c$ داخل $[a,b]$.`, ex: R`$\int_{-1}^1\frac{dx}{x^2}$ يتباعد`, note: 'جزء متباعد = الكل متباعد.' },
+  { n: 'عند الصفر', f: R`\int_0^1\frac{dx}{x^p}:\ p<1\ \text{conv.},\ p\ge1\ \text{div.}`, when: '', ex: R`$\int_0^1x^{-2/3}=3$`, note: R`عكس p-test عند $\infty$.` }
+]
+};
+})();
+
+})();</script><script>/* «زبدة» math problems (ZM): replaces a lesson's text with its problems, each solved step by step.
+   Data: window.ZMD['<chapter>-<lesson>'] = {P: problems, T: 5-question test, S: summary}. Progress goes to the page's own
+   state through window.__zmMark (read = every problem solved to its end, quiz = the test finished). */
+(function () {
+  'use strict';
+  var D = window.ZMD || {}, SRC = window.ZMSRC || {};
+  var K = function (tex, disp) {
+    try { return window.katex ? katex.renderToString(tex, { displayMode: !!disp, throwOnError: false, strict: 'ignore', output: 'html' }) : '<code>' + esc(tex) + '</code>'; }
+    catch (e) { return '<code>' + esc(tex) + '</code>'; }
+  };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // text with $$display$$ and $inline$ math; the rest is trusted HTML written with the data
+  function m(s) {
+    if (s == null) return '';
+    return String(s).replace(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g, function (_, d, i) { return d != null ? K(d, true) : K(i, false); });
+  }
+  var srcName = function (s) { return s && SRC[s] ? SRC[s] : ''; };
+  var isPast = function (s) { return !!(s && SRC[s] && !/^(nt|ex|bk|pr)$/.test(s)); };
+  function srcChip(s, from) {
+    if (isPast(s)) return '<span class="zm-src">اختبار سابق · ' + esc(from || srcName(s)) + '</span>';
+    return '<span class="zm-src gen">' + esc(from || (s === 'ex' || s === 'bk' ? 'مثال من الكتاب' : 'سؤال تدريبي')) + '</span>';
+  }
+  var AR_N = function (n) { return String(n); };
+
+  /* ---------- one problem ---------- */
+  function probHTML(key, P, j) {
+    var id = 'zm' + key.replace(/\W/g, '_') + '_' + j, h = '';
+    h += '<div class="zm-card zm-p" id="' + id + '" data-zp="' + j + '"' + (j ? ' hidden' : '') + '>';
+    // 1. original question
+    h += '<div class="zm-sec">' + srcChip(P.src, P.from) + '<div class="zm-h"><span class="n">1</span>Original Question</div><div class="zm-q" lang="en">' + String(P.q).split('\n').map(function (x) { return '<p>' + m(x) + '</p>'; }).join('') + '</div></div>';
+    // 2. understanding
+    h += '<div class="zm-sec"><div class="zm-h"><span class="n">2</span>فهم السؤال</div><p style="margin:0">' + m(P.ar) + '</p>';
+    h += '<div class="zm-gr"><div><b>Given · المعطيات</b><ul>' + (P.g || []).map(function (x) { return '<li>' + m(x) + '</li>'; }).join('') + '</ul></div>';
+    h += '<div><b>Required · المطلوب</b>' + m(P.r) + (P.todo ? '<p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)"><b style="display:inline;color:var(--ink)">وش تسوي:</b> ' + m(P.todo) + '</p>' : '') + '</div></div>';
+    if (P.t && P.t.length) h += '<ul class="zm-terms">' + P.t.map(function (t) { return '<li><span class="tt">' + m(t[0]) + '</span>: ' + m(t[1]) + '</li>'; }).join('') + '</ul>';
+    h += '</div>';
+    // 3. the law
+    var L = P.law || {};
+    h += '<div class="zm-sec"><div class="zm-h"><span class="n">3</span>القانون المناسب</div><div class="zm-law"><div class="f">' + m(L.f) + '</div><dl>'
+      + (L.why ? '<dt>ليش هذا القانون؟</dt><dd>' + m(L.why) + '</dd>' : '')
+      + (L.know ? '<dt>كيف عرفنا إنه المناسب؟</dt><dd>' + m(L.know) + '</dd>' : '')
+      + (L.when ? '<dt>متى تستخدمه في الاختبار؟</dt><dd>' + m(L.when) + '</dd>' : '') + '</dl></div></div>';
+    // 4. steps
+    var S = P.s || [], n = S.length;
+    h += '<div class="zm-sec zm-solve" data-n="' + n + '"><div class="zm-h"><span class="n">4</span>Step-by-Step Solution</div>';
+    h += '<div class="zm-bar"><span class="zm-prog" aria-live="polite">Step 1 / ' + n + '</span><span class="zm-dots">' + S.map(function (_, k) { return '<i' + (k ? '' : ' class="on"') + '></i>'; }).join('') + '</span></div>';
+    h += '<ol class="zm-steps">' + S.map(function (st, k) {
+      return '<li class="zm-step' + (k ? '' : ' cur') + '" data-k="' + k + '"' + (k ? ' hidden' : '') + '><div class="sh"><span>Step ' + (k + 1) + '</span>' + m(st.o) + '</div>'
+        + (st.e ? '<div class="eq">' + m(st.e.indexOf('$') < 0 ? '$$' + st.e + '$$' : st.e) + '</div>' : '')
+        + (st.x ? '<p class="ex">' + m(st.x) + '</p>' : '')
+        + (st.w ? '<p class="wy"><b>ليش؟</b> ' + m(st.w) + '</p>' : '')
+        + (st.n && k < n - 1 ? '<p class="nx"><b>للخطوة الجاية:</b> ' + m(st.n) + '</p>' : '') + '</li>';
+    }).join('') + '</ol>';
+    h += '<div class="zm-nav"><button type="button" class="btn ghost" data-zm="prev" disabled>الخطوة السابقة</button><button type="button" class="btn" data-zm="next">' + (n > 1 ? 'Next Step' : 'Final Answer') + '</button><button type="button" class="btn ghost" data-zm="full">View Full Solution</button></div>';
+    // 5. final answer
+    h += '<div class="zm-ans" hidden><div class="l">Final Answer · الإجابة النهائية</div><div class="v">' + m(P.ans.indexOf('$') < 0 ? '$$' + P.ans + '$$' : P.ans) + '</div>' + (P.chk ? '<p class="ck"><b>تحقق:</b> ' + m(P.chk) + '</p>' : '') + '</div></div>';
+    // 6. zubda
+    var Z = P.zb || {};
+    h += '<div class="zm-sec zm-after" hidden><div class="zm-h"><span class="n">5</span>الزبدة للاختبار</div><div class="zm-zb"><ul>'
+      + (Z.law ? '<li><b>القانون:</b> ' + m(Z.law) + '</li>' : '') + (Z.when ? '<li><b>متى:</b> ' + m(Z.when) + '</li>' : '')
+      + (Z.key ? '<li><b>أهم خطوة:</b> ' + m(Z.key) + '</li>' : '') + (Z.trap ? '<li><b>انتبه:</b> ' + m(Z.trap) + '</li>' : '')
+      + (Z.spot ? '<li><b>كيف تعرفه بالاختبار:</b> ' + m(Z.spot) + '</li>' : '') + '</ul></div></div>';
+    // 7. practice
+    if (P.pr) h += prHTML(P.pr, id);
+    h += '</div>';
+    return h;
+  }
+  function prHTML(R, id) {
+    var h = '<div class="zm-sec zm-after zm-pr" hidden data-pid="' + id + '"><div class="zm-h"><span class="n">6</span>جرّب بنفسك</div>'
+      + '<p style="margin:0 0 6px;font-size:14px;color:var(--muted)">نفس الفكرة بأرقام ثانية. اكتب كل قيمة في خانتها: إذا غلطت نقولك وين الغلط.</p>'
+      + '<div class="pq" lang="en">' + String(R.q).split('\n').map(function (x) { return '<p style="margin:0">' + m(x) + '</p>'; }).join('') + '</div><div class="zm-in">';
+    (R.in || []).forEach(function (f, k) {
+      var fid = id + '_in' + k;
+      h += '<label for="' + fid + '"><span class="k">' + m(f.k) + '</span>';
+      if (f.opts) h += '<select id="' + fid + '" data-zi="' + k + '"><option value="">اختر…</option>' + f.opts.map(function (o, q) { return '<option value="' + q + '">' + esc(o) + '</option>'; }).join('') + '</select>';
+      else h += '<input id="' + fid + '" data-zi="' + k + '" inputmode="text" autocomplete="off" spellcheck="false" placeholder="' + esc(f.ph || 'مثلاً 3 أو 1/6 أو -2') + '">';
+      h += '</label>';
+    });
+    h += '</div><div class="zm-nav"><button type="button" class="btn" data-zm="check">تحقق</button><button type="button" class="btn ghost" data-zm="hint">تلميح</button><button type="button" class="btn ghost" data-zm="psol" hidden>اعرض الحل</button></div><div class="zm-msg" hidden aria-live="polite"></div>'
+      + '<div class="zm-sol" hidden><b>الحل:</b><ol>' + (R.s || []).map(function (x) { return '<li>' + (x[0] ? '<div style="direction:ltr;text-align:center">' + m('$$' + x[0] + '$$') + '</div>' : '') + (x[1] ? m(x[1]) : '') + '</li>'; }).join('') + '</ol>' + (R.ans ? '<p style="margin:8px 0 0"><b>الجواب:</b> ' + m(R.ans) + '</p>' : '') + '</div></div>';
+    return h;
+  }
+  // a typed number: 3, -2, 1/6, 2/3, sqrt(3), 1/sqrt(3), pi/2, inf, -inf, e
+  function num(s) {
+    s = String(s).trim().toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/√/g, 'sqrt').replace(/π/g, 'pi').replace(/∞/g, 'inf');
+    if (!s) return NaN;
+    if (/^\+?inf(inity)?$/.test(s)) return Infinity;
+    if (/^-inf(inity)?$/.test(s)) return -Infinity;
+    if (!/^[0-9+\-*/^().a-z]+$/.test(s) || /[a-z]/.test(s.replace(/sqrt|pi|e/g, ''))) return NaN;
+    var js = s.replace(/\^/g, '**').replace(/sqrt/g, 'Math.sqrt').replace(/pi/g, '(Math.PI)').replace(/(^|[^a-z.])e(?![a-z])/g, '$1(Math.E)');
+    try { var v = Function('"use strict";return (' + js + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
+  }
+  function same(a, b, tol) {
+    if (b === 'inf') b = Infinity; if (b === '-inf') b = -Infinity;
+    if (!isFinite(b)) return a === b;
+    return Math.abs(a - b) <= (tol || 1e-3) * Math.max(1, Math.abs(b));
+  }
+
+  /* ---------- the 5-question test ---------- */
+  function testHTML(key, T) {
+    var h = '<div class="zm-card zm-test" data-zt="' + key + '"><div class="zm-h"><span class="n">✓</span>اختبار الدرس: ' + T.length + ' أسئلة</div>'
+      + '<p style="margin:0 0 8px;font-size:14px;color:var(--muted)">أسئلة حسابية من الاختبارات السابقة أول، وإذا ما كفت نكمل بأسئلة تدريبية. بعد كل إجابة يطلع لك الحل خطوة بخطوة.</p>';
+    T.forEach(function (q, k) {
+      h += '<div class="zm-tq" data-k="' + k + '"' + (k ? ' hidden' : '') + '><div class="zm-bar"><span class="zm-prog">سؤال ' + (k + 1) + ' من ' + T.length + '</span></div>' + srcChip(q.src, q.from)
+        + '<div class="tq" lang="en">' + m(q.q) + '</div><div class="zm-opts">' + q.o.map(function (o, i) { return '<button type="button" class="zm-opt" data-zo="' + i + '">' + m(o) + '</button>'; }).join('') + '</div>'
+        + '<div class="zm-msg" hidden></div><div class="zm-sol" hidden><b>الحل خطوة بخطوة:</b><ol>' + (q.s || []).map(function (x) { return '<li>' + (x[0] ? '<div style="direction:ltr;text-align:center">' + m('$$' + x[0] + '$$') + '</div>' : '') + (x[1] ? m(x[1]) : '') + '</li>'; }).join('') + '</ol></div>'
+        + '<div class="zm-nav" hidden><button type="button" class="btn" data-zm="tnext">' + (k < T.length - 1 ? 'السؤال التالي' : 'شوف نتيجتك') + '</button></div></div>';
+    });
+    h += '<div class="zm-tend" hidden><p class="zm-score"></p><div class="zm-nav"><button type="button" class="btn ghost" data-zm="tagain">أعد الاختبار</button></div></div></div>';
+    return h;
+  }
+  function sumHTML(S) {
+    return '<div class="zm-card"><div class="zm-h"><span class="n">≡</span>ملخص الدرس للمراجعة</div><div class="zm-sum">' + S.map(function (x) {
+      return '<div class="it"><h4>' + m(x.n) + '</h4><div class="f">' + m(x.f.indexOf('$') < 0 ? '$$' + x.f + '$$' : x.f) + '</div><dl>'
+        + (x.sym ? '<dt>الرموز</dt><dd>' + m(x.sym) + '</dd>' : '') + (x.when ? '<dt>متى؟</dt><dd>' + m(x.when) + '</dd>' : '')
+        + (x.ex ? '<dt>مثال</dt><dd>' + m(x.ex) + '</dd>' : '') + (x.note ? '<dt>للاختبار</dt><dd>' + m(x.note) + '</dd>' : '') + '</dl></div>';
+    }).join('') + '</div></div>';
+  }
+
+  /* ---------- lesson ---------- */
+  function lesson(ch, l, k) {
+    var c = ch.num, i = k + 1, key = c + '-' + i, d = D[key], last = i === ch.lessons.length, next = last ? 'lf' + c : 'l' + c + '-' + (i + 1);
+    var P = d.P || [];
+    var h = '<section class="lesson zml" id="l' + c + '-' + i + '" data-c="' + c + '" data-i="' + i + '" data-lx="1">'
+      + '<div class="lh"><span class="num">' + i + '</span><div><p class="eyebrow">' + l.slide + '</p><h2>' + l.title + '</h2></div><span class="badge"></span></div><div class="lbody"><div class="zm" data-key="' + key + '">';
+    h += '<p class="zm-intro">' + P.length + (P.length === 1 ? ' مسألة' : P.length <= 10 ? ' مسائل' : ' مسألة') + ' بترتيب الدرس. كل مسألة: السؤال، فهمه، القانون، الحل خطوة بخطوة، الزبدة، ثم مسألة تجربها بنفسك.' + (d.intro ? ' ' + m(d.intro) : '') + '</p>';
+    h += '<div class="zm-tabs" role="tablist">' + P.map(function (p, j) { return '<button type="button" class="zm-tab' + (p.src && isPast(p.src) ? '' : ' t2') + '" data-zm="tab" data-j="' + j + '" aria-current="' + (j ? 'false' : 'true') + '">مسألة ' + (j + 1) + '</button>'; }).join('') + '</div>';
+    h += P.map(function (p, j) { return probHTML(key, p, j); }).join('');
+    h += '<div class="zm-foot"><button type="button" class="btn ghost" data-zm="pprev" disabled>المسألة السابقة</button><button type="button" class="btn" data-zm="pnext">' + (P.length > 1 ? 'المسألة التالية' : 'لاختبار الدرس') + '</button></div>';
+    if (d.T && d.T.length) h += '<div class="zm-sec" style="margin-top:18px">' + testHTML(key, d.T) + '</div>';
+    if (d.S && d.S.length) h += '<div class="zm-sec" style="margin-top:14px">' + sumHTML(d.S) + '</div>';
+    h += '</div>'
+      + '<div hidden><div class="box quiz" id="q' + c + '-' + i + '"></div><div class="box task" id="t' + c + '-' + i + '"></div></div>'
+      + '<div class="skipq"><span>الاختبار والتدريب اختياريين.</span><button type="button" class="linkbtn" data-go="' + next + '">' + (last ? 'روح لاختبار الشابتر' : 'روح للدرس التالي') + '</button></div>'
+      + '<div class="passed" id="p' + c + '-' + i + '" hidden><span>الدرس ' + i + ' مكتمل.</span><button type="button" class="btn" data-go="' + next + '">' + (last ? 'لاختبار الشابتر' : 'الدرس التالي') + '</button></div>'
+      + '</div></section>';
+    return h;
+  }
+
+  /* ---------- behaviour ---------- */
+  var seen = {};
+  function mark(key, kind) { try { window.__zmMark && window.__zmMark(key, kind); } catch (e) {} }
+  function setStep(sol, k, full) {
+    var steps = sol.querySelectorAll('.zm-step'), n = steps.length, card = sol.closest('.zm-p');
+    steps.forEach(function (s, q) { s.hidden = full ? false : q > k; s.classList.toggle('cur', !full && q === k); });
+    sol.dataset.k = k; sol.querySelector('.zm-prog').textContent = full ? 'Full Solution · ' + n + ' steps' : 'Step ' + (k + 1) + ' / ' + n;
+    sol.querySelectorAll('.zm-dots i').forEach(function (d, q) { d.classList.toggle('on', full || q <= k); });
+    var end = full || k >= n - 1, done = sol.dataset.done === '1' || (end && sol.dataset.shown === '1');
+    sol.querySelector('[data-zm="prev"]').disabled = full || k === 0;
+    var nb = sol.querySelector('[data-zm="next"]');
+    nb.textContent = full ? 'ارجع للحل التدريجي' : k < n - 2 ? 'Next Step' : k === n - 2 ? 'Next Step' : 'Final Answer';
+    nb.dataset.mode = full ? 'steps' : '';
+    sol.querySelector('[data-zm="full"]').hidden = !!full;
+    if (!full && steps[k]) { try { steps[k].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+    return done;
+  }
+  function reveal(sol) {
+    sol.dataset.done = '1'; sol.querySelector('.zm-ans').hidden = false;
+    var card = sol.closest('.zm-p'); card.querySelectorAll('.zm-after').forEach(function (a) { a.hidden = false; });
+    var z = sol.closest('.zm'), key = z.dataset.key, j = +card.dataset.zp;
+    (seen[key] = seen[key] || {})[j] = 1;
+    var tab = z.querySelector('.zm-tab[data-j="' + j + '"]'); if (tab) tab.classList.add('seen');
+    if (Object.keys(seen[key]).length >= z.querySelectorAll('.zm-p').length) mark(key, 'read');
+  }
+  function showProb(z, j) {
+    var ps = z.querySelectorAll('.zm-p'); if (j < 0 || j >= ps.length) return;
+    ps.forEach(function (p, q) { p.hidden = q !== j; });
+    z.querySelectorAll('.zm-tab').forEach(function (t, q) { t.setAttribute('aria-current', q === j ? 'true' : 'false'); });
+    z.dataset.j = j;
+    z.querySelector('[data-zm="pprev"]').disabled = j === 0;
+    var nx = z.querySelector('[data-zm="pnext"]'); nx.textContent = j < ps.length - 1 ? 'المسألة التالية' : 'لاختبار الدرس'; nx.dataset.end = j < ps.length - 1 ? '' : '1';
+    try { z.querySelector('.zm-tabs').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+  }
+  function check(pr, hintOnly) {
+    var card = pr.closest('.zm-p'), z = pr.closest('.zm'), key = z.dataset.key, P = D[key].P[+card.dataset.zp].pr, msg = pr.querySelector('.zm-msg');
+    var tries = (+pr.dataset.tries || 0);
+    if (hintOnly) {
+      var first = 0; for (var q = 0; q < P.in.length; q++) { var el = pr.querySelector('[data-zi="' + q + '"]'); if (!el.classList.contains('ok')) { first = q; break; } }
+      var f = P.in[first]; msg.hidden = false; msg.className = 'zm-msg'; msg.style.background = 'var(--amber-soft)'; msg.innerHTML = '<b>تلميح للخانة: ' + m(f.k) + '</b>' + m(f.h || P.hint || ''); return;
+    }
+    msg.style.background = '';
+    var bad = -1;
+    P.in.forEach(function (f, q) {
+      var el = pr.querySelector('[data-zi="' + q + '"]'), ok;
+      if (f.opts) ok = el.value !== '' && +el.value === f.v; else ok = same(num(el.value), f.v, f.tol);
+      el.classList.toggle('ok', ok); el.classList.toggle('bad', !ok && el.value !== '');
+      if (!ok && bad < 0) bad = q;
+    });
+    msg.hidden = false;
+    if (bad < 0) { msg.className = 'zm-msg ok'; msg.innerHTML = '<b>صح عليك!</b>' + (P.done ? m(P.done) : 'حليتها بنفسك بنفس الطريقة.'); pr.querySelector('[data-zm="psol"]').hidden = false; return; }
+    tries++; pr.dataset.tries = tries;
+    var f2 = P.in[bad], el2 = pr.querySelector('[data-zi="' + bad + '"]');
+    msg.className = 'zm-msg bad';
+    msg.innerHTML = el2.value === '' ? '<b>باقي خانة فاضية: ' + m(f2.k) + '</b>' + m(f2.h || '') :
+      '<b>الغلط في ' + (f2.st ? 'الخطوة: ' + m(f2.st) : 'الخانة: ' + m(f2.k)) + '</b>' + m(f2.w || 'راجع هذي الخطوة.') + (f2.h ? '<br><b style="display:inline">تلميح:</b> ' + m(f2.h) : '') + (tries >= 2 ? '<br>تقدر تشوف الحل كامل من زر «اعرض الحل».' : ' جرّب مرة ثانية.');
+    if (tries >= 2) pr.querySelector('[data-zm="psol"]').hidden = false;
+    try { el2.focus(); } catch (e) {}
+  }
+  function answer(tq, i) {
+    var t = tq.closest('.zm-test'), key = t.dataset.zt, k = +tq.dataset.k, Q = D[key].T[k], msg = tq.querySelector('.zm-msg');
+    if (tq.dataset.ans) return;
+    tq.dataset.ans = String(i);
+    tq.querySelectorAll('.zm-opt').forEach(function (b, q) { b.disabled = true; if (q === Q.a) b.classList.add('ok'); if (q === i && i !== Q.a) b.classList.add('bad'); });
+    var ok = i === Q.a; t.dataset.score = (+t.dataset.score || 0) + (ok ? 1 : 0);
+    msg.hidden = false; msg.className = 'zm-msg ' + (ok ? 'ok' : 'bad');
+    msg.innerHTML = ok ? '<b>صح</b>' + (Q.why ? m(Q.why) : '') : '<b>غلط. الصحيح: ' + m(Q.o[Q.a]) + '</b>' + (Q.w && Q.w[i] ? '<span>وين الغلط: ' + m(Q.w[i]) + '</span>' : (Q.trap ? '<span>وين الغلط غالباً: ' + m(Q.trap) + '</span>' : ''));
+    tq.querySelector('.zm-sol').hidden = false; tq.querySelector('.zm-nav').hidden = false;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-zm], .zm-opt'); if (!b || !b.closest('.zm')) return;
+    var z = b.closest('.zm'), act = b.dataset.zm;
+    if (b.classList.contains('zm-opt')) { answer(b.closest('.zm-tq'), +b.dataset.zo); return; }
+    if (act === 'tab') { showProb(z, +b.dataset.j); return; }
+    if (act === 'pprev') { showProb(z, (+z.dataset.j || 0) - 1); return; }
+    if (act === 'pnext') { if (b.dataset.end) { var t = z.querySelector('.zm-test'); if (t) try { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (er) {} } else showProb(z, (+z.dataset.j || 0) + 1); return; }
+    var sol = b.closest('.zm-solve');
+    if (sol) {
+      var n = +sol.dataset.n, k = +sol.dataset.k || 0;
+      if (act === 'full') { setStep(sol, k, true); reveal(sol); return; }
+      if (act === 'prev') { setStep(sol, Math.max(0, k - 1)); return; }
+      if (act === 'next') {
+        if (b.dataset.mode === 'steps') { setStep(sol, n - 1); return; }
+        if (k < n - 1) setStep(sol, k + 1); else { reveal(sol); try { sol.querySelector('.zm-ans').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (er) {} }
+        return;
+      }
+    }
+    var pr = b.closest('.zm-pr');
+    if (pr) { if (act === 'check') check(pr); else if (act === 'hint') check(pr, true); else if (act === 'psol') { pr.querySelector('.zm-sol').hidden = false; b.hidden = true; } return; }
+    var tq = b.closest('.zm-tq');
+    if (act === 'tnext' && tq) {
+      var t2 = tq.closest('.zm-test'), all = t2.querySelectorAll('.zm-tq'), k2 = +tq.dataset.k;
+      tq.hidden = true;
+      if (k2 < all.length - 1) { all[k2 + 1].hidden = false; }
+      else { var end = t2.querySelector('.zm-tend'), s = +t2.dataset.score || 0; end.hidden = false; end.querySelector('.zm-score').textContent = 'نتيجتك: ' + s + ' من ' + all.length + (s === all.length ? ' 👏' : s >= Math.ceil(all.length * 0.6) ? '' : ' · راجع المسائل وأعد المحاولة'); mark(t2.dataset.zt, 'quiz'); }
+      try { t2.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (er) {}
+      return;
+    }
+    if (act === 'tagain') {
+      var t3 = b.closest('.zm-test'); t3.dataset.score = 0; t3.querySelector('.zm-tend').hidden = true;
+      t3.querySelectorAll('.zm-tq').forEach(function (q, x) { q.hidden = x > 0; delete q.dataset.ans; q.querySelectorAll('.zm-opt').forEach(function (o) { o.disabled = false; o.classList.remove('ok', 'bad'); }); q.querySelector('.zm-msg').hidden = true; q.querySelector('.zm-sol').hidden = true; q.querySelector('.zm-nav').hidden = true; });
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.matches && e.target.matches('.zm-pr input')) { e.preventDefault(); check(e.target.closest('.zm-pr')); }
+  });
+  window.ZM = { has: function (c, i) { return !!D[c + '-' + i]; }, lesson: lesson, m: m, num: num };
+})();
+</script>
 <script>
 /* ===================== «زبدة» lesson design: structure added on top of every lesson =====================
    Nothing is removed: long lines are split at «·» into rows, arrow chains become small diagrams, code gets a window
@@ -492,7 +1597,7 @@
   });
 
   function enhance() {
-    if (window.__LANG === 'en') { document.querySelectorAll('.lesson').forEach(function (l) { map(l); }); document.querySelectorAll('.lbody pre').forEach(code); document.querySelectorAll('.lbody table').forEach(table); return; }
+    if (window.__LANG === 'en') { document.querySelectorAll('.lesson:not(.zml)').forEach(function (l) { map(l); }); document.querySelectorAll('.lbody pre').forEach(code); document.querySelectorAll('.lbody table').forEach(table); return; }
     document.querySelectorAll('.lesson:not([data-lx])').forEach(function (l) {
       l.setAttribute('data-lx', '1');
       var body = l.querySelector('.lbody'); if (!body) return;
@@ -513,7 +1618,7 @@
      switching the page to English undoes it. */
   var AR = /[؀-ۿ]/, LAT = /[A-Za-z]/;
   var DIR_SEL = 'li, p, td, th, dd, dt, h1, h2, h3, h4, h5, label, summary, figcaption, blockquote, .msg, .in, .qtext, .src, .course, .fmt span, .lx-node, .opt, .kwe, .kwcard li, .lx-row, .lx-lead, .note, .warn, .how, .what, .idea, .endef, .ans, .why, .exp, .hint';
-  var NOT_TEXT = 'pre, code, textarea, input, svg, script, style, .lx-code, .uml, .mono, .schema, .mat, .grid8, .arr, .bpt, .gsvg, .dstree, .code-in';
+  var NOT_TEXT = '.zm, .katex, pre, code, textarea, input, svg, script, style, .lx-code, .uml, .mono, .schema, .mat, .grid8, .arr, .bpt, .gsvg, .dstree, .code-in';
   var TAGS = '.src, .freq, .lx-tag, .badge, .num, .why, .exp, .hint';   // tags, and answer notes (they get their own direction)
   function ownText(e) {
     var w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var c = n.parentElement.closest(TAGS); return c && c !== e && e.contains(c) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), t = '', n;
@@ -2969,7 +4074,7 @@ const blank=()=>({quiz:{},code:{},test:{},ex:{},mid:{},seen:{},read:{},view:'c1'
 let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 if(state.mv!==2){state.mid={};Object.keys(state.ex).filter(x=>x[0]==='m').forEach(x=>delete state.ex[x]);state.mv=2;}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};window.__zmMark=(k,kind)=>{try{if(!state[kind][k]){state[kind][k]=1;save();refresh()}}catch(e){}};
 const CHAPTERS=[C1,C2,C3,C4,C5];
 const CNAME=c=>{const ch=CHAPTERS.find(x=>String(x.num)===String(c));return ch&&ch.label?ch.label:A('الفصل ','Chapter ')+c};
 const lessonKey=(c,i)=>c+'-'+i;
@@ -3023,6 +4128,7 @@ const CALC={
  pwm:v=>[`analogWrite(9, ${v})`,`duty cycle = ${v} / 255 = ${(v/255*100).toFixed(1)} %`,`average voltage = ${(v/255*5).toFixed(2)} V  (of 5 V)`]};
 const CALCMAX={adc:1023,pwm:255};
 function initDemo(id,l){
+  {const sec=document.getElementById(id);if(sec&&sec.classList.contains('zml'))return}
   const d=l.demo;if(!d||typeof d==='string')return;
   if(d.type==='sim'){SIMUI.init(id,l);return}
   if(d.type==='calc'){const inp=document.getElementById(id+'-cin'),out=document.querySelector('#'+id+'-calc .calcout'),bar=document.querySelector('#'+id+'-calc .calcbar i');
@@ -3046,6 +4152,7 @@ function initDemo(id,l){
 
 /* ---------- lesson markup ---------- */
 function lessonHTML(ch,l,k){
+  if(window.ZM&&ZM.has(ch.num,k+1))return ZM.lesson(ch,l,k);
   const i=k+1,c=ch.num,id=`l${c}-${i}`,last=i===ch.lessons.length,next=last?`lf${c}`:`l${c}-${i+1}`;
   const errs=l.errs&&l.errs.length?`<ul class="errs">${l.errs.map(([a,b])=>`<li><span class="in">${esc(a)}</span><span class="msg">${esc(b)}</span></li>`).join('')}</ul>`:'';
   return `<section class="lesson" id="${id}" data-c="${c}" data-i="${i}">
@@ -4545,7 +5652,7 @@ const blank=()=>({quiz:{},code:{},test:{},ex:{},mid:{},seen:{},read:{},view:'c1'
 let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 if(state.mv!==2){state.mid={};Object.keys(state.ex).filter(x=>x[0]==='m').forEach(x=>delete state.ex[x]);state.mv=2;}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};window.__zmMark=(k,kind)=>{try{if(!state[kind][k]){state[kind][k]=1;save();refresh()}}catch(e){}};
 const CHAPTERS=[C1,C2,C3,C4,C5];
 const CNAME=c=>{const ch=CHAPTERS.find(x=>String(x.num)===String(c));return ch&&ch.label?ch.label:'Chapter '+c};
 const lessonKey=(c,i)=>c+'-'+i;
@@ -4599,6 +5706,7 @@ const CALC={
  pwm:v=>[`analogWrite(9, ${v})`,`duty cycle = ${v} / 255 = ${(v/255*100).toFixed(1)} %`,`average voltage = ${(v/255*5).toFixed(2)} V  (of 5 V)`]};
 const CALCMAX={adc:1023,pwm:255};
 function initDemo(id,l){
+  {const sec=document.getElementById(id);if(sec&&sec.classList.contains('zml'))return}
   const d=l.demo;if(!d||typeof d==='string')return;
   if(d.type==='sim'){SIMUI.init(id,l);return}
   if(d.type==='calc'){const inp=document.getElementById(id+'-cin'),out=document.querySelector('#'+id+'-calc .calcout'),bar=document.querySelector('#'+id+'-calc .calcbar i');
@@ -4622,6 +5730,7 @@ function initDemo(id,l){
 
 /* ---------- lesson markup ---------- */
 function lessonHTML(ch,l,k){
+  if(window.ZM&&ZM.has(ch.num,k+1))return ZM.lesson(ch,l,k);
   const i=k+1,c=ch.num,id=`l${c}-${i}`,last=i===ch.lessons.length,next=last?`lf${c}`:`l${c}-${i+1}`;
   const errs=l.errs&&l.errs.length?`<ul class="errs">${l.errs.map(([a,b])=>`<li><span class="in">${esc(a)}</span><span class="msg">${esc(b)}</span></li>`).join('')}</ul>`:'';
   return `<section class="lesson" id="${id}" data-c="${c}" data-i="${i}">
