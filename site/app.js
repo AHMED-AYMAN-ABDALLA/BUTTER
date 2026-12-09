@@ -1279,7 +1279,7 @@ const Stats = (() => {
     }
   }
   setInterval(() => {
-    if (curCh && !studyAway() && Date.now() - lastInput < 90000) pend[curCh] = (pend[curCh] || 0) + 5;   // curCh is 'course:chapter'
+    if (curCh && !studyAway() && Date.now() - lastInput < 420000) pend[curCh] = (pend[curCh] || 0) + 5;   // curCh is 'course:chapter'
     if (Object.values(pend).reduce((a, b) => a + b, 0) >= 15) flush();   // every ~15 s of study (was 60 s)
   }, 5000);
   /* left the page (another tab or app, minimised, screen locked): stop at once, send what was counted, and wait for a new input */
