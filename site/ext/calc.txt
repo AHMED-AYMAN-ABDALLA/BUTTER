@@ -4,7 +4,9 @@
 <script>window.__LX_COURSE="calc";</script><link rel="stylesheet" href="/vendor/katex/katex.min.css"><script src="/vendor/katex/katex.min.js"></script><style>/* «زبدة» math problems: one problem at a time, its solution step by step */
 .zm{--zm-eq:var(--accent-soft);font-size:15.5px;line-height:1.75}
 .zm .katex{font-size:1.08em;direction:ltr;unicode-bidi:isolate}
-.zm .katex-display{margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.zm .katex-display{display:inline-block;max-width:100%;margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0;text-align:initial;vertical-align:middle}
+.zm .katex-display>.katex{white-space:nowrap}
+.zm .eq,.zm-law .f,.zm-ans .v,.zm-sum .it .f,.zm-sol li>div{text-align:center;direction:ltr;max-width:100%;overflow-x:auto}
 .zm-intro{margin:0 0 12px;color:var(--muted);font-size:14px}
 .zm-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .zm-tab{font:inherit;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
@@ -86,6 +88,10 @@
 .zm-sum .it dt{font-weight:700;color:var(--muted)}.zm-sum .it dd{margin:0}
 .zm-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:14px}
 @media (max-width:620px){.zm{font-size:15px}.zm-card{padding:12px}.zm-gr{grid-template-columns:1fr}.zm-in label{grid-template-columns:1fr;gap:4px}.zm-sum .it dl{grid-template-columns:1fr}.zm-nav .btn{flex:1 1 auto}}
+/* grid children may shrink, so a wide equation scrolls inside its box instead of widening the page */
+.zm-steps,.zm-sum,.zm-opts,.zm-sol ol,.zm-terms,.zm-zb ul{grid-template-columns:minmax(0,1fr)}
+.zm-step,.zm-sum .it,.zm-opt,.zm-sol li,.zm-card,.zm-sec,.zm-law,.zm-ans,.zm-q,.zm-pr .pq{min-width:0;max-width:100%}
+.zm-opt{overflow-x:auto}
 </style><script>window.ZMSRC = {
   m26a: 'الميد الأول 2026', m26b: 'الميد الثاني 2026', m25a: 'الميد الأول 2025', m25b: 'الميد الثاني 2025',
   m24o: 'الميد الثاني 2024 (أكتوبر)', m24j: 'الميد الثاني 2024 (يناير)', m24c: 'الميد الثاني 2024 (الفصل الثالث)', m23b: 'الميد الثاني 2023',
