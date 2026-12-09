@@ -859,6 +859,525 @@ S: [
 };
 })();
 
+(function(){
+var DIVN = { f: R`$$\lim_{n\to\infty}\frac{p(n)}{q(n)}:\ \text{divide by the highest power of } n \text{ in } q$$`, why: 'حد المتتالية نهاية عند اللانهاية، نفس طريقة تفاضل 1.', know: R`$a_n$ كسر كثيرات حدود في $n$.`, when: 'قارن الدرجات: أقل ← 0، متساوية ← نسبة المعاملات، أكبر ← تتباعد.' };
+var SQ = { f: R`$$-b_k\le a_k\le b_k,\ b_k\to0\ \Rightarrow\ a_k\to0;\qquad |a_k|\le M\Rightarrow\text{bounded}$$`, why: R`sin و cos ما لهم نهاية لكنهم محصورين بين $-1$ و $1$.`, know: 'فيه sin أو cos مضروب في شي يروح للصفر.', when: 'Squeeze للنهاية، والقيمة المطلقة للمحدودية.' };
+var Z = function (trap, law) { return { law: law || 'قسمة على أعلى أس', when: R`نهاية متتالية $a_n$.`, key: 'تحدد أعلى أس في المقام.', trap: trap, spot: R`"converge" أو "$\lim a_n$".` }; };
+function seq(src, from, q, a, steps, ans, trap, pr) { return { src: src, from: from, q: q, ar: R`نحسب $\lim_{n\to\infty}a_n$: لو رقم تتقارب، ولو $\pm\infty$ أو ما لها نهاية تتباعد.`, g: [a], r: 'التقارب والنهاية', law: DIVN, s: steps, ans: ans, chk: '', zb: Z(trap), pr: pr }; }
+var PR = function (q, v, h) { return { q: q, in: [ { k: 'النهاية', v: v, st: 'القسمة', h: h, w: R`النهاية = ` + (v === 'inf' ? '∞' : v) + '.', ph: v === 'inf' ? 'inf' : '' } ], s: [['', h]], ans: String(v === 'inf' ? 'diverges' : v) }; };
+ZMD['3-1'] = {
+P: [
+seq('m25b', 'الميد الثاني 2025 · السؤال 3 (1)', R`Evaluate the limit of $a_n=\dfrac{5n+1}{3n^2}$.`, R`$a_n=\frac{5n+1}{3n^2}$`,
+  [ { o: R`نقسم على $n^2$`, e: R`\frac{\frac5n+\frac1{n^2}}{3}`, n: 'النهاية.' }, { o: 'النهاية', e: R`\frac{0+0}{3}=0` } ], R`\lim a_n=0\ (\text{converges})`, 'درجة البسط أقل ← صفر.',
+  PR(R`Find $\lim\dfrac{4n+3}{2n^2}$.`, 0, R`$\frac{4/n+3/n^2}{2}\to0$`)),
+seq('m24bs', 'الميد الثاني 2024 (الصيفي) · السؤال 4 (A)', R`Does $a_n=\dfrac{n^2+1}{n^3+1}$ converge?`, R`$\frac{n^2+1}{n^3+1}$`,
+  [ { o: R`نقسم على $n^3$`, e: R`\frac{\frac1n+\frac1{n^3}}{1+\frac1{n^3}}`, n: 'النهاية.' }, { o: 'النهاية', e: R`\frac{0}{1}=0\Rightarrow\text{converges to }0` } ], R`\text{converges to } 0`, '',
+  PR(R`Find $\lim\dfrac{n+5}{n^2-2}$.`, 0, R`$\to0$`)),
+seq('m24bs', 'الميد الثاني 2024 (الصيفي) · السؤال 4 (C)', R`Does $a_n=\dfrac{5n^3-1}{2n^3-1}$ converge?`, R`$\frac{5n^3-1}{2n^3-1}$`,
+  [ { o: R`نقسم على $n^3$`, e: R`\frac{5-\frac1{n^3}}{2-\frac1{n^3}}\to\frac52` } ], R`\text{converges to } \frac52`, 'درجات متساوية ← نسبة المعاملات.',
+  PR(R`Find $\lim\dfrac{7n^2+n}{3n^2-4}$.`, 7/3, R`$\frac73$`)),
+seq('pr', 'نموذج تدريبي 2 · (a)', R`Find $\lim\dfrac{3n^2+1}{2n^2-1}$.`, R`$\frac{3n^2+1}{2n^2-1}$`,
+  [ { o: R`نقسم على $n^2$`, e: R`\frac{3+\frac1{n^2}}{2-\frac1{n^2}}\to\frac32` } ], R`\frac32`, '',
+  PR(R`Find $\lim\dfrac{6n^3+2}{4n^3}$.`, 1.5, R`$\frac64$`)),
+seq('bk', null, R`Does $a_n=\dfrac{n^2+1}{n+1}$ converge?`, R`$\frac{n^2+1}{n+1}$`,
+  [ { o: R`نقسم على $n$`, e: R`\frac{n+\frac1n}{1+\frac1n}\to\infty`, n: 'الحكم.' }, { o: 'الحكم', e: R`\text{diverges}` } ], R`\text{diverges}`, 'البسط أكبر درجة ← ∞ ← تتباعد.',
+  { q: R`Does $a_n=\dfrac{n^3}{n^2+5}$ converge?`, in: [ { k: 'الحكم', opts: ['diverges', 'converges to 1', 'converges to 0'], v: 0, st: 'مقارنة الدرجات', h: 'البسط أكبر.', w: '' } ], s: [[R`\to\infty`, '']], ans: 'diverges' }),
+{ src: 'm24b3', from: 'الميد الثاني 2024 (الفصل الثالث) · بونص', q: R`$a_k=e^{-2k}\sin k$, $k\ge1$. (1) Show $\{a_k\}$ is bounded. (2) Find $\lim a_k$.`, ar: R`sin ما لها نهاية، فنحصرها.`, g: [R`$e^{-2k}\sin k$`], r: 'المحدودية والنهاية', law: SQ,
+  s: [
+    { o: 'المحدودية', e: R`|a_k|=e^{-2k}|\sin k|\le e^{-2k}\le e^{-2}`, x: R`$|\sin k|\le1$، و $e^{-2k}$ أكبر شي عند $k=1$.`, n: 'النهاية.' },
+    { o: 'الحصر', e: R`-e^{-2k}\le a_k\le e^{-2k}`, n: 'نهاية الطرفين.' },
+    { o: 'Squeeze', e: R`e^{-2k}\to0\Rightarrow\lim a_k=0` } ],
+  ans: R`|a_k|\le e^{-2};\quad \lim a_k=0`, chk: '', zb: Z('اكتب المتباينة، مو بس "0".', 'Squeeze'),
+  pr: { q: R`$a_k=\dfrac{\cos k}{k^2}$. Find $\lim a_k$.`, in: [ { k: 'النهاية', v: 0, st: 'Squeeze', h: R`$-\frac1{k^2}\le a_k\le\frac1{k^2}$.`, w: '0.' } ], s: [[R`\pm\tfrac1{k^2}\to0`, '']], ans: '0' } },
+{ src: 'f24c', from: 'فاينل 2024 (الفصل الثالث) · السؤال 5', q: R`$a_k=\dfrac{\cos(2k)}{2^k}$, $k\ge0$. (1) Is it bounded? (2) Find $\lim a_k$.`, ar: 'نفس الفكرة.', g: [R`$\frac{\cos2k}{2^k}$`], r: 'المحدودية والنهاية', law: SQ,
+  s: [ { o: 'المحدودية', e: R`|a_k|\le\frac{1}{2^k}\le1`, n: 'النهاية.' }, { o: 'Squeeze', e: R`-\frac1{2^k}\le a_k\le\frac1{2^k}\to0\Rightarrow\lim a_k=0` } ],
+  ans: R`\text{bounded};\ \lim a_k=0`, chk: '', zb: Z(R`$\frac1{2^k}\le1$ لأن $k\ge0$.`, 'Squeeze'),
+  pr: { q: R`$a_k=\dfrac{\sin(3k)}{3^k}$. Find $\lim a_k$.`, in: [ { k: 'النهاية', v: 0, st: 'Squeeze', h: R`$\pm\frac{1}{3^k}$.`, w: '0.' } ], s: [[R`0`, '']], ans: '0' } }
+],
+T: [
+  { src: 'm25b', q: R`$\lim\frac{5n+1}{3n^2}=$`, o: ['$0$', R`$\frac53$`, R`$\infty$`, R`$\frac13$`], a: 0, s: [[R`\frac{5/n+1/n^2}{3}\to0`, '']], w: { 1: 'الدرجات مو متساوية.' } },
+  { src: 'm24bs', q: R`$a_n=\frac{n^2+1}{n^3+1}$`, o: ['converges to $0$', 'converges to $1$', 'diverges', R`converges to $\frac12$`], a: 0, s: [[R`\to0`, '']], w: {} },
+  { src: 'm24bs', q: R`$a_n=\frac{5n^3-1}{2n^3-1}$`, o: [R`converges to $\frac52$`, 'converges to $0$', 'diverges', 'converges to $1$'], a: 0, s: [[R`\frac52`, '']], w: {} },
+  { src: 'm24b3', q: R`For $a_k=e^{-2k}\sin k$, $\lim a_k=$`, o: ['$0$', '$1$', R`$e^{-2}$`, 'does not exist'], a: 0, s: [[R`\pm e^{-2k}\to0`, '']], w: { 2: R`هذا الحد الأعلى مو النهاية.` } },
+  { src: 'f24c', q: R`For $a_k=\frac{\cos2k}{2^k}$, $\lim a_k=$`, o: ['$0$', '$1$', R`$\frac12$`, 'does not exist'], a: 0, s: [[R`\pm\tfrac1{2^k}\to0`, '']], w: {} }
+],
+S: [ { n: 'نهاية متتالية نسبية', f: R`\deg p<\deg q\to0;\ =\to\frac{a}{b};\ >\to\infty`, when: '', ex: R`$\frac{5n^3-1}{2n^3-1}\to\frac52$`, note: '' }, { n: 'Squeeze للمتتاليات', f: R`|a_k|\le b_k\to0\Rightarrow a_k\to0`, when: 'sin/cos.', ex: R`$e^{-2k}\sin k\to0$`, note: R`المحدودية: $|a_k|\le M$.` } ]
+};
+})();
+
+(function(){
+var GEO = { f: R`$$\sum_{k=k_0}^{\infty}ar^{k}=\frac{\text{first term}}{1-r}\quad (|r|<1);\qquad |r|\ge1\Rightarrow\text{diverges}$$`, why: 'متسلسلة هندسية: كل حد مضروب في نفس النسبة $r$.', know: R`الحد فيه $(\text{رقم})^k$.`, when: R`حدد $r$ والحد الأول (عوّض أول قيمة لـ $k$).` };
+var TEL = { f: R`$$\frac{c}{k(k+m)}=\frac{c/m}{k}-\frac{c/m}{k+m},\quad S_n\to\text{(surviving terms)}$$`, why: R`الحدود تلغي بعض (تلسكوبية)، ويبقى أول كم حد.`, know: R`$\frac{\text{رقم}}{k(k+m)}$.`, when: 'كسور جزئية ثم اكتب $S_n$ وخذ النهاية.' };
+var KTH = { f: R`$$\lim_{k\to\infty}a_k\ne0\ \Rightarrow\ \sum a_k\ \text{diverges}$$`, why: 'إذا الحدود ما تروح للصفر، المجموع ما يقدر يستقر.', know: R`$a_k$ يروح لرقم غير صفر.`, when: 'أول اختبار تجربه دايماً.' };
+var Z = function (trap, law) { return { law: law, when: 'إيجاد مجموع متسلسلة أو الحكم عليها.', key: R`تحديد $r$ والحد الأول بدقة.`, trap: trap, spot: R`$\sum$ مع "find the sum".` }; };
+var GZ = function (t) { return Z(t, R`$\frac{\text{أول حد}}{1-r}$`); };
+function geo(src, from, q, parts, ans, trap, pr) { return { src: src, from: from, q: q, ar: 'متسلسلة هندسية (أو مجموع هندسيتين). نحدد لكل وحدة $r$ والحد الأول.', g: [q.match(/\$[^$]*\$/)[0]], r: 'المجموع', law: GEO, s: parts, ans: ans, chk: '', zb: GZ(trap), pr: pr }; }
+function prg(q, v, h, w) { return { q: q, in: [ { k: 'المجموع', v: v, st: R`تحديد $r$ والحد الأول`, h: h, w: w } ], s: [[w.replace(/\$/g, ''), '']], ans: w }; }
+ZMD['3-2'] = {
+P: [
+geo('m25b', 'الميد الثاني 2025 · السؤال 3 (5)', R`Prove that $\displaystyle\sum_{k=0}^{\infty}\frac{6^k}{7^k}$ converges and find its sum.`,
+  [ { o: R`نكتبها هندسية`, e: R`\sum_{k=0}^\infty\left(\tfrac67\right)^k,\quad r=\tfrac67`, n: 'التقارب.' }, { o: 'التقارب', e: R`|r|=\tfrac67<1\Rightarrow\text{converges}`, n: 'الحد الأول.' }, { o: R`الحد الأول ($k=0$)`, e: R`\left(\tfrac67\right)^0=1`, n: 'المجموع.' }, { o: 'المجموع', e: R`\frac{1}{1-\frac67}=\frac{1}{\frac17}=7` } ],
+  R`7`, R`الحد الأول عند $k=0$ يساوي 1.`, prg(R`Find $\displaystyle\sum_{k=0}^\infty\frac{4^k}{5^k}$.`, 5, R`$\frac{1}{1-4/5}$.`, '$5$')),
+geo('m24b2', 'الميد الثاني 2024 (الفصل الثاني) · السؤال 2 (1)', R`Find the sum of $\displaystyle\sum_{k=0}^{\infty}\left(\frac{2^{k+1}}{3^k}+3\left(-\frac12\right)^k\right)$.`,
+  [ { o: 'الأولى', e: R`\frac{2^{k+1}}{3^k}=2\left(\tfrac23\right)^k:\ r=\tfrac23,\ \text{first}=2\Rightarrow S_1=\frac{2}{1/3}=6`, n: 'الثانية.' }, { o: 'الثانية', e: R`3\left(-\tfrac12\right)^k:\ r=-\tfrac12,\ \text{first}=3\Rightarrow S_2=\frac{3}{3/2}=2`, n: 'نجمع.' }, { o: 'المجموع', e: R`6+2=8` } ],
+  R`8`, R`$2^{k+1}=2\cdot2^k$.`, prg(R`Find $\displaystyle\sum_{k=0}^\infty\left(\frac{3^{k+1}}{4^k}+2\left(-\frac13\right)^k\right)$.`, 13.5, R`$\frac{3}{1/4}+\frac{2}{4/3}=12+\frac32$.`, R`$\frac{27}{2}$`)),
+geo('m24b1', 'الميد الثاني 2024 (الفصل الأول) · السؤال 3 (B)', R`Find the sum of $\displaystyle\sum_{k=2}^{\infty}\left(\frac{2}{3^k}+\frac{1}{2^k}\right)$.`,
+  [ { o: R`الأولى: الحد الأول عند $k=2$`, e: R`\frac{2}{9},\ r=\tfrac13\Rightarrow\frac{2/9}{2/3}=\frac13`, n: 'الثانية.' }, { o: 'الثانية', e: R`\frac14,\ r=\tfrac12\Rightarrow\frac{1/4}{1/2}=\frac12`, n: 'نجمع.' }, { o: 'المجموع', e: R`\frac13+\frac12=\frac56` } ],
+  R`\frac56`, R`البداية $k=2$: الحد الأول $\frac29$ مو 2.`, prg(R`Find $\displaystyle\sum_{k=2}^\infty\frac{1}{3^k}$.`, 1/6, R`$\frac{1/9}{2/3}$.`, R`$\frac16$`)),
+geo('m23b2', 'الميد الثاني 2023 (الفصل الثاني) · B', R`Find the sum $\displaystyle\sum_{k=2}^{\infty}3\left(\frac14\right)^k$.`,
+  [ { o: R`الحد الأول ($k=2$)`, e: R`3\cdot\frac1{16}=\frac3{16}`, n: 'المجموع.' }, { o: 'المجموع', e: R`\frac{3/16}{1-\frac14}=\frac{3/16}{3/4}=\frac14` } ], R`\frac14`, '',
+  prg(R`Find $\displaystyle\sum_{k=1}^\infty5\left(\frac13\right)^k$.`, 2.5, R`$\frac{5/3}{2/3}$.`, R`$\frac52$`)),
+geo('pr', 'نموذج تدريبي 1', R`Find $\displaystyle\sum_{k=1}^{\infty}\left(\frac{3}{4^k}+\left(-\frac25\right)^k\right)$.`,
+  [ { o: 'الأولى', e: R`\frac{3/4}{1-1/4}=1`, n: 'الثانية.' }, { o: 'الثانية', e: R`\frac{-2/5}{1+2/5}=-\frac27`, n: 'نجمع.' }, { o: 'المجموع', e: R`1-\frac27=\frac57` } ], R`\frac57`, R`$1-(-\frac25)=\frac75$.`,
+  prg(R`Find $\displaystyle\sum_{k=1}^\infty\left(-\frac12\right)^k$.`, -1/3, R`$\frac{-1/2}{3/2}$.`, R`$-\frac13$`)),
+{ src: 'm24b3', from: 'الميد الثاني 2024 (الفصل الثالث) · السؤال 3 (C)', q: R`Does $\displaystyle\sum_{k=1}^{\infty}\left[\frac12\left(-\frac13\right)^k+2\left(-\frac43\right)^k\right]$ converge?`, ar: 'هندسيتين: وحدة تتقارب ووحدة لا.', g: ['المتسلسلتين'], r: 'الحكم', law: GEO,
+  s: [ { o: 'الأولى', e: R`|r|=\tfrac13<1\Rightarrow\text{converges}`, n: 'الثانية.' }, { o: 'الثانية', e: R`|r|=\tfrac43>1\Rightarrow\text{diverges}`, n: 'النتيجة.' }, { o: 'متقاربة + متباعدة', e: R`\Rightarrow\text{diverges}` } ],
+  ans: R`\text{diverges}`, chk: '', zb: Z('متقاربة + متباعدة = متباعدة دايماً.', R`$|r|<1$`),
+  pr: { q: R`Does $\sum\left[\left(\frac12\right)^k+\left(\frac54\right)^k\right]$ converge?`, in: [ { k: 'الحكم', opts: ['diverges', 'converges'], v: 0, st: R`$|r|$ لكل وحدة`, h: R`$\frac54>1$.`, w: '' } ], s: [[R`|r|=\tfrac54>1`, '']], ans: 'diverges' } },
+{ src: 'm24b2', from: 'الميد الثاني 2024 (الفصل الثاني) · السؤال 2 (2)', q: R`Does $\displaystyle\sum_{k=1}^{\infty}\left(\frac{2}{\sqrt[3]{k}}+3\left(-\frac12\right)^k\right)$ converge or diverge? Explain.`, ar: 'p-series + هندسية.', g: ['المتسلسلتين'], r: 'الحكم', law: GEO,
+  s: [ { o: 'الأولى', e: R`2\sum\frac{1}{k^{1/3}}:\ p=\tfrac13\le1\Rightarrow\text{diverges}`, n: 'الثانية.' }, { o: 'الثانية', e: R`|r|=\tfrac12<1\Rightarrow\text{converges}`, n: 'النتيجة.' }, { o: 'النتيجة', e: R`\text{divergent}+\text{convergent}\Rightarrow\text{diverges}` } ],
+  ans: R`\text{diverges}`, chk: '', zb: Z('', 'p-series و هندسية'),
+  pr: { q: R`Does $\sum\left(\frac{1}{\sqrt k}+\left(\frac13\right)^k\right)$ converge?`, in: [ { k: 'الحكم', opts: ['diverges', 'converges'], v: 0, st: 'p-series', h: R`$p=\frac12$.`, w: '' } ], s: [[R`p=\tfrac12\le1`, '']], ans: 'diverges' } },
+{ src: 'm24b3', from: 'الميد الثاني 2024 (الفصل الثالث) · السؤال 3 (B)', q: R`Does $\displaystyle\sum_{k=1}^{\infty}\frac{3}{k(k+1)}$ converge? Find its sum.`, ar: 'تلسكوبية.', g: [R`$\frac{3}{k(k+1)}$`], r: 'المجموع', law: TEL,
+  s: [ { o: 'كسور جزئية', e: R`\frac{3}{k(k+1)}=\frac3k-\frac3{k+1}`, n: R`$S_n$.` }, { o: R`$S_n$`, e: R`\left(3-\tfrac32\right)+\left(\tfrac32-1\right)+\dots+\left(\tfrac3n-\tfrac3{n+1}\right)=3-\frac{3}{n+1}`, x: 'كل حد يلغي اللي بعده.', n: 'النهاية.' }, { o: 'النهاية', e: R`\lim S_n=3` } ],
+  ans: R`3`, chk: '', zb: Z(R`اكتب $S_n$ صريح.`, 'تلسكوبية'),
+  pr: { q: R`Find $\displaystyle\sum_{k=1}^\infty\frac{2}{k(k+1)}$.`, in: [ { k: 'المجموع', v: 2, st: R`$S_n$`, h: R`$S_n=2-\frac2{n+1}$.`, w: '2.' } ], s: [[R`2`, '']], ans: '2' } },
+{ src: 'm24bs', from: 'الميد الثاني 2024 (الصيفي) · السؤال 4 (B)', q: R`$\displaystyle\sum_{k=1}^\infty\frac{4}{k(k+2)}$: converges or diverges? Find the sum.`, ar: 'تلسكوبية بفرق 2، فيبقى حدين.', g: [R`$\frac{4}{k(k+2)}$`], r: 'المجموع', law: TEL,
+  s: [ { o: 'كسور جزئية', e: R`\frac{4}{k(k+2)}=\frac2k-\frac2{k+2}`, n: R`$S_n$.` }, { o: R`$S_n$`, e: R`S_n=2+1-\frac{2}{n+1}-\frac{2}{n+2}`, x: R`يبقى أول حدين موجبين ($\frac21$ و $\frac22$) وآخر حدين سالبين.`, n: 'النهاية.' }, { o: 'النهاية', e: R`\lim S_n=3` } ],
+  ans: R`3`, chk: R`(الحل المنشور كتب $(n-2)$ بالغلط بدل $(n+2)$، والنهاية نفسها.)`, zb: Z('الفرق 2 ← يبقى حدين.', 'تلسكوبية'),
+  pr: { q: R`Find $\displaystyle\sum_{k=1}^\infty\frac{2}{k(k+2)}$.`, in: [ { k: 'المجموع', v: 1.5, st: R`$S_n$`, h: R`$1+\frac12-\dots$`, w: R`$\frac32$.` } ], s: [[R`1+\tfrac12=\tfrac32`, '']], ans: R`$\frac32$` } },
+{ src: 'm24b3', from: 'الميد الثاني 2024 (الفصل الثالث) · السؤال 3 (A)', q: R`Does $\displaystyle\sum_{k=6}^{\infty}\frac{3k+2}{k-5}$ converge?`, ar: 'نجرب اختبار الحد النوني.', g: [R`$\frac{3k+2}{k-5}$`], r: 'الحكم', law: KTH,
+  s: [ { o: 'نهاية الحد', e: R`\lim_{k\to\infty}\frac{3k+2}{k-5}=3\ne0`, n: 'الحكم.' }, { o: 'الحكم', e: R`\text{diverges (kth-term test)}` } ],
+  ans: R`\text{diverges}`, chk: '', zb: Z('النهاية 3 مو صفر.', 'اختبار الحد النوني'),
+  pr: { q: R`Does $\sum\dfrac{4k}{k+2}$ converge?`, in: [ { k: R`$\lim a_k$`, v: 4, st: 'نهاية الحد', h: R`$\frac{4k}{k}$.`, w: '4.' }, { k: 'الحكم', opts: ['diverges', 'converges'], v: 0, st: 'الحكم', h: '', w: R`$4\ne0$.` } ], s: [[R`4\ne0`, '']], ans: 'diverges' } },
+{ src: 'm23b2', from: 'الميد الثاني 2023 (الفصل الثاني) · A2', q: R`Does $\displaystyle\sum\frac{k^2}{(k+1)(k+3)}$ converge?`, ar: 'نفس الاختبار.', g: [R`$\frac{k^2}{(k+1)(k+3)}$`], r: 'الحكم', law: KTH,
+  s: [ { o: 'نهاية الحد', e: R`\lim\frac{k^2}{k^2+4k+3}=1\ne0\Rightarrow\text{diverges}` } ],
+  ans: R`\text{diverges}`, chk: '', zb: Z('', 'اختبار الحد النوني'),
+  pr: { q: R`Does $\sum\dfrac{2k^2}{k^2+1}$ converge?`, in: [ { k: 'الحكم', opts: ['diverges', 'converges'], v: 0, st: 'نهاية الحد', h: '2.', w: '' } ], s: [[R`2\ne0`, '']], ans: 'diverges' } }
+],
+T: [
+  { src: 'm25b', q: R`$\sum_{k=0}^\infty\frac{6^k}{7^k}$`, o: ['converges to $7$', 'converges to $6$', R`converges to $\frac76$`, 'diverges'], a: 0, s: [[R`\frac{1}{1-6/7}`, '']], w: { 1: R`الحد الأول 1.` } },
+  { src: 'm24b2', q: R`$\sum_{k=0}^\infty\left(\frac{2^{k+1}}{3^k}+3(-\frac12)^k\right)=$`, o: ['$8$', '$6$', '$2$', 'diverges'], a: 0, s: [[R`6+2`, '']], w: { 1: 'نسيت الثانية.' } },
+  { src: 'm24b1', q: R`$\sum_{k=2}^\infty\left(\frac2{3^k}+\frac1{2^k}\right)=$`, o: [R`$\frac56$`, R`$\frac13$`, R`$\frac32$`, 'diverges'], a: 0, s: [[R`\tfrac13+\tfrac12`, '']], w: { 2: R`بدأت من $k=0$.` } },
+  { src: 'm24b3', q: R`$\sum\frac{3}{k(k+1)}=$`, o: ['$3$', '$1$', R`$\frac32$`, 'diverges'], a: 0, s: [[R`3-\tfrac3{n+1}\to3`, '']], w: {} },
+  { src: 'm24b3', q: R`$\sum_{k=6}^\infty\frac{3k+2}{k-5}$`, o: ['diverges by the kth-term test', 'converges to $3$', 'converges by p-series', 'converges to $0$'], a: 0, s: [[R`\to3\ne0`, '']], w: { 1: 'نهاية الحد مو المجموع.' } }
+],
+S: [
+  { n: 'الهندسية', f: R`\sum ar^k=\frac{\text{first}}{1-r},\ |r|<1`, when: R`$(\text{رقم})^k$.`, ex: R`$\sum_0^\infty(\frac67)^k=7$`, note: 'الحد الأول = عوّض أول $k$.' },
+  { n: 'التلسكوبية', f: R`\frac{c}{k(k+m)}\to S_n\to\text{limit}`, when: '', ex: R`$\sum\frac3{k(k+1)}=3$`, note: R`الفرق $m$ ← يبقى $m$ حدود.` },
+  { n: 'الحد النوني', f: R`a_k\not\to0\Rightarrow\text{diverges}`, when: 'أول اختبار.', ex: R`$\frac{3k+2}{k-5}\to3$`, note: R`$a_k\to0$ ما يكفي للتقارب.` },
+  { n: 'جمع متسلسلات', f: R`\text{conv}+\text{div}=\text{div}`, when: '', ex: '', note: '' }
+]
+};
+})();
+
+(function(){
+var IT = { f: R`$$f\ \text{continuous, positive, decreasing on }[1,\infty)\ \Rightarrow\ \sum f(k)\ \text{and}\ \int_1^\infty f(x)dx\ \text{both converge or both diverge}$$`,
+  why: R`لما نقدر نكامل الحد العام بسهولة، التكامل يحكم على المتسلسلة.`, know: 'السؤال يقول "integral test" أو الحد العام قابل للتكامل.', when: 'لازم تكتب الشروط الثلاثة (متصلة، موجبة، متناقصة بالمشتقة).' };
+var PS = { f: R`$$\sum\frac{1}{k^p}:\ p>1\ \text{converges},\ \ p\le1\ \text{diverges}$$`, why: 'قانون جاهز.', know: R`الحد $\frac{c}{k^p}$.`, when: R`حوّل الجذر لأس: $\sqrt[5]{k}=k^{1/5}$.` };
+var Z = function (trap, law) { return { law: law, when: '', key: 'الشروط الثلاثة ثم التكامل المعتل.', trap: trap, spot: '"integral test" أو "p-series".' }; };
+ZMD['3-3'] = {
+P: [
+{ src: 'm25b', from: 'الميد الثاني 2025 · السؤال 2 (2)', q: R`Determine the convergence or divergence of $\displaystyle\sum_{k=1}^{\infty}2ke^{-k^2}$, using the previous question and the integral test.`, ar: R`التكامل $\int_1^\infty2xe^{-x^2}dx=\frac1e$ محسوب من قبل.`, g: [R`$f(x)=2xe^{-x^2}$`], r: 'الحكم', law: IT,
+  s: [
+    { o: '(1) متصلة', e: R`f(x)=2xe^{-x^2}\ \text{continuous for } x\ge1`, n: 'موجبة.' },
+    { o: '(2) موجبة', e: R`2x>0,\ e^{-x^2}>0\Rightarrow f>0`, n: 'متناقصة.' },
+    { o: '(3) متناقصة بالمشتقة', e: R`f'(x)=2e^{-x^2}-4x^2e^{-x^2}=e^{-x^2}(2-4x^2)<0\ \ (x\ge1)`, x: R`$2-4x^2\le-2$ لـ $x\ge1$.`, n: 'التكامل.' },
+    { o: 'التكامل', e: R`\int_1^\infty2xe^{-x^2}dx=\frac1e\ \text{converges}\Rightarrow\sum2ke^{-k^2}\ \text{converges}` } ],
+  ans: R`\text{converges}`, chk: R`المجموع مو $\frac1e$! الاختبار يقول تتقارب بس.`, zb: Z(R`لا تكتب "تتقارب لـ $\frac1e$".`, 'الشروط الثلاثة + التكامل'),
+  pr: { q: R`Use the integral test on $\displaystyle\sum\frac{1}{k^2}$.`, in: [ { k: R`$\int_1^\infty\frac{dx}{x^2}$`, v: 1, st: 'التكامل', h: R`$[-\frac1x]_1^\infty$.`, w: '1.' }, { k: 'الحكم', opts: ['converges', 'diverges'], v: 0, st: 'الحكم', h: '', w: '' } ], s: [[R`\int=1\Rightarrow\text{converges}`, '']], ans: 'converges' } },
+{ src: 'm24b2', from: 'الميد الثاني 2024 (الفصل الثاني) · السؤال 3 (1)', q: R`Using the integral test, prove that $\displaystyle\sum\frac{1}{k^2+1}$ converges.`, ar: R`تكاملها $\tan^{-1}$.`, g: [R`$f(x)=\frac1{x^2+1}$`], r: 'الإثبات', law: IT,
+  s: [ { o: 'متصلة وموجبة', e: R`f(x)=\frac{1}{x^2+1}>0,\ \text{continuous on }[1,\infty)`, n: 'متناقصة.' }, { o: 'متناقصة', e: R`f'(x)=\frac{-2x}{(x^2+1)^2}<0`, n: 'التكامل.' }, { o: 'التكامل', e: R`\lim_{R\to\infty}\left[\tan^{-1}x\right]_1^R=\frac\pi2-\frac\pi4=\frac\pi4\Rightarrow\text{converges}` } ],
+  ans: R`\text{converges}`, chk: '', zb: Z(R`$\tan^{-1}(\infty)=\frac\pi2$.`, 'الشروط الثلاثة + التكامل'),
+  pr: { q: R`Find $\displaystyle\int_1^\infty\frac{dx}{x^2+1}$.`, in: [ { k: 'القيمة', v: Math.PI / 4, st: 'التكامل', h: R`$\frac\pi2-\frac\pi4$.`, w: R`$\frac\pi4$.`, ph: 'pi/4' } ], s: [[R`\frac\pi4`, '']], ans: R`$\frac\pi4$` } },
+{ src: 'pr', from: 'نموذج تدريبي 2', q: R`Use the integral test for $\displaystyle\sum_{k=2}^\infty\frac{1}{k\ln k}$.`, ar: R`تعويض $u=\ln x$.`, g: [R`$f(x)=\frac{1}{x\ln x}$`], r: 'الحكم', law: IT,
+  s: [ { o: 'الشروط', e: R`f>0,\ \text{continuous for }x\ge2,\ f'=-\frac{\ln x+1}{(x\ln x)^2}<0`, n: 'التكامل.' }, { o: 'التكامل', e: R`\int_2^\infty\frac{dx}{x\ln x}=\lim_{R\to\infty}\big[\ln(\ln x)\big]_2^R=\infty\Rightarrow\text{diverges}` } ],
+  ans: R`\text{diverges}`, chk: '', zb: Z(R`$\ln(\ln R)\to\infty$ (ببطء بس توصل).`, 'التكامل'),
+  pr: { q: R`Does $\displaystyle\sum_{k=2}^\infty\frac{1}{k(\ln k)^2}$ converge?`, in: [ { k: 'الحكم', opts: ['converges', 'diverges'], v: 0, st: 'التكامل', h: R`$\int\frac{du}{u^2}=-\frac1u$.`, w: R`$\frac{1}{\ln2}$ محدود.` } ], s: [[R`\left[-\tfrac{1}{\ln x}\right]_2^\infty=\tfrac1{\ln2}`, '']], ans: 'converges' } },
+{ src: 'm24b1', from: 'الميد الثاني 2024 (الفصل الأول) · السؤال 3 (A)', q: R`Does $\displaystyle\sum_{k=1}^{\infty}\frac{4}{\sqrt[5]{k}}$ converge?`, ar: 'p-series.', g: [R`$\frac{4}{k^{1/5}}$`], r: 'الحكم', law: PS,
+  s: [ { o: 'نكتبها p-series', e: R`4\sum\frac1{k^{1/5}},\ p=\tfrac15`, n: 'الحكم.' }, { o: 'الحكم', e: R`p=\tfrac15\le1\Rightarrow\text{diverges}` } ],
+  ans: R`\text{diverges}`, chk: '', zb: Z(R`$\sqrt[5]k=k^{1/5}$ مو $k^5$.`, 'p-series'),
+  pr: { q: R`Does $\displaystyle\sum\frac{3}{k^{3/2}}$ converge?`, in: [ { k: 'الحكم', opts: ['converges', 'diverges'], v: 0, st: R`$p$`, h: R`$p=\frac32$.`, w: '' } ], s: [[R`p=\tfrac32>1`, '']], ans: 'converges' } }
+],
+T: [
+  { src: 'm25b', q: R`$\sum2ke^{-k^2}$ (integral test):`, o: [R`converges, since $\int_1^\infty2xe^{-x^2}dx=\frac1e$`, 'diverges', R`converges to $\frac1e$`, 'the test does not apply'], a: 0, s: [[R`\int=\tfrac1e\ \text{finite}`, '']], w: { 2: 'المجموع مو قيمة التكامل.' } },
+  { src: 'm24b2', q: R`$\sum\frac1{k^2+1}$ (integral test):`, o: [R`converges, $\int_1^\infty=\frac\pi4$`, 'diverges', R`converges to $\frac\pi4$`, R`converges to $\frac\pi2$`], a: 0, s: [[R`\tfrac\pi2-\tfrac\pi4`, '']], w: { 2: 'المجموع مو التكامل.' } },
+  { src: 'm24b1', q: R`$\sum_{k=1}^\infty\frac{4}{\sqrt[5]k}$`, o: [R`diverges ($p=\frac15$)`, 'converges ($p=5$)', 'converges to $4$', 'can’t tell'], a: 0, s: [[R`p=\tfrac15`, '']], w: { 1: R`$\sqrt[5]{k}=k^{1/5}$.` } },
+  { src: 'm24b2', q: R`$\sum\frac{2}{\sqrt[3]k}$`, o: [R`diverges ($p=\frac13$)`, 'converges', 'converges to $2$', 'can’t tell'], a: 0, s: [[R`p=\tfrac13\le1`, '']], w: {} },
+  { src: 'bk', q: R`$\sum_{k=4}k^{-11/10}$`, o: ['converges', 'diverges', 'is geometric', 'can’t tell'], a: 0, s: [[R`p=\tfrac{11}{10}>1`, '']], w: {} }
+],
+S: [ { n: 'اختبار التكامل', f: R`\sum f(k)\sim\int_1^\infty f`, when: 'الحد قابل للتكامل.', ex: R`$\sum2ke^{-k^2}$`, note: '3 شروط مكتوبة.' }, { n: 'p-series', f: R`\sum\frac1{k^p}:\ p>1`, when: '', ex: R`$p=\frac15$ يتباعد`, note: '' } ]
+};
+})();
+
+(function(){
+var LCT = { f: R`$$a_k,b_k>0,\ \lim\frac{a_k}{b_k}=L,\ 0<L<\infty\ \Rightarrow\ \sum a_k,\ \sum b_k\ \text{both converge or both diverge}$$`,
+  why: R`الحد كسر كثيرات حدود: يتصرف مثل نسبة أعلى الأسس. نختار $b_k$ = أعلى أس فوق ÷ أعلى أس تحت.`, know: 'كسر جبري بدون sin/cos.', when: R`$b_k=\frac{k^{\deg p}}{k^{\deg q}}$، وهو p-series نعرف حكمها.` };
+var CT = { f: R`$$0\le a_k\le b_k,\ \sum b_k\ \text{conv}\Rightarrow\sum a_k\ \text{conv};\qquad a_k\ge b_k\ge0,\ \sum b_k\ \text{div}\Rightarrow\sum a_k\ \text{div}$$`,
+  why: R`فيه sin أو cos نقدر نحصره بـ 1 ونقارن.`, know: R`$|\cos|$ أو $\sin$ أو $2+\cos k$ في البسط.`, when: 'أصغر من متقاربة ← تتقارب. أكبر من متباعدة ← تتباعد.' };
+var Z = function (trap, law) { return { law: law, when: 'تحديد التقارب.', key: R`اختيار $b_k$ صح وكتابة $0<L<\infty$.`, trap: trap, spot: 'كسور جبرية ← LCT. sin/cos ← CT.' }; };
+function lct(src, from, q, a, bk, lim, res, ans, trap, pr) { return { src: src, from: from, q: q, ar: R`كسر جبري: نقارنه بالنهاية مع $b_k$ = أعلى الأسس.`, g: [a], r: 'الحكم', law: LCT,
+  s: [ { o: R`نختار $b_k$`, e: bk, x: 'أعلى أس فوق على أعلى أس تحت.', n: 'نحسب النهاية.' }, { o: R`$\lim\frac{a_k}{b_k}$`, e: lim, n: 'الحكم.' }, { o: 'الحكم', e: res } ], ans: ans, chk: '', zb: Z(trap, 'LCT'), pr: pr }; }
+function prl(q, opts, v, h) { return { q: q, in: [ { k: R`$b_k$`, opts: opts, v: 0, st: R`اختيار $b_k$`, h: h, w: '' }, { k: 'الحكم', opts: ['converges', 'diverges'], v: v, st: 'الحكم', h: 'p-series.', w: '' } ], s: [['', h]], ans: v ? 'diverges' : 'converges' }; }
+ZMD['3-4'] = {
+P: [
+lct('m25b', 'الميد الثاني 2025 · السؤال 3 (2)', R`Using the limit comparison test, determine whether $\displaystyle\sum\frac{5k+1}{3k^2}$ converges.`, R`$\frac{5k+1}{3k^2}$`,
+  R`b_k=\frac{k}{k^2}=\frac1k\ (\text{harmonic, diverges})`, R`\lim\frac{(5k+1)/(3k^2)}{1/k}=\lim\frac{5k^2+k}{3k^2}=\frac53\in(0,\infty)`, R`\text{diverges (LCT)}`, R`\text{diverges}`, R`اكتب إن $\sum\frac1k$ متباعدة و $0<\frac53<\infty$.`,
+  prl(R`Use the LCT on $\sum\dfrac{2k+3}{k^2+1}$.`, ['1/k', '1/k²', 'k'], 1, R`$\frac{k}{k^2}=\frac1k$.`)),
+lct('m24b1', 'الميد الثاني 2024 (الفصل الأول) · السؤال 3 (C)', R`Does $\displaystyle\sum_{k=4}^\infty\frac{k^4+2k-1}{k^5+3k+1}$ converge?`, R`$\frac{k^4+2k-1}{k^5+3k+1}$`,
+  R`b_k=\frac{k^4}{k^5}=\frac1k`, R`\lim\frac{k^5+2k^2-k}{k^5+3k+1}=1`, R`1\in(0,\infty),\ \sum\tfrac1k\ \text{div}\Rightarrow\text{diverges}`, R`\text{diverges}`, '',
+  prl(R`Use the LCT on $\sum\dfrac{k^2+1}{k^3+k}$.`, ['1/k', '1/k²', '1/k³'], 1, R`$\frac{k^2}{k^3}$.`)),
+lct('m23b2', 'الميد الثاني 2023 (الفصل الثاني) · A1', R`Does $\displaystyle\sum\frac{k^5+10k^3-2}{k^6+10}$ converge?`, R`$\frac{k^5+10k^3-2}{k^6+10}$`,
+  R`b_k=\frac{k^5}{k^6}=\frac1k`, R`\lim\frac{k^6+10k^4-2k}{k^6+10}=1`, R`\Rightarrow\text{diverges}`, R`\text{diverges}`, '',
+  prl(R`Use the LCT on $\sum\dfrac{k^3+1}{k^5+2}$.`, ['1/k²', '1/k', '1/k³'], 0, R`$\frac{k^3}{k^5}=\frac1{k^2}$.`)),
+lct('f24a', 'فاينل 2024 (الفصل الأول) · السؤال 3 (2)', R`Does $\displaystyle\sum_{k=2}^\infty\frac{2k+5}{k^3+\sqrt k}$ converge?`, R`$\frac{2k+5}{k^3+\sqrt k}$`,
+  R`b_k=\frac{k}{k^3}=\frac1{k^2}\ (p=2,\ \text{converges})`, R`\lim\frac{2k^3+5k^2}{k^3+\sqrt k}=2`, R`2\in(0,\infty)\Rightarrow\text{converges}`, R`\text{converges}`, R`$\sqrt k$ أقل من $k^3$ فما يأثر.`,
+  prl(R`Use the LCT on $\sum\dfrac{3k+1}{k^3+\sqrt k}$.`, ['1/k²', '1/k', '1/k³'], 0, R`$\frac{k}{k^3}$.`)),
+lct('f23', 'فاينل 2023 · السؤال 2 (2)', R`Prove $\displaystyle\sum_{k=2}^\infty\frac{-3+2k}{k^2-\sqrt k}$ diverges.`, R`$\frac{2k-3}{k^2-\sqrt k}$`,
+  R`b_k=\frac1k`, R`\lim\frac{2k^2-3k}{k^2-\sqrt k}=2`, R`\Rightarrow\text{diverges}`, R`\text{diverges}`, R`(إجابة طالب منشورة استخدمت $\frac{2k-3}{k^2}\ge\frac{2k}{k^2}$، وهذا غلط. LCT هو الصح.)`,
+  prl(R`Use the LCT on $\sum\dfrac{4k-1}{k^2+3}$.`, ['1/k', '1/k²', 'k'], 1, R`$\frac{k}{k^2}$.`)),
+lct('pr', 'نموذج تدريبي 1 · (a)', R`Determine convergence: $\displaystyle\sum\frac{2k+3}{k^3+1}$.`, R`$\frac{2k+3}{k^3+1}$`,
+  R`b_k=\frac1{k^2}`, R`\lim\frac{2k^3+3k^2}{k^3+1}=2`, R`\Rightarrow\text{converges}`, R`\text{converges}`, '',
+  prl(R`Use the LCT on $\sum\dfrac{k+2}{k^4+1}$.`, ['1/k³', '1/k', '1/k⁴'], 0, R`$\frac{k}{k^4}$.`)),
+{ src: 'm25b', from: 'الميد الثاني 2025 · السؤال 3 (4)', q: R`Is $\displaystyle\sum\frac{|\cos(k+1)|}{k^2}$ convergent?`, ar: R`$|\cos|\le1$.`, g: [R`$\frac{|\cos(k+1)|}{k^2}$`], r: 'الحكم', law: CT,
+  s: [ { o: 'نحصر', e: R`0\le\frac{|\cos(k+1)|}{k^2}\le\frac{1}{k^2}`, n: R`$\sum\frac1{k^2}$.` }, { o: R`$\sum\frac{1}{k^2}$`, e: R`p=2>1\Rightarrow\text{converges}`, n: 'الحكم.' }, { o: 'CT', e: R`\Rightarrow\sum\frac{|\cos(k+1)|}{k^2}\ \text{converges}` } ],
+  ans: R`\text{converges (CT)}`, chk: '', zb: Z(R`لازم $0\le$ في المتباينة.`, 'CT'),
+  pr: { q: R`Does $\sum\dfrac{|\sin k|}{k^3}$ converge?`, in: [ { k: 'الحكم', opts: ['converges', 'diverges'], v: 0, st: 'CT', h: R`$\le\frac1{k^3}$.`, w: '' } ], s: [[R`\le\tfrac1{k^3}`, '']], ans: 'converges' } },
+{ src: 'm24b2', from: 'الميد الثاني 2024 (الفصل الثاني) · السؤال 3 (2)', q: R`Deduce the convergence of $\displaystyle\sum\frac{|\cos(k^2+1)|}{k^2+1}$.`, ar: R`نقارن بـ $\sum\frac{1}{k^2+1}$ اللي أثبتناها بالتكامل.`, g: [R`$\frac{|\cos(k^2+1)|}{k^2+1}$`], r: 'الحكم', law: CT,
+  s: [ { o: 'نحصر', e: R`0\le\frac{|\cos(k^2+1)|}{k^2+1}\le\frac{1}{k^2+1}`, n: 'CT.' }, { o: 'CT', e: R`\sum\frac1{k^2+1}\ \text{converges}\Rightarrow\text{converges}` } ],
+  ans: R`\text{converges}`, chk: '', zb: Z('"Deduce" يعني استخدم الفرع السابق.', 'CT'),
+  pr: { q: R`Does $\sum\dfrac{4+\sin k}{k^2}$ converge?`, in: [ { k: 'الحكم', opts: ['converges', 'diverges'], v: 0, st: 'CT', h: R`$\le\frac5{k^2}$.`, w: '' } ], s: [[R`\le\tfrac5{k^2}`, '']], ans: 'converges' } },
+{ src: 'pr', from: 'نموذج تدريبي 1 · (b)', q: R`Determine convergence: $\displaystyle\sum\frac{2+\cos k}{\sqrt k}$.`, ar: R`$2+\cos k\ge1$، فنحصرها من تحت.`, g: [R`$\frac{2+\cos k}{\sqrt k}$`], r: 'الحكم', law: CT,
+  s: [ { o: 'نحصر من تحت', e: R`\frac{2+\cos k}{\sqrt k}\ge\frac{1}{\sqrt k}\ge0`, n: R`$\sum\frac1{\sqrt k}$.` }, { o: R`$p=\frac12$`, e: R`\sum\frac{1}{\sqrt k}\ \text{diverges}`, n: 'CT.' }, { o: 'CT', e: R`\Rightarrow\text{diverges}` } ],
+  ans: R`\text{diverges}`, chk: '', zb: Z('للتباعد: الحصر من تحت بمتباعدة.', 'CT'),
+  pr: { q: R`Does $\sum\dfrac{3+\sin k}{k}$ converge?`, in: [ { k: 'الحكم', opts: ['diverges', 'converges'], v: 0, st: 'CT من تحت', h: R`$\ge\frac2k$.`, w: '' } ], s: [[R`\ge\tfrac2k`, '']], ans: 'diverges' } }
+],
+T: [
+  { src: 'm25b', q: R`Using the LCT, $\sum\frac{5k+1}{3k^2}$`, o: [R`diverges (compare with $\frac1k$, $L=\frac53$)`, R`converges (compare with $\frac1{k^2}$)`, R`converges to $\frac53$`, 'can’t tell'], a: 0, s: [[R`L=\tfrac53`, '']], w: { 1: R`$b_k$ غلط.` } },
+  { src: 'm25b', q: R`$\sum\frac{|\cos(k+1)|}{k^2}$`, o: [R`converges by the CT with $\frac1{k^2}$`, 'diverges', 'converges by the ratio test', 'can’t tell'], a: 0, s: [[R`\le\tfrac1{k^2}`, '']], w: {} },
+  { src: 'm24b1', q: R`$\sum_{k=4}\frac{k^4+2k-1}{k^5+3k+1}$`, o: [R`diverges (LCT with $\frac1k$)`, R`converges (LCT with $\frac1{k^2}$)`, 'converges to $1$', 'can’t tell'], a: 0, s: [[R`L=1`, '']], w: {} },
+  { src: 'f24a', q: R`$\sum_{k=2}\frac{2k+5}{k^3+\sqrt k}$`, o: [R`converges (LCT with $\frac1{k^2}$)`, 'diverges', 'can’t tell', 'converges to $2$'], a: 0, s: [[R`L=2`, '']], w: {} },
+  { src: 'm23b3', q: R`$\sum\frac{4+\sin k}{k^2}$`, o: [R`converges (CT with $\frac5{k^2}$)`, 'diverges', 'can’t tell', 'converges to $5$'], a: 0, s: [[R`\le\tfrac5{k^2}`, '']], w: {} }
+],
+S: [ { n: 'LCT', f: R`\lim\frac{a_k}{b_k}=L\in(0,\infty)`, sym: R`$b_k$ = أعلى الأسس`, when: 'كسور جبرية.', ex: R`$\frac{5k+1}{3k^2}$ مع $\frac1k$`, note: '' }, { n: 'CT', f: R`0\le a_k\le b_k`, when: 'sin/cos.', ex: R`$\frac{|\cos|}{k^2}\le\frac1{k^2}$`, note: 'تحت متقاربة أو فوق متباعدة.' } ]
+};
+})();
+
+(function(){
+var AST = { f: R`$$\sum(-1)^ka_k,\ a_k>0:\ \ (1)\ \lim a_k=0\ \ (2)\ a_{k+1}\le a_k\ \Rightarrow\ \text{converges}$$`, why: R`الإشارات تتناوب، واختبار المتسلسلة المتناوبة (AST) له شرطين بس.`, know: R`فيه $(-1)^k$ أو $(-1)^{k+1}$.`, when: R`اكتب $a_k>0$ ثم الشرطين بأرقامهم. التناقص: بالمشتقة أو بالنسبة $\frac{a_{k+1}}{a_k}\le1$.` };
+var Z = function (trap) { return { law: R`AST: $a_k\to0$ و متناقصة`, when: R`$(-1)^k$.`, key: 'إثبات التناقص.', trap: trap, spot: R`$(-1)^k$ في الحد.` }; };
+function ast(src, from, q, ak, lim, dec, pr, trap) { return { src: src, from: from, q: q, ar: R`متسلسلة متناوبة: نطبق AST.`, g: [ak], r: 'الحكم', law: AST,
+  s: [ { o: R`$a_k>0$`, e: ak.replace(/\$/g, '') + '>0', n: 'الشرط الأول.' }, { o: R`(1) $\lim a_k$`, e: lim, n: 'الشرط الثاني.' }, { o: '(2) متناقصة', e: dec, n: 'الحكم.' }, { o: 'الحكم', e: R`\text{converges (AST)}` } ],
+  ans: R`\text{converges}`, chk: '', zb: Z(trap || ''), pr: pr }; }
+var PRA = function (q, h) { return { q: q, in: [ { k: R`$\lim a_k$`, v: 0, st: 'الشرط الأول', h: h, w: '0.' }, { k: 'الحكم', opts: ['converges (AST)', 'diverges'], v: 0, st: 'الحكم', h: 'الشرطين متحققين؟', w: '' } ], s: [[R`a_k\to0,\ \text{decreasing}`, '']], ans: 'converges' }; };
+ZMD['3-5'] = {
+P: [
+ast('m25b', 'الميد الثاني 2025 · السؤال 3 (3)', R`Using the alternating series test, determine whether $\displaystyle\sum(-1)^k\frac{2^k}{k!}$ converges.`, R`$a_k=\frac{2^k}{k!}$`,
+  R`0<\frac{2^k}{k!}=\frac{2}{1}\cdot\frac22\cdots\frac2k\le\frac4k\to0\ \Rightarrow\ a_k\to0\ (\text{squeeze})`, R`\frac{a_{k+1}}{a_k}=\frac{2^{k+1}/(k+1)!}{2^k/k!}=\frac{2}{k+1}\le1\ (k\ge1)`,
+  PRA(R`Does $\sum(-1)^k\dfrac{3^k}{k!}$ converge?`, R`$k!$ أسرع.`), R`$\frac{(k+1)!}{k!}=k+1$.`),
+ast('m24b2', 'الميد الثاني 2024 (الفصل الثاني) · السؤال 3 (3)', R`Determine whether $\displaystyle\sum\frac{(-1)^k}{k^2+1}$ converges.`, R`$a_k=\frac{1}{k^2+1}$`,
+  R`\lim\frac1{k^2+1}=0`, R`a_{k+1}=\frac{1}{(k+1)^2+1}<\frac{1}{k^2+1}=a_k`, PRA(R`Does $\sum\dfrac{(-1)^k}{k+1}$ converge?`, R`$\frac1{k+1}\to0$.`)),
+ast('m23b2', 'الميد الثاني 2023 (الفصل الثاني) · A3', R`Does $\displaystyle\sum_{k=2}^\infty\frac{(-1)^k}{k^2}$ converge?`, R`$a_k=\frac1{k^2}$`,
+  R`\frac{1}{k^2}\to0`, R`\frac{1}{(k+1)^2}<\frac{1}{k^2}`, PRA(R`Does $\sum\dfrac{(-1)^k}{\sqrt k}$ converge?`, R`$\frac{1}{\sqrt k}\to0$.`)),
+ast('pr', 'نموذج تدريبي 1', R`Use the AST for $\displaystyle\sum(-1)^k\frac{k}{k^2+1}$.`, R`$a_k=\frac{k}{k^2+1}$`,
+  R`\frac{k}{k^2+1}\to0`, R`f(x)=\frac{x}{x^2+1},\ f'(x)=\frac{1-x^2}{(x^2+1)^2}\le0\ (x\ge1)`, PRA(R`Does $\sum(-1)^k\dfrac{k}{k^2+4}$ converge?`, R`$\to0$.`), 'التناقص بالمشتقة لما المقارنة المباشرة صعبة.'),
+ast('pr', 'نموذج تدريبي 2 · (b)', R`Does $\displaystyle\sum(-1)^{k+1}\frac{3}{k}$ converge?`, R`$a_k=\frac3k$`,
+  R`\frac3k\to0`, R`\frac{3}{k+1}<\frac3k`, PRA(R`Does $\sum(-1)^{k+1}\dfrac{5}{k}$ converge?`, R`$\frac5k\to0$.`)),
+{ src: 'bk', q: R`Does $\displaystyle\sum(-1)^{k+1}\frac{k^2}{k+1}$ converge?`, ar: R`قبل AST: هل الحد يروح للصفر؟`, g: [R`$\frac{k^2}{k+1}$`], r: 'الحكم', law: AST,
+  s: [ { o: R`$\lim a_k$`, e: R`\frac{k^2}{k+1}\to\infty\ne0`, x: 'الشرط الأول فشل.', n: 'الحكم.' }, { o: 'kth-term test', e: R`\text{diverges}` } ],
+  ans: R`\text{diverges}`, chk: '', zb: Z(R`إذا $a_k\not\to0$ لا تكمل AST: تتباعد مباشرة.`),
+  pr: { q: R`Does $\sum(-1)^k\dfrac{k}{k+1}$ converge?`, in: [ { k: 'الحكم', opts: ['diverges', 'converges'], v: 0, st: 'نهاية الحد', h: R`$\frac{k}{k+1}\to1$.`, w: '' } ], s: [[R`\to\pm1\ne0`, '']], ans: 'diverges' } }
+],
+T: [
+  { src: 'm25b', q: R`Using the AST, $\sum(-1)^k\frac{2^k}{k!}$`, o: ['converges', 'diverges', 'can’t tell', 'converges absolutely only'], a: 0, s: [[R`\tfrac{2^k}{k!}\to0,\ \tfrac{2}{k+1}\le1`, '']], w: {} },
+  { src: 'm24b2', q: R`$\sum\frac{(-1)^k}{k^2+1}$`, o: ['converges by the AST', 'diverges', 'can’t tell', 'converges to $0$'], a: 0, s: [[R`\to0,\ \downarrow`, '']], w: {} },
+  { src: 'm23b3', q: R`$\sum_{k=3}(-1)^k\frac{2}{3k-1}$`, o: ['converges by the AST', 'diverges', 'can’t tell', 'converges absolutely'], a: 0, s: [[R`\tfrac2{3k-1}\to0,\ f'<0`, '']], w: { 3: R`$\sum\frac{2}{3k-1}$ تتباعد (LCT مع $\frac1k$).` } },
+  { src: 'm23b1', q: R`$\sum\frac{(-1)^k}{k}$`, o: ['converges', 'diverges', 'can’t tell', 'converges absolutely'], a: 0, s: [[R`\tfrac1k\to0,\ \downarrow`, '']], w: { 1: 'التوافقية المتناوبة تتقارب.', 3: R`$\sum\frac1k$ تتباعد.` } },
+  { src: 'bk', q: R`$\sum(-1)^{k+1}\frac{k^2}{k+1}$`, o: ['diverges (terms do not → 0)', 'converges by the AST', 'can’t tell', 'converges to $1$'], a: 0, s: [[R`\to\infty`, '']], w: {} }
+],
+S: [ { n: 'AST', f: R`a_k>0,\ a_k\to0,\ a_{k+1}\le a_k`, when: R`$(-1)^k$.`, ex: R`$\sum(-1)^k\frac{2^k}{k!}$`, note: R`التناقص: $\frac{a_{k+1}}{a_k}\le1$ أو $f'<0$.` } ]
+};
+})();
+
+(function(){
+var RAT = { f: R`$$L=\lim\left|\frac{a_{k+1}}{a_k}\right|\ \ \text{or}\ \ L=\lim\sqrt[k]{|a_k|}:\quad L<1\ \text{abs. conv.},\ L>1\ \text{div.},\ L=1\ \text{no info}$$`,
+  why: R`Ratio للعاملي $k!$ والأسس، وRoot لما الحد كله أس $k$.`, know: R`$k!$ أو $c^k$ ← Ratio. $(\dots)^k$ ← Root.`, when: 'اكتب $L$ وقارن بـ 1.' };
+var ABS = { f: R`$$\sum|a_k|\ \text{conv}\Rightarrow\text{absolutely};\quad \sum|a_k|\ \text{div but}\ \sum a_k\ \text{conv (AST)}\Rightarrow\text{conditionally}$$`, why: 'السؤال يطلب التصنيف: مطلق أو مشروط أو متباعد.', know: '"absolutely, conditionally or divergent".', when: R`افحص $\sum|a_k|$ أول، وإذا تباعدت جرّب AST.` };
+var Z = function (trap, law) { return { law: law, when: '', key: R`حساب $L$ أو فحص $\sum|a_k|$.`, trap: trap, spot: '"absolutely / conditionally".' }; };
+function cls(src, from, q, a, law, steps, ans, trap, prq, prv) { return { src: src, from: from, q: q, ar: R`نصنفها: مطلق، مشروط، أو متباعد.`, g: [a], r: 'التصنيف', law: law === '' ? RAT : ABS, s: steps, ans: ans, chk: '', zb: Z(trap, law === '' ? R`$L<1$ مطلق، $L>1$ متباعد` : 'مطلق ← مشروط ← متباعد'),
+  pr: { q: prq, in: [ { k: 'التصنيف', opts: ['absolutely convergent', 'conditionally convergent', 'divergent'], v: prv, st: 'التصنيف', h: R`افحص $\sum|a_k|$ أو $L$.`, w: '' } ], s: [['', '']], ans: ['absolutely convergent', 'conditionally convergent', 'divergent'][prv] } }; }
+ZMD['3-6'] = {
+P: [
+cls('f24a', 'فاينل 2024 (الفصل الأول) · السؤال 3 (1)', R`Absolutely, conditionally, or divergent: $\displaystyle\sum(-1)^k\frac{1+\cos k}{k^3+2}$.`, R`$(-1)^k\frac{1+\cos k}{k^3+2}$`, 'A',
+  [ { o: R`$|a_k|$`, e: R`|a_k|=\frac{1+\cos k}{k^3+2}\le\frac{2}{k^3+2}\le\frac{2}{k^3}`, x: R`$1+\cos k\le2$.`, n: 'CT.' }, { o: 'CT', e: R`\sum\frac2{k^3}\ \text{conv}\ (p=3)\Rightarrow\sum|a_k|\ \text{conv}`, n: 'التصنيف.' }, { o: 'التصنيف', e: R`\text{absolutely convergent}` } ],
+  R`\text{absolutely convergent}`, '', R`Classify $\sum(-1)^k\dfrac{2+\sin k}{k^4}$.`, 0),
+cls('f24b', 'فاينل 2024 (الفصل الثاني) · السؤال 3 (2)', R`Absolutely, conditionally, or divergent: $\displaystyle\sum\frac{(-1)^{k+1}}{\sqrt[3]{k}}$.`, R`$\frac{(-1)^{k+1}}{k^{1/3}}$`, 'A',
+  [ { o: R`$\sum|a_k|$`, e: R`\sum\frac1{k^{1/3}}:\ p=\tfrac13\le1\Rightarrow\text{diverges}`, x: 'مو مطلق.', n: 'AST.' }, { o: 'AST', e: R`\frac{1}{k^{1/3}}\to0,\ \text{decreasing}\Rightarrow\sum a_k\ \text{converges}`, n: 'التصنيف.' }, { o: 'التصنيف', e: R`\text{conditionally convergent}` } ],
+  R`\text{conditionally convergent}`, 'مشروط = القيمة المطلقة تتباعد والأصلية تتقارب.', R`Classify $\sum\dfrac{(-1)^k}{\sqrt k}$.`, 1),
+cls('f24c', 'فاينل 2024 (الفصل الثالث) · السؤال 4 (4)', R`Classify $\displaystyle\sum(-1)^{k+1}\frac{k}{1+k^2}$.`, R`$(-1)^{k+1}\frac{k}{1+k^2}$`, 'A',
+  [ { o: R`$\sum|a_k|$ بـ LCT مع $\frac1k$`, e: R`\lim\frac{k/(1+k^2)}{1/k}=1\Rightarrow\sum\frac{k}{1+k^2}\ \text{diverges}`, n: 'AST.' }, { o: 'AST', e: R`\frac{k}{1+k^2}\to0,\ f'=\frac{1-x^2}{(1+x^2)^2}\le0`, n: 'التصنيف.' }, { o: 'التصنيف', e: R`\text{conditionally convergent}` } ],
+  R`\text{conditionally convergent}`, '', R`Classify $\sum(-1)^k\dfrac{k}{k^2+3}$.`, 1),
+cls('m23b2', 'الميد الثاني 2023 (الفصل الثاني) · السؤال 2 A1', R`Classify $\displaystyle\sum\frac{\sin k}{k^7}$.`, R`$\frac{\sin k}{k^7}$`, 'A',
+  [ { o: R`$|a_k|$`, e: R`\left|\frac{\sin k}{k^7}\right|\le\frac1{k^7}`, n: 'CT.' }, { o: 'التصنيف', e: R`p=7>1\Rightarrow\text{absolutely convergent}` } ], R`\text{absolutely convergent}`, '', R`Classify $\sum\dfrac{\cos k}{k^2}$.`, 0),
+cls('f24a', 'فاينل 2024 (الفصل الأول) · السؤال 3 (4)', R`Classify $\displaystyle\sum_{k=2}^\infty(-1)^{k+1}\frac{2^k}{k!}$.`, R`$\frac{2^k}{k!}$`, '',
+  [ { o: 'Ratio', e: R`\left|\frac{a_{k+1}}{a_k}\right|=\frac{2^{k+1}}{(k+1)!}\cdot\frac{k!}{2^k}=\frac{2}{k+1}`, n: 'النهاية.' }, { o: R`$L$`, e: R`L=\lim\frac{2}{k+1}=0<1\Rightarrow\text{absolutely convergent}` } ], R`\text{absolutely convergent}`, R`$\frac{k!}{(k+1)!}=\frac{1}{k+1}$.`, R`Classify $\sum(-1)^k\dfrac{5^k}{k!}$.`, 0),
+cls('f24c', 'فاينل 2024 (الفصل الثالث) · السؤال 4 (1)', R`Classify $\displaystyle\sum_{k=4}^\infty(-1)^k\frac{3^k}{4^kk!}$.`, R`$\frac{3^k}{4^kk!}$`, '',
+  [ { o: 'Ratio', e: R`\frac{3/4}{k+1}\to0`, n: 'الحكم.' }, { o: 'الحكم', e: R`L=0<1\Rightarrow\text{absolutely convergent}` } ], R`\text{absolutely convergent}`, '', R`Classify $\sum\dfrac{2^k}{3^kk!}$.`, 0),
+cls('pr', 'نموذج تدريبي 1 · (3)', R`Does $\displaystyle\sum\frac{k!}{k^k}$ converge?`, R`$\frac{k!}{k^k}$`, '',
+  [ { o: 'Ratio', e: R`\frac{(k+1)!}{(k+1)^{k+1}}\cdot\frac{k^k}{k!}=\frac{k^k}{(k+1)^k}=\left(\frac{k}{k+1}\right)^k`, n: 'النهاية.' }, { o: R`$L$`, e: R`\left(1+\tfrac1k\right)^{-k}\to\frac1e<1\Rightarrow\text{converges}` } ], R`\text{converges (absolutely)}`, R`$\left(1+\frac1k\right)^k\to e$.`, R`Classify $\sum\dfrac{k^2}{2^k}$.`, 0),
+cls('pr', 'نموذج تدريبي 2 · (3)', R`Does $\displaystyle\sum\frac{3^k}{k^22^k}$ converge?`, R`$\frac{3^k}{k^22^k}$`, '',
+  [ { o: 'Ratio', e: R`\frac32\cdot\frac{k^2}{(k+1)^2}\to\frac32`, n: 'الحكم.' }, { o: 'الحكم', e: R`L=\tfrac32>1\Rightarrow\text{diverges}` } ], R`\text{diverges}`, '', R`Classify $\sum\dfrac{4^k}{k\,3^k}$.`, 2),
+cls('m23b1', 'الميد الثاني 2023 (الفصل الأول)', R`Classify $\displaystyle\sum\left(\frac{1+3k}{2-5k}\right)^{2k}$.`, R`$\left(\frac{1+3k}{2-5k}\right)^{2k}$`, '',
+  [ { o: 'Root', e: R`\sqrt[k]{|a_k|}=\left|\frac{1+3k}{2-5k}\right|^2`, n: 'النهاية.' }, { o: R`$L$`, e: R`\left(\tfrac35\right)^2=\tfrac{9}{25}<1\Rightarrow\text{absolutely convergent}` } ], R`\text{absolutely convergent}`, R`الأس $2k$ يعطي مربع بعد الجذر.`, R`Classify $\sum\left(\dfrac{2k}{3k+1}\right)^k$.`, 0),
+cls('f24a', 'فاينل 2024 (الفصل الأول) · السؤال 3 (3)', R`Classify $\displaystyle\sum_{k=0}^\infty\left(\frac{k-3k^2}{1+2k^2}\right)^k$.`, R`$\left(\frac{k-3k^2}{1+2k^2}\right)^k$`, '',
+  [ { o: 'Root', e: R`\left|\frac{k-3k^2}{1+2k^2}\right|\to\frac32`, n: 'الحكم.' }, { o: 'الحكم', e: R`L=\tfrac32>1\Rightarrow\text{diverges}` } ], R`\text{diverges}`, R`القيمة المطلقة: $|-\frac32|$.`, R`Classify $\sum\left(\dfrac{3k}{k+2}\right)^k$.`, 2),
+cls('f24b', 'فاينل 2024 (الفصل الثاني) · السؤال 3 (3)', R`Classify $\displaystyle\sum\frac{2k^2-k}{\sqrt[3]{k^5+3k}}$.`, R`$\frac{2k^2-k}{\sqrt[3]{k^5+3k}}$`, 'A',
+  [ { o: 'نهاية الحد', e: R`a_k\sim\frac{2k^2}{k^{5/3}}=2k^{1/3}\to\infty\ne0`, n: 'الحكم.' }, { o: 'الحكم', e: R`\text{diverges (kth-term)}` } ], R`\text{divergent}`, 'جرّب الحد النوني أول.', R`Classify $\sum\dfrac{k^2}{k+1}$.`, 2)
+],
+T: [
+  { src: 'm23b1', q: R`$\sum(-1)^k\frac{5}{\sqrt k}$ is:`, o: ['conditionally convergent', 'absolutely convergent', 'divergent', 'geometric'], a: 0, s: [[R`\sum\tfrac5{\sqrt k}\ \text{div},\ \text{AST conv}`, '']], w: { 1: R`$p=\frac12$.` } },
+  { src: 'm23b2', q: R`$\sum\left(\frac{4+2k}{3-k}\right)^k$`, o: [R`diverges (root $\to2$)`, 'converges absolutely', 'converges conditionally', 'can’t tell'], a: 0, s: [[R`\left|\tfrac{2k}{-k}\right|\to2`, '']], w: {} },
+  { src: 'f24a', q: R`$\sum(-1)^k\frac{1+\cos k}{k^3+2}$`, o: ['absolutely convergent', 'conditionally convergent', 'divergent', 'can’t tell'], a: 0, s: [[R`\le\tfrac2{k^3}`, '']], w: {} },
+  { src: 'f24b', q: R`$\sum\frac{(-1)^{k+1}}{\sqrt[3]k}$`, o: ['conditionally convergent', 'absolutely convergent', 'divergent', 'can’t tell'], a: 0, s: [[R`p=\tfrac13,\ \text{AST}`, '']], w: {} },
+  { src: 'f24c', q: R`$\sum(-1)^{k+1}\frac{k}{1+k^2}$`, o: ['conditionally convergent', 'absolutely convergent', 'divergent', 'can’t tell'], a: 0, s: [[R`\text{LCT }\tfrac1k\ \text{div},\ \text{AST}`, '']], w: {} }
+],
+S: [ { n: 'Ratio', f: R`L=\lim\left|\frac{a_{k+1}}{a_k}\right|`, when: R`$k!$ و $c^k$.`, ex: R`$\frac{2^k}{k!}$: $L=0$`, note: R`$L=1$ ما يحكم.` }, { n: 'Root', f: R`L=\lim\sqrt[k]{|a_k|}`, when: R`$(\dots)^k$.`, ex: R`$\frac9{25}$`, note: '' }, { n: 'مطلق ومشروط', f: R`\sum|a_k|\ \text{conv}\Rightarrow\text{abs.}`, when: '', ex: R`$\frac{(-1)^k}{\sqrt[3]k}$ مشروط`, note: '' } ]
+};
+})();
+
+(function(){
+var PSR = { f: R`$$\text{Ratio: } \lim\left|\frac{a_{k+1}}{a_k}\right|<1\ \Rightarrow\ |x-c|<R;\quad \text{then test } x=c\pm R \text{ separately}$$`,
+  why: 'نصف القطر من Ratio، بس الأطراف لازم تنفحص لحالها (Ratio يعطي 1 عندها).', know: R`متسلسلة فيها $(x-c)^k$.`, when: 'اكتب $R$ ثم افحص كل طرف بالاختبار المناسب.' };
+var Z = function (trap) { return { law: R`Ratio ← $|x-c|<R$ ← الأطراف`, when: '"radius and interval".', key: 'فحص الأطراف.', trap: trap, spot: R`$(x-c)^k$ أو $(ax+b)^k$.` }; };
+function pw(src, from, q, steps, ans, trap, pr) { return { src: src, from: from, q: q, ar: R`نلقى نصف القطر $R$ بـ Ratio، ثم نفحص الطرفين.`, g: [q.match(/\$[^$]*\$/)[0]], r: R`$R$ وفترة التقارب`, law: PSR, s: steps, ans: ans, chk: '', zb: Z(trap), pr: pr }; }
+ZMD['3-7'] = {
+P: [
+pw('f24a', 'فاينل 2024 (الفصل الأول) · السؤال 4، وفاينل 2023', R`Find the radius and interval of convergence of $\displaystyle\sum\frac{(2x+1)^k}{k\,3^k}$.`,
+  [ { o: 'Ratio', e: R`\left|\frac{(2x+1)^{k+1}}{(k+1)3^{k+1}}\cdot\frac{k3^k}{(2x+1)^k}\right|=\frac{k}{k+1}\cdot\frac{|2x+1|}{3}\to\frac{|2x+1|}{3}`, n: 'الشرط.' },
+    { o: 'الشرط', e: R`\frac{|2x+1|}{3}<1\Rightarrow|2x+1|<3\Rightarrow-2<x<1`, n: R`$R$.` },
+    { o: R`$R$`, e: R`|x+\tfrac12|<\tfrac32\Rightarrow R=\tfrac32`, x: R`نطلع 2 من القيمة المطلقة: $R$ مو 3.`, n: 'الطرف الأيسر.' },
+    { o: R`$x=-2$`, e: R`\sum\frac{(-3)^k}{k3^k}=\sum\frac{(-1)^k}{k}\ \text{converges (AST)}`, n: 'الطرف الأيمن.' },
+    { o: R`$x=1$`, e: R`\sum\frac{3^k}{k3^k}=\sum\frac1k\ \text{diverges}`, n: 'الفترة.' },
+    { o: 'الفترة', e: R`[-2,1)` } ],
+  R`R=\tfrac32,\quad [-2,1)`, R`$|2x+1|<3$ تعطي $R=\frac32$ مو 3.`,
+  { q: R`Find $R$ for $\sum\dfrac{(2x-1)^k}{k\,5^k}$.`, in: [ { k: '$R$', v: 2.5, st: R`$|2x-1|<5$`, h: R`$|x-\frac12|<\frac52$.`, w: R`$\frac52$.` } ], s: [[R`R=\tfrac52`, '']], ans: R`$\frac52$` }),
+pw('pr', 'نموذج تدريبي 1', R`$\displaystyle\sum\frac{(x-3)^k}{k\,2^k}$: find $R$ and the interval.`,
+  [ { o: 'Ratio', e: R`\frac{|x-3|}{2}<1\Rightarrow|x-3|<2\Rightarrow1<x<5,\ R=2`, n: 'الأطراف.' }, { o: R`$x=1$`, e: R`\sum\frac{(-1)^k}{k}\ \text{conv}`, n: '' }, { o: R`$x=5$`, e: R`\sum\frac1k\ \text{div}`, n: '' }, { o: 'الفترة', e: R`[1,5)` } ],
+  R`R=2,\ [1,5)`, '', { q: R`Find the interval of $\sum\dfrac{(x-1)^k}{k\,4^k}$.`, in: [ { k: 'الفترة', opts: ['[−3, 5)', '(−3, 5)', '[−3, 5]', '(−3, 5]'], v: 0, st: 'الأطراف', h: R`$x=-3$: متناوبة. $x=5$: توافقية.`, w: '' } ], s: [[R`[-3,5)`, '']], ans: R`$[-3,5)$` }),
+pw('m23b3', 'الميد الثاني 2023 (الفصل الثالث)', R`Find $R$ and the interval of $\displaystyle\sum\frac{x^k}{k\,2^{k+1}}$.`,
+  [ { o: 'Ratio', e: R`\frac{|x|}{2}<1\Rightarrow R=2`, n: 'الأطراف.' }, { o: R`$x=2$`, e: R`\sum\frac{2^k}{k2^{k+1}}=\frac12\sum\frac1k\ \text{div}`, n: '' }, { o: R`$x=-2$`, e: R`\frac12\sum\frac{(-1)^k}{k}\ \text{conv}`, n: '' }, { o: 'الفترة', e: R`[-2,2)` } ],
+  R`R=2,\ [-2,2)`, '', { q: R`Find $R$ of $\sum\dfrac{x^k}{3^k}$.`, in: [ { k: '$R$', v: 3, st: 'Ratio', h: R`$\frac{|x|}{3}<1$.`, w: '3.' } ], s: [[R`3`, '']], ans: '3' }),
+pw('f24b', 'فاينل 2024 (الفصل الثاني) · السؤال 4 (1)', R`Find the radius and interval of $\displaystyle\sum\frac{(x-1)^k}{k!}$.`,
+  [ { o: 'Ratio', e: R`\frac{|x-1|^{k+1}}{(k+1)!}\cdot\frac{k!}{|x-1|^k}=\frac{|x-1|}{k+1}\to0<1\ \text{for all } x`, n: 'النتيجة.' }, { o: 'النتيجة', e: R`R=\infty,\ (-\infty,\infty)` } ],
+  R`R=\infty,\ \mathbb{R}`, R`$k!$ في المقام ← $R=\infty$.`, { q: R`Find $R$ of $\sum\dfrac{x^k}{k!}$.`, in: [ { k: '$R$', opts: ['∞', '1', '0', 'e'], v: 0, st: 'Ratio', h: R`$\frac{|x|}{k+1}\to0$.`, w: '' } ], s: [[R`\infty`, '']], ans: R`$\infty$` }),
+pw('m23b2', 'الميد الثاني 2023 (الفصل الثاني) · B', R`Find the radius and interval of $\displaystyle\sum k!\,(x-e)^k$.`,
+  [ { o: 'Ratio', e: R`(k+1)|x-e|\to\infty\ \text{unless}\ x=e`, n: 'النتيجة.' }, { o: 'النتيجة', e: R`R=0,\ \text{converges only at } x=e` } ],
+  R`R=0,\ \{e\}`, R`(المفتاح المنشور كتب "$\mathbb R-\{e\}$" وهذا غلط.)`, { q: R`Find $R$ of $\sum k!\,x^k$.`, in: [ { k: '$R$', v: 0, st: 'Ratio', h: R`$(k+1)|x|\to\infty$.`, w: '0.' } ], s: [[R`0`, '']], ans: '0' }),
+pw('m23b1', 'الميد الثاني 2023 (الفصل الأول)', R`Find the interval and sum of $\displaystyle\sum_{k=0}^\infty(3x-1)^k$.`,
+  [ { o: R`هندسية $r=3x-1$`, e: R`|3x-1|<1\Rightarrow0<x<\tfrac23`, x: 'الأطراف: $|r|=1$ تتباعد.', n: 'المجموع.' }, { o: 'المجموع', e: R`\frac{1}{1-(3x-1)}=\frac{1}{2-3x}` } ],
+  R`(0,\tfrac23),\quad \frac{1}{2-3x}`, 'الهندسية ما تتقارب عند الأطراف أبداً.', { q: R`Find the sum of $\sum_{k=0}^\infty(2x)^k$ at $x=\tfrac14$.`, in: [ { k: 'المجموع', v: 2, st: 'الهندسية', h: R`$\frac{1}{1-1/2}$.`, w: '2.' } ], s: [[R`2`, '']], ans: '2' }),
+pw('f24b', 'فاينل 2024 (الفصل الثاني) · السؤال 4 (2)', R`Find the radius and the sum $f(x)$ of $\displaystyle\sum_{k=1}^\infty\frac{(x+1)^k}{3^k}$. Then $f(0)$.`,
+  [ { o: R`هندسية $r=\frac{x+1}{3}$`, e: R`|x+1|<3\Rightarrow R=3,\ (-4,2)`, n: 'المجموع.' }, { o: R`الحد الأول ($k=1$)`, e: R`f(x)=\frac{(x+1)/3}{1-(x+1)/3}=\frac{x+1}{2-x}`, n: R`$f(0)$.` }, { o: R`$f(0)$`, e: R`\frac12` } ],
+  R`R=3,\ f(x)=\frac{x+1}{2-x},\ f(0)=\frac12`, R`البداية $k=1$: الحد الأول $\frac{x+1}{3}$.`, { q: R`For $\sum_{k=1}^\infty\dfrac{(x-1)^k}{2^k}$ find $f(2)$.`, in: [ { k: R`$f(2)$`, v: 1, st: 'المجموع', h: R`$r=\frac12$، الحد الأول $\frac12$.`, w: '1.' } ], s: [[R`\frac{1/2}{1/2}=1`, '']], ans: '1' })
+],
+T: [
+  { src: 'f24a', q: R`$\sum\frac{(2x+1)^k}{k3^k}$: $R$ and interval`, o: [R`$R=\frac32$, $[-2,1)$`, R`$R=3$, $(-4,2)$`, R`$R=\frac32$, $(-2,1]$`, R`$R=\frac13$, $[-2,1]$`], a: 0, s: [[R`|2x+1|<3`, ''], [R`x=-2\ \text{conv},\ x=1\ \text{div}`, '']], w: { 1: 'نسيت تطلع 2.', 2: 'الأطراف معكوسة.' } },
+  { src: 'f24b', q: R`$\sum\frac{(x-1)^k}{k!}$`, o: [R`$R=\infty$, $\mathbb R$`, R`$R=1$, $(0,2)$`, '$R=0$', '$R=e$'], a: 0, s: [[R`\tfrac{|x-1|}{k+1}\to0`, '']], w: {} },
+  { src: 'm23b2', q: R`$\sum k!(x-e)^k$`, o: [R`$R=0$, converges only at $x=e$`, R`$R=\infty$`, '$R=1$', '$R=e$'], a: 0, s: [[R`(k+1)|x-e|\to\infty`, '']], w: {} },
+  { src: 'm23b1', q: R`$\sum_{k=0}(3x-1)^k$: interval and sum`, o: [R`$(0,\frac23)$, $\frac1{2-3x}$`, R`$(-1,1)$, $\frac1{1-x}$`, R`$[0,\frac23]$, $\frac1{2-3x}$`, R`$(0,\frac23)$, $\frac1{3x-2}$`], a: 0, s: [[R`|3x-1|<1`, '']], w: { 2: 'الأطراف تتباعد.' } },
+  { src: 'm23b3', q: R`$\sum\frac{x^k}{k2^{k+1}}$`, o: [R`$R=2$, $[-2,2)$`, R`$R=2$, $(-2,2]$`, R`$R=\frac12$`, R`$R=2$, $[-2,2]$`], a: 0, s: [[R`x=2:\ \text{harmonic}`, '']], w: {} }
+],
+S: [ { n: 'متسلسلة القوى', f: R`\lim\left|\tfrac{a_{k+1}}{a_k}\right|<1\Rightarrow|x-c|<R`, when: '"radius and interval".', ex: R`$|2x+1|<3\Rightarrow R=\frac32$`, note: 'افحص الطرفين.' }, { n: 'حالات خاصة', f: R`k!\ \text{below}\Rightarrow R=\infty;\quad k!\ \text{above}\Rightarrow R=0`, when: '', ex: '', note: '' } ]
+};
+})();
+
+(function(){
+var EL = { f: R`$$\text{eliminate } t:\ \ t=\dots \text{ and substitute,}\ \ \text{or}\ \ \cos^2t+\sin^2t=1$$`, why: R`نبي علاقة بين $x$ و $y$ بدون $t$ عشان نعرف شكل المنحنى.`, know: R`$x$ و $y$ مكتوبين بدلالة $t$.`, when: R`خطي في $t$ ← حل لـ $t$. sin/cos ← المتطابقة.` };
+var Z = function (trap) { return { law: R`حذف $t$`, when: 'معادلات بارامترية.', key: R`عزل $t$ أو المتطابقة.`, trap: trap, spot: R`$x=f(t),\ y=g(t)$.` }; };
+ZMD['4-1'] = {
+P: [
+{ src: 'ex', q: R`Eliminate $t$: $x=t+1$, $y=t^2$.`, ar: R`$x$ خطي في $t$ فنعزل $t$.`, g: [R`$x=t+1,\ y=t^2$`], r: R`العلاقة بين $x$ و $y$`, law: EL,
+  s: [ { o: R`نعزل $t$`, e: R`t=x-1`, n: R`نعوض في $y$.` }, { o: 'نعوض', e: R`y=(x-1)^2`, x: 'قطع مكافئ رأسه $(1,0)$.' } ],
+  ans: R`y=(x-1)^2`, chk: R`$t=2$: $(3,4)$، و $(3-1)^2=4$ ✓`, zb: Z(R`$t=x-1$ مو $x+1$.`),
+  pr: { q: R`Eliminate $t$: $x=t-2$, $y=t^2$. Find $y$ when $x=1$.`, in: [ { k: R`$y$`, v: 9, st: 'التعويض', h: R`$y=(x+2)^2$.`, w: R`$(1+2)^2=9$.` } ], s: [[R`y=(x+2)^2`, '']], ans: '9' } },
+{ src: 'ex', q: R`Identify the curve $x=3\cos t$, $y=3\sin t$.`, ar: 'نستخدم المتطابقة.', g: [R`$x=3\cos t,\ y=3\sin t$`], r: 'الشكل', law: EL,
+  s: [ { o: 'نربع ونجمع', e: R`x^2+y^2=9\cos^2t+9\sin^2t=9`, n: 'الشكل.' }, { o: 'الشكل', e: R`\text{circle, centre }(0,0),\ r=3` } ],
+  ans: R`x^2+y^2=9`, chk: '', zb: Z('نفس المعامل للاثنين ← دائرة.'),
+  pr: { q: R`$x=5\cos t$, $y=5\sin t$: the radius is?`, in: [ { k: 'نصف القطر', v: 5, st: 'المتطابقة', h: R`$x^2+y^2=25$.`, w: '5.' } ], s: [[R`x^2+y^2=25`, '']], ans: '5' } },
+{ src: 'bk', q: R`Identify the curve $x=2\cos t$, $y=3\sin t$.`, ar: 'معاملين مختلفين ← قطع ناقص.', g: [R`$x=2\cos t,\ y=3\sin t$`], r: 'الشكل', law: EL,
+  s: [ { o: R`نعزل cos و sin`, e: R`\cos t=\frac x2,\ \sin t=\frac y3`, n: 'المتطابقة.' }, { o: 'المتطابقة', e: R`\frac{x^2}{4}+\frac{y^2}{9}=1`, x: 'قطع ناقص، عكس عقارب الساعة.' } ],
+  ans: R`\frac{x^2}{4}+\frac{y^2}{9}=1`, chk: '', zb: Z(R`$\frac{x^2}{4}$ مع $x$ مو مع $y$.`),
+  pr: { q: R`$x=4\cos t$, $y=\sin t$: write $\frac{x^2}{a}+y^2=1$, $a=$?`, in: [ { k: '$a$', v: 16, st: 'المتطابقة', h: R`$\cos t=\frac x4$.`, w: '16.' } ], s: [[R`\frac{x^2}{16}+y^2=1`, '']], ans: '16' } },
+{ src: 'nt', q: R`$x=e^t$, $y=e^{2t}$. What curve is traced?`, ar: R`$e^{2t}=(e^t)^2$، بس انتبه للمجال.`, g: [R`$x=e^t,\ y=e^{2t}$`], r: 'المنحنى', law: EL,
+  s: [ { o: 'العلاقة', e: R`y=(e^t)^2=x^2`, n: 'المجال.' }, { o: 'المجال', e: R`x=e^t>0`, x: 'نص القطع المكافئ اليمين بس.' } ],
+  ans: R`y=x^2,\ x>0`, chk: '', zb: Z(R`لا تنسى القيد $x>0$.`),
+  pr: { q: R`$x=t^2$, $y=t^4$: which is true?`, in: [ { k: 'المنحنى', opts: ['y = x², x ≥ 0', 'y = x² for all x', 'y = 2x'], v: 0, st: 'المجال', h: R`$t^2\ge0$.`, w: '' } ], s: [[R`y=x^2,\ x\ge0`, '']], ans: R`$y=x^2,\ x\ge0$` } }
+],
+T: [
+  { src: 'ex', q: R`Eliminating $t$ from $x=t+1$, $y=t^2$ gives:`, o: [R`$y=(x-1)^2$`, R`$y=x^2+1$`, R`$y=(x+1)^2$`, R`$x=y^2-1$`], a: 0, s: [[R`t=x-1`, '']], w: { 2: R`$t=x-1$.` } },
+  { src: 'ex', q: R`$x=3\cos t$, $y=3\sin t$ is:`, o: ['a circle of radius $3$', 'an ellipse with axes $3$ and $1$', 'a line', 'a parabola'], a: 0, s: [[R`x^2+y^2=9`, '']], w: {} },
+  { src: 'bk', q: R`$x=2\cos t$, $y=3\sin t$ is:`, o: [R`the ellipse $\frac{x^2}4+\frac{y^2}9=1$`, R`the circle $x^2+y^2=6$`, R`the ellipse $\frac{x^2}9+\frac{y^2}4=1$`, 'a hyperbola'], a: 0, s: [[R`\tfrac{x^2}{4}+\tfrac{y^2}{9}=1`, '']], w: { 2: 'بدلت المحاور.' } },
+  { src: 'nt', q: R`$x=e^t$, $y=e^{2t}$ traces:`, o: [R`$y=x^2$ for $x>0$`, R`$y=x^2$ for all $x$`, R`$y=2x$`, R`$y=e^x$`], a: 0, s: [[R`e^t>0`, '']], w: {} },
+  { src: 'nt', q: R`$x=t^2-2$, $y=t^3-t$: the point at $t=1$ is`, o: [R`$(-1,0)$`, R`$(1,0)$`, R`$(-2,0)$`, R`$(-1,1)$`], a: 0, s: [[R`x=1-2,\ y=1-1`, '']], w: {} }
+],
+S: [ { n: 'حذف الوسيط', f: R`t=\dots\ \text{or}\ \cos^2+\sin^2=1`, when: 'معادلات بارامترية.', ex: R`$x=2\cos t,\ y=3\sin t$ ← قطع ناقص`, note: 'انتبه لقيود المجال.' } ]
+};
+})();
+
+(function(){
+var DY = { f: R`$$\frac{dy}{dx}=\frac{dy/dt}{dx/dt};\quad \text{horizontal: } \tfrac{dy}{dt}=0,\ \tfrac{dx}{dt}\ne0;\quad \text{vertical: } \tfrac{dx}{dt}=0,\ \tfrac{dy}{dt}\ne0$$`, why: R`ما عندنا $y$ بدلالة $x$، فنشتق الاثنين بالنسبة لـ $t$ ونقسم.`, know: 'معادلات بارامترية مع "slope" أو "tangent".', when: R`المماس: النقطة من $t$، والميل من $\frac{dy}{dx}$ عند $t$.` };
+var Z = function (trap) { return { law: R`$\frac{dy}{dx}=\frac{\dot y}{\dot x}$`, when: 'ميل أو مماس بارامتري.', key: R`النقطة والميل من نفس $t$.`, trap: trap, spot: '"tangent line at t = …".' }; };
+ZMD['4-2'] = {
+P: [
+{ src: 'ex', q: R`For $x=t^2-2$, $y=t^3-t$: find the tangent line at $t=1$.`, ar: 'نحتاج النقطة والميل.', g: [R`$x=t^2-2,\ y=t^3-t$`, '$t=1$'], r: 'معادلة المماس', law: DY,
+  s: [ { o: 'النقطة', e: R`x=1-2=-1,\ y=1-1=0\Rightarrow(-1,0)`, n: 'المشتقات.' }, { o: R`$\frac{dy}{dx}$`, e: R`\frac{dy}{dx}=\frac{3t^2-1}{2t}`, n: 'عند $t=1$.' }, { o: R`عند $t=1$`, e: R`\frac{3-1}{2}=1`, n: 'المعادلة.' }, { o: 'المماس', e: R`y-0=1(x+1)\Rightarrow y=x+1` } ],
+  ans: R`y=x+1`, chk: '', zb: Z(R`لا تعوض $t$ في معادلة المماس: استخدم $x$ و $y$.`),
+  pr: { q: R`For $x=t^2$, $y=t^3$: the slope at $t=2$?`, in: [ { k: 'الميل', v: 3, st: R`$\frac{3t^2}{2t}$`, h: R`$\frac{12}{4}$.`, w: '3.' } ], s: [[R`\frac{3t}{2}=3`, '']], ans: '3' } },
+{ src: 'ex', q: R`For $x=t^2-2$, $y=t^3-t$: find the horizontal and vertical tangents.`, ar: 'أفقي: البسط صفر. رأسي: المقام صفر.', g: ['نفس المنحنى'], r: 'نقاط المماسات', law: DY,
+  s: [ { o: R`أفقي: $\frac{dy}{dt}=0$`, e: R`3t^2-1=0\Rightarrow t=\pm\tfrac{1}{\sqrt3}`, n: 'النقاط.' }, { o: 'النقاط', e: R`x=\tfrac13-2=-\tfrac53,\ y=\pm\tfrac{1}{3\sqrt3}\mp\tfrac{1}{\sqrt3}=\mp\tfrac{2}{3\sqrt3}`, n: 'رأسي.' }, { o: R`رأسي: $\frac{dx}{dt}=0$`, e: R`2t=0\Rightarrow t=0\Rightarrow(-2,0)` } ],
+  ans: R`\text{H: }\left(-\tfrac53,\mp\tfrac{2}{3\sqrt3}\right);\ \text{V: }(-2,0)`, chk: '', zb: Z(R`أفقي ← $\dot y=0$، رأسي ← $\dot x=0$.`),
+  pr: { q: R`For $x=t^2+1$, $y=t^3-3t$: the vertical tangent is at which $x$?`, in: [ { k: R`$x$`, v: 1, st: R`$\dot x=0$`, h: R`$2t=0\Rightarrow t=0$.`, w: R`$x=1$.` } ], s: [[R`t=0\Rightarrow(1,0)`, '']], ans: '1' } },
+{ src: 'bk', q: R`For $x=2\cos t$, $y=3\sin t$: find $\dfrac{dy}{dx}$.`, ar: 'نقسم المشتقتين.', g: [R`$x=2\cos t,\ y=3\sin t$`], r: R`$\frac{dy}{dx}$`, law: DY,
+  s: [ { o: 'المشتقات', e: R`\frac{dx}{dt}=-2\sin t,\quad \frac{dy}{dt}=3\cos t`, n: 'نقسم.' }, { o: 'نقسم', e: R`\frac{dy}{dx}=\frac{3\cos t}{-2\sin t}=-\frac32\cot t` } ],
+  ans: R`-\frac32\cot t`, chk: '', zb: Z(R`$(\cos t)'=-\sin t$.`),
+  pr: { q: R`For $x=\cos t$, $y=2\sin t$: $\frac{dy}{dx}$ at $t=\frac\pi4$?`, in: [ { k: 'الميل', v: -2, st: 'القسمة', h: R`$\frac{2\cos t}{-\sin t}$.`, w: '−2.' } ], s: [[R`-2\cot\tfrac\pi4=-2`, '']], ans: '−2' } },
+{ src: 'pr', from: 'نموذج تدريبي 2 · (a)', q: R`$x=t^2$, $y=t^3-3t$: find the tangent line at $t=2$.`, ar: 'نقطة وميل.', g: [R`$x=t^2,\ y=t^3-3t$`, '$t=2$'], r: 'المماس', law: DY,
+  s: [ { o: 'النقطة', e: R`(4,\ 8-6)=(4,2)`, n: 'الميل.' }, { o: 'الميل', e: R`\frac{3t^2-3}{2t}=\frac{12-3}{4}=\frac94`, n: 'المعادلة.' }, { o: 'المماس', e: R`y-2=\tfrac94(x-4)` } ],
+  ans: R`y-2=\frac94(x-4)`, chk: '', zb: Z(''),
+  pr: { q: R`$x=t^2$, $y=t^3-3t$: slope at $t=1$?`, in: [ { k: 'الميل', v: 0, st: 'الميل', h: R`$\frac{3-3}{2}$.`, w: '0 (أفقي).' } ], s: [[R`0`, '']], ans: '0' } }
+],
+T: [
+  { src: 'ex', q: R`For $x=t^2-2$, $y=t^3-t$, $\frac{dy}{dx}$ at $t=1$ is:`, o: ['$1$', '$2$', R`$\frac12$`, '$0$'], a: 0, s: [[R`\frac{2}{2}`, '']], w: {} },
+  { src: 'ex', q: 'The vertical tangent of $x=t^2-2$, $y=t^3-t$ is at:', o: [R`$(-2,0)$`, R`$(-1,0)$`, R`$(0,0)$`, 'none'], a: 0, s: [[R`2t=0`, '']], w: {} },
+  { src: 'bk', q: R`For $x=2\cos t$, $y=3\sin t$, $\frac{dy}{dx}=$`, o: [R`$-\frac32\cot t$`, R`$\frac32\cot t$`, R`$-\frac23\tan t$`, R`$3\cos t$`], a: 0, s: [[R`\frac{3\cos t}{-2\sin t}`, '']], w: { 2: 'قلبت الكسر.' } },
+  { src: 'nt', q: 'Horizontal tangents occur where:', o: [R`$\frac{dy}{dt}=0$ and $\frac{dx}{dt}\ne0$`, R`$\frac{dx}{dt}=0$`, R`$\frac{dy}{dx}$ is undefined`, '$t=0$'], a: 0, s: [[R`\tfrac{dy}{dx}=0`, '']], w: {} },
+  { src: 'pr', q: R`$x=t^2$, $y=t^3-3t$: the slope at $t=2$ is`, o: [R`$\frac94$`, R`$\frac49$`, '$3$', R`$\frac{12}{4}$`], a: 0, s: [[R`\frac{9}{4}`, '']], w: {} }
+],
+S: [ { n: 'الميل البارامتري', f: R`\frac{dy}{dx}=\frac{dy/dt}{dx/dt}`, when: '', ex: R`$\frac{3t^2-1}{2t}$`, note: R`أفقي $\dot y=0$، رأسي $\dot x=0$.` } ]
+};
+})();
+
+(function(){
+var DOM = { f: R`$$\sqrt{g}:\ g\ge0\qquad \ln g:\ g>0\qquad \frac pq:\ q\ne0$$`, why: 'نفس شروط تفاضل 1 بس على $(x,y)$، والجواب منطقة في المستوى.', know: '"domain" لدالة متغيرين.', when: 'اكتب الشرط كمتباينة في $x$ و $y$.' };
+var PATH = { f: R`$$\text{two paths with different limits}\Rightarrow\lim_{(x,y)\to(a,b)}f\ \text{DNE}$$`, why: R`النهاية لازم تكون نفسها من كل الاتجاهات. لو لقينا مسارين يعطون قيم مختلفة، ما فيه نهاية.`, know: R`التعويض يعطي $\frac00$، والسؤال "show ... does not exist".`, when: R`جرّب $x=0$، $y=0$، $y=mx$، أو $x=y^n$ اللي يخلي الدرجات متساوية.` };
+var SQZ = { f: R`$$|f(x,y)|\le g(x,y)\to0\ \Rightarrow\ \lim f=0$$`, why: 'لما نتوقع إن النهاية صفر (درجة البسط أعلى)، نحصرها.', know: R`$\frac{x^2}{x^2+y^2}\le1$ أو $|\sin|\le|y|$.`, when: 'Squeeze.' };
+var Z = function (trap, law) { return { law: law, when: '', key: 'اختيار المسار الصح.', trap: trap, spot: R`$(x,y)\to(0,0)$.` }; };
+function dne(src, from, q, f, p1, p2, pr, trap) { return { src: src, from: from, q: q, ar: R`نجرب مسارين ونثبت إنهم يعطون قيمتين مختلفتين.`, g: [f], r: 'إثبات إن النهاية غير موجودة', law: PATH,
+  s: [ { o: 'المسار الأول', e: p1, n: 'مسار ثاني.' }, { o: 'المسار الثاني', e: p2, n: 'النتيجة.' }, { o: 'النتيجة', e: R`\text{two different values}\Rightarrow\text{DNE}` } ], ans: R`\text{does not exist}`, chk: '', zb: Z(trap || 'مسار واحد ما يكفي لإثبات الوجود.', 'مسارين مختلفين ← DNE'), pr: pr }; }
+var PRD = function (q, v1, h) { return { q: q, in: [ { k: R`النهاية على المسار $y=x$`, v: v1, st: 'المسار', h: h, w: '' }, { k: 'الحكم', opts: ['DNE', 'exists = 0'], v: 0, st: 'المقارنة', h: R`قارن مع المسار $x=0$ (يعطي 0).`, w: '' } ], s: [['', h]], ans: 'DNE' }; };
+ZMD['5-1'] = {
+P: [
+{ src: 'm23b2', from: 'الميد الثاني 2023 (الفصل الثاني) · السؤال 3 (A)', q: R`Find the domain of $f(x,y)=\ln(x+y)+xy^5$.`, ar: 'ln يحتاج موجب.', g: [R`$\ln(x+y)+xy^5$`], r: 'المجال', law: DOM,
+  s: [ { o: 'شرط ln', e: R`x+y>0`, x: R`$xy^5$ معرّف دايماً.`, n: 'نكتب.' }, { o: 'المجال', e: R`\{(x,y):\ x+y>0\}` } ], ans: R`\{(x,y):x+y>0\}`, chk: '', zb: Z(R`$>$ مو $\ge$.`, 'شروط المجال'),
+  pr: { q: R`Domain of $\ln(2x-y)$?`, in: [ { k: 'المجال', opts: ['y < 2x', 'y > 2x', 'y ≤ 2x'], v: 0, st: 'الشرط', h: R`$2x-y>0$.`, w: '' } ], s: [[R`y<2x`, '']], ans: R`$y<2x$` } },
+{ src: 'm23b3', from: 'الميد الثاني 2023 (الفصل الثالث)', q: R`Find the domain of $f(x,y)=y\ln(y-2x)$.`, ar: 'نفس الشرط.', g: [R`$y\ln(y-2x)$`], r: 'المجال', law: DOM,
+  s: [ { o: 'الشرط', e: R`y-2x>0\Rightarrow y>2x` } ], ans: R`\{(x,y): y>2x\}`, chk: '', zb: Z('المنطقة فوق الخط بدونه.', 'شروط المجال'),
+  pr: { q: R`Domain of $\ln(x-3y)$?`, in: [ { k: 'المجال', opts: ['x > 3y', 'x ≥ 3y', 'y > 3x'], v: 0, st: 'الشرط', h: '', w: '' } ], s: [[R`x>3y`, '']], ans: R`$x>3y$` } },
+{ src: 'm23b1', from: 'الميد الثاني 2023 (الفصل الأول)', q: R`Find the domain of $f(x,y)=\sqrt{x^2+y^2-4}$.`, ar: 'الجذر.', g: [R`$\sqrt{x^2+y^2-4}$`], r: 'المجال', law: DOM,
+  s: [ { o: 'الشرط', e: R`x^2+y^2\ge4`, x: 'برا الدائرة نصف قطرها 2 وعليها.' } ], ans: R`\{x^2+y^2\ge4\}`, chk: '', zb: Z(R`$\ge$ تشمل الدائرة نفسها.`, 'شروط المجال'),
+  pr: { q: R`Domain of $\sqrt{9-x^2-y^2}$?`, in: [ { k: 'المجال', opts: ['inside and on the circle of radius 3', 'outside the circle of radius 3', 'ℝ²'], v: 0, st: 'الشرط', h: R`$x^2+y^2\le9$.`, w: '' } ], s: [[R`x^2+y^2\le9`, '']], ans: 'داخل الدائرة وعليها' } },
+{ src: 'm23b2', from: 'الميد الثاني 2023 (الفصل الثاني) · السؤال 3 (B)', q: R`Evaluate $\displaystyle\lim_{(x,y)\to(\pi,1)}\frac{\cos(xy)}{y^2+1}$.`, ar: 'الدالة متصلة عند النقطة فنعوض.', g: [R`$\frac{\cos xy}{y^2+1}$`], r: 'النهاية',
+  law: { f: R`$$f\ \text{continuous at }(a,b)\Rightarrow\lim f=f(a,b)$$`, why: 'المقام ما يتصفر، والدوال متصلة.', know: R`التعويض ما يعطي $\frac00$.`, when: 'عوّض أول.' },
+  s: [ { o: 'نعوض', e: R`\frac{\cos(\pi\cdot1)}{1+1}=\frac{-1}{2}` } ], ans: R`-\frac12`, chk: '', zb: Z(R`$\cos\pi=-1$.`, 'التعويض'),
+  pr: { q: R`Evaluate $\lim_{(x,y)\to(0,2)}\dfrac{e^{xy}+y}{x+1}$.`, in: [ { k: 'النهاية', v: 3, st: 'التعويض', h: R`$\frac{1+2}{1}$.`, w: '3.' } ], s: [[R`3`, '']], ans: '3' } },
+dne('m23b2', 'الميد الثاني 2023 (الفصل الثاني) · السؤال 3 (C)', R`Show that $\displaystyle\lim_{(x,y)\to(0,0)}\frac{\sqrt[3]{x}\,y^2}{x+y^3}$ does not exist.`, R`$\frac{x^{1/3}y^2}{x+y^3}$`,
+  R`x=0:\ \frac{0}{y^3}=0`, R`x=y^3:\ \frac{y\cdot y^2}{y^3+y^3}=\frac{y^3}{2y^3}=\frac12`,
+  PRD(R`Show $\lim_{(0,0)}\dfrac{xy}{x^2+y^2}$ DNE.`, 0.5, R`$\frac{x^2}{2x^2}$.`), R`$x=y^3$ يخلي البسط والمقام نفس الدرجة.`),
+dne('m23b3', 'الميد الثاني 2023 (الفصل الثالث)', R`Show that $\displaystyle\lim_{(x,y)\to(0,0)}\frac{xy}{2x^2-3y^2}$ does not exist.`, R`$\frac{xy}{2x^2-3y^2}$`,
+  R`x=0:\ 0`, R`x=y:\ \frac{y^2}{2y^2-3y^2}=-1`, PRD(R`Show $\lim_{(0,0)}\dfrac{2xy}{x^2+3y^2}$ DNE.`, 0.5, R`$\frac{2x^2}{4x^2}$.`)),
+dne('pr', 'نموذج تدريبي 1 · (a)', R`Show $\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^2-y^2}{x^2+y^2}$ does not exist.`, R`$\frac{x^2-y^2}{x^2+y^2}$`,
+  R`y=0:\ \frac{x^2}{x^2}=1`, R`x=0:\ \frac{-y^2}{y^2}=-1`, { q: R`$\lim_{(0,0)}\dfrac{x^2-2y^2}{x^2+y^2}$ along $x=0$?`, in: [ { k: 'النهاية', v: -2, st: 'المسار', h: R`$\frac{-2y^2}{y^2}$.`, w: '−2.' } ], s: [[R`-2`, '']], ans: '−2' }),
+dne('f23', 'فاينل 2023 · السؤال 3 (1)', R`Prove $\displaystyle\lim_{(x,y)\to(0,1)}\frac{(1-y)\ln(1+x)}{x^2+(y-1)^2}$ does not exist.`, R`$\frac{(1-y)\ln(1+x)}{x^2+(y-1)^2}$`,
+  R`x=0:\ \frac{(1-y)\cdot0}{(y-1)^2}=0`, R`1-y=x:\ \frac{x\ln(1+x)}{2x^2}=\frac{\ln(1+x)}{2x}\to\frac12\ (\text{L'Hôpital})`,
+  { q: R`$\lim_{x\to0}\dfrac{\ln(1+x)}{x}=$?`, in: [ { k: 'النهاية', v: 1, st: 'لوبيتال', h: R`$\frac{1/(1+x)}{1}$.`, w: '1.' } ], s: [[R`1`, '']], ans: '1' }, R`النقطة $(0,1)$ مو $(0,0)$.`),
+{ src: 'm23b1', from: 'الميد الثاني 2023 (الفصل الأول)', q: R`Evaluate $\displaystyle\lim_{(x,y)\to(0,0)}\frac{3x^2\sin y}{5x^2+2y^2}$.`, ar: 'نتوقع صفر، فنحصر.', g: [R`$\frac{3x^2\sin y}{5x^2+2y^2}$`], r: 'النهاية', law: SQZ,
+  s: [ { o: 'نحصر الكسر', e: R`\frac{x^2}{5x^2+2y^2}\le\frac15`, n: 'القيمة المطلقة.' }, { o: 'نحصر', e: R`\left|\frac{3x^2\sin y}{5x^2+2y^2}\right|\le\frac35|\sin y|\le\frac35|y|\to0`, n: 'النتيجة.' }, { o: 'Squeeze', e: R`\lim=0` } ],
+  ans: R`0`, chk: '', zb: Z(R`$|\sin y|\le|y|$.`, 'Squeeze'),
+  pr: { q: R`Evaluate $\lim_{(0,0)}\dfrac{x^2y}{x^2+y^2}$.`, in: [ { k: 'النهاية', v: 0, st: 'Squeeze', h: R`$\le|y|$.`, w: '0.' } ], s: [[R`0`, '']], ans: '0' } }
+],
+T: [
+  { src: 'm23b2', q: R`The domain of $f=\ln(x+y)+xy^5$ is:`, o: [R`$\{x+y>0\}$`, R`$\{x>0,\ y>0\}$`, R`$\mathbb R^2$`, R`$\{x+y\ge0\}$`], a: 0, s: [[R`x+y>0`, '']], w: {} },
+  { src: 'm23b2', q: R`$\lim_{(\pi,1)}\frac{\cos(xy)}{y^2+1}=$`, o: [R`$-\frac12$`, R`$\frac12$`, '$-1$', '$0$'], a: 0, s: [[R`\tfrac{-1}{2}`, '']], w: {} },
+  { src: 'm23b2', q: R`$\lim_{(0,0)}\frac{\sqrt[3]x\,y^2}{x+y^3}$`, o: [R`does not exist ($0$ vs $\frac12$)`, '$=0$', R`$=\frac12$`, '$=1$'], a: 0, s: [[R`x=0\to0,\ x=y^3\to\tfrac12`, '']], w: {} },
+  { src: 'm23b1', q: R`$\lim_{(0,0)}\frac{3x^2\sin y}{5x^2+2y^2}=$`, o: ['$0$', R`$\frac35$`, 'does not exist', R`$\frac37$`], a: 0, s: [[R`\le\tfrac35|y|`, '']], w: {} },
+  { src: 'm23b3', q: R`$\lim_{(0,0)}\frac{xy}{2x^2-3y^2}$`, o: ['does not exist', '$=0$', '$=-1$', R`$=\frac12$`], a: 0, s: [[R`0\ \text{vs}\ -1`, '']], w: {} }
+],
+S: [ { n: 'المجال', f: R`\ln:\ >0,\ \sqrt{}:\ \ge0`, when: '', ex: R`$x+y>0$`, note: '' }, { n: 'DNE بمسارين', f: R`\text{path}_1\ne\text{path}_2`, when: R`$\frac00$`, ex: R`$x=0$ و $x=y^3$`, note: 'اختر مسار يساوي الدرجات.' }, { n: 'Squeeze', f: R`|f|\le g\to0`, when: 'نتوقع صفر.', ex: '', note: '' } ]
+};
+})();
+
+(function(){
+var PD = { f: R`$$f_x=\frac{\partial f}{\partial x}\ (y\ \text{constant}),\qquad f_y=\frac{\partial f}{\partial y}\ (x\ \text{constant}),\qquad f_{xy}=(f_x)_y$$`, why: 'نشتق بالنسبة لمتغير ونعامل الباقي كثوابت.', know: '"partial derivative" أو $f_x$.', when: 'المشتقات العليا: الترتيب من اليسار لليمين.' };
+var Z = function (trap) { return { law: 'الباقي ثوابت', when: '', key: 'قاعدة الضرب والسلسلة.', trap: trap, spot: R`$f_x$، $f_{xx}$، $f_{xy}$.` }; };
+ZMD['5-2'] = {
+P: [
+{ src: 'm23b3', from: 'الميد الثاني 2023 (الفصل الثالث)', q: R`$f(x,y)=xe^{2x-3y}-x^2\cos y-\sqrt[3]{xy}$. Find $f_x$ and $f_{xx}$.`, ar: R`نشتق بـ $x$ و $y$ ثابت.`, g: ['$f$'], r: R`$f_x$ و $f_{xx}$`, law: PD,
+  s: [
+    { o: R`الحد الأول (ضرب)`, e: R`(xe^{2x-3y})_x=e^{2x-3y}+2xe^{2x-3y}`, n: 'الثاني.' },
+    { o: 'الحد الثاني', e: R`(x^2\cos y)_x=2x\cos y`, x: R`$\cos y$ ثابت.`, n: 'الثالث.' },
+    { o: 'الحد الثالث', e: R`\left((xy)^{1/3}\right)_x=\tfrac13(xy)^{-2/3}\cdot y`, n: R`$f_x$.` },
+    { o: R`$f_x$`, e: R`f_x=e^{2x-3y}(1+2x)-2x\cos y-\tfrac13y(xy)^{-2/3}`, n: R`$f_{xx}$.` },
+    { o: R`$f_{xx}$`, e: R`f_{xx}=4e^{2x-3y}+4xe^{2x-3y}-2\cos y+\tfrac29y^2(xy)^{-5/3}` } ],
+  ans: R`f_{xx}=4e^{2x-3y}(1+x)-2\cos y+\tfrac29y^2(xy)^{-5/3}`, chk: '', zb: Z(R`مشتقة $(xy)^{1/3}$ بـ $x$ تطلع $y$ برا.`),
+  pr: { q: R`$f=xe^{3x+y}$. Find $f_x$ at $(0,0)$.`, in: [ { k: R`$f_x(0,0)$`, v: 1, st: 'قاعدة الضرب', h: R`$e^{3x+y}(1+3x)$.`, w: '1.' } ], s: [[R`e^0(1+0)=1`, '']], ans: '1' } },
+{ src: 'm23b3', from: 'الميد الثاني 2023 (الفصل الثالث)', q: R`$f(x,y,z)=yz\tan^{-1}x$. Find $f_{xxz}$.`, ar: R`مرتين بـ $x$ ثم بـ $z$.`, g: [R`$yz\tan^{-1}x$`], r: R`$f_{xxz}$`, law: PD,
+  s: [ { o: R`$f_x$`, e: R`\frac{yz}{1+x^2}`, n: R`$f_{xx}$.` }, { o: R`$f_{xx}$`, e: R`yz\cdot\frac{-2x}{(1+x^2)^2}`, n: R`بـ $z$.` }, { o: R`$f_{xxz}$`, e: R`\frac{-2xy}{(1+x^2)^2}` } ],
+  ans: R`-\frac{2xy}{(1+x^2)^2}`, chk: '', zb: Z(R`بـ $z$ يروح $z$ بس.`),
+  pr: { q: R`$f=xy^2z^3$: $f_{xyz}$ at $(1,1,1)$?`, in: [ { k: 'القيمة', v: 6, st: 'الاشتقاق المتتالي', h: R`$y^2z^3\to2yz^3\to6yz^2$.`, w: '6.' } ], s: [[R`6yz^2=6`, '']], ans: '6' } },
+{ src: 'ex', q: R`For $f=x^2y+y^3$, find $f_y$ and $f_{xy}$.`, ar: 'بسيط.', g: [R`$x^2y+y^3$`], r: R`$f_y$ و $f_{xy}$`, law: PD,
+  s: [ { o: R`$f_y$`, e: R`x^2+3y^2`, n: R`$f_x$.` }, { o: R`$f_x$`, e: R`2xy`, n: R`$f_{xy}$.` }, { o: R`$f_{xy}=(f_x)_y$`, e: R`2x`, x: R`و $f_{yx}=(x^2+3y^2)_x=2x$ نفسها.` } ],
+  ans: R`f_y=x^2+3y^2,\ f_{xy}=2x`, chk: '', zb: Z(''),
+  pr: { q: R`$f=x^3y^2$: $f_{xy}$ at $(1,2)$?`, in: [ { k: 'القيمة', v: 12, st: R`$f_x$ ثم بـ $y$`, h: R`$3x^2y^2\to6x^2y$.`, w: '12.' } ], s: [[R`6x^2y=12`, '']], ans: '12' } },
+{ src: 'pr', from: 'نموذج تدريبي 1 · (b)', q: R`$f=x^3y^2-e^{xy}$. Find $f_x$ and $f_y$.`, ar: 'سلسلة في $e^{xy}$.', g: ['$f$'], r: R`$f_x,\ f_y$`, law: PD,
+  s: [ { o: R`$f_x$`, e: R`3x^2y^2-ye^{xy}`, n: R`$f_y$.` }, { o: R`$f_y$`, e: R`2x^3y-xe^{xy}` } ],
+  ans: R`f_x=3x^2y^2-ye^{xy},\ f_y=2x^3y-xe^{xy}`, chk: '', zb: Z(R`$(e^{xy})_x=ye^{xy}$.`),
+  pr: { q: R`$f=e^{2xy}$: $f_x$ at $(1,0)$?`, in: [ { k: 'القيمة', v: 0, st: 'السلسلة', h: R`$2ye^{2xy}$.`, w: '0.' } ], s: [[R`0`, '']], ans: '0' } }
+],
+T: [
+  { src: 'm23b3', q: R`For $f=xe^{2x-3y}$, $f_x=$`, o: [R`$e^{2x-3y}(1+2x)$`, R`$2xe^{2x-3y}$`, R`$e^{2x-3y}$`, R`$-3xe^{2x-3y}$`], a: 0, s: [[R`\text{product}`, '']], w: {} },
+  { src: 'm23b3', q: R`For $f=yz\tan^{-1}x$, $f_{xxz}=$`, o: [R`$\frac{-2xy}{(1+x^2)^2}$`, R`$\frac{yz}{1+x^2}$`, R`$\frac{-2xyz}{(1+x^2)^2}$`, R`$\frac{y}{1+x^2}$`], a: 0, s: [[R`\cdot\ \partial_z`, '']], w: { 2: R`نسيت تشتق بـ $z$.` } },
+  { src: 'ex', q: R`For $f=x^2y+y^3$, $f_y=$`, o: [R`$x^2+3y^2$`, '$2xy$', R`$2x+3y^2$`, '$x^2$'], a: 0, s: [[R`x^2+3y^2`, '']], w: {} },
+  { src: 'ex', q: R`For $f=x^2y+y^3$, $f_{xy}=$`, o: ['$2x$', '$2y$', '$0$', '$x^2$'], a: 0, s: [[R`(2xy)_y`, '']], w: {} },
+  { src: 'pr', q: R`For $f=x^3y^2-e^{xy}$, $f_y=$`, o: [R`$2x^3y-xe^{xy}$`, R`$3x^2y^2-ye^{xy}$`, R`$2x^3y-e^{xy}$`, R`$x^3-xe^{xy}$`], a: 0, s: [[R`2x^3y-xe^{xy}`, '']], w: {} }
+],
+S: [ { n: 'المشتقات الجزئية', f: R`f_x:\ y\ \text{const},\ f_{xy}=(f_x)_y`, when: '', ex: R`$f_{xy}=f_{yx}$`, note: 'Clairaut.' } ]
+};
+})();
+
+(function(){
+var GR = { f: R`$$\nabla f=\langle f_x,f_y\rangle,\qquad D_{\mathbf u}f=\nabla f\cdot\mathbf u,\ \ \mathbf u=\frac{\mathbf v}{|\mathbf v|}$$`, why: 'المشتقة الاتجاهية = التدرج ضرب نقطي متجه الوحدة.', know: '"directional derivative" مع نقطة واتجاه.', when: R`لازم تحول الاتجاه لمتجه وحدة.` };
+var CH = { f: R`$$\frac{dz}{dt}=f_x\frac{dx}{dt}+f_y\frac{dy}{dt}$$`, why: R`$z$ يعتمد على $t$ عن طريق $x$ و $y$.`, know: R`$z=f(x,y)$ و $x,y$ دوال في $t$.`, when: 'قاعدة السلسلة.' };
+var Z = function (trap, law) { return { law: law, when: '', key: R`$|\mathbf v|$.`, trap: trap, spot: '' }; };
+ZMD['5-3'] = {
+P: [
+{ src: 'ex', q: R`For $f=x^2y+y^3$, find $D_{\mathbf u}f$ at $(1,2)$ in the direction $\langle3,4\rangle$.`, ar: 'تدرج ثم متجه وحدة ثم ضرب نقطي.', g: ['$f$', '$(1,2)$', R`$\langle3,4\rangle$`], r: R`$D_{\mathbf u}f$`, law: GR,
+  s: [ { o: R`$\nabla f$`, e: R`\langle2xy,\ x^2+3y^2\rangle`, n: 'عند النقطة.' }, { o: R`عند $(1,2)$`, e: R`\langle4,\ 13\rangle`, n: 'متجه الوحدة.' }, { o: R`$\mathbf u$`, e: R`|\langle3,4\rangle|=5\Rightarrow\mathbf u=\langle\tfrac35,\tfrac45\rangle`, n: 'الضرب.' }, { o: 'الضرب النقطي', e: R`4\cdot\tfrac35+13\cdot\tfrac45=\tfrac{12+52}{5}=\tfrac{64}{5}` } ],
+  ans: R`\frac{64}{5}`, chk: '', zb: Z(R`لا تنسى تقسم على 5.`, R`$\nabla f\cdot\mathbf u$`),
+  pr: { q: R`For $f=xy$ at $(2,1)$ along $\langle3,4\rangle$: $D_{\mathbf u}f$?`, in: [ { k: 'القيمة', v: 2.2, st: 'الضرب', h: R`$\nabla f=\langle1,2\rangle$.`, w: R`$\frac{3+8}{5}=\frac{11}{5}$` } ], s: [[R`\tfrac{11}{5}`, '']], ans: R`$\frac{11}{5}$` } },
+{ src: 'pr', from: 'نموذج تدريبي 2 · (b)', q: R`$f=xe^y$ at $(2,0)$ along $\langle1,1\rangle$: find $D_{\mathbf u}f$.`, ar: 'نفس الطريقة.', g: [R`$xe^y$`], r: R`$D_{\mathbf u}f$`, law: GR,
+  s: [ { o: R`$\nabla f$`, e: R`\langle e^y,\ xe^y\rangle=\langle1,2\rangle`, n: R`$\mathbf u$.` }, { o: R`$\mathbf u$`, e: R`\tfrac{1}{\sqrt2}\langle1,1\rangle`, n: 'الضرب.' }, { o: 'الضرب', e: R`\frac{1+2}{\sqrt2}=\frac{3}{\sqrt2}` } ],
+  ans: R`\frac{3}{\sqrt2}`, chk: '', zb: Z(R`$|\langle1,1\rangle|=\sqrt2$.`, R`$\nabla f\cdot\mathbf u$`),
+  pr: { q: R`$f=x^2+y^2$ at $(1,1)$ along $\langle1,0\rangle$: $D_{\mathbf u}f$?`, in: [ { k: 'القيمة', v: 2, st: 'الضرب', h: R`$\nabla f=\langle2,2\rangle$.`, w: '2.' } ], s: [[R`2`, '']], ans: '2' } },
+{ src: 'nt', q: R`For $f=x^2y+y^3$ at $(1,2)$, find the maximum rate of change.`, ar: R`أكبر معدل = طول التدرج.`, g: ['$f$'], r: R`$|\nabla f|$`, law: GR,
+  s: [ { o: R`$\nabla f(1,2)$`, e: R`\langle4,13\rangle`, n: 'الطول.' }, { o: 'الطول', e: R`\sqrt{16+169}=\sqrt{185}` } ],
+  ans: R`\sqrt{185}`, chk: '', zb: Z('باتجاه التدرج نفسه.', R`$|\nabla f|$`),
+  pr: { q: R`$f=xy$ at $(3,4)$: max rate?`, in: [ { k: 'القيمة', v: 5, st: 'الطول', h: R`$\nabla f=\langle4,3\rangle$.`, w: '5.' } ], s: [[R`5`, '']], ans: '5' } },
+{ src: 'nt', q: R`$z=x^2y$, $x=t^2$, $y=t^3$. Find $\dfrac{dz}{dt}$.`, ar: 'قاعدة السلسلة.', g: [R`$z=x^2y$`], r: R`$\frac{dz}{dt}$`, law: CH,
+  s: [ { o: 'المشتقات الجزئية', e: R`f_x=2xy,\ f_y=x^2`, n: R`مشتقات $t$.` }, { o: R`مشتقات $t$`, e: R`\dot x=2t,\ \dot y=3t^2`, n: 'نجمع.' }, { o: 'السلسلة', e: R`2xy\cdot2t+x^2\cdot3t^2=4t^6+3t^6=7t^6`, x: R`تحقق: $z=t^7$، و $z'=7t^6$ ✓` } ],
+  ans: R`7t^6`, chk: '', zb: Z('عوّض $x,y$ بدلالة $t$ في الآخر.', 'السلسلة'),
+  pr: { q: R`$z=xy$, $x=t$, $y=t^2$: $\frac{dz}{dt}$ at $t=1$?`, in: [ { k: 'القيمة', v: 3, st: 'السلسلة', h: R`$y\cdot1+x\cdot2t$.`, w: '3.' } ], s: [[R`3t^2=3`, '']], ans: '3' } }
+],
+T: [
+  { src: 'ex', q: R`For $f=x^2y+y^3$ at $(1,2)$ along $\langle3,4\rangle$, $D_{\mathbf u}f=$`, o: [R`$\frac{64}{5}$`, '$64$', R`$\frac{16}{5}$`, '$13$'], a: 0, s: [[R`\langle4,13\rangle\cdot\langle\tfrac35,\tfrac45\rangle`, '']], w: { 1: 'ما قسمت على 5.' } },
+  { src: 'ex', q: R`$\nabla f$ for $f=x^2y+y^3$ at $(1,2)$:`, o: [R`$\langle4,13\rangle$`, R`$\langle2,13\rangle$`, R`$\langle4,12\rangle$`, R`$\langle1,13\rangle$`], a: 0, s: [[R`\langle2xy,x^2+3y^2\rangle`, '']], w: {} },
+  { src: 'nt', q: 'The maximum rate of change of $f$ at a point is:', o: [R`$|\nabla f|$`, R`$\nabla f\cdot\langle1,1\rangle$`, R`$f_x+f_y$`, '$0$'], a: 0, s: [[R`|\nabla f|`, '']], w: {} },
+  { src: 'ex', q: R`For $z=f(x,y)$, $x(t)$, $y(t)$: $\frac{dz}{dt}=$`, o: [R`$f_x\dot x+f_y\dot y$`, R`$f_xf_y$`, R`$f_x+f_y$`, R`$f_x\dot y+f_y\dot x$`], a: 0, s: [[R`\text{chain rule}`, '']], w: {} },
+  { src: 'pr', q: R`$f=xe^y$ at $(2,0)$ along $\langle1,1\rangle$: $D_{\mathbf u}f=$`, o: [R`$\frac3{\sqrt2}$`, '$3$', R`$\frac32$`, R`$\sqrt2$`], a: 0, s: [[R`\tfrac{3}{\sqrt2}`, '']], w: {} }
+],
+S: [ { n: 'التدرج والمشتقة الاتجاهية', f: R`D_{\mathbf u}f=\nabla f\cdot\mathbf u`, when: '', ex: R`$\frac{64}{5}$`, note: 'وحّد المتجه.' }, { n: 'السلسلة', f: R`\dot z=f_x\dot x+f_y\dot y`, when: '', ex: R`$7t^6$`, note: '' } ]
+};
+})();
+
 })();</script><script>/* «زبدة» math problems (ZM): replaces a lesson's text with its problems, each solved step by step.
    Data: window.ZMD['<chapter>-<lesson>'] = {P: problems, T: 5-question test, S: summary}. Progress goes to the page's own
    state through window.__zmMark (read = every problem solved to its end, quiz = the test finished). */
@@ -933,13 +1452,20 @@ S: [
     (R.in || []).forEach(function (f, k) {
       var fid = id + '_in' + k;
       h += '<label for="' + fid + '"><span class="k">' + m(f.k) + '</span>';
-      if (f.opts) h += '<select id="' + fid + '" data-zi="' + k + '"><option value="">اختر…</option>' + f.opts.map(function (o, q) { return '<option value="' + q + '">' + esc(o) + '</option>'; }).join('') + '</select>';
+      if (f.opts) h += '<select id="' + fid + '" data-zi="' + k + '"><option value="">اختر…</option>' + order(f.opts.length, fid).map(function (q) { return '<option value="' + q + '">' + esc(f.opts[q]) + '</option>'; }).join('') + '</select>';
       else h += '<input id="' + fid + '" data-zi="' + k + '" inputmode="text" autocomplete="off" spellcheck="false" placeholder="' + esc(f.ph || 'مثلاً 3 أو 1/6 أو -2') + '">';
       h += '</label>';
     });
     h += '</div><div class="zm-nav"><button type="button" class="btn" data-zm="check">تحقق</button><button type="button" class="btn ghost" data-zm="hint">تلميح</button><button type="button" class="btn ghost" data-zm="psol" hidden>اعرض الحل</button></div><div class="zm-msg" hidden aria-live="polite"></div>'
       + '<div class="zm-sol" hidden><b>الحل:</b><ol>' + (R.s || []).map(function (x) { return '<li>' + (x[0] ? '<div style="direction:ltr;text-align:center">' + m('$$' + x[0] + '$$') + '</div>' : '') + (x[1] ? m(x[1]) : '') + '</li>'; }).join('') + '</ol>' + (R.ans ? '<p style="margin:8px 0 0"><b>الجواب:</b> ' + m(R.ans) + '</p>' : '') + '</div></div>';
     return h;
+  }
+  // the choices of a practice box in a fixed shuffled order (the right one is not always first)
+  function order(n, seed) {
+    var h = 0, i, a = []; for (i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+    for (i = 0; i < n; i++) a.push(i);
+    for (i = n - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; var j = h % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
   }
   // a typed number: 3, -2, 1/6, 2/3, sqrt(3), 1/sqrt(3), pi/2, inf, -inf, e
   function num(s) {
@@ -963,7 +1489,7 @@ S: [
       + '<p style="margin:0 0 8px;font-size:14px;color:var(--muted)">أسئلة حسابية من الاختبارات السابقة أول، وإذا ما كفت نكمل بأسئلة تدريبية. بعد كل إجابة يطلع لك الحل خطوة بخطوة.</p>';
     T.forEach(function (q, k) {
       h += '<div class="zm-tq" data-k="' + k + '"' + (k ? ' hidden' : '') + '><div class="zm-bar"><span class="zm-prog">سؤال ' + (k + 1) + ' من ' + T.length + '</span></div>' + srcChip(q.src, q.from)
-        + '<div class="tq" lang="en">' + m(q.q) + '</div><div class="zm-opts">' + q.o.map(function (o, i) { return '<button type="button" class="zm-opt" data-zo="' + i + '">' + m(o) + '</button>'; }).join('') + '</div>'
+        + '<div class="tq" lang="en">' + m(q.q) + '</div><div class="zm-opts">' + order(q.o.length, key + ':' + k).map(function (i) { return '<button type="button" class="zm-opt" data-zo="' + i + '">' + m(q.o[i]) + '</button>'; }).join('') + '</div>'
         + '<div class="zm-msg" hidden></div><div class="zm-sol" hidden><b>الحل خطوة بخطوة:</b><ol>' + (q.s || []).map(function (x) { return '<li>' + (x[0] ? '<div style="direction:ltr;text-align:center">' + m('$$' + x[0] + '$$') + '</div>' : '') + (x[1] ? m(x[1]) : '') + '</li>'; }).join('') + '</ol></div>'
         + '<div class="zm-nav" hidden><button type="button" class="btn" data-zm="tnext">' + (k < T.length - 1 ? 'السؤال التالي' : 'شوف نتيجتك') + '</button></div></div>';
     });
@@ -1061,7 +1587,7 @@ S: [
     var t = tq.closest('.zm-test'), key = t.dataset.zt, k = +tq.dataset.k, Q = D[key].T[k], msg = tq.querySelector('.zm-msg');
     if (tq.dataset.ans) return;
     tq.dataset.ans = String(i);
-    tq.querySelectorAll('.zm-opt').forEach(function (b, q) { b.disabled = true; if (q === Q.a) b.classList.add('ok'); if (q === i && i !== Q.a) b.classList.add('bad'); });
+    tq.querySelectorAll('.zm-opt').forEach(function (b) { var q = +b.dataset.zo; b.disabled = true; if (q === Q.a) b.classList.add('ok'); if (q === i && i !== Q.a) b.classList.add('bad'); });
     var ok = i === Q.a; t.dataset.score = (+t.dataset.score || 0) + (ok ? 1 : 0);
     msg.hidden = false; msg.className = 'zm-msg ' + (ok ? 'ok' : 'bad');
     msg.innerHTML = ok ? '<b>صح</b>' + (Q.why ? m(Q.why) : '') : '<b>غلط. الصحيح: ' + m(Q.o[Q.a]) + '</b>' + (Q.w && Q.w[i] ? '<span>وين الغلط: ' + m(Q.w[i]) + '</span>' : (Q.trap ? '<span>وين الغلط غالباً: ' + m(Q.trap) + '</span>' : ''));
