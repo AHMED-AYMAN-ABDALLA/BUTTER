@@ -1,7 +1,1207 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>window.__LX_COURSE="calc";</script>
+<script>window.__LX_COURSE="calc";</script><link rel="stylesheet" href="/vendor/katex/katex.min.css"><script src="/vendor/katex/katex.min.js"></script><style>/* «زبدة» math problems: one problem at a time, its solution step by step */
+.zm{--zm-eq:var(--accent-soft);font-size:15.5px;line-height:1.75}
+.zm .katex{font-size:1.08em;direction:ltr;unicode-bidi:isolate}
+.zm .katex-display{display:inline-block;max-width:100%;margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0;text-align:initial;vertical-align:middle}
+.zm .katex-display>.katex{white-space:nowrap}
+.zm .eq,.zm-law .f,.zm-ans .v,.zm-sum .it .f,.zm-sol li>div{text-align:center;direction:ltr;max-width:100%;overflow-x:auto}
+.zm-intro{margin:0 0 12px;color:var(--muted);font-size:14px}
+.zm-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.zm-tab{font:inherit;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.zm-tab[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.zm-tab.seen:not([aria-current="true"])::after{content:"✓";color:var(--ok);font-weight:700}
+.zm-tab.t2{border-style:dashed}
+.zm-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface)}
+.zm-card+.zm-card{margin-top:14px}
+.zm-sec{margin-top:16px}
+.zm-sec:first-child{margin-top:0}
+.zm-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15px;font-weight:700;color:var(--ink)}
+.zm-h .n{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:12.5px}
+.zm-src{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--amber-soft);color:var(--amber);margin-bottom:8px}
+.zm-src.gen{background:var(--accent-soft);color:var(--accent)}
+.zm-q{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--bg);border-radius:10px;padding:12px 14px;font-size:15.5px}
+.zm-q p{margin:0}.zm-q p+p{margin-top:6px}
+.zm-gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.zm-gr>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.zm-gr b{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.zm-gr ul{margin:0;padding-inline-start:18px}
+.zm-terms{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.zm-terms li{font-size:14px}.zm-terms .tt{font-weight:700;direction:ltr;unicode-bidi:isolate}
+.zm-law{border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px;background:var(--accent-soft)}
+.zm-law .f{text-align:center;font-size:1.05em}
+.zm-law dl{margin:8px 0 0;display:grid;gap:4px}
+.zm-law dt{font-weight:700;font-size:13px;color:var(--accent)}.zm-law dd{margin:0 0 4px;font-size:14.5px}
+.zm-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.zm-prog{font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px}
+.zm-dots{display:flex;gap:4px;flex:1;min-width:80px}
+.zm-dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.zm-dots i.on{background:var(--accent)}
+.zm-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.zm-step{border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.zm-step.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.zm-step .sh{display:flex;gap:8px;align-items:baseline;font-weight:700;font-size:14.5px}
+.zm-step .sh span{font-size:12px;color:var(--accent);white-space:nowrap}
+.zm-step .eq{background:var(--zm-eq);border-radius:8px;padding:6px 10px;margin:8px 0;direction:ltr;text-align:center}
+.zm-step .ex{margin:0}
+.zm-step .wy,.zm-step .nx{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.zm-step .wy b,.zm-step .nx b{color:var(--ink)}
+.zm-step{animation:zmIn .25s ease}
+@keyframes zmIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.zm-step{animation:none}}
+.zm-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.zm .btn[disabled]{opacity:.45;cursor:default}
+.zm-ans{margin-top:12px;border:2px solid var(--ok);background:var(--ok-soft);border-radius:12px;padding:12px 14px}
+.zm-ans .l{font-size:12.5px;font-weight:700;color:var(--ok)}
+.zm-ans .v{color:var(--ink);font-size:1.12em;direction:ltr;text-align:center;margin:4px 0}
+.zm-ans .ck{margin:6px 0 0;font-size:13.5px}
+.zm-zb{border-radius:12px;padding:12px 14px;background:var(--amber-soft)}
+.zm-zb ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.zm-zb li b{color:var(--amber)}
+.zm-pr .pq{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--bg);border-radius:10px;padding:10px 12px}
+.zm-in{display:grid;gap:8px;margin-top:10px}
+.zm-in label{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:10px;align-items:center;font-size:14px}
+.zm-in label .k{direction:ltr;text-align:left}
+.zm-in input,.zm-in select{font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);direction:ltr;min-width:0}
+.zm-in input.bad,.zm-in select.bad{border-color:var(--bad);background:var(--bad-soft)}
+.zm-in input.ok,.zm-in select.ok{border-color:var(--ok);background:var(--ok-soft)}
+.zm-msg{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:14.5px}
+.zm-msg.bad{background:var(--bad-soft);color:var(--ink);border:1px solid var(--bad)}
+.zm-msg.ok{background:var(--ok-soft);border:1px solid var(--ok)}
+.zm-msg b{display:block;margin-bottom:2px}
+.zm-sol{margin-top:10px}
+.zm-sol ol{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+.zm-test .tq{direction:ltr;text-align:left;unicode-bidi:isolate;font-weight:600;margin:6px 0 10px}
+.zm-opts{display:grid;gap:8px}
+.zm-opt{font:inherit;text-align:left;direction:ltr;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.zm-opt:hover:not([disabled]){border-color:var(--accent)}
+.zm-opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.zm-opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.zm-opt[disabled]{cursor:default}
+.zm-score{font-size:1.1em;font-weight:700}
+.zm-sum{display:grid;gap:10px}
+.zm-sum .it{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.zm-sum .it h4{margin:0 0 4px;font-size:14.5px}
+.zm-sum .it .f{text-align:center;background:var(--accent-soft);border-radius:8px;padding:4px 8px;margin:6px 0}
+.zm-sum .it dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px}
+.zm-sum .it dt{font-weight:700;color:var(--muted)}.zm-sum .it dd{margin:0}
+.zm-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:14px}
+@media (max-width:620px){.zm{font-size:15px}.zm-card{padding:12px}.zm-gr{grid-template-columns:1fr}.zm-in label{grid-template-columns:1fr;gap:4px}.zm-sum .it dl{grid-template-columns:1fr}.zm-nav .btn{flex:1 1 auto}}
+/* grid children may shrink, so a wide equation scrolls inside its box instead of widening the page */
+.zm-steps,.zm-sum,.zm-opts,.zm-sol ol,.zm-terms,.zm-zb ul{grid-template-columns:minmax(0,1fr)}
+.zm-step,.zm-sum .it,.zm-opt,.zm-sol li,.zm-card,.zm-sec,.zm-law,.zm-ans,.zm-q,.zm-pr .pq{min-width:0;max-width:100%}
+.zm-opt{overflow-x:auto}
+</style><script>window.ZMSRC = {
+  m26a: 'الميد الأول 2026', m26b: 'الميد الثاني 2026', m25a: 'الميد الأول 2025', m25b: 'الميد الثاني 2025',
+  m24o: 'الميد الثاني 2024 (أكتوبر)', m24j: 'الميد الثاني 2024 (يناير)', m24c: 'الميد الثاني 2024 (الفصل الثالث)', m23b: 'الميد الثاني 2023',
+  m24s: 'الميد الأول 2024 (سبتمبر)', m24a2: 'الميد الأول 2024 (الفصل الثاني)', m24a3: 'الميد الأول 2024 (الفصل الثالث)',
+  f25: 'فاينل 2025', f24f: 'فاينل 2024 (فبراير)', f24j: 'فاينل 2024 (يونيو)', f23: 'فاينل 2023',
+  nt: 'سؤال تدريبي', ex: 'مثال من الكتاب', bk: 'تمرين من الكتاب', pr: 'نموذج تدريبي'
+};
+
+(function(){var R=String.raw;var ZMD=window.ZMD=window.ZMD||{};
+ZMD['1-1'] = {
+P: [
+{ src: 'm25a', from: 'الميد الأول 2025 · السؤال 3 (a)',
+  q: R`Let $f(x)=\begin{cases}2x^2-5, & x<2\\ 2x+1, & x\ge 2\end{cases}$
+Find $\lim\limits_{x\to2^-}f(x)$, $\lim\limits_{x\to2^+}f(x)$ and $\lim\limits_{x\to2}f(x)$.`,
+  ar: R`عندنا دالة مجزأة (لها صيغتين)، وتتغير صيغتها عند $x=2$. المطلوب نشوف وش تقرب له الدالة لما $x$ يقرب من 2 من اليسار ومن اليمين، وبعدين نحكم: هل النهاية موجودة؟`,
+  g: [R`$f(x)=2x^2-5$ لما $x<2$`, R`$f(x)=2x+1$ لما $x\ge2$`, R`النقطة $a=2$`],
+  r: R`$\lim_{x\to2^-}f$ و $\lim_{x\to2^+}f$ و $\lim_{x\to2}f$`,
+  todo: R`نحسب كل جهة بصيغتها ثم نقارن.`,
+  t: [[R`$x\to2^-$`, 'من اليسار: قيم أصغر من 2 مثل 1.9 و 1.99'], [R`$x\to2^+$`, 'من اليمين: قيم أكبر من 2'], ['DNE', 'Does Not Exist: النهاية غير موجودة']],
+  law: { f: R`$$\lim_{x\to a}f(x)=L \iff \lim_{x\to a^-}f(x)=\lim_{x\to a^+}f(x)=L$$`,
+    why: 'لأن السؤال عن نهاية عند النقطة اللي تتغير فيها الصيغة، فلازم نشوف الجهتين.',
+    know: R`الدالة مجزأة والنقطة $x=2$ هي نقطة التقسيم نفسها.`,
+    when: 'أي دالة مجزأة وتنسأل عن النهاية عند نقطة التقسيم: احسب اليسار واليمين وقارن.' },
+  s: [
+    { o: 'نحدد صيغة اليسار', e: R`x\to2^-\ \Rightarrow\ x<2\ \Rightarrow\ f(x)=2x^2-5`, x: R`من اليسار $x$ أصغر من 2، فنستخدم الصيغة الأولى.`, w: 'كل جهة لها صيغتها، ولو أخذنا الصيغة الغلط يطلع الجواب غلط.', n: 'نعوض 2 في هذي الصيغة.' },
+    { o: 'نحسب النهاية من اليسار بالتعويض', e: R`\lim_{x\to2^-}(2x^2-5)=2(2)^2-5=8-5=3`, x: R`$2x^2-5$ كثيرة حدود، فنعوض مباشرة: $2\times4=8$ ثم $8-5=3$.`, w: 'كثيرات الحدود متصلة، فنهايتها = قيمتها.', n: 'نسوي نفس الشي لليمين.' },
+    { o: 'نحدد صيغة اليمين', e: R`x\to2^+\ \Rightarrow\ x>2\ \Rightarrow\ f(x)=2x+1`, x: 'من اليمين $x$ أكبر من 2، فنستخدم الصيغة الثانية.', w: 'نفس السبب: كل جهة بصيغتها.', n: 'نعوض 2.' },
+    { o: 'نحسب النهاية من اليمين', e: R`\lim_{x\to2^+}(2x+1)=2(2)+1=5`, x: R`$2\times2=4$ ثم $4+1=5$.`, w: 'خط مستقيم متصل، فنعوض مباشرة.', n: 'نقارن الجهتين.' },
+    { o: 'نقارن الجهتين ونحكم', e: R`\lim_{x\to2^-}f=3\ \neq\ 5=\lim_{x\to2^+}f\ \Rightarrow\ \lim_{x\to2}f(x)\ \text{DNE}`, x: 'النهايتين مختلفتين، فالنهاية من الجهتين غير موجودة (قفزة jump).', w: 'شرط وجود النهاية إن الجهتين متساويتين.' }
+  ],
+  ans: R`\lim_{x\to2^-}f=3,\quad \lim_{x\to2^+}f=5,\quad \lim_{x\to2}f(x)\ \text{does not exist}`,
+  chk: R`جرّب قيمة قريبة: $f(1.99)=2(3.9601)-5\approx2.92$ قريبة من 3، و $f(2.01)=5.02$ قريبة من 5. فعلاً الجهتين مختلفتين.`,
+  zb: { law: R`النهاية موجودة $\iff$ اليسار = اليمين`, when: 'دالة مجزأة والسؤال عند نقطة التقسيم.', key: 'تختار الصيغة الصح لكل جهة قبل التعويض.', trap: 'لا تكتب الجواب 5 لأن $f(2)=5$. قيمة الدالة عند النقطة ما تحدد النهاية.', spot: R`تشوف $\begin{cases}\end{cases}$ وسؤال عن $\lim$ عند نفس الرقم اللي تتغير عنده الصيغة.` },
+  pr: { q: R`Let $f(x)=\begin{cases}x^2+1, & x<3\\ 4x-2, & x\ge 3\end{cases}$. Find the left limit, the right limit, and decide whether $\lim_{x\to3}f(x)$ exists.`,
+    in: [ { k: R`$\lim_{x\to3^-}f$`, v: 10, st: 'النهاية من اليسار', h: R`من اليسار نستخدم $x^2+1$ ونعوض 3.`, w: R`من اليسار الصيغة $x^2+1$: $3^2+1=10$.` },
+          { k: R`$\lim_{x\to3^+}f$`, v: 10, st: 'النهاية من اليمين', h: R`من اليمين نستخدم $4x-2$.`, w: R`$4(3)-2=12-2=10$.` },
+          { k: R`$\lim_{x\to3}f$`, opts: ['موجودة وتساوي 10', 'غير موجودة (DNE)'], v: 0, st: 'المقارنة', h: 'قارن الرقمين اللي طلعوا.', w: 'الجهتين متساويتين (10 = 10)، فالنهاية موجودة.' } ],
+    s: [[R`\lim_{x\to3^-}(x^2+1)=9+1=10`, ''], [R`\lim_{x\to3^+}(4x-2)=12-2=10`, ''], [R`10=10\Rightarrow\lim_{x\to3}f(x)=10`, 'الجهتين متساويتين، فالنهاية موجودة.']],
+    ans: R`$10$، والنهاية موجودة.` } },
+
+{ src: 'ex', from: 'مثال من الكتاب (القسم 1.2)',
+  q: R`Evaluate $\lim\limits_{x\to0}\dfrac{|x|}{x}$.`,
+  ar: R`فيه قيمة مطلقة $|x|$. لازم نعرف كيف تتصرف من اليسار ومن اليمين، لأن القيمة المطلقة نفسها لها صيغتين.`,
+  g: [R`$f(x)=\dfrac{|x|}{x}$`, R`$a=0$`], r: R`$\lim_{x\to0}\frac{|x|}{x}$`, todo: 'نفك القيمة المطلقة لكل جهة.',
+  t: [[R`$|x|$`, R`القيمة المطلقة: $|x|=x$ إذا $x\ge0$، و $|x|=-x$ إذا $x<0$`]],
+  law: { f: R`$$|x|=\begin{cases}x,&x\ge0\\-x,&x<0\end{cases}\qquad \lim_{x\to a}f\ \text{exists}\iff \lim_{x\to a^-}f=\lim_{x\to a^+}f$$`,
+    why: 'القيمة المطلقة عبارة عن دالة مجزأة مخفية، فنفكها ونحسب كل جهة.', know: R`التعويض المباشر يعطي $\frac{0}{0}$، والقيمة المطلقة تتغير إشارتها عند الصفر.`, when: R`أي نهاية فيها $|x-a|$ عند $x\to a$.` },
+  s: [
+    { o: 'نجرب التعويض أول', e: R`\frac{|0|}{0}=\frac{0}{0}`, x: 'طلع صيغة غير محددة، فالتعويض ما يكفي.', w: 'دايم نبدأ بالتعويض: إذا طلع رقم خلصنا.', n: 'نفك القيمة المطلقة من اليمين.' },
+    { o: 'من اليمين: $x>0$', e: R`x>0\Rightarrow |x|=x\Rightarrow \lim_{x\to0^+}\frac{x}{x}=\lim_{x\to0^+}1=1`, x: R`من اليمين $|x|=x$، فالكسر يصير $\frac{x}{x}=1$.`, w: R`$x\neq0$ قرب الصفر، فنقدر نختصر.`, n: 'نسوي نفس الشي من اليسار.' },
+    { o: 'من اليسار: $x<0$', e: R`x<0\Rightarrow |x|=-x\Rightarrow \lim_{x\to0^-}\frac{-x}{x}=\lim_{x\to0^-}(-1)=-1`, x: R`من اليسار $|x|=-x$، فالكسر يصير $-1$.`, w: 'القيمة المطلقة لعدد سالب تقلب إشارته.', n: 'نقارن.' },
+    { o: 'نقارن', e: R`-1\neq1\ \Rightarrow\ \lim_{x\to0}\frac{|x|}{x}\ \text{DNE}`, x: 'الجهتين مختلفتين، فالنهاية غير موجودة.' }
+  ],
+  ans: R`\lim_{x\to0}\frac{|x|}{x}\ \text{does not exist}\quad(-1\ \text{from the left},\ 1\ \text{from the right})`,
+  chk: R`$\frac{|0.01|}{0.01}=1$ و $\frac{|-0.01|}{-0.01}=-1$.`,
+  zb: { law: R`$|x|=x$ يمين الصفر، $|x|=-x$ يساره`, when: 'نهاية فيها قيمة مطلقة عند النقطة اللي داخلها صفر.', key: 'تفك القيمة المطلقة لكل جهة.', trap: R`لا تكتب الجواب 1. من اليسار $|x|=-x$.`, spot: R`$|x-a|$ مع $x\to a$.` },
+  pr: { q: R`Find $\lim\limits_{x\to3^-}\dfrac{|x-3|}{x-3}$ and $\lim\limits_{x\to3^+}\dfrac{|x-3|}{x-3}$. Does $\lim_{x\to3}$ exist?`,
+    in: [ { k: 'left', v: -1, st: 'فك القيمة المطلقة من اليسار', h: R`من اليسار $x-3<0$، فـ $|x-3|=-(x-3)$.`, w: R`من اليسار $\frac{-(x-3)}{x-3}=-1$.` },
+          { k: 'right', v: 1, st: 'فك القيمة المطلقة من اليمين', h: R`من اليمين $x-3>0$.`, w: R`من اليمين $\frac{x-3}{x-3}=1$.` },
+          { k: R`$\lim_{x\to3}$`, opts: ['موجودة', 'غير موجودة (DNE)'], v: 1, st: 'المقارنة', h: 'قارن.', w: R`$-1\ne1$، فالنهاية غير موجودة.` } ],
+    s: [[R`x<3:\ \frac{-(x-3)}{x-3}=-1`, ''], [R`x>3:\ \frac{x-3}{x-3}=1`, ''], [R`-1\ne1\Rightarrow\text{DNE}`, '']], ans: 'غير موجودة.' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: R`If $\lim\limits_{x\to1^-}f(x)=3$, $\lim\limits_{x\to1^+}f(x)=3$ and $f(1)=7$, find $\lim\limits_{x\to1}f(x)$.`,
+  ar: R`معطينا النهاية من الجهتين وقيمة الدالة عند النقطة. المطلوب النهاية. الفخ هنا: هل $f(1)=7$ تأثر؟`,
+  g: [R`$\lim_{x\to1^-}f=3$`, R`$\lim_{x\to1^+}f=3$`, R`$f(1)=7$`], r: R`$\lim_{x\to1}f(x)$`,
+  law: { f: R`$$\lim_{x\to a^-}f=\lim_{x\to a^+}f=L\ \Rightarrow\ \lim_{x\to a}f=L\quad(\text{whatever } f(a) \text{ is})$$`, why: 'النهاية تعتمد على القيم القريبة من النقطة، مو على النقطة نفسها.', know: 'معطينا الجهتين، فنقارن.', when: 'إذا السؤال يعطيك $f(a)$ مع النهايتين: تجاهل $f(a)$ في حساب النهاية.' },
+  s: [
+    { o: 'نقارن الجهتين', e: R`\lim_{x\to1^-}f=3=\lim_{x\to1^+}f`, x: 'الجهتين متساويتين.', w: 'هذا شرط وجود النهاية.', n: 'نكتب النهاية.' },
+    { o: 'نكتب النهاية', e: R`\lim_{x\to1}f(x)=3`, x: 'بما إن الجهتين = 3، فالنهاية = 3.', n: R`نشوف وش دور $f(1)=7$.` },
+    { o: R`$f(1)$ ما يأثر`, e: R`f(1)=7\ \text{does not change the limit}`, x: R`قيمة الدالة عند النقطة نفسها ما تدخل في النهاية. (لكن تدخل في الاتصال: هنا $3\neq7$ فالدالة غير متصلة عند 1.)` }
+  ],
+  ans: R`\lim_{x\to1}f(x)=3`, chk: 'الجهتين = 3، و 7 قيمة النقطة بس.',
+  zb: { law: 'النهاية = قيمة الجهتين إذا تساوت', when: 'سؤال يعطيك النهايتين و $f(a)$.', key: 'قارن الجهتين بس.', trap: 'لا تختار 7. هذا الخيار موجود عشان يصيدك.', spot: 'معطى $f(a)$ يختلف عن النهايتين.' },
+  pr: { q: R`If $\lim_{x\to-2^-}g(x)=5$, $\lim_{x\to-2^+}g(x)=5$ and $g(-2)=1$, find $\lim_{x\to-2}g(x)$.`,
+    in: [{ k: R`$\lim_{x\to-2}g$`, v: 5, st: 'مقارنة الجهتين', h: R`الجهتين متساويتين؟ وش قيمتهم؟`, w: R`قيمة $g(-2)=1$ ما تهم. الجهتين = 5 فالنهاية 5.` }],
+    s: [[R`5=5\Rightarrow\lim_{x\to-2}g(x)=5`, R`و $g(-2)=1$ ما تأثر.`]], ans: '$5$' } }
+],
+T: [
+  { src: 'm25a', q: R`$f(x)=2x^2-5$ for $x<2$ and $2x+1$ for $x\ge2$. Then $\lim_{x\to2}f(x)$ is:`, o: [R`does not exist $(3\neq5)$`, '$3$', '$5$', '$4$'], a: 0,
+    s: [[R`\lim_{x\to2^-}(2x^2-5)=8-5=3`, 'اليسار بالصيغة الأولى.'], [R`\lim_{x\to2^+}(2x+1)=4+1=5`, 'اليمين بالصيغة الثانية.'], [R`3\neq5\Rightarrow\text{DNE}`, 'الجهتين مختلفتين.']],
+    w: { 1: 'هذي النهاية من اليسار بس.', 2: R`هذي النهاية من اليمين بس (وهي نفس $f(2)$).`, 3: 'المتوسط ما له معنى هنا.' } },
+  { src: 'ex', q: R`$\lim_{x\to0}\dfrac{|x|}{x}$ is:`, o: ['does not exist', '$1$', '$-1$', '$0$'], a: 0,
+    s: [[R`x>0:\ \frac{x}{x}=1`, 'من اليمين.'], [R`x<0:\ \frac{-x}{x}=-1`, 'من اليسار.'], [R`1\ne-1\Rightarrow\text{DNE}`, '']],
+    w: { 1: 'هذي من اليمين بس.', 2: 'هذي من اليسار بس.', 3: R`$|0|=0$ ما يعني النهاية 0.` } },
+  { src: 'nt', q: R`If $\lim_{x\to1^-}f=3$, $\lim_{x\to1^+}f=3$ and $f(1)=7$, then $\lim_{x\to1}f(x)=$`, o: ['$3$', '$7$', 'does not exist', '$10$'], a: 0,
+    s: [[R`3=3\Rightarrow\lim=3`, R`$f(1)$ ما يأثر على النهاية.`]], w: { 1: R`$f(1)$ مو النهاية.`, 2: 'الجهتين متساويتين، فهي موجودة.', 3: 'ما نجمع القيم.' } },
+  { src: 'nt', q: R`$g(x)=x+4$ for $x<1$ and $g(x)=6x-1$ for $x\ge1$. Then $\lim_{x\to1}g(x)=$`, o: ['$5$', 'does not exist', '$6$', '$4$'], a: 0,
+    s: [[R`\lim_{x\to1^-}(x+4)=5`, ''], [R`\lim_{x\to1^+}(6x-1)=5`, ''], [R`5=5\Rightarrow\lim=5`, '']], w: { 1: 'احسب الجهتين: كلهم 5.', 2: R`عوضت 1 في $6x$ بس ونسيت $-1$.`, 3: R`نسيت تعوض في $x+4$.` } },
+  { src: 'ex', q: R`$\lim_{x\to-1}\dfrac{|x+1|}{x+1}$ is:`, o: ['does not exist', '$1$', '$-1$', '$0$'], a: 0,
+    s: [[R`x>-1:\ \frac{x+1}{x+1}=1`, ''], [R`x<-1:\ \frac{-(x+1)}{x+1}=-1`, ''], [R`1\neq-1\Rightarrow\text{DNE}`, '']], w: { 1: 'هذي من اليمين بس.', 2: 'هذي من اليسار بس.', 3: 'ما فيه سبب يخليها صفر.' } }
+],
+S: [
+  { n: 'وجود النهاية', f: R`\lim_{x\to a}f=L\iff\lim_{x\to a^-}f=\lim_{x\to a^+}f=L`, sym: R`$a^-$ من اليسار، $a^+$ من اليمين`, when: 'دالة مجزأة أو قيمة مطلقة عند نقطة التقسيم.', ex: R`$2x^2-5$ و $2x+1$ عند 2: $3\ne5$ ← DNE`, note: R`قيمة $f(a)$ ما تأثر على النهاية.` },
+  { n: 'القيمة المطلقة', f: R`|x-a|=\begin{cases}x-a,&x\ge a\\-(x-a),&x<a\end{cases}`, sym: '', when: R`نهاية فيها $|x-a|$ و $x\to a$.`, ex: R`$\frac{|x|}{x}$: يمين 1، يسار $-1$ ← DNE`, note: 'فك القيمة المطلقة لكل جهة قبل ما تختصر.' }
+]
+};
+
+(function(){
+// shared laws for this lesson
+var FACT = { f: R`$$\frac{0}{0}\ \Rightarrow\ \text{factor, cancel }(x-a),\ \text{then substitute}$$`,
+  why: R`التعويض طلع $\frac{0}{0}$، وهذا يعني إن $(x-a)$ عامل مشترك في البسط والمقام. نحلل ونختصره.`,
+  know: R`البسط والمقام كثيرات حدود، والاثنين صاروا صفر عند نفس النقطة.`,
+  when: R`كسر كثيرات حدود والتعويض يعطي $\frac{0}{0}$.` };
+var CONJ = { f: R`$$(\sqrt{A}-b)(\sqrt{A}+b)=A-b^2$$`,
+  why: R`الجذر هو اللي مسبب $\frac{0}{0}$، والضرب بالمرافق يشيل الجذر من البسط ويطلع لنا العامل المشترك.`,
+  know: R`فيه جذر ناقص رقم، والتعويض يعطي $\frac{0}{0}$.`,
+  when: R`نهاية فيها $\sqrt{\ }\pm$ رقم والتعويض يعطي $\frac{0}{0}$.` };
+var SINU = { f: R`$$\lim_{u\to0}\frac{\sin u}{u}=1\qquad \lim_{u\to0}\frac{u}{\sin u}=1$$`,
+  why: R`عندنا $\sin$ لشي يقرب من صفر، وما نقدر نحلل الـ $\sin$. هذي النهاية الأساسية تحلها.`,
+  know: R`التعويض يعطي $\frac{0}{0}$ وفيه $\sin(\text{شي})$ والشي يروح للصفر.`,
+  when: R`$\sin(\square)$ مع $\square\to0$: خلّي اللي تحت الـ sin نفسه في المقام.` };
+var ZFACT = function (trap, spot) { return { law: R`$\frac{0}{0}$ ← حلّل واختصر ثم عوّض`, when: R`كسر كثيرات حدود والتعويض يعطي $\frac{0}{0}$.`, key: R`تحليل البسط والمقام عشان يطلع $(x-a)$ في الاثنين.`, trap: trap, spot: spot || R`عوّض أول. إذا طلع $\frac{0}{0}$ فالعامل $(x-a)$ موجود أكيد.` }; };
+var ZCONJ = function (trap) { return { law: R`اضرب بالمرافق: $(\sqrt A-b)(\sqrt A+b)=A-b^2$`, when: R`جذر ± رقم مع $\frac{0}{0}$.`, key: R`الضرب فوق وتحت بنفس المرافق، وبعدين اختصار $(x-a)$.`, trap: trap, spot: 'تشوف جذر في البسط أو المقام والتعويض يصفّرهم الاثنين.' }; };
+var ZSIN = function (trap) { return { law: R`$\lim_{u\to0}\frac{\sin u}{u}=1$`, when: R`$\sin$ لشي يروح للصفر.`, key: R`نرتب الكسر عشان يصير نفس اللي داخل الـ sin في المقام.`, trap: trap, spot: R`$\sin(kx)$ أو $\sin(\text{تعبير})$ مع $x\to$ رقم يصفّر التعبير.` }; };
+
+ZMD['1-2'] = {
+intro: 'رتبناها حسب الطريقة: التحليل، ثم المرافق، ثم نهايات sin، ثم الساندويتش.',
+P: [
+{ src: 'f25', from: 'فاينل 2025 · السؤال 2 (a)', q: R`Compute $\lim\limits_{x\to2}\dfrac{x^2-4}{x-2}$.`,
+  ar: R`نبي قيمة الكسر لما $x$ يقرب من 2. أول شي نجرب التعويض.`, g: [R`$\frac{x^2-4}{x-2}$`, R`$x\to2$`], r: R`$\lim_{x\to2}\frac{x^2-4}{x-2}$`, todo: 'تعويض، وإذا طلع 0/0 نحلل.',
+  t: [[R`$\frac{0}{0}$`, 'صيغة غير محددة (indeterminate): ما نعرف الجواب منها، لازم نبسّط.']],
+  law: FACT,
+  s: [
+    { o: 'نعوض $x=2$', e: R`\frac{2^2-4}{2-2}=\frac{0}{0}`, x: 'البسط صفر والمقام صفر: صيغة غير محددة.', w: 'التعويض أول خطوة دايماً.', n: 'نحلل البسط.' },
+    { o: 'نحلل البسط (فرق مربعين)', e: R`x^2-4=(x-2)(x+2)`, x: R`$a^2-b^2=(a-b)(a+b)$ مع $a=x$ و $b=2$.`, w: R`نبي يطلع $(x-2)$ عشان نختصره مع المقام.`, n: 'نختصر.' },
+    { o: 'نختصر $(x-2)$', e: R`\lim_{x\to2}\frac{(x-2)(x+2)}{x-2}=\lim_{x\to2}(x+2)`, x: R`مسموح نختصر لأن $x\ne2$ (نقرب من 2 بس ما نساويه).`, w: 'الاختصار يشيل الصفر من المقام.', n: 'نعوض من جديد.' },
+    { o: 'نعوض في الناتج', e: R`2+2=4`, x: 'الحين التعويض يعطي رقم.' } ],
+  ans: R`\lim_{x\to2}\frac{x^2-4}{x-2}=4`, chk: R`$x=2.01$: $\frac{4.0401-4}{0.01}=4.01\approx4$.`,
+  zb: ZFACT(R`لا تكتب "الجواب $\frac00$" أو "غير موجودة". $\frac00$ معناها كمّل الحل.`),
+  pr: { q: R`Compute $\lim\limits_{x\to3}\dfrac{x^2-9}{x-3}$.`,
+    in: [ { k: 'التعويض يعطي', opts: ['0/0', 'رقم', '∞'], v: 0, st: 'التعويض', h: 'عوّض 3 في البسط والمقام.', w: R`$9-9=0$ و $3-3=0$، فهي $\frac00$.` },
+          { k: 'النهاية', v: 6, st: 'التحليل والاختصار', h: R`$x^2-9=(x-3)(x+3)$.`, w: R`بعد الاختصار يبقى $x+3$، وعند 3 يساوي 6.` } ],
+    s: [[R`\frac{0}{0}`, ''], [R`\frac{(x-3)(x+3)}{x-3}=x+3`, ''], [R`3+3=6`, '']], ans: '$6$' } },
+
+{ src: 'm26a', from: 'الميد الأول 2026 · السؤال 3 (c)', q: R`Evaluate $\lim\limits_{x\to1}\dfrac{x^2+x-2}{x^2-3x+2}$.`,
+  ar: R`كسر كثيرات حدود عند $x=1$. نعوض، وإذا طلع $\frac00$ نحلل البسط والمقام.`, g: [R`$\frac{x^2+x-2}{x^2-3x+2}$`, R`$x\to1$`], r: R`قيمة النهاية`,
+  law: FACT,
+  s: [
+    { o: 'نعوض $x=1$', e: R`\frac{1+1-2}{1-3+2}=\frac{0}{0}`, x: R`صفر على صفر، فـ $(x-1)$ عامل في الاثنين.`, w: 'لو البسط والمقام صفر عند 1، فكل واحد يقبل القسمة على $(x-1)$.', n: 'نحلل البسط.' },
+    { o: 'نحلل البسط', e: R`x^2+x-2=(x+2)(x-1)`, x: R`نبي رقمين ضربهم $-2$ ومجموعهم $1$: هم $2$ و $-1$.`, w: R`عشان يطلع $(x-1)$.`, n: 'نحلل المقام.' },
+    { o: 'نحلل المقام', e: R`x^2-3x+2=(x-2)(x-1)`, x: R`رقمين ضربهم $2$ ومجموعهم $-3$: هم $-2$ و $-1$.`, w: R`نفس العامل $(x-1)$.`, n: 'نختصر.' },
+    { o: 'نختصر $(x-1)$', e: R`\lim_{x\to1}\frac{(x+2)(x-1)}{(x-2)(x-1)}=\lim_{x\to1}\frac{x+2}{x-2}`, x: R`$x\ne1$ فنقدر نختصر.`, n: 'نعوض.' },
+    { o: 'نعوض $x=1$', e: R`\frac{1+2}{1-2}=\frac{3}{-1}=-3`, x: 'الحين المقام مو صفر، والجواب رقم.' } ],
+  ans: R`-3`, chk: R`$x=1.01$: $\frac{3.01}{-0.99}\approx-3.04$.`,
+  zb: ZFACT('انتبه لإشارة المقام بعد الاختصار: $1-2=-1$، فالجواب سالب.'),
+  pr: { q: R`Evaluate $\lim\limits_{x\to1}\dfrac{x^2+2x-3}{x^2-4x+3}$.`,
+    in: [ { k: 'البسط بعد التحليل', opts: ['(x+3)(x-1)', '(x-3)(x+1)', '(x+3)(x+1)'], v: 0, st: 'تحليل البسط', h: 'رقمين ضربهم −3 ومجموعهم 2.', w: R`$3\times(-1)=-3$ و $3+(-1)=2$، فـ $(x+3)(x-1)$.` },
+          { k: 'المقام بعد التحليل', opts: ['(x-3)(x-1)', '(x+3)(x-1)', '(x-3)(x+1)'], v: 0, st: 'تحليل المقام', h: 'رقمين ضربهم 3 ومجموعهم −4.', w: R`$(-3)(-1)=3$ و $-3-1=-4$.` },
+          { k: 'النهاية', v: -2, st: 'التعويض بعد الاختصار', h: R`بعد الاختصار $\frac{x+3}{x-3}$ وعوّض 1.`, w: R`$\frac{1+3}{1-3}=\frac{4}{-2}=-2$.` } ],
+    s: [[R`\frac{(x+3)(x-1)}{(x-3)(x-1)}=\frac{x+3}{x-3}`, ''], [R`\frac{4}{-2}=-2`, '']], ans: '$-2$' } },
+
+{ src: 'm24o', from: 'الميد الثاني 2024 (أكتوبر) · السؤال 1 (1)', q: R`Evaluate $\lim\limits_{x\to4}\dfrac{x-4}{x^2-5x+4}$.`,
+  ar: R`البسط بسيط $(x-4)$. نعوض ونشوف، ثم نحلل المقام.`, g: [R`$\frac{x-4}{x^2-5x+4}$`, R`$x\to4$`], r: 'قيمة النهاية', law: FACT,
+  s: [
+    { o: 'نعوض $x=4$', e: R`\frac{4-4}{16-20+4}=\frac{0}{0}`, x: R`$\frac00$، فالمقام فيه العامل $(x-4)$.`, n: 'نحلل المقام.' },
+    { o: 'نحلل المقام', e: R`x^2-5x+4=(x-4)(x-1)`, x: R`رقمين ضربهم 4 ومجموعهم $-5$: $-4$ و $-1$.`, w: R`عشان يطلع $(x-4)$ ونختصره مع البسط.`, n: 'نختصر.' },
+    { o: 'نختصر', e: R`\frac{x-4}{(x-4)(x-1)}=\frac{1}{x-1}`, x: R`لما يختصر البسط كله يبقى 1 فوق، مو صفر.`, w: R`$\frac{x-4}{x-4}=1$.`, n: 'نعوض.' },
+    { o: 'نعوض', e: R`\frac{1}{4-1}=\frac{1}{3}`, x: 'الجواب رقم.' } ],
+  ans: R`\frac{1}{3}`, chk: R`$x=4.01$: $\frac{0.01}{0.0301}\approx0.332$.`,
+  zb: ZFACT('بعد الاختصار يبقى 1 في البسط، مو صفر.'),
+  pr: { q: R`Evaluate $\lim\limits_{x\to3}\dfrac{x-3}{x^2-7x+12}$.`,
+    in: [ { k: 'المقام بعد التحليل', opts: ['(x-3)(x-4)', '(x+3)(x+4)', '(x-3)(x+4)'], v: 0, st: 'تحليل المقام', h: 'ضربهم 12 ومجموعهم −7.', w: R`$(-3)(-4)=12$ و $-3-4=-7$.` },
+          { k: 'النهاية', v: -1, st: 'التعويض بعد الاختصار', h: R`يبقى $\frac{1}{x-4}$.`, w: R`$\frac{1}{3-4}=-1$.` } ],
+    s: [[R`\frac{x-3}{(x-3)(x-4)}=\frac{1}{x-4}`, ''], [R`\frac{1}{3-4}=-1`, '']], ans: '$-1$' } },
+
+{ src: 'm24j', from: 'الميد الثاني 2024 (يناير) · السؤال 1 (i)', q: R`Evaluate $\lim\limits_{x\to-3}\dfrac{x^2+3x}{x^2+2x-3}$.`,
+  ar: R`النقطة سالبة $(-3)$، فانتبه للإشارات. نعوض ثم نحلل.`, g: [R`$\frac{x^2+3x}{x^2+2x-3}$`, R`$x\to-3$`], r: 'قيمة النهاية', law: FACT,
+  s: [
+    { o: 'نعوض $x=-3$', e: R`\frac{9-9}{9-6-3}=\frac{0}{0}`, x: R`فالعامل $(x+3)$ موجود في الاثنين (لأن $x-(-3)=x+3$).`, n: 'نحلل البسط.' },
+    { o: 'نحلل البسط (عامل مشترك)', e: R`x^2+3x=x(x+3)`, x: R`نطلع $x$ عامل مشترك.`, n: 'نحلل المقام.' },
+    { o: 'نحلل المقام', e: R`x^2+2x-3=(x+3)(x-1)`, x: R`ضربهم $-3$ ومجموعهم $2$: $3$ و $-1$.`, n: 'نختصر.' },
+    { o: 'نختصر $(x+3)$', e: R`\frac{x(x+3)}{(x+3)(x-1)}=\frac{x}{x-1}`, n: 'نعوض.' },
+    { o: 'نعوض $x=-3$', e: R`\frac{-3}{-3-1}=\frac{-3}{-4}=\frac{3}{4}`, x: 'سالب على سالب = موجب.' } ],
+  ans: R`\frac{3}{4}`, chk: R`$x=-3.01$: $\frac{-3.01}{-4.01}\approx0.75$.`,
+  zb: ZFACT(R`عند $x\to-3$ العامل هو $(x+3)$ مو $(x-3)$.`),
+  pr: { q: R`Evaluate $\lim\limits_{x\to-2}\dfrac{x^2+2x}{x^2+x-2}$.`,
+    in: [ { k: 'بعد الاختصار', opts: ['x/(x-1)', 'x/(x+1)', '(x+2)/(x-1)'], v: 0, st: 'التحليل والاختصار', h: R`البسط $x(x+2)$، والمقام $(x+2)(x-1)$.`, w: R`يختصر $(x+2)$ فيبقى $\frac{x}{x-1}$.` },
+          { k: 'النهاية', v: 2/3, st: 'التعويض', h: 'عوّض −2.', w: R`$\frac{-2}{-2-1}=\frac{-2}{-3}=\frac23$.` } ],
+    s: [[R`\frac{x(x+2)}{(x+2)(x-1)}=\frac{x}{x-1}`, ''], [R`\frac{-2}{-3}=\frac{2}{3}`, '']], ans: R`$\frac{2}{3}$` } },
+
+{ src: 'm24c', from: 'الميد الثاني 2024 (الفصل الثالث) · السؤال 1 (C)', q: R`Find $\lim\limits_{x\to0}\dfrac{x}{x^2-x}$.`,
+  ar: R`عند الصفر البسط والمقام صفر. العامل المشترك هنا $x$ نفسه.`, g: [R`$\frac{x}{x^2-x}$`, R`$x\to0$`], r: 'قيمة النهاية', law: FACT,
+  s: [
+    { o: 'نعوض $x=0$', e: R`\frac{0}{0-0}=\frac{0}{0}`, x: R`العامل المشترك $(x-0)=x$.`, n: 'نحلل المقام.' },
+    { o: 'نطلع $x$ عامل مشترك من المقام', e: R`x^2-x=x(x-1)`, n: 'نختصر.' },
+    { o: 'نختصر $x$', e: R`\frac{x}{x(x-1)}=\frac{1}{x-1}`, x: R`$x\ne0$ قرب الصفر.`, n: 'نعوض.' },
+    { o: 'نعوض $x=0$', e: R`\frac{1}{0-1}=-1` } ],
+  ans: R`-1`, chk: R`$x=0.01$: $\frac{0.01}{0.0001-0.01}\approx-1.01$.`,
+  zb: ZFACT('لا تكتب الجواب 0 لأن البسط صفر. المقام صفر بعد.'),
+  pr: { q: R`Find $\lim\limits_{x\to0}\dfrac{x}{x^2+3x}$.`,
+    in: [ { k: 'النهاية', v: 1/3, st: 'الاختصار ثم التعويض', h: R`$x^2+3x=x(x+3)$.`, w: R`يبقى $\frac{1}{x+3}$ وعند الصفر $\frac13$.` } ],
+    s: [[R`\frac{x}{x(x+3)}=\frac{1}{x+3}`, ''], [R`\frac{1}{3}`, '']], ans: R`$\frac13$` } },
+
+{ src: 'pr', from: 'نموذج تدريبي 1 · (c)', q: R`Compute $\lim\limits_{x\to2}\dfrac{x^2-4}{x^2-x-2}$.`,
+  ar: 'نعوض، ثم نحلل البسط (فرق مربعين) والمقام.', g: [R`$\frac{x^2-4}{x^2-x-2}$`, R`$x\to2$`], r: 'قيمة النهاية', law: FACT,
+  s: [
+    { o: 'نعوض $x=2$', e: R`\frac{4-4}{4-2-2}=\frac{0}{0}`, n: 'نحلل.' },
+    { o: 'نحلل البسط والمقام', e: R`\frac{(x-2)(x+2)}{(x-2)(x+1)}`, x: R`البسط فرق مربعين، والمقام: ضربهم $-2$ ومجموعهم $-1$: $-2$ و $1$.`, n: 'نختصر.' },
+    { o: 'نختصر ونعوض', e: R`\lim_{x\to2}\frac{x+2}{x+1}=\frac{4}{3}` } ],
+  ans: R`\frac{4}{3}`, chk: R`$x=2.01$: $\frac{4.01}{3.01}\approx1.332$.`,
+  zb: ZFACT(R`التحليل الصح للمقام $(x-2)(x+1)$. جرّب ضربهم ترجع للأصل.`),
+  pr: { q: R`Compute $\lim\limits_{x\to1}\dfrac{x^2-1}{x^2+x-2}$.`,
+    in: [ { k: 'النهاية', v: 2/3, st: 'التحليل ثم التعويض', h: R`$\frac{(x-1)(x+1)}{(x+2)(x-1)}$.`, w: R`يبقى $\frac{x+1}{x+2}$ وعند 1 = $\frac23$.` } ],
+    s: [[R`\frac{(x-1)(x+1)}{(x+2)(x-1)}=\frac{x+1}{x+2}`, ''], [R`\frac{2}{3}`, '']], ans: R`$\frac23$` } },
+
+{ src: 'm26a', from: 'الميد الأول 2026 · السؤال 3 (b)', q: R`Evaluate $\lim\limits_{x\to0}\dfrac{1-e^{2x}}{e^x-1}$.`,
+  ar: R`فيه أسية. نلاحظ إن $e^{2x}=(e^x)^2$، فالبسط فرق مربعين.`, g: [R`$\frac{1-e^{2x}}{e^x-1}$`, R`$x\to0$`], r: 'قيمة النهاية',
+  t: [[R`$e^{2x}$`, R`$=(e^x)^2$ من قوانين الأسس`]],
+  law: { f: R`$$e^{2x}-1=(e^x)^2-1=(e^x-1)(e^x+1)$$`, why: R`نفس فكرة التحليل، بس المتغير هنا $e^x$ بدل $x$.`, know: R`التعويض يعطي $\frac00$ والمقام $e^x-1$، فنبي يطلع $(e^x-1)$ في البسط.`, when: R`$e^{2x}$ و $e^x$ مع بعض: اعتبر $u=e^x$.` },
+  s: [
+    { o: 'نعوض $x=0$', e: R`\frac{1-e^0}{e^0-1}=\frac{1-1}{1-1}=\frac{0}{0}`, x: R`$e^0=1$.`, n: 'نرتب البسط.' },
+    { o: 'نطلع إشارة سالبة من البسط', e: R`1-e^{2x}=-(e^{2x}-1)`, x: 'عشان يصير على شكل فرق مربعين بالترتيب الصح.', n: 'نحلل.' },
+    { o: 'نحلل فرق المربعين', e: R`-(e^{2x}-1)=-(e^x-1)(e^x+1)`, x: R`$(e^x)^2-1^2$.`, n: 'نختصر.' },
+    { o: 'نختصر $(e^x-1)$', e: R`\lim_{x\to0}\frac{-(e^x-1)(e^x+1)}{e^x-1}=\lim_{x\to0}-(e^x+1)`, n: 'نعوض.' },
+    { o: 'نعوض $x=0$', e: R`-(e^0+1)=-(1+1)=-2` } ],
+  ans: R`-2`, chk: R`$x=0.01$: $\frac{1-1.0202}{1.01005-1}\approx-2.01$.`,
+  zb: { law: R`$e^{2x}-1=(e^x-1)(e^x+1)$`, when: R`$e^{2x}$ مع $e^x-1$.`, key: 'تطلع السالب وتحلل فرق المربعين.', trap: R`لا تنسى السالب: الجواب $-2$ مو $2$.`, spot: R`$e^{2x}$ في البسط و $e^x-1$ في المقام.` },
+  pr: { q: R`Evaluate $\lim\limits_{x\to0}\dfrac{e^{2x}-1}{e^x-1}$.`,
+    in: [ { k: 'بعد الاختصار', opts: ['e^x + 1', 'e^x − 1', '−(e^x + 1)'], v: 0, st: 'التحليل', h: R`$e^{2x}-1=(e^x-1)(e^x+1)$.`, w: R`هنا ما فيه سالب: يبقى $e^x+1$.` },
+          { k: 'النهاية', v: 2, st: 'التعويض', h: R`$e^0=1$.`, w: R`$1+1=2$.` } ],
+    s: [[R`\frac{(e^x-1)(e^x+1)}{e^x-1}=e^x+1`, ''], [R`1+1=2`, '']], ans: '$2$' } },
+
+{ src: 'm25a', from: 'الميد الأول 2025 · السؤال 3 (b)', q: R`Evaluate $\lim\limits_{x\to0}\dfrac{\sqrt{x+9}-3}{x}$.`,
+  ar: R`فيه جذر في البسط. التعويض يعطي $\frac00$، والجذر هو السبب. نضرب بالمرافق.`, g: [R`$\frac{\sqrt{x+9}-3}{x}$`, R`$x\to0$`], r: 'قيمة النهاية',
+  t: [['conjugate', R`المرافق: نفس الحدين بإشارة معكوسة. مرافق $\sqrt{x+9}-3$ هو $\sqrt{x+9}+3$.`]], law: CONJ,
+  s: [
+    { o: 'نعوض $x=0$', e: R`\frac{\sqrt9-3}{0}=\frac{0}{0}`, n: 'نضرب بالمرافق.' },
+    { o: 'نضرب فوق وتحت بالمرافق', e: R`\frac{\sqrt{x+9}-3}{x}\cdot\frac{\sqrt{x+9}+3}{\sqrt{x+9}+3}`, x: 'ضربنا في 1 فما تغيرت القيمة.', w: 'عشان يختفي الجذر من البسط.', n: 'نفك البسط.' },
+    { o: 'نفك البسط', e: R`(\sqrt{x+9})^2-3^2=x+9-9=x`, x: R`$(a-b)(a+b)=a^2-b^2$.`, n: 'نكتب الكسر الجديد.' },
+    { o: 'نختصر $x$', e: R`\lim_{x\to0}\frac{x}{x(\sqrt{x+9}+3)}=\lim_{x\to0}\frac{1}{\sqrt{x+9}+3}`, x: 'المقام لا تفكه، خليه مضروب.', n: 'نعوض.' },
+    { o: 'نعوض $x=0$', e: R`\frac{1}{\sqrt9+3}=\frac{1}{3+3}=\frac{1}{6}` } ],
+  ans: R`\frac{1}{6}`, chk: R`$x=0.01$: $\frac{\sqrt{9.01}-3}{0.01}\approx0.1666$. (ورقة طالب منشورة كتبت $-\frac{9}{12}$ وهذا غلط.)`,
+  zb: ZCONJ(R`لا تضرب المقام. خلّه $x(\sqrt{x+9}+3)$ عشان تختصر $x$.`),
+  pr: { q: R`Evaluate $\lim\limits_{x\to0}\dfrac{\sqrt{x+4}-2}{x}$.`,
+    in: [ { k: 'البسط بعد الضرب بالمرافق', opts: ['x', 'x + 8', 'x − 4'], v: 0, st: 'الضرب بالمرافق', h: R`$(\sqrt{x+4})^2-2^2$.`, w: R`$x+4-4=x$.` },
+          { k: 'النهاية', v: 1/4, st: 'الاختصار والتعويض', h: R`يبقى $\frac{1}{\sqrt{x+4}+2}$.`, w: R`$\frac{1}{2+2}=\frac14$.` } ],
+    s: [[R`\frac{x}{x(\sqrt{x+4}+2)}=\frac{1}{\sqrt{x+4}+2}`, ''], [R`\frac{1}{4}`, '']], ans: R`$\frac14$` } },
+
+{ src: 'm24j', from: 'الميد الثاني 2024 (يناير) · السؤال 1 (iii)', q: R`Evaluate $\lim\limits_{x\to2}\dfrac{\sqrt{4x+1}-3}{x-2}$.`,
+  ar: 'جذر ناقص رقم في البسط، والتعويض يعطي صفر على صفر.', g: [R`$\frac{\sqrt{4x+1}-3}{x-2}$`, R`$x\to2$`], r: 'قيمة النهاية', law: CONJ,
+  s: [
+    { o: 'نعوض $x=2$', e: R`\frac{\sqrt9-3}{0}=\frac{0}{0}`, n: 'نضرب بالمرافق.' },
+    { o: 'نضرب بالمرافق', e: R`\frac{(\sqrt{4x+1}-3)(\sqrt{4x+1}+3)}{(x-2)(\sqrt{4x+1}+3)}`, n: 'نفك البسط.' },
+    { o: 'نفك البسط', e: R`4x+1-9=4x-8=4(x-2)`, x: R`طلعنا 4 عامل مشترك عشان يطلع $(x-2)$.`, w: 'عشان نختصر مع المقام.', n: 'نختصر.' },
+    { o: 'نختصر $(x-2)$', e: R`\lim_{x\to2}\frac{4}{\sqrt{4x+1}+3}`, n: 'نعوض.' },
+    { o: 'نعوض', e: R`\frac{4}{3+3}=\frac{4}{6}=\frac{2}{3}` } ],
+  ans: R`\frac{2}{3}`, chk: R`$x=2.01$: $\frac{\sqrt{9.04}-3}{0.01}\approx0.666$.`,
+  zb: ZCONJ(R`لا تنسى الـ 4 اللي طلعت من $4x-8$. الجواب $\frac23$ مو $\frac16$.`),
+  pr: { q: R`Evaluate $\lim\limits_{x\to2}\dfrac{\sqrt{2x+5}-3}{x-2}$.`,
+    in: [ { k: 'البسط بعد الضرب', opts: ['2(x − 2)', 'x − 2', '2x + 14'], v: 0, st: 'فك البسط', h: R`$2x+5-9$.`, w: R`$2x-4=2(x-2)$.` },
+          { k: 'النهاية', v: 1/3, st: 'التعويض', h: R`$\frac{2}{\sqrt{2x+5}+3}$ عند 2.`, w: R`$\frac{2}{3+3}=\frac13$.` } ],
+    s: [[R`\frac{2(x-2)}{(x-2)(\sqrt{2x+5}+3)}`, ''], [R`\frac{2}{6}=\frac13`, '']], ans: R`$\frac13$` } },
+
+{ src: 'f23', from: 'فاينل 2023 · السؤال 2 (a)', q: R`Evaluate $\lim\limits_{x\to1}\dfrac{\sqrt{x+3}-2}{x-1}$.`,
+  ar: R`جذر ناقص 2، والتعويض يعطي $\frac00$. (بالفاينل تقدر بلوبيتال بعد، بس هنا نحلها جبرياً.)`, g: [R`$\frac{\sqrt{x+3}-2}{x-1}$`, R`$x\to1$`], r: 'قيمة النهاية', law: CONJ,
+  s: [
+    { o: 'نعوض $x=1$', e: R`\frac{\sqrt4-2}{0}=\frac{0}{0}`, n: 'نضرب بالمرافق.' },
+    { o: 'نضرب بالمرافق ونفك البسط', e: R`\frac{(x+3)-4}{(x-1)(\sqrt{x+3}+2)}=\frac{x-1}{(x-1)(\sqrt{x+3}+2)}`, x: R`$(\sqrt{x+3})^2-2^2=x+3-4=x-1$.`, n: 'نختصر.' },
+    { o: 'نختصر ونعوض', e: R`\lim_{x\to1}\frac{1}{\sqrt{x+3}+2}=\frac{1}{2+2}=\frac{1}{4}` } ],
+  ans: R`\frac{1}{4}`, chk: R`$x=1.01$: $\frac{\sqrt{4.01}-2}{0.01}\approx0.2498$.`,
+  zb: ZCONJ(R`المرافق $\sqrt{x+3}+2$ بإشارة موجب.`),
+  pr: { q: R`Evaluate $\lim\limits_{x\to1}\dfrac{\sqrt{x+8}-3}{x-1}$.`,
+    in: [ { k: 'النهاية', v: 1/6, st: 'المرافق ثم التعويض', h: R`$(x+8)-9=x-1$، ثم $\frac{1}{\sqrt{x+8}+3}$.`, w: R`$\frac{1}{3+3}=\frac16$.` } ],
+    s: [[R`\frac{x-1}{(x-1)(\sqrt{x+8}+3)}`, ''], [R`\frac16`, '']], ans: R`$\frac16$` } },
+
+{ src: 'm24c', from: 'الميد الثاني 2024 (الفصل الثالث) · السؤال 1 (D)', q: R`Find $\lim\limits_{x\to-2}\dfrac{x+2}{\sqrt{x^2+5}-3}$.`,
+  ar: 'هالمرة الجذر في المقام. نضرب بمرافق المقام.', g: [R`$\frac{x+2}{\sqrt{x^2+5}-3}$`, R`$x\to-2$`], r: 'قيمة النهاية', law: CONJ,
+  s: [
+    { o: 'نعوض $x=-2$', e: R`\frac{0}{\sqrt{9}-3}=\frac{0}{0}`, n: 'نضرب بمرافق المقام.' },
+    { o: R`نضرب فوق وتحت بـ $\sqrt{x^2+5}+3$`, e: R`\frac{(x+2)(\sqrt{x^2+5}+3)}{(x^2+5)-9}=\frac{(x+2)(\sqrt{x^2+5}+3)}{x^2-4}`, x: 'المقام صار بدون جذر.', n: 'نحلل المقام.' },
+    { o: 'نحلل المقام', e: R`x^2-4=(x-2)(x+2)`, n: 'نختصر.' },
+    { o: 'نختصر $(x+2)$', e: R`\lim_{x\to-2}\frac{\sqrt{x^2+5}+3}{x-2}`, n: 'نعوض.' },
+    { o: 'نعوض $x=-2$', e: R`\frac{\sqrt9+3}{-2-2}=\frac{6}{-4}=-\frac{3}{2}` } ],
+  ans: R`-\frac{3}{2}`, chk: R`$x=-2.01$: $\frac{-0.01}{\sqrt{9.0401}-3}\approx-1.49$.`,
+  zb: ZCONJ(R`انتبه للإشارة: $x-2$ عند $-2$ تساوي $-4$.`),
+  pr: { q: R`Find $\lim\limits_{x\to4}\dfrac{x-4}{\sqrt{x^2+9}-5}$.`,
+    in: [ { k: 'المقام بعد الضرب', opts: ['x² − 16', 'x² + 34', 'x² − 4'], v: 0, st: 'الضرب بالمرافق', h: R`$(x^2+9)-25$.`, w: R`$x^2-16=(x-4)(x+4)$.` },
+          { k: 'النهاية', v: 1.25, st: 'الاختصار والتعويض', h: R`يبقى $\frac{\sqrt{x^2+9}+5}{x+4}$.`, w: R`$\frac{5+5}{8}=\frac{5}{4}$.` } ],
+    s: [[R`\frac{(x-4)(\sqrt{x^2+9}+5)}{(x-4)(x+4)}`, ''], [R`\frac{10}{8}=\frac54`, '']], ans: R`$\frac54$` } },
+
+{ src: 'm23b', from: 'الميد الثاني 2023 · السؤال 1 (1-a)', q: R`Compute $\lim\limits_{x\to3}\dfrac{\sqrt{x+1}-2}{\sqrt{x+6}-3}$.`,
+  ar: 'جذر فوق وجذر تحت. نضرب بالمرافقين الاثنين.', g: [R`$\frac{\sqrt{x+1}-2}{\sqrt{x+6}-3}$`, R`$x\to3$`], r: 'قيمة النهاية', law: CONJ,
+  s: [
+    { o: 'نعوض $x=3$', e: R`\frac{\sqrt4-2}{\sqrt9-3}=\frac{0}{0}`, n: 'نضرب بالمرافقين.' },
+    { o: 'نضرب بمرافق البسط ومرافق المقام', e: R`\frac{\sqrt{x+1}-2}{\sqrt{x+6}-3}\cdot\frac{\sqrt{x+1}+2}{\sqrt{x+1}+2}\cdot\frac{\sqrt{x+6}+3}{\sqrt{x+6}+3}`, x: 'كل جذر له مرافقه.', n: 'نفك.' },
+    { o: 'نفك البسط والمقام', e: R`\frac{(x+1-4)(\sqrt{x+6}+3)}{(x+6-9)(\sqrt{x+1}+2)}=\frac{(x-3)(\sqrt{x+6}+3)}{(x-3)(\sqrt{x+1}+2)}`, n: 'نختصر.' },
+    { o: 'نختصر $(x-3)$ ونعوض', e: R`\lim_{x\to3}\frac{\sqrt{x+6}+3}{\sqrt{x+1}+2}=\frac{3+3}{2+2}=\frac{6}{4}=\frac{3}{2}` } ],
+  ans: R`\frac{3}{2}`, chk: R`$x=3.01$: النسبة $\approx1.4996$.`,
+  zb: ZCONJ('المرافقات تنقلب: مرافق البسط يروح للمقام والعكس.'),
+  pr: { q: R`Compute $\lim\limits_{x\to4}\dfrac{\sqrt{x+5}-3}{\sqrt{x+12}-4}$.`,
+    in: [ { k: 'النهاية', v: 4/3, st: 'المرافقين ثم التعويض', h: R`بعد الاختصار $\frac{\sqrt{x+12}+4}{\sqrt{x+5}+3}$.`, w: R`$\frac{4+4}{3+3}=\frac86=\frac43$.` } ],
+    s: [[R`\frac{(x-4)(\sqrt{x+12}+4)}{(x-4)(\sqrt{x+5}+3)}`, ''], [R`\frac{8}{6}=\frac43`, '']], ans: R`$\frac43$` } },
+
+{ src: 'm26a', from: 'الميد الأول 2026 · السؤال 3 (a)', q: R`Evaluate $\lim\limits_{x\to2}\dfrac{\sin(x^2-4)}{x^2-4}$.`,
+  ar: R`داخل الـ sin نفس اللي في المقام: $x^2-4$، وهو يروح للصفر.`, g: [R`$\frac{\sin(x^2-4)}{x^2-4}$`, R`$x\to2$`], r: 'قيمة النهاية', law: SINU,
+  s: [
+    { o: 'نعوض $x=2$', e: R`\frac{\sin0}{0}=\frac{0}{0}`, n: 'نسمي اللي داخل الـ sin.' },
+    { o: R`نفرض $u=x^2-4$`, e: R`x\to2\ \Rightarrow\ u=x^2-4\to0`, x: 'لما $x$ يقرب من 2، $u$ يقرب من صفر.', w: 'عشان تطلع لنا النهاية الأساسية.', n: 'نعيد كتابة النهاية.' },
+    { o: 'نكتبها بدلالة $u$', e: R`\lim_{u\to0}\frac{\sin u}{u}=1` } ],
+  ans: R`1`, chk: R`$x=2.01$: $u=0.0401$، $\frac{\sin u}{u}\approx0.9997$.`,
+  zb: ZSIN(R`الجواب 1 لأن اللي داخل الـ sin = المقام بالضبط.`),
+  pr: { q: R`Evaluate $\lim\limits_{x\to3}\dfrac{\sin(x^2-9)}{x-3}$.`,
+    in: [ { k: 'نضرب فوق وتحت بـ', opts: ['x + 3', 'x − 3', 'x² − 9'], v: 0, st: 'ترتيب الكسر', h: R`نبي المقام يصير $x^2-9=(x-3)(x+3)$.`, w: R`نضرب بـ $(x+3)$: $\frac{\sin(x^2-9)}{x^2-9}\cdot(x+3)$.` },
+          { k: 'النهاية', v: 6, st: 'التعويض', h: R`$1\cdot(3+3)$.`, w: R`$\frac{\sin u}{u}\to1$ و $(x+3)\to6$.` } ],
+    s: [[R`\frac{\sin(x^2-9)}{x^2-9}\cdot(x+3)`, ''], [R`1\cdot6=6`, '']], ans: '$6$' } },
+
+{ src: 'm24o', from: 'الميد الثاني 2024 (أكتوبر) · السؤال 1 (2)', q: R`Evaluate $\lim\limits_{x\to0}\dfrac{\sin 3x}{x}$.`,
+  ar: R`داخل الـ sin $3x$ بس المقام $x$. نخلي المقام $3x$.`, g: [R`$\frac{\sin3x}{x}$`, R`$x\to0$`], r: 'قيمة النهاية', law: SINU,
+  s: [
+    { o: 'نعوض', e: R`\frac{\sin0}{0}=\frac00`, n: 'نرتب المقام.' },
+    { o: 'نضرب فوق وتحت بـ 3', e: R`\frac{\sin3x}{x}=3\cdot\frac{\sin3x}{3x}`, x: R`ضربنا بـ $\frac33=1$.`, w: R`عشان المقام يصير نفس اللي داخل الـ sin.`, n: 'نطبق القانون.' },
+    { o: R`نطبق $\frac{\sin u}{u}\to1$ مع $u=3x$`, e: R`3\cdot\lim_{x\to0}\frac{\sin3x}{3x}=3\cdot1=3` } ],
+  ans: R`3`, chk: R`$x=0.01$: $\frac{\sin0.03}{0.01}\approx2.9996$.`,
+  zb: ZSIN(R`الجواب 3 مو 1 ولا $\frac13$: الرقم اللي داخل الـ sin يطلع برا.`),
+  pr: { q: R`Evaluate $\lim\limits_{x\to0}\dfrac{\sin 5x}{2x}$.`,
+    in: [ { k: 'النهاية', v: 2.5, st: 'ترتيب الكسر', h: R`$\frac{5}{2}\cdot\frac{\sin5x}{5x}$.`, w: R`$\frac52\cdot1=\frac52$.` } ],
+    s: [[R`\frac{\sin5x}{2x}=\frac{5}{2}\cdot\frac{\sin5x}{5x}`, ''], [R`\frac52`, '']], ans: R`$\frac52$` } },
+
+{ src: 'f23', from: 'فاينل 2023 · السؤال 2 (b)', q: R`Evaluate $\lim\limits_{x\to0}\dfrac{x}{\sin 5x}$.`,
+  ar: R`هنا الـ sin في المقام. نستخدم الصيغة المقلوبة $\frac{u}{\sin u}\to1$.`, g: [R`$\frac{x}{\sin5x}$`, R`$x\to0$`], r: 'قيمة النهاية', law: SINU,
+  s: [
+    { o: 'نعوض', e: R`\frac{0}{\sin0}=\frac00`, n: 'نرتب البسط.' },
+    { o: 'نضرب فوق وتحت بـ 5', e: R`\frac{x}{\sin5x}=\frac{1}{5}\cdot\frac{5x}{\sin5x}`, x: 'البسط لازم يصير $5x$ مثل داخل الـ sin.', n: 'نطبق القانون.' },
+    { o: 'نطبق القانون', e: R`\frac15\cdot1=\frac15` } ],
+  ans: R`\frac{1}{5}`, chk: R`$x=0.01$: $\frac{0.01}{\sin0.05}\approx0.2001$.`,
+  zb: ZSIN(R`لما الـ sin تحت يطلع $\frac15$ مو 5.`),
+  pr: { q: R`Evaluate $\lim\limits_{x\to0}\dfrac{3x}{\sin 6x}$.`,
+    in: [ { k: 'النهاية', v: 0.5, st: 'ترتيب الكسر', h: R`$\frac{3x}{\sin6x}=\frac36\cdot\frac{6x}{\sin6x}$.`, w: R`$\frac36=\frac12$.` } ],
+    s: [[R`\frac{3}{6}\cdot\frac{6x}{\sin6x}`, ''], [R`\frac12`, '']], ans: R`$\frac12$` } },
+
+{ src: 'm24j', from: 'الميد الثاني 2024 (يناير) · السؤال 1 (ii)', q: R`Evaluate $\lim\limits_{x\to0}x^4\sin\!\left(\dfrac{1}{x}\right)$.`,
+  ar: R`$\sin(1/x)$ تتذبذب وما لها نهاية عند الصفر، فما نقدر نعوض ولا نحلل. نحصرها بين دالتين (Squeeze).`, g: [R`$x^4\sin(1/x)$`, R`$x\to0$`], r: 'قيمة النهاية',
+  t: [['Squeeze Theorem', R`نظرية الساندويتش: إذا $g\le f\le h$ و $g,h$ يروحون لنفس الرقم $L$، فـ $f$ تروح لـ $L$.`]],
+  law: { f: R`$$g(x)\le f(x)\le h(x),\ \ \lim g=\lim h=L\ \Rightarrow\ \lim f=L$$`, why: R`لأن $\sin(1/x)$ ما لها نهاية، بس نعرف حدودها: بين $-1$ و $1$.`, know: R`فيه $\sin$ أو $\cos$ لـ $\frac1x$ مضروب في شي يروح للصفر.`, when: R`$x^n\sin(\frac1x)$ أو $x^n\cos(\frac1x)$ عند الصفر.` },
+  s: [
+    { o: 'نكتب حدود الـ sin', e: R`-1\le\sin\!\left(\tfrac1x\right)\le1`, x: 'أي sin قيمته بين $-1$ و $1$.', n: R`نضرب في $x^4$.` },
+    { o: R`نضرب في $x^4$`, e: R`-x^4\le x^4\sin\!\left(\tfrac1x\right)\le x^4`, x: R`$x^4\ge0$ دايماً، فالمتباينة ما تنقلب.`, w: 'لو ضربنا بسالب كان لازم نقلبها.', n: 'نحسب نهاية الحدين.' },
+    { o: 'نهاية الحد الأدنى والأعلى', e: R`\lim_{x\to0}(-x^4)=0,\qquad \lim_{x\to0}x^4=0`, n: 'نطبق النظرية.' },
+    { o: 'نطبق Squeeze', e: R`\lim_{x\to0}x^4\sin\!\left(\tfrac1x\right)=0`, x: 'الدالة محصورة بين دالتين يروحون للصفر.' } ],
+  ans: R`0`, chk: R`$x=0.1$: $|x^4\sin(10)|\le0.0001$.`,
+  zb: { law: 'Squeeze: محصورة بين اثنين نهايتهم نفس الرقم', when: R`sin أو cos لـ $\frac1x$ عند الصفر.`, key: R`$-1\le\sin\le1$ ثم الضرب في $x^4$.`, trap: R`لا تكتب "$0\times$ DNE". لازم تكتب المتباينة.`, spot: R`$\sin(\frac1x)$ أو $\cos(\frac1x)$.` },
+  pr: { q: R`Evaluate $\lim\limits_{x\to0}x^2\cos\!\left(\dfrac{1}{x}\right)$.`,
+    in: [ { k: 'الحد الأدنى', opts: ['−x²', '−1', '0'], v: 0, st: 'كتابة المتباينة', h: R`$-1\le\cos\le1$ ثم ضرب $x^2$.`, w: R`$-x^2\le x^2\cos(\frac1x)\le x^2$.` },
+          { k: 'النهاية', v: 0, st: 'تطبيق Squeeze', h: R`$\lim(-x^2)=\lim x^2=0$.`, w: 'الحدين يروحون للصفر، فالجواب 0.' } ],
+    s: [[R`-x^2\le x^2\cos\tfrac1x\le x^2`, ''], [R`0`, '']], ans: '$0$' } }
+],
+T: [
+  { src: 'm26a', q: R`$\lim_{x\to1}\dfrac{x^2+x-2}{x^2-3x+2}=$`, o: ['$-3$', '$3$', '$0$', 'does not exist'], a: 0,
+    s: [[R`\frac{0}{0}`, 'التعويض.'], [R`\frac{(x+2)(x-1)}{(x-2)(x-1)}=\frac{x+2}{x-2}`, 'التحليل والاختصار.'], [R`\frac{3}{-1}=-3`, 'التعويض.']], w: { 1: 'نسيت إشارة المقام: $1-2=-1$.', 2: 'البسط والمقام الاثنين صفر، مو البسط بس.', 3: R`$\frac00$ معناها كمّل الحل.` } },
+  { src: 'm25a', q: R`$\lim_{x\to0}\dfrac{\sqrt{x+9}-3}{x}=$`, o: [R`$\frac16$`, R`$-\frac{9}{12}$`, '$0$', R`$\frac13$`], a: 0,
+    s: [[R`\frac{x+9-9}{x(\sqrt{x+9}+3)}`, 'المرافق.'], [R`\frac{1}{\sqrt{x+9}+3}\to\frac16`, '']], w: { 1: 'هذا الغلط اللي في ورقة الطالب المنشورة.', 2: 'المقام صفر بعد.', 3: R`نسيت تجمع: $3+3=6$.` } },
+  { src: 'm24j', q: R`$\lim_{x\to-3}\dfrac{x^2+3x}{x^2+2x-3}=$`, o: [R`$\frac34$`, R`$-\frac34$`, '$0$', 'does not exist'], a: 0,
+    s: [[R`\frac{x(x+3)}{(x+3)(x-1)}=\frac{x}{x-1}`, ''], [R`\frac{-3}{-4}=\frac34`, '']], w: { 1: 'سالب على سالب = موجب.', 2: 'المقام صفر بعد، لازم تختصر.', 3: R`بعد الاختصار المقام $-4$ مو صفر.` } },
+  { src: 'f23', q: R`$\lim_{x\to0}\dfrac{x}{\sin5x}=$`, o: [R`$\frac15$`, '$5$', '$1$', '$0$'], a: 0,
+    s: [[R`\frac15\cdot\frac{5x}{\sin5x}`, ''], [R`\frac15\cdot1`, '']], w: { 1: R`هذا جواب $\frac{\sin5x}{x}$، والـ sin هنا تحت.`, 2: 'لازم تعدل البسط لـ $5x$ أول.', 3: R`$\frac00$ مو صفر.` } },
+  { src: 'm24c', q: R`$\lim_{x\to-2}\dfrac{x+2}{\sqrt{x^2+5}-3}=$`, o: [R`$-\frac32$`, R`$\frac32$`, R`$-\frac23$`, '$0$'], a: 0,
+    s: [[R`\frac{(x+2)(\sqrt{x^2+5}+3)}{x^2-4}`, 'مرافق المقام.'], [R`\frac{\sqrt{x^2+5}+3}{x-2}\to\frac{6}{-4}`, '']], w: { 1: R`$x-2=-4$ سالب.`, 2: 'قلبت الكسر.', 3: R`$\frac00$ مو صفر.` } }
+],
+S: [
+  { n: 'التعويض المباشر', f: R`\lim_{x\to a}f(x)=f(a)`, when: 'كثيرة حدود أو كسر مقامه ما يصير صفر.', ex: R`$\lim_{x\to2}(x+2)=4$`, note: R`أول خطوة دايماً. إذا طلع $\frac00$ كمّل.` },
+  { n: 'التحليل والاختصار', f: R`\frac{0}{0}\Rightarrow\frac{(x-a)\,g(x)}{(x-a)\,h(x)}=\frac{g(x)}{h(x)}`, sym: R`$a$ النقطة`, when: R`كسر كثيرات حدود والتعويض $\frac00$.`, ex: R`$\frac{x^2-4}{x-2}=x+2\to4$`, note: R`العامل اللي يختصر دايماً $(x-a)$.` },
+  { n: 'الضرب بالمرافق', f: R`(\sqrt A-b)(\sqrt A+b)=A-b^2`, when: R`جذر ± رقم والتعويض $\frac00$.`, ex: R`$\frac{\sqrt{x+9}-3}{x}\to\frac16$`, note: 'لا تفك الحد اللي ما فيه جذر بعد الضرب.' },
+  { n: 'نهاية sin الأساسية', f: R`\lim_{u\to0}\frac{\sin u}{u}=\lim_{u\to0}\frac{u}{\sin u}=1`, sym: R`$u$ أي شي يروح للصفر`, when: R`$\sin(\square)$ و $\square\to0$.`, ex: R`$\frac{\sin3x}{x}=3\cdot\frac{\sin3x}{3x}\to3$`, note: R`$\frac{\sin kx}{x}\to k$ و $\frac{x}{\sin kx}\to\frac1k$.` },
+  { n: 'نظرية الساندويتش', f: R`g\le f\le h,\ \lim g=\lim h=L\Rightarrow\lim f=L`, when: R`$\sin(\frac1x)$ أو $\cos(\frac1x)$.`, ex: R`$-x^4\le x^4\sin\frac1x\le x^4\to0$`, note: 'اكتب المتباينة كاملة.' }
+]
+};
+})();
+
+(function(){
+var CONT = { f: R`$$f\ \text{continuous at } a \iff \begin{cases}(1)\ f(a)\ \text{defined}\\(2)\ \lim_{x\to a}f(x)\ \text{exists}\\(3)\ \lim_{x\to a}f(x)=f(a)\end{cases}$$`,
+  why: 'السؤال يقول "continuous at"، والاتصال عند نقطة له ثلاث شروط لازم نتحقق منها بالترتيب.',
+  know: 'دالة مجزأة والسؤال عن الاتصال عند نقطة التقسيم.',
+  when: 'أي سؤال "Is f continuous at a?" أو "Discuss the continuity": اكتب الشروط الثلاثة بأرقامها.' };
+var CONST = { f: R`$$\lim_{x\to a^-}f=f(a)=\lim_{x\to a^+}f$$`,
+  why: 'عشان الدالة تكون متصلة لازم الجهتين = قيمة النقطة. كل مساواة تعطينا معادلة في الثابت المجهول.',
+  know: 'فيه ثوابت مجهولة (a, b, A, B, k) والمطلوب "find ... so that f is continuous".',
+  when: 'سؤال إيجاد ثوابت للاتصال: معادلة لليسار ومعادلة لليمين.' };
+var DOM = { f: R`$$\sqrt{g(x)}:\ g(x)\ge0\qquad \ln g(x):\ g(x)>0\qquad \frac{p}{q}:\ q\ne0$$`,
+  why: 'الدوال الأساسية (جذر، لوغاريتم، كسر) متصلة في كل مكان معرفة فيه. فالسؤال يصير: وين الدالة معرفة؟',
+  know: 'السؤال يطلب "intervals where f is continuous" والدالة فيها جذر أو ln أو كسر.',
+  when: 'فترات الاتصال = المجال (domain) للدالة.' };
+var ZC = function (trap) { return { law: 'الشروط الثلاثة: $f(a)$، النهاية، والمساواة', when: 'اتصال عند نقطة لدالة مجزأة.', key: 'حساب اليسار واليمين كل واحد بصيغته.', trap: trap, spot: '"continuous at x = a" مع دالة لها أكثر من صيغة.' }; };
+var ZK = function (trap) { return { law: 'اليسار = $f(a)$ = اليمين', when: 'ثوابت مجهولة والمطلوب الاتصال.', key: 'كل جهة تعطي معادلة، وتحلها للثابت.', trap: trap, spot: '"Find a and b so that f is continuous".' }; };
+var ZD = function (trap) { return { law: R`جذر $\ge0$، ln $>0$، مقام $\ne0$`, when: 'فترات الاتصال لدالة فيها جذر أو ln أو كسر.', key: 'تكتب الشرط وتحل المتباينة.', trap: trap, spot: '"Determine the interval(s) where f is continuous".' }; };
+
+ZMD['1-3'] = {
+intro: 'ثلاث أنواع: الاتصال عند نقطة، إيجاد الثوابت، وفترات الاتصال.',
+P: [
+{ src: 'm26b', from: 'الميد الثاني 2026 · السؤال 1 (1)', q: R`Is the following function continuous at $1$? Explain your answer.
+$f(x)=\begin{cases}x, & x<1\\ x^2, & x\ge1\end{cases}$`,
+  ar: 'نتحقق من الشروط الثلاثة عند $x=1$، ونكتب السبب.', g: [R`$f(x)=x$ لما $x<1$`, R`$f(x)=x^2$ لما $x\ge1$`, '$a=1$'], r: 'هل $f$ متصلة عند 1؟ مع التبرير.',
+  t: [['continuous', 'متصلة: ما فيها قطع ولا قفزة عند النقطة']], law: CONT,
+  s: [
+    { o: 'الشرط (1): نحسب $f(1)$', e: R`f(1)=1^2=1`, x: R`عند $x=1$ نستخدم $x^2$ لأن الشرط $x\ge1$.`, w: 'لازم الدالة تكون معرفة عند النقطة.', n: 'نحسب النهاية من الجهتين.' },
+    { o: 'الشرط (2): النهاية من اليسار', e: R`\lim_{x\to1^-}x=1`, x: R`من اليسار $x<1$ فالصيغة $x$.`, n: 'من اليمين.' },
+    { o: 'النهاية من اليمين', e: R`\lim_{x\to1^+}x^2=1`, x: R`من اليمين الصيغة $x^2$.`, n: 'نقارن.' },
+    { o: 'الجهتين متساويتين', e: R`1=1\ \Rightarrow\ \lim_{x\to1}f(x)=1`, x: 'النهاية موجودة.', n: 'نقارن مع $f(1)$.' },
+    { o: 'الشرط (3): النهاية = قيمة النقطة', e: R`\lim_{x\to1}f(x)=1=f(1)`, x: 'تحققت الشروط الثلاثة.' } ],
+  ans: R`\text{Yes, } f \text{ is continuous at } x=1`, chk: 'الشروط الثلاثة متحققة كلها.',
+  zb: ZC('لازم تكتب الشروط الثلاثة. "نعم" بدون تبرير ما تاخذ الدرجة.'),
+  pr: { q: R`Is $f(x)=\begin{cases}x+2, & x<1\\ 3x, & x\ge1\end{cases}$ continuous at $1$?`,
+    in: [ { k: R`$f(1)$`, v: 3, st: 'الشرط (1)', h: R`عند 1 الصيغة $3x$.`, w: R`$3(1)=3$.` },
+          { k: 'اليسار', v: 3, st: 'النهاية من اليسار', h: R`$x+2$ عند 1.`, w: R`$1+2=3$.` },
+          { k: 'اليمين', v: 3, st: 'النهاية من اليمين', h: R`$3x$ عند 1.`, w: '$3$.' },
+          { k: 'متصلة؟', opts: ['نعم', 'لا'], v: 0, st: 'الشرط (3)', h: 'قارن الثلاث قيم.', w: 'كلها 3، فمتصلة.' } ],
+    s: [[R`f(1)=3`, ''], [R`\lim_{1^-}=3,\ \lim_{1^+}=3`, ''], [R`\lim=3=f(1)`, 'متصلة.']], ans: 'نعم متصلة.' } },
+
+{ src: 'pr', from: 'نموذج تدريبي 1', q: R`Is $f$ continuous at $x=2$? Explain.
+$f(x)=\begin{cases}x^2-1, & x<2\\ 3, & x=2\\ 2x-1, & x>2\end{cases}$`,
+  ar: 'الدالة لها ثلاث صيغ، وقيمة النقطة نفسها معطاة لحالها.', g: [R`$x^2-1$ يسار`, R`$f(2)=3$`, R`$2x-1$ يمين`], r: 'هل متصلة عند 2؟', law: CONT,
+  s: [
+    { o: 'الشرط (1)', e: R`f(2)=3`, x: 'معطاة مباشرة.', n: 'اليسار.' },
+    { o: 'النهاية من اليسار', e: R`\lim_{x\to2^-}(x^2-1)=4-1=3`, n: 'اليمين.' },
+    { o: 'النهاية من اليمين', e: R`\lim_{x\to2^+}(2x-1)=4-1=3`, n: 'نقارن.' },
+    { o: 'الشرط (2) و (3)', e: R`\lim_{x\to2}f(x)=3=f(2)`, x: 'الجهتين 3 وتساوي $f(2)$.' } ],
+  ans: R`\text{continuous at } x=2`, chk: 'اليسار = اليمين = $f(2)$ = 3.',
+  zb: ZC(R`قيمة $f(2)$ من السطر الأوسط، مو من الصيغ الثانية.`),
+  pr: { q: R`$f(x)=\begin{cases}x^2, & x<2\\ 5, & x=2\\ 3x-2, & x>2\end{cases}$. Is $f$ continuous at $2$?`,
+    in: [ { k: R`$\lim_{x\to2}f$`, v: 4, st: 'النهاية', h: R`اليسار $2^2$ واليمين $3(2)-2$.`, w: 'الجهتين = 4.' },
+          { k: 'متصلة؟', opts: ['نعم', 'لا: النهاية ≠ f(2) (removable)', 'لا: قفزة'], v: 1, st: 'الشرط (3)', h: R`قارن 4 مع $f(2)=5$.`, w: R`$4\ne5$، فالشرط (3) فشل: عدم اتصال قابل للإزالة.` } ],
+    s: [[R`\lim_{2^-}=4,\ \lim_{2^+}=4`, ''], [R`4\ne5=f(2)`, 'غير متصلة (removable).']], ans: 'غير متصلة.' } },
+
+{ src: 'm24c', from: 'الميد الثاني 2024 (الفصل الثالث) · السؤال 2 (A)', q: R`Discuss the continuity of $f$ at $x=2$:
+$f(x)=\begin{cases}x+\sin(x-2), & x\le2\\ x\cos(x-2)-3, & x>2\end{cases}$`,
+  ar: 'فيها sin و cos، بس كلها متصلة فنعوض مباشرة في كل جهة.', g: [R`يسار: $x+\sin(x-2)$`, R`يمين: $x\cos(x-2)-3$`], r: 'هل متصلة عند 2؟', law: CONT,
+  s: [
+    { o: 'الشرط (1)', e: R`f(2)=2+\sin0=2`, x: R`عند 2 الصيغة الأولى ($x\le2$)، و $\sin0=0$.`, n: 'اليسار.' },
+    { o: 'النهاية من اليسار', e: R`\lim_{x\to2^-}(x+\sin(x-2))=2+0=2`, n: 'اليمين.' },
+    { o: 'النهاية من اليمين', e: R`\lim_{x\to2^+}(x\cos(x-2)-3)=2\cos0-3=2-3=-1`, x: R`$\cos0=1$.`, n: 'نقارن.' },
+    { o: 'الشرط (2) فشل', e: R`2\ne-1\ \Rightarrow\ \lim_{x\to2}f\ \text{DNE}`, x: 'النهاية غير موجودة، فالدالة غير متصلة (قفزة jump).' } ],
+  ans: R`f \text{ is not continuous at } 2 \text{ (jump discontinuity)}`, chk: 'الجهتين 2 و −1 مختلفتين.',
+  zb: ZC(R`$\cos0=1$ مو صفر.`),
+  pr: { q: R`$f(x)=\begin{cases}x+\sin(x-1), & x\le1\\ 2x\cos(x-1), & x>1\end{cases}$. Find the left and right limits at $1$.`,
+    in: [ { k: 'اليسار', v: 1, st: 'النهاية من اليسار', h: R`$1+\sin0$.`, w: '$1+0=1$.' },
+          { k: 'اليمين', v: 2, st: 'النهاية من اليمين', h: R`$2(1)\cos0$.`, w: R`$2\cdot1=2$.` },
+          { k: 'متصلة؟', opts: ['نعم', 'لا (jump)'], v: 1, st: 'المقارنة', h: '1 و 2.', w: 'مختلفتين، فقفزة.' } ],
+    s: [[R`\lim_{1^-}=1,\ \lim_{1^+}=2`, ''], [R`1\ne2`, 'غير متصلة.']], ans: 'غير متصلة (jump).' } },
+
+{ src: 'm24o', from: 'الميد الثاني 2024 (أكتوبر) · السؤال 2 (1)', q: R`$f(x)=\begin{cases}\dfrac{\sin x}{x}, & x<0\\ a, & x=0\\ b\cos x, & x>0\end{cases}$
+Find $a$ and $b$ so that $f$ is continuous at $x=0$.`,
+  ar: 'ثابتين مجهولين. الاتصال يعطينا معادلتين.', g: ['الصيغ الثلاث', '$x=0$'], r: '$a$ و $b$', law: CONST,
+  s: [
+    { o: 'قيمة النقطة', e: R`f(0)=a`, n: 'النهاية من اليسار.' },
+    { o: 'النهاية من اليسار', e: R`\lim_{x\to0^-}\frac{\sin x}{x}=1`, x: 'النهاية الأساسية لـ sin.', n: 'اليمين.' },
+    { o: 'النهاية من اليمين', e: R`\lim_{x\to0^+}b\cos x=b\cos0=b`, n: 'نساويهم.' },
+    { o: 'شرط الاتصال', e: R`1=a=b`, x: 'اليسار = النقطة = اليمين.' } ],
+  ans: R`a=1,\quad b=1`, chk: R`مع $a=b=1$: الثلاث قيم = 1.`,
+  zb: ZK(R`$\lim\frac{\sin x}{x}=1$ مو صفر.`),
+  pr: { q: R`$f(x)=\begin{cases}\dfrac{\sin 2x}{x}, & x<0\\ a, & x=0\\ b+x, & x>0\end{cases}$. Find $a$ and $b$.`,
+    in: [ { k: '$a$', v: 2, st: 'النهاية من اليسار', h: R`$\frac{\sin2x}{x}=2\cdot\frac{\sin2x}{2x}$.`, w: 'اليسار = 2، فـ $a=2$.' },
+          { k: '$b$', v: 2, st: 'النهاية من اليمين', h: '$b+0=b$.', w: '$b=2$.' } ],
+    s: [[R`\lim_{0^-}\frac{\sin2x}{x}=2`, ''], [R`a=2,\ b=2`, '']], ans: '$a=b=2$' } },
+
+{ src: 'm23b', from: 'الميد الثاني 2023 · السؤال 2 (1)', q: R`Let $f(x)=\begin{cases}\dfrac{x^2-4}{x^2-2x}-Ax, & x<2\\ -2, & x=2\\ Bx-\dfrac{\sin(x-2)}{x-2}, & x>2\end{cases}$
+Find $A$ and $B$ that make $f$ continuous at $2$.`,
+  ar: 'أصعب شوي: كل جهة فيها نهاية نحسبها، وبعدين نساوي بـ $-2$.', g: ['الصيغ الثلاث', R`$f(2)=-2$`], r: '$A$ و $B$', law: CONST,
+  s: [
+    { o: 'قيمة النقطة', e: R`f(2)=-2`, n: 'النهاية من اليسار.' },
+    { o: 'نبسط كسر اليسار', e: R`\frac{x^2-4}{x^2-2x}=\frac{(x-2)(x+2)}{x(x-2)}=\frac{x+2}{x}`, x: R`لأن التعويض المباشر يعطي $\frac00$.`, n: 'نحسب اليسار.' },
+    { o: 'النهاية من اليسار', e: R`\lim_{x\to2^-}\left(\frac{x+2}{x}-Ax\right)=\frac{4}{2}-2A=2-2A`, n: 'اليمين.' },
+    { o: 'النهاية من اليمين', e: R`\lim_{x\to2^+}\left(Bx-\frac{\sin(x-2)}{x-2}\right)=2B-1`, x: R`$\frac{\sin u}{u}\to1$ مع $u=x-2$.`, n: 'نساوي.' },
+    { o: 'معادلة اليسار', e: R`2-2A=-2\ \Rightarrow\ -2A=-4\ \Rightarrow\ A=2`, n: 'معادلة اليمين.' },
+    { o: 'معادلة اليمين', e: R`2B-1=-2\ \Rightarrow\ 2B=-1\ \Rightarrow\ B=-\tfrac12` } ],
+  ans: R`A=2,\quad B=-\frac12`, chk: R`اليسار $2-4=-2$ ✓، اليمين $-1-1=-2$ ✓.`,
+  zb: ZK(R`اختصر $\frac{x^2-4}{x^2-2x}$ قبل التعويض.`),
+  pr: { q: R`$f(x)=\begin{cases}\dfrac{x^2-1}{x-1}+Ax, & x<1\\ 4, & x=1\\ B-\dfrac{\sin(x-1)}{x-1}, & x>1\end{cases}$. Find $A$ and $B$.`,
+    in: [ { k: '$A$', v: 2, st: 'معادلة اليسار', h: R`اليسار $(x+1)+Ax\to2+A$.`, w: R`$2+A=4\Rightarrow A=2$.` },
+          { k: '$B$', v: 5, st: 'معادلة اليمين', h: R`اليمين $B-1$.`, w: R`$B-1=4\Rightarrow B=5$.` } ],
+    s: [[R`2+A=4\Rightarrow A=2`, ''], [R`B-1=4\Rightarrow B=5`, '']], ans: R`$A=2,\\ B=5$` } },
+
+{ src: 'pr', from: 'نموذج تدريبي 1', q: R`$f(x)=\begin{cases}ax+1, & x<1\\ 3, & x=1\\ x^2+b, & x>1\end{cases}$. Find $a$ and $b$ so that $f$ is continuous at $1$.`,
+  ar: 'كل جهة كثيرة حدود، فالنهاية بالتعويض.', g: ['الصيغ الثلاث', R`$f(1)=3$`], r: '$a$ و $b$', law: CONST,
+  s: [
+    { o: 'النهاية من اليسار', e: R`\lim_{x\to1^-}(ax+1)=a+1`, n: 'نساويها بـ 3.' },
+    { o: 'معادلة اليسار', e: R`a+1=3\Rightarrow a=2`, n: 'اليمين.' },
+    { o: 'النهاية من اليمين', e: R`\lim_{x\to1^+}(x^2+b)=1+b`, n: 'نساويها بـ 3.' },
+    { o: 'معادلة اليمين', e: R`1+b=3\Rightarrow b=2` } ],
+  ans: R`a=2,\quad b=2`, chk: 'اليسار 3، اليمين 3، النقطة 3.',
+  zb: ZK('كل ثابت من جهته: $a$ من اليسار و $b$ من اليمين.'),
+  pr: { q: R`$f(x)=\begin{cases}ax-2, & x<2\\ 4, & x=2\\ x^2+b, & x>2\end{cases}$. Find $a$ and $b$.`,
+    in: [ { k: '$a$', v: 3, st: 'معادلة اليسار', h: '$2a-2=4$.', w: R`$2a=6\Rightarrow a=3$.` }, { k: '$b$', v: 0, st: 'معادلة اليمين', h: '$4+b=4$.', w: '$b=0$.' } ],
+    s: [[R`2a-2=4\Rightarrow a=3`, ''], [R`4+b=4\Rightarrow b=0`, '']], ans: R`$a=3,\\ b=0$` } },
+
+{ src: 'pr', from: 'نموذج تدريبي 2', q: R`Find $k$ so that $f(x)=\begin{cases}kx^2, & x\le2\\ 2x+k, & x>2\end{cases}$ is continuous.`,
+  ar: 'ثابت واحد. كل صيغة كثيرة حدود، فالمشكلة بس عند 2.', g: ['الصيغتين'], r: '$k$', law: CONST,
+  s: [
+    { o: 'قيمة النقطة والنهاية من اليسار', e: R`f(2)=\lim_{x\to2^-}kx^2=4k`, n: 'اليمين.' },
+    { o: 'النهاية من اليمين', e: R`\lim_{x\to2^+}(2x+k)=4+k`, n: 'نساوي.' },
+    { o: 'نساوي ونحل', e: R`4k=4+k\ \Rightarrow\ 3k=4\ \Rightarrow\ k=\tfrac43`, x: '$k$ من الطرفين نجمعها في طرف.' } ],
+  ans: R`k=\frac43`, chk: R`$4\cdot\frac43=\frac{16}{3}$ و $4+\frac43=\frac{16}{3}$ ✓`,
+  zb: ZK('$k$ في الطرفين: انقلها لطرف واحد.'),
+  pr: { q: R`Find $k$ so that $f(x)=\begin{cases}kx+1, & x\le3\\ x^2-k, & x>3\end{cases}$ is continuous.`,
+    in: [ { k: '$k$', v: 2, st: 'المعادلة', h: R`$3k+1=9-k$.`, w: R`$4k=8\Rightarrow k=2$.` } ],
+    s: [[R`3k+1=9-k\Rightarrow4k=8\Rightarrow k=2`, '']], ans: '$k=2$' } },
+
+{ src: 'm25b', from: 'الميد الثاني 2025 · السؤال 1 (I)', q: R`Determine the interval(s) where $f(x)=\sqrt{x^2-25}$ is continuous.`,
+  ar: R`الجذر معرّف لما اللي تحته $\ge0$. نحل المتباينة.`, g: [R`$f(x)=\sqrt{x^2-25}$`], r: 'فترات الاتصال', law: DOM,
+  s: [
+    { o: 'شرط الجذر', e: R`x^2-25\ge0`, n: 'نحل.' },
+    { o: 'نحل المتباينة', e: R`x^2\ge25\ \Rightarrow\ |x|\ge5\ \Rightarrow\ x\le-5\ \text{or}\ x\ge5`, x: R`جذر الطرفين: $\sqrt{x^2}=|x|$.`, w: R`انتبه: مو $x\ge5$ بس، الجهة السالبة بعد.`, n: 'نكتب الفترات.' },
+    { o: 'نكتب الجواب بفترات', e: R`(-\infty,-5]\cup[5,\infty)`, x: R`عند $\pm5$ الدالة متصلة من جهة وحدة (one-sided) لأن $f(\pm5)=0$ = النهاية من الداخل.` } ],
+  ans: R`(-\infty,-5]\cup[5,\infty)`, chk: R`$x=6$: $\sqrt{11}$ معرّف، $x=0$: $\sqrt{-25}$ غير معرّف ✓.`,
+  zb: ZD(R`لا تنسى الجزء السالب $(-\infty,-5]$.`),
+  pr: { q: R`Determine where $f(x)=\sqrt{x^2-16}$ is continuous.`,
+    in: [ { k: 'الفترات', opts: ['(−∞, −4] ∪ [4, ∞)', '[4, ∞)', '(−4, 4)', '[−4, 4]'], v: 0, st: 'حل المتباينة', h: R`$x^2\ge16\Rightarrow|x|\ge4$.`, w: R`$|x|\ge4$ يعني $x\le-4$ أو $x\ge4$.` } ],
+    s: [[R`x^2-16\ge0\Rightarrow|x|\ge4`, ''], [R`(-\infty,-4]\cup[4,\infty)`, '']], ans: R`$(-\infty,-4]\cup[4,\infty)$` } },
+
+{ src: 'm24j', from: 'الميد الثاني 2024 (يناير) · السؤال 2 (1)', q: R`Determine the interval(s) where $f$ is continuous, for $f(x)=\sqrt{9-x^2}$.`,
+  ar: R`نفس الفكرة، بس هنا $9-x^2$ فالجواب فترة وحدة بين رقمين.`, g: [R`$\sqrt{9-x^2}$`], r: 'فترات الاتصال', law: DOM,
+  s: [
+    { o: 'شرط الجذر', e: R`9-x^2\ge0\ \Rightarrow\ x^2\le9`, n: 'نحل.' },
+    { o: 'نحل', e: R`|x|\le3\ \Rightarrow\ -3\le x\le3`, n: 'نتأكد من الأطراف.' },
+    { o: 'الأطراف', e: R`\lim_{x\to3^-}\sqrt{9-x^2}=0=f(3),\quad \lim_{x\to-3^+}\sqrt{9-x^2}=0=f(-3)`, x: 'متصلة من جهة وحدة عند الطرفين.' } ],
+  ans: R`[-3,3]`, chk: R`$x=0$: $\sqrt9=3$ ✓، $x=4$: $\sqrt{-7}$ غير معرف.`,
+  zb: ZD(R`$x^2\le9$ تعطي فترة بين $-3$ و $3$، مو اتحاد.`),
+  pr: { q: R`Determine where $f(x)=\sqrt{16-x^2}$ is continuous.`,
+    in: [ { k: 'الفترة', opts: ['[−4, 4]', '(−4, 4)', '(−∞, −4] ∪ [4, ∞)', '[0, 4]'], v: 0, st: 'حل المتباينة', h: R`$x^2\le16$.`, w: R`$-4\le x\le4$ مع الأطراف.` } ],
+    s: [[R`16-x^2\ge0\Rightarrow-4\le x\le4`, '']], ans: '$[-4,4]$' } },
+
+{ src: 'f25', from: 'فاينل 2025 · السؤال 1 (c)', q: R`Determine the intervals on which $f(x)=\ln(x-3)$ is continuous.`,
+  ar: R`الـ ln معرّف بس للموجب (بدون الصفر).`, g: [R`$\ln(x-3)$`], r: 'فترات الاتصال', law: DOM,
+  s: [ { o: 'شرط ln', e: R`x-3>0`, x: 'أكبر تماماً، بدون مساواة.', n: 'نحل.' }, { o: 'نحل', e: R`x>3\ \Rightarrow\ (3,\infty)` } ],
+  ans: R`(3,\infty)`, chk: R`$\ln(0)$ غير معرف، فـ 3 مو داخلة.`,
+  zb: ZD('قوس مفتوح عند 3، لأن ln الصفر غير معرّف.'),
+  pr: { q: R`Determine where $f(x)=\ln(2x-8)$ is continuous.`,
+    in: [ { k: 'الفترة', opts: ['(4, ∞)', '[4, ∞)', '(8, ∞)', '(−∞, 4)'], v: 0, st: 'حل الشرط', h: '$2x-8>0$.', w: '$x>4$.' } ], s: [[R`2x-8>0\Rightarrow x>4`, '']], ans: R`$(4,\infty)$` } },
+
+{ src: 'pr', from: 'نموذج تدريبي 2', q: R`Determine the intervals on which $f(x)=\dfrac{\sqrt{x-1}}{x-3}$ is continuous.`,
+  ar: 'شرطين مع بعض: الجذر والمقام.', g: [R`$\frac{\sqrt{x-1}}{x-3}$`], r: 'فترات الاتصال', law: DOM,
+  s: [
+    { o: 'شرط الجذر', e: R`x-1\ge0\Rightarrow x\ge1`, n: 'شرط المقام.' },
+    { o: 'شرط المقام', e: R`x-3\ne0\Rightarrow x\ne3`, n: 'نجمع الشرطين.' },
+    { o: 'نجمع', e: R`[1,3)\cup(3,\infty)`, x: R`نشيل 3 من الفترة $[1,\infty)$.` } ],
+  ans: R`[1,3)\cup(3,\infty)`, chk: '$x=3$ يصفّر المقام، و $x=0$ يخلي الجذر سالب.',
+  zb: ZD('لما يكون فيه شرطين، اكتب الاثنين واجمعهم.'),
+  pr: { q: R`Determine where $f(x)=\dfrac{\sqrt{x+2}}{x-1}$ is continuous.`,
+    in: [ { k: 'الفترات', opts: ['[−2, 1) ∪ (1, ∞)', '[−2, ∞)', '(−2, 1) ∪ (1, ∞)', '(1, ∞)'], v: 0, st: 'جمع الشرطين', h: R`$x\ge-2$ و $x\ne1$.`, w: R`$[-2,\infty)$ بدون 1.` } ],
+    s: [[R`x\ge-2,\ x\ne1`, '']], ans: R`$[-2,1)\cup(1,\infty)$` } },
+
+{ src: 'f23', from: 'فاينل 2023', q: R`Determine the intervals on which $f(x)=\ln x^2$ is continuous.`,
+  ar: R`$x^2$ موجب دايماً إلا عند الصفر.`, g: [R`$\ln x^2$`], r: 'فترات الاتصال', law: DOM,
+  s: [ { o: 'شرط ln', e: R`x^2>0`, n: 'نحل.' }, { o: 'نحل', e: R`x^2>0\iff x\ne0`, x: 'أي عدد مربّع موجب، إلا الصفر.', n: 'نكتب الفترات.' }, { o: 'الفترات', e: R`(-\infty,0)\cup(0,\infty)` } ],
+  ans: R`(-\infty,0)\cup(0,\infty)`, chk: R`$\ln(4)$ عند $x=-2$ معرّف ✓.`,
+  zb: ZD(R`مو $(0,\infty)$: السالب مربّعه موجب.`),
+  pr: { q: R`Determine where $f(x)=\ln (x-2)^2$ is continuous.`,
+    in: [ { k: 'الفترات', opts: ['(−∞, 2) ∪ (2, ∞)', '(2, ∞)', 'ℝ', '[2, ∞)'], v: 0, st: 'حل الشرط', h: R`$(x-2)^2>0\iff x\ne2$.`, w: 'كل الأعداد إلا 2.' } ], s: [[R`x\ne2`, '']], ans: R`$(-\infty,2)\cup(2,\infty)$` } }
+],
+T: [
+  { src: 'm24o', q: R`$f(x)=\frac{\sin x}{x}\ (x<0),\ a\ (x=0),\ b\cos x\ (x>0)$ is continuous at $0$ when:`, o: ['$a=b=1$', R`$a=0,\\ b=1$`, R`$a=1,\\ b=0$`, '$a=b=0$'], a: 0,
+    s: [[R`\lim_{0^-}\frac{\sin x}{x}=1`, ''], [R`\lim_{0^+}b\cos x=b`, ''], [R`1=a=b`, '']], w: { 1: R`$\lim\frac{\sin x}{x}=1$ مو 0.`, 2: R`$\cos0=1$، فاليمين $b$.`, 3: '' } },
+  { src: 'm25b', q: R`$f(x)=\sqrt{x^2-25}$ is continuous on:`, o: [R`$(-\infty,-5]\cup[5,\infty)$`, R`$[5,\infty)$`, R`$(-5,5)$`, R`$\mathbb{R}$`], a: 0,
+    s: [[R`x^2-25\ge0`, ''], [R`|x|\ge5`, '']], w: { 1: 'نسيت الجهة السالبة.', 2: 'هذي الفترة اللي الجذر فيها سالب.', 3: 'الجذر ما يقبل سالب.' } },
+  { src: 'm24c', q: R`$f(x)=x+\sin(x-2)$ for $x\le2$ and $x\cos(x-2)-3$ for $x>2$. At $x=2$:`, o: ['not continuous: left limit $2$, right limit $-1$', 'continuous', 'removable discontinuity', '$f(2)$ undefined'], a: 0,
+    s: [[R`\lim_{2^-}=2+0=2`, ''], [R`\lim_{2^+}=2\cdot1-3=-1`, ''], [R`2\ne-1`, 'قفزة.']], w: { 1: R`احسب اليمين: $2\cos0-3=-1$.`, 2: 'removable يعني الجهتين متساويتين.', 3: R`$f(2)=2$.` } },
+  { src: 'f25', q: R`$f(x)=\ln(x-3)$ is continuous on:`, o: [R`$(3,\infty)$`, R`$[3,\infty)$`, R`$\mathbb{R}$`, R`$(-\infty,3)$`], a: 0,
+    s: [[R`x-3>0\Rightarrow x>3`, '']], w: { 1: R`$\ln0$ غير معرّف.`, 2: '', 3: '' } },
+  { src: 'm23b', q: R`$f=\frac{x^2-4}{x^2-2x}-Ax\ (x<2),\ -2\ (x=2),\ Bx-\frac{\sin(x-2)}{x-2}\ (x>2)$. Continuity at $2$ needs:`, o: [R`$A=2,\\ B=-\frac12$`, R`$A=-2,\\ B=\frac12$`, R`$A=1,\\ B=1$`, R`$A=0,\\ B=-1$`], a: 0,
+    s: [[R`2-2A=-2\Rightarrow A=2`, ''], [R`2B-1=-2\Rightarrow B=-\tfrac12`, '']], w: { 1: 'انتبه للإشارات في حل المعادلة.', 2: '', 3: '' } }
+],
+S: [
+  { n: 'الاتصال عند نقطة', f: R`(1)\ f(a)\ \ (2)\ \lim_{x\to a}f\ \ (3)\ \lim_{x\to a}f=f(a)`, when: 'دالة مجزأة والسؤال عن نقطة التقسيم.', ex: R`$x$ و $x^2$ عند 1: كلها 1 ← متصلة`, note: 'اكتب الثلاث شروط بأرقامها.' },
+  { n: 'أنواع عدم الاتصال', f: R`\text{jump}: \lim_{a^-}\ne\lim_{a^+}\quad \text{removable}: \lim\ \text{exists}\ne f(a)\quad \text{infinite}: \pm\infty`, when: 'إذا شرط فشل، سمّ النوع.', ex: R`$x+\sin(x-2)$ و $x\cos(x-2)-3$: $2\ne-1$ ← jump`, note: '' },
+  { n: 'إيجاد الثوابت', f: R`\lim_{a^-}f=f(a)=\lim_{a^+}f`, when: '"Find a and b so that f is continuous".', ex: R`$a+1=3$ و $1+b=3$`, note: 'كل جهة معادلة.' },
+  { n: 'فترات الاتصال', f: R`\sqrt{g}:\ g\ge0\quad \ln g:\ g>0\quad \tfrac{p}{q}:\ q\ne0`, when: 'دالة فيها جذر أو ln أو كسر.', ex: R`$\sqrt{x^2-25}$: $(-\infty,-5]\cup[5,\infty)$`, note: 'جذر: قوس مغلق، ln: قوس مفتوح.' }
+]
+};
+})();
+
+(function(){
+var LAW = { f: R`$$f\ \text{continuous on } [a,b],\ \ f(a)\cdot f(b)<0\ \Rightarrow\ \exists\,c\in(a,b):\ f(c)=0$$`,
+  why: 'نظرية القيمة المتوسطة (IVT) تقول: دالة متصلة تبدأ سالبة وتنتهي موجبة (أو العكس) لازم تقطع الصفر.',
+  know: 'السؤال يقول "Use the Intermediate Value Theorem" أو "show that f has a zero in [a, b]".',
+  when: 'إثبات وجود جذر (zero) في فترة مغلقة. ما تعطيك قيمة الجذر، بس تثبت إنه موجود.' };
+var ZB = { law: R`متصلة + إشارتين مختلفتين ← يوجد $c$ و $f(c)=0$`, when: '"has a zero in [a, b]" أو "Use the IVT".', key: R`الخطوة (1): تكتب ليش $f$ متصلة. بدونها الإجابة ناقصة.`, trap: R`لا تحاول تطلع قيمة $c$. المطلوب إثبات الوجود بس.`, spot: 'كلمة "zero" أو "root" مع فترة مغلقة.' };
+// one IVT problem: fx (tex), [a, b], the arithmetic of f(a) and f(b), and why f is continuous
+function ivt(src, from, q, fx, a, b, fa, fav, fb, fbv, why, pr) {
+  return { src: src, from: from, q: q,
+    ar: R`نبي نثبت إن المعادلة $f(x)=0$ لها حل في الفترة $[` + a + ', ' + b + R`]$، بدون ما نحلها.`,
+    g: [R`$f(x)=` + fx + '$', R`$[` + a + ', ' + b + ']$'], r: R`إثبات وجود $c\in(` + a + ', ' + b + R`)$ مع $f(c)=0$`, todo: R`نثبت الاتصال، ثم نحسب $f(` + a + R`)$ و $f(` + b + R`)$ ونقارن الإشارات.`,
+    t: [['zero / root', 'صفر الدالة: قيمة x اللي تخلي f(x) = 0'], ['IVT', 'Intermediate Value Theorem: نظرية القيمة المتوسطة']], law: LAW,
+    s: [
+      { o: '(1) الاتصال', e: R`f(x)=` + fx + R`\ \text{is continuous on } [` + a + ', ' + b + ']', x: why, w: 'شرط النظرية الأول، والدكتور يخصم درجة لو ما كتبته.', n: R`نحسب $f$ عند الطرف الأول.` },
+      { o: R`(2) نحسب $f(` + a + ')$', e: 'f(' + a + ')=' + fa, x: 'نعوض الطرف الأيسر.', n: 'الطرف الثاني.' },
+      { o: R`نحسب $f(` + b + ')$', e: 'f(' + b + ')=' + fb, x: 'نعوض الطرف الأيمن.', n: 'نقارن الإشارات.' },
+      { o: 'نقارن الإشارات', e: 'f(' + a + ')' + (fav < 0 ? '<0<' : '>0>') + 'f(' + b + R`)\ \Rightarrow\ f(` + a + R`)\cdot f(` + b + ')<0', x: 'وحدة موجبة ووحدة سالبة، فالصفر بينهم.', n: 'نطبق النظرية.' },
+      { o: '(3) نطبق IVT', e: R`\exists\,c\in(` + a + ', ' + b + R`)\ \text{such that}\ f(c)=0`, x: 'حسب نظرية القيمة المتوسطة.' } ],
+    ans: R`f(` + a + ')=' + fav + R`,\ \ f(` + b + ')=' + fbv + R`\ \Rightarrow\ \exists\,c\in(` + a + ', ' + b + R`),\ f(c)=0`,
+    chk: 'إشارة الطرفين مختلفة فعلاً، والدالة متصلة.', zb: ZB, pr: pr };
+}
+function prv(q, a, b, va, vb, ha, hb) {
+  return { q: q, in: [
+    { k: R`$f(` + a + ')$', v: va, st: R`حساب $f(` + a + ')$', h: ha, w: R`عوّض بدقة: $f(` + a + ')=' + va + '$.' },
+    { k: R`$f(` + b + ')$', v: vb, st: R`حساب $f(` + b + ')$', h: hb, w: R`$f(` + b + ')=' + vb + '$.' },
+    { k: 'هل فيه zero في الفترة؟', opts: ['نعم، الإشارتين مختلفتين', 'لا'], v: 0, st: 'مقارنة الإشارات', h: 'قارن إشارتي القيمتين.', w: 'وحدة موجبة ووحدة سالبة، فحسب IVT فيه zero.' } ],
+    s: [['f(' + a + ')=' + va + R`,\ f(` + b + ')=' + vb, 'إشارتين مختلفتين.'], [R`\exists\,c:\ f(c)=0`, 'والدالة كثيرة حدود متصلة.']], ans: 'يوجد zero حسب IVT.' };
+}
+var POLY = 'كثيرة حدود (polynomial)، وكثيرات الحدود متصلة على كل الأعداد.';
+ZMD['1-4'] = {
+intro: 'كل المسائل نفس الطريقة بثلاث خطوات: (1) اتصال (2) إشارتين (3) النتيجة.',
+P: [
+  ivt('m26b', 'الميد الثاني 2026 · السؤال 1 (2)', R`Use the Intermediate Value Theorem to verify that $f(x)=x^3-6x+2$ has a zero on the interval $[0,1]$.`, 'x^3-6x+2', 0, 1, '0-0+2=2', 2, '1-6+2=-3', -3, POLY,
+    prv(R`Verify that $f(x)=x^3-5x+1$ has a zero on $[0,1]$.`, 0, 1, 1, -3, R`$0-0+1$`, R`$1-5+1$`)),
+  ivt('m25b', 'الميد الثاني 2025 · السؤال 1 (III)', R`Use the IVT to verify that $f(x)=5x^7-12x+1$ has a zero on $[0,1]$.`, '5x^7-12x+1', 0, 1, '0-0+1=1', 1, '5-12+1=-6', -6, POLY,
+    prv(R`Verify that $f(x)=3x^5-7x+2$ has a zero on $[0,1]$.`, 0, 1, 2, -2, R`$0-0+2$`, R`$3-7+2$`)),
+  ivt('m24o', 'الميد الثاني 2024 (أكتوبر) · السؤال 2 (2)', R`$f(x)=x^2-2x-2$. Show that $f$ has a zero in $[-1,1]$.`, 'x^2-2x-2', -1, 1, '(-1)^2-2(-1)-2=1+2-2=1', 1, '1-2-2=-3', -3, POLY,
+    prv(R`Show that $f(x)=x^2-3x-1$ has a zero in $[-1,1]$.`, -1, 1, 3, -3, R`$(-1)^2-3(-1)-1=1+3-1$`, R`$1-3-1$`)),
+  ivt('m24j', 'الميد الثاني 2024 (يناير) · السؤال 2 (2)', R`Use the IVT to verify that $f(x)=x^3-4x-2$ has a zero in $[2,3]$.`, 'x^3-4x-2', 2, 3, '8-8-2=-2', -2, '27-12-2=13', 13, POLY,
+    prv(R`Verify that $f(x)=x^3-3x-4$ has a zero in $[2,3]$.`, 2, 3, -2, 14, R`$8-6-4$`, R`$27-9-4$`)),
+  ivt('m24c', 'الميد الثاني 2024 (الفصل الثالث) · السؤال 2 (B)', R`Use the IVT to prove that $f(x)=x^3-2x-1$ has a zero in $[0,2]$.`, 'x^3-2x-1', 0, 2, '0-0-1=-1', -1, '8-4-1=3', 3, POLY,
+    prv(R`Prove that $f(x)=x^3-x-3$ has a zero in $[0,2]$.`, 0, 2, -3, 3, R`$0-0-3$`, R`$8-2-3$`)),
+  ivt('m23b', 'الميد الثاني 2023 · السؤال 2 (2)', R`Show that $f(x)=x^3+x-3$ has a zero in $[1,2]$.`, 'x^3+x-3', 1, 2, '1+1-3=-1', -1, '8+2-3=7', 7, POLY,
+    prv(R`Show that $f(x)=x^3+2x-4$ has a zero in $[1,2]$.`, 1, 2, -1, 8, R`$1+2-4$`, R`$8+4-4$`)),
+  ivt('pr', 'نموذج تدريبي 1', R`Use the IVT to show that $f(x)=x^3+2x-5$ has a zero in $[1,2]$.`, 'x^3+2x-5', 1, 2, '1+2-5=-2', -2, '8+4-5=7', 7, POLY,
+    prv(R`Show that $f(x)=x^3+x-5$ has a zero in $[1,2]$.`, 1, 2, -3, 5, R`$1+1-5$`, R`$8+2-5$`)),
+  ivt('pr', 'نموذج تدريبي 2', R`Show that $f(x)=\cos x-x$ has a zero in $[0,1]$.`, R`\cos x-x`, 0, 1, R`\cos0-0=1`, 1, R`\cos1-1\approx-0.46`, -0.46, R`$\cos x$ متصلة و $x$ متصلة، والفرق بين دالتين متصلتين متصل.`,
+    { q: R`Show that $f(x)=\sin x-\tfrac12$ has a zero in $[0,\tfrac{\pi}{2}]$.`, in: [
+      { k: '$f(0)$', v: -0.5, st: R`حساب $f(0)$`, h: R`$\sin0=0$.`, w: R`$0-\frac12=-\frac12$.` },
+      { k: R`$f(\pi/2)$`, v: 0.5, st: R`حساب $f(\pi/2)$`, h: R`$\sin\frac\pi2=1$.`, w: R`$1-\frac12=\frac12$.` },
+      { k: 'فيه zero؟', opts: ['نعم', 'لا'], v: 0, st: 'الإشارات', h: 'سالب وموجب؟', w: 'إشارتين مختلفتين.' } ],
+      s: [[R`f(0)=-\tfrac12<0<\tfrac12=f(\tfrac\pi2)`, ''], [R`\exists\,c`, '']], ans: 'نعم.' })
+],
+T: [
+  { src: 'm26b', q: R`To verify that $f(x)=x^3-6x+2$ has a zero on $[0,1]$ using the IVT we compute:`, o: [R`$f(0)=2>0$ and $f(1)=-3<0$`, R`$f(0)=0$`, R`$f'(0)$ and $f'(1)$`, R`$f(\tfrac12)$ only`], a: 0,
+    s: [[R`f(0)=2,\ f(1)=1-6+2=-3`, 'إشارتين مختلفتين.']], w: { 1: '', 2: 'IVT ما فيها مشتقة.', 3: 'نحتاج الطرفين.' } },
+  { src: 'm24o', q: R`For $f(x)=x^2-2x-2$ on $[-1,1]$:`, o: [R`$f(-1)=1$ and $f(1)=-3$`, R`$f(-1)=-1$ and $f(1)=3$`, R`$f(-1)=1$ and $f(1)=3$`, R`$f(-1)=-3$ and $f(1)=1$`], a: 0,
+    s: [[R`f(-1)=1+2-2=1`, ''], [R`f(1)=1-2-2=-3`, '']], w: { 1: R`$(-1)^2=1$ و $-2(-1)=+2$.`, 2: '', 3: '' } },
+  { src: 'm24j', q: R`For $f(x)=x^3-4x-2$ on $[2,3]$:`, o: [R`$f(2)=-2$ and $f(3)=13$`, R`$f(2)=2$ and $f(3)=13$`, R`$f(2)=-2$ and $f(3)=-13$`, R`$f(2)=0$`], a: 0,
+    s: [[R`8-8-2=-2`, ''], [R`27-12-2=13`, '']], w: {} },
+  { src: 'nt', q: R`$f(x)=\frac1x$ satisfies $f(-1)<0<f(1)$, so the IVT guarantees a zero in $(-1,1)$.`, o: ['True', 'False'], a: 1,
+    s: [[R`\frac1x\ \text{is not continuous at } 0\in[-1,1]`, 'شرط الاتصال فشل، فما نقدر نطبق النظرية.']], w: { 0: 'نسيت شرط الاتصال.' } },
+  { src: 'nt', q: 'The IVT gives the exact value of the zero.', o: ['True', 'False'], a: 1, s: [[R`\exists\,c`, 'تثبت الوجود بس.']], w: { 0: 'النظرية تقول "يوجد" بس.' } }
+],
+S: [ { n: 'نظرية القيمة المتوسطة IVT', f: R`f\ \text{continuous on }[a,b],\ f(a)f(b)<0\Rightarrow\exists c\in(a,b),\ f(c)=0`, sym: '$c$ الجذر، ما نحسبه', when: '"Show that f has a zero in [a, b]".', ex: R`$x^3-6x+2$: $f(0)=2$، $f(1)=-3$`, note: '(1) اتصال (2) إشارتين (3) النتيجة.' } ]
+};
+})();
+
+(function(){
+var VA = { f: R`$$x=a\ \text{is a VA if}\ \lim_{x\to a^{\pm}}f(x)=\pm\infty\qquad \frac{\text{non-zero}}{0}\to\pm\infty$$`,
+  why: R`الخط المقارب الرأسي يطلع لما المقام صفر والبسط مو صفر. لو الاثنين صفر يمكن يكون فتحة (hole) مو VA.`,
+  know: 'كسر والسؤال "vertical asymptotes".', when: 'صفّر المقام، وبعدين افحص كل جذر: البسط صفر أو لا؟' };
+var ONE = { f: R`$$\frac{c}{0^{+}}=+\infty\ (c>0),\qquad \frac{c}{0^{-}}=-\infty\ (c>0)$$`,
+  why: 'نهاية من جهة وحدة والمقام يروح للصفر والبسط لا، فالجواب ∞ أو −∞ حسب الإشارة.', know: R`التعويض يعطي $\frac{\text{رقم}}{0}$.`, when: 'نهاية من جهة وحدة عند صفر المقام.' };
+var Z = function (trap) { return { law: R`$\frac{\ne0}{0}$ ← VA، و $\frac00$ ← حلّل (غالباً hole)`, when: 'أي سؤال "vertical asymptotes".', key: 'تحلل البسط والمقام وتشوف أي عامل يختصر.', trap: trap, spot: 'كسر نسبي (rational function) والمقام يتصفّر.' }; };
+
+ZMD['1-5'] = {
+P: [
+{ src: 'm26b', from: 'الميد الثاني 2026 · السؤال 2 (2) · جزء VA', q: R`Determine all vertical asymptotes for the function $f(x)=\dfrac{4x}{x^2-4}$.`,
+  ar: 'نلقى وين المقام صفر، ونتأكد إن البسط مو صفر هناك.', g: [R`$f(x)=\frac{4x}{x^2-4}$`], r: 'كل الخطوط المقاربة الرأسية', t: [['vertical asymptote (VA)', 'خط مقارب رأسي: خط $x=a$ تروح عنده الدالة لـ ±∞']], law: VA,
+  s: [
+    { o: 'نصفّر المقام', e: R`x^2-4=0\Rightarrow x=\pm2`, n: 'نفحص البسط عند كل واحد.' },
+    { o: 'البسط عند الجذرين', e: R`4(2)=8\ne0,\qquad 4(-2)=-8\ne0`, x: R`البسط مو صفر، فما فيه اختصار: الاثنين VA.`, n: 'نتأكد بنهاية من جهة.' },
+    { o: R`عند $x=2$`, e: R`\lim_{x\to2^+}\frac{4x}{x^2-4}=\frac{8}{0^+}=+\infty`, x: R`من اليمين $x^2-4$ موجب صغير.`, n: R`عند $-2$.` },
+    { o: R`عند $x=-2$`, e: R`\lim_{x\to-2^-}\frac{4x}{x^2-4}=\frac{-8}{0^+}=-\infty`, x: R`يسار $-2$ (مثل $-2.01$): $x^2-4>0$ والبسط سالب.` } ],
+  ans: R`\text{VA: } x=2,\ \ x=-2`, chk: R`$f(2.01)=\frac{8.04}{0.0401}\approx200$ ✓`,
+  zb: Z(R`VA تكتب $x=\dots$ مو $y=\dots$.`),
+  pr: { q: R`Find all vertical asymptotes of $f(x)=\dfrac{3x}{x^2-9}$.`, in: [
+    { k: 'VA الموجب: x =', v: 3, st: 'تصفير المقام', h: R`$x^2-9=0$.`, w: R`$x=\pm3$ والبسط $\pm9\ne0$.` },
+    { k: 'VA السالب: x =', v: -3, st: 'تصفير المقام', h: '', w: '$x=-3$.' } ], s: [[R`x^2-9=0\Rightarrow x=\pm3`, 'البسط مو صفر عندهم.']], ans: R`$x=3,\ x=-3$` } },
+
+{ src: 'm25b', from: 'الميد الثاني 2025 · السؤال 1 (II) · جزء VA', q: R`Determine all vertical asymptotes for $f(x)=\dfrac{x-5}{x^2-25}$, and find $\lim\limits_{x\to5}f(x)$.`,
+  ar: R`المقام صفر عند $\pm5$، بس عند 5 البسط صفر بعد. نفحص كل واحد.`, g: [R`$\frac{x-5}{x^2-25}$`], r: R`VA و $\lim_{x\to5}f$`, t: [['hole', 'فتحة: نقطة ناقصة من الرسم بس النهاية موجودة (مو VA)']], law: VA,
+  s: [
+    { o: 'نصفّر المقام', e: R`x^2-25=(x-5)(x+5)=0\Rightarrow x=\pm5`, n: R`نفحص $x=5$.` },
+    { o: R`عند $x=5$: البسط صفر`, e: R`\frac{x-5}{(x-5)(x+5)}=\frac{1}{x+5}\ \Rightarrow\ \lim_{x\to5}f=\frac{1}{10}`, x: 'العامل يختصر والنهاية رقم: فتحة (hole)، مو VA.', n: R`نفحص $-5$.` },
+    { o: R`عند $x=-5$`, e: R`\frac{1}{x+5}\to\frac{1}{0}\to\pm\infty`, x: R`البسط بعد الاختصار 1، والمقام صفر: VA.` } ],
+  ans: R`\text{VA: } x=-5\ \text{only};\quad \lim_{x\to5}f(x)=\frac{1}{10}`, chk: R`$f(5.01)=\frac{1}{10.01}\approx0.0999$ ✓`,
+  zb: Z(R`$x=5$ مو VA لأنه يختصر.`),
+  pr: { q: R`Find the VA of $f(x)=\dfrac{x-3}{x^2-9}$ and $\lim_{x\to3}f(x)$.`, in: [
+    { k: 'VA: x =', v: -3, st: 'فحص الجذور', h: R`$x=3$ يختصر.`, w: R`بعد الاختصار $\frac{1}{x+3}$، فالـ VA عند $-3$.` },
+    { k: R`$\lim_{x\to3}f$`, v: 1/6, st: 'نهاية الفتحة', h: R`$\frac{1}{3+3}$.`, w: R`$\frac16$.` } ], s: [[R`\frac{1}{x+3}`, ''], [R`x=-3;\ \frac16`, '']], ans: R`$x=-3$، والنهاية $\frac16$` } },
+
+{ src: 'm24j', from: 'الميد الثاني 2024 (يناير) · السؤال 2 (3)', q: R`Find all vertical asymptotes of $f(x)=\dfrac{x^2-4}{x^2+x-2}$, and $\lim\limits_{x\to-2}f(x)$.`,
+  ar: 'نحلل الاثنين ونشوف أي جذر يختصر.', g: [R`$\frac{x^2-4}{x^2+x-2}$`], r: R`VA و $\lim_{x\to-2}f$`, law: VA,
+  s: [
+    { o: 'نحلل', e: R`\frac{(x-2)(x+2)}{(x+2)(x-1)}`, n: 'نختصر.' },
+    { o: R`نختصر $(x+2)$`, e: R`f(x)=\frac{x-2}{x-1}\quad(x\ne-2)`, x: R`عند $-2$ فتحة.`, n: 'نحسب نهاية الفتحة.' },
+    { o: 'نهاية الفتحة', e: R`\lim_{x\to-2}\frac{x-2}{x-1}=\frac{-4}{-3}=\frac43`, n: 'الـ VA.' },
+    { o: R`عند $x=1$`, e: R`\lim_{x\to1^+}\frac{x-2}{x-1}=\frac{-1}{0^+}=-\infty,\quad \lim_{x\to1^-}=+\infty`, x: 'VA عند 1.' } ],
+  ans: R`\text{VA: } x=1;\quad \lim_{x\to-2}f(x)=\frac43`, chk: R`$f(1.01)=\frac{-0.99}{0.01}=-99$ ✓`,
+  zb: Z(R`$\frac{-4}{-3}$ موجب.`),
+  pr: { q: R`Find the VA of $f(x)=\dfrac{x^2-1}{x^2+2x-3}$ and $\lim_{x\to1}f(x)$.`, in: [
+    { k: 'VA: x =', v: -3, st: 'التحليل', h: R`$\frac{(x-1)(x+1)}{(x+3)(x-1)}$.`, w: R`يبقى $\frac{x+1}{x+3}$، والـ VA عند $-3$.` },
+    { k: R`$\lim_{x\to1}f$`, v: 0.5, st: 'نهاية الفتحة', h: R`$\frac{2}{4}$.`, w: R`$\frac12$.` } ], s: [[R`\frac{x+1}{x+3}`, ''], [R`x=-3;\ \frac12`, '']], ans: R`$x=-3$ و $\frac12$` } },
+
+{ src: 'm23b', from: 'الميد الثاني 2023 · السؤال 1 (2) · جزء VA', q: R`Find all vertical asymptotes of $f(x)=\dfrac{x^2-5x+4}{x^2-16}$.`,
+  ar: 'نفس الطريقة: نحلل ونختصر.', g: [R`$\frac{x^2-5x+4}{x^2-16}$`], r: 'VA', law: VA,
+  s: [
+    { o: 'نحلل', e: R`\frac{(x-4)(x-1)}{(x-4)(x+4)}`, n: 'نختصر.' },
+    { o: R`نختصر $(x-4)$`, e: R`\frac{x-1}{x+4},\quad \lim_{x\to4}=\frac38\ (\text{hole})`, n: R`عند $-4$.` },
+    { o: R`عند $x=-4$`, e: R`\frac{-5}{0}\to\pm\infty`, x: 'VA.' } ],
+  ans: R`\text{VA: } x=-4`, chk: '',
+  zb: Z(R`$x=4$ فتحة مو VA.`),
+  pr: { q: R`Find the VA of $f(x)=\dfrac{x^2-3x+2}{x^2-4}$.`, in: [
+    { k: 'VA: x =', v: -2, st: 'التحليل', h: R`$\frac{(x-2)(x-1)}{(x-2)(x+2)}$.`, w: R`$x=2$ يختصر، فالـ VA $x=-2$.` } ], s: [[R`\frac{x-1}{x+2}`, '']], ans: '$x=-2$' } },
+
+{ src: 'pr', from: 'نموذج تدريبي 1 · جزء VA', q: R`Find all asymptotes of $f(x)=\dfrac{2x^2-8}{x^2-x-2}$: the VA, and $\lim_{x\to2}f(x)$.`,
+  ar: R`نطلع 2 عامل مشترك من البسط ثم نحلل.`, g: [R`$\frac{2x^2-8}{x^2-x-2}$`], r: R`VA و $\lim_{x\to2}f$`, law: VA,
+  s: [
+    { o: 'نحلل', e: R`\frac{2(x-2)(x+2)}{(x-2)(x+1)}=\frac{2(x+2)}{x+1}\ (x\ne2)`, n: 'نهاية الفتحة.' },
+    { o: R`نهاية الفتحة عند 2`, e: R`\frac{2(4)}{3}=\frac83`, n: 'الـ VA.' },
+    { o: R`عند $x=-1$`, e: R`\frac{2(1)}{0}\to\pm\infty`, x: 'VA.' } ],
+  ans: R`\text{VA: } x=-1;\quad \lim_{x\to2}f=\frac83`, chk: '',
+  zb: Z(R`$2x^2-8=2(x^2-4)$: طلّع العامل المشترك قبل.`),
+  pr: { q: R`Find the VA of $f(x)=\dfrac{3x^2-3}{x^2+x-2}$ and $\lim_{x\to1}f(x)$.`, in: [
+    { k: 'VA: x =', v: -2, st: 'التحليل', h: R`$\frac{3(x-1)(x+1)}{(x+2)(x-1)}$.`, w: R`$\frac{3(x+1)}{x+2}$، VA عند $-2$.` },
+    { k: R`$\lim_{x\to1}$`, v: 2, st: 'نهاية الفتحة', h: R`$\frac{3(2)}{3}$.`, w: '$2$.' } ], s: [[R`\frac{3(x+1)}{x+2}`, ''], [R`x=-2;\ 2`, '']], ans: '$x=-2$ و 2' } },
+
+{ src: 'f24j', from: 'فاينل 2024 (يونيو) · السؤال 2 (i)', q: R`Evaluate $\lim\limits_{x\to2^-}\dfrac{4x+3}{x-2}$.`,
+  ar: 'نهاية من اليسار والمقام يروح للصفر. نحدد الإشارة.', g: [R`$\frac{4x+3}{x-2}$`, R`$x\to2^-$`], r: 'النهاية (رقم أو ±∞)', law: ONE,
+  s: [
+    { o: 'نعوض', e: R`\frac{4(2)+3}{2-2}=\frac{11}{0}`, x: 'رقم على صفر: الجواب ±∞.', n: 'نحدد إشارة المقام.' },
+    { o: 'إشارة المقام من اليسار', e: R`x<2\Rightarrow x-2<0\Rightarrow x-2\to0^-`, x: R`مثلاً $x=1.99$: $x-2=-0.01$.`, n: 'نقسم.' },
+    { o: 'النتيجة', e: R`\frac{11}{0^-}=-\infty`, x: 'موجب على سالب صغير = سالب كبير.' } ],
+  ans: R`-\infty`, chk: R`$x=1.99$: $\frac{10.96}{-0.01}=-1096$ ✓`,
+  zb: { law: R`$\frac{c}{0^-}=-\infty$ لـ $c>0$`, when: 'نهاية من جهة عند صفر المقام.', key: 'تحديد إشارة المقام.', trap: 'لا تكتب ∞ بدون ما تفحص الإشارة.', spot: R`$x\to a^-$ أو $a^+$ والمقام $x-a$.` },
+  pr: { q: R`Evaluate $\lim\limits_{x\to3^+}\dfrac{x+1}{x-3}$. (write inf or -inf)`, in: [
+    { k: 'النهاية', v: 'inf', st: 'إشارة المقام', h: R`من اليمين $x-3>0$، والبسط 4.`, w: R`$\frac{4}{0^+}=+\infty$.`, ph: 'inf أو -inf' } ], s: [[R`\frac{4}{0^+}=+\infty`, '']], ans: R`$+\infty$` } }
+],
+T: [
+  { src: 'm26b', q: R`The vertical asymptotes of $f(x)=\dfrac{4x}{x^2-4}$ are:`, o: ['$x=2$ and $x=-2$', '$x=2$ only', '$y=0$', '$x=0$'], a: 0, s: [[R`x^2-4=0\Rightarrow x=\pm2`, 'والبسط مو صفر.']], w: { 1: 'نسيت $-2$.', 2: 'هذا HA.', 3: R`$x=0$ يصفّر البسط مو المقام.` } },
+  { src: 'm25b', q: R`The vertical asymptote(s) of $f(x)=\dfrac{x-5}{x^2-25}$:`, o: [R`$x=-5$ only ($x=5$ is a hole)`, '$x=5$ and $x=-5$', '$x=5$ only', 'none'], a: 0, s: [[R`\frac{1}{x+5}`, 'بعد الاختصار.']], w: { 1: '$x=5$ يختصر.', 2: '', 3: '' } },
+  { src: 'm24j', q: R`The vertical asymptote(s) of $f(x)=\dfrac{x^2-4}{x^2+x-2}$:`, o: ['$x=1$ only', '$x=-2$ and $x=1$', '$x=-2$ only', '$x=2$'], a: 0, s: [[R`\frac{(x-2)(x+2)}{(x+2)(x-1)}=\frac{x-2}{x-1}`, '']], w: { 1: '$-2$ يختصر.', 2: '', 3: R`$x=2$ يصفّر البسط.` } },
+  { src: 'm23b', q: R`The vertical asymptote(s) of $f(x)=\dfrac{x^2-5x+4}{x^2-16}$:`, o: ['$x=-4$ only', '$x=4$ and $x=-4$', '$x=4$ only', '$x=1$'], a: 0, s: [[R`\frac{x-1}{x+4}`, '']], w: { 1: '$4$ يختصر (hole).', 2: '', 3: '' } },
+  { src: 'f24j', q: R`$\lim_{x\to2^-}\dfrac{4x+3}{x-2}=$`, o: [R`$-\infty$`, R`$\infty$`, R`$\frac{11}{2}$`, '$0$'], a: 0, s: [[R`\frac{11}{0^-}=-\infty`, '']], w: { 1: 'من اليسار المقام سالب.', 2: '', 3: '' } }
+],
+S: [
+  { n: 'الخط المقارب الرأسي VA', f: R`q(a)=0,\ p(a)\ne0\Rightarrow x=a\ \text{VA}`, sym: R`$f=\frac pq$`, when: 'كسر نسبي.', ex: R`$\frac{x-5}{x^2-25}$: VA $x=-5$، فتحة عند 5`, note: 'حلّل واختصر أول.' },
+  { n: 'نهاية من جهة', f: R`\frac{c}{0^+}=+\infty,\ \frac{c}{0^-}=-\infty\ \ (c>0)`, when: R`$\frac{\text{رقم}}{0}$.`, ex: R`$\frac{11}{0^-}=-\infty$`, note: 'افحص إشارة المقام بقيمة قريبة.' }
+]
+};
+})();
+
+(function(){
+var DIV = { f: R`$$\lim_{x\to\pm\infty}\frac{p(x)}{q(x)}:\ \text{divide by the highest power of } x \text{ in the denominator};\quad \frac{c}{x^n}\to0$$`,
+  why: R`لما $x$ يكبر، القسمة على أعلى أس تخلي كل الحدود الصغيرة تروح للصفر ويبقى المهم.`, know: R`$x\to\infty$ أو $-\infty$ مع كسر كثيرات حدود.`, when: R`أي نهاية عند $\pm\infty$ أو سؤال "horizontal asymptote".` };
+var HA = { f: R`$$y=L\ \text{is a HA if}\ \lim_{x\to\infty}f(x)=L\ \text{or}\ \lim_{x\to-\infty}f(x)=L$$`,
+  why: 'الخط المقارب الأفقي = نهاية الدالة عند ∞ و −∞.', know: 'السؤال "horizontal asymptotes".', when: R`احسب النهاية عند $\pm\infty$، والجواب $y=\dots$.` };
+var ROOT = { f: R`$$\sqrt{x^2}=|x|=\begin{cases}x,&x>0\\-x,&x<0\end{cases}$$`,
+  why: R`عند $-\infty$، $x$ سالب، فلما نطلع $x$ من الجذر تصير $-x$.`, know: R`جذر فيه $x^2$ و $x\to-\infty$.`, when: R`جذر مع $x\to-\infty$: دايماً $\sqrt{x^2}=-x$.` };
+var Z = function (trap, key) { return { law: R`اقسم على أعلى أس في المقام، و $\frac{c}{x^n}\to0$`, when: R`نهاية عند $\pm\infty$.`, key: key || 'تقسم كل حد فوق وتحت.', trap: trap, spot: R`$x\to\infty$ أو $x\to-\infty$.` }; };
+
+ZMD['1-6'] = {
+P: [
+{ src: 'm26b', from: 'الميد الثاني 2026 · السؤال 2 (2) · جزء HA', q: R`Determine all horizontal asymptotes for $f(x)=\dfrac{4x}{x^2-4}$.`,
+  ar: R`نحسب النهاية عند $\pm\infty$.`, g: [R`$\frac{4x}{x^2-4}$`], r: 'HA', t: [['horizontal asymptote (HA)', R`خط مقارب أفقي $y=L$`]], law: HA,
+  s: [
+    { o: R`نقسم على $x^2$ (أعلى أس في المقام)`, e: R`\frac{4x}{x^2-4}=\frac{\frac{4}{x}}{1-\frac{4}{x^2}}`, n: 'ناخذ النهاية.' },
+    { o: R`النهاية عند $\pm\infty$`, e: R`\lim_{x\to\pm\infty}\frac{\frac4x}{1-\frac4{x^2}}=\frac{0}{1-0}=0`, x: R`$\frac{c}{x^n}\to0$.`, n: 'نكتب الـ HA.' },
+    { o: 'الـ HA', e: R`y=0` } ],
+  ans: R`\text{HA: } y=0`, chk: R`$f(1000)\approx0.004$ ✓`, zb: Z(R`درجة البسط أقل من المقام ← $y=0$. وتكتب $y=$ مو $x=$.`),
+  pr: { q: R`Find the HA of $f(x)=\dfrac{5x}{x^2+1}$.`, in: [ { k: 'HA: y =', v: 0, st: 'القسمة على $x^2$', h: R`$\frac{5/x}{1+1/x^2}$.`, w: R`$\frac{0}{1}=0$.` } ], s: [[R`\frac{0}{1}=0`, '']], ans: '$y=0$' } },
+
+{ src: 'm25b', from: 'الميد الثاني 2025 · السؤال 1 (II) · جزء HA', q: R`Determine all horizontal asymptotes for $f(x)=\dfrac{x-5}{x^2-25}$.`,
+  ar: R`نفس الطريقة: نقسم على $x^2$.`, g: [R`$\frac{x-5}{x^2-25}$`], r: 'HA', law: HA,
+  s: [
+    { o: R`نقسم على $x^2$`, e: R`\frac{\frac1x-\frac5{x^2}}{1-\frac{25}{x^2}}`, n: 'النهاية.' },
+    { o: 'النهاية', e: R`\frac{0-0}{1-0}=0\Rightarrow y=0` } ],
+  ans: R`\text{HA: } y=0`, chk: '', zb: Z('درجة البسط 1 والمقام 2 ← صفر.'),
+  pr: { q: R`Find the HA of $f(x)=\dfrac{x+2}{x^2-4}$.`, in: [ { k: 'HA: y =', v: 0, st: 'القسمة', h: R`درجة البسط أقل.`, w: '0.' } ], s: [[R`\frac{1/x+2/x^2}{1-4/x^2}\to0`, '']], ans: '$y=0$' } },
+
+{ src: 'm23b', from: 'الميد الثاني 2023 · السؤال 1 (2) · جزء HA', q: R`Find all horizontal asymptotes of $f(x)=\dfrac{x^2-5x+4}{x^2-16}$.`,
+  ar: 'الدرجتين متساويتين (2 و 2).', g: [R`$\frac{x^2-5x+4}{x^2-16}$`], r: 'HA', law: HA,
+  s: [
+    { o: R`نقسم على $x^2$`, e: R`\frac{1-\frac5x+\frac4{x^2}}{1-\frac{16}{x^2}}`, n: 'النهاية.' },
+    { o: 'النهاية', e: R`\frac{1-0+0}{1-0}=1\Rightarrow y=1`, x: R`نسبة المعاملات الرئيسية $\frac11$.` } ],
+  ans: R`\text{HA: } y=1`, chk: '', zb: Z('درجات متساوية ← نسبة المعاملات الرئيسية.'),
+  pr: { q: R`Find the HA of $f(x)=\dfrac{3x^2+x}{x^2-9}$.`, in: [ { k: 'HA: y =', v: 3, st: 'القسمة', h: R`$\frac{3+1/x}{1-9/x^2}$.`, w: '$3$.' } ], s: [[R`\frac{3}{1}=3`, '']], ans: '$y=3$' } },
+
+{ src: 'm24c', from: 'الميد الثاني 2024 (الفصل الثالث) · السؤال 1 (B)', q: R`Find $\lim\limits_{x\to-\infty}\dfrac{3x^4+x^2+1}{5x^4-x^3-3}$.`,
+  ar: R`$-\infty$، بس بدون جذر، فنفس الطريقة.`, g: [R`$\frac{3x^4+x^2+1}{5x^4-x^3-3}$`], r: 'النهاية', law: DIV,
+  s: [
+    { o: R`نقسم على $x^4$`, e: R`\frac{3+\frac{1}{x^2}+\frac{1}{x^4}}{5-\frac1x-\frac{3}{x^4}}`, x: 'كل حد فوق وتحت.', n: 'النهاية.' },
+    { o: 'النهاية', e: R`\frac{3+0+0}{5-0-0}=\frac35` } ],
+  ans: R`\frac35`, chk: '', zb: Z(R`اكتب القسمة على $x^4$ في الحل، مو بس "نفس الدرجة".`),
+  pr: { q: R`Find $\lim\limits_{x\to-\infty}\dfrac{2x^3-x}{7x^3+4}$.`, in: [ { k: 'النهاية', v: 2/7, st: R`القسمة على $x^3$`, h: R`$\frac{2-1/x^2}{7+4/x^3}$.`, w: R`$\frac27$.` } ], s: [[R`\frac27`, '']], ans: R`$\frac27$` } },
+
+{ src: 'f24f', from: 'فاينل 2024 (فبراير) · السؤال 1 (3-ii)', q: R`Compute $\lim\limits_{x\to\infty}\dfrac{x^{10}+1}{2x^{10}+3}$.`,
+  ar: 'درجات متساوية (10 و 10).', g: [R`$\frac{x^{10}+1}{2x^{10}+3}$`], r: 'النهاية', law: DIV,
+  s: [ { o: R`نقسم على $x^{10}$`, e: R`\frac{1+\frac{1}{x^{10}}}{2+\frac{3}{x^{10}}}`, n: 'النهاية.' }, { o: 'النهاية', e: R`\frac{1}{2}` } ],
+  ans: R`\frac12`, chk: '', zb: Z(R`نسبة المعاملات الرئيسية $\frac12$.`),
+  pr: { q: R`Compute $\lim\limits_{x\to\infty}\dfrac{4x^6-1}{8x^6+x}$.`, in: [ { k: 'النهاية', v: 0.5, st: 'القسمة', h: R`$\frac48$.`, w: R`$\frac12$.` } ], s: [[R`\frac48=\frac12`, '']], ans: R`$\frac12$` } },
+
+{ src: 'f23', from: 'فاينل 2023 · السؤال 2 (c)', q: R`Compute $\lim\limits_{x\to\infty}\dfrac{x^2+2}{x^4+x^2}$.`,
+  ar: 'درجة البسط 2 أقل من المقام 4.', g: [R`$\frac{x^2+2}{x^4+x^2}$`], r: 'النهاية', law: DIV,
+  s: [ { o: R`نقسم على $x^4$`, e: R`\frac{\frac{1}{x^2}+\frac{2}{x^4}}{1+\frac{1}{x^2}}`, n: 'النهاية.' }, { o: 'النهاية', e: R`\frac{0}{1}=0` } ],
+  ans: R`0`, chk: '', zb: Z('البسط أصغر درجة ← صفر.'),
+  pr: { q: R`Compute $\lim\limits_{x\to\infty}\dfrac{x+5}{x^3-2}$.`, in: [ { k: 'النهاية', v: 0, st: 'القسمة', h: R`على $x^3$.`, w: '0.' } ], s: [[R`0`, '']], ans: '$0$' } },
+
+{ src: 'pr', from: 'نموذج تدريبي 2 · (a)', q: R`Evaluate $\lim\limits_{x\to\infty}\dfrac{3x^2-x}{1-2x^2}$.`,
+  ar: 'درجات متساوية، والمعامل الرئيسي في المقام سالب.', g: [R`$\frac{3x^2-x}{1-2x^2}$`], r: 'النهاية', law: DIV,
+  s: [ { o: R`نقسم على $x^2$`, e: R`\frac{3-\frac1x}{\frac{1}{x^2}-2}`, n: 'النهاية.' }, { o: 'النهاية', e: R`\frac{3}{-2}=-\frac32` } ],
+  ans: R`-\frac32`, chk: '', zb: Z(R`المعامل الرئيسي في المقام $-2$، فالجواب سالب.`),
+  pr: { q: R`Evaluate $\lim\limits_{x\to\infty}\dfrac{5x^2+1}{2-x^2}$.`, in: [ { k: 'النهاية', v: -5, st: 'القسمة', h: R`$\frac{5}{-1}$.`, w: '$-5$.' } ], s: [[R`\frac{5}{-1}=-5`, '']], ans: '$-5$' } },
+
+{ src: 'm23b', from: 'الميد الثاني 2023 · السؤال 1 (1-b)', q: R`Compute $\lim\limits_{x\to-\infty}\dfrac{\sqrt{9x^2-2}}{-x-1}$.`,
+  ar: R`جذر و $x\to-\infty$: انتبه إن $\sqrt{x^2}=-x$.`, g: [R`$\frac{\sqrt{9x^2-2}}{-x-1}$`], r: 'النهاية', law: ROOT,
+  s: [
+    { o: R`نطلع $x^2$ من الجذر`, e: R`\sqrt{9x^2-2}=\sqrt{x^2\left(9-\tfrac{2}{x^2}\right)}=|x|\sqrt{9-\tfrac2{x^2}}`, n: R`$|x|$ عند $-\infty$.` },
+    { o: R`$x<0$ فـ $|x|=-x$`, e: R`=-x\sqrt{9-\tfrac2{x^2}}`, w: 'هذي أهم خطوة في السؤال.', n: 'نقسم.' },
+    { o: R`نقسم فوق وتحت على $-x$`, e: R`\lim_{x\to-\infty}\frac{-x\sqrt{9-\frac2{x^2}}}{-x-1}=\lim_{x\to-\infty}\frac{\sqrt{9-\frac2{x^2}}}{1+\frac1x}`, x: R`$\frac{-x-1}{-x}=1+\frac1x$.`, n: 'النهاية.' },
+    { o: 'النهاية', e: R`\frac{\sqrt9}{1}=3` } ],
+  ans: R`3`, chk: R`$x=-1000$: $\frac{\sqrt{8999998}}{999}\approx3.003$ ✓`,
+  zb: { law: R`$\sqrt{x^2}=-x$ لما $x\to-\infty$`, when: R`جذر و $-\infty$.`, key: R`$|x|=-x$.`, trap: R`لو كتبت $x$ بدل $-x$ يطلع $-3$ غلط.`, spot: R`$\sqrt{ax^2+\dots}$ مع $x\to-\infty$.` },
+  pr: { q: R`Compute $\lim\limits_{x\to-\infty}\dfrac{\sqrt{4x^2+1}}{x+3}$.`, in: [
+    { k: R`$\sqrt{4x^2+1}$ يساوي`, opts: ['−x·√(4 + 1/x²)', 'x·√(4 + 1/x²)', '2x'], v: 0, st: 'إخراج x من الجذر', h: R`$x<0$.`, w: R`$|x|=-x$.` },
+    { k: 'النهاية', v: -2, st: 'القسمة', h: R`$\frac{-x\cdot2}{x}$.`, w: R`$-2$.` } ], s: [[R`\frac{-x\sqrt{4+1/x^2}}{x+3}\to\frac{-2}{1}`, '']], ans: '$-2$' } },
+
+{ src: 'm24j', from: 'الميد الثاني 2024 (يناير) · سؤال إضافي', q: R`Find the horizontal asymptotes of $f(x)=\dfrac{x|x|}{x^2-1}$.`,
+  ar: R`$|x|$ تتغير حسب الإشارة، فالنهاية عند $\infty$ غير $-\infty$.`, g: [R`$\frac{x|x|}{x^2-1}$`], r: 'كل الـ HA', law: HA,
+  s: [
+    { o: R`عند $+\infty$: $|x|=x$`, e: R`\lim_{x\to\infty}\frac{x^2}{x^2-1}=1`, n: R`عند $-\infty$.` },
+    { o: R`عند $-\infty$: $|x|=-x$`, e: R`\lim_{x\to-\infty}\frac{-x^2}{x^2-1}=-1`, n: 'نكتب الـ HA.' },
+    { o: 'الخطين', e: R`y=1\ \text{and}\ y=-1` } ],
+  ans: R`\text{HA: } y=1,\ y=-1`, chk: '', zb: { law: R`احسب $+\infty$ و $-\infty$ كل واحد لحاله`, when: R`فيه $|x|$ أو $\sqrt{x^2}$.`, key: 'فك القيمة المطلقة حسب الجهة.', trap: R`لا تكتب $y=1$ بس.`, spot: R`$|x|$ في الدالة.` },
+  pr: { q: R`Find the HA of $f(x)=\dfrac{2x|x|}{x^2+3}$.`, in: [
+    { k: R`HA عند $+\infty$: y =`, v: 2, st: R`$+\infty$`, h: R`$\frac{2x^2}{x^2+3}$.`, w: '2.' }, { k: R`HA عند $-\infty$: y =`, v: -2, st: R`$-\infty$`, h: R`$\frac{-2x^2}{x^2+3}$.`, w: '$-2$.' } ], s: [[R`y=2,\ y=-2`, '']], ans: R`$y=\pm2$` } },
+
+{ src: 'm23b', from: 'الميد الثاني 2023 · السؤال 1 (1-c)', q: R`Compute $\lim\limits_{x\to\infty}\dfrac{3+\sin x}{x}$.`,
+  ar: R`$\sin x$ ما لها نهاية عند $\infty$، فنستخدم الساندويتش.`, g: [R`$\frac{3+\sin x}{x}$`], r: 'النهاية',
+  law: { f: R`$$-1\le\sin x\le1\ \Rightarrow\ \frac{2}{x}\le\frac{3+\sin x}{x}\le\frac{4}{x}\ \ (x>0)$$`, why: R`$\sin x$ تتذبذب، بس محصورة.`, know: R`sin أو cos مع $x\to\infty$.`, when: 'Squeeze عند اللانهاية.' },
+  s: [
+    { o: 'حدود البسط', e: R`2\le3+\sin x\le4`, x: R`نضيف 3 لـ $-1\le\sin x\le1$.`, n: R`نقسم على $x>0$.` },
+    { o: R`نقسم على $x$`, e: R`\frac{2}{x}\le\frac{3+\sin x}{x}\le\frac4x`, n: 'النهايات.' },
+    { o: 'Squeeze', e: R`\lim\frac2x=\lim\frac4x=0\Rightarrow\lim_{x\to\infty}\frac{3+\sin x}{x}=0` } ],
+  ans: R`0`, chk: '', zb: { law: 'Squeeze', when: R`sin/cos مع $\infty$.`, key: 'المتباينة.', trap: R`"$\sin\infty$" ما لها معنى.`, spot: R`$\sin x$ أو $\cos x$ مقسومة على $x$.` },
+  pr: { q: R`Compute $\lim\limits_{x\to\infty}\dfrac{5+\cos x}{x^2}$.`, in: [ { k: 'النهاية', v: 0, st: 'Squeeze', h: R`$\frac{4}{x^2}\le\dots\le\frac{6}{x^2}$.`, w: '0.' } ], s: [[R`\frac4{x^2}\le f\le\frac6{x^2}\to0`, '']], ans: '$0$' } },
+
+{ src: 'm23b', from: 'الميد الثاني 2023 · السؤال 2 (3)', q: R`Find an equation of the slant asymptote to $f(x)=\dfrac{x^2+2x}{x+1}$.`,
+  ar: 'درجة البسط أكبر من المقام بواحد، فما فيه HA بل خط مائل. نقسم قسمة مطولة.', g: [R`$\frac{x^2+2x}{x+1}$`], r: R`الخط المائل $y=mx+b$`, t: [['slant (oblique) asymptote', 'خط مقارب مائل']],
+  law: { f: R`$$\frac{p}{q}=mx+b+\frac{r}{q}\ \Rightarrow\ y=mx+b$$`, why: 'لما درجة البسط = درجة المقام + 1.', know: 'درجة البسط 2 والمقام 1.', when: '"slant asymptote".' },
+  s: [
+    { o: 'قسمة مطولة', e: R`x^2+2x=(x+1)(x+1)-1`, x: R`$(x+1)^2=x^2+2x+1$، فنطرح 1.`, n: 'نقسم.' },
+    { o: R`نقسم على $(x+1)$`, e: R`\frac{x^2+2x}{x+1}=x+1-\frac{1}{x+1}`, n: 'الباقي يروح للصفر.' },
+    { o: 'الخط', e: R`\frac{1}{x+1}\to0\ \Rightarrow\ y=x+1` } ],
+  ans: R`y=x+1`, chk: '', zb: { law: 'قسمة مطولة', when: 'درجة البسط أكبر بواحد.', key: 'تطلع الناتج بدون الباقي.', trap: 'الباقي مو جزء من الخط.', spot: '"slant" أو "oblique".' },
+  pr: { q: R`Find the slant asymptote of $f(x)=\dfrac{x^2+3x}{x+2}$: write $m$ then $b$.`, in: [
+    { k: '$m$', v: 1, st: 'القسمة', h: R`$x^2+3x=(x+2)(x+1)-2$.`, w: R`الناتج $x+1$.` }, { k: '$b$', v: 1, st: 'القسمة', h: '', w: R`$b=1$.` } ], s: [[R`x+1-\frac{2}{x+2}`, ''], [R`y=x+1`, '']], ans: '$y=x+1$' } }
+],
+T: [
+  { src: 'm26b', q: R`The horizontal asymptote of $f(x)=\dfrac{4x}{x^2-4}$ is:`, o: ['$y=0$', '$y=4$', '$x=0$', 'none'], a: 0, s: [[R`\frac{4/x}{1-4/x^2}\to0`, '']], w: { 1: '', 2: 'الـ HA يكتب $y=$.', 3: '' } },
+  { src: 'm24c', q: R`$\lim_{x\to-\infty}\dfrac{3x^4+x^2+1}{5x^4-x^3-3}=$`, o: [R`$\frac35$`, R`$-\frac35$`, '$0$', R`$\infty$`], a: 0, s: [[R`\frac{3+\dots}{5-\dots}\to\frac35`, 'القسمة على $x^4$.']], w: { 1: R`$x^4$ موجب حتى عند $-\infty$.`, 2: '', 3: '' } },
+  { src: 'm23b', q: R`$\lim_{x\to-\infty}\dfrac{\sqrt{9x^2-2}}{-x-1}=$`, o: ['$3$', '$-3$', '$9$', '$0$'], a: 0, s: [[R`\sqrt{9x^2-2}=-x\sqrt{9-2/x^2}`, ''], [R`\frac{\sqrt9}{1}=3`, '']], w: { 1: R`نسيت $|x|=-x$.`, 2: 'نسيت الجذر.', 3: '' } },
+  { src: 'f24f', q: R`$\lim_{x\to\infty}\dfrac{x^{10}+1}{2x^{10}+3}=$`, o: [R`$\frac12$`, R`$\frac13$`, '$0$', R`$\infty$`], a: 0, s: [[R`\frac{1}{2}`, '']], w: { 1: 'الثوابت تروح للصفر بعد القسمة.', 2: '', 3: '' } },
+  { src: 'm24j', q: R`The horizontal asymptotes of $f(x)=\dfrac{x|x|}{x^2-1}$ are:`, o: ['$y=1$ and $y=-1$', '$y=1$ only', '$y=0$', 'none'], a: 0, s: [[R`+\infty:1,\ -\infty:-1`, '']], w: { 1: R`عند $-\infty$، $|x|=-x$.`, 2: '', 3: '' } }
+],
+S: [
+  { n: 'النهاية عند ∞ لكسر', f: R`\frac{p}{q}:\ \deg p<\deg q\to0,\ \deg p=\deg q\to\frac{a_n}{b_n},\ \deg p>\deg q\to\pm\infty`, sym: R`$a_n, b_n$ المعاملات الرئيسية`, when: R`$x\to\pm\infty$.`, ex: R`$\frac{3x^4+\dots}{5x^4+\dots}\to\frac35$`, note: 'اكتب القسمة على أعلى أس.' },
+  { n: 'الجذر عند −∞', f: R`\sqrt{x^2}=|x|=-x\ \ (x<0)`, when: R`جذر و $x\to-\infty$.`, ex: R`$\frac{\sqrt{9x^2-2}}{-x-1}\to3$`, note: 'أكثر غلط بالاختبار.' },
+  { n: 'الخط الأفقي HA', f: R`y=\lim_{x\to\pm\infty}f(x)`, when: '"horizontal asymptote".', ex: R`$\frac{4x}{x^2-4}$: $y=0$`, note: R`ممكن يكون فيه خطين ($|x|$ أو جذر).` },
+  { n: 'الخط المائل', f: R`\frac pq=mx+b+\frac rq\Rightarrow y=mx+b`, when: 'درجة البسط أكبر بواحد.', ex: R`$\frac{x^2+2x}{x+1}$: $y=x+1$`, note: '' }
+]
+};
+})();
+
+})();</script><script>/* «زبدة» math problems (ZM): replaces a lesson's text with its problems, each solved step by step.
+   Data: window.ZMD['<chapter>-<lesson>'] = {P: problems, T: 5-question test, S: summary}. Progress goes to the page's own
+   state through window.__zmMark (read = every problem solved to its end, quiz = the test finished). */
+(function () {
+  'use strict';
+  var D = window.ZMD || {}, SRC = window.ZMSRC || {};
+  var K = function (tex, disp) {
+    try { return window.katex ? katex.renderToString(tex, { displayMode: !!disp, throwOnError: false, strict: 'ignore', output: 'html' }) : '<code>' + esc(tex) + '</code>'; }
+    catch (e) { return '<code>' + esc(tex) + '</code>'; }
+  };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // text with $$display$$ and $inline$ math; the rest is trusted HTML written with the data
+  function m(s) {
+    if (s == null) return '';
+    return String(s).replace(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g, function (_, d, i) { return d != null ? K(d, true) : K(i, false); });
+  }
+  var srcName = function (s) { return s && SRC[s] ? SRC[s] : ''; };
+  var isPast = function (s) { return !!(s && SRC[s] && !/^(nt|ex|bk|pr)$/.test(s)); };
+  function srcChip(s, from) {
+    if (isPast(s)) return '<span class="zm-src">اختبار سابق · ' + esc(from || srcName(s)) + '</span>';
+    return '<span class="zm-src gen">' + esc(from || (s === 'ex' || s === 'bk' ? 'مثال من الكتاب' : 'سؤال تدريبي')) + '</span>';
+  }
+  var AR_N = function (n) { return String(n); };
+
+  /* ---------- one problem ---------- */
+  function probHTML(key, P, j) {
+    var id = 'zm' + key.replace(/\W/g, '_') + '_' + j, h = '';
+    h += '<div class="zm-card zm-p" id="' + id + '" data-zp="' + j + '"' + (j ? ' hidden' : '') + '>';
+    // 1. original question
+    h += '<div class="zm-sec">' + srcChip(P.src, P.from) + '<div class="zm-h"><span class="n">1</span>Original Question</div><div class="zm-q" lang="en">' + String(P.q).split('\n').map(function (x) { return '<p>' + m(x) + '</p>'; }).join('') + '</div></div>';
+    // 2. understanding
+    h += '<div class="zm-sec"><div class="zm-h"><span class="n">2</span>فهم السؤال</div><p style="margin:0">' + m(P.ar) + '</p>';
+    h += '<div class="zm-gr"><div><b>Given · المعطيات</b><ul>' + (P.g || []).map(function (x) { return '<li>' + m(x) + '</li>'; }).join('') + '</ul></div>';
+    h += '<div><b>Required · المطلوب</b>' + m(P.r) + (P.todo ? '<p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)"><b style="display:inline;color:var(--ink)">وش تسوي:</b> ' + m(P.todo) + '</p>' : '') + '</div></div>';
+    if (P.t && P.t.length) h += '<ul class="zm-terms">' + P.t.map(function (t) { return '<li><span class="tt">' + m(t[0]) + '</span>: ' + m(t[1]) + '</li>'; }).join('') + '</ul>';
+    h += '</div>';
+    // 3. the law
+    var L = P.law || {};
+    h += '<div class="zm-sec"><div class="zm-h"><span class="n">3</span>القانون المناسب</div><div class="zm-law"><div class="f">' + m(L.f) + '</div><dl>'
+      + (L.why ? '<dt>ليش هذا القانون؟</dt><dd>' + m(L.why) + '</dd>' : '')
+      + (L.know ? '<dt>كيف عرفنا إنه المناسب؟</dt><dd>' + m(L.know) + '</dd>' : '')
+      + (L.when ? '<dt>متى تستخدمه في الاختبار؟</dt><dd>' + m(L.when) + '</dd>' : '') + '</dl></div></div>';
+    // 4. steps
+    var S = P.s || [], n = S.length;
+    h += '<div class="zm-sec zm-solve" data-n="' + n + '"><div class="zm-h"><span class="n">4</span>Step-by-Step Solution</div>';
+    h += '<div class="zm-bar"><span class="zm-prog" aria-live="polite">Step 1 / ' + n + '</span><span class="zm-dots">' + S.map(function (_, k) { return '<i' + (k ? '' : ' class="on"') + '></i>'; }).join('') + '</span></div>';
+    h += '<ol class="zm-steps">' + S.map(function (st, k) {
+      return '<li class="zm-step' + (k ? '' : ' cur') + '" data-k="' + k + '"' + (k ? ' hidden' : '') + '><div class="sh"><span>Step ' + (k + 1) + '</span>' + m(st.o) + '</div>'
+        + (st.e ? '<div class="eq">' + m(st.e.indexOf('$') < 0 ? '$$' + st.e + '$$' : st.e) + '</div>' : '')
+        + (st.x ? '<p class="ex">' + m(st.x) + '</p>' : '')
+        + (st.w ? '<p class="wy"><b>ليش؟</b> ' + m(st.w) + '</p>' : '')
+        + (st.n && k < n - 1 ? '<p class="nx"><b>للخطوة الجاية:</b> ' + m(st.n) + '</p>' : '') + '</li>';
+    }).join('') + '</ol>';
+    h += '<div class="zm-nav"><button type="button" class="btn ghost" data-zm="prev" disabled>الخطوة السابقة</button><button type="button" class="btn" data-zm="next">' + (n > 1 ? 'Next Step' : 'Final Answer') + '</button><button type="button" class="btn ghost" data-zm="full">View Full Solution</button></div>';
+    // 5. final answer
+    h += '<div class="zm-ans" hidden><div class="l">Final Answer · الإجابة النهائية</div><div class="v">' + m(P.ans.indexOf('$') < 0 ? '$$' + P.ans + '$$' : P.ans) + '</div>' + (P.chk ? '<p class="ck"><b>تحقق:</b> ' + m(P.chk) + '</p>' : '') + '</div></div>';
+    // 6. zubda
+    var Z = P.zb || {};
+    h += '<div class="zm-sec zm-after" hidden><div class="zm-h"><span class="n">5</span>الزبدة للاختبار</div><div class="zm-zb"><ul>'
+      + (Z.law ? '<li><b>القانون:</b> ' + m(Z.law) + '</li>' : '') + (Z.when ? '<li><b>متى:</b> ' + m(Z.when) + '</li>' : '')
+      + (Z.key ? '<li><b>أهم خطوة:</b> ' + m(Z.key) + '</li>' : '') + (Z.trap ? '<li><b>انتبه:</b> ' + m(Z.trap) + '</li>' : '')
+      + (Z.spot ? '<li><b>كيف تعرفه بالاختبار:</b> ' + m(Z.spot) + '</li>' : '') + '</ul></div></div>';
+    // 7. practice
+    if (P.pr) h += prHTML(P.pr, id);
+    h += '</div>';
+    return h;
+  }
+  function prHTML(R, id) {
+    var h = '<div class="zm-sec zm-after zm-pr" hidden data-pid="' + id + '"><div class="zm-h"><span class="n">6</span>جرّب بنفسك</div>'
+      + '<p style="margin:0 0 6px;font-size:14px;color:var(--muted)">نفس الفكرة بأرقام ثانية. اكتب كل قيمة في خانتها: إذا غلطت نقولك وين الغلط.</p>'
+      + '<div class="pq" lang="en">' + String(R.q).split('\n').map(function (x) { return '<p style="margin:0">' + m(x) + '</p>'; }).join('') + '</div><div class="zm-in">';
+    (R.in || []).forEach(function (f, k) {
+      var fid = id + '_in' + k;
+      h += '<label for="' + fid + '"><span class="k">' + m(f.k) + '</span>';
+      if (f.opts) h += '<select id="' + fid + '" data-zi="' + k + '"><option value="">اختر…</option>' + order(f.opts.length, fid).map(function (q) { return '<option value="' + q + '">' + esc(f.opts[q]) + '</option>'; }).join('') + '</select>';
+      else h += '<input id="' + fid + '" data-zi="' + k + '" inputmode="text" autocomplete="off" spellcheck="false" placeholder="' + esc(f.ph || 'مثلاً 3 أو 1/6 أو -2') + '">';
+      h += '</label>';
+    });
+    h += '</div><div class="zm-nav"><button type="button" class="btn" data-zm="check">تحقق</button><button type="button" class="btn ghost" data-zm="hint">تلميح</button><button type="button" class="btn ghost" data-zm="psol" hidden>اعرض الحل</button></div><div class="zm-msg" hidden aria-live="polite"></div>'
+      + '<div class="zm-sol" hidden><b>الحل:</b><ol>' + (R.s || []).map(function (x) { return '<li>' + (x[0] ? '<div style="direction:ltr;text-align:center">' + m('$$' + x[0] + '$$') + '</div>' : '') + (x[1] ? m(x[1]) : '') + '</li>'; }).join('') + '</ol>' + (R.ans ? '<p style="margin:8px 0 0"><b>الجواب:</b> ' + m(R.ans) + '</p>' : '') + '</div></div>';
+    return h;
+  }
+  // the choices of a practice box in a fixed shuffled order (the right one is not always first)
+  function order(n, seed) {
+    var h = 0, i, a = []; for (i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+    for (i = 0; i < n; i++) a.push(i);
+    for (i = n - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; var j = h % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  // a typed number: 3, -2, 1/6, 2/3, sqrt(3), 1/sqrt(3), pi/2, inf, -inf, e
+  function num(s) {
+    s = String(s).trim().toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/√/g, 'sqrt').replace(/π/g, 'pi').replace(/∞/g, 'inf');
+    if (!s) return NaN;
+    if (/^\+?inf(inity)?$/.test(s)) return Infinity;
+    if (/^-inf(inity)?$/.test(s)) return -Infinity;
+    if (!/^[0-9+\-*/^().a-z]+$/.test(s) || /[a-z]/.test(s.replace(/sqrt|pi|e/g, ''))) return NaN;
+    var js = s.replace(/\^/g, '**').replace(/sqrt/g, 'Math.sqrt').replace(/pi/g, '(Math.PI)').replace(/(^|[^a-z.])e(?![a-z])/g, '$1(Math.E)');
+    try { var v = Function('"use strict";return (' + js + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
+  }
+  function same(a, b, tol) {
+    if (b === 'inf') b = Infinity; if (b === '-inf') b = -Infinity;
+    if (!isFinite(b)) return a === b;
+    return Math.abs(a - b) <= (tol || 1e-3) * Math.max(1, Math.abs(b));
+  }
+
+  /* ---------- the 5-question test ---------- */
+  function testHTML(key, T) {
+    var h = '<div class="zm-card zm-test" data-zt="' + key + '"><div class="zm-h"><span class="n">✓</span>اختبار الدرس: ' + T.length + ' أسئلة</div>'
+      + '<p style="margin:0 0 8px;font-size:14px;color:var(--muted)">أسئلة حسابية من الاختبارات السابقة أول، وإذا ما كفت نكمل بأسئلة تدريبية. بعد كل إجابة يطلع لك الحل خطوة بخطوة.</p>';
+    T.forEach(function (q, k) {
+      h += '<div class="zm-tq" data-k="' + k + '"' + (k ? ' hidden' : '') + '><div class="zm-bar"><span class="zm-prog">سؤال ' + (k + 1) + ' من ' + T.length + '</span></div>' + srcChip(q.src, q.from)
+        + '<div class="tq" lang="en">' + m(q.q) + '</div><div class="zm-opts">' + order(q.o.length, key + ':' + k).map(function (i) { return '<button type="button" class="zm-opt" data-zo="' + i + '">' + m(q.o[i]) + '</button>'; }).join('') + '</div>'
+        + '<div class="zm-msg" hidden></div><div class="zm-sol" hidden><b>الحل خطوة بخطوة:</b><ol>' + (q.s || []).map(function (x) { return '<li>' + (x[0] ? '<div style="direction:ltr;text-align:center">' + m('$$' + x[0] + '$$') + '</div>' : '') + (x[1] ? m(x[1]) : '') + '</li>'; }).join('') + '</ol></div>'
+        + '<div class="zm-nav" hidden><button type="button" class="btn" data-zm="tnext">' + (k < T.length - 1 ? 'السؤال التالي' : 'شوف نتيجتك') + '</button></div></div>';
+    });
+    h += '<div class="zm-tend" hidden><p class="zm-score"></p><div class="zm-nav"><button type="button" class="btn ghost" data-zm="tagain">أعد الاختبار</button></div></div></div>';
+    return h;
+  }
+  function sumHTML(S) {
+    return '<div class="zm-card"><div class="zm-h"><span class="n">≡</span>ملخص الدرس للمراجعة</div><div class="zm-sum">' + S.map(function (x) {
+      return '<div class="it"><h4>' + m(x.n) + '</h4><div class="f">' + m(x.f.indexOf('$') < 0 ? '$$' + x.f + '$$' : x.f) + '</div><dl>'
+        + (x.sym ? '<dt>الرموز</dt><dd>' + m(x.sym) + '</dd>' : '') + (x.when ? '<dt>متى؟</dt><dd>' + m(x.when) + '</dd>' : '')
+        + (x.ex ? '<dt>مثال</dt><dd>' + m(x.ex) + '</dd>' : '') + (x.note ? '<dt>للاختبار</dt><dd>' + m(x.note) + '</dd>' : '') + '</dl></div>';
+    }).join('') + '</div></div>';
+  }
+
+  /* ---------- lesson ---------- */
+  function lesson(ch, l, k) {
+    var c = ch.num, i = k + 1, key = c + '-' + i, d = D[key], last = i === ch.lessons.length, next = last ? 'lf' + c : 'l' + c + '-' + (i + 1);
+    var P = d.P || [];
+    var h = '<section class="lesson zml" id="l' + c + '-' + i + '" data-c="' + c + '" data-i="' + i + '" data-lx="1">'
+      + '<div class="lh"><span class="num">' + i + '</span><div><p class="eyebrow">' + l.slide + '</p><h2>' + l.title + '</h2></div><span class="badge"></span></div><div class="lbody"><div class="zm" data-key="' + key + '">';
+    h += '<p class="zm-intro">' + P.length + (P.length === 1 ? ' مسألة' : P.length <= 10 ? ' مسائل' : ' مسألة') + ' بترتيب الدرس. كل مسألة: السؤال، فهمه، القانون، الحل خطوة بخطوة، الزبدة، ثم مسألة تجربها بنفسك.' + (d.intro ? ' ' + m(d.intro) : '') + '</p>';
+    h += '<div class="zm-tabs" role="tablist">' + P.map(function (p, j) { return '<button type="button" class="zm-tab' + (p.src && isPast(p.src) ? '' : ' t2') + '" data-zm="tab" data-j="' + j + '" aria-current="' + (j ? 'false' : 'true') + '">مسألة ' + (j + 1) + '</button>'; }).join('') + '</div>';
+    h += P.map(function (p, j) { return probHTML(key, p, j); }).join('');
+    h += '<div class="zm-foot"><button type="button" class="btn ghost" data-zm="pprev" disabled>المسألة السابقة</button><button type="button" class="btn" data-zm="pnext">' + (P.length > 1 ? 'المسألة التالية' : 'لاختبار الدرس') + '</button></div>';
+    if (d.T && d.T.length) h += '<div class="zm-sec" style="margin-top:18px">' + testHTML(key, d.T) + '</div>';
+    if (d.S && d.S.length) h += '<div class="zm-sec" style="margin-top:14px">' + sumHTML(d.S) + '</div>';
+    h += '</div>'
+      + '<div hidden><div class="box quiz" id="q' + c + '-' + i + '"></div><div class="box task" id="t' + c + '-' + i + '"></div></div>'
+      + '<div class="skipq"><span>الاختبار والتدريب اختياريين.</span><button type="button" class="linkbtn" data-go="' + next + '">' + (last ? 'روح لاختبار الشابتر' : 'روح للدرس التالي') + '</button></div>'
+      + '<div class="passed" id="p' + c + '-' + i + '" hidden><span>الدرس ' + i + ' مكتمل.</span><button type="button" class="btn" data-go="' + next + '">' + (last ? 'لاختبار الشابتر' : 'الدرس التالي') + '</button></div>'
+      + '</div></section>';
+    return h;
+  }
+
+  /* ---------- behaviour ---------- */
+  var seen = {};
+  function mark(key, kind) { try { window.__zmMark && window.__zmMark(key, kind); } catch (e) {} }
+  function setStep(sol, k, full) {
+    var steps = sol.querySelectorAll('.zm-step'), n = steps.length, card = sol.closest('.zm-p');
+    steps.forEach(function (s, q) { s.hidden = full ? false : q > k; s.classList.toggle('cur', !full && q === k); });
+    sol.dataset.k = k; sol.querySelector('.zm-prog').textContent = full ? 'Full Solution · ' + n + ' steps' : 'Step ' + (k + 1) + ' / ' + n;
+    sol.querySelectorAll('.zm-dots i').forEach(function (d, q) { d.classList.toggle('on', full || q <= k); });
+    var end = full || k >= n - 1, done = sol.dataset.done === '1' || (end && sol.dataset.shown === '1');
+    sol.querySelector('[data-zm="prev"]').disabled = full || k === 0;
+    var nb = sol.querySelector('[data-zm="next"]');
+    nb.textContent = full ? 'ارجع للحل التدريجي' : k < n - 2 ? 'Next Step' : k === n - 2 ? 'Next Step' : 'Final Answer';
+    nb.dataset.mode = full ? 'steps' : '';
+    sol.querySelector('[data-zm="full"]').hidden = !!full;
+    if (!full && steps[k]) { try { steps[k].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+    return done;
+  }
+  function reveal(sol) {
+    sol.dataset.done = '1'; sol.querySelector('.zm-ans').hidden = false;
+    var card = sol.closest('.zm-p'); card.querySelectorAll('.zm-after').forEach(function (a) { a.hidden = false; });
+    var z = sol.closest('.zm'), key = z.dataset.key, j = +card.dataset.zp;
+    (seen[key] = seen[key] || {})[j] = 1;
+    var tab = z.querySelector('.zm-tab[data-j="' + j + '"]'); if (tab) tab.classList.add('seen');
+    if (Object.keys(seen[key]).length >= z.querySelectorAll('.zm-p').length) mark(key, 'read');
+  }
+  function showProb(z, j) {
+    var ps = z.querySelectorAll('.zm-p'); if (j < 0 || j >= ps.length) return;
+    ps.forEach(function (p, q) { p.hidden = q !== j; });
+    z.querySelectorAll('.zm-tab').forEach(function (t, q) { t.setAttribute('aria-current', q === j ? 'true' : 'false'); });
+    z.dataset.j = j;
+    z.querySelector('[data-zm="pprev"]').disabled = j === 0;
+    var nx = z.querySelector('[data-zm="pnext"]'); nx.textContent = j < ps.length - 1 ? 'المسألة التالية' : 'لاختبار الدرس'; nx.dataset.end = j < ps.length - 1 ? '' : '1';
+    try { z.querySelector('.zm-tabs').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+  }
+  function check(pr, hintOnly) {
+    var card = pr.closest('.zm-p'), z = pr.closest('.zm'), key = z.dataset.key, P = D[key].P[+card.dataset.zp].pr, msg = pr.querySelector('.zm-msg');
+    var tries = (+pr.dataset.tries || 0);
+    if (hintOnly) {
+      var first = 0; for (var q = 0; q < P.in.length; q++) { var el = pr.querySelector('[data-zi="' + q + '"]'); if (!el.classList.contains('ok')) { first = q; break; } }
+      var f = P.in[first]; msg.hidden = false; msg.className = 'zm-msg'; msg.style.background = 'var(--amber-soft)'; msg.innerHTML = '<b>تلميح للخانة: ' + m(f.k) + '</b>' + m(f.h || P.hint || ''); return;
+    }
+    msg.style.background = '';
+    var bad = -1;
+    P.in.forEach(function (f, q) {
+      var el = pr.querySelector('[data-zi="' + q + '"]'), ok;
+      if (f.opts) ok = el.value !== '' && +el.value === f.v; else ok = same(num(el.value), f.v, f.tol);
+      el.classList.toggle('ok', ok); el.classList.toggle('bad', !ok && el.value !== '');
+      if (!ok && bad < 0) bad = q;
+    });
+    msg.hidden = false;
+    if (bad < 0) { msg.className = 'zm-msg ok'; msg.innerHTML = '<b>صح عليك!</b>' + (P.done ? m(P.done) : 'حليتها بنفسك بنفس الطريقة.'); pr.querySelector('[data-zm="psol"]').hidden = false; return; }
+    tries++; pr.dataset.tries = tries;
+    var f2 = P.in[bad], el2 = pr.querySelector('[data-zi="' + bad + '"]');
+    msg.className = 'zm-msg bad';
+    msg.innerHTML = el2.value === '' ? '<b>باقي خانة فاضية: ' + m(f2.k) + '</b>' + m(f2.h || '') :
+      '<b>الغلط في ' + (f2.st ? 'الخطوة: ' + m(f2.st) : 'الخانة: ' + m(f2.k)) + '</b>' + m(f2.w || 'راجع هذي الخطوة.') + (f2.h ? '<br><b style="display:inline">تلميح:</b> ' + m(f2.h) : '') + (tries >= 2 ? '<br>تقدر تشوف الحل كامل من زر «اعرض الحل».' : ' جرّب مرة ثانية.');
+    if (tries >= 2) pr.querySelector('[data-zm="psol"]').hidden = false;
+    try { el2.focus(); } catch (e) {}
+  }
+  function answer(tq, i) {
+    var t = tq.closest('.zm-test'), key = t.dataset.zt, k = +tq.dataset.k, Q = D[key].T[k], msg = tq.querySelector('.zm-msg');
+    if (tq.dataset.ans) return;
+    tq.dataset.ans = String(i);
+    tq.querySelectorAll('.zm-opt').forEach(function (b) { var q = +b.dataset.zo; b.disabled = true; if (q === Q.a) b.classList.add('ok'); if (q === i && i !== Q.a) b.classList.add('bad'); });
+    var ok = i === Q.a; t.dataset.score = (+t.dataset.score || 0) + (ok ? 1 : 0);
+    msg.hidden = false; msg.className = 'zm-msg ' + (ok ? 'ok' : 'bad');
+    msg.innerHTML = ok ? '<b>صح</b>' + (Q.why ? m(Q.why) : '') : '<b>غلط. الصحيح: ' + m(Q.o[Q.a]) + '</b>' + (Q.w && Q.w[i] ? '<span>وين الغلط: ' + m(Q.w[i]) + '</span>' : (Q.trap ? '<span>وين الغلط غالباً: ' + m(Q.trap) + '</span>' : ''));
+    tq.querySelector('.zm-sol').hidden = false; tq.querySelector('.zm-nav').hidden = false;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-zm], .zm-opt'); if (!b || !b.closest('.zm')) return;
+    var z = b.closest('.zm'), act = b.dataset.zm;
+    if (b.classList.contains('zm-opt')) { answer(b.closest('.zm-tq'), +b.dataset.zo); return; }
+    if (act === 'tab') { showProb(z, +b.dataset.j); return; }
+    if (act === 'pprev') { showProb(z, (+z.dataset.j || 0) - 1); return; }
+    if (act === 'pnext') { if (b.dataset.end) { var t = z.querySelector('.zm-test'); if (t) try { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (er) {} } else showProb(z, (+z.dataset.j || 0) + 1); return; }
+    var sol = b.closest('.zm-solve');
+    if (sol) {
+      var n = +sol.dataset.n, k = +sol.dataset.k || 0;
+      if (act === 'full') { setStep(sol, k, true); reveal(sol); return; }
+      if (act === 'prev') { setStep(sol, Math.max(0, k - 1)); return; }
+      if (act === 'next') {
+        if (b.dataset.mode === 'steps') { setStep(sol, n - 1); return; }
+        if (k < n - 1) setStep(sol, k + 1); else { reveal(sol); try { sol.querySelector('.zm-ans').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (er) {} }
+        return;
+      }
+    }
+    var pr = b.closest('.zm-pr');
+    if (pr) { if (act === 'check') check(pr); else if (act === 'hint') check(pr, true); else if (act === 'psol') { pr.querySelector('.zm-sol').hidden = false; b.hidden = true; } return; }
+    var tq = b.closest('.zm-tq');
+    if (act === 'tnext' && tq) {
+      var t2 = tq.closest('.zm-test'), all = t2.querySelectorAll('.zm-tq'), k2 = +tq.dataset.k;
+      tq.hidden = true;
+      if (k2 < all.length - 1) { all[k2 + 1].hidden = false; }
+      else { var end = t2.querySelector('.zm-tend'), s = +t2.dataset.score || 0; end.hidden = false; end.querySelector('.zm-score').textContent = 'نتيجتك: ' + s + ' من ' + all.length + (s === all.length ? ' 👏' : s >= Math.ceil(all.length * 0.6) ? '' : ' · راجع المسائل وأعد المحاولة'); mark(t2.dataset.zt, 'quiz'); }
+      try { t2.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (er) {}
+      return;
+    }
+    if (act === 'tagain') {
+      var t3 = b.closest('.zm-test'); t3.dataset.score = 0; t3.querySelector('.zm-tend').hidden = true;
+      t3.querySelectorAll('.zm-tq').forEach(function (q, x) { q.hidden = x > 0; delete q.dataset.ans; q.querySelectorAll('.zm-opt').forEach(function (o) { o.disabled = false; o.classList.remove('ok', 'bad'); }); q.querySelector('.zm-msg').hidden = true; q.querySelector('.zm-sol').hidden = true; q.querySelector('.zm-nav').hidden = true; });
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.matches && e.target.matches('.zm-pr input')) { e.preventDefault(); check(e.target.closest('.zm-pr')); }
+  });
+  window.ZM = { has: function (c, i) { return !!D[c + '-' + i]; }, lesson: lesson, m: m, num: num };
+})();
+</script>
 <script>
 /* ===================== «زبدة» lesson design: structure added on top of every lesson =====================
    Nothing is removed: long lines are split at «·» into rows, arrow chains become small diagrams, code gets a window
@@ -492,7 +1692,7 @@
   });
 
   function enhance() {
-    if (window.__LANG === 'en') { document.querySelectorAll('.lesson').forEach(function (l) { map(l); }); document.querySelectorAll('.lbody pre').forEach(code); document.querySelectorAll('.lbody table').forEach(table); return; }
+    if (window.__LANG === 'en') { document.querySelectorAll('.lesson:not(.zml)').forEach(function (l) { map(l); }); document.querySelectorAll('.lbody pre').forEach(code); document.querySelectorAll('.lbody table').forEach(table); return; }
     document.querySelectorAll('.lesson:not([data-lx])').forEach(function (l) {
       l.setAttribute('data-lx', '1');
       var body = l.querySelector('.lbody'); if (!body) return;
@@ -513,7 +1713,7 @@
      switching the page to English undoes it. */
   var AR = /[؀-ۿ]/, LAT = /[A-Za-z]/;
   var DIR_SEL = 'li, p, td, th, dd, dt, h1, h2, h3, h4, h5, label, summary, figcaption, blockquote, .msg, .in, .qtext, .src, .course, .fmt span, .lx-node, .opt, .kwe, .kwcard li, .lx-row, .lx-lead, .note, .warn, .how, .what, .idea, .endef, .ans, .why, .exp, .hint';
-  var NOT_TEXT = 'pre, code, textarea, input, svg, script, style, .lx-code, .uml, .mono, .schema, .mat, .grid8, .arr, .bpt, .gsvg, .dstree, .code-in';
+  var NOT_TEXT = '.zm, .katex, pre, code, textarea, input, svg, script, style, .lx-code, .uml, .mono, .schema, .mat, .grid8, .arr, .bpt, .gsvg, .dstree, .code-in';
   var TAGS = '.src, .freq, .lx-tag, .badge, .num, .why, .exp, .hint';   // tags, and answer notes (they get their own direction)
   function ownText(e) {
     var w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var c = n.parentElement.closest(TAGS); return c && c !== e && e.contains(c) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), t = '', n;
@@ -3160,7 +4360,7 @@ const blank=()=>({quiz:{},code:{},test:{},ex:{},mid:{},seen:{},read:{},view:'c1'
 let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 if(state.mv!==2){state.mid={};Object.keys(state.ex).filter(x=>x[0]==='m').forEach(x=>delete state.ex[x]);state.mv=2;}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};window.__zmMark=(k,kind)=>{try{if(!state[kind][k]){state[kind][k]=1;save();refresh()}}catch(e){}};
 const CHAPTERS=[C0,C1,C2,C3];
 const CNAME=c=>{const ch=CHAPTERS.find(x=>String(x.num)===String(c));return ch&&ch.label?ch.label:A('الفصل ','Chapter ')+c};
 const lessonKey=(c,i)=>c+'-'+i;
@@ -3214,6 +4414,7 @@ const CALC={
  pwm:v=>[`analogWrite(9, ${v})`,`duty cycle = ${v} / 255 = ${(v/255*100).toFixed(1)} %`,`average voltage = ${(v/255*5).toFixed(2)} V  (of 5 V)`]};
 const CALCMAX={adc:1023,pwm:255};
 function initDemo(id,l){
+  {const sec=document.getElementById(id);if(sec&&sec.classList.contains('zml'))return}
   const d=l.demo;if(!d||typeof d==='string')return;
   if(d.type==='sim'){SIMUI.init(id,l);return}
   if(d.type==='calc'){const inp=document.getElementById(id+'-cin'),out=document.querySelector('#'+id+'-calc .calcout'),bar=document.querySelector('#'+id+'-calc .calcbar i');
@@ -3237,6 +4438,7 @@ function initDemo(id,l){
 
 /* ---------- lesson markup ---------- */
 function lessonHTML(ch,l,k){
+  if(window.ZM&&ZM.has(ch.num,k+1))return ZM.lesson(ch,l,k);
   const i=k+1,c=ch.num,id=`l${c}-${i}`,last=i===ch.lessons.length,next=last?`lf${c}`:`l${c}-${i+1}`;
   const errs=l.errs&&l.errs.length?`<ul class="errs">${l.errs.map(([a,b])=>`<li><span class="in">${esc(a)}</span><span class="msg">${esc(b)}</span></li>`).join('')}</ul>`:'';
   return `<section class="lesson" id="${id}" data-c="${c}" data-i="${i}">
@@ -4927,7 +6129,7 @@ const blank=()=>({quiz:{},code:{},test:{},ex:{},mid:{},seen:{},read:{},view:'c1'
 let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 if(state.mv!==2){state.mid={};Object.keys(state.ex).filter(x=>x[0]==='m').forEach(x=>delete state.ex[x]);state.mv=2;}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};window.__zmMark=(k,kind)=>{try{if(!state[kind][k]){state[kind][k]=1;save();refresh()}}catch(e){}};
 const CHAPTERS=[C0,C1,C2,C3];
 const CNAME=c=>{const ch=CHAPTERS.find(x=>String(x.num)===String(c));return ch&&ch.label?ch.label:'Chapter '+c};
 const lessonKey=(c,i)=>c+'-'+i;
@@ -4981,6 +6183,7 @@ const CALC={
  pwm:v=>[`analogWrite(9, ${v})`,`duty cycle = ${v} / 255 = ${(v/255*100).toFixed(1)} %`,`average voltage = ${(v/255*5).toFixed(2)} V  (of 5 V)`]};
 const CALCMAX={adc:1023,pwm:255};
 function initDemo(id,l){
+  {const sec=document.getElementById(id);if(sec&&sec.classList.contains('zml'))return}
   const d=l.demo;if(!d||typeof d==='string')return;
   if(d.type==='sim'){SIMUI.init(id,l);return}
   if(d.type==='calc'){const inp=document.getElementById(id+'-cin'),out=document.querySelector('#'+id+'-calc .calcout'),bar=document.querySelector('#'+id+'-calc .calcbar i');
@@ -5004,6 +6207,7 @@ function initDemo(id,l){
 
 /* ---------- lesson markup ---------- */
 function lessonHTML(ch,l,k){
+  if(window.ZM&&ZM.has(ch.num,k+1))return ZM.lesson(ch,l,k);
   const i=k+1,c=ch.num,id=`l${c}-${i}`,last=i===ch.lessons.length,next=last?`lf${c}`:`l${c}-${i+1}`;
   const errs=l.errs&&l.errs.length?`<ul class="errs">${l.errs.map(([a,b])=>`<li><span class="in">${esc(a)}</span><span class="msg">${esc(b)}</span></li>`).join('')}</ul>`:'';
   return `<section class="lesson" id="${id}" data-c="${c}" data-i="${i}">
