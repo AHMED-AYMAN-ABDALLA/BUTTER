@@ -9943,7 +9943,7 @@ function feedbackHTML(run) {
       ${run.showExp ? `<div class="why"><h4>Explanation</h4>${arabic(q.e)}</div>` : '<button class="text" data-exp="1">Show explanation</button>'}${next}`;
   }
   const mine = q.opts[run.picked].i;
-  const note = q.w && q.w[mine] ? `<div class="why"><h4>Why your answer is wrong</h4>${arabic(q.w[mine])}</div>` : '';
+  const note = '';
   return `<div class="verdict bad" role="status">Not quite</div>
     <div class="ans">Correct answer: ${esc(correct)}</div>
     <div class="why"><h4>Explanation</h4>${arabic(q.e)}</div>${note}${next}`;

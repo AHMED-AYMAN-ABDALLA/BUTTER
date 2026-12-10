@@ -1596,7 +1596,7 @@ S: [ { n: 'التدرج والمشتقة الاتجاهية', f: R`D_{\mathbf u}
     tq.querySelectorAll('.zm-opt').forEach(function (b) { var q = +b.dataset.zo; b.disabled = true; if (q === Q.a) b.classList.add('ok'); if (q === i && i !== Q.a) b.classList.add('bad'); });
     var ok = i === Q.a; t.dataset.score = (+t.dataset.score || 0) + (ok ? 1 : 0);
     msg.hidden = false; msg.className = 'zm-msg ' + (ok ? 'ok' : 'bad');
-    msg.innerHTML = ok ? '<b>صح</b>' + (Q.why ? m(Q.why) : '') : '<b>غلط. الصحيح: ' + m(Q.o[Q.a]) + '</b>' + (Q.w && Q.w[i] ? '<span>وين الغلط: ' + m(Q.w[i]) + '</span>' : (Q.trap ? '<span>وين الغلط غالباً: ' + m(Q.trap) + '</span>' : ''));
+    msg.innerHTML = ok ? '<b>صح</b>' + (Q.why ? m(Q.why) : '') : '<b>غلط. الصحيح: ' + m(Q.o[Q.a]) + '</b>';
     tq.querySelector('.zm-sol').hidden = false; tq.querySelector('.zm-nav').hidden = false;
   }
   document.addEventListener('click', function (e) {

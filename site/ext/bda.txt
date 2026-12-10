@@ -6729,7 +6729,7 @@ function feedbackHTML(run) {
   const q = run.qs[run.i], ok = run.log[run.i].ok, last = run.i === run.qs.length - 1;
   const correct = q.opts.find(o => o.i === q.a).t;
   const mine = q.opts[run.picked].i;
-  const note = !ok && q.w && q.w[mine] ? `<div class="why"><h4>Why your answer is wrong</h4>${arabic(q.w[mine])}</div>` : '';
+  const note = '';
   return `<div class="verdict ${ok ? 'good' : 'bad'}" role="status">${ok ? 'Correct' : 'Not quite'}</div>
     ${ok ? '' : `<div class="ans">Correct answer: ${inEn(correct)}</div>`}
     ${!ok && q.j ? `<div class="why"><h4>Why · التبرير</h4>${arabic(q.j)}</div>` : `<div class="why"><h4>Explanation</h4>${arabic(q.e)}</div>`}${note}

@@ -709,7 +709,7 @@ function feedbackHTML(run) {
       ${run.showExp ? `<div class="why"><h4>${T('الشرح', 'Explanation')}</h4>${arabic(q.e)}</div>` : `<button class="text" data-exp="1">${T('اعرض الشرح', 'Show explanation')}</button>`}${next}`;
   }
   const mine = q.opts[run.picked].i;
-  const note = q.w && q.w[mine] ? `<div class="why"><h4>${T('ليش إجابتك غلط', 'Why your answer is wrong')}</h4>${arabic(q.w[mine])}</div>` : '';
+  const note = '';   // «ليش إجابتك غلط» notes are not shown (removed on request)
   return `<div class="verdict bad" role="status">${T('مو صح', 'Not quite')}</div>
     <div class="ans">${T('الإجابة الصحيحة:', 'Correct answer:')} ${esc(correct)}</div>
     <div class="why"><h4>${T('التبرير', 'Why')}</h4>${arabic(q.j || q.e)}</div>${note}${next}`;
