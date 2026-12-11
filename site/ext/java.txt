@@ -535,7 +535,7 @@
       if (cs.textAlign === 'left') e.style.textAlign = 'right';
     });
   });
-  // small monospace labels («IT1322 · الشابتر 5», the page logo) space their letters out, which pulls Arabic
+  // small monospace labels («IT1322 · الفصل 5», the page logo) space their letters out, which pulls Arabic
   // letters apart: when one holds Arabic it takes the body font with no extra spacing
   var spaced = safe(function () {
     document.querySelectorAll('.course, .page .logo, .bm').forEach(function (e) {
@@ -695,21 +695,21 @@
     bda: { fin: ['المنهج كامل (الفصول 1 إلى 7)', 'Whole course (chapters 1 to 7)'] },
     cyb: { mid: ['الفصول 1 إلى 7', 'Chapters 1 to 7'], fin: ['المنهج كامل (الفصول 1 إلى 10)', 'Whole course (chapters 1 to 10)'] },
     net: { mid: ['الفصول 1 إلى 3', 'Chapters 1 to 3'], fin: ['المنهج كامل (الفصول 1 إلى 5 و 8 و 9)', 'Whole course (chapters 1 to 5, 8 and 9)'] },
-    calc: { mid: ['1.4، 1.5، و 2.2 إلى 2.8', '1.4, 1.5 and 2.2 to 2.8'], pre: ['الشابتر 0 والنهايات', 'Chapter 0 and limits'], fin: ['المنهج كامل (الشابتر 0 إلى 3.5)', 'Whole course (chapter 0 to 3.5)'] },
-    calc2: { mid: ['6.4، 6.6، و 8.1 إلى 8.4', '6.4, 6.6 and 8.1 to 8.4'], pre: ['الشابتر 4، و 6.1 إلى 6.3', 'Chapter 4 and 6.1 to 6.3'], fin: ['المنهج كامل', 'Whole course'] },
-    cloud: { mid: ['الشابترات 2 إلى 6', 'Chapters 2 to 6'], fin: ['المنهج كامل (الشابترات 1 إلى 9)', 'Whole course (chapters 1 to 9)'] },
-    mat: { mid: ['الميد الأول: الشابترات 1 إلى 3 · الميد الثاني: الشابترات 3 إلى 5', 'Midterm 1: chapters 1 to 3 · Midterm 2: chapters 3 to 5'], fin: ['المنهج كامل (الشابترات 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
+    calc: { mid: ['1.4، 1.5، و 2.2 إلى 2.8', '1.4, 1.5 and 2.2 to 2.8'], pre: ['الفصل 0 والنهايات', 'Chapter 0 and limits'], fin: ['المنهج كامل (الفصل 0 إلى 3.5)', 'Whole course (chapter 0 to 3.5)'] },
+    calc2: { mid: ['6.4، 6.6، و 8.1 إلى 8.4', '6.4, 6.6 and 8.1 to 8.4'], pre: ['الفصل 4، و 6.1 إلى 6.3', 'Chapter 4 and 6.1 to 6.3'], fin: ['المنهج كامل', 'Whole course'] },
+    cloud: { mid: ['الفصول 2 إلى 6', 'Chapters 2 to 6'], fin: ['المنهج كامل (الفصول 1 إلى 9)', 'Whole course (chapters 1 to 9)'] },
+    mat: { mid: ['الميد الأول: الفصول 1 إلى 3 · الميد الثاني: الفصول 3 إلى 5', 'Midterm 1: chapters 1 to 3 · Midterm 2: chapters 3 to 5'], fin: ['المنهج كامل (الفصول 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
     eng2: { mid: ['Units 1.1 إلى 1.3: أساسيات الكتابة والقراءة النقدية', 'Units 1.1 to 1.3: writing basics and critical reading'], fin: ['المنهج كامل (Units 1.1 إلى 1.6)', 'Whole course (Units 1.1 to 1.6)'] },
-    rs: { mid: ['المحاضرات 1 إلى 5 (الشابترات 1 إلى 3): الشبكات، TCP/IP و IPv4، IPv6 والسويتشات', 'Lectures 1 to 5 (chapters 1 to 3): networks, TCP/IP and IPv4, IPv6 and switching'], fin: ['المنهج كامل، والتركيز على التوجيه (الشابترات 4 و 5)', 'Whole course, weighted towards routing (chapters 4 and 5)'] },
-    dl: { mid: ['الشابتر 1 و 2: الجبر البولياني و K-map والدوائر التركيبية', 'Chapters 1 and 2: Boolean algebra, K-maps and combinational circuits'], fin: ['المنهج كامل (الشابترات 1 إلى 4)', 'Whole course (chapters 1 to 4)'] },
-    dis: { mid: ['الميد الأول: المنطق والمجموعات · الميد الثاني: العلاقات والدوال والبراهين', 'Midterm 1: logic and sets · Midterm 2: relations, functions and proofs'], fin: ['المنهج كامل (الشابترات 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
-    java: { mid: ['الميد الأول: الشابترات 1 إلى 5 · الميد الثاني: الحلقات والدوال والمصفوفات والاستدعاء الذاتي', 'Midterm 1: chapters 1 to 5 · Midterm 2: loops, methods, arrays and recursion'], fin: ['المنهج كامل', 'Whole course'], lab: ['كتابة برنامج كامل وتشغيله', 'Writing and running a complete program'] },
-    oop: { mid: ['الشابترات 1 إلى 4 غالباً (وأحياناً 5 و 6)', 'Chapters 1 to 4 usually (sometimes 5 and 6)'], fin: ['المنهج كامل (الشابترات 1 إلى 7)', 'Whole course (chapters 1 to 7)'], lab: ['كتابة كلاسات كاملة وتشغيلها', 'Writing and running complete classes'] },
-    sta: { mid: ['الميد الأول: الشابتر 1 و 2 · الميد الثاني: Bayes من الشابتر 2، والشابتر 3 و 4', 'Midterm 1: chapters 1 and 2 · Midterm 2: Bayes from chapter 2, chapters 3 and 4'], fin: ['المنهج كامل (الشابترات 1 إلى 5)', 'Whole course (chapters 1 to 5)'] },
-    isa: { mid: ['الشابترات 1 إلى 5', 'Chapters 1 to 5'], fin: ['المنهج كامل (الشابترات 1 إلى 11)', 'Whole course (chapters 1 to 11)'] },
-    mad: { mid: ['الشابترات 1 إلى 3', 'Chapters 1 to 3'], fin: ['المنهج كامل (الشابترات 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
-    ts: { mid: ['الشابترات 1 إلى 4', 'Chapters 1 to 4'], qz: ['كويز 1: الشابتر 1 و 2 · كويز 2: الشابتر 5 و 6', 'Quiz 1: chapters 1 and 2 · Quiz 2: chapters 5 and 6'], fin: ['المنهج كامل', 'Whole course'] },
-    eng: { mid: ['الشابترات 4 إلى 6', 'Chapters 4 to 6'], fin: ['المنهج كامل (الشابترات 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
+    rs: { mid: ['المحاضرات 1 إلى 5 (الفصول 1 إلى 3): الشبكات، TCP/IP و IPv4، IPv6 والسويتشات', 'Lectures 1 to 5 (chapters 1 to 3): networks, TCP/IP and IPv4, IPv6 and switching'], fin: ['المنهج كامل، والتركيز على التوجيه (الفصول 4 و 5)', 'Whole course, weighted towards routing (chapters 4 and 5)'] },
+    dl: { mid: ['الفصل 1 و 2: الجبر البولياني و K-map والدوائر التركيبية', 'Chapters 1 and 2: Boolean algebra, K-maps and combinational circuits'], fin: ['المنهج كامل (الفصول 1 إلى 4)', 'Whole course (chapters 1 to 4)'] },
+    dis: { mid: ['الميد الأول: المنطق والمجموعات · الميد الثاني: العلاقات والدوال والبراهين', 'Midterm 1: logic and sets · Midterm 2: relations, functions and proofs'], fin: ['المنهج كامل (الفصول 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
+    java: { mid: ['الميد الأول: الفصول 1 إلى 5 · الميد الثاني: الحلقات والدوال والمصفوفات والاستدعاء الذاتي', 'Midterm 1: chapters 1 to 5 · Midterm 2: loops, methods, arrays and recursion'], fin: ['المنهج كامل', 'Whole course'], lab: ['كتابة برنامج كامل وتشغيله', 'Writing and running a complete program'] },
+    oop: { mid: ['الفصول 1 إلى 4 غالباً (وأحياناً 5 و 6)', 'Chapters 1 to 4 usually (sometimes 5 and 6)'], fin: ['المنهج كامل (الفصول 1 إلى 7)', 'Whole course (chapters 1 to 7)'], lab: ['كتابة كلاسات كاملة وتشغيلها', 'Writing and running complete classes'] },
+    sta: { mid: ['الميد الأول: الفصل 1 و 2 · الميد الثاني: Bayes من الفصل 2، والفصل 3 و 4', 'Midterm 1: chapters 1 and 2 · Midterm 2: Bayes from chapter 2, chapters 3 and 4'], fin: ['المنهج كامل (الفصول 1 إلى 5)', 'Whole course (chapters 1 to 5)'] },
+    isa: { mid: ['الفصول 1 إلى 5', 'Chapters 1 to 5'], fin: ['المنهج كامل (الفصول 1 إلى 11)', 'Whole course (chapters 1 to 11)'] },
+    mad: { mid: ['الفصول 1 إلى 3', 'Chapters 1 to 3'], fin: ['المنهج كامل (الفصول 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
+    ts: { mid: ['الفصول 1 إلى 4', 'Chapters 1 to 4'], qz: ['كويز 1: الفصل 1 و 2 · كويز 2: الفصل 5 و 6', 'Quiz 1: chapters 1 and 2 · Quiz 2: chapters 5 and 6'], fin: ['المنهج كامل', 'Whole course'] },
+    eng: { mid: ['الفصول 4 إلى 6', 'Chapters 4 to 6'], fin: ['المنهج كامل (الفصول 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
     hci: { mid: ['الفصول 1 إلى 5', 'Chapters 1 to 5'], fin: ['المنهج كامل (الفصول 1 إلى 9)', 'Whole course (chapters 1 to 9)'] }
   };
   var KIND = { qz: ['الكويزات', 'Quizzes'], pre: ['الميد الأول السابق', 'Past Midterm 1'], mid: ['الميد', 'Midterm'], fin: ['الفاينل', 'Final'], lab: ['اللاب', 'Lab'], q2c6: ['كويز 2', 'Quiz 2'], q2c7: ['كويز 2', 'Quiz 2'] };
@@ -976,22 +976,22 @@
 <style>
 /* Layout: one reading column; every lesson follows the same path: الفكرة → وش هو → كيف تكتبه → جرّبه → لو غلطت → للميد → اختبار 10 أسئلة → طبّق */
 :root{
-  --bg:#EEEFF6; --surface:#FFFFFF; --ink:#1B1E33; --muted:#5D6180; --line:#D8DAEA;
-  --accent:#0F7A6B; --accent-soft:#DCF0EA; --amber:#9A6508; --amber-soft:#FBF0D9;
+  --bg:#EDF1F2; --surface:#FFFFFF; --ink:#18282E; --muted:#5A6C72; --line:#D3DDE0;
+  --accent:#2C6E7D; --accent-soft:#DCEBEE; --amber:#9A6508; --amber-soft:#FBF0D9;
   --ok:#2C7A4B; --ok-soft:#DFF1E6; --bad:#B0372E; --bad-soft:#F8E1DE;
-  --code-bg:#181B30; --code-ink:#DDE0F2; --c-tag:#9AA8F2; --c-attr:#E8B867; --c-val:#A6D99B;
+  --code-bg:#17252A; --code-ink:#D9E6E8; --c-tag:#7FC8D8; --c-attr:#E8B867; --c-val:#A6D99B;
   --f-display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
   --f-body:"IBM Plex Sans Arabic",system-ui,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#11131F; --surface:#191C2C; --ink:#E5E7F4; --muted:#9A9EBD; --line:#2C3048;
-  --accent:#5FD3B7; --accent-soft:#163A31; --amber:#E2B04A; --amber-soft:#352B16;
-  --ok:#6CCB91; --ok-soft:#173226; --bad:#EE8A80; --bad-soft:#3A1E1B; --code-bg:#0C0E18; color-scheme:dark}}
+  --bg:#101719; --surface:#182225; --ink:#E3ECEE; --muted:#97AAB0; --line:#2B3A3E;
+  --accent:#74B8C7; --accent-soft:#1D3439; --amber:#E2B04A; --amber-soft:#352B16;
+  --ok:#6CCB91; --ok-soft:#173226; --bad:#EE8A80; --bad-soft:#3A1E1B; --code-bg:#0B1214; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#11131F; --surface:#191C2C; --ink:#E5E7F4; --muted:#9A9EBD; --line:#2C3048;
-  --accent:#5FD3B7; --accent-soft:#163A31; --amber:#E2B04A; --amber-soft:#352B16;
-  --ok:#6CCB91; --ok-soft:#173226; --bad:#EE8A80; --bad-soft:#3A1E1B; --code-bg:#0C0E18; color-scheme:dark}
+  --bg:#101719; --surface:#182225; --ink:#E3ECEE; --muted:#97AAB0; --line:#2B3A3E;
+  --accent:#74B8C7; --accent-soft:#1D3439; --amber:#E2B04A; --amber-soft:#352B16;
+  --ok:#6CCB91; --ok-soft:#173226; --bad:#EE8A80; --bad-soft:#3A1E1B; --code-bg:#0B1214; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.8;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
@@ -1199,9 +1199,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .mq{display:flex;flex-direction:column;gap:8px}
 .mq::marker{font-weight:600;color:var(--accent)}
 .mqh{display:flex;gap:6px;flex-wrap:wrap}
-.chp{display:inline-block;font:700 12px/1.6 var(--f-sans,inherit);color:var(--accent2);background:var(--accent2-soft);border-radius:999px;padding:1px 10px;margin:0 0 6px}
-.mqh .chp{margin:0}
-p.chp{width:fit-content;margin:6px 0 8px}
 .mqh .src{font-size:11.5px}
 .opt.sel{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
 .grade{margin-top:8px}
@@ -1233,30 +1230,7 @@ pre,.qcode,.tblwrap{max-width:100%}
 .seg button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
 :root[data-theme="light"]{color-scheme:light}
 [dir="ltr"] .course,[dir="ltr"] td.m,[dir="ltr"] .pnote,[dir="ltr"] .qmix{text-align:left}
-/* ---------- Java palette: warm paper, deep orange accent, blue blocks ---------- */
-:root{
-  --bg:#F8F4EE; --surface:#FFFFFF; --ink:#24180F; --muted:#6E5D4F; --line:#E6DACB;
-  --accent:#B4470E; --accent-soft:#FBE6D8; --accent2:#2D5DA8; --accent2-soft:#E1EAF8;
-  --amber:#8A6400; --amber-soft:#FBF1D2;
-  --ok:#1F7A45; --ok-soft:#DFF2E5; --bad:#B42335; --bad-soft:#FBE3E6;
-  --hero-a:#3A1A08; --hero-b:#5C2A0E; --hero-ink:#FFF4EA;
-  --code-bg:#1E1712; --code-ink:#F3E9DE; --c-tag:#FFA766; --c-attr:#8EC1FF; --c-val:#B7E39A; --okbar:#1F7A45;
-  --grid:rgba(255,255,255,.10);
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#15100C; --surface:#1F1813; --ink:#F3E9DE; --muted:#BCA897; --line:#3A2D23;
-  --accent:#FF9A57; --accent-soft:#40220F; --accent2:#8EB8FF; --accent2-soft:#1C2A44; --amber:#EFC35A; --amber-soft:#2F2611;
-  --ok:#62D18F; --ok-soft:#10301F; --bad:#FF8A97; --bad-soft:#3A1520; --hero-a:#1E0E04; --hero-b:#3A1A08; --hero-ink:#FFF4EA;
-  --code-bg:#0E0A07; --okbar:#26A05C; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#15100C; --surface:#1F1813; --ink:#F3E9DE; --muted:#BCA897; --line:#3A2D23;
-  --accent:#FF9A57; --accent-soft:#40220F; --accent2:#8EB8FF; --accent2-soft:#1C2A44; --amber:#EFC35A; --amber-soft:#2F2611;
-  --ok:#62D18F; --ok-soft:#10301F; --bad:#FF8A97; --bad-soft:#3A1520; --hero-a:#1E0E04; --hero-b:#3A1A08; --hero-ink:#FFF4EA;
-  --code-bg:#0E0A07; --okbar:#26A05C; color-scheme:dark}
-:root[data-theme="light"]{color-scheme:light}
-[dir="ltr"] .course,[dir="ltr"] td.m,[dir="ltr"] .pnote,[dir="ltr"] .qmix{text-align:left}
-
-body{line-height:1.85}
+:root{--accent2:var(--accent);--accent2-soft:var(--accent-soft)}
 .lesson,.box,.lab{transition:background-color .2s,border-color .2s}
 .exam{border-radius:10px}
 /* sort + calc demos */
@@ -1319,32 +1293,6 @@ textarea.simin{resize:vertical}
 .gantt span b{white-space:nowrap;overflow:hidden;text-overflow:clip}
 .swatch{width:100%;max-width:220px;height:56px;border-radius:10px;border:1px solid var(--line);margin:8px 0}
 table.tt td,table.tt th{text-align:center;font-family:var(--f-mono);min-width:38px}
-/* richer chapter header, tabs and lesson markers */
-.chead{background:linear-gradient(125deg,var(--hero-a),var(--hero-b));color:var(--hero-ink);border-radius:16px;padding:22px 22px 38px;position:relative;overflow:hidden}
-.chead::before{content:"{ ; }\A ( ) =\A [ ] ;";white-space:pre;position:absolute;left:22px;right:auto;top:16px;font:600 15px/1.35 var(--f-mono);letter-spacing:3px;color:rgba(245,163,207,.55)}
-.chead::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
-[dir="ltr"] .chead::before{right:auto;left:auto;right:22px}
-@media (max-width:640px){.chead::before{display:none}}
-.chead>*{position:relative}
-.chead::after{content:"";position:absolute;inset:auto -40px -60px auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 70%);pointer-events:none}
-.chead .course{color:var(--hero-ink);opacity:.8}
-.chead h1{color:var(--hero-ink)}
-.chead .lead{color:var(--hero-ink);opacity:.9}
-.chead .lead b{color:var(--hero-ink)}
-.tab[aria-current="page"]{background:linear-gradient(125deg,var(--hero-a),var(--hero-b));border-color:transparent;color:var(--hero-ink)}
-.tab[aria-current="page"] small{color:var(--hero-ink)}
-.tab.extab{border-color:var(--accent2);background:var(--accent2-soft)}
-.tab.extab small{color:var(--accent2)}
-.tab.extab[aria-current="page"]{background:linear-gradient(125deg,#5A2604,var(--accent2));color:#fff;border-color:transparent}
-.tab.extab[aria-current="page"] small{color:#fff}
-.lesson:not(.done)>.lh .num{background:linear-gradient(135deg,var(--accent-soft),var(--accent2-soft));color:var(--accent)}
-.lesson.mid:not(.done)>.lh .num{background:var(--accent2-soft);color:var(--accent2)}
-.idea{border-inline-start:4px solid var(--accent2)}
-.eyebrow{color:var(--accent2);font-weight:500}
-.lesson.done>.lh .eyebrow{color:var(--okbar-ink)}
-.how{background:linear-gradient(var(--accent-soft),var(--accent-soft)) padding-box}
-.dot.on{background:linear-gradient(90deg,var(--hero-a),var(--hero-b))}
-
 /* UML figures */
 .uml{display:block;max-width:100%;height:auto;margin:10px auto;color:var(--ink);font-family:var(--f-body);direction:ltr;unicode-bidi:isolate}
 .uml text{fill:currentColor;font-size:12px}
@@ -2256,7 +2204,7 @@ const JD=(code,input,more)=>Object.assign({type:'sim',fn:'java',preset:{code,inp
 const JP=(code,input,extra)=>['java',Object.assign({code,input:input||''},extra||{})];
 const C1=(()=>{
 const L=[
-{slide:A('الشابتر 1 · الحاسب والبرامج والجافا','Chapter 1 · Computers, programs and Java'),title:A('الحاسب، لغات البرمجة، وكيف يشتغل برنامج الجافا (JDK و JVM)','Computers, programming languages and how a Java program runs (JDK and JVM)'),lang:'java',
+{slide:A('الفصل 1 · الحاسب والبرامج والجافا','Chapter 1 · Computers, programs and Java'),title:A('الحاسب، لغات البرمجة، وكيف يشتغل برنامج الجافا (JDK و JVM)','Computers, programming languages and how a Java program runs (JDK and JVM)'),lang:'java',
  idea:A('الحاسب ينفّذ تعليمات بلغة الآلة (0 و 1). إحنا نكتب بلغة عالية المستوى مثل <b>Java</b>، والمترجم <b>javac</b> يحوّل الكود إلى <b>bytecode</b> (ملف .class)، وبعدين <b>JVM</b> يشغّله على أي جهاز. عشان كذا الجافا "تكتب مرة وتشغّل في أي مكان".','A computer runs machine-language instructions (0s and 1s). We write in a high-level language like <b>Java</b>; the compiler <b>javac</b> turns the code into <b>bytecode</b> (a .class file), and the <b>JVM</b> runs it on any machine. That is why Java is "write once, run anywhere".'),
  what:A(`<h4>مكونات الحاسب</h4><ul><li><b>CPU</b>: المعالج، ينفّذ التعليمات.</li><li><b>Memory (RAM)</b>: ذاكرة مؤقتة تختفي إذا طفى الجهاز، وتتكون من bytes (البايت = 8 bits).</li><li><b>Storage</b>: تخزين دائم (قرص، فلاش).</li><li><b>Input / Output</b>: كيبورد، شاشة.</li></ul>
  <h4>لغات البرمجة</h4><ul><li><b>Machine language</b>: 0 و 1، يفهمها المعالج مباشرة.</li><li><b>Assembly</b>: كلمات مختصرة مثل ADD، تحتاج <b>assembler</b>.</li><li><b>High-level</b> (Java, Python, C++): قريبة من الإنجليزي، تحتاج <b>compiler</b> أو <b>interpreter</b>.</li></ul>
@@ -2312,7 +2260,7 @@ public class Welcome {
     }
 }`}},
 
-{slide:A('الشابتر 1 · تشريح برنامج جافا','Chapter 1 · Anatomy of a Java program'),title:A('شكل البرنامج: class و main و print و println والتعليقات وأنواع الأخطاء','Program anatomy: class, main, print vs println, comments and error types'),lang:'java',
+{slide:A('الفصل 1 · تشريح برنامج جافا','Chapter 1 · Anatomy of a Java program'),title:A('شكل البرنامج: class و main و print و println والتعليقات وأنواع الأخطاء','Program anatomy: class, main, print vs println, comments and error types'),lang:'java',
  idea:A('كل برنامج جافا داخل <b>class</b>، والتنفيذ يبدأ من <b>main</b>. كل جملة تنتهي بـ <b>;</b>، والأقواس <b>{ }</b> تحدد الكتلة. <b>println</b> تطبع وتنزل سطر، و <b>print</b> تطبع وتبقى في نفس السطر. والأخطاء ثلاث أنواع: <b>syntax</b> و <b>runtime</b> و <b>logic</b>.','Every Java program lives inside a <b>class</b>, and execution starts at <b>main</b>. Each statement ends with <b>;</b>, and braces <b>{ }</b> mark a block. <b>println</b> prints then moves to a new line; <b>print</b> stays on the same line. Errors come in three kinds: <b>syntax</b>, <b>runtime</b> and <b>logic</b>.'),
  what:A(`<h4>أجزاء البرنامج</h4><ul><li><code>public class Name { ... }</code>: تعريف الكلاس.</li><li><code>public static void main(String[] args) { ... }</code>: نقطة البداية.</li><li><code>System.out.println(...)</code>: جملة طباعة.</li><li><code>//</code> تعليق سطر، و <code>/* ... */</code> تعليق عدة أسطر. الكمبايلر يتجاهل التعليقات.</li><li>الكلمات المحجوزة (reserved words) مثل <code>class public static void</code> لها معنى خاص.</li></ul>
  <h4>Escape sequences داخل النص</h4><div class="tblwrap" dir="ltr"><table><tbody><tr><td><code>\\n</code></td><td>new line</td></tr><tr><td><code>\\t</code></td><td>tab</td></tr><tr><td><code>\\"</code></td><td>double quote</td></tr><tr><td><code>\\\\</code></td><td>backslash</td></tr></tbody></table></div>
@@ -2395,7 +2343,7 @@ const TEST={mc:[
         System.out.println("*****");
     }
 }`}]};
-return {num:'1',label:A('الشابتر 1','Chapter 1'),short:A('مقدمة','Introduction'),title:A('مقدمة في الحاسب والبرمجة والجافا','Introduction to Computers, Programs and Java'),sub:A('الحاسب ولغات البرمجة، javac و JVM، شكل البرنامج، print و println، وأنواع الأخطاء','Computers and languages, javac and the JVM, program anatomy, print vs println, error types'),
+return {num:'1',label:A('الفصل 1','Chapter 1'),short:A('مقدمة','Introduction'),title:A('مقدمة في الحاسب والبرمجة والجافا','Introduction to Computers, Programs and Java'),sub:A('الحاسب ولغات البرمجة، javac و JVM، شكل البرنامج، print و println، وأنواع الأخطاء','Computers and languages, javac and the JVM, program anatomy, print vs println, error types'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>compile · run</td><td>javac X.java → X.class · java X (JVM)</td></tr><tr><td>start</td><td>public static void main(String[] args)</td></tr><tr><td>print</td><td>print (same line) · println (new line)</td></tr><tr><td>escapes</td><td>\\n \\t \\" \\\\</td></tr><tr><td>errors</td><td>syntax (won't compile) · runtime (crash) · logic (wrong result)</td></tr></tbody></table></div>`};
 })();
@@ -2403,7 +2351,7 @@ return {num:'1',label:A('الشابتر 1','Chapter 1'),short:A('مقدمة','In
 /* ---------- Chapter 2: Elementary programming ---------- */
 const C2=(()=>{
 const L=[
-{slide:A('الشابتر 2 · المتغيرات والأنواع','Chapter 2 · Variables and data types'),title:A('المتغيرات، المعرّفات (identifiers)، الأنواع الأساسية، والثوابت final','Variables, identifiers, primitive types and final constants'),lang:'java',
+{slide:A('الفصل 2 · المتغيرات والأنواع','Chapter 2 · Variables and data types'),title:A('المتغيرات، المعرّفات (identifiers)، الأنواع الأساسية، والثوابت final','Variables, identifiers, primitive types and final constants'),lang:'java',
  idea:A('<b>المتغير</b> صندوق في الذاكرة له <b>نوع</b> و<b>اسم</b> و<b>قيمة</b>. لازم تعرّفه قبل الاستخدام: <code>int age = 20;</code>. والنوع يحدد وش يقبل: <b>int</b> أعداد صحيحة، <b>double</b> أعداد بفاصلة، <b>char</b> حرف واحد، <b>boolean</b> true/false، و <b>String</b> نص. و <b>final</b> يخليه ثابت ما يتغير.','A <b>variable</b> is a memory box with a <b>type</b>, a <b>name</b> and a <b>value</b>. Declare it before use: <code>int age = 20;</code>. The type decides what it holds: <b>int</b> whole numbers, <b>double</b> decimals, <b>char</b> one character, <b>boolean</b> true/false, <b>String</b> text. <b>final</b> makes it a constant.'),
  what:A(`<h4>الأنواع الأساسية (primitive)</h4><div class="tblwrap" dir="ltr"><table><thead><tr><th>type</th><th>size</th><th>example</th></tr></thead><tbody><tr><td>byte</td><td>8-bit</td><td>-128 … 127</td></tr><tr><td>short</td><td>16-bit</td><td>-32768 … 32767</td></tr><tr><td>int</td><td>32-bit</td><td>age = 20</td></tr><tr><td>long</td><td>64-bit</td><td>3000000000L</td></tr><tr><td>float</td><td>32-bit</td><td>2.5f</td></tr><tr><td>double</td><td>64-bit</td><td>3.14</td></tr><tr><td>char</td><td>16-bit</td><td>'A'</td></tr><tr><td>boolean</td><td>true/false</td><td>isOk = true</td></tr></tbody></table></div>
  <p><b>String</b> مو primitive؛ هو نوع مرجعي (reference type) مثل Scanner والمصفوفات.</p>
@@ -2479,7 +2427,7 @@ const L=[
     }
 }`}},
 
-{slide:A('الشابتر 2 · العمليات الحسابية','Chapter 2 · Numeric operators'),title:A('العمليات + − * / %، القسمة الصحيحة، Math.pow، والأولوية','Operators + − * / %, integer division, Math.pow and precedence'),lang:'java',
+{slide:A('الفصل 2 · العمليات الحسابية','Chapter 2 · Numeric operators'),title:A('العمليات + − * / %، القسمة الصحيحة، Math.pow، والأولوية','Operators + − * / %, integer division, Math.pow and precedence'),lang:'java',
  idea:A('أهم فخ في الجافا: <b>int ÷ int = int</b> (يقص الكسر): <code>5 / 2 = 2</code> بس <code>5.0 / 2 = 2.5</code>. و <b>%</b> يعطي الباقي: <code>20 % 3 = 2</code>. والأولوية: <b>* / %</b> قبل <b>+ −</b>، ومن اليسار لليمين.','The biggest Java trap: <b>int ÷ int = int</b> (the fraction is cut): <code>5 / 2 = 2</code> but <code>5.0 / 2 = 2.5</code>. <b>%</b> gives the remainder: <code>20 % 3 = 2</code>. Precedence: <b>* / %</b> before <b>+ −</b>, left to right.'),
  what:A(`<h4>العمليات</h4><div class="tblwrap" dir="ltr"><table><tbody><tr><td>+</td><td>34 + 1</td><td>35</td></tr><tr><td>−</td><td>34.0 − 0.1</td><td>33.9</td></tr><tr><td>*</td><td>300 * 30</td><td>9000</td></tr><tr><td>/</td><td>1.0 / 2.0</td><td>0.5</td></tr><tr><td>/ (ints)</td><td>5 / 2</td><td>2</td></tr><tr><td>%</td><td>20 % 3</td><td>2</td></tr></tbody></table></div>
  <h4>استخدامات %</h4><ul><li>زوجي/فردي: <code>n % 2 == 0</code> زوجي.</li><li>آخر رقم: <code>n % 10</code>. وحذف آخر رقم: <code>n / 10</code>.</li><li>دقائق وثواني: <code>seconds / 60</code> و <code>seconds % 60</code>.</li><li>أيام الأسبوع: <code>(today + 10) % 7</code>.</li></ul>
@@ -2552,7 +2500,7 @@ System.out.println(seconds / 60 + " minutes and " + seconds % 60 + " seconds");`
     }
 }`}},
 
-{slide:A('الشابتر 2 · الإدخال و ++ و التحويل','Chapter 2 · Input, ++ and casting'),title:A('القراءة بـ Scanner، عمليات += و ++ و --، والتحويل بين الأنواع (casting)','Reading with Scanner, += ++ --, and type casting'),lang:'java',
+{slide:A('الفصل 2 · الإدخال و ++ و التحويل','Chapter 2 · Input, ++ and casting'),title:A('القراءة بـ Scanner، عمليات += و ++ و --، والتحويل بين الأنواع (casting)','Reading with Scanner, += ++ --, and type casting'),lang:'java',
  idea:A('نقرأ من الكيبورد بـ <b>Scanner</b>: <code>Scanner input = new Scanner(System.in);</code> ثم <code>input.nextInt()</code>. و <b>x++</b> (post) يستخدم القيمة القديمة ثم يزيد، و <b>++x</b> (pre) يزيد أول. و <b>(int) 3.9</b> = 3 (يقص).','We read from the keyboard with <b>Scanner</b>: <code>Scanner input = new Scanner(System.in);</code> then <code>input.nextInt()</code>. <b>x++</b> (post) uses the old value then adds 1; <b>++x</b> (pre) adds first. <b>(int) 3.9</b> = 3 (truncates).'),
  what:A(`<h4>Scanner</h4><ol><li><code>import java.util.Scanner;</code> (أو <code>java.util.*</code>) فوق الكلاس.</li><li><code>Scanner input = new Scanner(System.in);</code></li><li>الدوال: <code>nextInt()</code> <code>nextDouble()</code> <code>next()</code> (كلمة) <code>nextLine()</code> (سطر كامل) <code>nextBoolean()</code>، ولحرف: <code>next().charAt(0)</code>.</li></ul>
  <p>انتبه: بعد <code>nextInt()</code> لو استخدمت <code>nextLine()</code> بيرجع الباقي من السطر (غالباً فاضي).</p>
@@ -2668,7 +2616,7 @@ public class Digits {
         System.out.println("Sum of digits = " + (ones + tens + hundreds));
     }
 }`,solNote:A('% 10 يعطي آخر رقم، و / 10 يحذفه.','% 10 gives the last digit; / 10 removes it.')}]};
-return {num:'2',label:A('الشابتر 2','Chapter 2'),short:A('أساسيات البرمجة','Elementary programming'),title:A('أساسيات البرمجة (Elementary Programming)','Elementary Programming'),sub:A('المتغيرات والأنواع والثوابت، العمليات والقسمة الصحيحة، Scanner و ++ والتحويل','Variables, types and constants; operators and integer division; Scanner, ++ and casting'),
+return {num:'2',label:A('الفصل 2','Chapter 2'),short:A('أساسيات البرمجة','Elementary programming'),title:A('أساسيات البرمجة (Elementary Programming)','Elementary Programming'),sub:A('المتغيرات والأنواع والثوابت، العمليات والقسمة الصحيحة، Scanner و ++ والتحويل','Variables, types and constants; operators and integer division; Scanner, ++ and casting'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>types</td><td>byte short int long · float double · char · boolean · String (reference)</td></tr><tr><td>identifier</td><td>letters digits _ $, not starting with a digit</td></tr><tr><td>int / int</td><td>5/2 = 2 · 5.0/2 = 2.5 · 20%3 = 2</td></tr><tr><td>input</td><td>Scanner in = new Scanner(System.in); nextInt nextDouble next nextLine</td></tr><tr><td>++</td><td>x++ old value · ++x new value</td></tr><tr><td>cast</td><td>(int) 3.9 = 3 · (double) 7/2 = 3.5</td></tr></tbody></table></div>`};
 })();
@@ -2676,7 +2624,7 @@ return {num:'2',label:A('الشابتر 2','Chapter 2'),short:A('أساسيات 
 /* ---------- Chapter 3: Selections ---------- */
 const C3=(()=>{
 const L=[
-{slide:A('الشابتر 3 · if و else','Chapter 3 · if and else'),title:A('boolean والمقارنات، و if / if-else / else if، والأخطاء المشهورة في الشروط','boolean and comparisons; if, if-else, else-if; classic condition mistakes'),lang:'java',
+{slide:A('الفصل 3 · if و else','Chapter 3 · if and else'),title:A('boolean والمقارنات، و if / if-else / else if، والأخطاء المشهورة في الشروط','boolean and comparisons; if, if-else, else-if; classic condition mistakes'),lang:'java',
  idea:A('الشرط يطلع <b>true</b> أو <b>false</b> باستخدام <code>&lt; &lt;= &gt; &gt;= == !=</code>. <b>if</b> ينفّذ الجملة اللي بعده لو الشرط صح، و <b>else</b> لو خطأ، و <b>else if</b> لسلسلة شروط (أول واحد صح بس ينفّذ). وبدون أقواس { } الـ if يملك <b>جملة وحدة بس</b>.','A condition is <b>true</b> or <b>false</b>, built with <code>&lt; &lt;= &gt; &gt;= == !=</code>. <b>if</b> runs the next statement when true, <b>else</b> when false, and <b>else if</b> chains conditions (only the first true branch runs). Without braces { } an if owns <b>one statement only</b>.'),
  what:A(`<h4>المقارنات</h4><div class="tblwrap" dir="ltr"><table><tbody><tr><td>&lt;</td><td>less than</td></tr><tr><td>&lt;=</td><td>less or equal</td></tr><tr><td>&gt;</td><td>greater</td></tr><tr><td>&gt;=</td><td>greater or equal</td></tr><tr><td>==</td><td>equal (comparison)</td></tr><tr><td>!=</td><td>not equal</td></tr></tbody></table></div><p>و <code>=</code> إسناد مو مقارنة.</p>
  <h4>الأشكال</h4><ul><li><code>if (cond) statement;</code></li><li><code>if (cond) {...} else {...}</code></li><li><code>if (score &gt;= 90) grade='A'; else if (score &gt;= 80) grade='B'; else ...</code></li><li>if متداخلة (nested): الـ <b>else</b> تتبع <b>أقرب if</b> ما عندها else (dangling else).</li></ul>
@@ -2762,7 +2710,7 @@ public class Sign {
     }
 }`}},
 
-{slide:A('الشابتر 3 · العمليات المنطقية و switch','Chapter 3 · Logical operators and switch'),title:A('&& و || و ! (والدارة القصيرة)، switch و break، والعامل الشرطي ? :','&&, || and ! (short-circuit), switch with break, and the conditional operator ? :'),lang:'java',
+{slide:A('الفصل 3 · العمليات المنطقية و switch','Chapter 3 · Logical operators and switch'),title:A('&& و || و ! (والدارة القصيرة)، switch و break، والعامل الشرطي ? :','&&, || and ! (short-circuit), switch with break, and the conditional operator ? :'),lang:'java',
  idea:A('<b>&&</b> (و) صح لو الاثنين صح، <b>||</b> (أو) صح لو واحد صح، <b>!</b> يعكس. والجافا <b>تقصّر</b>: لو الطرف الأول يحسم النتيجة ما تحسب الثاني. و <b>switch</b> يقفز للـ case المطابق ويكمل لتحت (fall-through) <b>لين يلقى break</b>. و <code>cond ? a : b</code> if مختصرة ترجع قيمة.','<b>&&</b> (and) is true if both are true, <b>||</b> (or) if at least one is, <b>!</b> negates. Java <b>short-circuits</b>: if the left side decides the result, the right side is not evaluated. <b>switch</b> jumps to the matching case and keeps going down (fall-through) <b>until a break</b>. <code>cond ? a : b</code> is a short if that returns a value.'),
  what:A(`<h4>جدول الحقيقة</h4><div class="tblwrap" dir="ltr"><table><thead><tr><th>p</th><th>q</th><th>p && q</th><th>p || q</th><th>!p</th></tr></thead><tbody><tr><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td></tr><tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td></tr><tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>F</td><td>F</td><td>T</td></tr></tbody></table></div>
  <p>الأولوية: <code>!</code> ثم المقارنات ثم <code>&&</code> ثم <code>||</code>. و <code>^</code> = XOR (صح لو مختلفين).</p>
@@ -2897,7 +2845,7 @@ public class Parking {
         }
     }
 }`,solNote:A('الشاحنة 4 ساعات: 2 × 10 + 2 × 20 = 60.','A truck for 4 hours: 2 × 10 + 2 × 20 = 60.')}]};
-return {num:'3',label:A('الشابتر 3','Chapter 3'),short:A('الشروط','Selections'),title:A('الشروط والاختيار (Selections)','Selections'),sub:A('boolean والمقارنات، if و else if، && و || و !، switch و break، و ? :','boolean and comparisons, if and else-if, && || !, switch and break, ? :'),
+return {num:'3',label:A('الفصل 3','Chapter 3'),short:A('الشروط','Selections'),title:A('الشروط والاختيار (Selections)','Selections'),sub:A('boolean والمقارنات، if و else if، && و || و !، switch و break، و ? :','boolean and comparisons, if and else-if, && || !, switch and break, ? :'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>compare</td><td>== != &lt; &lt;= &gt; &gt;=</td></tr><tr><td>logic</td><td>&& (both) · || (either) · ! (not) · short-circuit</td></tr><tr><td>if ;</td><td>if (c); x++;  → x++ always runs</td></tr><tr><td>switch</td><td>int/char/String · falls through until break · default</td></tr><tr><td>ternary</td><td>c ? a : b</td></tr></tbody></table></div>`};
 })();
@@ -2905,7 +2853,7 @@ return {num:'3',label:A('الشابتر 3','Chapter 3'),short:A('الشروط','
 /* ---------- Chapter 4: Mathematical functions, characters and strings ---------- */
 const C4=(()=>{
 const L=[
-{slide:A('الشابتر 4 · دوال Math','Chapter 4 · Math methods'),title:A('دوال Math: pow و sqrt و round و ceil و floor و abs و max و min و random','Math methods: pow, sqrt, round, ceil, floor, abs, max, min and random'),lang:'java',
+{slide:A('الفصل 4 · دوال Math','Chapter 4 · Math methods'),title:A('دوال Math: pow و sqrt و round و ceil و floor و abs و max و min و random','Math methods: pow, sqrt, round, ceil, floor, abs, max, min and random'),lang:'java',
  idea:A('كلاس <b>Math</b> فيه دوال جاهزة نناديها باسم الكلاس: <code>Math.sqrt(16)</code> = 4.0. انتبه لنوع الناتج: <b>pow و sqrt و ceil و floor ترجع double</b>، و <b>round ترجع long</b> (أو int للـ float). و <code>Math.random()</code> يعطي رقم من 0.0 إلى أقل من 1.0.','The <b>Math</b> class has ready methods called through the class name: <code>Math.sqrt(16)</code> = 4.0. Watch the result type: <b>pow, sqrt, ceil and floor return double</b>, and <b>round returns long</b> (int for a float). <code>Math.random()</code> gives a number from 0.0 up to (not including) 1.0.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><thead><tr><th>method</th><th>example</th><th>result</th></tr></thead><tbody>
  <tr><td>pow(a, b)</td><td>Math.pow(2, 3)</td><td>8.0</td></tr><tr><td>sqrt(x)</td><td>Math.sqrt(4)</td><td>2.0</td></tr><tr><td>ceil(x)</td><td>Math.ceil(2.1)</td><td>3.0</td></tr><tr><td>floor(x)</td><td>Math.floor(2.9)</td><td>2.0</td></tr><tr><td>round(x)</td><td>Math.round(2.5)</td><td>3</td></tr><tr><td>round(x)</td><td>Math.round(-2.5)</td><td>-2</td></tr><tr><td>rint(x)</td><td>Math.rint(2.5)</td><td>2.0 (even)</td></tr><tr><td>abs(x)</td><td>Math.abs(-3)</td><td>3</td></tr><tr><td>max / min</td><td>Math.max(2, 3.5)</td><td>3.5</td></tr><tr><td>PI</td><td>Math.PI</td><td>3.141592653589793</td></tr></tbody></table></div>
@@ -2983,7 +2931,7 @@ public class Circle {
     }
 }`}},
 
-{slide:A('الشابتر 4 · الحروف char','Chapter 4 · Characters'),title:A('النوع char، الترميز (ASCII/Unicode)، الحساب على الحروف، ودوال Character','The char type, ASCII/Unicode codes, arithmetic on characters, and Character methods'),lang:'java',
+{slide:A('الفصل 4 · الحروف char','Chapter 4 · Characters'),title:A('النوع char، الترميز (ASCII/Unicode)، الحساب على الحروف، ودوال Character','The char type, ASCII/Unicode codes, arithmetic on characters, and Character methods'),lang:'java',
  idea:A('الـ <b>char</b> حرف واحد بين علامتي <code>\'\'</code>، وكل حرف له <b>رقم</b>: <code>\'A\'</code> = 65، <code>\'a\'</code> = 97، <code>\'0\'</code> = 48. لو جمعت char مع رقم يطلع <b>int</b>، وعشان ترجعه حرف تحتاج <code>(char)</code>. وكلاس <b>Character</b> يفحص الحروف: isDigit و isLetter و isUpperCase...','A <b>char</b> is one character in <code>\'\'</code>, and every character has a <b>code</b>: <code>\'A\'</code> = 65, <code>\'a\'</code> = 97, <code>\'0\'</code> = 48. Adding a number to a char gives an <b>int</b>; cast back with <code>(char)</code>. The <b>Character</b> class tests characters: isDigit, isLetter, isUpperCase…'),
  what:A(`<h4>أرقام مهمة</h4><div class="tblwrap" dir="ltr"><table><tbody><tr><td>'0' … '9'</td><td>48 … 57</td></tr><tr><td>'A' … 'Z'</td><td>65 … 90</td></tr><tr><td>'a' … 'z'</td><td>97 … 122</td></tr><tr><td>' ' (space)</td><td>32</td></tr></tbody></table></div>
  <h4>الحساب على الحروف</h4><ul><li><code>'A' + 1</code> = 66 (int).</li><li><code>(char)('A' + 1)</code> = 'B'.</li><li><code>char c = 'A'; c++;</code> ← 'B' (++ يحافظ على النوع).</li><li>حرف الرقم ← قيمته: <code>'7' - '0'</code> = 7.</li><li>حرف صغير ← كبير: <code>(char)(ch - 32)</code> أو <code>Character.toUpperCase(ch)</code>.</li><li>مقارنة: <code>'A' + 3 &lt; 'F'</code> ← 68 &lt; 70 صح.</li></ul>
@@ -3070,7 +3018,7 @@ public class CharType {
     }
 }`}},
 
-{slide:A('الشابتر 4 · النصوص String','Chapter 4 · Strings'),title:A('النصوص: length و charAt و substring و indexOf و equals و compareTo، و printf','Strings: length, charAt, substring, indexOf, equals, compareTo, and printf'),lang:'java',
+{slide:A('الفصل 4 · النصوص String','Chapter 4 · Strings'),title:A('النصوص: length و charAt و substring و indexOf و equals و compareTo، و printf','Strings: length, charAt, substring, indexOf, equals, compareTo, and printf'),lang:'java',
  idea:A('الـ <b>String</b> سلسلة حروف أرقامها (index) تبدأ من <b>0</b> وآخرها <b>length() − 1</b>. <code>substring(a, b)</code> ياخذ من a <b>لين قبل b</b>. ونقارن النصوص بـ <b>equals</b> مو ==. و <b>printf</b> يطبع بتنسيق: <code>%d</code> صحيح، <code>%.2f</code> عشري بخانتين، <code>%s</code> نص، <code>%c</code> حرف.','A <b>String</b> is a sequence of characters indexed from <b>0</b> to <b>length() − 1</b>. <code>substring(a, b)</code> takes from a <b>up to (not including) b</b>. Compare strings with <b>equals</b>, not ==. <b>printf</b> prints formatted: <code>%d</code> integer, <code>%.2f</code> decimal with 2 places, <code>%s</code> text, <code>%c</code> char.'),
  what:A(`<h4>الدوال</h4><div class="tblwrap" dir="ltr"><table><tbody>
  <tr><td>s.length()</td><td>عدد الحروف</td></tr><tr><td>s.charAt(i)</td><td>الحرف رقم i</td></tr><tr><td>s.substring(i)</td><td>من i للآخر</td></tr><tr><td>s.substring(i, j)</td><td>من i إلى j − 1</td></tr><tr><td>s.indexOf(x)</td><td>أول مكان، أو −1</td></tr><tr><td>s.lastIndexOf(x)</td><td>آخر مكان</td></tr><tr><td>s.equals(t)</td><td>نفس النص؟</td></tr><tr><td>s.equalsIgnoreCase(t)</td><td>بدون اعتبار للكبير/الصغير</td></tr><tr><td>s.compareTo(t)</td><td>سالب / 0 / موجب (ترتيب أبجدي)</td></tr><tr><td>s.toUpperCase() / toLowerCase()</td><td>نسخة محوّلة</td></tr><tr><td>s.trim()</td><td>يشيل المسافات من الطرفين</td></tr><tr><td>s.contains(t) · startsWith · endsWith</td><td>فحص</td></tr><tr><td>s.concat(t) أو s + t</td><td>ربط</td></tr></tbody></table></div>
@@ -3190,7 +3138,7 @@ public class EncryptMsg {
         System.out.println("The encrypted message is: " + cipher);
     }
 }`,solNote:A('nextLine (مو next) عشان الرسالة فيها مسافات. والحل النموذجي استخدم while بنفس الفكرة.','nextLine (not next) because the message has spaces. The model answer used a while loop with the same idea.')}]};
-return {num:'4',label:A('الشابتر 4','Chapter 4'),short:A('Math والحروف والنصوص','Math, chars, strings'),title:A('دوال Math والحروف والنصوص (Math, Characters, Strings)','Mathematical Functions, Characters and Strings'),sub:A('دوال Math و random، char وأرقامه و Character، دوال String و printf','Math methods and random; char codes and Character; String methods and printf'),
+return {num:'4',label:A('الفصل 4','Chapter 4'),short:A('Math والحروف والنصوص','Math, chars, strings'),title:A('دوال Math والحروف والنصوص (Math, Characters, Strings)','Mathematical Functions, Characters and Strings'),sub:A('دوال Math و random، char وأرقامه و Character، دوال String و printf','Math methods and random; char codes and Character; String methods and printf'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>Math</td><td>pow sqrt ceil floor → double · round → long · random 0..&lt;1</td></tr><tr><td>chars</td><td>'0'=48 'A'=65 'a'=97 · (char)(c + 1) · c - '0'</td></tr><tr><td>Character</td><td>isDigit isLetter isLetterOrDigit isUpperCase toUpperCase</td></tr><tr><td>String</td><td>length() charAt(i) substring(i,j) indexOf lastIndexOf equals compareTo toUpperCase trim</td></tr><tr><td>printf</td><td>%d %f %.2f %s %c %n · %10s right · %-10s left</td></tr></tbody></table></div>`};
 })();
@@ -3198,7 +3146,7 @@ return {num:'4',label:A('الشابتر 4','Chapter 4'),short:A('Math والحر
 /* ---------- Chapter 5: Loops ---------- */
 const C5=(()=>{
 const L=[
-{slide:A('الشابتر 5 · while و do-while','Chapter 5 · while and do-while'),title:A('حلقة while، و do-while، والحلقات بقيمة توقف (sentinel) وسؤال "تبي تكمل؟"','while, do-while, sentinel loops and "do you want to continue?"'),lang:'java',
+{slide:A('الفصل 5 · while و do-while','Chapter 5 · while and do-while'),title:A('حلقة while، و do-while، والحلقات بقيمة توقف (sentinel) وسؤال "تبي تكمل؟"','while, do-while, sentinel loops and "do you want to continue?"'),lang:'java',
  idea:A('<b>while (cond) {...}</b> يفحص الشرط <b>قبل</b> كل دورة، فممكن ما ينفّذ ولا مرة. <b>do {...} while (cond);</b> ينفّذ <b>أول مرة دايماً</b> ثم يفحص. وكل حلقة تحتاج 3 أشياء: <b>بداية</b> للمتغير، <b>شرط</b>، و<b>تحديث</b> يقرّبه من النهاية (وإلا تصير حلقة لا نهائية).','<b>while (cond) {...}</b> checks the condition <b>before</b> each pass, so it may run zero times. <b>do {...} while (cond);</b> always runs <b>once</b>, then checks. Every loop needs three things: an <b>initial value</b>, a <b>condition</b>, and an <b>update</b> that moves toward the end (otherwise it loops forever).'),
  what:A(`<h4>الشكل</h4><pre dir="ltr" class="qcode">int i = 1;            // 1. start
 while (i <= 5) {      // 2. condition
@@ -3310,7 +3258,7 @@ public class MaxCount {
     }
 }`,solNote:A('نبدأ max بأصغر قيمة ممكنة (أو بأول رقم) عشان أي رقم يغلبه.','Start max at the smallest possible value (or at the first number) so any input beats it.')}},
 
-{slide:A('الشابتر 5 · for والحلقات المتداخلة','Chapter 5 · for and nested loops'),title:A('حلقة for، العدّ بخطوات، والحلقات المتداخلة (nested loops)','The for loop, counting in steps, and nested loops'),lang:'java',
+{slide:A('الفصل 5 · for والحلقات المتداخلة','Chapter 5 · for and nested loops'),title:A('حلقة for، العدّ بخطوات، والحلقات المتداخلة (nested loops)','The for loop, counting in steps, and nested loops'),lang:'java',
  idea:A('<b>for (start; condition; update)</b> تجمع الثلاث أشياء في سطر واحد، وتناسب لما تعرف عدد المرات. المتغير المعرّف داخل for يعيش داخلها بس. والحلقة <b>المتداخلة</b>: الداخلية تكمل كل دوراتها لكل دورة من الخارجية.','<b>for (start; condition; update)</b> puts all three parts on one line; use it when you know how many passes. A variable declared in the for exists only inside it. In a <b>nested</b> loop, the inner loop runs all its passes for every pass of the outer loop.'),
  what:A(`<h4>الشكل</h4><pre dir="ltr" class="qcode">for (int i = 0; i < 5; i++)     // 0 1 2 3 4  (5 passes)
 for (int i = 1; i <= 5; i++)    // 1 2 3 4 5
@@ -3431,7 +3379,7 @@ public class Table3 {
     }
 }`,solNote:A('هذا سؤال فاينل 2023 بعد تصحيح أخطاءه الأربعة.','This is the 2023 final question after fixing its four errors.')}},
 
-{slide:A('الشابتر 5 · break و continue','Chapter 5 · break and continue'),title:A('break و continue، وأنماط الحلقات: عدّ، جمع، أكبر قيمة، عكس الأرقام','break and continue; loop patterns: counting, summing, maximum, reversing digits'),lang:'java',
+{slide:A('الفصل 5 · break و continue','Chapter 5 · break and continue'),title:A('break و continue، وأنماط الحلقات: عدّ، جمع، أكبر قيمة، عكس الأرقام','break and continue; loop patterns: counting, summing, maximum, reversing digits'),lang:'java',
  idea:A('<b>break</b> يطلع من الحلقة كلها فوراً. <b>continue</b> يتخطى باقي الدورة الحالية ويروح للدورة اللي بعدها (في for يروح للتحديث). وكثير من أسئلة الاختبار أنماط حلقات معروفة: مجموع، عدّ، أكبر قيمة، أرقام العدد.','<b>break</b> leaves the whole loop immediately. <b>continue</b> skips the rest of the current pass and moves to the next (in a for, to the update). Many exam questions are well-known loop patterns: sum, count, maximum, digits of a number.'),
  what:A(`<h4>break و continue</h4><pre dir="ltr" class="qcode">for (int i = 5; i <= 10; i++) {
     if (i == 6) continue;   // skip 6
@@ -3570,7 +3518,7 @@ public class Meds {
         }
     }
 }`,solNote:A('الحل النموذجي استخدم while مع counter من 1 إلى 5؛ for أقصر بنفس المعنى.','The model answer used a while with a counter from 1 to 5; a for is shorter and equivalent.')}]};
-return {num:'5',label:A('الشابتر 5','Chapter 5'),short:A('الحلقات','Loops'),title:A('الحلقات (Loops)','Loops'),sub:A('while و do-while والقيمة المميزة، for والحلقات المتداخلة، break و continue وأنماط الحلقات','while, do-while and sentinels; for and nested loops; break, continue and loop patterns'),
+return {num:'5',label:A('الفصل 5','Chapter 5'),short:A('الحلقات','Loops'),title:A('الحلقات (Loops)','Loops'),sub:A('while و do-while والقيمة المميزة، for والحلقات المتداخلة، break و continue وأنماط الحلقات','while, do-while and sentinels; for and nested loops; break, continue and loop patterns'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>while</td><td>check first · may run 0 times</td></tr><tr><td>do-while</td><td>runs ≥ 1 time · ends with );</td></tr><tr><td>for</td><td>for (start; cond; update) · &lt; b: b − a passes</td></tr><tr><td>break · continue</td><td>leave loop · skip to next pass</td></tr><tr><td>patterns</td><td>sum += x · count++ · if (x &gt; max) max = x · r = r*10 + n%10</td></tr></tbody></table></div>`};
 })();
@@ -3578,7 +3526,7 @@ return {num:'5',label:A('الشابتر 5','Chapter 5'),short:A('الحلقات'
 /* ---------- Chapter 6: Methods ---------- */
 const C6=(()=>{
 const L=[
-{slide:A('الشابتر 6 · تعريف الدوال واستدعاؤها','Chapter 6 · Defining and calling methods'),title:A('تعريف الدالة: النوع الراجع، الاسم، المعاملات، و return، والفرق بين void والدالة اللي ترجع قيمة','Defining a method: return type, name, parameters and return; void vs value-returning'),lang:'java',
+{slide:A('الفصل 6 · تعريف الدوال واستدعاؤها','Chapter 6 · Defining and calling methods'),title:A('تعريف الدالة: النوع الراجع، الاسم، المعاملات، و return، والفرق بين void والدالة اللي ترجع قيمة','Defining a method: return type, name, parameters and return; void vs value-returning'),lang:'java',
  idea:A('الدالة (method) مجموعة جمل لها اسم، تكتبها مرة وتناديها كثير. رأسها: <code>public static int max(int a, int b)</code> = <b>النوع الراجع</b> + <b>الاسم</b> + <b>المعاملات</b>. الدالة <b>void</b> تنفّذ شي وما ترجع قيمة، والثانية لازم <b>return</b> بقيمة من نفس النوع. و <b>return</b> يطلع من الدالة فوراً.','A method is a named group of statements: write it once, call it many times. Its header <code>public static int max(int a, int b)</code> = <b>return type</b> + <b>name</b> + <b>parameters</b>. A <b>void</b> method does something and returns nothing; a value-returning method must <b>return</b> a value of its type. <b>return</b> leaves the method immediately.'),
  what:A(`<h4>الأجزاء</h4><pre dir="ltr" class="qcode">public static int max(int num1, int num2) {   // header
     int result;                                  // body
@@ -3701,13 +3649,13 @@ int z = max(5, 9);    // call: 5 and 9 are the arguments</pre>
     }
 }`,solNote:A('أول ما نلقى قاسم نرجع false فوراً؛ لو خلصت الحلقة بدون قاسم يكون أولي.','As soon as a divisor is found we return false; if the loop ends without one, the number is prime.')}},
 
-{slide:A('الشابتر 6 · التمرير بالقيمة والتحميل الزائد','Chapter 6 · Pass-by-value, overloading and scope'),title:A('التمرير بالقيمة (pass-by-value)، تحميل الدوال (overloading)، ونطاق المتغيرات (scope)','Pass-by-value, method overloading and variable scope'),lang:'java',
+{slide:A('الفصل 6 · التمرير بالقيمة والتحميل الزائد','Chapter 6 · Pass-by-value, overloading and scope'),title:A('التمرير بالقيمة (pass-by-value)، تحميل الدوال (overloading)، ونطاق المتغيرات (scope)','Pass-by-value, method overloading and variable scope'),lang:'java',
  idea:A('الجافا <b>تمرر نسخة</b> من القيمة: لو غيّرت المعامل داخل الدالة ما يتغير المتغير الأصلي في main. و<b>التحميل الزائد</b> = دوال بنفس الاسم وقائمة معاملات مختلفة، والجافا تختار الأنسب حسب الأنواع. والمتغير المحلي يعيش داخل الكتلة اللي انعرّف فيها بس.','Java <b>passes a copy</b> of the value: changing a parameter inside a method does not change the original variable in main. <b>Overloading</b> = methods with the same name but different parameter lists; Java picks the best match by types. A local variable lives only inside the block where it is declared.'),
  what:A(`<h4>Pass-by-value</h4><pre dir="ltr" class="qcode">public static void increase(int y) { y = y + 5; }
 int y = 25;
 increase(y);
 System.out.println(y);   // 25  (only the copy changed)</pre>
- <p>نفس الشي مع String: <code>text = text + "!"</code> داخل الدالة ما يغيّر النص في main. (المصفوفات تختلف: الدالة تقدر تغيّر <b>محتواها</b>، وبنشوفها في شابتر 7.)</p>
+ <p>نفس الشي مع String: <code>text = text + "!"</code> داخل الدالة ما يغيّر النص في main. (المصفوفات تختلف: الدالة تقدر تغيّر <b>محتواها</b>، وبنشوفها في فصل 7.)</p>
  <h4>Overloading</h4><ul><li>نفس الاسم + اختلاف في <b>عدد</b> أو <b>أنواع</b> أو <b>ترتيب</b> المعاملات.</li><li>النوع الراجع لحاله ما يكفي للتمييز.</li><li>الجافا تختار التطابق الأدق؛ و int يقدر يتحول double تلقائياً، بس double ما يتحول int.</li></ul>
  <p>مثال (ميد 2025): <code>fun(2.5, 5)</code> ← تختار <code>fun(double x, int y)</code>.</p>
  <h4>Scope</h4><ul><li>المتغير المحلي من سطر تعريفه لآخر الكتلة <code>}</code>.</li><li>متغير for يعيش داخل الحلقة بس.</li><li>ما تقدر تعرّف نفس الاسم مرتين في نفس النطاق.</li></ul>`,
@@ -3858,7 +3806,7 @@ public class PasswordValidator {
         return true;
     }
 }`,solNote:A('ملاحظة على الحل النموذجي: كتب <code>Character.isLetterOrDigit(password.length() − 1)</code> والأدق <code>password.charAt(password.length() − 1)</code>، لأن الدالة تحتاج الحرف نفسه مو رقم مكانه.','Note on the model answer: it wrote <code>Character.isLetterOrDigit(password.length() − 1)</code>; the correct form is <code>password.charAt(password.length() − 1)</code>, since the method needs the character itself, not its index.')}]};
-return {num:'6',label:A('الشابتر 6','Chapter 6'),short:A('الدوال','Methods'),title:A('الدوال (Methods)','Methods'),sub:A('تعريف الدوال ونداؤها و return، التمرير بالقيمة، التحميل الزائد، والنطاق','Defining and calling methods, return, pass-by-value, overloading and scope'),
+return {num:'6',label:A('الفصل 6','Chapter 6'),short:A('الدوال','Methods'),title:A('الدوال (Methods)','Methods'),sub:A('تعريف الدوال ونداؤها و return، التمرير بالقيمة، التحميل الزائد، والنطاق','Defining and calling methods, return, pass-by-value, overloading and scope'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>header</td><td>public static type name(params)</td></tr><tr><td>void</td><td>no value · call as a statement</td></tr><tr><td>return</td><td>exits · non-void must return on every path</td></tr><tr><td>pass-by-value</td><td>primitives and String: original unchanged</td></tr><tr><td>overloading</td><td>same name, different parameter lists</td></tr></tbody></table></div>`};
 })();
@@ -3866,7 +3814,7 @@ return {num:'6',label:A('الشابتر 6','Chapter 6'),short:A('الدوال','
 /* ---------- Chapter 7: Single-dimensional arrays ---------- */
 const C7=(()=>{
 const L=[
-{slide:A('الشابتر 7 · إنشاء المصفوفات','Chapter 7 · Creating arrays'),title:A('تعريف المصفوفة وإنشاؤها، القيم الافتراضية، length، والخروج عن الحدود','Declaring and creating arrays, default values, length, and going out of bounds'),lang:'java',
+{slide:A('الفصل 7 · إنشاء المصفوفات','Chapter 7 · Creating arrays'),title:A('تعريف المصفوفة وإنشاؤها، القيم الافتراضية، length، والخروج عن الحدود','Declaring and creating arrays, default values, length, and going out of bounds'),lang:'java',
  idea:A('<b>المصفوفة</b> مجموعة قيم من <b>نفس النوع</b> تحت اسم واحد، وحجمها <b>ثابت</b> بعد الإنشاء. الخانات أرقامها من <b>0</b> إلى <b>length − 1</b>. وعند الإنشاء بـ new كل الخانات تاخذ قيمة افتراضية: 0 للأرقام، false للـ boolean، و null للنصوص.','An <b>array</b> holds values of <b>one type</b> under one name, and its size is <b>fixed</b> once created. Indexes run from <b>0</b> to <b>length − 1</b>. When created with new, every element gets a default: 0 for numbers, false for boolean, null for Strings.'),
  what:A(`<h4>طرق الإنشاء</h4><pre dir="ltr" class="qcode">double[] nums = new double[5];        // 5 zeros (0.0)
 int[] arr = {1, 2, 3};                // initializer: size 3
@@ -3961,7 +3909,7 @@ public class Reverse {
     }
 }`}},
 
-{slide:A('الشابتر 7 · معالجة المصفوفات','Chapter 7 · Processing arrays'),title:A('معالجة المصفوفات: مجموع، متوسط، أكبر قيمة، for-each، والمصفوفات مع الدوال','Processing arrays: sum, average, maximum, for-each, and arrays with methods'),lang:'java',
+{slide:A('الفصل 7 · معالجة المصفوفات','Chapter 7 · Processing arrays'),title:A('معالجة المصفوفات: مجموع، متوسط، أكبر قيمة، for-each، والمصفوفات مع الدوال','Processing arrays: sum, average, maximum, for-each, and arrays with methods'),lang:'java',
  idea:A('أغلب أسئلة المصفوفات حلقة <b>for (int i = 0; i &lt; a.length; i++)</b> تمر على كل خانة: نجمع، نعدّ، نلقى الأكبر، نبحث. و <b>for-each</b> (<code>for (int x : a)</code>) أقصر للقراءة بس. ولما تمرر مصفوفة لدالة يمر <b>المرجع</b>، فالدالة تقدر تغيّر <b>محتواها</b>.','Most array questions are a <b>for (int i = 0; i &lt; a.length; i++)</b> loop over every element: sum, count, find the max, search. <b>for-each</b> (<code>for (int x : a)</code>) is shorter for reading only. Passing an array to a method passes the <b>reference</b>, so the method can change its <b>contents</b>.'),
  what:A(`<h4>الأنماط</h4><pre dir="ltr" class="qcode">double total = 0, max = a[0];
 for (int i = 0; i < a.length; i++) {
@@ -4098,7 +4046,7 @@ public class Shop {
     }
 }`,solNote:A('المتوسط محسوب قبل الخصم (مثل العينة: 14.25). والمجموع بعد الخصم يطبع 51.300000000000004 بسبب الكسور.','The average is computed before the discount (as in the sample, 14.25). The discounted total prints as 51.300000000000004 because of floating-point.')}},
 
-{slide:A('الشابتر 7 · كلاس Arrays والبحث','Chapter 7 · The Arrays class and searching'),title:A('كلاس Arrays: sort و fill و toString و binarySearch، والبحث الخطي','The Arrays class: sort, fill, toString, binarySearch, and linear search'),lang:'java',
+{slide:A('الفصل 7 · كلاس Arrays والبحث','Chapter 7 · The Arrays class and searching'),title:A('كلاس Arrays: sort و fill و toString و binarySearch، والبحث الخطي','The Arrays class: sort, fill, toString, binarySearch, and linear search'),lang:'java',
  idea:A('<code>import java.util.Arrays;</code> يعطيك دوال جاهزة: <b>Arrays.sort(a)</b> يرتب تصاعدي، <b>Arrays.fill(a, v)</b> يعبّي كل الخانات بقيمة، <b>Arrays.toString(a)</b> يرجع نص مثل [1, 2, 3]. والبحث <b>الخطي</b> يمر خانة خانة، و <b>الثنائي</b> (binarySearch) أسرع بس يحتاج المصفوفة <b>مرتبة</b>.','<code>import java.util.Arrays;</code> gives ready methods: <b>Arrays.sort(a)</b> sorts ascending, <b>Arrays.fill(a, v)</b> sets every element, <b>Arrays.toString(a)</b> returns text like [1, 2, 3]. <b>Linear</b> search checks one element at a time; <b>binary</b> search (binarySearch) is faster but needs a <b>sorted</b> array.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>Arrays.sort(a)</td><td>ascending order (also chars, Strings)</td></tr><tr><td>Arrays.fill(a, v)</td><td>every element = v</td></tr><tr><td>Arrays.toString(a)</td><td>"[1, 2, 3]"</td></tr><tr><td>Arrays.equals(a, b)</td><td>same contents?</td></tr><tr><td>Arrays.copyOf(a, n)</td><td>new array of length n</td></tr><tr><td>Arrays.binarySearch(a, key)</td><td>index, or negative if missing (sorted array)</td></tr></tbody></table></div>
  <h4>البحث الخطي</h4><pre dir="ltr" class="qcode">public static int linearSearch(int[] list, int key) {
@@ -4234,7 +4182,7 @@ public class TFQuiz {
             System.out.println("Excellent");
     }
 }`,solNote:A('ملاحظة: السؤال يقول "أكثر من 90%" والحل النموذجي كتب score >= 90؛ الأدق حسب نص السؤال score > 90.','Note: the question says "more than 90%" while the model answer used score >= 90; following the wording, score > 90 is more accurate.')}]};
-return {num:'7',label:A('الشابتر 7','Chapter 7'),short:A('المصفوفات','Arrays'),title:A('المصفوفات أحادية البعد (Single-Dimensional Arrays)','Single-Dimensional Arrays'),sub:A('إنشاء المصفوفات والقيم الافتراضية والحدود، المعالجة و for-each والدوال، كلاس Arrays والبحث','Creating arrays, defaults and bounds; processing, for-each and methods; the Arrays class and searching'),
+return {num:'7',label:A('الفصل 7','Chapter 7'),short:A('المصفوفات','Arrays'),title:A('المصفوفات أحادية البعد (Single-Dimensional Arrays)','Single-Dimensional Arrays'),sub:A('إنشاء المصفوفات والقيم الافتراضية والحدود، المعالجة و for-each والدوال، كلاس Arrays والبحث','Creating arrays, defaults and bounds; processing, for-each and methods; the Arrays class and searching'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>create</td><td>int[] a = new int[n]; · int[] a = {1, 2, 3};</td></tr><tr><td>defaults</td><td>0 · 0.0 · false · null</td></tr><tr><td>bounds</td><td>0 … a.length − 1 · else ArrayIndexOutOfBoundsException</td></tr><tr><td>loop</td><td>for (int i = 0; i &lt; a.length; i++) · for (int x : a)</td></tr><tr><td>Arrays</td><td>sort fill toString copyOf equals binarySearch</td></tr><tr><td>methods</td><td>reference passed: contents can change</td></tr></tbody></table></div>`};
 })();
@@ -4242,7 +4190,7 @@ return {num:'7',label:A('الشابتر 7','Chapter 7'),short:A('المصفوف�
 /* ---------- Chapter 8: Multidimensional arrays ---------- */
 const C8=(()=>{
 const L=[
-{slide:A('الشابتر 8 · المصفوفات ثنائية البعد','Chapter 8 · Two-dimensional arrays'),title:A('المصفوفة ثنائية البعد: صفوف وأعمدة، الإنشاء، الوصول [row][col]، والحلقات المتداخلة','Two-dimensional arrays: rows and columns, creation, [row][col] access and nested loops'),lang:'java',
+{slide:A('الفصل 8 · المصفوفات ثنائية البعد','Chapter 8 · Two-dimensional arrays'),title:A('المصفوفة ثنائية البعد: صفوف وأعمدة، الإنشاء، الوصول [row][col]، والحلقات المتداخلة','Two-dimensional arrays: rows and columns, creation, [row][col] access and nested loops'),lang:'java',
  idea:A('المصفوفة الثنائية = <b>جدول</b>: <code>int[][] m = new int[3][4];</code> فيه 3 صفوف و 4 أعمدة. نوصل للعنصر بـ <b>m[row][col]</b> والعدّ من 0. و <code>m.length</code> = عدد الصفوف، و <code>m[i].length</code> = عدد أعمدة الصف i. ونمر عليها بحلقتين متداخلتين: الخارجية للصفوف والداخلية للأعمدة.','A 2D array is a <b>table</b>: <code>int[][] m = new int[3][4];</code> has 3 rows and 4 columns. Access an element with <b>m[row][col]</b>, counting from 0. <code>m.length</code> = number of rows, <code>m[i].length</code> = columns in row i. Traverse with two nested loops: the outer for rows, the inner for columns.'),
  what:A(`<h4>الإنشاء</h4><pre dir="ltr" class="qcode">int[][] m = new int[3][4];            // 3 rows × 4 columns, all 0
 int[][] arr = {{2, 3, 5, -1, 4},
@@ -4405,7 +4353,7 @@ Line 10  Logic    3 rows only:                       for (int i = 0; i < 3; i++)
 Line 13  Syntax   need row and column:               sum += temps[i][j];
 Line 21  Logic    warning is for averages above 30:  if (avgTemps[i] > 30.0)
 Line 28  Runtime  the city name is a String:         "Hottest city: %s with avg %.2f C%n"`,solNote:A('السطر 10 لو تركته i &lt; 5 يصير خطأ runtime (ArrayIndexOutOfBounds) عند i = 3؛ نعتبره logic لأن الحد غلط. والسطر 28: %d مع String يطلع IllegalFormatConversionException وقت التشغيل.','Leaving line 10 as i &lt; 5 crashes at i = 3 (ArrayIndexOutOfBounds); we classify it as logic because the bound is wrong. Line 28: %d with a String throws IllegalFormatConversionException at run time.')}]};
-return {num:'8',label:A('الشابتر 8','Chapter 8'),short:A('مصفوفات 2D','2D arrays'),title:A('المصفوفات متعددة الأبعاد (Multidimensional Arrays)','Multidimensional Arrays'),sub:A('الصفوف والأعمدة، الإنشاء والوصول، الحلقات المتداخلة ومجاميع الصفوف والأعمدة','Rows and columns, creation and access, nested loops, row and column sums'),
+return {num:'8',label:A('الفصل 8','Chapter 8'),short:A('مصفوفات 2D','2D arrays'),title:A('المصفوفات متعددة الأبعاد (Multidimensional Arrays)','Multidimensional Arrays'),sub:A('الصفوف والأعمدة، الإنشاء والوصول، الحلقات المتداخلة ومجاميع الصفوف والأعمدة','Rows and columns, creation and access, nested loops, row and column sums'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>create</td><td>int[][] m = new int[rows][cols]; · {{…}, {…}}</td></tr><tr><td>access</td><td>m[row][col] (from 0)</td></tr><tr><td>sizes</td><td>m.length rows · m[r].length columns</td></tr><tr><td>traverse</td><td>for r … for c … m[r][c]</td></tr></tbody></table></div>`};
 })();
@@ -4413,7 +4361,7 @@ return {num:'8',label:A('الشابتر 8','Chapter 8'),short:A('مصفوفات 
 /* ---------- Chapter 9: Recursion (book chapter 18) ---------- */
 const C9=(()=>{
 const L=[
-{slide:A('الشابتر 9 · الاستدعاء الذاتي','Chapter 9 · Recursion'),title:A('الاستدعاء الذاتي: حالة التوقف (base case)، factorial و fibonacci، وتتبّع الاستدعاءات','Recursion: the base case, factorial and Fibonacci, and tracing the calls'),lang:'java',
+{slide:A('الفصل 9 · الاستدعاء الذاتي','Chapter 9 · Recursion'),title:A('الاستدعاء الذاتي: حالة التوقف (base case)، factorial و fibonacci، وتتبّع الاستدعاءات','Recursion: the base case, factorial and Fibonacci, and tracing the calls'),lang:'java',
  idea:A('الدالة <b>الذاتية (recursive)</b> تنادي نفسها على مشكلة <b>أصغر</b>. لازم يكون فيها <b>حالة توقف (base case)</b> ترجع جواب مباشر بدون نداء، وإلا تستمر للأبد (StackOverflowError). مثال: <code>n! = n × (n − 1)!</code> و <code>0! = 1</code>.','A <b>recursive</b> method calls itself on a <b>smaller</b> problem. It must have a <b>base case</b> that answers directly without calling, otherwise it never stops (StackOverflowError). Example: <code>n! = n × (n − 1)!</code> with <code>0! = 1</code>.'),
  what:A(`<h4>الشكل العام</h4><pre dir="ltr" class="qcode">public static int factorial(int n) {
     if (n == 0)                      // base case
@@ -4556,7 +4504,7 @@ const TEST={mc:[
 public static void main(String[] args) {
     display(5);
 }`,lang:'java',answer:'5 3 1 1 3 5',sol:'5 3 1 1 3 5\n\ndisplay(5): print 5 → display(3): print 3 → display(1): print 1 → display(-1) stops\nthen back up: print 1, print 3, print 5'}]};
-return {num:'9',label:A('الشابتر 9','Chapter 9'),short:A('الاستدعاء الذاتي','Recursion'),title:A('الاستدعاء الذاتي (Recursion)','Recursion'),sub:A('حالة التوقف، factorial و fibonacci، تتبع الاستدعاءات والطباعة قبل وبعد','The base case, factorial and Fibonacci, tracing, printing before and after'),
+return {num:'9',label:A('الفصل 9','Chapter 9'),short:A('الاستدعاء الذاتي','Recursion'),title:A('الاستدعاء الذاتي (Recursion)','Recursion'),sub:A('حالة التوقف، factorial و fibonacci، تتبع الاستدعاءات والطباعة قبل وبعد','The base case, factorial and Fibonacci, tracing, printing before and after'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>shape</td><td>if (base) return value; return … f(smaller) …;</td></tr><tr><td>factorial</td><td>0! = 1 · n! = n × (n−1)!</td></tr><tr><td>fibonacci</td><td>fib(0)=0 fib(1)=1 fib(n)=fib(n−1)+fib(n−2)</td></tr><tr><td>print before / after</td><td>descending / reversed</td></tr><tr><td>no base case</td><td>StackOverflowError</td></tr></tbody></table></div>`};
 })();
@@ -4564,7 +4512,7 @@ return {num:'9',label:A('الشابتر 9','Chapter 9'),short:A('الاستدع�
 /* ---------- Chapter 10: Files (reading and writing text files) ---------- */
 const C10=(()=>{
 const L=[
-{slide:A('الشابتر 10 · الكتابة في ملف','Chapter 10 · Writing a text file'),title:A('الملفات النصية، Formatter للكتابة، format و close، و throws Exception','Text files, writing with Formatter, format and close, and throws Exception'),lang:'java',
+{slide:A('الفصل 10 · الكتابة في ملف','Chapter 10 · Writing a text file'),title:A('الملفات النصية، Formatter للكتابة، format و close، و throws Exception','Text files, writing with Formatter, format and close, and throws Exception'),lang:'java',
  idea:A('المتغيرات تختفي لما ينتهي البرنامج، والملفات تحفظ البيانات <b>بشكل دائم</b>. نكتب في ملف نصي بـ <b>Formatter</b>: <code>new Formatter("clients.txt")</code> ينشئ الملف (أو يمسح محتواه لو موجود)، و <code>output.format(...)</code> يكتب مثل printf، و <code>output.close()</code> يقفله.','Variables vanish when the program ends; files keep data <b>permanently</b>. We write a text file with <b>Formatter</b>: <code>new Formatter("clients.txt")</code> creates the file (or empties it if it exists), <code>output.format(...)</code> writes like printf, and <code>output.close()</code> closes it.'),
  what:A(`<h4>مفاهيم</h4><ul><li><b>Text file</b>: حروف يقدر يقراها الإنسان. <b>Binary file</b>: بايتات يقراها البرنامج.</li><li>الجافا تشوف الملف <b>stream</b> (سيل) من البايتات أو الحروف.</li><li>3 streams جاهزة: <code>System.in</code> (الكيبورد)، <code>System.out</code> (الشاشة)، <code>System.err</code> (رسائل الخطأ).</li><li>الكلاسات من <code>java.util</code> (Scanner, Formatter) و <code>java.nio.file</code> (Paths).</li></ul>
  <h4>الخطوات</h4><pre dir="ltr" class="qcode">import java.util.Formatter;
@@ -4654,7 +4602,7 @@ public class SaveNumbers {
     }
 }`}},
 
-{slide:A('الشابتر 10 · القراءة من ملف','Chapter 10 · Reading a text file'),title:A('القراءة من ملف بـ Scanner(Paths.get(...))، hasNext و hasNextLine، والقراءة لين نهاية الملف','Reading with Scanner(Paths.get(...)), hasNext and hasNextLine, reading to end of file'),lang:'java',
+{slide:A('الفصل 10 · القراءة من ملف','Chapter 10 · Reading a text file'),title:A('القراءة من ملف بـ Scanner(Paths.get(...))، hasNext و hasNextLine، والقراءة لين نهاية الملف','Reading with Scanner(Paths.get(...)), hasNext and hasNextLine, reading to end of file'),lang:'java',
  idea:A('نقرأ من ملف بنفس Scanner بس نعطيه الملف: <code>new Scanner(Paths.get("clients.txt"))</code>. و <b>hasNext()</b> يرجع true لو باقي بيانات، فنقرأ بحلقة <code>while (input.hasNext())</code> لين نهاية الملف. و <b>hasNextLine()</b> يفحص لو فيه سطر ثاني.','Reading a file uses the same Scanner, given the file: <code>new Scanner(Paths.get("clients.txt"))</code>. <b>hasNext()</b> returns true while data remains, so we loop <code>while (input.hasNext())</code> until end of file. <b>hasNextLine()</b> checks for another line.'),
  what:A(`<h4>الخطوات</h4><pre dir="ltr" class="qcode">import java.nio.file.Paths;
 import java.util.Scanner;
@@ -4799,7 +4747,7 @@ Line 6   Syntax  Formatter output = new Formatter("clients.txt");
 Line 12  Logic   while (!name.equals("stop"))
 Line 13  Logic   output.format("%s%n", name);           (one name per line, as in the file)
 Line 18  Logic   output.close();                        (close the file we wrote)`,solNote:A('التصحيحات الخمسة كاملة.','All five corrections.')}]};
-return {num:'10',label:A('الشابتر 10','Chapter 10'),short:A('الملفات','Files'),title:A('الملفات: القراءة والكتابة (Files)','Files: Reading and Writing'),sub:A('الملفات النصية، Formatter للكتابة، Scanner و Paths للقراءة، hasNext','Text files, Formatter for writing, Scanner and Paths for reading, hasNext'),
+return {num:'10',label:A('الفصل 10','Chapter 10'),short:A('الملفات','Files'),title:A('الملفات: القراءة والكتابة (Files)','Files: Reading and Writing'),sub:A('الملفات النصية، Formatter للكتابة، Scanner و Paths للقراءة، hasNext','Text files, Formatter for writing, Scanner and Paths for reading, hasNext'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>write</td><td>Formatter out = new Formatter("f.txt"); out.format("%s%n", x); out.close();</td></tr><tr><td>read</td><td>Scanner in = new Scanner(Paths.get("f.txt")); while (in.hasNext()) …; in.close();</td></tr><tr><td>imports</td><td>java.util.Formatter · java.util.Scanner · java.nio.file.Paths</td></tr><tr><td>main</td><td>throws Exception</td></tr></tbody></table></div>`};
 })();
@@ -5299,7 +5247,7 @@ public class Meds {
 
 const PM=(no,seed,chs,nmc,ntf,tag,title)=>{const s=split(chs.flatMap(c=>take(c,nmc,ntf,seed,'m')));return MAKE('mid',no,tag,title,s.mc,s.tf,[])};
 const MIDSET=[M2_25,M2_25b,M1_25,M25c,M24,M23,
- PM(7,11,[C2,C3,C4,C5],3,1,A('ميد 1 · تدريب','Midterm 1 · practice'),A('نموذج تدريبي للميد الأول (الشابترات 2 إلى 5)','Midterm 1 practice model (chapters 2 to 5)')),
+ PM(7,11,[C2,C3,C4,C5],3,1,A('ميد 1 · تدريب','Midterm 1 · practice'),A('نموذج تدريبي للميد الأول (الفصول 2 إلى 5)','Midterm 1 practice model (chapters 2 to 5)')),
  PM(8,19,[C5,C6,C7,C9],3,1,A('ميد 2 · تدريب','Midterm 2 · practice'),A('نموذج تدريبي للميد الثاني (الحلقات، الدوال، المصفوفات، الاستدعاء الذاتي)','Midterm 2 practice model (loops, methods, arrays, recursion)'))];
 
 /* ===================== FINALS ===================== */
@@ -5445,7 +5393,7 @@ const F25=MAKE('fin',2,A('فاينل · 2025','Final · 2025'),A('الفاينل
         System.out.println("Number of passengers: " + count);
         System.out.printf("Total fare: %.2f SAR%n", total);
     }
-}`,A('ما عندنا شكل الناتج من الورقة (الصفحة مقصوصة)، فخلّينا التنسيق بسيط. للبيانات هذي المجموع 150.00 ريال. جرّب الكود في أي مشغّل في الشابترات.','The paper\'s sample output is cut off, so the format here is simple. For this data the total is 150.00 SAR. Try the code in any runner in the chapters.'))
+}`,A('ما عندنا شكل الناتج من الورقة (الصفحة مقصوصة)، فخلّينا التنسيق بسيط. للبيانات هذي المجموع 150.00 ريال. جرّب الكود في أي مشغّل في الفصول.','The paper\'s sample output is cut off, so the format here is simple. For this data the total is 150.00 SAR. Try the code in any runner in the chapters.'))
 ],A('فيها السؤال 3 والسؤال 4.','It has questions 3 and 4.'));
 
 const F23=MAKE('fin',3,A('فاينل · 2023','Final · 2023'),A('الفاينل · الفصل الثاني 2022/2023 (فبراير 2023)','Final · second semester 2022/2023 (February 2023)'),[
@@ -5646,7 +5594,7 @@ const LABSET=[L26,L25a,L25b,L24];
 
 return [
  {id:'mid',label:A('الميدات','Midterms'),course:'Midterm 1 · ch 1–5 · Midterm 2 · loops, methods, arrays, recursion',title:A('الميدات','Midterms'),
-  intro:A('اختبارات سابقة من الأحدث للأقدم، كل ورقة باسم الفصل والسنة. <b>الميد الأول</b> يغطي الشابتر 1 إلى 5 (أساسيات، شروط، نصوص، حلقات)، و<b>الميد الثاني</b> الحلقات والدوال والمصفوفات والاستدعاء الذاتي. أسئلة "اكتب البرنامج" تقدر تكتبها هنا وتشغّلها وتصحّحها تلقائياً على أمثلة الورقة.','Past exams, newest first, labelled by semester and year. <b>Midterm 1</b> covers chapters 1 to 5 (basics, selections, strings, loops); <b>Midterm 2</b> covers loops, methods, arrays and recursion. "Write a program" questions can be written, run and auto-checked here against the paper\'s examples.'),models:MIDSET},
+  intro:A('اختبارات سابقة من الأحدث للأقدم، كل ورقة باسم الفصل والسنة. <b>الميد الأول</b> يغطي الفصل 1 إلى 5 (أساسيات، شروط، نصوص، حلقات)، و<b>الميد الثاني</b> الحلقات والدوال والمصفوفات والاستدعاء الذاتي. أسئلة "اكتب البرنامج" تقدر تكتبها هنا وتشغّلها وتصحّحها تلقائياً على أمثلة الورقة.','Past exams, newest first, labelled by semester and year. <b>Midterm 1</b> covers chapters 1 to 5 (basics, selections, strings, loops); <b>Midterm 2</b> covers loops, methods, arrays and recursion. "Write a program" questions can be written, run and auto-checked here against the paper\'s examples.'),models:MIDSET},
  {id:'fin',label:A('الفاينل','Final'),course:'Final · whole course',title:A('الاختبار النهائي (المنهج كامل)','Final exam (whole course)'),
   intro:A('فاينلات سابقة من الأحدث، ثم نماذج تدريبية. الفاينل يجيب الكل: اختيار من متعدد، اكتب الناتج، اكتشف 5 أخطاء، واكتب برنامج (غالباً مصفوفات ودوال، وأحياناً ملفات).','Past finals, newest first, then practice models. The final covers everything: multiple choice, write the output, find 5 errors, and write a program (usually arrays and methods, sometimes files).'),models:FINSET},
  {id:'lab',label:A('العملي','Lab exams'),course:'Lab exams · write and run a program',title:A('الاختبارات العملية (Lab Exams)','Lab exams'),
@@ -5750,10 +5698,10 @@ function lessonHTML(ch,l,k){
    <div class="step"><span class="sn">٣</span><div class="sc"><h3>جرّبه بيدك</h3>${demoHTML(l,id)}</div></div>
    <div class="step"><span class="sn">٤</span><div class="sc"><h3>وش يصير لو غلطت؟</h3><p>${l.errIntro||''}</p>${errs}${l.errOutro||''}</div></div>
    <div class="step"><span class="sn">٥</span><div class="sc"><h3>احفظ للاختبار</h3><div class="exam"><ol>${l.exam.map(x=>`<li>${exFmt(x)}</li>`).join('')}</ol></div></div></div>
-   <div class="skipq"><span>الاختبار والتطبيق اختياريين.</span><button type="button" class="linkbtn" data-skip="t${c}-${i}">تخطَّ الاختبار</button><button type="button" class="linkbtn" data-go="${next}">${last?'روح لاختبار الشابتر':'روح للدرس التالي'}</button></div>
+   <div class="skipq"><span>الاختبار والتطبيق اختياريين.</span><button type="button" class="linkbtn" data-skip="t${c}-${i}">تخطَّ الاختبار</button><button type="button" class="linkbtn" data-go="${next}">${last?'روح لاختبار الفصل':'روح للدرس التالي'}</button></div>
    <div class="box quiz" id="q${c}-${i}" dir="ltr" lang="en" style="margin-top:10px"></div>
    <div class="box task" id="t${c}-${i}"></div>
-   <div class="passed" id="p${c}-${i}" hidden><span>الدرس ${i} مكتمل.</span><button type="button" class="btn" data-go="${next}">${last?'لاختبار الشابتر':'الدرس التالي'}</button></div>
+   <div class="passed" id="p${c}-${i}" hidden><span>الدرس ${i} مكتمل.</span><button type="button" class="btn" data-go="${next}">${last?'لاختبار الفصل':'الدرس التالي'}</button></div>
   </div></section>`;
 }
 function chapterHTML(ch){
@@ -5853,7 +5801,7 @@ function taskBox(box,t,taId,isDone,onDone,title){
 }
 
 /* ---------- mock midterms ---------- */
-const CHL=s=>{s=String(s);const sec=/\d\.\d/.test(s),pl=/[–,-]/.test(s);return `<bdi dir="rtl">${sec?(pl?'الأقسام ':'القسم '):(pl?'الشابترات ':'الشابتر ')}${s}</bdi> · <bdi dir="ltr">${sec?(pl?'Sections ':'Section '):(pl?'Chapters ':'Chapter ')}${s}</bdi>`};
+const CHL=s=>{s=String(s);const sec=/\d\.\d/.test(s),pl=/[–,-]/.test(s);return `<bdi dir="rtl">${sec?(pl?'الأقسام ':'القسم '):(pl?'الفصول ':'الفصل ')}${s}</bdi> · <bdi dir="ltr">${sec?(pl?'Sections ':'Section '):(pl?'Chapters ':'Chapter ')}${s}</bdi>`};
 function midHTML(m,n){
   const q=(x,k,sec)=>{const lt=x[1]!==TF;return `<li class="mq" data-sec="${sec}" data-k="${k}"><div class="mqh">${x[6]?`<span class="chp">${CHL(x[6])}</span>`:''}${freqTag(x[5])}${x[4]?`<span class="src">${esc(SRC[x[4]]||x[4])}</span>`:''}</div>${stemHTML(x[0])}
     <div class="opts">${x[1].map((o,j)=>`<button type="button" class="opt${isCode(o)?' code':''}" data-j="${j}">${lt?'abcd'[j]+') ':''}${esc(o)}</button>`).join('')}</div><p class="why" hidden></p></li>`};
@@ -5910,7 +5858,7 @@ function refresh(){
     document.getElementById('ptext').textContent=`\u2068${XS.label}\u2069: ${tried} من ${ix.length} نماذج`;rs.textContent='ابدأ النماذج من جديد';}
   else{const ch=CHAPTERS.find(x=>'c'+x.num===v)||CHAPTERS[0],c=ch.num,cnt=ch.lessons.filter((_,k)=>done(c,k+1)).length;
     document.getElementById('dots').innerHTML=ch.lessons.map((_,k)=>`<span class="dot ${done(c,k+1)?'on':''}" title="الدرس ${k+1}"></span>`).join('');
-    document.getElementById('ptext').textContent=`\u2068${CNAME(c)}\u2069: ${cnt} من ${ch.lessons.length} دروس`;rs.textContent='ابدأ الشابتر من جديد';}
+    document.getElementById('ptext').textContent=`\u2068${CNAME(c)}\u2069: ${cnt} من ${ch.lessons.length} دروس`;rs.textContent='ابدأ الفصل من جديد';}
 }
 function show(view){
   if(!document.getElementById('v-'+view))view='c1';
@@ -6521,7 +6469,7 @@ const JD=(code,input,more)=>Object.assign({type:'sim',fn:'java',preset:{code,inp
 const JP=(code,input,extra)=>['java',Object.assign({code,input:input||''},extra||{})];
 const C1=(()=>{
 const L=[
-{slide:A('الشابتر 1 · الحاسب والبرامج والجافا','Chapter 1 · Computers, programs and Java'),title:A('الحاسب، لغات البرمجة، وكيف يشتغل برنامج الجافا (JDK و JVM)','Computers, programming languages and how a Java program runs (JDK and JVM)'),lang:'java',
+{slide:A('الفصل 1 · الحاسب والبرامج والجافا','Chapter 1 · Computers, programs and Java'),title:A('الحاسب، لغات البرمجة، وكيف يشتغل برنامج الجافا (JDK و JVM)','Computers, programming languages and how a Java program runs (JDK and JVM)'),lang:'java',
  idea:A('الحاسب ينفّذ تعليمات بلغة الآلة (0 و 1). إحنا نكتب بلغة عالية المستوى مثل <b>Java</b>، والمترجم <b>javac</b> يحوّل الكود إلى <b>bytecode</b> (ملف .class)، وبعدين <b>JVM</b> يشغّله على أي جهاز. عشان كذا الجافا "تكتب مرة وتشغّل في أي مكان".','A computer runs machine-language instructions (0s and 1s). We write in a high-level language like <b>Java</b>; the compiler <b>javac</b> turns the code into <b>bytecode</b> (a .class file), and the <b>JVM</b> runs it on any machine. That is why Java is "write once, run anywhere".'),
  what:A(`<h4>مكونات الحاسب</h4><ul><li><b>CPU</b>: المعالج، ينفّذ التعليمات.</li><li><b>Memory (RAM)</b>: ذاكرة مؤقتة تختفي إذا طفى الجهاز، وتتكون من bytes (البايت = 8 bits).</li><li><b>Storage</b>: تخزين دائم (قرص، فلاش).</li><li><b>Input / Output</b>: كيبورد، شاشة.</li></ul>
  <h4>لغات البرمجة</h4><ul><li><b>Machine language</b>: 0 و 1، يفهمها المعالج مباشرة.</li><li><b>Assembly</b>: كلمات مختصرة مثل ADD، تحتاج <b>assembler</b>.</li><li><b>High-level</b> (Java, Python, C++): قريبة من الإنجليزي، تحتاج <b>compiler</b> أو <b>interpreter</b>.</li></ul>
@@ -6577,7 +6525,7 @@ public class Welcome {
     }
 }`}},
 
-{slide:A('الشابتر 1 · تشريح برنامج جافا','Chapter 1 · Anatomy of a Java program'),title:A('شكل البرنامج: class و main و print و println والتعليقات وأنواع الأخطاء','Program anatomy: class, main, print vs println, comments and error types'),lang:'java',
+{slide:A('الفصل 1 · تشريح برنامج جافا','Chapter 1 · Anatomy of a Java program'),title:A('شكل البرنامج: class و main و print و println والتعليقات وأنواع الأخطاء','Program anatomy: class, main, print vs println, comments and error types'),lang:'java',
  idea:A('كل برنامج جافا داخل <b>class</b>، والتنفيذ يبدأ من <b>main</b>. كل جملة تنتهي بـ <b>;</b>، والأقواس <b>{ }</b> تحدد الكتلة. <b>println</b> تطبع وتنزل سطر، و <b>print</b> تطبع وتبقى في نفس السطر. والأخطاء ثلاث أنواع: <b>syntax</b> و <b>runtime</b> و <b>logic</b>.','Every Java program lives inside a <b>class</b>, and execution starts at <b>main</b>. Each statement ends with <b>;</b>, and braces <b>{ }</b> mark a block. <b>println</b> prints then moves to a new line; <b>print</b> stays on the same line. Errors come in three kinds: <b>syntax</b>, <b>runtime</b> and <b>logic</b>.'),
  what:A(`<h4>أجزاء البرنامج</h4><ul><li><code>public class Name { ... }</code>: تعريف الكلاس.</li><li><code>public static void main(String[] args) { ... }</code>: نقطة البداية.</li><li><code>System.out.println(...)</code>: جملة طباعة.</li><li><code>//</code> تعليق سطر، و <code>/* ... */</code> تعليق عدة أسطر. الكمبايلر يتجاهل التعليقات.</li><li>الكلمات المحجوزة (reserved words) مثل <code>class public static void</code> لها معنى خاص.</li></ul>
  <h4>Escape sequences داخل النص</h4><div class="tblwrap" dir="ltr"><table><tbody><tr><td><code>\\n</code></td><td>new line</td></tr><tr><td><code>\\t</code></td><td>tab</td></tr><tr><td><code>\\"</code></td><td>double quote</td></tr><tr><td><code>\\\\</code></td><td>backslash</td></tr></tbody></table></div>
@@ -6660,7 +6608,7 @@ const TEST={mc:[
         System.out.println("*****");
     }
 }`}]};
-return {num:'1',label:A('الشابتر 1','Chapter 1'),short:A('مقدمة','Introduction'),title:A('مقدمة في الحاسب والبرمجة والجافا','Introduction to Computers, Programs and Java'),sub:A('الحاسب ولغات البرمجة، javac و JVM، شكل البرنامج، print و println، وأنواع الأخطاء','Computers and languages, javac and the JVM, program anatomy, print vs println, error types'),
+return {num:'1',label:A('الفصل 1','Chapter 1'),short:A('مقدمة','Introduction'),title:A('مقدمة في الحاسب والبرمجة والجافا','Introduction to Computers, Programs and Java'),sub:A('الحاسب ولغات البرمجة، javac و JVM، شكل البرنامج، print و println، وأنواع الأخطاء','Computers and languages, javac and the JVM, program anatomy, print vs println, error types'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>compile · run</td><td>javac X.java → X.class · java X (JVM)</td></tr><tr><td>start</td><td>public static void main(String[] args)</td></tr><tr><td>print</td><td>print (same line) · println (new line)</td></tr><tr><td>escapes</td><td>\\n \\t \\" \\\\</td></tr><tr><td>errors</td><td>syntax (won't compile) · runtime (crash) · logic (wrong result)</td></tr></tbody></table></div>`};
 })();
@@ -6668,7 +6616,7 @@ return {num:'1',label:A('الشابتر 1','Chapter 1'),short:A('مقدمة','In
 /* ---------- Chapter 2: Elementary programming ---------- */
 const C2=(()=>{
 const L=[
-{slide:A('الشابتر 2 · المتغيرات والأنواع','Chapter 2 · Variables and data types'),title:A('المتغيرات، المعرّفات (identifiers)، الأنواع الأساسية، والثوابت final','Variables, identifiers, primitive types and final constants'),lang:'java',
+{slide:A('الفصل 2 · المتغيرات والأنواع','Chapter 2 · Variables and data types'),title:A('المتغيرات، المعرّفات (identifiers)، الأنواع الأساسية، والثوابت final','Variables, identifiers, primitive types and final constants'),lang:'java',
  idea:A('<b>المتغير</b> صندوق في الذاكرة له <b>نوع</b> و<b>اسم</b> و<b>قيمة</b>. لازم تعرّفه قبل الاستخدام: <code>int age = 20;</code>. والنوع يحدد وش يقبل: <b>int</b> أعداد صحيحة، <b>double</b> أعداد بفاصلة، <b>char</b> حرف واحد، <b>boolean</b> true/false، و <b>String</b> نص. و <b>final</b> يخليه ثابت ما يتغير.','A <b>variable</b> is a memory box with a <b>type</b>, a <b>name</b> and a <b>value</b>. Declare it before use: <code>int age = 20;</code>. The type decides what it holds: <b>int</b> whole numbers, <b>double</b> decimals, <b>char</b> one character, <b>boolean</b> true/false, <b>String</b> text. <b>final</b> makes it a constant.'),
  what:A(`<h4>الأنواع الأساسية (primitive)</h4><div class="tblwrap" dir="ltr"><table><thead><tr><th>type</th><th>size</th><th>example</th></tr></thead><tbody><tr><td>byte</td><td>8-bit</td><td>-128 … 127</td></tr><tr><td>short</td><td>16-bit</td><td>-32768 … 32767</td></tr><tr><td>int</td><td>32-bit</td><td>age = 20</td></tr><tr><td>long</td><td>64-bit</td><td>3000000000L</td></tr><tr><td>float</td><td>32-bit</td><td>2.5f</td></tr><tr><td>double</td><td>64-bit</td><td>3.14</td></tr><tr><td>char</td><td>16-bit</td><td>'A'</td></tr><tr><td>boolean</td><td>true/false</td><td>isOk = true</td></tr></tbody></table></div>
  <p><b>String</b> مو primitive؛ هو نوع مرجعي (reference type) مثل Scanner والمصفوفات.</p>
@@ -6744,7 +6692,7 @@ const L=[
     }
 }`}},
 
-{slide:A('الشابتر 2 · العمليات الحسابية','Chapter 2 · Numeric operators'),title:A('العمليات + − * / %، القسمة الصحيحة، Math.pow، والأولوية','Operators + − * / %, integer division, Math.pow and precedence'),lang:'java',
+{slide:A('الفصل 2 · العمليات الحسابية','Chapter 2 · Numeric operators'),title:A('العمليات + − * / %، القسمة الصحيحة، Math.pow، والأولوية','Operators + − * / %, integer division, Math.pow and precedence'),lang:'java',
  idea:A('أهم فخ في الجافا: <b>int ÷ int = int</b> (يقص الكسر): <code>5 / 2 = 2</code> بس <code>5.0 / 2 = 2.5</code>. و <b>%</b> يعطي الباقي: <code>20 % 3 = 2</code>. والأولوية: <b>* / %</b> قبل <b>+ −</b>، ومن اليسار لليمين.','The biggest Java trap: <b>int ÷ int = int</b> (the fraction is cut): <code>5 / 2 = 2</code> but <code>5.0 / 2 = 2.5</code>. <b>%</b> gives the remainder: <code>20 % 3 = 2</code>. Precedence: <b>* / %</b> before <b>+ −</b>, left to right.'),
  what:A(`<h4>العمليات</h4><div class="tblwrap" dir="ltr"><table><tbody><tr><td>+</td><td>34 + 1</td><td>35</td></tr><tr><td>−</td><td>34.0 − 0.1</td><td>33.9</td></tr><tr><td>*</td><td>300 * 30</td><td>9000</td></tr><tr><td>/</td><td>1.0 / 2.0</td><td>0.5</td></tr><tr><td>/ (ints)</td><td>5 / 2</td><td>2</td></tr><tr><td>%</td><td>20 % 3</td><td>2</td></tr></tbody></table></div>
  <h4>استخدامات %</h4><ul><li>زوجي/فردي: <code>n % 2 == 0</code> زوجي.</li><li>آخر رقم: <code>n % 10</code>. وحذف آخر رقم: <code>n / 10</code>.</li><li>دقائق وثواني: <code>seconds / 60</code> و <code>seconds % 60</code>.</li><li>أيام الأسبوع: <code>(today + 10) % 7</code>.</li></ul>
@@ -6817,7 +6765,7 @@ System.out.println(seconds / 60 + " minutes and " + seconds % 60 + " seconds");`
     }
 }`}},
 
-{slide:A('الشابتر 2 · الإدخال و ++ و التحويل','Chapter 2 · Input, ++ and casting'),title:A('القراءة بـ Scanner، عمليات += و ++ و --، والتحويل بين الأنواع (casting)','Reading with Scanner, += ++ --, and type casting'),lang:'java',
+{slide:A('الفصل 2 · الإدخال و ++ و التحويل','Chapter 2 · Input, ++ and casting'),title:A('القراءة بـ Scanner، عمليات += و ++ و --، والتحويل بين الأنواع (casting)','Reading with Scanner, += ++ --, and type casting'),lang:'java',
  idea:A('نقرأ من الكيبورد بـ <b>Scanner</b>: <code>Scanner input = new Scanner(System.in);</code> ثم <code>input.nextInt()</code>. و <b>x++</b> (post) يستخدم القيمة القديمة ثم يزيد، و <b>++x</b> (pre) يزيد أول. و <b>(int) 3.9</b> = 3 (يقص).','We read from the keyboard with <b>Scanner</b>: <code>Scanner input = new Scanner(System.in);</code> then <code>input.nextInt()</code>. <b>x++</b> (post) uses the old value then adds 1; <b>++x</b> (pre) adds first. <b>(int) 3.9</b> = 3 (truncates).'),
  what:A(`<h4>Scanner</h4><ol><li><code>import java.util.Scanner;</code> (أو <code>java.util.*</code>) فوق الكلاس.</li><li><code>Scanner input = new Scanner(System.in);</code></li><li>الدوال: <code>nextInt()</code> <code>nextDouble()</code> <code>next()</code> (كلمة) <code>nextLine()</code> (سطر كامل) <code>nextBoolean()</code>، ولحرف: <code>next().charAt(0)</code>.</li></ul>
  <p>انتبه: بعد <code>nextInt()</code> لو استخدمت <code>nextLine()</code> بيرجع الباقي من السطر (غالباً فاضي).</p>
@@ -6933,7 +6881,7 @@ public class Digits {
         System.out.println("Sum of digits = " + (ones + tens + hundreds));
     }
 }`,solNote:A('% 10 يعطي آخر رقم، و / 10 يحذفه.','% 10 gives the last digit; / 10 removes it.')}]};
-return {num:'2',label:A('الشابتر 2','Chapter 2'),short:A('أساسيات البرمجة','Elementary programming'),title:A('أساسيات البرمجة (Elementary Programming)','Elementary Programming'),sub:A('المتغيرات والأنواع والثوابت، العمليات والقسمة الصحيحة، Scanner و ++ والتحويل','Variables, types and constants; operators and integer division; Scanner, ++ and casting'),
+return {num:'2',label:A('الفصل 2','Chapter 2'),short:A('أساسيات البرمجة','Elementary programming'),title:A('أساسيات البرمجة (Elementary Programming)','Elementary Programming'),sub:A('المتغيرات والأنواع والثوابت، العمليات والقسمة الصحيحة، Scanner و ++ والتحويل','Variables, types and constants; operators and integer division; Scanner, ++ and casting'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>types</td><td>byte short int long · float double · char · boolean · String (reference)</td></tr><tr><td>identifier</td><td>letters digits _ $, not starting with a digit</td></tr><tr><td>int / int</td><td>5/2 = 2 · 5.0/2 = 2.5 · 20%3 = 2</td></tr><tr><td>input</td><td>Scanner in = new Scanner(System.in); nextInt nextDouble next nextLine</td></tr><tr><td>++</td><td>x++ old value · ++x new value</td></tr><tr><td>cast</td><td>(int) 3.9 = 3 · (double) 7/2 = 3.5</td></tr></tbody></table></div>`};
 })();
@@ -6941,7 +6889,7 @@ return {num:'2',label:A('الشابتر 2','Chapter 2'),short:A('أساسيات 
 /* ---------- Chapter 3: Selections ---------- */
 const C3=(()=>{
 const L=[
-{slide:A('الشابتر 3 · if و else','Chapter 3 · if and else'),title:A('boolean والمقارنات، و if / if-else / else if، والأخطاء المشهورة في الشروط','boolean and comparisons; if, if-else, else-if; classic condition mistakes'),lang:'java',
+{slide:A('الفصل 3 · if و else','Chapter 3 · if and else'),title:A('boolean والمقارنات، و if / if-else / else if، والأخطاء المشهورة في الشروط','boolean and comparisons; if, if-else, else-if; classic condition mistakes'),lang:'java',
  idea:A('الشرط يطلع <b>true</b> أو <b>false</b> باستخدام <code>&lt; &lt;= &gt; &gt;= == !=</code>. <b>if</b> ينفّذ الجملة اللي بعده لو الشرط صح، و <b>else</b> لو خطأ، و <b>else if</b> لسلسلة شروط (أول واحد صح بس ينفّذ). وبدون أقواس { } الـ if يملك <b>جملة وحدة بس</b>.','A condition is <b>true</b> or <b>false</b>, built with <code>&lt; &lt;= &gt; &gt;= == !=</code>. <b>if</b> runs the next statement when true, <b>else</b> when false, and <b>else if</b> chains conditions (only the first true branch runs). Without braces { } an if owns <b>one statement only</b>.'),
  what:A(`<h4>المقارنات</h4><div class="tblwrap" dir="ltr"><table><tbody><tr><td>&lt;</td><td>less than</td></tr><tr><td>&lt;=</td><td>less or equal</td></tr><tr><td>&gt;</td><td>greater</td></tr><tr><td>&gt;=</td><td>greater or equal</td></tr><tr><td>==</td><td>equal (comparison)</td></tr><tr><td>!=</td><td>not equal</td></tr></tbody></table></div><p>و <code>=</code> إسناد مو مقارنة.</p>
  <h4>الأشكال</h4><ul><li><code>if (cond) statement;</code></li><li><code>if (cond) {...} else {...}</code></li><li><code>if (score &gt;= 90) grade='A'; else if (score &gt;= 80) grade='B'; else ...</code></li><li>if متداخلة (nested): الـ <b>else</b> تتبع <b>أقرب if</b> ما عندها else (dangling else).</li></ul>
@@ -7027,7 +6975,7 @@ public class Sign {
     }
 }`}},
 
-{slide:A('الشابتر 3 · العمليات المنطقية و switch','Chapter 3 · Logical operators and switch'),title:A('&& و || و ! (والدارة القصيرة)، switch و break، والعامل الشرطي ? :','&&, || and ! (short-circuit), switch with break, and the conditional operator ? :'),lang:'java',
+{slide:A('الفصل 3 · العمليات المنطقية و switch','Chapter 3 · Logical operators and switch'),title:A('&& و || و ! (والدارة القصيرة)، switch و break، والعامل الشرطي ? :','&&, || and ! (short-circuit), switch with break, and the conditional operator ? :'),lang:'java',
  idea:A('<b>&&</b> (و) صح لو الاثنين صح، <b>||</b> (أو) صح لو واحد صح، <b>!</b> يعكس. والجافا <b>تقصّر</b>: لو الطرف الأول يحسم النتيجة ما تحسب الثاني. و <b>switch</b> يقفز للـ case المطابق ويكمل لتحت (fall-through) <b>لين يلقى break</b>. و <code>cond ? a : b</code> if مختصرة ترجع قيمة.','<b>&&</b> (and) is true if both are true, <b>||</b> (or) if at least one is, <b>!</b> negates. Java <b>short-circuits</b>: if the left side decides the result, the right side is not evaluated. <b>switch</b> jumps to the matching case and keeps going down (fall-through) <b>until a break</b>. <code>cond ? a : b</code> is a short if that returns a value.'),
  what:A(`<h4>جدول الحقيقة</h4><div class="tblwrap" dir="ltr"><table><thead><tr><th>p</th><th>q</th><th>p && q</th><th>p || q</th><th>!p</th></tr></thead><tbody><tr><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td></tr><tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td></tr><tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>F</td><td>F</td><td>T</td></tr></tbody></table></div>
  <p>الأولوية: <code>!</code> ثم المقارنات ثم <code>&&</code> ثم <code>||</code>. و <code>^</code> = XOR (صح لو مختلفين).</p>
@@ -7162,7 +7110,7 @@ public class Parking {
         }
     }
 }`,solNote:A('الشاحنة 4 ساعات: 2 × 10 + 2 × 20 = 60.','A truck for 4 hours: 2 × 10 + 2 × 20 = 60.')}]};
-return {num:'3',label:A('الشابتر 3','Chapter 3'),short:A('الشروط','Selections'),title:A('الشروط والاختيار (Selections)','Selections'),sub:A('boolean والمقارنات، if و else if، && و || و !، switch و break، و ? :','boolean and comparisons, if and else-if, && || !, switch and break, ? :'),
+return {num:'3',label:A('الفصل 3','Chapter 3'),short:A('الشروط','Selections'),title:A('الشروط والاختيار (Selections)','Selections'),sub:A('boolean والمقارنات، if و else if، && و || و !، switch و break، و ? :','boolean and comparisons, if and else-if, && || !, switch and break, ? :'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>compare</td><td>== != &lt; &lt;= &gt; &gt;=</td></tr><tr><td>logic</td><td>&& (both) · || (either) · ! (not) · short-circuit</td></tr><tr><td>if ;</td><td>if (c); x++;  → x++ always runs</td></tr><tr><td>switch</td><td>int/char/String · falls through until break · default</td></tr><tr><td>ternary</td><td>c ? a : b</td></tr></tbody></table></div>`};
 })();
@@ -7170,7 +7118,7 @@ return {num:'3',label:A('الشابتر 3','Chapter 3'),short:A('الشروط','
 /* ---------- Chapter 4: Mathematical functions, characters and strings ---------- */
 const C4=(()=>{
 const L=[
-{slide:A('الشابتر 4 · دوال Math','Chapter 4 · Math methods'),title:A('دوال Math: pow و sqrt و round و ceil و floor و abs و max و min و random','Math methods: pow, sqrt, round, ceil, floor, abs, max, min and random'),lang:'java',
+{slide:A('الفصل 4 · دوال Math','Chapter 4 · Math methods'),title:A('دوال Math: pow و sqrt و round و ceil و floor و abs و max و min و random','Math methods: pow, sqrt, round, ceil, floor, abs, max, min and random'),lang:'java',
  idea:A('كلاس <b>Math</b> فيه دوال جاهزة نناديها باسم الكلاس: <code>Math.sqrt(16)</code> = 4.0. انتبه لنوع الناتج: <b>pow و sqrt و ceil و floor ترجع double</b>، و <b>round ترجع long</b> (أو int للـ float). و <code>Math.random()</code> يعطي رقم من 0.0 إلى أقل من 1.0.','The <b>Math</b> class has ready methods called through the class name: <code>Math.sqrt(16)</code> = 4.0. Watch the result type: <b>pow, sqrt, ceil and floor return double</b>, and <b>round returns long</b> (int for a float). <code>Math.random()</code> gives a number from 0.0 up to (not including) 1.0.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><thead><tr><th>method</th><th>example</th><th>result</th></tr></thead><tbody>
  <tr><td>pow(a, b)</td><td>Math.pow(2, 3)</td><td>8.0</td></tr><tr><td>sqrt(x)</td><td>Math.sqrt(4)</td><td>2.0</td></tr><tr><td>ceil(x)</td><td>Math.ceil(2.1)</td><td>3.0</td></tr><tr><td>floor(x)</td><td>Math.floor(2.9)</td><td>2.0</td></tr><tr><td>round(x)</td><td>Math.round(2.5)</td><td>3</td></tr><tr><td>round(x)</td><td>Math.round(-2.5)</td><td>-2</td></tr><tr><td>rint(x)</td><td>Math.rint(2.5)</td><td>2.0 (even)</td></tr><tr><td>abs(x)</td><td>Math.abs(-3)</td><td>3</td></tr><tr><td>max / min</td><td>Math.max(2, 3.5)</td><td>3.5</td></tr><tr><td>PI</td><td>Math.PI</td><td>3.141592653589793</td></tr></tbody></table></div>
@@ -7248,7 +7196,7 @@ public class Circle {
     }
 }`}},
 
-{slide:A('الشابتر 4 · الحروف char','Chapter 4 · Characters'),title:A('النوع char، الترميز (ASCII/Unicode)، الحساب على الحروف، ودوال Character','The char type, ASCII/Unicode codes, arithmetic on characters, and Character methods'),lang:'java',
+{slide:A('الفصل 4 · الحروف char','Chapter 4 · Characters'),title:A('النوع char، الترميز (ASCII/Unicode)، الحساب على الحروف، ودوال Character','The char type, ASCII/Unicode codes, arithmetic on characters, and Character methods'),lang:'java',
  idea:A('الـ <b>char</b> حرف واحد بين علامتي <code>\'\'</code>، وكل حرف له <b>رقم</b>: <code>\'A\'</code> = 65، <code>\'a\'</code> = 97، <code>\'0\'</code> = 48. لو جمعت char مع رقم يطلع <b>int</b>، وعشان ترجعه حرف تحتاج <code>(char)</code>. وكلاس <b>Character</b> يفحص الحروف: isDigit و isLetter و isUpperCase...','A <b>char</b> is one character in <code>\'\'</code>, and every character has a <b>code</b>: <code>\'A\'</code> = 65, <code>\'a\'</code> = 97, <code>\'0\'</code> = 48. Adding a number to a char gives an <b>int</b>; cast back with <code>(char)</code>. The <b>Character</b> class tests characters: isDigit, isLetter, isUpperCase…'),
  what:A(`<h4>أرقام مهمة</h4><div class="tblwrap" dir="ltr"><table><tbody><tr><td>'0' … '9'</td><td>48 … 57</td></tr><tr><td>'A' … 'Z'</td><td>65 … 90</td></tr><tr><td>'a' … 'z'</td><td>97 … 122</td></tr><tr><td>' ' (space)</td><td>32</td></tr></tbody></table></div>
  <h4>الحساب على الحروف</h4><ul><li><code>'A' + 1</code> = 66 (int).</li><li><code>(char)('A' + 1)</code> = 'B'.</li><li><code>char c = 'A'; c++;</code> ← 'B' (++ يحافظ على النوع).</li><li>حرف الرقم ← قيمته: <code>'7' - '0'</code> = 7.</li><li>حرف صغير ← كبير: <code>(char)(ch - 32)</code> أو <code>Character.toUpperCase(ch)</code>.</li><li>مقارنة: <code>'A' + 3 &lt; 'F'</code> ← 68 &lt; 70 صح.</li></ul>
@@ -7335,7 +7283,7 @@ public class CharType {
     }
 }`}},
 
-{slide:A('الشابتر 4 · النصوص String','Chapter 4 · Strings'),title:A('النصوص: length و charAt و substring و indexOf و equals و compareTo، و printf','Strings: length, charAt, substring, indexOf, equals, compareTo, and printf'),lang:'java',
+{slide:A('الفصل 4 · النصوص String','Chapter 4 · Strings'),title:A('النصوص: length و charAt و substring و indexOf و equals و compareTo، و printf','Strings: length, charAt, substring, indexOf, equals, compareTo, and printf'),lang:'java',
  idea:A('الـ <b>String</b> سلسلة حروف أرقامها (index) تبدأ من <b>0</b> وآخرها <b>length() − 1</b>. <code>substring(a, b)</code> ياخذ من a <b>لين قبل b</b>. ونقارن النصوص بـ <b>equals</b> مو ==. و <b>printf</b> يطبع بتنسيق: <code>%d</code> صحيح، <code>%.2f</code> عشري بخانتين، <code>%s</code> نص، <code>%c</code> حرف.','A <b>String</b> is a sequence of characters indexed from <b>0</b> to <b>length() − 1</b>. <code>substring(a, b)</code> takes from a <b>up to (not including) b</b>. Compare strings with <b>equals</b>, not ==. <b>printf</b> prints formatted: <code>%d</code> integer, <code>%.2f</code> decimal with 2 places, <code>%s</code> text, <code>%c</code> char.'),
  what:A(`<h4>الدوال</h4><div class="tblwrap" dir="ltr"><table><tbody>
  <tr><td>s.length()</td><td>عدد الحروف</td></tr><tr><td>s.charAt(i)</td><td>الحرف رقم i</td></tr><tr><td>s.substring(i)</td><td>من i للآخر</td></tr><tr><td>s.substring(i, j)</td><td>من i إلى j − 1</td></tr><tr><td>s.indexOf(x)</td><td>أول مكان، أو −1</td></tr><tr><td>s.lastIndexOf(x)</td><td>آخر مكان</td></tr><tr><td>s.equals(t)</td><td>نفس النص؟</td></tr><tr><td>s.equalsIgnoreCase(t)</td><td>بدون اعتبار للكبير/الصغير</td></tr><tr><td>s.compareTo(t)</td><td>سالب / 0 / موجب (ترتيب أبجدي)</td></tr><tr><td>s.toUpperCase() / toLowerCase()</td><td>نسخة محوّلة</td></tr><tr><td>s.trim()</td><td>يشيل المسافات من الطرفين</td></tr><tr><td>s.contains(t) · startsWith · endsWith</td><td>فحص</td></tr><tr><td>s.concat(t) أو s + t</td><td>ربط</td></tr></tbody></table></div>
@@ -7455,7 +7403,7 @@ public class EncryptMsg {
         System.out.println("The encrypted message is: " + cipher);
     }
 }`,solNote:A('nextLine (مو next) عشان الرسالة فيها مسافات. والحل النموذجي استخدم while بنفس الفكرة.','nextLine (not next) because the message has spaces. The model answer used a while loop with the same idea.')}]};
-return {num:'4',label:A('الشابتر 4','Chapter 4'),short:A('Math والحروف والنصوص','Math, chars, strings'),title:A('دوال Math والحروف والنصوص (Math, Characters, Strings)','Mathematical Functions, Characters and Strings'),sub:A('دوال Math و random، char وأرقامه و Character، دوال String و printf','Math methods and random; char codes and Character; String methods and printf'),
+return {num:'4',label:A('الفصل 4','Chapter 4'),short:A('Math والحروف والنصوص','Math, chars, strings'),title:A('دوال Math والحروف والنصوص (Math, Characters, Strings)','Mathematical Functions, Characters and Strings'),sub:A('دوال Math و random، char وأرقامه و Character، دوال String و printf','Math methods and random; char codes and Character; String methods and printf'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>Math</td><td>pow sqrt ceil floor → double · round → long · random 0..&lt;1</td></tr><tr><td>chars</td><td>'0'=48 'A'=65 'a'=97 · (char)(c + 1) · c - '0'</td></tr><tr><td>Character</td><td>isDigit isLetter isLetterOrDigit isUpperCase toUpperCase</td></tr><tr><td>String</td><td>length() charAt(i) substring(i,j) indexOf lastIndexOf equals compareTo toUpperCase trim</td></tr><tr><td>printf</td><td>%d %f %.2f %s %c %n · %10s right · %-10s left</td></tr></tbody></table></div>`};
 })();
@@ -7463,7 +7411,7 @@ return {num:'4',label:A('الشابتر 4','Chapter 4'),short:A('Math والحر
 /* ---------- Chapter 5: Loops ---------- */
 const C5=(()=>{
 const L=[
-{slide:A('الشابتر 5 · while و do-while','Chapter 5 · while and do-while'),title:A('حلقة while، و do-while، والحلقات بقيمة توقف (sentinel) وسؤال "تبي تكمل؟"','while, do-while, sentinel loops and "do you want to continue?"'),lang:'java',
+{slide:A('الفصل 5 · while و do-while','Chapter 5 · while and do-while'),title:A('حلقة while، و do-while، والحلقات بقيمة توقف (sentinel) وسؤال "تبي تكمل؟"','while, do-while, sentinel loops and "do you want to continue?"'),lang:'java',
  idea:A('<b>while (cond) {...}</b> يفحص الشرط <b>قبل</b> كل دورة، فممكن ما ينفّذ ولا مرة. <b>do {...} while (cond);</b> ينفّذ <b>أول مرة دايماً</b> ثم يفحص. وكل حلقة تحتاج 3 أشياء: <b>بداية</b> للمتغير، <b>شرط</b>، و<b>تحديث</b> يقرّبه من النهاية (وإلا تصير حلقة لا نهائية).','<b>while (cond) {...}</b> checks the condition <b>before</b> each pass, so it may run zero times. <b>do {...} while (cond);</b> always runs <b>once</b>, then checks. Every loop needs three things: an <b>initial value</b>, a <b>condition</b>, and an <b>update</b> that moves toward the end (otherwise it loops forever).'),
  what:A(`<h4>الشكل</h4><pre dir="ltr" class="qcode">int i = 1;            // 1. start
 while (i <= 5) {      // 2. condition
@@ -7575,7 +7523,7 @@ public class MaxCount {
     }
 }`,solNote:A('نبدأ max بأصغر قيمة ممكنة (أو بأول رقم) عشان أي رقم يغلبه.','Start max at the smallest possible value (or at the first number) so any input beats it.')}},
 
-{slide:A('الشابتر 5 · for والحلقات المتداخلة','Chapter 5 · for and nested loops'),title:A('حلقة for، العدّ بخطوات، والحلقات المتداخلة (nested loops)','The for loop, counting in steps, and nested loops'),lang:'java',
+{slide:A('الفصل 5 · for والحلقات المتداخلة','Chapter 5 · for and nested loops'),title:A('حلقة for، العدّ بخطوات، والحلقات المتداخلة (nested loops)','The for loop, counting in steps, and nested loops'),lang:'java',
  idea:A('<b>for (start; condition; update)</b> تجمع الثلاث أشياء في سطر واحد، وتناسب لما تعرف عدد المرات. المتغير المعرّف داخل for يعيش داخلها بس. والحلقة <b>المتداخلة</b>: الداخلية تكمل كل دوراتها لكل دورة من الخارجية.','<b>for (start; condition; update)</b> puts all three parts on one line; use it when you know how many passes. A variable declared in the for exists only inside it. In a <b>nested</b> loop, the inner loop runs all its passes for every pass of the outer loop.'),
  what:A(`<h4>الشكل</h4><pre dir="ltr" class="qcode">for (int i = 0; i < 5; i++)     // 0 1 2 3 4  (5 passes)
 for (int i = 1; i <= 5; i++)    // 1 2 3 4 5
@@ -7696,7 +7644,7 @@ public class Table3 {
     }
 }`,solNote:A('هذا سؤال فاينل 2023 بعد تصحيح أخطاءه الأربعة.','This is the 2023 final question after fixing its four errors.')}},
 
-{slide:A('الشابتر 5 · break و continue','Chapter 5 · break and continue'),title:A('break و continue، وأنماط الحلقات: عدّ، جمع، أكبر قيمة، عكس الأرقام','break and continue; loop patterns: counting, summing, maximum, reversing digits'),lang:'java',
+{slide:A('الفصل 5 · break و continue','Chapter 5 · break and continue'),title:A('break و continue، وأنماط الحلقات: عدّ، جمع، أكبر قيمة، عكس الأرقام','break and continue; loop patterns: counting, summing, maximum, reversing digits'),lang:'java',
  idea:A('<b>break</b> يطلع من الحلقة كلها فوراً. <b>continue</b> يتخطى باقي الدورة الحالية ويروح للدورة اللي بعدها (في for يروح للتحديث). وكثير من أسئلة الاختبار أنماط حلقات معروفة: مجموع، عدّ، أكبر قيمة، أرقام العدد.','<b>break</b> leaves the whole loop immediately. <b>continue</b> skips the rest of the current pass and moves to the next (in a for, to the update). Many exam questions are well-known loop patterns: sum, count, maximum, digits of a number.'),
  what:A(`<h4>break و continue</h4><pre dir="ltr" class="qcode">for (int i = 5; i <= 10; i++) {
     if (i == 6) continue;   // skip 6
@@ -7835,7 +7783,7 @@ public class Meds {
         }
     }
 }`,solNote:A('الحل النموذجي استخدم while مع counter من 1 إلى 5؛ for أقصر بنفس المعنى.','The model answer used a while with a counter from 1 to 5; a for is shorter and equivalent.')}]};
-return {num:'5',label:A('الشابتر 5','Chapter 5'),short:A('الحلقات','Loops'),title:A('الحلقات (Loops)','Loops'),sub:A('while و do-while والقيمة المميزة، for والحلقات المتداخلة، break و continue وأنماط الحلقات','while, do-while and sentinels; for and nested loops; break, continue and loop patterns'),
+return {num:'5',label:A('الفصل 5','Chapter 5'),short:A('الحلقات','Loops'),title:A('الحلقات (Loops)','Loops'),sub:A('while و do-while والقيمة المميزة، for والحلقات المتداخلة، break و continue وأنماط الحلقات','while, do-while and sentinels; for and nested loops; break, continue and loop patterns'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>while</td><td>check first · may run 0 times</td></tr><tr><td>do-while</td><td>runs ≥ 1 time · ends with );</td></tr><tr><td>for</td><td>for (start; cond; update) · &lt; b: b − a passes</td></tr><tr><td>break · continue</td><td>leave loop · skip to next pass</td></tr><tr><td>patterns</td><td>sum += x · count++ · if (x &gt; max) max = x · r = r*10 + n%10</td></tr></tbody></table></div>`};
 })();
@@ -7843,7 +7791,7 @@ return {num:'5',label:A('الشابتر 5','Chapter 5'),short:A('الحلقات'
 /* ---------- Chapter 6: Methods ---------- */
 const C6=(()=>{
 const L=[
-{slide:A('الشابتر 6 · تعريف الدوال واستدعاؤها','Chapter 6 · Defining and calling methods'),title:A('تعريف الدالة: النوع الراجع، الاسم، المعاملات، و return، والفرق بين void والدالة اللي ترجع قيمة','Defining a method: return type, name, parameters and return; void vs value-returning'),lang:'java',
+{slide:A('الفصل 6 · تعريف الدوال واستدعاؤها','Chapter 6 · Defining and calling methods'),title:A('تعريف الدالة: النوع الراجع، الاسم، المعاملات، و return، والفرق بين void والدالة اللي ترجع قيمة','Defining a method: return type, name, parameters and return; void vs value-returning'),lang:'java',
  idea:A('الدالة (method) مجموعة جمل لها اسم، تكتبها مرة وتناديها كثير. رأسها: <code>public static int max(int a, int b)</code> = <b>النوع الراجع</b> + <b>الاسم</b> + <b>المعاملات</b>. الدالة <b>void</b> تنفّذ شي وما ترجع قيمة، والثانية لازم <b>return</b> بقيمة من نفس النوع. و <b>return</b> يطلع من الدالة فوراً.','A method is a named group of statements: write it once, call it many times. Its header <code>public static int max(int a, int b)</code> = <b>return type</b> + <b>name</b> + <b>parameters</b>. A <b>void</b> method does something and returns nothing; a value-returning method must <b>return</b> a value of its type. <b>return</b> leaves the method immediately.'),
  what:A(`<h4>الأجزاء</h4><pre dir="ltr" class="qcode">public static int max(int num1, int num2) {   // header
     int result;                                  // body
@@ -7966,13 +7914,13 @@ int z = max(5, 9);    // call: 5 and 9 are the arguments</pre>
     }
 }`,solNote:A('أول ما نلقى قاسم نرجع false فوراً؛ لو خلصت الحلقة بدون قاسم يكون أولي.','As soon as a divisor is found we return false; if the loop ends without one, the number is prime.')}},
 
-{slide:A('الشابتر 6 · التمرير بالقيمة والتحميل الزائد','Chapter 6 · Pass-by-value, overloading and scope'),title:A('التمرير بالقيمة (pass-by-value)، تحميل الدوال (overloading)، ونطاق المتغيرات (scope)','Pass-by-value, method overloading and variable scope'),lang:'java',
+{slide:A('الفصل 6 · التمرير بالقيمة والتحميل الزائد','Chapter 6 · Pass-by-value, overloading and scope'),title:A('التمرير بالقيمة (pass-by-value)، تحميل الدوال (overloading)، ونطاق المتغيرات (scope)','Pass-by-value, method overloading and variable scope'),lang:'java',
  idea:A('الجافا <b>تمرر نسخة</b> من القيمة: لو غيّرت المعامل داخل الدالة ما يتغير المتغير الأصلي في main. و<b>التحميل الزائد</b> = دوال بنفس الاسم وقائمة معاملات مختلفة، والجافا تختار الأنسب حسب الأنواع. والمتغير المحلي يعيش داخل الكتلة اللي انعرّف فيها بس.','Java <b>passes a copy</b> of the value: changing a parameter inside a method does not change the original variable in main. <b>Overloading</b> = methods with the same name but different parameter lists; Java picks the best match by types. A local variable lives only inside the block where it is declared.'),
  what:A(`<h4>Pass-by-value</h4><pre dir="ltr" class="qcode">public static void increase(int y) { y = y + 5; }
 int y = 25;
 increase(y);
 System.out.println(y);   // 25  (only the copy changed)</pre>
- <p>نفس الشي مع String: <code>text = text + "!"</code> داخل الدالة ما يغيّر النص في main. (المصفوفات تختلف: الدالة تقدر تغيّر <b>محتواها</b>، وبنشوفها في شابتر 7.)</p>
+ <p>نفس الشي مع String: <code>text = text + "!"</code> داخل الدالة ما يغيّر النص في main. (المصفوفات تختلف: الدالة تقدر تغيّر <b>محتواها</b>، وبنشوفها في فصل 7.)</p>
  <h4>Overloading</h4><ul><li>نفس الاسم + اختلاف في <b>عدد</b> أو <b>أنواع</b> أو <b>ترتيب</b> المعاملات.</li><li>النوع الراجع لحاله ما يكفي للتمييز.</li><li>الجافا تختار التطابق الأدق؛ و int يقدر يتحول double تلقائياً، بس double ما يتحول int.</li></ul>
  <p>مثال (ميد 2025): <code>fun(2.5, 5)</code> ← تختار <code>fun(double x, int y)</code>.</p>
  <h4>Scope</h4><ul><li>المتغير المحلي من سطر تعريفه لآخر الكتلة <code>}</code>.</li><li>متغير for يعيش داخل الحلقة بس.</li><li>ما تقدر تعرّف نفس الاسم مرتين في نفس النطاق.</li></ul>`,
@@ -8123,7 +8071,7 @@ public class PasswordValidator {
         return true;
     }
 }`,solNote:A('ملاحظة على الحل النموذجي: كتب <code>Character.isLetterOrDigit(password.length() − 1)</code> والأدق <code>password.charAt(password.length() − 1)</code>، لأن الدالة تحتاج الحرف نفسه مو رقم مكانه.','Note on the model answer: it wrote <code>Character.isLetterOrDigit(password.length() − 1)</code>; the correct form is <code>password.charAt(password.length() − 1)</code>, since the method needs the character itself, not its index.')}]};
-return {num:'6',label:A('الشابتر 6','Chapter 6'),short:A('الدوال','Methods'),title:A('الدوال (Methods)','Methods'),sub:A('تعريف الدوال ونداؤها و return، التمرير بالقيمة، التحميل الزائد، والنطاق','Defining and calling methods, return, pass-by-value, overloading and scope'),
+return {num:'6',label:A('الفصل 6','Chapter 6'),short:A('الدوال','Methods'),title:A('الدوال (Methods)','Methods'),sub:A('تعريف الدوال ونداؤها و return، التمرير بالقيمة، التحميل الزائد، والنطاق','Defining and calling methods, return, pass-by-value, overloading and scope'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>header</td><td>public static type name(params)</td></tr><tr><td>void</td><td>no value · call as a statement</td></tr><tr><td>return</td><td>exits · non-void must return on every path</td></tr><tr><td>pass-by-value</td><td>primitives and String: original unchanged</td></tr><tr><td>overloading</td><td>same name, different parameter lists</td></tr></tbody></table></div>`};
 })();
@@ -8131,7 +8079,7 @@ return {num:'6',label:A('الشابتر 6','Chapter 6'),short:A('الدوال','
 /* ---------- Chapter 7: Single-dimensional arrays ---------- */
 const C7=(()=>{
 const L=[
-{slide:A('الشابتر 7 · إنشاء المصفوفات','Chapter 7 · Creating arrays'),title:A('تعريف المصفوفة وإنشاؤها، القيم الافتراضية، length، والخروج عن الحدود','Declaring and creating arrays, default values, length, and going out of bounds'),lang:'java',
+{slide:A('الفصل 7 · إنشاء المصفوفات','Chapter 7 · Creating arrays'),title:A('تعريف المصفوفة وإنشاؤها، القيم الافتراضية، length، والخروج عن الحدود','Declaring and creating arrays, default values, length, and going out of bounds'),lang:'java',
  idea:A('<b>المصفوفة</b> مجموعة قيم من <b>نفس النوع</b> تحت اسم واحد، وحجمها <b>ثابت</b> بعد الإنشاء. الخانات أرقامها من <b>0</b> إلى <b>length − 1</b>. وعند الإنشاء بـ new كل الخانات تاخذ قيمة افتراضية: 0 للأرقام، false للـ boolean، و null للنصوص.','An <b>array</b> holds values of <b>one type</b> under one name, and its size is <b>fixed</b> once created. Indexes run from <b>0</b> to <b>length − 1</b>. When created with new, every element gets a default: 0 for numbers, false for boolean, null for Strings.'),
  what:A(`<h4>طرق الإنشاء</h4><pre dir="ltr" class="qcode">double[] nums = new double[5];        // 5 zeros (0.0)
 int[] arr = {1, 2, 3};                // initializer: size 3
@@ -8226,7 +8174,7 @@ public class Reverse {
     }
 }`}},
 
-{slide:A('الشابتر 7 · معالجة المصفوفات','Chapter 7 · Processing arrays'),title:A('معالجة المصفوفات: مجموع، متوسط، أكبر قيمة، for-each، والمصفوفات مع الدوال','Processing arrays: sum, average, maximum, for-each, and arrays with methods'),lang:'java',
+{slide:A('الفصل 7 · معالجة المصفوفات','Chapter 7 · Processing arrays'),title:A('معالجة المصفوفات: مجموع، متوسط، أكبر قيمة، for-each، والمصفوفات مع الدوال','Processing arrays: sum, average, maximum, for-each, and arrays with methods'),lang:'java',
  idea:A('أغلب أسئلة المصفوفات حلقة <b>for (int i = 0; i &lt; a.length; i++)</b> تمر على كل خانة: نجمع، نعدّ، نلقى الأكبر، نبحث. و <b>for-each</b> (<code>for (int x : a)</code>) أقصر للقراءة بس. ولما تمرر مصفوفة لدالة يمر <b>المرجع</b>، فالدالة تقدر تغيّر <b>محتواها</b>.','Most array questions are a <b>for (int i = 0; i &lt; a.length; i++)</b> loop over every element: sum, count, find the max, search. <b>for-each</b> (<code>for (int x : a)</code>) is shorter for reading only. Passing an array to a method passes the <b>reference</b>, so the method can change its <b>contents</b>.'),
  what:A(`<h4>الأنماط</h4><pre dir="ltr" class="qcode">double total = 0, max = a[0];
 for (int i = 0; i < a.length; i++) {
@@ -8363,7 +8311,7 @@ public class Shop {
     }
 }`,solNote:A('المتوسط محسوب قبل الخصم (مثل العينة: 14.25). والمجموع بعد الخصم يطبع 51.300000000000004 بسبب الكسور.','The average is computed before the discount (as in the sample, 14.25). The discounted total prints as 51.300000000000004 because of floating-point.')}},
 
-{slide:A('الشابتر 7 · كلاس Arrays والبحث','Chapter 7 · The Arrays class and searching'),title:A('كلاس Arrays: sort و fill و toString و binarySearch، والبحث الخطي','The Arrays class: sort, fill, toString, binarySearch, and linear search'),lang:'java',
+{slide:A('الفصل 7 · كلاس Arrays والبحث','Chapter 7 · The Arrays class and searching'),title:A('كلاس Arrays: sort و fill و toString و binarySearch، والبحث الخطي','The Arrays class: sort, fill, toString, binarySearch, and linear search'),lang:'java',
  idea:A('<code>import java.util.Arrays;</code> يعطيك دوال جاهزة: <b>Arrays.sort(a)</b> يرتب تصاعدي، <b>Arrays.fill(a, v)</b> يعبّي كل الخانات بقيمة، <b>Arrays.toString(a)</b> يرجع نص مثل [1, 2, 3]. والبحث <b>الخطي</b> يمر خانة خانة، و <b>الثنائي</b> (binarySearch) أسرع بس يحتاج المصفوفة <b>مرتبة</b>.','<code>import java.util.Arrays;</code> gives ready methods: <b>Arrays.sort(a)</b> sorts ascending, <b>Arrays.fill(a, v)</b> sets every element, <b>Arrays.toString(a)</b> returns text like [1, 2, 3]. <b>Linear</b> search checks one element at a time; <b>binary</b> search (binarySearch) is faster but needs a <b>sorted</b> array.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>Arrays.sort(a)</td><td>ascending order (also chars, Strings)</td></tr><tr><td>Arrays.fill(a, v)</td><td>every element = v</td></tr><tr><td>Arrays.toString(a)</td><td>"[1, 2, 3]"</td></tr><tr><td>Arrays.equals(a, b)</td><td>same contents?</td></tr><tr><td>Arrays.copyOf(a, n)</td><td>new array of length n</td></tr><tr><td>Arrays.binarySearch(a, key)</td><td>index, or negative if missing (sorted array)</td></tr></tbody></table></div>
  <h4>البحث الخطي</h4><pre dir="ltr" class="qcode">public static int linearSearch(int[] list, int key) {
@@ -8499,7 +8447,7 @@ public class TFQuiz {
             System.out.println("Excellent");
     }
 }`,solNote:A('ملاحظة: السؤال يقول "أكثر من 90%" والحل النموذجي كتب score >= 90؛ الأدق حسب نص السؤال score > 90.','Note: the question says "more than 90%" while the model answer used score >= 90; following the wording, score > 90 is more accurate.')}]};
-return {num:'7',label:A('الشابتر 7','Chapter 7'),short:A('المصفوفات','Arrays'),title:A('المصفوفات أحادية البعد (Single-Dimensional Arrays)','Single-Dimensional Arrays'),sub:A('إنشاء المصفوفات والقيم الافتراضية والحدود، المعالجة و for-each والدوال، كلاس Arrays والبحث','Creating arrays, defaults and bounds; processing, for-each and methods; the Arrays class and searching'),
+return {num:'7',label:A('الفصل 7','Chapter 7'),short:A('المصفوفات','Arrays'),title:A('المصفوفات أحادية البعد (Single-Dimensional Arrays)','Single-Dimensional Arrays'),sub:A('إنشاء المصفوفات والقيم الافتراضية والحدود، المعالجة و for-each والدوال، كلاس Arrays والبحث','Creating arrays, defaults and bounds; processing, for-each and methods; the Arrays class and searching'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>create</td><td>int[] a = new int[n]; · int[] a = {1, 2, 3};</td></tr><tr><td>defaults</td><td>0 · 0.0 · false · null</td></tr><tr><td>bounds</td><td>0 … a.length − 1 · else ArrayIndexOutOfBoundsException</td></tr><tr><td>loop</td><td>for (int i = 0; i &lt; a.length; i++) · for (int x : a)</td></tr><tr><td>Arrays</td><td>sort fill toString copyOf equals binarySearch</td></tr><tr><td>methods</td><td>reference passed: contents can change</td></tr></tbody></table></div>`};
 })();
@@ -8507,7 +8455,7 @@ return {num:'7',label:A('الشابتر 7','Chapter 7'),short:A('المصفوف�
 /* ---------- Chapter 8: Multidimensional arrays ---------- */
 const C8=(()=>{
 const L=[
-{slide:A('الشابتر 8 · المصفوفات ثنائية البعد','Chapter 8 · Two-dimensional arrays'),title:A('المصفوفة ثنائية البعد: صفوف وأعمدة، الإنشاء، الوصول [row][col]، والحلقات المتداخلة','Two-dimensional arrays: rows and columns, creation, [row][col] access and nested loops'),lang:'java',
+{slide:A('الفصل 8 · المصفوفات ثنائية البعد','Chapter 8 · Two-dimensional arrays'),title:A('المصفوفة ثنائية البعد: صفوف وأعمدة، الإنشاء، الوصول [row][col]، والحلقات المتداخلة','Two-dimensional arrays: rows and columns, creation, [row][col] access and nested loops'),lang:'java',
  idea:A('المصفوفة الثنائية = <b>جدول</b>: <code>int[][] m = new int[3][4];</code> فيه 3 صفوف و 4 أعمدة. نوصل للعنصر بـ <b>m[row][col]</b> والعدّ من 0. و <code>m.length</code> = عدد الصفوف، و <code>m[i].length</code> = عدد أعمدة الصف i. ونمر عليها بحلقتين متداخلتين: الخارجية للصفوف والداخلية للأعمدة.','A 2D array is a <b>table</b>: <code>int[][] m = new int[3][4];</code> has 3 rows and 4 columns. Access an element with <b>m[row][col]</b>, counting from 0. <code>m.length</code> = number of rows, <code>m[i].length</code> = columns in row i. Traverse with two nested loops: the outer for rows, the inner for columns.'),
  what:A(`<h4>الإنشاء</h4><pre dir="ltr" class="qcode">int[][] m = new int[3][4];            // 3 rows × 4 columns, all 0
 int[][] arr = {{2, 3, 5, -1, 4},
@@ -8670,7 +8618,7 @@ Line 10  Logic    3 rows only:                       for (int i = 0; i < 3; i++)
 Line 13  Syntax   need row and column:               sum += temps[i][j];
 Line 21  Logic    warning is for averages above 30:  if (avgTemps[i] > 30.0)
 Line 28  Runtime  the city name is a String:         "Hottest city: %s with avg %.2f C%n"`,solNote:A('السطر 10 لو تركته i &lt; 5 يصير خطأ runtime (ArrayIndexOutOfBounds) عند i = 3؛ نعتبره logic لأن الحد غلط. والسطر 28: %d مع String يطلع IllegalFormatConversionException وقت التشغيل.','Leaving line 10 as i &lt; 5 crashes at i = 3 (ArrayIndexOutOfBounds); we classify it as logic because the bound is wrong. Line 28: %d with a String throws IllegalFormatConversionException at run time.')}]};
-return {num:'8',label:A('الشابتر 8','Chapter 8'),short:A('مصفوفات 2D','2D arrays'),title:A('المصفوفات متعددة الأبعاد (Multidimensional Arrays)','Multidimensional Arrays'),sub:A('الصفوف والأعمدة، الإنشاء والوصول، الحلقات المتداخلة ومجاميع الصفوف والأعمدة','Rows and columns, creation and access, nested loops, row and column sums'),
+return {num:'8',label:A('الفصل 8','Chapter 8'),short:A('مصفوفات 2D','2D arrays'),title:A('المصفوفات متعددة الأبعاد (Multidimensional Arrays)','Multidimensional Arrays'),sub:A('الصفوف والأعمدة، الإنشاء والوصول، الحلقات المتداخلة ومجاميع الصفوف والأعمدة','Rows and columns, creation and access, nested loops, row and column sums'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>create</td><td>int[][] m = new int[rows][cols]; · {{…}, {…}}</td></tr><tr><td>access</td><td>m[row][col] (from 0)</td></tr><tr><td>sizes</td><td>m.length rows · m[r].length columns</td></tr><tr><td>traverse</td><td>for r … for c … m[r][c]</td></tr></tbody></table></div>`};
 })();
@@ -8678,7 +8626,7 @@ return {num:'8',label:A('الشابتر 8','Chapter 8'),short:A('مصفوفات 
 /* ---------- Chapter 9: Recursion (book chapter 18) ---------- */
 const C9=(()=>{
 const L=[
-{slide:A('الشابتر 9 · الاستدعاء الذاتي','Chapter 9 · Recursion'),title:A('الاستدعاء الذاتي: حالة التوقف (base case)، factorial و fibonacci، وتتبّع الاستدعاءات','Recursion: the base case, factorial and Fibonacci, and tracing the calls'),lang:'java',
+{slide:A('الفصل 9 · الاستدعاء الذاتي','Chapter 9 · Recursion'),title:A('الاستدعاء الذاتي: حالة التوقف (base case)، factorial و fibonacci، وتتبّع الاستدعاءات','Recursion: the base case, factorial and Fibonacci, and tracing the calls'),lang:'java',
  idea:A('الدالة <b>الذاتية (recursive)</b> تنادي نفسها على مشكلة <b>أصغر</b>. لازم يكون فيها <b>حالة توقف (base case)</b> ترجع جواب مباشر بدون نداء، وإلا تستمر للأبد (StackOverflowError). مثال: <code>n! = n × (n − 1)!</code> و <code>0! = 1</code>.','A <b>recursive</b> method calls itself on a <b>smaller</b> problem. It must have a <b>base case</b> that answers directly without calling, otherwise it never stops (StackOverflowError). Example: <code>n! = n × (n − 1)!</code> with <code>0! = 1</code>.'),
  what:A(`<h4>الشكل العام</h4><pre dir="ltr" class="qcode">public static int factorial(int n) {
     if (n == 0)                      // base case
@@ -8821,7 +8769,7 @@ const TEST={mc:[
 public static void main(String[] args) {
     display(5);
 }`,lang:'java',answer:'5 3 1 1 3 5',sol:'5 3 1 1 3 5\n\ndisplay(5): print 5 → display(3): print 3 → display(1): print 1 → display(-1) stops\nthen back up: print 1, print 3, print 5'}]};
-return {num:'9',label:A('الشابتر 9','Chapter 9'),short:A('الاستدعاء الذاتي','Recursion'),title:A('الاستدعاء الذاتي (Recursion)','Recursion'),sub:A('حالة التوقف، factorial و fibonacci، تتبع الاستدعاءات والطباعة قبل وبعد','The base case, factorial and Fibonacci, tracing, printing before and after'),
+return {num:'9',label:A('الفصل 9','Chapter 9'),short:A('الاستدعاء الذاتي','Recursion'),title:A('الاستدعاء الذاتي (Recursion)','Recursion'),sub:A('حالة التوقف، factorial و fibonacci، تتبع الاستدعاءات والطباعة قبل وبعد','The base case, factorial and Fibonacci, tracing, printing before and after'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>shape</td><td>if (base) return value; return … f(smaller) …;</td></tr><tr><td>factorial</td><td>0! = 1 · n! = n × (n−1)!</td></tr><tr><td>fibonacci</td><td>fib(0)=0 fib(1)=1 fib(n)=fib(n−1)+fib(n−2)</td></tr><tr><td>print before / after</td><td>descending / reversed</td></tr><tr><td>no base case</td><td>StackOverflowError</td></tr></tbody></table></div>`};
 })();
@@ -8829,7 +8777,7 @@ return {num:'9',label:A('الشابتر 9','Chapter 9'),short:A('الاستدع�
 /* ---------- Chapter 10: Files (reading and writing text files) ---------- */
 const C10=(()=>{
 const L=[
-{slide:A('الشابتر 10 · الكتابة في ملف','Chapter 10 · Writing a text file'),title:A('الملفات النصية، Formatter للكتابة، format و close، و throws Exception','Text files, writing with Formatter, format and close, and throws Exception'),lang:'java',
+{slide:A('الفصل 10 · الكتابة في ملف','Chapter 10 · Writing a text file'),title:A('الملفات النصية، Formatter للكتابة، format و close، و throws Exception','Text files, writing with Formatter, format and close, and throws Exception'),lang:'java',
  idea:A('المتغيرات تختفي لما ينتهي البرنامج، والملفات تحفظ البيانات <b>بشكل دائم</b>. نكتب في ملف نصي بـ <b>Formatter</b>: <code>new Formatter("clients.txt")</code> ينشئ الملف (أو يمسح محتواه لو موجود)، و <code>output.format(...)</code> يكتب مثل printf، و <code>output.close()</code> يقفله.','Variables vanish when the program ends; files keep data <b>permanently</b>. We write a text file with <b>Formatter</b>: <code>new Formatter("clients.txt")</code> creates the file (or empties it if it exists), <code>output.format(...)</code> writes like printf, and <code>output.close()</code> closes it.'),
  what:A(`<h4>مفاهيم</h4><ul><li><b>Text file</b>: حروف يقدر يقراها الإنسان. <b>Binary file</b>: بايتات يقراها البرنامج.</li><li>الجافا تشوف الملف <b>stream</b> (سيل) من البايتات أو الحروف.</li><li>3 streams جاهزة: <code>System.in</code> (الكيبورد)، <code>System.out</code> (الشاشة)، <code>System.err</code> (رسائل الخطأ).</li><li>الكلاسات من <code>java.util</code> (Scanner, Formatter) و <code>java.nio.file</code> (Paths).</li></ul>
  <h4>الخطوات</h4><pre dir="ltr" class="qcode">import java.util.Formatter;
@@ -8919,7 +8867,7 @@ public class SaveNumbers {
     }
 }`}},
 
-{slide:A('الشابتر 10 · القراءة من ملف','Chapter 10 · Reading a text file'),title:A('القراءة من ملف بـ Scanner(Paths.get(...))، hasNext و hasNextLine، والقراءة لين نهاية الملف','Reading with Scanner(Paths.get(...)), hasNext and hasNextLine, reading to end of file'),lang:'java',
+{slide:A('الفصل 10 · القراءة من ملف','Chapter 10 · Reading a text file'),title:A('القراءة من ملف بـ Scanner(Paths.get(...))، hasNext و hasNextLine، والقراءة لين نهاية الملف','Reading with Scanner(Paths.get(...)), hasNext and hasNextLine, reading to end of file'),lang:'java',
  idea:A('نقرأ من ملف بنفس Scanner بس نعطيه الملف: <code>new Scanner(Paths.get("clients.txt"))</code>. و <b>hasNext()</b> يرجع true لو باقي بيانات، فنقرأ بحلقة <code>while (input.hasNext())</code> لين نهاية الملف. و <b>hasNextLine()</b> يفحص لو فيه سطر ثاني.','Reading a file uses the same Scanner, given the file: <code>new Scanner(Paths.get("clients.txt"))</code>. <b>hasNext()</b> returns true while data remains, so we loop <code>while (input.hasNext())</code> until end of file. <b>hasNextLine()</b> checks for another line.'),
  what:A(`<h4>الخطوات</h4><pre dir="ltr" class="qcode">import java.nio.file.Paths;
 import java.util.Scanner;
@@ -9064,7 +9012,7 @@ Line 6   Syntax  Formatter output = new Formatter("clients.txt");
 Line 12  Logic   while (!name.equals("stop"))
 Line 13  Logic   output.format("%s%n", name);           (one name per line, as in the file)
 Line 18  Logic   output.close();                        (close the file we wrote)`,solNote:A('التصحيحات الخمسة كاملة.','All five corrections.')}]};
-return {num:'10',label:A('الشابتر 10','Chapter 10'),short:A('الملفات','Files'),title:A('الملفات: القراءة والكتابة (Files)','Files: Reading and Writing'),sub:A('الملفات النصية، Formatter للكتابة، Scanner و Paths للقراءة، hasNext','Text files, Formatter for writing, Scanner and Paths for reading, hasNext'),
+return {num:'10',label:A('الفصل 10','Chapter 10'),short:A('الملفات','Files'),title:A('الملفات: القراءة والكتابة (Files)','Files: Reading and Writing'),sub:A('الملفات النصية، Formatter للكتابة، Scanner و Paths للقراءة، hasNext','Text files, Formatter for writing, Scanner and Paths for reading, hasNext'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>write</td><td>Formatter out = new Formatter("f.txt"); out.format("%s%n", x); out.close();</td></tr><tr><td>read</td><td>Scanner in = new Scanner(Paths.get("f.txt")); while (in.hasNext()) …; in.close();</td></tr><tr><td>imports</td><td>java.util.Formatter · java.util.Scanner · java.nio.file.Paths</td></tr><tr><td>main</td><td>throws Exception</td></tr></tbody></table></div>`};
 })();
@@ -9564,7 +9512,7 @@ public class Meds {
 
 const PM=(no,seed,chs,nmc,ntf,tag,title)=>{const s=split(chs.flatMap(c=>take(c,nmc,ntf,seed,'m')));return MAKE('mid',no,tag,title,s.mc,s.tf,[])};
 const MIDSET=[M2_25,M2_25b,M1_25,M25c,M24,M23,
- PM(7,11,[C2,C3,C4,C5],3,1,A('ميد 1 · تدريب','Midterm 1 · practice'),A('نموذج تدريبي للميد الأول (الشابترات 2 إلى 5)','Midterm 1 practice model (chapters 2 to 5)')),
+ PM(7,11,[C2,C3,C4,C5],3,1,A('ميد 1 · تدريب','Midterm 1 · practice'),A('نموذج تدريبي للميد الأول (الفصول 2 إلى 5)','Midterm 1 practice model (chapters 2 to 5)')),
  PM(8,19,[C5,C6,C7,C9],3,1,A('ميد 2 · تدريب','Midterm 2 · practice'),A('نموذج تدريبي للميد الثاني (الحلقات، الدوال، المصفوفات، الاستدعاء الذاتي)','Midterm 2 practice model (loops, methods, arrays, recursion)'))];
 
 /* ===================== FINALS ===================== */
@@ -9710,7 +9658,7 @@ const F25=MAKE('fin',2,A('فاينل · 2025','Final · 2025'),A('الفاينل
         System.out.println("Number of passengers: " + count);
         System.out.printf("Total fare: %.2f SAR%n", total);
     }
-}`,A('ما عندنا شكل الناتج من الورقة (الصفحة مقصوصة)، فخلّينا التنسيق بسيط. للبيانات هذي المجموع 150.00 ريال. جرّب الكود في أي مشغّل في الشابترات.','The paper\'s sample output is cut off, so the format here is simple. For this data the total is 150.00 SAR. Try the code in any runner in the chapters.'))
+}`,A('ما عندنا شكل الناتج من الورقة (الصفحة مقصوصة)، فخلّينا التنسيق بسيط. للبيانات هذي المجموع 150.00 ريال. جرّب الكود في أي مشغّل في الفصول.','The paper\'s sample output is cut off, so the format here is simple. For this data the total is 150.00 SAR. Try the code in any runner in the chapters.'))
 ],A('فيها السؤال 3 والسؤال 4.','It has questions 3 and 4.'));
 
 const F23=MAKE('fin',3,A('فاينل · 2023','Final · 2023'),A('الفاينل · الفصل الثاني 2022/2023 (فبراير 2023)','Final · second semester 2022/2023 (February 2023)'),[
@@ -9911,7 +9859,7 @@ const LABSET=[L26,L25a,L25b,L24];
 
 return [
  {id:'mid',label:A('الميدات','Midterms'),course:'Midterm 1 · ch 1–5 · Midterm 2 · loops, methods, arrays, recursion',title:A('الميدات','Midterms'),
-  intro:A('اختبارات سابقة من الأحدث للأقدم، كل ورقة باسم الفصل والسنة. <b>الميد الأول</b> يغطي الشابتر 1 إلى 5 (أساسيات، شروط، نصوص، حلقات)، و<b>الميد الثاني</b> الحلقات والدوال والمصفوفات والاستدعاء الذاتي. أسئلة "اكتب البرنامج" تقدر تكتبها هنا وتشغّلها وتصحّحها تلقائياً على أمثلة الورقة.','Past exams, newest first, labelled by semester and year. <b>Midterm 1</b> covers chapters 1 to 5 (basics, selections, strings, loops); <b>Midterm 2</b> covers loops, methods, arrays and recursion. "Write a program" questions can be written, run and auto-checked here against the paper\'s examples.'),models:MIDSET},
+  intro:A('اختبارات سابقة من الأحدث للأقدم، كل ورقة باسم الفصل والسنة. <b>الميد الأول</b> يغطي الفصل 1 إلى 5 (أساسيات، شروط، نصوص، حلقات)، و<b>الميد الثاني</b> الحلقات والدوال والمصفوفات والاستدعاء الذاتي. أسئلة "اكتب البرنامج" تقدر تكتبها هنا وتشغّلها وتصحّحها تلقائياً على أمثلة الورقة.','Past exams, newest first, labelled by semester and year. <b>Midterm 1</b> covers chapters 1 to 5 (basics, selections, strings, loops); <b>Midterm 2</b> covers loops, methods, arrays and recursion. "Write a program" questions can be written, run and auto-checked here against the paper\'s examples.'),models:MIDSET},
  {id:'fin',label:A('الفاينل','Final'),course:'Final · whole course',title:A('الاختبار النهائي (المنهج كامل)','Final exam (whole course)'),
   intro:A('فاينلات سابقة من الأحدث، ثم نماذج تدريبية. الفاينل يجيب الكل: اختيار من متعدد، اكتب الناتج، اكتشف 5 أخطاء، واكتب برنامج (غالباً مصفوفات ودوال، وأحياناً ملفات).','Past finals, newest first, then practice models. The final covers everything: multiple choice, write the output, find 5 errors, and write a program (usually arrays and methods, sometimes files).'),models:FINSET},
  {id:'lab',label:A('العملي','Lab exams'),course:'Lab exams · write and run a program',title:A('الاختبارات العملية (Lab Exams)','Lab exams'),
