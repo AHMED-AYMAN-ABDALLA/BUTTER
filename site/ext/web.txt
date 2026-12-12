@@ -1398,6 +1398,886 @@ span.lx-flow{display:inline-flex;margin:.25rem .1rem}
 
 </script>
 <script>
+/* ===================== IT1390 · chapters 8, 9, 11 and the final review (shared by the Arabic and English pages) ===================== */
+window.__WEBNEW=function(H){
+const TF=H.TF,runJS=H.runJS,EN=!!H.en,A=(ar,en)=>EN?en:ar;
+const has=re=>r=>re.test(r.code);
+const outHas=re=>r=>re.test(r.out);
+const lines=s=>String(s).replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|h\d|div|li)>/gi,'\n').replace(/<[^>]+>/g,'').split('\n').map(x=>x.trim()).filter(Boolean);
+
+/* ======================= Chapter 8 ======================= */
+const L8=[
+{slide:A('سلايد 5 إلى 10 · 7.2 إلى 7.4','Slides 5 to 10 · 7.2 to 7.4'),title:A('الخوارزمية و pseudocode وأنواع جمل التحكم','Algorithms, pseudocode and control statements'),lang:'js',
+ idea:A('أي مشكلة تنحل بخطوات بترتيب معيّن (خوارزمية). وأي سكربت ينكتب بثلاث جمل تحكم بس: sequence و selection و repetition.','Any problem is solved by actions in a specific order (an algorithm). Every script can be written with only three control statements: sequence, selection and repetition.'),
+ what:A(`<ul><li><b>Algorithm</b>: طريقة حل المشكلة بدلالة <b>الأفعال</b> اللي تتنفذ و<b>الترتيب</b> اللي تتنفذ فيه.</li>
+  <li><b>Pseudocode</b>: لغة غير رسمية قريبة من الإنجليزي العادي تساعدك تكتب الخوارزمية، وهي <b>مو لغة برمجة</b> حقيقية.</li>
+  <li><b>Sequential execution</b>: الجمل تتنفذ بالترتيب اللي مكتوبة فيه. و<b>Transfer of control</b>: تغيير هذا الترتيب.</li>
+  <li>كل السكربتات تنكتب بثلاث جمل تحكم: <b>sequence</b> و <b>selection</b> و <b>repetition</b>.</li></ul>
+  <table class="t"><thead><tr><th>جملة الاختيار</th><th>نوعها</th><th>وش تسوي</th></tr></thead><tbody>
+  <tr><td class="m">if</td><td>single-selection</td><td>تنفذ الفعل لو الشرط true، أو تتخطاه</td></tr>
+  <tr><td class="m">if…else</td><td>double-selection</td><td>فعل لو true وفعل ثاني لو false</td></tr>
+  <tr><td class="m">switch</td><td>multiple-selection</td><td>فعل واحد من أفعال كثيرة حسب قيمة expression</td></tr></tbody></table>
+  <ul><li>جمل التكرار <b>أربع</b>: <code>while</code> و <code>do…while</code> و <code>for</code> و <code>for…in</code>.</li>
+  <li>فيه كلمات محجوزة غير الـ keywords، مثل القيم <code>null</code> و <code>true</code> و <code>false</code>، وكلمات محجوزة للمستقبل. ما تستخدمها أسماء متغيرات.</li></ul>`,
+ `<ul><li><b>Algorithm</b>: a procedure for solving a problem in terms of the <b>actions</b> to execute and the <b>order</b> in which they execute.</li>
+  <li><b>Pseudocode</b>: an informal language close to everyday English that helps you develop algorithms. It is <b>not</b> an actual programming language.</li>
+  <li><b>Sequential execution</b>: statements run in the order they are written. <b>Transfer of control</b>: changing that order.</li>
+  <li>All scripts can be written with three control statements: <b>sequence</b>, <b>selection</b> and <b>repetition</b>.</li></ul>
+  <table class="t"><thead><tr><th>Selection statement</th><th>Type</th><th>What it does</th></tr></thead><tbody>
+  <tr><td class="m">if</td><td>single-selection</td><td>performs an action if the condition is true, or skips it</td></tr>
+  <tr><td class="m">if…else</td><td>double-selection</td><td>one action if true, a different one if false</td></tr>
+  <tr><td class="m">switch</td><td>multiple-selection</td><td>one of many actions, depending on the value of an expression</td></tr></tbody></table>
+  <ul><li>There are <b>four</b> repetition statements: <code>while</code>, <code>do…while</code>, <code>for</code> and <code>for…in</code>.</li>
+  <li>Besides keywords, some words are reserved, such as the values <code>null</code>, <code>true</code> and <code>false</code>, and words reserved for future use. Don't use them as variable names.</li></ul>`),
+ code:`// Pseudocode
+//   If student's grade is greater than or equal to 60
+//      Print "Passed"
+
+// JavaScript
+if ( grade >= 60 )
+   document.writeln( "<p>Passed</p>" );`,
+ fmt:[[A('اختيار','Selection'),'if · if…else · switch'],[A('تكرار','Repetition'),'while · do…while · for · for…in'],[A('محجوزة','Reserved'),'null · true · false']],
+ demoTip:A('غيّر قيمة grade إلى 45 وشغّل، وشوف أي سطر يتنفذ.','Change grade to 45, run it, and see which line runs.'),
+ demo:{type:'js',code:'var grade = 75;\ndocument.writeln( "<p>Step 1: start</p>" );   // sequence\nif ( grade >= 60 )                          // selection\n   document.writeln( "<p>Passed</p>" );\ndocument.writeln( "<p>Step 3: end</p>" );',h:150},
+ errIntro:A('لا تخلط:','Don\'t mix up:'),errs:[[A('if = double-selection','if = double-selection'),A('if = single-selection · if…else = double · switch = multiple','if = single · if…else = double · switch = multiple')],[A('جمل التكرار ثلاث','Three repetition statements'),A('أربع: while و do…while و for و for…in','Four: while, do…while, for, for…in')],[A('pseudocode لغة برمجة','Pseudocode is a programming language'),A('لغة غير رسمية تساعدك تكتب الخوارزمية','An informal language that helps you develop algorithms')]],errOutro:'',
+ exam:A(['Algorithm = actions + order','Pseudocode غير رسمية ومو لغة برمجة','3 جمل تحكم: sequence · selection · repetition','if single · if…else double · switch multiple','4 تكرار: while · do…while · for · for…in','null و true و false محجوزة'],['Algorithm = actions + order','Pseudocode is informal, not a programming language','3 control statements: sequence · selection · repetition','if single · if…else double · switch multiple','4 repetition: while · do…while · for · for…in','null, true and false are reserved']),
+ quiz:[
+  ['A procedure for solving a problem in terms of the actions to be executed and the order in which they are executed is called ______.',['a pseudocode','an algorithm','a control statement','a script'],1,'Section 7.2.'],
+  ['Pseudocode is an actual computer programming language.',TF,1,'It is informal and close to everyday English.'],
+  ['All scripts can be written in terms of only three control statements: sequence, selection and ______.',['iteration of functions','repetition','recursion','transfer'],1,'Sequence, selection, repetition.'],
+  ['Changing the order in which statements execute is called ______.',['sequential execution','transfer of control','pseudocode','nesting'],1,'Section 7.4.'],
+  ['The if…else statement is called a ______ statement.',['single-selection','double-selection','multiple-selection','repetition'],1,'It selects between two different actions.'],
+  ['The switch statement is a multiple-selection statement.',TF,0,'It selects among many actions.'],
+  ['How many repetition statements does JavaScript provide?',['Two','Three','Four','Five'],2,'while, do…while, for and for…in.'],
+  ['Which of the following is NOT a JavaScript repetition statement?',['while','for…in','do…while','repeat…until'],3,'repeat…until is not JavaScript.'],
+  ['null, true and false are reserved words and cannot be used as identifiers.',TF,0,'They are reserved values.'],
+  ['The if statement is called a single-selection statement because it selects or ignores a single action or group of actions.',TF,0,'Section 7.4.']],
+ task:{kind:'js',prompt:A('اكتب جملة if تكتب <p>Passed</p> لو المتغير grade أكبر من أو يساوي 60. (المتغير grade = 80 جاهز)','Write an if statement that writes <p>Passed</p> when grade is greater than or equal to 60. (grade = 80 is ready)'),pre:'var grade = 80;',
+  rules:[[has(/if\s*\(/),A('استخدمت if ( )','Used if ( )')],[outHas(/<p>\s*Passed\s*<\/p>/),A('الناتج Passed لما grade = 80','Output Passed when grade = 80')],[r=>!/Passed/.test(runJS(r.code,[],'var grade = 50;').out),A('ما يكتب شي لما grade = 50','Writes nothing when grade = 50')]],
+  sol:'if ( grade >= 60 )\n   document.writeln( "<p>Passed</p>" );'}},
+
+{slide:A('سلايد 11 إلى 15 · 7.5 و 7.6','Slides 11 to 15 · 7.5 and 7.6'),title:A('if و if…else والمعامل ?: و nested و logic errors','if, if…else, the ?: operator, nesting and logic errors'),lang:'js',
+ idea:A('if…else يختار بين فعلين. و ?: نفس الفكرة بس في expression وحدة، وهو المعامل الوحيد اللي ياخذ ثلاث operands.','if…else chooses between two actions. ?: does the same inside one expression, and it is the only operator with three operands.'),
+ what:A(`<ul><li>المفسّر <b>يتجاهل الـ white space</b> (المسافات والـ tabs والأسطر)، والمسافات للقراءة بس. التزم بنفس الـ indentation في كل السكربت.</li>
+  <li>الشرط أي expression ترجع <b>boolean</b> (true أو false).</li>
+  <li><b>if…else</b>: فعل لو الشرط true وفعل ثاني لو false.</li>
+  <li><b>?: (conditional operator)</b>: المعامل الـ <b>ternary</b> الوحيد في JavaScript، ياخذ <b>3 operands</b>: الأول شرط boolean، الثاني القيمة لو true، الثالث القيمة لو false.</li>
+  <li><b>Nested if…else</b>: if…else داخل if…else عشان تختبر حالات كثيرة.</li>
+  <li>المفسّر يربط <b>else بأقرب if قبله</b>، إلا لو الأقواس { } قالت غير كذا.</li>
+  <li>if يتوقع جملة <b>وحدة</b> في جسمه. أكثر من جملة؟ حطها بين { }، واللي بين القوسين اسمه <b>block</b>.</li>
+  <li><b>Logic error</b> يبان وقت التنفيذ: <b>fatal</b> يوقف السكربت قبل وقته، و<b>nonfatal</b> يخليه يكمل بس يطلع نتائج غلط.</li></ul>`,
+ `<ul><li>The interpreter <b>ignores white space</b> (blanks, tabs, newlines); indentation is for readability. Apply one convention throughout the script.</li>
+  <li>A condition is any expression that evaluates to a <b>boolean</b> (true or false).</li>
+  <li><b>if…else</b>: one action when the condition is true, a different one when it is false.</li>
+  <li><b>?: (conditional operator)</b>: JavaScript's only <b>ternary</b> operator. It takes <b>3 operands</b>: a boolean expression, the value if true, and the value if false.</li>
+  <li><b>Nested if…else</b>: if…else inside if…else to test multiple cases.</li>
+  <li>The interpreter associates an <b>else with the previous if</b>, unless braces { } say otherwise.</li>
+  <li>if expects only <b>one</b> statement in its body. For several, enclose them in { }; that set is a <b>block</b>.</li>
+  <li>A <b>logic error</b> shows at execution time: a <b>fatal</b> one terminates the script early; a <b>nonfatal</b> one lets it continue with wrong results.</li></ul>`),
+ code:`if ( grade >= 60 )
+   document.writeln( "<p>Passed</p>" );
+else
+   document.writeln( "<p>Failed</p>" );
+
+// the same with ?:
+document.writeln( grade >= 60 ? "Passed" : "Failed" );
+
+// nested if…else
+if ( grade >= 90 )      document.writeln( "A" );
+else if ( grade >= 80 ) document.writeln( "B" );
+else if ( grade >= 70 ) document.writeln( "C" );
+else                    document.writeln( "F" );`,
+ fmt:[['?:','condition ? valueIfTrue : valueIfFalse'],['block','{ statement1; statement2; }']],
+ demoTip:A('جرّب درجات مختلفة في نافذة prompt.','Try different grades in the prompt window.'),
+ demo:{type:'js',inputs:['85'],code:'var grade = parseInt( window.prompt( "Enter a grade" ) );\ndocument.writeln( "<p>" + ( grade >= 60 ? "Passed" : "Failed" ) + "</p>" );\nif ( grade >= 90 )      document.writeln( "<p>A</p>" );\nelse if ( grade >= 80 ) document.writeln( "<p>B</p>" );\nelse if ( grade >= 70 ) document.writeln( "<p>C</p>" );\nelse                    document.writeln( "<p>F</p>" );',h:160},
+ errIntro:A('أخطاء شائعة:','Common mistakes:'),errs:[[A('if ( x > 5 ) a(); b();','if ( x > 5 ) a(); b();'),A('b() تتنفذ دايم. حطهم في { } لو تبيهم مع الشرط','b() always runs. Put both in { } to make them conditional')],[A('else مرتبطة بأول if','else belongs to the first if'),A('else ترتبط بأقرب if قبلها','else goes with the nearest previous if')],[A('?: ياخذ operandين','?: takes two operands'),A('ياخذ ثلاث (ternary)','It takes three (ternary)')]],errOutro:'',
+ exam:A(['?: الوحيد ternary · 3 operands','else مع أقرب if','block = جمل بين { }','fatal يوقف السكربت · nonfatal نتائج غلط','White space يتجاهله المفسّر'],['?: is the only ternary operator · 3 operands','else goes with the nearest if','block = statements inside { }','fatal stops the script · nonfatal gives wrong results','The interpreter ignores white space']),
+ quiz:[
+  ['JavaScript\'s only ternary operator is ______.',['&&','?:','++','=='],1,'It takes three operands.'],
+  ['In the conditional expression a ? b : c, which operand is the value if a is false?',['a','b','c','none'],2,'The third operand.'],
+  ['The JavaScript interpreter always associates an else with the ______ if, unless told otherwise by braces.',['first','previous','last in the script','outer'],1,'The nearest previous if.'],
+  ['A set of statements contained within a pair of braces is called a ______.',['block','loop','function','case'],0,'Section 7.6.'],
+  ['A fatal logic error allows a script to continue executing but produces incorrect results.',TF,1,'That is a nonfatal logic error.'],
+  ['A nonfatal logic error allows a script to continue executing, but the script produces incorrect results.',TF,0,'Section 7.6.'],
+  ['The JavaScript interpreter ignores white-space characters such as blanks, tabs and newlines used for indentation.',TF,0,'Section 7.5.'],
+  ['A decision can be made on any expression that evaluates to a value of JavaScript\'s ______ type.',['string','number','boolean','object'],2,'true or false.'],
+  ['What does this write?\nvar x = 7;\ndocument.write( x > 5 ? "big" : "small" );',['big','small','true','7'],0,'7 > 5 is true, so the second operand.'],
+  ['The if selection statement expects only one statement in its body; to include several, enclose them in braces.',TF,0,'Section 7.6.']],
+ task:{kind:'js',inputs:['72'],prompt:A('اقرأ درجة بـ prompt، وبجملة وحدة فيها ?: اكتب <p>Passed</p> لو الدرجة 60 أو أكثر، و <p>Failed</p> لو أقل.','Read a grade with prompt and, in one statement using ?:, write <p>Passed</p> if it is 60 or more and <p>Failed</p> otherwise.'),
+  rules:[[has(/\?[^:]*:/),A('استخدمت ?:','Used ?:')],[outHas(/<p>\s*Passed\s*<\/p>/),A('72: Passed','72: Passed')],[r=>/<p>\s*Failed\s*<\/p>/.test(runJS(r.code,['40']).out),A('40: Failed','40: Failed')]],
+  sol:'var grade = parseInt( window.prompt( "Enter the grade" ) );\ndocument.writeln( grade >= 60 ? "<p>Passed</p>" : "<p>Failed</p>" );'}},
+
+{slide:A('سلايد 16 إلى 21 · 7.7 و 7.8','Slides 16 to 21 · 7.7 and 7.8'),title:A('while و counter-controlled repetition','while and counter-controlled repetition'),lang:'js',
+ idea:A('while يكرر الفعل ما دام الشرط true. ولو عدد المرات معروف قبل ما تبدأ (مثل 10 درجات) نستخدم عدّاد، وهذا اسمه definite repetition.','while repeats an action while a condition stays true. When the number of repetitions is known in advance (like 10 grades), a counter controls it: definite repetition.'),
+ what:A(`<ul><li><b>while</b>: يكرر الفعل ما دام الشرط true. جسم الحلقة جملة وحدة أو block، وفي الأخير الشرط يصير false والتكرار يوقف.</li>
+  <li><b>Counter-controlled repetition</b> اسمها <b>definite repetition</b> لأن عدد المرات <b>معروف قبل</b> ما تبدأ الحلقة.</li>
+  <li><b>Total</b>: متغير يجمع مجموع قيم. لازم تبدأه بـ <b>صفر</b> قبل الاستخدام.</li>
+  <li><b>Counter</b>: متغير يعد، عادة داخل جملة تكرار.</li>
+  <li>مثال الكتاب (Fig. 7.7): يقرأ 10 درجات بـ prompt، يجمعها في total، ويقسم على 10 ويطلع المعدل.</li></ul>`,
+ `<ul><li><b>while</b>: repeats an action while a condition remains true. The body is one statement or a block; eventually the condition becomes false and repetition stops.</li>
+  <li><b>Counter-controlled repetition</b> is called <b>definite repetition</b> because the number of repetitions is <b>known before</b> the loop starts.</li>
+  <li><b>Total</b>: a variable that accumulates a sum. Initialize it to <b>zero</b> before use.</li>
+  <li><b>Counter</b>: a variable that counts, typically in a repetition statement.</li>
+  <li>Book example (Fig. 7.7): reads 10 grades with prompt, sums them in total, divides by 10 and prints the average.</li></ul>`),
+ code:`var total = 0;          // initialize total
+var gradeCounter = 1;   // initialize the counter
+var grade, average;
+
+while ( gradeCounter <= 10 )   // loop 10 times
+{
+   grade = parseInt( window.prompt( "Enter integer grade:", "0" ) );
+   total = total + grade;
+   gradeCounter = gradeCounter + 1;
+}
+average = total / 10;
+document.writeln( "<h1>Class average is " + average + "</h1>" );`,
+ fmt:[['while','while ( condition ) { ... }'],['total','var total = 0;'],['counter','var counter = 1;']],
+ demoTip:A('النوافذ بتاخذ 10 درجات من القائمة. غيّرها وشغّل.','The prompts take the 10 grades from the list. Change them and run.'),
+ demo:{type:'js',inputs:['90','80','70','60','100','85','75','95','65','80'],code:'var total = 0, gradeCounter = 1, grade;\nwhile ( gradeCounter <= 10 ) {\n   grade = parseInt( window.prompt( "Enter integer grade:", "0" ) );\n   total = total + grade;\n   gradeCounter = gradeCounter + 1;\n}\ndocument.writeln( "<h1>Class average is " + total / 10 + "</h1>" );',h:300},
+ errIntro:A('أخطاء شائعة:','Common mistakes:'),errs:[['var total;',A('بدون صفر total يصير NaN. ابدأه = 0','Without 0, total becomes NaN. Initialize it to 0')],[A('نسيت تزيد العداد','Forgot to increment the counter'),A('الحلقة ما توقف (infinite loop)','The loop never ends (infinite loop)')]],errOutro:'',
+ exam:A(['while يكرر ما دام الشرط true','counter-controlled = definite (العدد معروف)','total يبدأ بصفر','counter يعد مرات التكرار'],['while repeats while the condition is true','counter-controlled = definite (count known)','Initialize total to zero','A counter counts repetitions']),
+ quiz:[
+  ['Counter-controlled repetition is often called ______ repetition.',['indefinite','definite','sentinel','nested'],1,'The number of repetitions is known before the loop begins.'],
+  ['In counter-controlled repetition, the number of repetitions is known before the loop begins executing.',TF,0,'Section 7.8.'],
+  ['A ______ is a variable in which a script accumulates the sum of a series of values.',['counter','total','sentinel','flag'],1,'Section 7.8.'],
+  ['Variables that store totals should normally be initialized to ______ before they are used.',['one','zero','null','the first value'],1,'Otherwise the sum is wrong (NaN).'],
+  ['The while statement allows you to specify that an action is to be repeated while some condition remains ______.',['false','true','undefined','constant'],1,'Section 7.7.'],
+  ['How many times does this loop write?\nvar c = 1;\nwhile ( c <= 5 ) { document.write( c ); c = c + 1; }',['4','5','6','infinite'],1,'c = 1, 2, 3, 4, 5.'],
+  ['What is written?\nvar c = 1, t = 0;\nwhile ( c <= 4 ) { t = t + c; c = c + 1; }\ndocument.write( t );',['4','6','10','15'],2,'1 + 2 + 3 + 4 = 10.'],
+  ['A counter is a variable a script uses to count, typically in a repetition statement.',TF,0,'Section 7.8.'],
+  ['If the body of a while loop never makes the condition false, the result is ______.',['a syntax error','an infinite loop','a skipped loop','a sentinel'],1,'The loop never terminates.'],
+  ['The body of a while loop may be a single statement or a block.',TF,0,'Section 7.7.']],
+ task:{kind:'js',prompt:A('بحلقة while والمتغير counter، اكتب الأرقام من 1 إلى 5، كل رقم في <p>.','Using a while loop and a variable named counter, write the numbers 1 to 5, each inside a <p>.'),
+  rules:[[has(/while\s*\(/),A('استخدمت while','Used while')],[has(/counter/),A('فيه متغير counter','Has a counter variable')],[r=>lines(r.out).join(',')==='1,2,3,4,5',A('الناتج 1 2 3 4 5','Output 1 2 3 4 5')]],
+  sol:'var counter = 1;\nwhile ( counter <= 5 ) {\n   document.writeln( "<p>" + counter + "</p>" );\n   counter = counter + 1;\n}'}},
+
+{slide:A('سلايد 22 إلى 26 · 7.9','Slides 22 to 26 · 7.9'),title:A('sentinel-controlled repetition','Sentinel-controlled repetition'),lang:'js',
+ idea:A('لو ما تعرف كم قيمة بيدخل المستخدم، تخليه يدخل قيمة خاصة (sentinel) مثل -1 عشان يقول «خلصت».','When you don\'t know how many values the user will enter, a special value (the sentinel), such as -1, says "end of data".'),
+ what:A(`<ul><li><b>Sentinel value</b> (ويسمى signal أو dummy أو flag value): قيمة خاصة <b>تدل على نهاية إدخال البيانات</b>.</li>
+  <li>اسمها <b>indefinite repetition</b> لأن عدد المرات <b>مو معروف</b> قبل ما تبدأ.</li>
+  <li>اختر sentinel <b>ما تتلخبط مع قيمة صحيحة</b>: الدرجات من 0 إلى 100، فـ -1 مناسبة.</li>
+  <li>جمل التحكم تنرص ورا بعض (<b>stacked</b>) بالتسلسل.</li>
+  <li>انتبه: لازم تتأكد إن العداد مو صفر قبل القسمة على عدد الدرجات.</li></ul>`,
+ `<ul><li><b>Sentinel value</b> (also signal, dummy or flag value): a special value that <b>indicates the end of data entry</b>.</li>
+  <li>It is <b>indefinite repetition</b> because the number of repetitions is <b>not known</b> in advance.</li>
+  <li>Choose a sentinel that <b>cannot be confused with an acceptable input</b>: grades are 0 to 100, so -1 works.</li>
+  <li>Control statements may be <b>stacked</b> on top of one another in sequence.</li>
+  <li>Make sure the counter is not zero before dividing by it.</li></ul>`),
+ code:`var total = 0, gradeCounter = 0, grade;
+grade = parseInt( window.prompt( "Enter Integer Grade, -1 to Quit:", "0" ) );
+
+while ( grade != -1 )          // -1 is the sentinel
+{
+   total = total + grade;
+   gradeCounter = gradeCounter + 1;
+   grade = parseInt( window.prompt( "Enter Integer Grade, -1 to Quit:", "0" ) );
+}
+if ( gradeCounter != 0 )
+   document.writeln( "<h1>Class average is " + total / gradeCounter + "</h1>" );
+else
+   document.writeln( "<p>No grades were entered</p>" );`,
+ fmt:[['sentinel','while ( grade != -1 )'],[A('القسمة','Divide'),'if ( gradeCounter != 0 )']],
+ demoTip:A('أدخل كم درجة تبي، وآخر قيمة -1.','Enter any number of grades, then -1.'),
+ demo:{type:'js',inputs:['70','80','90','-1'],code:'var total = 0, gradeCounter = 0, grade;\ngrade = parseInt( window.prompt( "Enter Integer Grade, -1 to Quit:", "0" ) );\nwhile ( grade != -1 ) {\n   total = total + grade;\n   gradeCounter = gradeCounter + 1;\n   grade = parseInt( window.prompt( "Enter Integer Grade, -1 to Quit:", "0" ) );\n}\nif ( gradeCounter != 0 )\n   document.writeln( "<h1>Class average is " + total / gradeCounter + "</h1>" );\nelse\n   document.writeln( "<p>No grades were entered</p>" );',h:220},
+ errIntro:A('أخطاء شائعة:','Common mistakes:'),errs:[[A('sentinel = 50','sentinel = 50'),A('50 درجة صحيحة، بتتلخبط. استخدم -1','50 is a valid grade. Use -1')],[A('تجمع الـ sentinel مع total','Adding the sentinel to total'),A('اقرأ القيمة الجاية في آخر الحلقة عشان -1 ما تنجمع','Read the next value at the end of the loop so -1 is never added')],[A('total / gradeCounter بدون فحص','total / gradeCounter without a check'),A('لو ما دخل شي = قسمة على صفر','If nothing was entered you divide by zero')]],errOutro:'',
+ exam:A(['sentinel = signal = dummy = flag','sentinel يدل على نهاية الإدخال','sentinel-controlled = indefinite','اختر sentinel ما يشبه قيمة صحيحة (-1)'],['sentinel = signal = dummy = flag','The sentinel indicates the end of data entry','sentinel-controlled = indefinite','Choose a sentinel unlike any valid input (-1)']),
+ quiz:[
+  ['Sentinel value in sentinel-controlled repetition indicates the end of data entry',TF,0,'Section 7.9.','f23'],
+  ['Sentinel-controlled repetition is often called ______ repetition.',['definite','indefinite','counter','nested'],1,'The number of repetitions is not known in advance.'],
+  ['A sentinel value is also called a ______ value.',['signal','total','counter','control'],0,'Signal, dummy or flag value.'],
+  ['Which is the best sentinel for a loop that reads exam grades from 0 to 100?',['0','50','100','-1'],3,'It cannot be confused with a valid grade.'],
+  ['In sentinel-controlled repetition, the number of repetitions is known before the loop begins.',TF,1,'That is counter-controlled repetition.'],
+  ['Control statements may be stacked on top of one another in sequence.',TF,0,'Section 7.9.'],
+  ['A sentinel value is also called a dummy value or a flag value.',TF,0,'Section 7.9.'],
+  ['What is written for the inputs 4, 6, -1?\nvar t = 0, n = 0, g = parseInt( prompt() );\nwhile ( g != -1 ) { t += g; n++; g = parseInt( prompt() ); }\ndocument.write( t / n );',['3','5','10','-1'],1,'(4 + 6) / 2 = 5. The -1 is not added.'],
+  ['Choose a sentinel value that ______ an acceptable input value.',['equals','cannot be confused with','is greater than','is the average of'],1,'Section 7.9.'],
+  ['Why check gradeCounter != 0 before computing the average?',['To avoid dividing by zero','To stop the loop','To add the sentinel','To convert to a string'],0,'If no grades were entered the counter is 0.']],
+ task:{kind:'js',inputs:['10','20','30','-1'],prompt:A('اقرأ أرقام بـ prompt لين يدخل المستخدم -1، واكتب مجموعها: <p>Sum is X</p>. (الصفحة بتجرب 10 و 20 و 30 ثم -1)','Read numbers with prompt until the user enters -1, then write their sum: <p>Sum is X</p>. (The page tests 10, 20, 30, then -1)'),
+  rules:[[has(/-1/),A('فيه sentinel = -1','Uses -1 as the sentinel')],[outHas(/Sum is 60/),A('10 + 20 + 30 = Sum is 60','10 + 20 + 30 = Sum is 60')],[r=>/Sum is 0/.test(runJS(r.code,['-1']).out),A('لو أول قيمة -1: Sum is 0','If the first value is -1: Sum is 0')]],
+  sol:'var sum = 0;\nvar n = parseInt( window.prompt( "Enter a number, -1 to quit" ) );\nwhile ( n != -1 ) {\n   sum = sum + n;\n   n = parseInt( window.prompt( "Enter a number, -1 to quit" ) );\n}\ndocument.writeln( "<p>Sum is " + sum + "</p>" );'}},
+
+{slide:A('سلايد 27 إلى 31 · 7.10','Slides 27 to 31 · 7.10'),title:A('nested control statements: تحليل نتائج الاختبار','Nested control statements: analyzing exam results'),lang:'js',
+ idea:A('جمل التحكم تتداخل داخل بعض: مثال الكتاب يقرأ 10 نتائج (1 = نجح، 2 = رسب) داخل while، ويستخدم if…else داخلها يعد الناجحين والراسبين.','Control statements can be nested. The book reads 10 results (1 = pass, 2 = fail) in a while loop and uses an if…else inside it to count passes and failures.'),
+ what:A(`<ul><li><b>Nested</b>: جملة تحكم داخل جملة تحكم ثانية (if…else داخل while).</li>
+  <li>مثال الكتاب (Fig. 7.11): 10 طلاب، كل نتيجة 1 أو 2. يعد passes و failures، ولو <b>الناجحين أكثر من 8</b> يكتب <b>Bonus to instructor!</b>.</li>
+  <li>الفرق عن stacked: stacked = جمل ورا بعض، nested = جملة داخل جملة.</li></ul>`,
+ `<ul><li><b>Nested</b>: a control statement inside another (an if…else inside a while).</li>
+  <li>Book example (Fig. 7.11): 10 students, each result 1 or 2. It counts passes and failures, and if <b>more than 8 passed</b> it writes <b>Bonus to instructor!</b>.</li>
+  <li>Stacked = one after another; nested = one inside another.</li></ul>`),
+ code:`var passes = 0, failures = 0, student = 1, result;
+while ( student <= 10 )
+{
+   result = parseInt( window.prompt( "Enter result (1=pass,2=fail)", "0" ) );
+   if ( result == 1 )          // if…else nested in while
+      passes = passes + 1;
+   else
+      failures = failures + 1;
+   student = student + 1;
+}
+document.writeln( "<p>Passed: " + passes + "<br>Failed: " + failures + "</p>" );
+if ( passes > 8 )
+   document.writeln( "<p>Bonus to instructor!</p>" );`,
+ fmt:[['nested','while { if…else }'],['stacked','while { } if { }']],
+ demoTip:A('عدّل النتائج في القائمة: كم لازم يكون 1 عشان يطلع Bonus؟','Edit the results: how many 1s give the Bonus?'),
+ demo:{type:'js',inputs:['1','1','1','1','2','1','1','1','1','1'],code:'var passes = 0, failures = 0, student = 1, result;\nwhile ( student <= 10 ) {\n   result = parseInt( window.prompt( "Enter result (1=pass,2=fail)", "0" ) );\n   if ( result == 1 ) passes = passes + 1;\n   else failures = failures + 1;\n   student = student + 1;\n}\ndocument.writeln( "<p>Passed: " + passes + "<br>Failed: " + failures + "</p>" );\nif ( passes > 8 )\n   document.writeln( "<p>Bonus to instructor!</p>" );',h:320},
+ errIntro:A('لا تخلط:','Don\'t mix up:'),errs:[['stacked',A('جمل تحكم ورا بعض','one after another')],['nested',A('جملة تحكم داخل جملة','one inside another')]],errOutro:'',
+ exam:A(['nested = جملة تحكم داخل جملة','if…else داخل while يعد الناجحين والراسبين','passes > 8 → Bonus to instructor!'],['nested = a control statement inside another','An if…else inside a while counts passes and failures','passes > 8 → Bonus to instructor!']),
+ quiz:[
+  ['Control structures may be nested inside of one another.',TF,0,'Section 7.10.'],
+  ['Placing an if…else statement inside a while statement is an example of ______ control statements.',['stacked','nested','sentinel','sequential'],1,'One inside the other.'],
+  ['In the exam-results example, which message is written when more than eight students pass?',['Raise tuition','Bonus to instructor!','Class average','Passed'],1,'Fig. 7.11.'],
+  ['In the exam-results example, a result of 2 means the student ______.',['passed','failed','was absent','is the sentinel'],1,'1 = pass, 2 = fail.'],
+  ['What is written?\nvar p = 0, k = 1;\nwhile ( k <= 6 ) { if ( k % 2 == 0 ) p = p + 1; k = k + 1; }\ndocument.write( p );',['2','3','4','6'],1,'Even numbers 2, 4, 6.'],
+  ['Stacked control statements are placed one after another in sequence.',TF,0,'Section 7.9.'],
+  ['In the exam-results example, the loop runs exactly ______ times.',['8','9','10','until -1'],2,'student goes from 1 to 10.'],
+  ['Which statement is nested in this code?\nwhile ( k < 5 ) { if ( k == 2 ) x++; k++; }',['while in if','if in while','neither','both are stacked'],1,'The if is inside the while body.'],
+  ['What is written?\nvar a = 0, b = 0, i = 1;\nwhile ( i <= 4 ) { if ( i > 2 ) a++; else b++; i++; }\ndocument.write( a + "," + b );',['2,2','1,3','3,1','4,0'],0,'i = 3, 4 go to a; i = 1, 2 go to b.'],
+  ['A nested if…else can be used inside a loop to count two different kinds of values.',TF,0,'Passes and failures.']],
+ task:{kind:'js',inputs:['1','2','1','1','2'],prompt:A('اقرأ 5 نتائج (1 نجح، 2 رسب) بحلقة while، وعد الناجحين بـ if…else داخل الحلقة، واكتب: <p>Passed: X</p> و <p>Failed: Y</p>. (الصفحة بتجرب 1 2 1 1 2)','Read 5 results (1 pass, 2 fail) in a while loop, count with an if…else inside it, and write <p>Passed: X</p> and <p>Failed: Y</p>. (The page tests 1 2 1 1 2)'),
+  rules:[[has(/while\s*\(/),A('فيه while','Has while')],[has(/else/),A('فيه if…else داخل الحلقة','Has an if…else inside the loop')],[outHas(/Passed:\s*3/),'Passed: 3'],[outHas(/Failed:\s*2/),'Failed: 2']],
+  sol:'var passes = 0, failures = 0, n = 1, r;\nwhile ( n <= 5 ) {\n   r = parseInt( window.prompt( "1=pass, 2=fail" ) );\n   if ( r == 1 ) passes = passes + 1;\n   else failures = failures + 1;\n   n = n + 1;\n}\ndocument.writeln( "<p>Passed: " + passes + "</p>" );\ndocument.writeln( "<p>Failed: " + failures + "</p>" );'}},
+
+{slide:A('سلايد 32 إلى 38 · 7.11 و 7.12','Slides 32 to 38 · 7.11 and 7.12'),title:A('assignment operators و ++ و --','Assignment operators, ++ and --'),lang:'js',
+ idea:A('+= و -= و *= و /= و %= اختصار لعملية مع إسناد. و ++ يزيد 1، و -- ينقص 1، والفرق بين قبل وبعد المتغير يبان داخل expression أكبر.','+=, -=, *=, /= and %= shorten an operation plus assignment. ++ adds 1 and -- subtracts 1; prefix vs postfix only matters inside a larger expression.'),
+ what:A(`<table class="t"><thead><tr><th>المعامل</th><th>مثال</th><th>يساوي</th></tr></thead><tbody>
+  <tr><td class="m">+=</td><td class="m">c += 7</td><td class="m">c = c + 7</td></tr>
+  <tr><td class="m">-=</td><td class="m">d -= 4</td><td class="m">d = d - 4</td></tr>
+  <tr><td class="m">*=</td><td class="m">e *= 5</td><td class="m">e = e * 5</td></tr>
+  <tr><td class="m">/=</td><td class="m">f /= 3</td><td class="m">f = f / 3</td></tr>
+  <tr><td class="m">%=</td><td class="m">g %= 9</td><td class="m">g = g % 9</td></tr></tbody></table>
+  <table class="t"><thead><tr><th>الشكل</th><th>اسمه</th><th>وش يسوي</th></tr></thead><tbody>
+  <tr><td class="m">++a</td><td>preincrement</td><td>يزيد a بـ 1 <b>أول</b>، بعدين يستخدم القيمة الجديدة</td></tr>
+  <tr><td class="m">a++</td><td>postincrement</td><td>يستخدم القيمة الحالية <b>أول</b>، بعدين يزيد 1</td></tr>
+  <tr><td class="m">--b</td><td>predecrement</td><td>ينقص 1 أول، بعدين يستخدم</td></tr>
+  <tr><td class="m">b--</td><td>postdecrement</td><td>يستخدم أول، بعدين ينقص 1</td></tr></tbody></table>
+  <ul><li>لو الجملة لحالها (<code>++c;</code> أو <code>c++;</code>) الشكلين <b>نفس التأثير</b>. الفرق يبان بس داخل expression أكبر.</li></ul>`,
+ `<table class="t"><thead><tr><th>Operator</th><th>Example</th><th>Same as</th></tr></thead><tbody>
+  <tr><td class="m">+=</td><td class="m">c += 7</td><td class="m">c = c + 7</td></tr>
+  <tr><td class="m">-=</td><td class="m">d -= 4</td><td class="m">d = d - 4</td></tr>
+  <tr><td class="m">*=</td><td class="m">e *= 5</td><td class="m">e = e * 5</td></tr>
+  <tr><td class="m">/=</td><td class="m">f /= 3</td><td class="m">f = f / 3</td></tr>
+  <tr><td class="m">%=</td><td class="m">g %= 9</td><td class="m">g = g % 9</td></tr></tbody></table>
+  <table class="t"><thead><tr><th>Form</th><th>Name</th><th>What it does</th></tr></thead><tbody>
+  <tr><td class="m">++a</td><td>preincrement</td><td>adds 1 <b>first</b>, then uses the new value</td></tr>
+  <tr><td class="m">a++</td><td>postincrement</td><td>uses the current value <b>first</b>, then adds 1</td></tr>
+  <tr><td class="m">--b</td><td>predecrement</td><td>subtracts 1 first, then uses it</td></tr>
+  <tr><td class="m">b--</td><td>postdecrement</td><td>uses it first, then subtracts 1</td></tr></tbody></table>
+  <ul><li>In a statement by itself (<code>++c;</code> or <code>c++;</code>) both forms have <b>the same effect</b>. The difference only shows inside a larger expression.</li></ul>`),
+ code:`var c = 5;
+document.writeln( c );     // 5
+document.writeln( c++ );   // 5  (then c becomes 6)
+document.writeln( c );     // 6
+
+c = 5;
+document.writeln( ++c );   // 6  (c becomes 6 first)
+document.writeln( c );     // 6
+
+// Final 2023: one statement
+z = x++ + y;   // z gets x + y, then x increases by 1
+q %= divisor;  // remainder assigned to q`,
+ fmt:[['c += 3','c = c + 3'],['x++','use, then +1'],['++x','+1, then use']],
+ demoTip:A('غيّر ++c إلى c++ وشوف الفرق.','Change ++c to c++ and see the difference.'),
+ demo:{type:'js',code:'var c = 5;\ndocument.writeln( "<p>" + c++ + "</p>" );   // postincrement\ndocument.writeln( "<p>" + c + "</p>" );\nc = 5;\ndocument.writeln( "<p>" + ++c + "</p>" );   // preincrement\nvar d = 4;\nd -= 1;\ndocument.writeln( "<p>d is " + d + "</p>" );',h:200},
+ errIntro:A('فخاخ الاختبار:','Exam traps:'),errs:[['z = ++x + y;',A('يزيد x قبل الجمع. المطلوب «بعد الحساب» = x++','Adds to x before the sum. "After the calculation" means x++')],['c =+ 2;',A('هذا c = +2. الصح c += 2','This is c = +2. Use c += 2')]],errOutro:'',
+ exam:A(['a += b = a = a + b','++a: زد أول · a++: استخدم أول','لحالها: ++c و c++ نفس الشي','Final 2023: z = x++ + y; و q %= divisor;','c = 3; c += 2 → 5 · d = 4; d -= 1 → 3'],['a += b means a = a + b','++a: increment first · a++: use first','Alone: ++c and c++ are the same','Final 2023: z = x++ + y; and q %= divisor;','c = 3; c += 2 → 5 · d = 4; d -= 1 → 3']),
+ quiz:[
+  ['Which statement assigns the sum of x and y to z and increments x by 1 after the calculation (one statement)?',['z = ++x + y;','z = x++ + y;','z = x + y++;','z += x++ + y;'],1,'Postincrement uses x first. (Final 2023 written question)','f23'],
+  ['Which statement calculates the remainder after q is divided by divisor and assigns the result to q?',['q = divisor % q;','q %= divisor;','q /= divisor;','q == q % divisor;'],1,'q %= divisor means q = q % divisor. (Final 2023 written question)','f23'],
+  ['What is written?\nc = 3; d = 4; c += 2; d -= 1;\ndocument.write( "c is " + c + " d is " + d );',['c is 5 d is 3','c is 3 d is 4','c is 2 d is 1','c is 6 d is 3'],0,'Final 2023 output question.','f23'],
+  ['If the operator ++ is prefixed to the variable, the variable is incremented by 1, then used in its expression.',TF,0,'Preincrement.'],
+  ['What is written?\nvar a = 5;\nvar b = a++;\ndocument.write( a + " " + b );',['5 5','6 5','6 6','5 6'],1,'b gets 5, then a becomes 6.'],
+  ['What is written?\nvar a = 5;\nvar b = --a;\ndocument.write( a + " " + b );',['4 4','5 4','4 5','5 5'],0,'a becomes 4 first, then b gets 4.'],
+  ['When incrementing a variable in a statement by itself, the preincrement and postincrement forms have the same effect.',TF,0,'Section 7.12.'],
+  ['The expression g %= 9 is equivalent to ______.',['g = 9 % g','g = g % 9','g = g / 9','g = 9'],1,'Arithmetic assignment.'],
+  ['Which operator is NOT an arithmetic assignment operator?',['+=','*=','%=','=='],3,'== is equality.'],
+  ['What is written?\nvar x = 2;\nx *= 3 + 1;\ndocument.write( x );',['7','8','10','12'],1,'x = x * (3 + 1) = 8.']],
+ task:{kind:'js',pre:'var x = 4, y = 6, z, q = 17, divisor = 5;',ret:'{x:x,z:z,q:q}',prompt:A('سؤال فاينل 2023: x = 4 و y = 6 و q = 17 و divisor = 5 جاهزين.\n1) بجملة وحدة: حط مجموع x و y في z، وزد x بواحد بعد الحساب.\n2) احسب باقي قسمة q على divisor وحطه في q.','Final 2023: x = 4, y = 6, q = 17 and divisor = 5 are ready.\n1) In one statement: assign the sum of x and y to z, then increment x by 1 after the calculation.\n2) Calculate the remainder of q divided by divisor and assign it to q.'),
+  rules:[[r=>r.vars.z===10,'z = 10'],[r=>r.vars.x===5,A('x صار 5 بعد الحساب','x became 5 after the calculation')],[r=>r.vars.q===2,'q = 2'],[has(/x\s*\+\+/),A('استخدمت x++','Used x++')]],
+  sol:'z = x++ + y;\nq %= divisor;'}}
+];
+const CH8={num:8,short:A('تحكم 1','Control 1'),title:'JavaScript: Control Statements, Part 1',sub:A('الخوارزمية، if و if…else و ?:، while، العدّاد والـ sentinel، الجمل المتداخلة، += و ++. 6 دروس.','Algorithms, if, if…else and ?:, while, counter and sentinel loops, nesting, += and ++. 6 lessons.'),lessons:L8,
+ test:{mc:[L8[3].quiz[0],L8[5].quiz[0],L8[5].quiz[1],L8[5].quiz[2],
+  ['How to write an IF statement in JavaScript?',['if i = 5 then','if i == 5 then','if (i == 5)','if i = 5'],2,'Parentheses around the condition, and == for comparison.','f23']],
+  written:[{kind:'output',src:'f23',part:'JavaScript',marks:1,title:A('اكتب الناتج','Write the output'),head:'Find the final result (output)',lang:'js',prompt:A('اكتب الناتج سطر بسطر.','Write the output line by line.'),code:'<script type="text/javascript">\n   c = 3;\n   d = 4;\n   c += 2;\n   d -= 1;\n   document.write("The value of c is : " + c);\n   document.write(" The value of d is : " + d);\n<\/script>',answer:'The value of c is : 5 The value of d is : 3',sol:'The value of c is : 5 The value of d is : 3',solNote:A('write ما ينزل سطر، فالجملتين في سطر واحد.','write does not start a new line, so both appear on one line.')}]},
+ testNote:A('أسئلة الفصل 8 اللي طلعت في فاينل 2022 و 2023، منسوخة بنفس صياغتها.','Chapter 8 questions from Final 2022 and 2023, copied as written.')};
+
+/* ======================= Chapter 9 ======================= */
+const L9=[
+{slide:A('سلايد 5 إلى 7 · 8.2','Slides 5 to 7 · 8.2'),title:A('أساسيات counter-controlled repetition و \\"','Counter-controlled repetition essentials and \\"'),lang:'js',
+ idea:A('أي حلقة بعدّاد تحتاج أربع أشياء: اسم المتغير، قيمته الأولى، الزيادة، والشرط.','Every counter-controlled loop needs four things: a control variable name, its initial value, the increment, and the condition.'),
+ what:A(`<ul><li>Counter-controlled repetition تحتاج:<ol><li><b>اسم</b> الـ control variable.</li><li><b>القيمة الأولى</b> له.</li><li><b>الزيادة أو النقص</b> كل دورة.</li><li><b>الشرط</b> اللي يختبر القيمة النهائية ويقرر تكمل الحلقة أو لا.</li></ol></li>
+  <li>علامة التنصيص " تحدد بداية ونهاية الـ string في JavaScript، فما تقدر تكتبها داخل string إلا بـ <code>\\"</code> (escape sequence).</li>
+  <li><b>HTML5</b> يقبل ' أو " حول <b>قيمة الـ attribute</b>، و JavaScript يقبل ' داخل الـ string.</li></ul>`,
+ `<ul><li>Counter-controlled repetition requires:<ol><li>the <b>name</b> of a control variable,</li><li>its <b>initial value</b>,</li><li>the <b>increment or decrement</b> each time through the loop,</li><li>the <b>condition</b> that tests for the final value to decide whether looping continues.</li></ol></li>
+  <li>The double quote delimits a string literal, so inside a string you need the escape sequence <code>\\"</code>.</li>
+  <li><b>HTML5</b> allows ' or " around the value of an <b>attribute</b>, and JavaScript allows single quotes in a string literal.</li></ul>`),
+ code:`var counter = 1;                      // name + initial value
+while ( counter <= 7 )                // condition
+{
+   document.writeln( "<p style = 'font-size: " +
+      counter + "ex'>HTML5 font size " + counter + "ex</p>" );
+   ++counter;                         // increment
+}
+document.writeln( "<p>He said \\"hi\\"</p>" );   // \\" inside a string`,
+ fmt:[[A('الأربعة','The four'),'name · initial · increment · condition'],['escape','\\"']],
+ demoTip:A('غيّر 7 إلى 4 وشوف كم سطر يطلع.','Change 7 to 4 and count the lines.'),
+ demo:{type:'js',code:'var counter = 1;\nwhile ( counter <= 7 ) {\n   document.writeln( "<p style = \'font-size: " + counter + "ex\'>HTML5 font size " + counter + "ex</p>" );\n   ++counter;\n}',h:260},
+ errIntro:A('أخطاء شائعة:','Common mistakes:'),errs:[['"He said "hi""',A('" تقفل الـ string. الصح \\"hi\\"','" ends the string. Use \\"hi\\"')],[A('around the value of an object','around the value of an object'),A('الجملة الصح: around the value specified for an attribute (فاينل 2022)','The correct statement says attribute, not object (Final 2022)')]],errOutro:'',
+ exam:A(['4 متطلبات: الاسم، القيمة الأولى، الزيادة، الشرط','\\" داخل الـ string','HTML5: \' أو " حول قيمة الـ attribute (مو object)'],['4 requirements: name, initial value, increment, condition','\\" inside a string','HTML5: \' or " around an attribute value (not object)']),
+ quiz:[
+  ['HTML5 allows either single quotes (\') or double quotes (") to be placed around the value specified for an object.',TF,1,'The book says attribute, not object.','f22'],
+  ['Which is NOT one of the requirements of counter-controlled repetition?',['the name of a control variable','the initial value of the control variable','the sentinel value','the condition that tests for the final value'],2,'A sentinel belongs to sentinel-controlled repetition.'],
+  ['To place a double quote inside a JavaScript string literal you use the escape sequence ______.',['\\n','\\"','""','\\t'],1,'\\" (backslash, quote).'],
+  ['JavaScript allows single quotes to be placed in a string literal.',TF,0,'Section 8.2.'],
+  ['The double-quote character delimits the beginning and end of a string literal in JavaScript.',TF,0,'Section 8.2.'],
+  ['Counter-controlled repetition requires the increment (or decrement) by which the control variable is modified each time through the loop.',TF,0,'Section 8.2.'],
+  ['How many lines does this write?\nvar c = 1;\nwhile ( c <= 7 ) { document.writeln( "<p>" + c + "</p>" ); ++c; }',['6','7','8','1'],1,'c from 1 to 7.'],
+  ['HTML5 allows either single quotes or double quotes to be placed around the value specified for an attribute.',TF,0,'Section 8.2.'],
+  ['In "var counter = 1;" the value 1 is the ______.',['condition','initial value','increment','final value'],1,'Initial value of the control variable.'],
+  ['Which writes: Say "Hi"',['document.write( "Say "Hi"" );','document.write( "Say \\"Hi\\"" );','document.write( Say "Hi" );','document.write( "Say \\Hi\\" );'],1,'Escape each double quote.']],
+ task:{kind:'js',prompt:A('اكتب سطر JavaScript يطبع: <p>He said "Hello"</p> وعلامات التنصيص داخل الـ string بـ \\".','Write one statement that outputs <p>He said "Hello"</p> using \\" for the inner quotes.'),
+  rules:[[has(/\\"/),A('استخدمت \\"','Used \\"')],[outHas(/<p>He said "Hello"<\/p>/),A('الناتج صحيح','Correct output')]],
+  sol:'document.writeln( "<p>He said \\"Hello\\"</p>" );'}},
+
+{slide:A('سلايد 8 إلى 11 · 8.3','Slides 8 to 11 · 8.3'),title:A('جملة for','The for statement'),lang:'js',
+ idea:A('for تجمع الأربعة في سطر واحد: initialization; condition; increment.','for puts all four items in one header: initialization; condition; increment.'),
+ what:A(`<ul><li><b>for</b> يحدد كل اللي تحتاجه حلقة العدّاد في الـ header، وتقدر تحط block في جسمها.</li>
+  <li>الـ header فيه 3 expressions: <b>initialization</b> و <b>condition</b> و <b>increment</b>.</li>
+  <li>الـ increment يتصرف كأنه جملة مستقلة <b>في آخر الجسم</b>.</li>
+  <li>لو كتبت < بدل <= (أو العكس) يصير <b>off-by-one error</b> (الحلقة تزيد أو تنقص دورة).</li>
+  <li>الثلاث expressions <b>اختيارية</b>، بس الـ <b>semicolonين إجباريين</b>: <code>for ( ; ; )</code>.</li>
+  <li>تقدر تحط عمليات حسابية فيها: <code>for ( var j = x; j <= 4 * x * y; j += y / x )</code>.</li>
+  <li>الـ increment ممكن يكون <b>سالب</b> (decrement) والحلقة تعد تنازلي.</li>
+  <li>لو الشرط false من البداية، جسم for <b>ما يتنفذ ولا مرة</b>.</li>
+  <li><b>Scope</b>: الجزء من السكربت اللي تقدر تستخدم فيه اسم المتغير.</li>
+  <li>حط في الـ initialization والـ increment بس expressions تخص الـ control variable.</li></ul>`,
+ `<ul><li><b>for</b> specifies every item of counter-controlled repetition in its header; the body can be a block.</li>
+  <li>The header has 3 expressions: <b>initialization</b>, <b>condition</b> and <b>increment</b>.</li>
+  <li>The increment acts like a stand-alone statement <b>at the end of the body</b>.</li>
+  <li>Using < instead of <= (or vice versa) causes an <b>off-by-one error</b>.</li>
+  <li>All three expressions are <b>optional</b>, but the <b>two semicolons are required</b>: <code>for ( ; ; )</code>.</li>
+  <li>The parts can contain arithmetic: <code>for ( var j = x; j <= 4 * x * y; j += y / x )</code>.</li>
+  <li>The increment may be <b>negative</b> (a decrement), so the loop counts down.</li>
+  <li>If the condition is false at the start, the body <b>never executes</b>.</li>
+  <li><b>Scope</b>: the part of a script where a variable name can be used.</li>
+  <li>Place only expressions involving the control variable in the initialization and increment.</li></ul>`),
+ code:`for ( var counter = 1; counter <= 7; ++counter )
+   document.writeln( "<p>" + counter + "</p>" );
+
+// counting down: decrement
+for ( var i = 10; i >= 1; --i )
+   document.write( i + " " );
+
+// condition false at the start: body never runs
+for ( var k = 5; k < 3; ++k )
+   document.write( "never" );`,
+ fmt:[['for','for ( init; condition; increment )'],[A('إجباري','Required'),'the two ;']],
+ demoTip:A('غيّر <= إلى < وشوف الـ off-by-one.','Change <= to < and see the off-by-one.'),
+ demo:{type:'js',code:'for ( var counter = 1; counter <= 7; ++counter )\n   document.write( counter + " " );\ndocument.writeln( "<br>" );\nfor ( var i = 10; i >= 1; --i )\n   document.write( i + " " );',h:120},
+ errIntro:A('أخطاء شائعة:','Common mistakes:'),errs:[['for ( i = 1, i <= 5, ++i )',A('الفواصل بين الأجزاء ; مو ,','Separate the parts with ; not ,')],['for ( i = 1; i < 10; ++i ) // 1..10',A('off-by-one: يوقف عند 9. استخدم <=','Off-by-one: stops at 9. Use <=')],[A('for ( ) بدون ;','for ( ) without ;'),A('لازم الـ ; حتى لو الأجزاء فاضية: for ( ; ; )','The semicolons are required: for ( ; ; )')]],errOutro:'',
+ exam:A(['header: initialization; condition; increment','الأجزاء اختيارية والـ ; إجبارية','< بدل <= = off-by-one','increment سالب = decrement','شرط false من البداية = الجسم ما يتنفذ','scope = وين تقدر تستخدم المتغير'],['header: initialization; condition; increment','Parts are optional, the semicolons are required','< instead of <= = off-by-one','Negative increment = decrement','Condition false at start = body never runs','scope = where a variable can be used']),
+ quiz:[
+  ['The three expressions in the for statement are optional, but the two semicolons are required.',TF,0,'Section 8.3.'],
+  ['If the loop\'s condition uses < instead of <=, it can result in a(n) ______ error.',['syntax','off-by-one','fatal','sentinel'],1,'Section 8.3.'],
+  ['The part of a script in which a variable name can be used is known as the variable\'s ______.',['type','scope','value','header'],1,'Section 8.3.'],
+  ['If the loop-continuation condition is initially false, the body of the for statement is executed once.',TF,1,'It is not performed at all.'],
+  ['The increment of a for statement may be negative, in which case the loop counts downward.',TF,0,'It is a decrement.'],
+  ['How many times does this loop run?\nfor ( var i = 0; i < 5; ++i ) { }',['4','5','6','0'],1,'i = 0, 1, 2, 3, 4.'],
+  ['What is written?\nfor ( var i = 10; i >= 6; i -= 2 ) document.write( i + " " );',['10 8 6','10 8 6 4','10 9 8 7 6','8 6'],0,'10, 8, 6.'],
+  ['The for statement header contains initialization, condition and ______.',['declaration','increment expression','body','break'],1,'Section 8.3.'],
+  ['The increment expression in the for statement acts like a stand-alone statement at the ______ of the body.',['beginning','end','middle','outside'],1,'Section 8.3.'],
+  ['Which for header is valid?',['for ( i = 1, i <= 5, ++i )','for ( i = 1; i <= 5; ++i )','for i = 1 to 5','for ( i <= 5; i = 1; ++i )'],1,'Semicolons separate the three parts.']],
+ task:{kind:'js',prompt:A('بحلقة for، اكتب الأرقام من 10 إلى 1 تنازلي، كل رقم في <p>.','Using a for loop, write the numbers from 10 down to 1, each inside a <p>.'),
+  rules:[[has(/for\s*\(/),A('استخدمت for','Used for')],[r=>lines(r.out).join(',')==='10,9,8,7,6,5,4,3,2,1',A('الناتج 10 إلى 1','Output 10 down to 1')]],
+  sol:'for ( var i = 10; i >= 1; --i )\n   document.writeln( "<p>" + i + "</p>" );'}},
+
+{slide:A('سلايد 12 إلى 17 · 8.4','Slides 12 to 17 · 8.4'),title:A('أمثلة for: جمع الزوجي و Math.pow','for examples: summing evens and Math.pow'),lang:'js',
+ idea:A('for تجمع الأرقام الزوجية من 2 إلى 100 (الناتج 2550). و JavaScript ما فيها معامل أُس، فنستخدم Math.pow(x, y).','A for loop sums the even integers from 2 to 100 (2550). JavaScript has no exponentiation operator, so it uses Math.pow(x, y).'),
+ what:A(`<ul><li>Fig. 8.5: <code>for ( var number = 2; number <= 100; number += 2 )</code> يجمع الزوجي، والمجموع <b>2550</b>.</li>
+  <li>JavaScript <b>ما فيها exponentiation operator</b>.</li>
+  <li><code>Math.pow(x, y)</code> تحسب <b>x أُس y</b> (x raised to the y th power).</li>
+  <li>Fig. 8.6 الفائدة المركبة: <code>amount = principal * Math.pow( 1.0 + rate, year )</code>، مع principal = 1000 و rate = 0.05 لعشر سنوات.</li>
+  <li><code>toFixed(2)</code> يعرض الرقم بخانتين عشريتين.</li></ul>`,
+ `<ul><li>Fig. 8.5: <code>for ( var number = 2; number <= 100; number += 2 )</code> sums the evens; the sum is <b>2550</b>.</li>
+  <li>JavaScript has <b>no exponentiation operator</b>.</li>
+  <li><code>Math.pow(x, y)</code> calculates <b>x raised to the y th power</b>.</li>
+  <li>Fig. 8.6 compound interest: <code>amount = principal * Math.pow( 1.0 + rate, year )</code> with principal = 1000 and rate = 0.05 for 10 years.</li>
+  <li><code>toFixed(2)</code> shows a number with two decimal places.</li></ul>`),
+ code:`var sum = 0;
+for ( var number = 2; number <= 100; number += 2 )
+   sum += number;
+document.writeln( "The sum of the even integers from 2 to 100 is " + sum );  // 2550
+
+var principal = 1000.0, rate = 0.05, amount;
+for ( var year = 1; year <= 10; ++year )
+{
+   amount = principal * Math.pow( 1.0 + rate, year );
+   document.writeln( "<p>" + year + ": " + amount.toFixed( 2 ) + "</p>" );
+}`,
+ fmt:[['Math.pow','Math.pow( x, y ) = x^y'],['sum','2 + 4 + … + 100 = 2550']],
+ demoTip:A('غيّر rate إلى 0.10 وشوف المبلغ بعد 10 سنوات.','Change rate to 0.10 and look at year 10.'),
+ demo:{type:'js',code:'var sum = 0;\nfor ( var number = 2; number <= 100; number += 2 ) sum += number;\ndocument.writeln( "<p>Sum of evens 2..100 = " + sum + "</p>" );\nvar principal = 1000.0, rate = 0.05;\nfor ( var year = 1; year <= 10; ++year )\n   document.writeln( "<p>" + year + ": " + ( principal * Math.pow( 1.0 + rate, year ) ).toFixed( 2 ) + "</p>" );',h:330},
+ errIntro:A('أخطاء شائعة:','Common mistakes:'),errs:[['2 ^ 3',A('^ مو أس في JavaScript. استخدم Math.pow( 2, 3 )','^ is not a power operator. Use Math.pow( 2, 3 )')],['math.pow( 2, 3 )',A('Math بحرف كبير (case sensitive)','Math with a capital M (case sensitive)')]],errOutro:'',
+ exam:A(['Math.pow(x, y) = x أُس y (فاينل 2022)','ما فيه معامل أُس في JavaScript','جمع الزوجي 2 إلى 100 = 2550','الفائدة: principal * Math.pow( 1.0 + rate, year )'],['Math.pow(x, y) = x to the y th power (Final 2022)','No exponentiation operator in JavaScript','Sum of evens 2 to 100 = 2550','Interest: principal * Math.pow( 1.0 + rate, year )']),
+ quiz:[
+  ['The purpose of Math object\'s pow Math.pow(x, y) method used for?',['calculates the value of x raised to the y th power.','calculates the value of x multiplied by y.','calculates the square root of x.','rounds x to y decimal places.'],0,'x raised to the y th power.','f22'],
+  ['JavaScript includes an exponentiation operator.',TF,1,'It uses Math.pow instead.'],
+  ['What is the value of Math.pow( 2, 3 )?',['5','6','8','9'],2,'2 × 2 × 2.'],
+  ['What is the sum of the even integers from 2 to 100?',['2500','2550','5050','2450'],1,'Fig. 8.5.'],
+  ['Which statement computes 2.5 raised to the power 3?',['var r = 2.5 ^ 3;','var r = Math.pow( 3, 2.5 );','var r = Math.pow( 2.5, 3 );','var r = pow( 2.5, 3 );'],2,'Math.pow( base, exponent ).'],
+  ['In "for ( var number = 2; number <= 100; number += 2 )" the increment is ______.',['1','2','100','number'],1,'number += 2.'],
+  ['Which method displays a number with two digits after the decimal point?',['toFixed(2)','round(2)','parseInt(2)','pow(2)'],0,'amount.toFixed( 2 ).'],
+  ['In the compound interest example, amount = principal * Math.pow( 1.0 + rate, year ).',TF,0,'Fig. 8.6.'],
+  ['What is written?\nvar s = 0;\nfor ( var n = 1; n <= 4; ++n ) s += n * n;\ndocument.write( s );',['10','16','30','20'],2,'1 + 4 + 9 + 16 = 30.'],
+  ['Math.pow is a method of the ______ object.',['Date','document','Math','window'],2,'Math.pow.']],
+ task:{kind:'js',ret:'{result:typeof result==="undefined"?undefined:result}',prompt:A('بجملة وحدة: احسب 2.5 أُس 3 وحط الناتج في متغير اسمه result.','In one statement, calculate 2.5 raised to the power 3 and store it in a variable named result.'),
+  rules:[[has(/Math\s*\.\s*pow\s*\(/),A('استخدمت Math.pow','Used Math.pow')],[r=>r.vars.result===15.625,'result = 15.625']],
+  sol:'var result = Math.pow( 2.5, 3 );'}},
+
+{slide:A('سلايد 18 إلى 26 · 8.5','Slides 18 to 26 · 8.5'),title:A('switch و break و default و list-style-type','switch, break, default and list-style-type'),lang:'js',
+ idea:A('switch يقارن قيمة وحدة مع كل case، وينفذ اللي يطابق لين يوصل break. و default لو ما طابق شي.','switch compares one value with each case, runs the match until a break, and uses default when nothing matches.'),
+ what:A(`<ul><li><b>switch</b> يختبر متغير أو expression لكل قيمة ممكنة، ولكل قيمة فعل.</li>
+  <li>يتكون من <b>case labels</b> و <b>default</b> اختياري.</li>
+  <li>يقيّم الـ expression بين القوسين، ويقارنها مع كل case. لو طابقت ينفذ الجمل بالترتيب <b>لين يوصل break</b>.</li>
+  <li><b>break</b> آخر جملة في كل case عشان <b>يطلع من switch فوراً</b>. بدونه يكمل للـ case اللي بعده.</li>
+  <li><b>default</b> ينفذ لو ما تحقق أي case، وعادة يكون <b>آخر</b> واحد.</li>
+  <li>كل case فيه أكثر من جملة، و<b>ما تحتاج { }</b> حولها.</li>
+  <li>آخر case <b>ما يحتاج break</b> لأن التحكم يطلع من switch تلقائياً.</li>
+  <li><code>case 1: case 2:</code> ورا بعض بدون جمل = نفس الأفعال للحالتين.</li>
+  <li>CSS <b>list-style-type</b> يحدد ترقيم القائمة: <code>decimal</code> (الافتراضي)، <code>lower-roman</code>، <code>upper-roman</code>، <code>lower-alpha</code>، <code>upper-alpha</code>.</li></ul>`,
+ `<ul><li><b>switch</b> tests a variable or expression separately for each value it may assume, with a different action for each.</li>
+  <li>It has <b>case labels</b> and an optional <b>default</b> case.</li>
+  <li>It evaluates the controlling expression and compares it with each case label; on a match it executes the statements in order <b>until a break</b>.</li>
+  <li><b>break</b> is the last statement in each case to <b>exit the switch immediately</b>. Without it, execution falls into the next case.</li>
+  <li><b>default</b> runs when no case matches; it is usually the <b>last</b> case.</li>
+  <li>A case can have several statements, and <b>braces are not required</b>.</li>
+  <li>The last case <b>doesn't need a break</b>.</li>
+  <li><code>case 1: case 2:</code> with nothing between = the same actions for both.</li>
+  <li>CSS <b>list-style-type</b> sets a list's numbering: <code>decimal</code> (default), <code>lower-roman</code>, <code>upper-roman</code>, <code>lower-alpha</code>, <code>upper-alpha</code>.</li></ul>`),
+ code:`var choice = window.prompt( "Select a list style:\\n1 (numbered), 2 (lettered), 3 (roman)", "1" );
+var startTag, endTag = "</ol>", listType, validInput = true;
+
+switch ( choice )
+{
+   case "1":
+      startTag = "<ol>";
+      listType = "<h1>Numbered List</h1>";
+      break;
+   case "2":
+      startTag = "<ol style = 'list-style-type: upper-alpha'>";
+      listType = "<h1>Lettered List</h1>";
+      break;
+   case "3":
+      startTag = "<ol style = 'list-style-type: upper-roman'>";
+      listType = "<h1>Roman Numbered List</h1>";
+      break;
+   default:
+      validInput = false;
+}`,
+ fmt:[['switch','switch ( x ) { case v: …; break; default: … }'],['list-style-type','decimal · lower-roman · upper-roman · lower-alpha · upper-alpha']],
+ demoTip:A('جرّب 1 و 2 و 3 و 7، واحذف break من case "1" وشوف وش يصير.','Try 1, 2, 3 and 7, then remove the break from case "1".'),
+ demo:{type:'js',inputs:['2'],code:'var choice = window.prompt( "1 numbered, 2 lettered, 3 roman", "1" );\nvar startTag, validInput = true;\nswitch ( choice ) {\n   case "1": startTag = "<ol>"; break;\n   case "2": startTag = "<ol style = \'list-style-type: upper-alpha\'>"; break;\n   case "3": startTag = "<ol style = \'list-style-type: upper-roman\'>"; break;\n   default: validInput = false;\n}\nif ( validInput ) {\n   document.writeln( startTag );\n   for ( var i = 1; i <= 3; ++i ) document.writeln( "<li>List item " + i + "</li>" );\n   document.writeln( "</ol>" );\n} else document.writeln( "<p>Invalid choice: " + choice + "</p>" );',h:200},
+ errIntro:A('فخاخ الاختبار:','Exam traps:'),errs:[[A('default يطلع من switch','default exits the switch'),A('اللي يطلع هو break. default لو ما طابق شي (فاينل 2023: خطأ)','break exits; default runs when nothing matches (Final 2023: False)')],[A('نسيت break','Forgot break'),A('ينفذ الـ case اللي بعده بعد','Falls through into the next case')]],errOutro:'',
+ exam:A(['break آخر كل case ويطلع من switch فوراً (فاينل 2022: صح)','default لو ما طابق شي، عادة آخر واحد (مو هو اللي يطلع: فاينل 2023)','آخر case ما يحتاج break','case 1: case 2: = نفس الأفعال','ما تحتاج { } داخل case','list-style-type: decimal افتراضي'],['break is the last statement in each case and exits immediately (Final 2022: True)','default runs when no case matches, usually last (it does not exit: Final 2023)','The last case needs no break','case 1: case 2: = same actions','No braces needed inside a case','list-style-type: decimal is the default']),
+ quiz:[
+  ['The break statement is used as the last statement in each case to exit the switch statement immediately.',TF,0,'Section 8.5.','f22'],
+  ['The default statement is used as the last statement in each case to exit the switch statement immediately',TF,1,'break exits the switch; default runs when no case matches.','f23'],
+  ['The ______ case allows you to specify statements to execute if no other case is satisfied.',['break','default','else','continue'],1,'Usually the last case.'],
+  ['Braces are required around multiple actions in a case of a switch.',TF,1,'They are not required.'],
+  ['The break statement is not required for the last case in a switch.',TF,0,'Control continues after the switch.'],
+  ['What is written?\nvar x = 2;\nswitch ( x ) { case 1: document.write( "A" ); case 2: document.write( "B" ); case 3: document.write( "C" ); break; default: document.write( "D" ); }',['B','BC','BCD','ABC'],1,'No break after case 2, so it falls into case 3, then break.'],
+  ['The default value of the CSS list-style-type property is ______.',['upper-roman','lower-alpha','decimal','none'],2,'Numbers.'],
+  ['Which list-style-type value shows uppercase letters?',['upper-roman','upper-alpha','lower-alpha','decimal'],1,'A, B, C.'],
+  ['Listing case 1: case 2: together with no statements between executes the same set of actions for each case.',TF,0,'Section 8.5.'],
+  ['switch is a ______ statement.',['single-selection','double-selection','multiple-selection','repetition'],2,'It selects among many actions.']],
+ task:{kind:'js',inputs:['3'],prompt:A('اقرأ رقم يوم (1 إلى 3) بـ prompt، وبـ switch اكتب: 1 → <p>Sunday</p>، 2 → <p>Monday</p>، 3 → <p>Tuesday</p>، وأي رقم ثاني → <p>Invalid</p>.','Read a day number (1 to 3) with prompt and use switch to write: 1 → <p>Sunday</p>, 2 → <p>Monday</p>, 3 → <p>Tuesday</p>, anything else → <p>Invalid</p>.'),
+  rules:[[has(/switch\s*\(/),A('فيه switch','Has switch')],[has(/default\s*:/),A('فيه default','Has default')],[r=>/<p>\s*Tuesday\s*<\/p>/.test(r.out)&&!/Invalid/.test(r.out),A('3: Tuesday بس','3: only Tuesday')],[r=>{const o=runJS(r.code,['1']).out;return /Sunday/.test(o)&&!/Monday|Invalid/.test(o)},A('1: Sunday بس (break في مكانه)','1: only Sunday (break in place)')],[r=>/Invalid/.test(runJS(r.code,['9']).out),A('9: Invalid','9: Invalid')]],
+  sol:'var day = parseInt( window.prompt( "Enter 1 to 3" ) );\nswitch ( day ) {\n   case 1: document.writeln( "<p>Sunday</p>" ); break;\n   case 2: document.writeln( "<p>Monday</p>" ); break;\n   case 3: document.writeln( "<p>Tuesday</p>" ); break;\n   default: document.writeln( "<p>Invalid</p>" );\n}'}},
+
+{slide:A('سلايد 27 و 28 · 8.6','Slides 27 and 28 · 8.6'),title:A('do…while: الجسم يتنفذ مرة على الأقل','do…while: the body runs at least once'),lang:'js',
+ idea:A('do…while يختبر الشرط بعد ما ينفذ الجسم، فالجسم يتنفذ مرة وحدة على الأقل.','do…while tests the condition after the body, so the body always executes at least once.'),
+ what:A(`<ul><li><b>do…while</b> يختبر شرط الاستمرار <b>بعد</b> تنفيذ جسم الحلقة.</li>
+  <li>الجسم يتنفذ <b>مرة على الأقل</b> (at least once)، حتى لو الشرط false من البداية.</li>
+  <li>while و for يختبرون الشرط <b>قبل</b> الجسم، فممكن ما يتنفذون ولا مرة.</li>
+  <li>لاحظ الـ <b>;</b> بعد <code>while ( … );</code> في do…while.</li>
+  <li>مثال الكتاب (Fig. 8.9) يكتب العناوين من h1 إلى h6، وفاينل 2023 طلب تكمل نفس الفكرة من h2 إلى h4.</li></ul>`,
+ `<ul><li><b>do…while</b> tests the loop-continuation condition <b>after</b> the body executes.</li>
+  <li>The body always executes <b>at least once</b>, even if the condition is false at the start.</li>
+  <li>while and for test <b>before</b> the body, so they may run zero times.</li>
+  <li>Note the <b>;</b> after <code>while ( … );</code> in a do…while.</li>
+  <li>The book (Fig. 8.9) writes headings h1 to h6; Final 2023 asked you to complete the same idea for h2 to h4.</li></ul>`),
+ code:`var counter = 1;
+do {
+   document.writeln( "<h" + counter + ">This is " +
+      "an h" + counter + " level head" + "</h" + counter + ">" );
+   ++counter;
+} while ( counter <= 6 );   // note the semicolon`,
+ fmt:[['do…while','do { … } while ( condition );'],[A('أقل عدد','Minimum runs'),A('مرة وحدة','once')]],
+ demoTip:A('غيّر counter = 9 وشوف: الجسم يتنفذ مرة وحدة رغم إن الشرط false.','Set counter = 9: the body still runs once.'),
+ demo:{type:'js',code:'var counter = 2;\ndo {\n   document.writeln( "<h" + counter + ">This is an h" + counter + " level head</h" + counter + ">" );\n   ++counter;\n} while ( counter <= 4 );',h:200},
+ errIntro:A('أخطاء شائعة:','Common mistakes:'),errs:[['} while ( counter <= 4 )',A('ناقص ; في آخرها','Missing ; at the end')],[A('do…while ممكن ما يتنفذ','do…while may not run'),A('يتنفذ مرة على الأقل','It runs at least once')]],errOutro:'',
+ exam:A(['do…while: الشرط بعد الجسم','الجسم مرة على الأقل (فاينل 2022 و 2023: Once)','while و for: الشرط قبل الجسم','} while ( … ); بالـ ;'],['do…while: condition after the body','The body runs at least once (Finals 2022 and 2023: Once)','while and for: condition before the body','} while ( … ); with ;']),
+ quiz:[
+  ['In do...while Repetition Statement, the loop body always executes at least ______?',['Once.','Twice.','Three time.','None of the above'],0,'The condition is tested after the body.','f22'],
+  ['The do…while statement tests the loop-continuation condition ______ the loop body executes.',['before','after','while','instead of'],1,'Section 8.6.'],
+  ['What is written?\nvar c = 9;\ndo { document.write( c ); ++c; } while ( c <= 4 );',['nothing','9','9 10','an error'],1,'The body runs once before the test.'],
+  ['A while loop whose condition is initially false executes its body once.',TF,1,'Only do…while does.'],
+  ['Which loop is guaranteed to execute its body at least once?',['for','while','do…while','for…in'],2,'Section 8.6.'],
+  ['What is written?\nvar c = 2;\ndo { document.write( c + " " ); ++c; } while ( c <= 4 );',['2 3','2 3 4','3 4','2 3 4 5'],1,'2, 3, 4.'],
+  ['A do…while statement ends with a semicolon after the while condition.',TF,0,'} while ( condition );'],
+  ['Which completes the blank?\nvar counter = 2;\n..... {\n  document.writeln( "<h" + counter + ">…" );\n  ++counter;\n} while ( counter <= 4 );',['for','while','do','if'],2,'do { … } while ( … ); (Final 2023 written question)','f23'],
+  ['How many times does this body run?\nvar k = 1;\ndo { k = k * 2; } while ( k < 20 );',['3','4','5','6'],2,'k: 2, 4, 8, 16, 32.'],
+  ['In do…while, the body is executed before the condition is tested for the first time.',TF,0,'Section 8.6.']],
+ task:{kind:'js',prompt:A('فاينل 2023: كمّل الكود بحلقة do…while عشان يطلع:\nThis is an h2 level head\nThis is an h3 level head\nThis is an h4 level head\n(كل سطر داخل عنوان بنفس رقمه)','Final 2023: complete the code with a do…while loop so it outputs:\nThis is an h2 level head\nThis is an h3 level head\nThis is an h4 level head\n(each line inside the matching heading)'),
+  rules:[[has(/do\s*\{/),A('فيه do {','Has do {')],[has(/while\s*\(\s*counter\s*<=\s*4\s*\)\s*;?/),'while ( counter <= 4 );'],[outHas(/<h2>This is an h2 level head<\/h2>/),'h2'],[r=>/<h4>This is an h4 level head<\/h4>/.test(r.out)&&!/<h5>/.test(r.out),A('h4 وبس','h4 and no more')]],
+  sol:'var counter = 2;\ndo {\n  document.writeln( "<h" + counter + ">This is " + "an h" + counter + " level head" + "</h" + counter + ">" );\n  ++counter;\n}\nwhile ( counter <= 4 );'}},
+
+{slide:A('سلايد 29 إلى 34 · 8.7','Slides 29 to 34 · 8.7'),title:A('break و continue (أكثر سؤال كتابي في الفاينلات)','break and continue (the most repeated written question)'),lang:'js',
+ idea:A('break يطلع من الحلقة فوراً. continue يتخطى باقي الدورة الحالية ويروح للدورة اللي بعدها.','break exits the loop immediately. continue skips the rest of the current iteration and moves to the next one.'),
+ what:A(`<ul><li><b>break</b> في while أو for أو do…while أو switch: <b>خروج فوري</b>، والتنفيذ يكمل من الجملة اللي بعدها.</li>
+  <li>استخداماته: تطلع بدري من حلقة، أو تتخطى باقي switch.</li>
+  <li><b>continue</b> في while أو for أو do…while: <b>يتخطى باقي جسم الحلقة</b> ويروح للدورة الجاية.</li>
+  <li>في <b>while و do…while</b>: بعد continue يتقيّم الشرط على طول.</li>
+  <li>في <b>for</b>: بعد continue يتنفذ <b>الـ increment أول</b>، بعدين الشرط.</li></ul>
+  <div class="warn"><b>طريقة حل سؤال الناتج:</b> اكتب جدول: count، والقيمة المحسوبة، وهل الشرط تحقق؟ مع break وقّف عند أول قيمة تحقق الشرط، والقيمة <b>تبقى في المتغير</b> للسطر اللي بعد الحلقة. مع continue تخطى بس هذي القيمة، وكمّل لين آخر دورة، والمتغير يبقى فيه <b>آخر قيمة</b> انحسبت.</div>`,
+ `<ul><li><b>break</b> in a while, for, do…while or switch: <b>immediate exit</b>; execution continues with the next statement.</li>
+  <li>Uses: escape early from a loop, or skip the rest of a switch.</li>
+  <li><b>continue</b> in a while, for or do…while: <b>skips the remaining statements</b> of the body and proceeds with the next iteration.</li>
+  <li>In <b>while and do…while</b>: the condition is tested immediately after continue.</li>
+  <li>In <b>for</b>: the <b>increment runs first</b>, then the condition.</li></ul>
+  <div class="warn"><b>How to solve output questions:</b> make a table of count, the computed value, and whether the condition is true. With break, stop at the first value that meets the condition; that value <b>stays in the variable</b> for the line after the loop. With continue, skip only that value and keep going to the last iteration; the variable keeps the <b>last value</b> computed.</div>`),
+ code:`var b = 0;
+for ( var count = 1; count <= 8; ++count )
+{
+   b = count * 2;
+   if ( b == 14 )
+      break;          // Final 2022: 2 4 6 8 10 12, then b = 14
+   document.writeln( "<p>" + b + "</p>" );
+}
+document.writeln( "<p>Broke out of loop at b = " + b + "</p>" );
+
+// with continue instead of break:
+// 2 4 6 8 10 12 16, then "Broke out of loop at b = 16"`,
+ fmt:[['break',A('اطلع من الحلقة','exit the loop')],['continue',A('تخطّ هالدورة','skip this iteration')],[A('continue في for','continue in for'),A('increment ثم الشرط','increment, then condition')]],
+ demoTip:A('بدّل break بـ continue وقارن الناتج. بعدين غيّر 14 إلى 6.','Swap break for continue and compare. Then change 14 to 6.'),
+ demo:{type:'js',code:'var b = 0;\nfor ( var count = 1; count <= 8; ++count ) {\n   b = count * 2;\n   if ( b == 14 )\n      break;\n   document.writeln( "<p>" + b + "</p>" );\n}\ndocument.writeln( "<p>Broke out of loop at b = " + b + "</p>" );',h:300},
+ errIntro:A('فخاخ الاختبار:','Exam traps:'),errs:[[A('مع break: آخر سطر b = 12','With break: last line b = 12'),A('b صار 14 قبل break، فالسطر: b = 14','b became 14 before the break: b = 14')],[A('مع continue: آخر سطر b = 14','With continue: last line b = 14'),A('الحلقة كمّلت لين count = 8، فـ b = 16','The loop ran to count = 8, so b = 16')],[A('continue يطلع من الحلقة','continue exits the loop'),A('يتخطى الدورة الحالية بس','It only skips the current iteration')]],errOutro:'',
+ exam:A(['break = خروج فوري من while/for/do…while/switch','continue = تخطى الباقي وروح للدورة الجاية','continue في for: increment ثم الشرط','فاينل 2022 (break، 14): 2 4 6 8 10 12 · b = 14','فاينل 2022 (continue، 14): 2 4 6 8 10 12 16 · b = 16','فاينل 2023 (break، 6، count <= 5): 2 4 · b = 6'],['break = immediate exit from while/for/do…while/switch','continue = skip the rest, go to the next iteration','continue in for: increment, then condition','Final 2022 (break, 14): 2 4 6 8 10 12 · b = 14','Final 2022 (continue, 14): 2 4 6 8 10 12 16 · b = 16','Final 2023 (break, 6, count <= 5): 2 4 · b = 6']),
+ quiz:[
+  ['The break statement, when executed in a while, for, do…while or switch statement, causes ______.',['the next iteration to begin','immediate exit from that statement','the script to stop','the condition to be tested again'],1,'Section 8.7.'],
+  ['The continue statement skips the remaining statements in the body and proceeds with the next iteration of the loop.',TF,0,'Section 8.7.'],
+  ['In a for statement, after continue executes, the ______ executes, then the loop-continuation test evaluates.',['initialization','increment expression','body','break'],1,'Section 8.7.'],
+  ['In while and do…while statements, the loop-continuation test evaluates immediately after the continue statement executes.',TF,0,'Section 8.7.'],
+  ['What is the last line written?\nvar b = 0;\nfor ( var count = 1; count <= 8; ++count ) { b = count * 2; if ( b == 14 ) break; document.writeln( b ); }\ndocument.writeln( "Broke out of loop at b = " + b );',['Broke out of loop at b = 12','Broke out of loop at b = 14','Broke out of loop at b = 16','Broke out of loop at b = 0'],1,'Final 2022 written question.','f22'],
+  ['What is the last line written?\nvar b = 0;\nfor ( var count = 1; count <= 8; ++count ) { b = count * 2; if ( b == 14 ) continue; document.writeln( b ); }\ndocument.writeln( "Broke out of loop at b = " + b );',['Broke out of loop at b = 14','Broke out of loop at b = 12','Broke out of loop at b = 16','Broke out of loop at b = 8'],2,'The loop continues to count = 8. Final 2022 written question.','f22'],
+  ['Which numbers are written?\nfor ( var i = 1; i <= 5; ++i ) { if ( i == 3 ) continue; document.write( i + " " ); }',['1 2','1 2 4 5','1 2 3 4 5','4 5'],1,'3 is skipped.'],
+  ['Which numbers are written?\nfor ( var i = 1; i <= 5; ++i ) { if ( i == 3 ) break; document.write( i + " " ); }',['1 2','1 2 3','1 2 4 5','3 4 5'],0,'The loop exits at 3.'],
+  ['A common use of the break statement is to escape early from a loop.',TF,0,'Section 8.7.'],
+  ['The continue statement can be used in a switch statement to skip the rest of the switch.',TF,1,'continue works in loops; break skips the rest of a switch.']],
+ task:{kind:'output',src:'f23',lang:'js',prompt:A('فاينل 2023: اكتب الناتج سطر بسطر.','Final 2023: write the output line by line.'),code:'var b=0;\nfor (var count = 1; count <= 5; ++count )\n{  b = count * 2;\n   if ( b == 6 )\n      break;\n   document.writeln("<p>" +b +"</p>");\n} //end for\ndocument.writeln("<p>Broke out of loop at b = " + b + "</p>" );',answer:'2\n4\nBroke out of loop at b = 6',sol:'2\n4\nBroke out of loop at b = 6',solNote:A('count = 1 → 2، count = 2 → 4، count = 3 → b = 6 فيطلع بـ break قبل الطباعة، و b تبقى 6.','count 1 → 2, count 2 → 4, count 3 → b = 6, so break exits before printing; b stays 6.')}},
+
+{slide:A('سلايد 35 إلى 41 · 8.8 و 8.9','Slides 35 to 41 · 8.8 and 8.9'),title:A('العمليات المنطقية && و || و ! والقيم true و false','Logical operators &&, || and !, and truthy/falsy values'),lang:'js',
+ idea:A('&& تبي الشرطين true، || يكفي واحد، و ! تقلب الشرط. وأي قيمة تتحول true أو false: الصفر والنص الفاضي و null = false.','&& needs both conditions true, || needs either, ! reverses a condition. Any value converts to true or false: zero, the empty string and null are false.'),
+ what:A(`<table class="t"><thead><tr><th>المعامل</th><th>اسمه</th><th>يكون true لما</th></tr></thead><tbody>
+  <tr><td class="m">&&</td><td>logical AND</td><td>الشرطين true</td></tr>
+  <tr><td class="m">||</td><td>logical OR</td><td>واحد منهم أو الاثنين true</td></tr>
+  <tr><td class="m">!</td><td>logical NOT (negation)</td><td>الشرط false (يقلبه). <b>unary</b>: operand واحد</td></tr></tbody></table>
+  <ul><li><b>&& أعلى أولوية من ||</b>، والاثنين يتقيّمون من <b>اليسار لليمين</b>.</li>
+  <li><b>Short-circuit evaluation</b>: التقييم يوقف أول ما تنعرف النتيجة (false في && أو true في ||).</li>
+  <li>أي expression فيها معاملات مقارنة أو مساواة أو منطقية ترجع true أو false.</li></ul>
+  <table class="t"><thead><tr><th>القيمة</th><th>تعتبر</th></tr></thead><tbody>
+  <tr><td>أي رقم غير الصفر</td><td>true</td></tr><tr><td>الصفر 0</td><td>false</td></tr>
+  <tr><td>نص فيه حروف</td><td>true</td></tr><tr><td>النص الفاضي ""</td><td>false</td></tr>
+  <tr><td>null، ومتغير معرّف بدون قيمة</td><td>false</td></tr><tr><td>كل الـ objects</td><td>true</td></tr></tbody></table>
+  <div class="warn"><b>سؤال فاينل 2022 (find the operational result):</b> مع قيم مو boolean، <code>&&</code> يرجّع <b>أول قيمة false</b> (أو الأخيرة لو كلها true)، و <code>||</code> يرجّع <b>أول قيمة true</b> (أو الأخيرة لو كلها false). مثال: <code>4 && 0</code> = <b>0</b>، <code>"A" || 3</code> = <b>A</b>، <code>"" || 3</code> = <b>3</b>، <code>7 < 3</code> = <b>false</b>، <code>121 != 122</code> = <b>true</b>.</div>`,
+ `<table class="t"><thead><tr><th>Operator</th><th>Name</th><th>True when</th></tr></thead><tbody>
+  <tr><td class="m">&&</td><td>logical AND</td><td>both conditions are true</td></tr>
+  <tr><td class="m">||</td><td>logical OR</td><td>either or both are true</td></tr>
+  <tr><td class="m">!</td><td>logical NOT (negation)</td><td>the condition is false (reverses it). <b>Unary</b>: one operand</td></tr></tbody></table>
+  <ul><li><b>&& has higher precedence than ||</b>; both associate <b>left to right</b>.</li>
+  <li><b>Short-circuit evaluation</b>: evaluation stops as soon as the result is known (false for &&, true for ||).</li>
+  <li>Expressions with relational, equality or logical operators evaluate to true or false.</li></ul>
+  <table class="t"><thead><tr><th>Value</th><th>Treated as</th></tr></thead><tbody>
+  <tr><td>any nonzero number</td><td>true</td></tr><tr><td>zero 0</td><td>false</td></tr>
+  <tr><td>a string with characters</td><td>true</td></tr><tr><td>the empty string ""</td><td>false</td></tr>
+  <tr><td>null, and declared but uninitialized variables</td><td>false</td></tr><tr><td>all objects</td><td>true</td></tr></tbody></table>
+  <div class="warn"><b>Final 2022 (find the operational result):</b> with non-boolean values, <code>&&</code> returns the <b>first false value</b> (or the last if all are true), and <code>||</code> returns the <b>first true value</b> (or the last if all are false). Examples: <code>4 && 0</code> = <b>0</b>, <code>"A" || 3</code> = <b>A</b>, <code>"" || 3</code> = <b>3</b>, <code>7 < 3</code> = <b>false</b>, <code>121 != 122</code> = <b>true</b>.</div>`),
+ code:`if ( gender == "Female" && age >= 65 )
+   ++seniorFemales;
+
+if ( semesterAverage >= 90 || finalExam >= 90 )
+   document.writeln( "Student grade is A" );
+
+if ( ! ( grade == sentinelValue ) )
+   document.writeln( "The next grade is " + grade );
+
+document.writeln( 4 && 0 );     // 0
+document.writeln( "A" || 3 );   // A
+document.writeln( "" || 3 );    // 3`,
+ fmt:[['&&','AND'],['||','OR'],['!','NOT (unary)'],[A('أولوية','Precedence'),'&& > ||']],
+ demoTip:A('جرّب قيم ثانية مكان 4 و 0 و "A".','Try other values instead of 4, 0 and "A".'),
+ demo:{type:'js',code:'document.writeln( "<p>4 && 0 → " + ( 4 && 0 ) + "</p>" );\ndocument.writeln( "<p>\\"A\\" || 3 → " + ( "A" || 3 ) + "</p>" );\ndocument.writeln( "<p>7 < 3 → " + ( 7 < 3 ) + "</p>" );\nvar B = "";\ndocument.writeln( "<p>\\"\\" || 3 → " + ( B || 3 ) + "</p>" );\ndocument.writeln( "<p>121 != 122 → " + ( 121 != 122 ) + "</p>" );\ndocument.writeln( "<p>!true → " + !true + "</p>" );',h:240},
+ errIntro:A('فخاخ الاختبار:','Exam traps:'),errs:[['4 && 0 → false',A('يرجّع القيمة نفسها: 0','It returns the value itself: 0')],['"" || 3 → ""',A('النص الفاضي false، فيرجّع 3','The empty string is false, so it returns 3')],['|| أعلى من &&',A('العكس: && أعلى','The opposite: && is higher')]],errOutro:'',
+ exam:A(['&& الاثنين · || واحد يكفي · ! يقلب (unary)','&& أعلى من || · من اليسار لليمين','short-circuit: يوقف أول ما تنعرف النتيجة','true: رقم غير صفر · نص فيه حروف (فاينل 2023) · objects','false: 0 · "" · null · متغير بدون قيمة','فاينل 2022: 4&&0=0 · A||3=A · 7<3=false · ""||3=3 · 121!=122=true'],['&& both · || either · ! reverses (unary)','&& above || · left to right','Short-circuit: stops once the result is known','true: nonzero numbers · non-empty strings (Final 2023) · objects','false: 0 · "" · null · uninitialized variables','Final 2022: 4&&0=0 · A||3=A · 7<3=false · ""||3=3 · 121!=122=true']),
+ quiz:[
+  ['Any string in logical operator that contains characters is considered to be true',TF,0,'The empty string is false.','f23'],
+  ['What is the result of 4 && 0 ?',['4','0','true','undefined'],1,'&& returns the first false value. Final 2022 written question.','f22'],
+  ['What is the result of "A" || 3 ?',['A','3','true','false'],0,'|| returns the first true value. Final 2022 written question.','f22'],
+  ['var B = ""; What is the result of B || 3 ?',['""','3','true','false'],1,'The empty string is false. Final 2022 written question.','f22'],
+  ['The && operator has a higher precedence than the || operator.',TF,0,'Section 8.8.'],
+  ['An expression containing && or || is evaluated only until truth or falsity is known. This is called ______.',['short-circuit evaluation','precedence','associativity','negation'],0,'Section 8.8.'],
+  ['The ! operator is a ______ operator.',['binary','ternary','unary','relational'],2,'It has a single operand.'],
+  ['The numeric value zero is considered to be true.',TF,1,'Zero is false.'],
+  ['The value null and variables that have been declared but not initialized are considered to be false.',TF,0,'Section 8.9.'],
+  ['Which condition is true only when both x > 0 and y > 0?',['x > 0 || y > 0','x > 0 && y > 0','!( x > 0 )','x > 0 ! y > 0'],1,'Logical AND.']],
+ task:{kind:'output',src:'f22',lang:'js',prompt:A('فاينل 2022: اكتب نتيجة كل عملية سطر بسطر بنفس الترتيب:\n4 && 0\n"A" || 3\n7 < 3\n"" || 3   (نص فاضي)\n121 != 122','Final 2022: write the result of each operation, one per line, in order:\n4 && 0\n"A" || 3\n7 < 3\n"" || 3   (empty string)\n121 != 122'),answer:'0\nA\nfalse\n3\ntrue',sol:'0\nA\nfalse\n3\ntrue',solNote:A('&& يرجّع أول قيمة false، و || يرجّع أول قيمة true.','&& returns the first false value; || returns the first true value.')}}
+];
+const CH9={num:9,short:A('تحكم 2','Control 2'),title:'JavaScript: Control Statements, Part 2',sub:A('أساسيات العدّاد، for و Math.pow، switch، do…while، break و continue، والعمليات المنطقية. 7 دروس.','Counter essentials, for and Math.pow, switch, do…while, break and continue, and logical operators. 7 lessons.'),lessons:L9,
+ test:{mc:[L9[0].quiz[0],L9[2].quiz[0],L9[3].quiz[0],L9[3].quiz[1],L9[4].quiz[0],L9[6].quiz[0],L9[5].quiz[4],L9[5].quiz[5]],
+  written:[
+   {kind:'output',src:'f22',part:'JavaScript',lang:'js',title:A('الناتج مع continue','Output with continue'),head:'B. Find the final of result (output)',prompt:A('اكتب الناتج سطر بسطر.','Write the output line by line.'),code:'var b=0;\nfor (var count = 1; count <= 8; ++count )\n{\n   b = count * 2;\n   if ( b == 14 )\n      continue;\n   document.writeln("<p>" +b +"</p>");\n} //end for\ndocument.writeln(\n   "<p>Broke out of loop at b = " + b + "</p>" );',answer:'2\n4\n6\n8\n10\n12\n16\nBroke out of loop at b = 16',sol:'2\n4\n6\n8\n10\n12\n16\nBroke out of loop at b = 16',solNote:A('14 تتخطى بس، والحلقة تكمل لين count = 8 فـ b = 16.','Only 14 is skipped; the loop runs to count = 8, so b = 16.')},
+   {kind:'output',src:'f22',part:'JavaScript',lang:'js',title:A('الناتج مع break','Output with break'),head:'B. Find the final of result (output)',prompt:A('اكتب الناتج سطر بسطر.','Write the output line by line.'),code:'var b=0;\nfor (var count = 1; count <= 8; ++count )\n{\n   b = count * 2;\n   if ( b == 14 )\n      break\n   document.writeln("<p>" +b +"</p>");\n} //end for\ndocument.writeln(\n   "<p>Broke out of loop at b = " + b + "</p>" );',answer:'2\n4\n6\n8\n10\n12\nBroke out of loop at b = 14',sol:'2\n4\n6\n8\n10\n12\nBroke out of loop at b = 14',solNote:A('break يطلع لما b = 14، و b تبقى 14.','break exits when b = 14, and b stays 14.')},
+   {kind:'output',src:'f23',part:'JavaScript',lang:'js',title:A('الناتج مع break (2023)','Output with break (2023)'),head:'A. Find the final of result (output)',prompt:A('اكتب الناتج سطر بسطر.','Write the output line by line.'),code:'var b=0;\nfor (var count = 1; count <= 5; ++count )\n{  b = count * 2;\n   if ( b == 6 )\n      break;\n   document.writeln("<p>" +b +"</p>");\n} //end for\ndocument.writeln("<p>Broke out of loop at b = " + b + "</p>" );',answer:'2\n4\nBroke out of loop at b = 6',sol:'2\n4\nBroke out of loop at b = 6'},
+   {kind:'output',src:'f22',part:'JavaScript',lang:'js',title:A('النتيجة المنطقية','Operational result'),head:'A. Find the operational result',prompt:'4 && 0\n"A" || 3\n7 < 3\nvar B = "" ;  B || 3\n121 != 122',answer:'0\nA\nfalse\n3\ntrue',sol:'0\nA\nfalse\n3\ntrue'},
+   {kind:'js',src:'f23',part:'JavaScript',title:A('do…while (أكمل الفراغات)','do…while (complete the blanks)'),head:'B. Complete the blanks based on the following output',prompt:A('اكتب الكود كامل اللي يطلع:\nThis is an h2 level head\nThis is an h3 level head\nThis is an h4 level head','Write the full code that outputs:\nThis is an h2 level head\nThis is an h3 level head\nThis is an h4 level head'),
+    rules:[[has(/do\s*\{/),'do {'],[has(/while\s*\(\s*counter\s*<=\s*4\s*\)/),'while ( counter <= 4 );'],[outHas(/<h3>This is an h3 level head<\/h3>/),'h3'],[r=>!/<h5>/.test(r.out)&&/<h4>/.test(r.out),A('h2 إلى h4 بس','h2 to h4 only')]],
+    sol:'var counter = 2;\ndo {\n  document.writeln ("<h" + counter + ">This is " + "an h" + counter + " level head" + "</h" + counter + ">");\n  ++counter;\n}\nwhile ( counter <= 4);'},
+   {kind:'js',src:'f23',part:'JavaScript',title:A('while: من 1 إلى 20، خمسة في كل سطر','while: 1 to 20, five per line'),head:'C. Write a JavaScript statement or a set of statements',prompt:A('اطبع الأعداد من 1 إلى 20 بحلقة while والمتغير x، خمسة أعداد بس في كل سطر.','Print the integers from 1 to 20 using a while loop and the counter variable x. Print only five integers per line.'),
+    rules:[[has(/while\s*\(/),'while'],[has(/%\s*5/),'x % 5'],[r=>lines(r.out).length===4,A('4 أسطر','4 lines')],[r=>/^1\s+2\s+3\s+4\s+5$/.test(lines(r.out)[0]||''),A('السطر الأول 1 إلى 5','First line 1 to 5')]],
+    sol:'var x = 1;\nwhile ( x <= 20 ) {\n   document.write( x + " " );\n   if ( x % 5 == 0 )\n      document.writeln( "<br>" );\n   ++x;\n}'}]},
+ testNote:A('كل أسئلة الفصل 9 اللي طلعت في فاينل 2022 و 2023، منسوخة بنفس صياغتها. أسئلة الناتج (break و continue) طلعت في الفاينلين.','Every Chapter 9 question from Final 2022 and 2023, copied as written. The break/continue output question appeared in both finals.')};
+
+/* ======================= Chapter 11 ======================= */
+const L11=[
+{slide:A('سلايد 3 إلى 8','Slides 3 to 8'),title:A('معنى الأثر المحلي والعالمي، والأثر المحلي','Local vs global impact, and local impact'),lang:'html',
+ idea:A('الأثر المحلي: أثر أنظمة الويب على حياة المجتمع المحلي (المواطن السعودي). الأثر العالمي: أثر نظام يتعدى حدود الدول.','Local impact: the effect of web systems on the local community (Saudi citizens). Global impact: a system affecting lives across country borders.'),
+ what:A(`<ul><li><b>Local impact</b>: ملاحظة أثر الأنظمة المبنية على الويب والتقنيات المرتبطة فيها على حياة <b>المجتمع المحلي</b>، وفي حالتنا <b>المواطن السعودي</b>.</li>
+  <li><b>Global impact</b>: أي نظام يأثر على حياة الناس <b>عبر حدود دول كثيرة</b> أو حدود جغرافية.</li>
+  <li>الأثر يتقسم: <b>فردي (Individual)</b> و<b>مجتمعي (Societal)</b> و<b>بيئي (Environmental)</b>، في السياق المحلي والعالمي.</li></ul>
+  <h4>الأثر المحلي: فردي ومجتمعي</h4><ul>
+  <li>تطوير أنظمة الويب خلّى كثير من <b>الخدمات الحكومية</b> سلسة وأونلاين.</li>
+  <li>مادة أنظمة الويب مهمة لبناء <b>مبرمجين شباب</b> يساعدون في تقدم المملكة في مجال التقنية.</li>
+  <li>تسهّل <b>خدمات تتمحور حول المواطن</b>، وخدمات الصحة والدفاع.</li>
+  <li>مثال: بوابة <b>moi.gov.sa</b> وتطبيق <b>أبشر</b> خلوا خدمات كثيرة تنقضى من البيت.</li>
+  <li>أنظمة الويب <b>ركيزة</b> لحل المشاكل اليدوية بالرقمنة (digitization).</li>
+  <li>الخدمات المبنية على الويب <b>أسرع وأرخص</b> من الأنظمة الورقية (file processing).</li></ul>
+  <h4>الأثر البيئي المحلي</h4><ul>
+  <li>تخزين البيانات في قواعد البيانات = <b>تقليل استخدام الورق</b>.</li>
+  <li>في المملكة تقليل الورق أهم بسبب <b>مصادر تصنيعه</b> مثل الخشب والمواد اللجنوسليلوزية (القطن وقش الرز والقمح).</li>
+  <li>الخدمات أونلاين تقلل <b>تنقل المواطنين</b> للمكاتب، فتقل <b>انبعاثات الكربون</b> من السيارات.</li></ul>`,
+ `<ul><li><b>Local impact</b>: observing the effect of web-based systems and related technologies on the life of <b>local communities</b>; in our case, <b>Saudi citizens</b>.</li>
+  <li><b>Global impact</b>: any system that affects human life <b>across the borders of multiple countries</b> or geographical boundaries.</li>
+  <li>Impact is <b>Individual</b>, <b>Societal</b> and <b>Environmental</b>, in a local and a global context.</li></ul>
+  <h4>Local impact: individual and societal</h4><ul>
+  <li>Web systems have made many <b>governmental services</b> seamless and online.</li>
+  <li>The Web Systems course helps build <b>young software professionals</b> for the progress of KSA in IT.</li>
+  <li>They facilitate <b>citizen-centric services</b>, and health and defense services.</li>
+  <li>Example: the <b>moi.gov.sa</b> portal and the <b>Absher</b> app let citizens use many services from home.</li>
+  <li>Web systems are <b>main pillars</b> of solving manual problems through digitization.</li>
+  <li>Web-based services are <b>faster and cheaper</b> than traditional file-processing systems.</li></ul>
+  <h4>Local environmental impact</h4><ul>
+  <li>Storing data in databases <b>reduces paper usage</b>.</li>
+  <li>In KSA this matters more because of paper's <b>manufacturing sources</b>, such as wood and lignocellulosic materials (cotton, rice or wheat straw).</li>
+  <li>Online services lower citizens' <b>physical movement</b> to offices, which lowers vehicle <b>carbon emissions</b>.</li></ul>`),
+ code:`Impact of web systems
+ ├─ Local  (Saudi citizens)
+ │   ├─ Individual & Societal: online government services (moi.gov.sa, Absher),
+ │   │                         young IT professionals, citizen-centric services,
+ │   │                         digitization, faster and cheaper than paper files
+ │   └─ Environmental: less paper (wood, cotton, rice/wheat straw),
+ │                     less travel to offices → less carbon
+ └─ Global (across countries) → next lesson`,
+ fmt:[['Local',A('المجتمع المحلي (المواطن السعودي)','local community (Saudi citizens)')],['Global',A('عبر حدود الدول','across country borders')],[A('الأنواع','Types'),'Individual · Societal · Environmental']],
+ demoTip:A('افتح كل بطاقة واختبر نفسك قبل ما تشوف الجواب.','Open each card and test yourself before reading the answer.'),
+ demo:A(`<details><summary>وش الفرق بين Local و Global impact؟</summary><p>Local: على المجتمع المحلي (المواطن السعودي). Global: يتعدى حدود الدول.</p></details>
+  <details><summary>اذكر مثال سعودي على الأثر المحلي.</summary><p>بوابة وزارة الداخلية moi.gov.sa وتطبيق أبشر.</p></details>
+  <details><summary>ليش تقليل الورق أهم في المملكة؟</summary><p>بسبب مصادر تصنيعه مثل الخشب والمواد اللجنوسليلوزية (القطن وقش الرز والقمح).</p></details>
+  <details><summary>كيف الخدمات الأونلاين تقلل التلوث؟</summary><p>تقلل تنقل المواطنين للمكاتب، فتقل انبعاثات الكربون من السيارات.</p></details>`,
+ `<details><summary>What is the difference between local and global impact?</summary><p>Local: on the local community (Saudi citizens). Global: across country borders.</p></details>
+  <details><summary>Give a Saudi example of local impact.</summary><p>The moi.gov.sa portal and the Absher app.</p></details>
+  <details><summary>Why is reducing paper more important in KSA?</summary><p>Because of its manufacturing sources, such as wood and lignocellulosic materials (cotton, rice or wheat straw).</p></details>
+  <details><summary>How do online services reduce pollution?</summary><p>They lower physical travel to offices, which lowers vehicle carbon emissions.</p></details>`),
+ errIntro:A('لا تخلط:','Don\'t mix up:'),errs:[[A('Absher = global impact','Absher = global impact'),A('أثر محلي (المواطن السعودي)','Local impact (Saudi citizens)')],[A('أنظمة الويب أغلى من الورقية','Web systems cost more than paper ones'),A('أسرع وأرخص','Faster and cheaper')]],errOutro:'',
+ exam:A(['Local = المجتمع المحلي (المواطن السعودي)','Global = عبر حدود دول كثيرة','3 أنواع: Individual · Societal · Environmental','moi.gov.sa و Absher = خدمات من البيت','أسرع وأرخص من file processing','بيئي: ورق أقل + تنقل أقل = كربون أقل'],['Local = local community (Saudi citizens)','Global = across multiple countries','3 types: Individual · Societal · Environmental','moi.gov.sa and Absher = services from home','Faster and cheaper than file processing','Environmental: less paper + less travel = less carbon']),
+ quiz:[
+  ['Observing the effect of web-based systems on the life of local communities (Saudi citizens) is called ______.',['global impact','local impact','environmental impact','digitization'],1,'Chapter 11, slide 5.'],
+  ['Any system that affects human life across the borders of multiple countries is said to have ______.',['local impact','global impact','individual impact','no impact'],1,'Slide 5.'],
+  ['The moi.gov.sa portal and the Absher app are examples of the local impact of web systems.',TF,0,'Services can be used from home.'],
+  ['Web system-based services are slower and more expensive than traditional file processing systems.',TF,1,'They are faster and cheaper.'],
+  ['Which is an environmental impact of web systems in the local context?',['More paper usage','Reduction in paper usage','More travel to offices','Higher carbon emissions'],1,'Data is stored in databases.'],
+  ['Online access to services lowers citizens\' physical movement to offices, which lowers vehicle carbon pollution.',TF,0,'Slide 8.'],
+  ['Reducing paper usage is more important in KSA due to the availability of its manufacturing sources, such as wood and lignocellulosic materials.',TF,0,'Slide 8.'],
+  ['Web systems are main pillars of solving manual problems through ______.',['digitization','paper files','travel','printing'],0,'Slide 7.'],
+  ['Which is NOT one of the impact contexts discussed in Chapter 11?',['Individual','Societal','Environmental','Military budget'],3,'Individual, societal and environmental.'],
+  ['Web systems could facilitate citizen-centric services, and health and defense services, crucial for local community development.',TF,0,'Slide 6.']],
+ task:{kind:'self',prompt:A('اشرح الأثر البيئي لأنظمة الويب في السياق المحلي (نقطتين).','Explain the environmental impact of web systems in the local context (two points).'),sol:A('1) تخزين البيانات في قواعد البيانات يقلل استخدام الورق، وهذا مهم في المملكة بسبب مصادر تصنيعه مثل الخشب والقطن وقش الرز والقمح.\n2) الخدمات الأونلاين تقلل تنقل المواطنين للمكاتب، فتقل انبعاثات الكربون من السيارات.','1) Storing data in databases reduces paper usage, which matters in KSA because of its sources such as wood, cotton and rice or wheat straw.\n2) Online services lower citizens\' travel to offices, which lowers vehicle carbon emissions.')}},
+
+{slide:A('سلايد 9 إلى 13','Slides 9 to 13'),title:A('الأثر العالمي ومميزات أنظمة الويب','Global impact and the benefits of web systems'),lang:'html',
+ idea:A('أنظمة الويب تأثر على مليارات الناس حول العالم، ولها 6 مميزات: تكلفة تطوير قليلة، سهولة التثبيت والصيانة، الوصول من أي مكان، أمان مركزي، كفاءة أعلى، وسهولة مشاركة البيانات.','Web systems affect billions of lives worldwide, and they have 6 benefits: low development cost, easy installation and maintenance, access everywhere, centralized security, increased efficiency, and easy data sharing.'),
+ what:A(`<ul><li>أنظمة الويب تقدر تأثر على حياة الإنسان على <b>مستوى العالم</b>. مثال: <b>help.unicef.org</b> والمنظمات غير الربحية (NGOs) وبوابات الصحة.</li></ul>
+  <h4>الأثر الفردي والمجتمعي العالمي</h4><ul>
+  <li>التقنية غيّرت كل جوانب الحياة، وتعتبر <b>أكثر تقنية مؤثرة (disruptive) في القرن العشرين</b>.</li>
+  <li>الإنترنت والويب وملايين أنظمة الويب تأثر على <b>مليارات</b> الناس.</li>
+  <li>أغلب الأثرياء في العالم من خلفية حاسوبية ويفهمون تقنيات الويب، و<b>كل صناعة</b> تأثرت.</li>
+  <li>فيه معلومات مفصلة عن أي موضوع، والأنظمة تسهّل <b>التنسيق عبر الحدود</b> بين المنظمات والشركات ومقدمي الخدمات.</li>
+  <li>تقدر توصل لها <b>في أي وقت ومن أي مكان</b>.</li></ul>
+  <h4>الأثر البيئي العالمي</h4><ul><li>أغلب الخدمات صارت أونلاين = <b>ورق أقل</b>.</li><li>تساعد في تخفيف <b>الزحمة المرورية</b> وتقليل <b>انبعاثات الكربون</b>.</li></ul>
+  <h4>مميزات أنظمة الويب (6)</h4><ol><li>Low development cost</li><li>Easy Installation and Maintenance</li><li>Accessible Everywhere</li><li>Centralized Security</li><li>Increased efficiency</li><li>Easy Data Sharing and Collaboration</li></ol>`,
+ `<ul><li>Web systems can impact human life at a <b>global scale</b>. Example: <b>help.unicef.org</b>, NGOs and health portals.</li></ul>
+  <h4>Global individual and societal impact</h4><ul>
+  <li>IT has changed every aspect of life and is called the <b>most disruptive technology of the 20th century</b>.</li>
+  <li>The Internet, the web and millions of web systems impact <b>billions</b> of lives.</li>
+  <li>Most of the world's rich individuals come from a computing background, and <b>every industry</b> is affected.</li>
+  <li>Detailed information exists on every subject, and web systems enable <b>cross-border coordination</b> among organizations, businesses and service providers.</li>
+  <li>They can be accessed <b>any time, from anywhere</b>.</li></ul>
+  <h4>Global environmental impact</h4><ul><li>Most services are online = <b>less paper</b>.</li><li>They help control <b>traffic congestion</b> and lower <b>carbon emissions</b>.</li></ul>
+  <h4>Benefits of web systems (6)</h4><ol><li>Low development cost</li><li>Easy Installation and Maintenance</li><li>Accessible Everywhere</li><li>Centralized Security</li><li>Increased efficiency</li><li>Easy Data Sharing and Collaboration</li></ol>`),
+ code:`Global impact
+ ├─ Example: help.unicef.org, NGOs, health portals
+ ├─ Individual & Societal: most disruptive technology of the 20th century,
+ │   billions of lives, every industry, cross-border coordination,
+ │   any time from anywhere
+ └─ Environmental: less paper, less traffic congestion, lower carbon
+
+Benefits of Web Systems
+ 1. Low development cost         4. Centralized Security
+ 2. Easy Installation and        5. Increased efficiency
+    Maintenance                  6. Easy Data Sharing and Collaboration
+ 3. Accessible Everywhere`,
+ fmt:[[A('مثال عالمي','Global example'),'help.unicef.org · NGOs'],[A('المميزات','Benefits'),'6']],
+ demoTip:A('حاول تتذكر المميزات الست قبل ما تفتح الجواب.','Try to recall the six benefits before opening the answer.'),
+ demo:A(`<details><summary>اذكر المميزات الست لأنظمة الويب.</summary><ol><li>Low development cost</li><li>Easy Installation and Maintenance</li><li>Accessible Everywhere</li><li>Centralized Security</li><li>Increased efficiency</li><li>Easy Data Sharing and Collaboration</li></ol></details>
+  <details><summary>مثال على أثر عالمي؟</summary><p>help.unicef.org والمنظمات غير الربحية وبوابات الصحة.</p></details>
+  <details><summary>وش تعتبر التقنية بالنسبة للقرن العشرين؟</summary><p>أكثر تقنية مؤثرة (most disruptive technology of the 20th century).</p></details>`,
+ `<details><summary>List the six benefits of web systems.</summary><ol><li>Low development cost</li><li>Easy Installation and Maintenance</li><li>Accessible Everywhere</li><li>Centralized Security</li><li>Increased efficiency</li><li>Easy Data Sharing and Collaboration</li></ol></details>
+  <details><summary>An example of global impact?</summary><p>help.unicef.org, NGOs and health portals.</p></details>
+  <details><summary>What is IT called with respect to the 20th century?</summary><p>The most disruptive technology of the 20th century.</p></details>`),
+ errIntro:A('لا تخلط:','Don\'t mix up:'),errs:[['Distributed Security',A('الصح Centralized Security','It is Centralized Security')],['High development cost',A('الصح Low development cost','It is Low development cost')]],errOutro:'',
+ exam:A(['Global مثال: help.unicef.org و NGOs','IT = most disruptive technology of the 20th century','الوصول any time from anywhere','بيئي عالمي: ورق أقل + زحمة أقل + كربون أقل','6 مميزات: low cost · easy install & maintenance · everywhere · centralized security · efficiency · data sharing'],['Global example: help.unicef.org and NGOs','IT = most disruptive technology of the 20th century','Access any time from anywhere','Global environmental: less paper + less traffic + less carbon','6 benefits: low cost · easy install & maintenance · everywhere · centralized security · efficiency · data sharing']),
+ quiz:[
+  ['Which is an example of a web system with global impact mentioned in the slides?',['Absher','help.unicef.org','moi.gov.sa','A local school website'],1,'NGOs and health portals.'],
+  ['IT can be said to be the most disruptive technology of the ______ century.',['18th','19th','20th','21st'],2,'Slide 10.'],
+  ['Which is NOT one of the benefits of web systems?',['Low development cost','Accessible Everywhere','Centralized Security','High maintenance cost'],3,'Easy installation and maintenance.'],
+  ['Centralized Security is one of the benefits of web systems.',TF,0,'Slide 13.'],
+  ['Web systems can be accessed at any time from anywhere.',TF,0,'Slide 11.'],
+  ['Web system-based online services help control traffic congestion and lower carbon emission.',TF,0,'Slide 12.'],
+  ['Web systems facilitate ______ coordination among organizations, businesses and community service providers.',['only local','across the border','paper-based','offline'],1,'Slide 11.'],
+  ['How many benefits of web systems are listed in the slides?',['4','5','6','8'],2,'Slide 13.'],
+  ['Easy Data Sharing and Collaboration is one of the benefits of web systems.',TF,0,'Slide 13.'],
+  ['Every industry is affected by advanced web systems.',TF,0,'Slide 10.']],
+ task:{kind:'self',prompt:A('اذكر المميزات الست لأنظمة الويب.','List the six benefits of web systems.'),sol:'1. Low development cost\n2. Easy Installation and Maintenance\n3. Accessible Everywhere\n4. Centralized Security\n5. Increased efficiency\n6. Easy Data Sharing and Collaboration'}}
+];
+const CH11={num:11,short:A('الأثر','Impact'),title:'Local and Global Impact of Web System',sub:A('معنى الأثر المحلي والعالمي، الأثر الفردي والمجتمعي والبيئي، ومميزات أنظمة الويب. درسين.','Local vs global impact; individual, societal and environmental impact; benefits of web systems. 2 lessons.'),lessons:L11,
+ test:{mc:[],written:[{kind:'self',part:'Theory',title:A('سؤال مقالي','Essay question'),prompt:A('قارن بين الأثر المحلي والعالمي لأنظمة الويب مع مثال لكل واحد، واذكر أثر بيئي واحد.','Compare the local and global impact of web systems with an example of each, and give one environmental impact.'),sol:A('المحلي: أثر أنظمة الويب على المجتمع المحلي (المواطن السعودي)، مثل moi.gov.sa وأبشر.\nالعالمي: أثر يتعدى حدود الدول، مثل help.unicef.org.\nبيئي: ورق أقل وتنقل أقل، فتقل انبعاثات الكربون.','Local: the effect on the local community (Saudi citizens), e.g. moi.gov.sa and Absher.\nGlobal: an effect across country borders, e.g. help.unicef.org.\nEnvironmental: less paper and less travel, so lower carbon emissions.')}]},
+ testNote:A('ما لقينا أسئلة سابقة لهالفصل في فاينل 2022 و 2023، لأنه فصل جديد. حطينا سؤال مقالي بأسلوب الاختبار.','No past questions were found for this chapter in Final 2022 or 2023 (it is new), so here is an exam-style essay question.')};
+
+/* ======================= Final review (one card per chapter) ======================= */
+const R=(num,title,points,past,traps)=>({num,title,points,past,traps});
+const REVIEW={
+ intro:A(`مراجعة ليلة الفاينل: لكل فصل أهم النقاط اللي طلعت أو تكررت في الاختبارات السابقة. <b>شكل الفاينل في 2022 و 2023:</b> سؤال اختيار من متعدد، سؤال صح وخطأ، سؤال JavaScript كتابي (ناتج حلقات break و continue، نتيجة عمليات منطقية، أكمل do…while، اكتب جمل قصيرة)، وسؤال PHP كتابي (ناتج كود، واكتب سكربت). يعني فصول JavaScript و PHP هي الأهم.`,
+ `Final-night review: for each chapter, the points that appeared or repeated in past exams. <b>Final 2022 and 2023 format:</b> multiple choice, True/False, a written JavaScript question (break/continue loop output, logical-operator results, complete a do…while, write short statements), and a written PHP question (code output, write a script). So the JavaScript and PHP chapters matter most.`),
+ cards:[
+  R(3,'HTML5: Part 2',A(['<b>range</b>: شريط سحب <code>&lt;input type="range" min="1" max="100"&gt;</code> (طلع كتابة)','<b>datalist</b> يعطي اقتراحات لحقل نص · <b>autocomplete="on"</b> يرجع اللي كتبه المستخدم قبل','<b>summary</b> يعرض سهم يمين جنب العنوان داخل <b>details</b>','<b>wbr</b> مكان كسر سطر اختياري، <b>ما يظلل</b> النص (اللي يظلل mark)','<b>hidden input</b> يرسل بيانات يحددها كاتب الصفحة مع الفورم ولا تظهر','<b>colspan</b> يدمج أفقي، <b>rowspan</b> عمودي','فورم الكتابة: <code>tel</code> مع <code>pattern</code> و <code>required</code>، <code>month</code>، <code>range</code>، <code>email</code> مع <code>placeholder</code>، <code>submit</code> و <code>reset</code>']),A('Midterm 2022 و 2023 و 2017 · فاينل 2022 (colspan و hidden)','Midterm 2022, 2023, 2017 · Final 2022 (colspan, hidden)'),A(['summary تنحط <b>داخل</b> details','alt مطلوب في img'],['summary goes <b>inside</b> details','alt is required on img'])),
+  R(4,'CSS: Part 1',A(['CSS يفصل <b>الشكل</b> عن <b>البنية والمحتوى</b>','MIME type للـ style sheet: <code>text/css</code>','<b>Embedded</b> في الـ head · <b>inline</b> بالـ style attribute · <b>external</b> ملف <b>.css</b> (مو .html)','<code>.blue</code> تطبق على <code>class="blue"</code> · <b>id</b> اسم فريد','الأولوية: <b>author</b> فوق user و user agent','<code>div.fade:hover a {display:none}</code> = الرابط يختفي لما الماوس فوق الـ div','<b>background-attachment</b>: fixed يثبت الصورة · ontop مو قيمة لـ background-position','<b>padding</b> = المسافة بين المحتوى والحد','font-size للحجم مو الـ boldness (هذا font-weight)']),A('Midterm 2022 و 2023 و 2017 · أسئلة الكتابة: اكمل CSS','Midterm 2022, 2023, 2017 · written: fill in the CSS'),A(['external يتخزن .css','em = None of the above في سؤال 2022'],['External sheets are saved as .css','em = None of the above in the 2022 question'])),
+  R(5,'CSS: Part 2',A(['<code>text-shadow: horizontal vertical blur color</code> · horizontal <b>سالب = يسار</b>','blur = 1 يطلع ظل (الجملة «no shadow» غلط)','<b>radial gradient</b>: اللون يتدرج من نقطة داخلية لدائرة خارجية · ما يقبل <b>Time</b>','border-radius أكبر من نص أقصر ضلع = طرف دائري كامل','<code>-webkit-text-stroke</code> مو standard','فاينل 2022 كتابة: <code>h1 {text-shadow: 3px 3px 5px grey}</code> و border-radius و box-shadow و a:hover']),A('Midterm 2022 و 2023 (B) و 2017','Midterm 2022, 2023 (B), 2017'),A(['سالب في horizontal = يسار، في vertical = فوق'],['Negative horizontal = left, negative vertical = up'])),
+  R(6,'PHP',A(['PHP لصفحات <b>dynamic</b> (مو static): طلعت صح وخطأ في الفاينلين','الملف ينتهي بـ <b>.php</b> · الكود بين <code>&lt;?php ?&gt;</code> · المتغير يبدأ بـ $ وما يبدأ برقم ($123 غلط)','<b>gettype</b> يرجع النوع · <b>settype</b> يحوّل (double → int يقص)','<b>foreach</b> للـ arrays · المؤشر الداخلي <b>reset</b> يرجعه لأول عنصر · <b>count</b> عدد العناصر','<b>associative arrays</b> = indices مو أرقام','<b>strcmp</b> يقارن نصين (مو أرقام)','<b>$$variable</b> = variable variable','PHP يشتغل على السيرفر، والمتصفح يستلم HTML بس','الكتابي: ناتج كود (gettype/settype، arrays، strcmp) + سكربت ($states و explode، أو عرض نتيجة SQL)']),A('فاينل 2022 و 2023 (أكثر فصل في الـ MC والـ TF) · Exam 2026','Final 2022 and 2023 (most MC/TF) · Exam 2026'),A(['static ← خطأ، الصح dynamic','strcmp مو للأرقام','setcookie قبل أي HTML'],['static is false; it is dynamic','strcmp is not for integers','setcookie before any HTML output'])),
+  R(7,'JavaScript: Introduction to Scripting',A(['ملف خارجي: <code>&lt;script src="foo.js"&gt;</code> (الفاينلين)','<b>write</b> ما ينزل سطر · writeln يضيف سطر جديد (الجملة عن write: خطأ)','<code>parseInt("He was 40")</code> = <b>NaN</b>','اسم متغير غلط: <b>1Monkey</b> (يبدأ برقم)','<b>prompt</b> ياخذ قيمة وحدة كل مرة (الجملة «different values at a time»: خطأ)','<code>if (i == 5)</code> بالأقواس و ==','= إسناد، == مقارنة · % باقي القسمة (17 % 5 = 2)','الكتابي: سكربت يقرأ رقمين بـ prompt و parseInt ويقارن بـ if']),A('فاينل 2022 و 2023 · Midterm 2026','Final 2022 and 2023 · Midterm 2026'),A(['null يكتب كلمة "null"','== مكان = خطأ logic'],['Writing null shows the word "null"','= instead of == is a logic error'])),
+  R(8,'JavaScript: Control Statements, Part 1',A(['<b>sentinel</b> يدل على نهاية إدخال البيانات (فاينل 2023: صح) · indefinite repetition','counter-controlled = <b>definite</b> · total يبدأ بصفر','if single · if…else double · switch multiple · 4 تكرار','<b>?:</b> المعامل الوحيد ternary','++x زد أول · x++ استخدم أول','فاينل 2023 كتابة: <code>z = x++ + y;</code> و <code>q %= divisor;</code>','فاينل 2023 ناتج: <code>c = 3; c += 2; d = 4; d -= 1;</code> → The value of c is : 5 The value of d is : 3 (سطر واحد لأن write)']),A('فاينل 2022 و 2023','Final 2022 and 2023'),A(['z = ++x + y غلط هنا لأن المطلوب «بعد الحساب»','write ما ينزل سطر'],['z = ++x + y is wrong: "after the calculation" means x++','write does not start a new line'])),
+  R(9,'JavaScript: Control Statements, Part 2',A(['<b>break/continue ناتج</b>: طلع في الفاينلين (7.5 درجة في 2022). اكتب جدول count و b','break عند 14 (count ≤ 8): 2 4 6 8 10 12 ثم b = 14','continue عند 14: 2 4 6 8 10 12 16 ثم b = 16','break عند 6 (count ≤ 5): 2 4 ثم b = 6','<b>do…while</b>: الجسم مرة على الأقل · <code>do { } while ( ); </code> · أكمل h2 إلى h4','<b>break</b> آخر كل case ويطلع من switch (صح) · <b>default</b> مو هو اللي يطلع (خطأ)','<b>Math.pow(x, y)</b> = x أُس y · <code>Math.pow( 2.5, 3 )</code>','العمليات المنطقية: 4&&0 = 0 · "A"||3 = A · 7<3 = false · ""||3 = 3 · 121!=122 = true · نص فيه حروف = true','HTML5: \' أو " حول قيمة <b>attribute</b> (مو object: خطأ)','while من 1 إلى 20، خمسة في كل سطر: <code>if ( x % 5 == 0 ) document.writeln("&lt;br&gt;");</code>']),A('فاينل 2022 و 2023 (أكثر فصل في الكتابي)','Final 2022 and 2023 (most of the written part)'),A(['مع continue المتغير يبقى فيه آخر قيمة','مع break القيمة اللي سببت الخروج تبقى','&& و || يرجعون القيمة نفسها مو true/false'],['With continue, the variable keeps the last value','With break, the value that caused the exit stays','&& and || return the operand itself, not true/false'])),
+  R(11,'Local and Global Impact of Web System',A(['Local = المجتمع المحلي (المواطن السعودي) · Global = عبر حدود الدول','3 أنواع: Individual · Societal · Environmental','محلي: moi.gov.sa و أبشر · أسرع وأرخص من الورق · رقمنة','بيئي: ورق أقل (الخشب والقطن وقش الرز والقمح) + تنقل أقل = كربون أقل','عالمي: help.unicef.org و NGOs · most disruptive technology of the 20th century','6 مميزات: Low development cost · Easy Installation and Maintenance · Accessible Everywhere · Centralized Security · Increased efficiency · Easy Data Sharing and Collaboration']),A('فصل جديد، ما طلع في فاينل 2022 و 2023. احفظ التعاريف والمميزات الست','New chapter, not in Final 2022 or 2023. Memorize the definitions and the six benefits'),A(['Centralized مو Distributed','Absher محلي مو عالمي'],['Centralized, not Distributed','Absher is local, not global']))
+ ]};
+const REV_EN={
+3:['<b>range</b>: a slider <code>&lt;input type="range" min="1" max="100"&gt;</code> (asked as a written question)','<b>datalist</b> gives options for a text input · <b>autocomplete="on"</b> helps re-enter previous text','<b>summary</b> shows a right-pointing arrow next to the caption inside <b>details</b>','<b>wbr</b> marks an optional line break; it does <b>not</b> highlight text (mark does)','<b>hidden input</b> sends data set by the page author with the form, without showing it','<b>colspan</b> merges horizontally, <b>rowspan</b> vertically','Written form: <code>tel</code> with <code>pattern</code> and <code>required</code>, <code>month</code>, <code>range</code>, <code>email</code> with <code>placeholder</code>, <code>submit</code> and <code>reset</code>'],
+4:['CSS separates <b>presentation</b> from <b>structure and content</b>','Style sheet MIME type: <code>text/css</code>','<b>Embedded</b> in the head · <b>inline</b> with the style attribute · <b>external</b> file saved as <b>.css</b> (not .html)','<code>.blue</code> applies to <code>class="blue"</code> · <b>id</b> gives a unique name','Precedence: <b>author</b> styles beat user and user agent styles','<code>div.fade:hover a {display:none}</code> = the link disappears when the mouse is over the div','<b>background-attachment</b>: fixed keeps the image in place · ontop is not a background-position value','<b>padding</b> = distance between the content and the border','font-size is the size, not the boldness (that is font-weight)'],
+5:['<code>text-shadow: horizontal vertical blur color</code> · negative horizontal = <b>left</b>','A blur of 1 still shows a shadow ("no shadow" is false)','<b>radial gradient</b>: color changes from an inner point to an outer circle · it does not accept <b>Time</b>','A border-radius greater than half the shortest side gives a fully round end','<code>-webkit-text-stroke</code> is nonstandard','Final 2022 written: <code>h1 {text-shadow: 3px 3px 5px grey}</code>, border-radius, box-shadow and a:hover'],
+6:['PHP creates <b>dynamic</b> pages (not static): a True/False in both finals','Files end with <b>.php</b> · code goes in <code>&lt;?php ?&gt;</code> · variables start with $ and not a digit ($123 is invalid)','<b>gettype</b> returns the type · <b>settype</b> converts (double → int truncates)','<b>foreach</b> iterates arrays · <b>reset</b> moves the internal pointer to the first element · <b>count</b> gives the number of elements','<b>associative arrays</b> = nonnumeric indices','<b>strcmp</b> compares two strings (not integers)','<b>$$variable</b> = a variable variable','PHP runs on the server; the browser receives only HTML','Written: code output (gettype/settype, arrays, strcmp) + a script ($states and explode, or showing SQL results)'],
+7:['External file: <code>&lt;script src="foo.js"&gt;</code> (both finals)','<b>write</b> does not start a new line; writeln does (the statement about write is False)','<code>parseInt("He was 40")</code> = <b>NaN</b>','Invalid variable name: <b>1Monkey</b> (starts with a digit)','<b>prompt</b> gets one value at a time ("different values at a time" is False)','<code>if (i == 5)</code> with parentheses and ==','= assigns, == compares · % is the remainder (17 % 5 = 2)','Written: read two numbers with prompt and parseInt, compare with if'],
+8:['A <b>sentinel</b> indicates the end of data entry (Final 2023: True) · indefinite repetition','Counter-controlled = <b>definite</b> · initialize total to zero','if single · if…else double · switch multiple · 4 repetition statements','<b>?:</b> is the only ternary operator','++x increments first · x++ uses first','Final 2023 written: <code>z = x++ + y;</code> and <code>q %= divisor;</code>','Final 2023 output: <code>c = 3; c += 2; d = 4; d -= 1;</code> → The value of c is : 5 The value of d is : 3 (one line, because write)'],
+9:['<b>break/continue output</b>: in both finals (7.5 marks in 2022). Make a table of count and b','break at 14 (count ≤ 8): 2 4 6 8 10 12, then b = 14','continue at 14: 2 4 6 8 10 12 16, then b = 16','break at 6 (count ≤ 5): 2 4, then b = 6','<b>do…while</b>: the body runs at least once · <code>do { } while ( );</code> · complete h2 to h4','<b>break</b> is the last statement of each case and exits the switch (True) · <b>default</b> does not exit (False)','<b>Math.pow(x, y)</b> = x to the y th power · <code>Math.pow( 2.5, 3 )</code>','Logical results: 4&&0 = 0 · "A"||3 = A · 7<3 = false · ""||3 = 3 · 121!=122 = true · a non-empty string is true','HTML5: \' or " around an <b>attribute</b> value ("object" is False)','while from 1 to 20, five per line: <code>if ( x % 5 == 0 ) document.writeln("&lt;br&gt;");</code>'],
+11:['Local = local community (Saudi citizens) · Global = across country borders','3 types: Individual · Societal · Environmental','Local: moi.gov.sa and Absher · faster and cheaper than paper · digitization','Environmental: less paper (wood, cotton, rice and wheat straw) + less travel = less carbon','Global: help.unicef.org and NGOs · most disruptive technology of the 20th century','6 benefits: Low development cost · Easy Installation and Maintenance · Accessible Everywhere · Centralized Security · Increased efficiency · Easy Data Sharing and Collaboration']};
+if(EN)REVIEW.cards.forEach(c=>{if(REV_EN[c.num])c.points=REV_EN[c.num]});
+return {CH8,CH9,CH11,REVIEW};
+};
+
+</script>
+<script>
+
+/* ===================== IT1390 · mock final exams (same layout as Final 2022 and 2023) ===================== */
+window.__WEBFIN=function(H){
+const TF=H.TF,runJS=H.runJS,EN=!!H.en,A=(ar,en)=>EN?en:ar,CH=H.chapters;
+const PHP=[{"code": "<?php\n$a = \"7 apples\";\n$b = 3.9;\n$c = array( 1, 2, 3 );\nprint( gettype( $a ) . \"<br />\" );\nsettype( $a, \"integer\" );\nprint( $a . \"<br />\" );\nsettype( $b, \"integer\" );\nprint( $b . \"<br />\" );\nprint( gettype( $c ) . \"<br />\" );\nprint( count( $c ) . \"<br />\" );\n?>", "answer": "string\n7\n3\narray\n3"}, {"code": "<?php\n$fourth = array( \"January\" => \"first\", \"February\" => \"second\",\n   \"March\" => \"third\" );\nforeach ( $fourth as $element => $value )\n   print( \"$element is the $value month<br />\" );\nprint( \"Total: \" . count( $fourth ) . \"<br />\" );\n?>", "answer": "January is the first month\nFebruary is the second month\nMarch is the third month\nTotal: 3"}, {"code": "<?php\n$fruits = array( \"apple\", \"orange\", \"banana\" );\nfor ( $i = 0; $i < count( $fruits ); ++$i )\n{\n   if ( strcmp( $fruits[ $i ], \"banana\" ) < 0 )\n      print( $fruits[ $i ] . \" is less than banana<br />\" );\n   elseif ( strcmp( $fruits[ $i ], \"banana\" ) > 0 )\n      print( $fruits[ $i ] . \" is greater than banana<br />\" );\n   else\n      print( $fruits[ $i ] . \" is equal to banana<br />\" );\n}\n?>", "answer": "apple is less than banana\norange is greater than banana\nbanana is equal to banana"}, {"code": "<?php\ndefine( \"VALUE\", 5 );\n$a = 10;\n$a += VALUE;\nprint( \"a = $a<br />\" );\n$a .= \" units\";\nprint( gettype( $a ) . \"<br />\" );\nprint( \"$a<br />\" );\n$num = 14.7;\nsettype( $num, \"integer\" );\nprint( \"$num<br />\" );\n?>", "answer": "a = 15\nstring\n15 units\n14"}, {"code": "<?php\n$third = array( \"ArtTic\" => 21, \"LunaTic\" => 18, \"GalAnt\" => 23 );\nfor ( reset( $third ); $element = key( $third ); next( $third ) )\n   print( \"$element is \" . $third[ $element ] . \"<br />\" );\nif ( preg_match( \"/Tic$/\", \"LunaTic\" ) )\n   print( \"Tic found at the end<br />\" );\n?>", "answer": "ArtTic is 21\nLunaTic is 18\nGalAnt is 23\nTic found at the end"}];
+const lines=s=>String(s).replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|h\d|div|li)>/gi,'\n').replace(/<[^>]+>/g,'').split('\n').map(x=>x.trim()).filter(Boolean);
+const outOf=code=>lines(runJS(code).out).join('\n');
+const has=re=>r=>re.test(r.code),outHas=re=>r=>re.test(r.out);
+/* question pools per chapter: past questions first, then the rest */
+const pool=(num,tf)=>{const ch=CH.find(c=>c.num===num);if(!ch)return [];
+  const all=[];ch.lessons.forEach(l=>l.quiz.forEach(q=>all.push(q)));
+  const seen=new Set(),out=[];all.filter(q=>(q[1]===TF)===tf).sort((a,b)=>(b[4]?1:0)-(a[4]?1:0)).forEach(q=>{const k=String(q[0]).slice(0,80);if(!seen.has(k)){seen.add(k);out.push(q)}});return out};
+const mark=q=>[q[0],q[1],q[2],q[3],q[4],q[4]?1:0];
+/* per model: 10 MC and 10 T/F; the JavaScript and PHP chapters carry most of the marks, like the real finals */
+const PLAN=[[6,2],[7,2],[8,2],[9,2],['h',1],[11,1]];
+const HTMLCSS=[3,4,5];
+const pick=(tf,k)=>{const out=[];PLAN.forEach(([c,n])=>{for(let j=0;j<n;j++){
+  const num=c==='h'?HTMLCSS[(k+j)%3]:c,p=pool(num,tf);if(!p.length)continue;
+  const idx=c==='h'?Math.floor(k/3)+j:(k*n+j);out.push(mark(p[idx%p.length]))}});return out};
+/* Question 3 (JavaScript) and Question 4 (PHP) */
+const JOUT=[
+ 'var b=0;\nfor (var count = 1; count <= 7; ++count )\n{\n   b = count * 2;\n   if ( b == 10 )\n      break;\n   document.writeln("<p>" +b +"</p>");\n} //end for\ndocument.writeln("<p>Broke out of loop at b = " + b + "</p>" );',
+ 'var b=0;\nfor (var count = 1; count <= 5; ++count )\n{\n   b = count * 3;\n   if ( b == 9 )\n      continue;\n   document.writeln("<p>" +b +"</p>");\n} //end for\ndocument.writeln("<p>Used continue, b = " + b + "</p>" );',
+ 'var c = 5;\ndo {\n   document.writeln( "<p>" + c + "</p>" );\n   c -= 2;\n} while ( c > 0 );\ndocument.writeln( "<p>After the loop c = " + c + "</p>" );',
+ 'for ( var i = 1; i <= 3; ++i )\n{\n   switch ( i )\n   {\n      case 1:\n         document.writeln( "<p>one</p>" );\n      case 2:\n         document.writeln( "<p>two</p>" );\n         break;\n      default:\n         document.writeln( "<p>other</p>" );\n   }\n}',
+ 'var B = "";\ndocument.writeln( "<p>" + ( 0 || "X" ) + "</p>" );\ndocument.writeln( "<p>" + ( 5 && "Y" ) + "</p>" );\ndocument.writeln( "<p>" + ( !0 ) + "</p>" );\ndocument.writeln( "<p>" + ( B && 7 ) + "</p>" );\ndocument.writeln( "<p>" + ( 10 >= 10 ) + "</p>" );'];
+const JNOTE=[A('count = 5 يخلي b = 10 فيطلع بـ break قبل الطباعة، و b تبقى 10.','count = 5 makes b = 10, so break exits before printing; b stays 10.'),
+ A('9 تتخطى بـ continue بس، والحلقة تكمل لين count = 5 فـ b = 15.','Only 9 is skipped; the loop runs to count = 5, so b = 15.'),
+ A('do…while: 5 ثم 3 ثم 1، وبعدها c = -1 والشرط false.','do…while: 5, 3, 1, then c = -1 and the condition is false.'),
+ A('i = 1 ما فيه break بعد case 1 فيكمل لـ case 2 (one two)، i = 2: two، i = 3: default.','i = 1 has no break after case 1, so it falls into case 2 (one two); i = 2: two; i = 3: default.'),
+ A('|| يرجّع أول قيمة true، و && يرجّع أول قيمة false. النص الفاضي false فيطلع سطر فاضي، والصفحة ما تحسبه.','|| returns the first true value; && returns the first false value. The empty string is false, so that line is empty and is not counted.')];
+const JW=[
+ {title:A('اكتب جملة','Write a statement'),prompt:A('a = 5 و b = 4 جاهزين. بجملة وحدة: حط حاصل ضرب a في b في c، وبعد الحساب نقّص a بواحد.','a = 5 and b = 4 are ready. In one statement: assign the product of a and b to c, then decrement a by 1 after the calculation.'),pre:'var a = 5, b = 4, c;',ret:'{a:a,c:c}',rules:[[r=>r.vars.c===20,'c = 20'],[r=>r.vars.a===4,A('a صار 4','a became 4')],[has(/a\s*--/),A('استخدمت a--','Used a--')]],sol:'c = a-- * b;'},
+ {title:A('while مع ثلاثة في كل سطر','while, three per line'),prompt:A('اطبع الأعداد من 1 إلى 15 بحلقة while والمتغير x، ثلاثة أعداد بس في كل سطر.','Print the integers from 1 to 15 with a while loop and the counter x, only three per line.'),rules:[[has(/while\s*\(/),'while'],[has(/%\s*3/),'x % 3'],[r=>lines(r.out).length===5,A('5 أسطر','5 lines')]],sol:'var x = 1;\nwhile ( x <= 15 ) {\n   document.write( x + " " );\n   if ( x % 3 == 0 )\n      document.writeln( "<br>" );\n   ++x;\n}'},
+ {title:'Math.pow',prompt:A('احسب 3 أُس 4 بـ Math.pow وحطه في p، بعدين اكتب: <p>Result is 81</p>','Calculate 3 to the power 4 with Math.pow, store it in p, then write <p>Result is 81</p>'),ret:'{p:typeof p==="undefined"?undefined:p}',rules:[[has(/Math\s*\.\s*pow/),'Math.pow'],[r=>r.vars.p===81,'p = 81'],[outHas(/Result is 81/),'Result is 81']],sol:'var p = Math.pow( 3, 4 );\ndocument.writeln( "<p>Result is " + p + "</p>" );'},
+ {title:A('for مع جمع','for with a sum'),prompt:A('بحلقة for اجمع الأعداد الفردية من 1 إلى 19، واكتب: <p>Sum is X</p>','With a for loop, sum the odd integers from 1 to 19 and write <p>Sum is X</p>'),rules:[[has(/for\s*\(/),'for'],[outHas(/Sum is 100/),'Sum is 100']],sol:'var sum = 0;\nfor ( var n = 1; n <= 19; n += 2 )\n   sum += n;\ndocument.writeln( "<p>Sum is " + sum + "</p>" );'},
+ {title:'do…while',prompt:A('بحلقة do…while اكتب العناوين من h1 إلى h3: This is an h1 level head …','With a do…while loop, write headings h1 to h3: This is an h1 level head …'),rules:[[has(/do\s*\{/),'do {'],[outHas(/<h1>This is an h1 level head<\/h1>/),'h1'],[r=>/<h3>/.test(r.out)&&!/<h4>/.test(r.out),A('لين h3 بس','Up to h3 only')]],sol:'var counter = 1;\ndo {\n   document.writeln( "<h" + counter + ">This is an h" + counter + " level head</h" + counter + ">" );\n   ++counter;\n} while ( counter <= 3 );'}];
+const PNOTE=[A('"7 apples" نوعه string، و settype لـ integer ياخذ 7. و 3.9 تنقص لـ 3 (مو تقريب).','"7 apples" is a string; settype to integer gives 7. 3.9 is truncated to 3 (not rounded).'),
+ A('foreach يمر على المفاتيح والقيم بالترتيب، و count = 3.','foreach visits each key and value in order; count = 3.'),
+ A('strcmp يرجّع سالب لو الأول قبل الثاني أبجدياً، وموجب لو بعده، وصفر لو نفسه.','strcmp returns a negative value if the first comes earlier alphabetically, positive if later, zero if equal.'),
+ A('VALUE ثابت = 5، و .= يحوّل a لنص، و settype يقص 14.7 لـ 14.','VALUE is a constant = 5; .= turns a into a string; settype truncates 14.7 to 14.'),
+ A('reset يبدأ من أول عنصر، و key يرجّع المفتاح، و next ينقل للي بعده. و Tic$ تعني آخر النص.','reset starts at the first element, key returns the key, next moves on. Tic$ means the end of the string.')];
+const PS=[
+ {head:A('B. اكتب سكربت PHP ينشئ $cities = "Riyadh Jeddah Dammam Abha Tabuk" ويسوي التالي (استخدم if تتأكد إن الكلمة موجودة)','B. Write a PHP script that creates $cities = "Riyadh Jeddah Dammam Abha Tabuk" and does the following (use if to make sure the word is found)'),
+  prompt:'1. Search for word "Tabuk" in end string of $cities\n2. Search for a word that ends in ah. Store it in element 0 of $citiesArray.\n3. Search for a word that begins with d and ends in m (case-insensitive). Store it in element 1 of $citiesArray.\n4. Replace the Abha word in the string with Taif',
+  sol:'<?php\n$cities = "Riyadh Jeddah Dammam Abha Tabuk";\n$citiesArray = array();\n\nif ( preg_match( "/Tabuk$/", $cities ) )\n   print( "<p>Tabuk found at the end of the string</p>" );\n\nif ( preg_match( "/\\b(\\w*ah)\\b/", $cities, $match ) )\n   $citiesArray[ 0 ] = $match[ 1 ];\n\nif ( preg_match( "/\\b(d\\w*m)\\b/i", $cities, $match ) )\n   $citiesArray[ 1 ] = $match[ 1 ];\n\n$cities = preg_replace( "/Abha/", "Taif", $cities );\nprint( "<p>$cities</p>" );\n?>',
+  solNote:A('أول كلمة تنتهي بـ ah هي Jeddah (Riyadh تنتهي بـ dh)، والكلمة اللي تبدأ بـ d وتنتهي بـ m هي Dammam.','The first word ending in ah is Jeddah (Riyadh ends in dh), and the word starting with d and ending in m is Dammam.')},
+ {head:A('B. اكتب سكربت PHP يعرض نتيجة الاستعلام: SELECT Title, Author, Year FROM books','B. Write a PHP script that displays the results of: SELECT Title, Author, Year FROM books'),
+  prompt:'Book information:\nTitle:... - Author:... - Year:...\n\nNote: Server name = "localhost", User name = "main", Password = "123", Database name = "library".',
+  sol:'<?php\n$query = "SELECT Title, Author, Year FROM books";\nif ( !( $database = mysql_connect( "localhost", "main", "123" ) ) )\n   die( "<p>Could not connect to database</p>" );\nif ( !mysql_select_db( "library", $database ) )\n   die( "<p>Could not open the database</p>" );\nif ( !( $result = mysql_query( $query, $database ) ) ) {\n   print( "<p>Could not execute query!</p>" );\n   die( mysql_error() );\n}\nmysql_close( $database );\nwhile ( $row = mysql_fetch_row( $result ) ) {\n   print( "<h3>Book information:</h3>" );\n   print( "<p>Title:$row[0] - Author:$row[1] - Year:$row[2]</p>" );\n}\n?>',
+  solNote:A('نفس خطوات فاينل 2022: connect ثم select_db ثم query ثم fetch_row داخل while.','Same steps as Final 2022: connect, select_db, query, then fetch_row in a while loop.')},
+ {head:A('B. اكتب سكربت PHP فيه مصفوفة associative','B. Write a PHP script with an associative array'),
+  prompt:'1. Create an associative array $grades with the keys "IT1390", "IT1321", "IT1322" and the values 95, 88, 91.\n2. Use foreach to print each course and its grade.\n3. Print the number of courses using count.',
+  sol:'<?php\n$grades = array( "IT1390" => 95, "IT1321" => 88, "IT1322" => 91 );\nforeach ( $grades as $course => $grade )\n   print( "<p>$course: $grade</p>" );\nprint( "<p>Number of courses: " . count( $grades ) . "</p>" );\n?>'},
+ {head:A('B. اكتب سكربت PHP للكوكيز','B. Write a PHP cookies script'),
+  prompt:'1. Write a cookie named "name" with the value "Ahmad" that expires after 5 days.\n2. In another script, check if the cookie exists using isset and print its value.',
+  sol:'<?php\n// 1) must be called before any HTML output\nsetcookie( "name", "Ahmad", time() + 5 * 24 * 60 * 60 );\n?>\n\n<?php\n// 2)\nif ( isset( $_COOKIE[ "name" ] ) )\n   print( "<p>Welcome back, " . $_COOKIE[ "name" ] . "</p>" );\nelse\n   print( "<p>No cookie found</p>" );\n?>',
+  solNote:A('setcookie لازم قبل أي output. بدون وقت انتهاء الكوكي ينحذف لما تتقفل الجلسة.','setcookie must come before any output. Without an expiry time, the cookie ends with the session.')},
+ {head:A('B. اكتب سكربت PHP للنصوص','B. Write a PHP string script'),
+  prompt:'1. Create $s1 = "Web" and $s2 = "Systems". Use strcmp to print which one is less than the other.\n2. Use preg_match to check whether "Web Systems" begins with "Web" and print "found".',
+  sol:'<?php\n$s1 = "Web";\n$s2 = "Systems";\nif ( strcmp( $s1, $s2 ) < 0 )\n   print( "<p>$s1 is less than $s2</p>" );\nelseif ( strcmp( $s1, $s2 ) > 0 )\n   print( "<p>$s1 is greater than $s2</p>" );\nelse\n   print( "<p>$s1 is equal to $s2</p>" );\n\nif ( preg_match( "/^Web/", "Web Systems" ) )\n   print( "<p>found</p>" );\n?>',
+  solNote:A('S قبل W أبجدياً، فـ Web is greater than Systems.','S comes before W, so Web is greater than Systems.')}];
+const models=[0,1,2,3,4].map(k=>{
+  const jcode=JOUT[k],jans=outOf(jcode);
+  return {tag:A('نموذج فاينل '+(k+1),'Final model '+(k+1)),title:'Mock Final '+(k+1),
+   note:A('نفس شكل فاينل 2022 و 2023: 10 اختيار، 10 صح وخطأ، سؤال JavaScript (ناتج + كتابة)، وسؤال PHP (ناتج + سكربت). أسئلة الاختيار والصح والخطأ من كل الفصول، وأغلبها من PHP و JavaScript. الأسئلة اللي عليها وسم طلعت في اختبار سابق.','Same layout as Final 2022 and 2023: 10 multiple choice, 10 true/false, a JavaScript question (output + write) and a PHP question (output + script). MC and T/F come from every chapter, mostly PHP and JavaScript. Tagged questions appeared in a past exam.'),
+   mc:pick(false,k),tf:pick(true,k),
+   written:[
+    {kind:'output',part:'JavaScript',marks:3,lang:'js',title:'A. Find the final result (output)',head:'Question 3: JavaScript · A. Find the final result (output)',prompt:A('اكتب الناتج سطر بسطر.','Write the output line by line.'),code:jcode,answer:jans,sol:jans,solNote:JNOTE[k]},
+    Object.assign({kind:'js',part:'JavaScript',marks:2,head:'B. Write a JavaScript statement or a set of statements'},JW[k]),
+    {kind:'output',part:'PHP',marks:3,lang:'php',title:'A. What is the output of the following code',head:'Question 4: PHP · A. What is the output of the following code',prompt:'Output:',code:PHP[k].code,answer:PHP[k].answer,sol:PHP[k].answer,solNote:PNOTE[k]},
+    {kind:'self',part:'PHP',marks:3,lang:'php',title:A('B. اكتب سكربت PHP','B. Write a PHP script'),head:PS[k].head,prompt:PS[k].prompt,sol:PS[k].sol,solNote:PS[k].solNote}]}});
+return {models,intro:A('5 نماذج فاينل بنفس شكل فاينل 2022 و 2023 (اختيار، صح وخطأ، JavaScript كتابي، PHP كتابي)، تغطي كل الفصول من 3 إلى 11. الفاينلات الحقيقية (2022 و 2023) موجودة في «نماذج الميد» (النموذج 8 و 9).','5 final models in the same layout as Final 2022 and 2023 (MC, T/F, written JavaScript, written PHP), covering chapters 3 to 11. The real finals (2022 and 2023) are in "Mock midterms" (models 8 and 9).')};
+};
+
+</script>
+<script>
 if(window.__LANG!=="en")(function(){
 /* ---------- shared helpers ---------- */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -4144,7 +5024,9 @@ const blank=()=>({quiz:{},code:{},test:{},ex:{},mid:{},q2:{},seen:{},read:{},vie
 let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
-const CHAPTERS=[CH3,CH4,CH5,CH6,CH7];
+const __N=window.__WEBNEW({TF:TF,runJS:runJS,en:false}),CH8=__N.CH8,CH9=__N.CH9,CH11=__N.CH11,REVIEW=__N.REVIEW;
+const CHAPTERS=[CH3,CH4,CH5,CH6,CH7,CH8,CH9,CH11];
+const FIN=window.__WEBFIN({TF:TF,runJS:runJS,en:false,chapters:CHAPTERS}),FINALS=FIN.models,FN=11;
 const lessonKey=(c,i)=>c+'-'+i;
 const done=(c,i)=>{const k=lessonKey(c,i);return !!(state.code[k]||state.quiz[k]||state.read[k])};
 
@@ -4315,6 +5197,18 @@ function taskBox(box,t,taId,isDone,onDone,title){
  box.querySelector('textarea').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')box.querySelector('.chk').click()});
 }
 
+
+/* ---------- final review (after the last chapter) ---------- */
+function revHTML(){
+  return `<div class="view" id="v-rev" hidden><header class="chead"><p class="course">IT1390 · Final review</p><h1>المراجعة</h1><p class="lead">${REVIEW.intro}</p></header>
+  ${REVIEW.cards.map(c=>`<section class="lesson ref rev" id="rv${c.num}"><div class="lh"><span class="num">${c.num}</span><div><p class="eyebrow">الفصل ${c.num}</p><h2>${c.title}</h2></div></div>
+   <div class="lbody"><p class="note"><b>في الاختبارات السابقة:</b> ${c.past}</p>
+    <h3 class="parth">أهم النقاط</h3><div class="exam"><ol>${c.points.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+    ${c.traps&&c.traps.length?`<h3 class="parth">فخاخ</h3><ul class="errs">${c.traps.map(x=>`<li><span class="msg">${x}</span></li>`).join('')}</ul>`:''}
+    <div class="row"><button type="button" class="btn ghost" data-view-go="c${c.num}">افتح الفصل ${c.num}</button></div></div></section>`).join('')}
+  </div>`;
+}
+
 /* ---------- mock midterms ---------- */
 function midHTML(m,n){
   const q=(x,k,sec)=>{const lt=x[1]!==TF;return `<li class="mq" data-sec="${sec}" data-k="${k}"><div class="mqh">${freqTag(x[5])}${x[4]?`<span class="src">${esc(SRC[x[4]]||x[4])}</span>`:''}</div>${stemHTML(x[0])}
@@ -4386,9 +5280,11 @@ function initQ2(m,n,d){
 
 /* ---------- page assembly ---------- */
 const app=document.getElementById('app');
-const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`الفصل ${ch.num}`,sub:ch.short})),{id:'mid',label:'نماذج الميد',sub:`${MIDTERMS.length} نماذج`},{id:'q2c6',label:QA('كويز 2 · الفصل 6','Quiz 2 · Ch. 6'),sub:'PHP'},{id:'q2c7',label:QA('كويز 2 · الفصل 7','Quiz 2 · Ch. 7'),sub:'JavaScript'}];
+const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`الفصل ${ch.num}`,sub:ch.short})),{id:'rev',label:'المراجعة',sub:'ليلة الفاينل'},{id:'fin',label:'نماذج الفاينل',sub:`${FINALS.length} نماذج`},{id:'mid',label:'نماذج الميد',sub:`${MIDTERMS.length} نماذج`},{id:'q2c6',label:QA('كويز 2 · الفصل 6','Quiz 2 · Ch. 6'),sub:'PHP'},{id:'q2c7',label:QA('كويز 2 · الفصل 7','Quiz 2 · Ch. 7'),sub:'JavaScript'}];
 app.innerHTML=`<nav class="tabs" aria-label="الفصول"><div class="tabin">${tabs.map(t=>`<button type="button" class="tab" data-view="${t.id}"><b>${t.label}</b><small>${t.sub}</small></button>`).join('')}</div></nav>
  ${CHAPTERS.map(chapterHTML).join('')}
+ ${revHTML()}
+ <div class="view" id="v-fin" hidden><header class="chead"><p class="course">IT1390 · Mock finals</p><h1>نماذج الفاينل</h1><p class="lead">${FIN.intro}</p></header>${FINALS.map((m,k)=>midHTML(m,FN+k)).join('')}</div>
  <div class="view" id="v-mid" hidden><header class="chead"><p class="course">IT1390 · Mock midterms</p><h1>نماذج الميد</h1><p class="lead">${MIDTERMS_INTRO}</p></header>${MIDTERMS.map((m,k)=>midHTML(m,k+1)).join('')}</div>
  ${[6,7].map(c=>`<div class="view" id="v-q2c${c}" hidden><header class="chead"><p class="course">IT1390 · Quiz 2</p><h1>${QA('كويز 2 · الفصل '+c,'Quiz 2 · Chapter '+c)} (${c===6?'PHP':'JavaScript'})</h1><p class="lead">${QA('التحديد: الفصل '+c+' بس. 3 نماذج، كل نموذج 10 اختيار و5 صح وخطأ وسؤالين كتابة. جاوب وبعدين صحّح، والكتابي يتصحح كل سؤال لحاله.','Scope: chapter '+c+' only. 3 models, each with 10 multiple choice, 5 true/false and 2 written questions. Answer, then grade; each written question is checked on its own.')}</p></header>${QUIZ2[c].map((m,k)=>q2HTML(m,Q2N(c,k),k+1)).join('')}</div>`).join('')}`;
 
@@ -4400,11 +5296,14 @@ function refresh(){
     const f=document.getElementById('lf'+c),fd=!!state.test[c];f.classList.toggle('done',fd);f.querySelector('.badge').textContent=fd?'مكتمل':'';
     const cnt=ch.lessons.filter((_,k)=>done(c,k+1)).length,tb=document.querySelector(`.tab[data-view="c${c}"] small`);tb.textContent=`${ch.short} · ${cnt}/${ch.lessons.length}`});
   MIDTERMS.forEach((m,k)=>{const s=state.mid[k+1],b=document.querySelector(`#mid${k+1} .badge`);b.textContent=s!==undefined?`أفضل نتيجة ${s}/${m.mc.length+m.tf.length}`:''});
+  FINALS.forEach((m,k)=>{const s=state.mid[FN+k],b=document.querySelector(`#mid${FN+k} .badge`);if(b)b.textContent=s!==undefined?`أفضل نتيجة ${s}/${m.mc.length+m.tf.length}`:''});
   const v=state.view||'c3',rs=document.getElementById('reset');
   [6,7].forEach(c=>QUIZ2[c].forEach((m,k)=>{const s=state.q2[Q2N(c,k)],b=document.querySelector(`#mid${Q2N(c,k)} .badge`);if(b)b.textContent=s!==undefined?QA(`أفضل نتيجة ${s}/${m.mc.length+m.tf.length}`,`Best score ${s}/${m.mc.length+m.tf.length}`):''}));
   if(/^q2c[67]$/.test(v)){const c=+v.slice(3),L=QUIZ2[c],tried=L.filter((_,k)=>state.q2[Q2N(c,k)]!==undefined).length;
     document.getElementById('dots').innerHTML=L.map((_,k)=>`<span class="dot ${state.q2[Q2N(c,k)]!==undefined?'on':''}" title="${k+1}"></span>`).join('');
     document.getElementById('ptext').textContent=QA(`كويز 2 · الفصل ${c}: ${tried} من ${L.length} نماذج`,`Quiz 2 · chapter ${c}: ${tried} of ${L.length} models`);rs.textContent=QA('ابدأ الكويز من جديد','Start the quiz again');}
+  else if(v==='fin'){const tried=FINALS.filter((_,k)=>state.mid[FN+k]!==undefined).length;document.getElementById('dots').innerHTML=FINALS.map((_,k)=>`<span class="dot ${state.mid[FN+k]!==undefined?'on':''}"></span>`).join('');document.getElementById('ptext').textContent=`${tried} من ${FINALS.length} نماذج فاينل`;rs.textContent='ابدأ نماذج الفاينل من جديد';}
+  else if(v==='rev'){document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent='المراجعة: '+REVIEW.cards.length+' فصول';rs.textContent='ابدأ من جديد';}
   else if(v==='mid'){const tried=MIDTERMS.filter((_,k)=>state.mid[k+1]!==undefined).length;
     document.getElementById('dots').innerHTML=MIDTERMS.map((_,k)=>`<span class="dot ${state.mid[k+1]!==undefined?'on':''}" title="النموذج ${k+1}"></span>`).join('');
     document.getElementById('ptext').textContent=`${tried} من ${MIDTERMS.length} نماذج`;rs.textContent='ابدأ النماذج من جديد';}
@@ -4443,12 +5342,14 @@ function init(){
       ch.test.written.forEach((t,k)=>taskBox(document.getElementById(`ew${c}-${k}`),t,`eta${c}-${k}`,()=>!!state.ex[c+'-'+k],()=>{state.ex[c+'-'+k]=1;save()},`سؤال كتابي ${k+1} من ${ch.test.written.length}`))}
   });
   MIDTERMS.forEach((m,k)=>initMid(m,k+1));
+  FINALS.forEach((m,k)=>initMid(m,FN+k));
   [6,7].forEach(c=>QUIZ2[c].forEach((m,k)=>initQ2(m,Q2N(c,k),k+1)));
   refresh();
 }
 document.querySelectorAll('.lesson').forEach(wireLesson);
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{show(b.dataset.view);scrollTo(0,0)});
 app.addEventListener('click',e=>{
+  const vg=e.target.closest('[data-view-go]');if(vg){show(vg.dataset.viewGo);scrollTo(0,0);return}
   const g=e.target.closest('[data-go]');if(g){const cur=g.closest('.lesson');if(cur&&cur.dataset.i){state.seen[lessonKey(cur.dataset.c,cur.dataset.i)]=1;state.read[lessonKey(cur.dataset.c,cur.dataset.i)]=1;save();refresh()}const nx=document.getElementById(g.dataset.go);if(cur)openL(cur,false);openL(nx,true);nx.scrollIntoView({block:'start'});return}
   const s=e.target.closest('[data-skip]');if(s){const t=document.getElementById(s.dataset.skip);t.scrollIntoView({block:'center'});const ta=t.querySelector('textarea');if(ta)ta.focus({preventScroll:true});return}
   const r=e.target.closest('[data-run]');if(r){demoOrig[r.dataset.run][2]();return}
@@ -4469,13 +5370,14 @@ document.querySelectorAll('form.demo').forEach(f=>{
   const v=e.target.validity;const why=v.valueMissing?'الحقل فاضي وهو required':v.typeMismatch?'الشكل ما يطابق نوع الحقل':v.patternMismatch?'الشكل ما يطابق الـ pattern':(v.rangeOverflow||v.rangeUnderflow)?'الرقم برا الحدود (min / max)':v.stepMismatch?'الرقم ما يمشي مع step':'قيمة غير صالحة';
   b.textContent='المتصفح رفض: '+why+' · '+e.target.validationMessage},true);
 });
-document.getElementById('reset').onclick=()=>{const v=state.view;
+document.getElementById('reset').onclick=()=>{const v=state.view;if(v==='rev'){scrollTo(0,0);return}
   if(/^q2c[67]$/.test(v)){const c=v.slice(3);Object.keys(state.q2).filter(k=>k.startsWith('q'+c+'-')).forEach(k=>delete state.q2[k]);Object.keys(state.ex).filter(k=>k.startsWith('q2q'+c+'-')).forEach(k=>delete state.ex[k]);}
-  else if(v==='mid'){state.mid={};Object.keys(state.ex).filter(k=>k[0]==='m').forEach(k=>delete state.ex[k]);}
+  else if(v==='fin'){FINALS.forEach((_,k)=>{delete state.mid[FN+k];Object.keys(state.ex).filter(x=>x.indexOf('m'+(FN+k)+'-')===0).forEach(x=>delete state.ex[x])});}
+  else if(v==='mid'){Object.keys(state.mid).filter(x=>+x<FN).forEach(x=>delete state.mid[x]);Object.keys(state.ex).filter(k=>/^m\d+-/.test(k)&&parseInt(k.slice(1))<FN).forEach(k=>delete state.ex[k]);}
   else{const c=v.slice(1);['quiz','code','seen','read'].forEach(g=>Object.keys(state[g]).filter(k=>k.split('-')[0]===c).forEach(k=>delete state[g][k]));delete state.test[c];Object.keys(state.ex).filter(k=>k.split('-')[0]===c).forEach(k=>delete state.ex[k]);}
   save();init();scrollTo(0,0)};
 init();
-show(/^#(c[3-7]|mid|q2c[67])$/.test(location.hash)?location.hash.slice(1):state.view);
+show(/^#(c(?:[3-9]|11)|rev|fin|mid|q2c[67])$/.test(location.hash)?location.hash.slice(1):state.view);
 
 })();
 </script>
@@ -6783,7 +7685,9 @@ const blank=()=>({quiz:{},code:{},test:{},ex:{},mid:{},q2:{},seen:{},read:{},vie
 let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
-const CHAPTERS=[CH3,CH4,CH5,CH6,CH7];
+const __N=window.__WEBNEW({TF:TF,runJS:runJS,en:true}),CH8=__N.CH8,CH9=__N.CH9,CH11=__N.CH11,REVIEW=__N.REVIEW;
+const CHAPTERS=[CH3,CH4,CH5,CH6,CH7,CH8,CH9,CH11];
+const FIN=window.__WEBFIN({TF:TF,runJS:runJS,en:true,chapters:CHAPTERS}),FINALS=FIN.models,FN=11;
 const lessonKey=(c,i)=>c+'-'+i;
 const done=(c,i)=>{const k=lessonKey(c,i);return !!(state.code[k]||state.quiz[k]||state.read[k])};
 
@@ -6954,6 +7858,18 @@ function taskBox(box,t,taId,isDone,onDone,title){
  box.querySelector('textarea').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')box.querySelector('.chk').click()});
 }
 
+
+/* ---------- final review (after the last chapter) ---------- */
+function revHTML(){
+  return `<div class="view" id="v-rev" hidden><header class="chead"><p class="course">IT1390 · Final review</p><h1>Final review</h1><p class="lead">${REVIEW.intro}</p></header>
+  ${REVIEW.cards.map(c=>`<section class="lesson ref rev" id="rv${c.num}"><div class="lh"><span class="num">${c.num}</span><div><p class="eyebrow">Chapter ${c.num}</p><h2>${c.title}</h2></div></div>
+   <div class="lbody"><p class="note"><b>In past exams:</b> ${c.past}</p>
+    <h3 class="parth">Most important points</h3><div class="exam"><ol>${c.points.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+    ${c.traps&&c.traps.length?`<h3 class="parth">Traps</h3><ul class="errs">${c.traps.map(x=>`<li><span class="msg">${x}</span></li>`).join('')}</ul>`:''}
+    <div class="row"><button type="button" class="btn ghost" data-view-go="c${c.num}">Open chapter ${c.num}</button></div></div></section>`).join('')}
+  </div>`;
+}
+
 /* ---------- mock midterms ---------- */
 function midHTML(m,n){
   const q=(x,k,sec)=>{const lt=x[1]!==TF;return `<li class="mq" data-sec="${sec}" data-k="${k}"><div class="mqh">${freqTag(x[5])}${x[4]?`<span class="src">${esc(SRC[x[4]]||x[4])}</span>`:''}</div>${stemHTML(x[0])}
@@ -7025,9 +7941,11 @@ function initQ2(m,n,d){
 
 /* ---------- page assembly ---------- */
 const app=document.getElementById('app');
-const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`Chapter ${ch.num}`,sub:ch.short})),{id:'mid',label:'Mock midterms',sub:`${MIDTERMS.length} models`},{id:'q2c6',label:QA('كويز 2 · الفصل 6','Quiz 2 · Ch. 6'),sub:'PHP'},{id:'q2c7',label:QA('كويز 2 · الفصل 7','Quiz 2 · Ch. 7'),sub:'JavaScript'}];
+const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`Chapter ${ch.num}`,sub:ch.short})),{id:'rev',label:'Final review',sub:'Night before the final'},{id:'fin',label:'Mock finals',sub:`${FINALS.length} models`},{id:'mid',label:'Mock midterms',sub:`${MIDTERMS.length} models`},{id:'q2c6',label:QA('كويز 2 · الفصل 6','Quiz 2 · Ch. 6'),sub:'PHP'},{id:'q2c7',label:QA('كويز 2 · الفصل 7','Quiz 2 · Ch. 7'),sub:'JavaScript'}];
 app.innerHTML=`<nav class="tabs" aria-label="Chapters"><div class="tabin">${tabs.map(t=>`<button type="button" class="tab" data-view="${t.id}"><b>${t.label}</b><small>${t.sub}</small></button>`).join('')}</div></nav>
  ${CHAPTERS.map(chapterHTML).join('')}
+ ${revHTML()}
+ <div class="view" id="v-fin" hidden><header class="chead"><p class="course">IT1390 · Mock finals</p><h1>Mock finals</h1><p class="lead">${FIN.intro}</p></header>${FINALS.map((m,k)=>midHTML(m,FN+k)).join('')}</div>
  <div class="view" id="v-mid" hidden><header class="chead"><p class="course">IT1390 · Mock midterms</p><h1>Mock midterms</h1><p class="lead">${MIDTERMS_INTRO}</p></header>${MIDTERMS.map((m,k)=>midHTML(m,k+1)).join('')}</div>
  ${[6,7].map(c=>`<div class="view" id="v-q2c${c}" hidden><header class="chead"><p class="course">IT1390 · Quiz 2</p><h1>${QA('كويز 2 · الفصل '+c,'Quiz 2 · Chapter '+c)} (${c===6?'PHP':'JavaScript'})</h1><p class="lead">${QA('التحديد: الفصل '+c+' بس. 3 نماذج، كل نموذج 10 اختيار و5 صح وخطأ وسؤالين كتابة. جاوب وبعدين صحّح، والكتابي يتصحح كل سؤال لحاله.','Scope: chapter '+c+' only. 3 models, each with 10 multiple choice, 5 true/false and 2 written questions. Answer, then grade; each written question is checked on its own.')}</p></header>${QUIZ2[c].map((m,k)=>q2HTML(m,Q2N(c,k),k+1)).join('')}</div>`).join('')}`;
 
@@ -7039,11 +7957,14 @@ function refresh(){
     const f=document.getElementById('lf'+c),fd=!!state.test[c];f.classList.toggle('done',fd);f.querySelector('.badge').textContent=fd?'Complete':'';
     const cnt=ch.lessons.filter((_,k)=>done(c,k+1)).length,tb=document.querySelector(`.tab[data-view="c${c}"] small`);tb.textContent=`${ch.short} · ${cnt}/${ch.lessons.length}`});
   MIDTERMS.forEach((m,k)=>{const s=state.mid[k+1],b=document.querySelector(`#mid${k+1} .badge`);b.textContent=s!==undefined?`Best score ${s}/${m.mc.length+m.tf.length}`:''});
+  FINALS.forEach((m,k)=>{const s=state.mid[FN+k],b=document.querySelector(`#mid${FN+k} .badge`);if(b)b.textContent=s!==undefined?`Best score ${s}/${m.mc.length+m.tf.length}`:''});
   const v=state.view||'c3',rs=document.getElementById('reset');
   [6,7].forEach(c=>QUIZ2[c].forEach((m,k)=>{const s=state.q2[Q2N(c,k)],b=document.querySelector(`#mid${Q2N(c,k)} .badge`);if(b)b.textContent=s!==undefined?QA(`أفضل نتيجة ${s}/${m.mc.length+m.tf.length}`,`Best score ${s}/${m.mc.length+m.tf.length}`):''}));
   if(/^q2c[67]$/.test(v)){const c=+v.slice(3),L=QUIZ2[c],tried=L.filter((_,k)=>state.q2[Q2N(c,k)]!==undefined).length;
     document.getElementById('dots').innerHTML=L.map((_,k)=>`<span class="dot ${state.q2[Q2N(c,k)]!==undefined?'on':''}" title="${k+1}"></span>`).join('');
     document.getElementById('ptext').textContent=QA(`كويز 2 · الفصل ${c}: ${tried} من ${L.length} نماذج`,`Quiz 2 · chapter ${c}: ${tried} of ${L.length} models`);rs.textContent=QA('ابدأ الكويز من جديد','Start the quiz again');}
+  else if(v==='fin'){const tried=FINALS.filter((_,k)=>state.mid[FN+k]!==undefined).length;document.getElementById('dots').innerHTML=FINALS.map((_,k)=>`<span class="dot ${state.mid[FN+k]!==undefined?'on':''}"></span>`).join('');document.getElementById('ptext').textContent=`${tried} of ${FINALS.length} final models`;rs.textContent='Start the final models again';}
+  else if(v==='rev'){document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent='Final review: '+REVIEW.cards.length+' chapters';rs.textContent='Start from the beginning';}
   else if(v==='mid'){const tried=MIDTERMS.filter((_,k)=>state.mid[k+1]!==undefined).length;
     document.getElementById('dots').innerHTML=MIDTERMS.map((_,k)=>`<span class="dot ${state.mid[k+1]!==undefined?'on':''}" title="Model ${k+1}"></span>`).join('');
     document.getElementById('ptext').textContent=`${tried} of ${MIDTERMS.length} models`;rs.textContent='Restart the models';}
@@ -7082,12 +8003,14 @@ function init(){
       ch.test.written.forEach((t,k)=>taskBox(document.getElementById(`ew${c}-${k}`),t,`eta${c}-${k}`,()=>!!state.ex[c+'-'+k],()=>{state.ex[c+'-'+k]=1;save()},`Written question ${k+1} of ${ch.test.written.length}`))}
   });
   MIDTERMS.forEach((m,k)=>initMid(m,k+1));
+  FINALS.forEach((m,k)=>initMid(m,FN+k));
   [6,7].forEach(c=>QUIZ2[c].forEach((m,k)=>initQ2(m,Q2N(c,k),k+1)));
   refresh();
 }
 document.querySelectorAll('.lesson').forEach(wireLesson);
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{show(b.dataset.view);scrollTo(0,0)});
 app.addEventListener('click',e=>{
+  const vg=e.target.closest('[data-view-go]');if(vg){show(vg.dataset.viewGo);scrollTo(0,0);return}
   const g=e.target.closest('[data-go]');if(g){const cur=g.closest('.lesson');if(cur&&cur.dataset.i){state.seen[lessonKey(cur.dataset.c,cur.dataset.i)]=1;state.read[lessonKey(cur.dataset.c,cur.dataset.i)]=1;save();refresh()}const nx=document.getElementById(g.dataset.go);if(cur)openL(cur,false);openL(nx,true);nx.scrollIntoView({block:'start'});return}
   const s=e.target.closest('[data-skip]');if(s){const t=document.getElementById(s.dataset.skip);t.scrollIntoView({block:'center'});const ta=t.querySelector('textarea');if(ta)ta.focus({preventScroll:true});return}
   const r=e.target.closest('[data-run]');if(r){demoOrig[r.dataset.run][2]();return}
@@ -7108,13 +8031,14 @@ document.querySelectorAll('form.demo').forEach(f=>{
   const v=e.target.validity;const why=v.valueMissing?'The field is empty and it is required':v.typeMismatch?'The format doesn\'t match the field type':v.patternMismatch?'The format doesn\'t match the pattern':(v.rangeOverflow||v.rangeUnderflow)?'The number is out of range (min / max)':v.stepMismatch?'The number doesn\'t fit the step':'Invalid value';
   b.textContent='The browser rejected it: '+why+' · '+e.target.validationMessage},true);
 });
-document.getElementById('reset').onclick=()=>{const v=state.view;
+document.getElementById('reset').onclick=()=>{const v=state.view;if(v==='rev'){scrollTo(0,0);return}
   if(/^q2c[67]$/.test(v)){const c=v.slice(3);Object.keys(state.q2).filter(k=>k.startsWith('q'+c+'-')).forEach(k=>delete state.q2[k]);Object.keys(state.ex).filter(k=>k.startsWith('q2q'+c+'-')).forEach(k=>delete state.ex[k]);}
-  else if(v==='mid'){state.mid={};Object.keys(state.ex).filter(k=>k[0]==='m').forEach(k=>delete state.ex[k]);}
+  else if(v==='fin'){FINALS.forEach((_,k)=>{delete state.mid[FN+k];Object.keys(state.ex).filter(x=>x.indexOf('m'+(FN+k)+'-')===0).forEach(x=>delete state.ex[x])});}
+  else if(v==='mid'){Object.keys(state.mid).filter(x=>+x<FN).forEach(x=>delete state.mid[x]);Object.keys(state.ex).filter(k=>/^m\d+-/.test(k)&&parseInt(k.slice(1))<FN).forEach(k=>delete state.ex[k]);}
   else{const c=v.slice(1);['quiz','code','seen','read'].forEach(g=>Object.keys(state[g]).filter(k=>k.split('-')[0]===c).forEach(k=>delete state[g][k]));delete state.test[c];Object.keys(state.ex).filter(k=>k.split('-')[0]===c).forEach(k=>delete state.ex[k]);}
   save();init();scrollTo(0,0)};
 init();
-show(/^#(c[3-7]|mid|q2c[67])$/.test(location.hash)?location.hash.slice(1):state.view);
+show(/^#(c(?:[3-9]|11)|rev|fin|mid|q2c[67])$/.test(location.hash)?location.hash.slice(1):state.view);
 
 })();
 </script>
