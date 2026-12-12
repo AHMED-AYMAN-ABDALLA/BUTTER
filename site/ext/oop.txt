@@ -535,7 +535,7 @@
       if (cs.textAlign === 'left') e.style.textAlign = 'right';
     });
   });
-  // small monospace labels («IT1322 · الشابتر 5», the page logo) space their letters out, which pulls Arabic
+  // small monospace labels («IT1322 · الفصل 5», the page logo) space their letters out, which pulls Arabic
   // letters apart: when one holds Arabic it takes the body font with no extra spacing
   var spaced = safe(function () {
     document.querySelectorAll('.course, .page .logo, .bm').forEach(function (e) {
@@ -695,21 +695,21 @@
     bda: { fin: ['المنهج كامل (الفصول 1 إلى 7)', 'Whole course (chapters 1 to 7)'] },
     cyb: { mid: ['الفصول 1 إلى 7', 'Chapters 1 to 7'], fin: ['المنهج كامل (الفصول 1 إلى 10)', 'Whole course (chapters 1 to 10)'] },
     net: { mid: ['الفصول 1 إلى 3', 'Chapters 1 to 3'], fin: ['المنهج كامل (الفصول 1 إلى 5 و 8 و 9)', 'Whole course (chapters 1 to 5, 8 and 9)'] },
-    calc: { mid: ['1.4، 1.5، و 2.2 إلى 2.8', '1.4, 1.5 and 2.2 to 2.8'], pre: ['الشابتر 0 والنهايات', 'Chapter 0 and limits'], fin: ['المنهج كامل (الشابتر 0 إلى 3.5)', 'Whole course (chapter 0 to 3.5)'] },
-    calc2: { mid: ['6.4، 6.6، و 8.1 إلى 8.4', '6.4, 6.6 and 8.1 to 8.4'], pre: ['الشابتر 4، و 6.1 إلى 6.3', 'Chapter 4 and 6.1 to 6.3'], fin: ['المنهج كامل', 'Whole course'] },
-    cloud: { mid: ['الشابترات 2 إلى 6', 'Chapters 2 to 6'], fin: ['المنهج كامل (الشابترات 1 إلى 9)', 'Whole course (chapters 1 to 9)'] },
-    mat: { mid: ['الميد الأول: الشابترات 1 إلى 3 · الميد الثاني: الشابترات 3 إلى 5', 'Midterm 1: chapters 1 to 3 · Midterm 2: chapters 3 to 5'], fin: ['المنهج كامل (الشابترات 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
+    calc: { mid: ['1.4، 1.5، و 2.2 إلى 2.8', '1.4, 1.5 and 2.2 to 2.8'], pre: ['الفصل 0 والنهايات', 'Chapter 0 and limits'], fin: ['المنهج كامل (الفصل 0 إلى 3.5)', 'Whole course (chapter 0 to 3.5)'] },
+    calc2: { mid: ['6.4، 6.6، و 8.1 إلى 8.4', '6.4, 6.6 and 8.1 to 8.4'], pre: ['الفصل 4، و 6.1 إلى 6.3', 'Chapter 4 and 6.1 to 6.3'], fin: ['المنهج كامل', 'Whole course'] },
+    cloud: { mid: ['الفصول 2 إلى 6', 'Chapters 2 to 6'], fin: ['المنهج كامل (الفصول 1 إلى 9)', 'Whole course (chapters 1 to 9)'] },
+    mat: { mid: ['الميد الأول: الفصول 1 إلى 3 · الميد الثاني: الفصول 3 إلى 5', 'Midterm 1: chapters 1 to 3 · Midterm 2: chapters 3 to 5'], fin: ['المنهج كامل (الفصول 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
     eng2: { mid: ['Units 1.1 إلى 1.3: أساسيات الكتابة والقراءة النقدية', 'Units 1.1 to 1.3: writing basics and critical reading'], fin: ['المنهج كامل (Units 1.1 إلى 1.6)', 'Whole course (Units 1.1 to 1.6)'] },
-    rs: { mid: ['المحاضرات 1 إلى 5 (الشابترات 1 إلى 3): الشبكات، TCP/IP و IPv4، IPv6 والسويتشات', 'Lectures 1 to 5 (chapters 1 to 3): networks, TCP/IP and IPv4, IPv6 and switching'], fin: ['المنهج كامل، والتركيز على التوجيه (الشابترات 4 و 5)', 'Whole course, weighted towards routing (chapters 4 and 5)'] },
-    dl: { mid: ['الشابتر 1 و 2: الجبر البولياني و K-map والدوائر التركيبية', 'Chapters 1 and 2: Boolean algebra, K-maps and combinational circuits'], fin: ['المنهج كامل (الشابترات 1 إلى 4)', 'Whole course (chapters 1 to 4)'] },
-    dis: { mid: ['الميد الأول: المنطق والمجموعات · الميد الثاني: العلاقات والدوال والبراهين', 'Midterm 1: logic and sets · Midterm 2: relations, functions and proofs'], fin: ['المنهج كامل (الشابترات 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
-    java: { mid: ['الميد الأول: الشابترات 1 إلى 5 · الميد الثاني: الحلقات والدوال والمصفوفات والاستدعاء الذاتي', 'Midterm 1: chapters 1 to 5 · Midterm 2: loops, methods, arrays and recursion'], fin: ['المنهج كامل', 'Whole course'], lab: ['كتابة برنامج كامل وتشغيله', 'Writing and running a complete program'] },
-    oop: { mid: ['الشابترات 1 إلى 4 غالباً (وأحياناً 5 و 6)', 'Chapters 1 to 4 usually (sometimes 5 and 6)'], fin: ['المنهج كامل (الشابترات 1 إلى 7)', 'Whole course (chapters 1 to 7)'], lab: ['كتابة كلاسات كاملة وتشغيلها', 'Writing and running complete classes'] },
-    sta: { mid: ['الميد الأول: الشابتر 1 و 2 · الميد الثاني: Bayes من الشابتر 2، والشابتر 3 و 4', 'Midterm 1: chapters 1 and 2 · Midterm 2: Bayes from chapter 2, chapters 3 and 4'], fin: ['المنهج كامل (الشابترات 1 إلى 5)', 'Whole course (chapters 1 to 5)'] },
-    isa: { mid: ['الشابترات 1 إلى 5', 'Chapters 1 to 5'], fin: ['المنهج كامل (الشابترات 1 إلى 11)', 'Whole course (chapters 1 to 11)'] },
-    mad: { mid: ['الشابترات 1 إلى 3', 'Chapters 1 to 3'], fin: ['المنهج كامل (الشابترات 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
-    ts: { mid: ['الشابترات 1 إلى 4', 'Chapters 1 to 4'], qz: ['كويز 1: الشابتر 1 و 2 · كويز 2: الشابتر 5 و 6', 'Quiz 1: chapters 1 and 2 · Quiz 2: chapters 5 and 6'], fin: ['المنهج كامل', 'Whole course'] },
-    eng: { mid: ['الشابترات 4 إلى 6', 'Chapters 4 to 6'], fin: ['المنهج كامل (الشابترات 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
+    rs: { mid: ['المحاضرات 1 إلى 5 (الفصول 1 إلى 3): الشبكات، TCP/IP و IPv4، IPv6 والسويتشات', 'Lectures 1 to 5 (chapters 1 to 3): networks, TCP/IP and IPv4, IPv6 and switching'], fin: ['المنهج كامل، والتركيز على التوجيه (الفصول 4 و 5)', 'Whole course, weighted towards routing (chapters 4 and 5)'] },
+    dl: { mid: ['الفصل 1 و 2: الجبر البولياني و K-map والدوائر التركيبية', 'Chapters 1 and 2: Boolean algebra, K-maps and combinational circuits'], fin: ['المنهج كامل (الفصول 1 إلى 4)', 'Whole course (chapters 1 to 4)'] },
+    dis: { mid: ['الميد الأول: المنطق والمجموعات · الميد الثاني: العلاقات والدوال والبراهين', 'Midterm 1: logic and sets · Midterm 2: relations, functions and proofs'], fin: ['المنهج كامل (الفصول 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
+    java: { mid: ['الميد الأول: الفصول 1 إلى 5 · الميد الثاني: الحلقات والدوال والمصفوفات والاستدعاء الذاتي', 'Midterm 1: chapters 1 to 5 · Midterm 2: loops, methods, arrays and recursion'], fin: ['المنهج كامل', 'Whole course'], lab: ['كتابة برنامج كامل وتشغيله', 'Writing and running a complete program'] },
+    oop: { mid: ['الفصول 1 إلى 4 غالباً (وأحياناً 5 و 6)', 'Chapters 1 to 4 usually (sometimes 5 and 6)'], fin: ['المنهج كامل (الفصول 1 إلى 7)', 'Whole course (chapters 1 to 7)'], lab: ['كتابة كلاسات كاملة وتشغيلها', 'Writing and running complete classes'] },
+    sta: { mid: ['الميد الأول: الفصل 1 و 2 · الميد الثاني: Bayes من الفصل 2، والفصل 3 و 4', 'Midterm 1: chapters 1 and 2 · Midterm 2: Bayes from chapter 2, chapters 3 and 4'], fin: ['المنهج كامل (الفصول 1 إلى 5)', 'Whole course (chapters 1 to 5)'] },
+    isa: { mid: ['الفصول 1 إلى 5', 'Chapters 1 to 5'], fin: ['المنهج كامل (الفصول 1 إلى 11)', 'Whole course (chapters 1 to 11)'] },
+    mad: { mid: ['الفصول 1 إلى 3', 'Chapters 1 to 3'], fin: ['المنهج كامل (الفصول 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
+    ts: { mid: ['الفصول 1 إلى 4', 'Chapters 1 to 4'], qz: ['كويز 1: الفصل 1 و 2 · كويز 2: الفصل 5 و 6', 'Quiz 1: chapters 1 and 2 · Quiz 2: chapters 5 and 6'], fin: ['المنهج كامل', 'Whole course'] },
+    eng: { mid: ['الفصول 4 إلى 6', 'Chapters 4 to 6'], fin: ['المنهج كامل (الفصول 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
     hci: { mid: ['الفصول 1 إلى 5', 'Chapters 1 to 5'], fin: ['المنهج كامل (الفصول 1 إلى 9)', 'Whole course (chapters 1 to 9)'] }
   };
   var KIND = { qz: ['الكويزات', 'Quizzes'], pre: ['الميد الأول السابق', 'Past Midterm 1'], mid: ['الميد', 'Midterm'], fin: ['الفاينل', 'Final'], lab: ['اللاب', 'Lab'], q2c6: ['كويز 2', 'Quiz 2'], q2c7: ['كويز 2', 'Quiz 2'] };
@@ -976,22 +976,22 @@
 <style>
 /* Layout: one reading column; every lesson follows the same path: الفكرة → وش هو → كيف تكتبه → جرّبه → لو غلطت → للميد → اختبار 10 أسئلة → طبّق */
 :root{
-  --bg:#EEEFF6; --surface:#FFFFFF; --ink:#1B1E33; --muted:#5D6180; --line:#D8DAEA;
-  --accent:#0F7A6B; --accent-soft:#DCF0EA; --amber:#9A6508; --amber-soft:#FBF0D9;
+  --bg:#EDF1F2; --surface:#FFFFFF; --ink:#18282E; --muted:#5A6C72; --line:#D3DDE0;
+  --accent:#2C6E7D; --accent-soft:#DCEBEE; --amber:#9A6508; --amber-soft:#FBF0D9;
   --ok:#2C7A4B; --ok-soft:#DFF1E6; --bad:#B0372E; --bad-soft:#F8E1DE;
-  --code-bg:#181B30; --code-ink:#DDE0F2; --c-tag:#9AA8F2; --c-attr:#E8B867; --c-val:#A6D99B;
+  --code-bg:#17252A; --code-ink:#D9E6E8; --c-tag:#7FC8D8; --c-attr:#E8B867; --c-val:#A6D99B;
   --f-display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
   --f-body:"IBM Plex Sans Arabic",system-ui,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#11131F; --surface:#191C2C; --ink:#E5E7F4; --muted:#9A9EBD; --line:#2C3048;
-  --accent:#5FD3B7; --accent-soft:#163A31; --amber:#E2B04A; --amber-soft:#352B16;
-  --ok:#6CCB91; --ok-soft:#173226; --bad:#EE8A80; --bad-soft:#3A1E1B; --code-bg:#0C0E18; color-scheme:dark}}
+  --bg:#101719; --surface:#182225; --ink:#E3ECEE; --muted:#97AAB0; --line:#2B3A3E;
+  --accent:#74B8C7; --accent-soft:#1D3439; --amber:#E2B04A; --amber-soft:#352B16;
+  --ok:#6CCB91; --ok-soft:#173226; --bad:#EE8A80; --bad-soft:#3A1E1B; --code-bg:#0B1214; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#11131F; --surface:#191C2C; --ink:#E5E7F4; --muted:#9A9EBD; --line:#2C3048;
-  --accent:#5FD3B7; --accent-soft:#163A31; --amber:#E2B04A; --amber-soft:#352B16;
-  --ok:#6CCB91; --ok-soft:#173226; --bad:#EE8A80; --bad-soft:#3A1E1B; --code-bg:#0C0E18; color-scheme:dark}
+  --bg:#101719; --surface:#182225; --ink:#E3ECEE; --muted:#97AAB0; --line:#2B3A3E;
+  --accent:#74B8C7; --accent-soft:#1D3439; --amber:#E2B04A; --amber-soft:#352B16;
+  --ok:#6CCB91; --ok-soft:#173226; --bad:#EE8A80; --bad-soft:#3A1E1B; --code-bg:#0B1214; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.8;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
@@ -1199,9 +1199,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .mq{display:flex;flex-direction:column;gap:8px}
 .mq::marker{font-weight:600;color:var(--accent)}
 .mqh{display:flex;gap:6px;flex-wrap:wrap}
-.chp{display:inline-block;font:700 12px/1.6 var(--f-sans,inherit);color:var(--accent2);background:var(--accent2-soft);border-radius:999px;padding:1px 10px;margin:0 0 6px}
-.mqh .chp{margin:0}
-p.chp{width:fit-content;margin:6px 0 8px}
 .mqh .src{font-size:11.5px}
 .opt.sel{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
 .grade{margin-top:8px}
@@ -1233,30 +1230,7 @@ pre,.qcode,.tblwrap{max-width:100%}
 .seg button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
 :root[data-theme="light"]{color-scheme:light}
 [dir="ltr"] .course,[dir="ltr"] td.m,[dir="ltr"] .pnote,[dir="ltr"] .qmix{text-align:left}
-/* ---------- Java palette: warm paper, deep orange accent, blue blocks ---------- */
-:root{
-  --bg:#F1F6F5; --surface:#FFFFFF; --ink:#24180F; --muted:#6E5D4F; --line:#E6DACB;
-  --accent:#0E6E66; --accent-soft:#FBE6D8; --accent2:#2D5DA8; --accent2-soft:#E1EAF8;
-  --amber:#8A6400; --amber-soft:#FBF1D2;
-  --ok:#1F7A45; --ok-soft:#DFF2E5; --bad:#B42335; --bad-soft:#FBE3E6;
-  --hero-a:#06302C; --hero-b:#0B4B45; --hero-ink:#FFF4EA;
-  --code-bg:#1E1712; --code-ink:#F3E9DE; --c-tag:#FFA766; --c-attr:#8EC1FF; --c-val:#B7E39A; --okbar:#1F7A45;
-  --grid:rgba(255,255,255,.10);
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#15100C; --surface:#1F1813; --ink:#F3E9DE; --muted:#BCA897; --line:#3A2D23;
-  --accent:#4FD1C1; --accent-soft:#40220F; --accent2:#8EB8FF; --accent2-soft:#1C2A44; --amber:#EFC35A; --amber-soft:#2F2611;
-  --ok:#62D18F; --ok-soft:#10301F; --bad:#FF8A97; --bad-soft:#3A1520; --hero-a:#03201D; --hero-b:#06302C; --hero-ink:#FFF4EA;
-  --code-bg:#0E0A07; --okbar:#26A05C; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#15100C; --surface:#1F1813; --ink:#F3E9DE; --muted:#BCA897; --line:#3A2D23;
-  --accent:#4FD1C1; --accent-soft:#40220F; --accent2:#8EB8FF; --accent2-soft:#1C2A44; --amber:#EFC35A; --amber-soft:#2F2611;
-  --ok:#62D18F; --ok-soft:#10301F; --bad:#FF8A97; --bad-soft:#3A1520; --hero-a:#03201D; --hero-b:#06302C; --hero-ink:#FFF4EA;
-  --code-bg:#0E0A07; --okbar:#26A05C; color-scheme:dark}
-:root[data-theme="light"]{color-scheme:light}
-[dir="ltr"] .course,[dir="ltr"] td.m,[dir="ltr"] .pnote,[dir="ltr"] .qmix{text-align:left}
-
-body{line-height:1.85}
+:root{--accent2:var(--accent);--accent2-soft:var(--accent-soft)}
 .lesson,.box,.lab{transition:background-color .2s,border-color .2s}
 .exam{border-radius:10px}
 /* sort + calc demos */
@@ -1319,32 +1293,6 @@ textarea.simin{resize:vertical}
 .gantt span b{white-space:nowrap;overflow:hidden;text-overflow:clip}
 .swatch{width:100%;max-width:220px;height:56px;border-radius:10px;border:1px solid var(--line);margin:8px 0}
 table.tt td,table.tt th{text-align:center;font-family:var(--f-mono);min-width:38px}
-/* richer chapter header, tabs and lesson markers */
-.chead{background:linear-gradient(125deg,var(--hero-a),var(--hero-b));color:var(--hero-ink);border-radius:16px;padding:22px 22px 38px;position:relative;overflow:hidden}
-.chead::before{content:"{ ; }\A ( ) =\A [ ] ;";white-space:pre;position:absolute;left:22px;right:auto;top:16px;font:600 15px/1.35 var(--f-mono);letter-spacing:3px;color:rgba(245,163,207,.55)}
-.chead::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
-[dir="ltr"] .chead::before{right:auto;left:auto;right:22px}
-@media (max-width:640px){.chead::before{display:none}}
-.chead>*{position:relative}
-.chead::after{content:"";position:absolute;inset:auto -40px -60px auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 70%);pointer-events:none}
-.chead .course{color:var(--hero-ink);opacity:.8}
-.chead h1{color:var(--hero-ink)}
-.chead .lead{color:var(--hero-ink);opacity:.9}
-.chead .lead b{color:var(--hero-ink)}
-.tab[aria-current="page"]{background:linear-gradient(125deg,var(--hero-a),var(--hero-b));border-color:transparent;color:var(--hero-ink)}
-.tab[aria-current="page"] small{color:var(--hero-ink)}
-.tab.extab{border-color:var(--accent2);background:var(--accent2-soft)}
-.tab.extab small{color:var(--accent2)}
-.tab.extab[aria-current="page"]{background:linear-gradient(125deg,#5A2604,var(--accent2));color:#fff;border-color:transparent}
-.tab.extab[aria-current="page"] small{color:#fff}
-.lesson:not(.done)>.lh .num{background:linear-gradient(135deg,var(--accent-soft),var(--accent2-soft));color:var(--accent)}
-.lesson.mid:not(.done)>.lh .num{background:var(--accent2-soft);color:var(--accent2)}
-.idea{border-inline-start:4px solid var(--accent2)}
-.eyebrow{color:var(--accent2);font-weight:500}
-.lesson.done>.lh .eyebrow{color:var(--okbar-ink)}
-.how{background:linear-gradient(var(--accent-soft),var(--accent-soft)) padding-box}
-.dot.on{background:linear-gradient(90deg,var(--hero-a),var(--hero-b))}
-
 /* UML figures */
 .uml{display:block;max-width:100%;height:auto;margin:10px auto;color:var(--ink);font-family:var(--f-body);direction:ltr;unicode-bidi:isolate}
 .uml text{fill:currentColor;font-size:12px}
@@ -1624,7 +1572,7 @@ span.lx-flow{display:inline-flex;margin:.25rem .1rem}
 @media (prefers-reduced-motion:reduce){.opts .opt{transition:none}}
 @media print{.lx-map,.lx-bar button{display:none}}
 
-:root{--lx-c:#2DD4BF}
+:root{--lx-c:#FF8A4C}
 </style>
 </head>
 <body>
@@ -2577,7 +2525,7 @@ const JD=(code,input,more,extra)=>Object.assign({type:'sim',fn:'java',preset:Obj
 const JP=(code,input,extra)=>['java',Object.assign({code,input:input||''},extra||{})];
 const C1=(()=>{
 const L=[
-{slide:A('الشابتر 1 · الكلاس والأوبجكت','Chapter 1 · Classes and objects'),title:A('الكلاس والأوبجكت: متغيرات الكائن (instance variables)، get و set، private و public، والقيم الافتراضية','Classes and objects: instance variables, get and set, private and public, and default values'),lang:'java',
+{slide:A('الفصل 1 · الكلاس والأوبجكت','Chapter 1 · Classes and objects'),title:A('الكلاس والأوبجكت: متغيرات الكائن (instance variables)، get و set، private و public، والقيم الافتراضية','Classes and objects: instance variables, get and set, private and public, and default values'),lang:'java',
  idea:A('<b>الكلاس (class)</b> مخطط، و<b>الأوبجكت (object)</b> نسخة حقيقية منه تنبني بـ <code>new</code>. كل أوبجكت عنده نسخته الخاصة من <b>متغيرات الكائن</b> (instance variables)، ونخليها <code>private</code> ونوصل لها بدوال <code>public</code> مثل <code>getName()</code> و <code>setName(...)</code>. هذا اسمه <b>إخفاء البيانات (data hiding / encapsulation)</b>.','A <b>class</b> is a blueprint and an <b>object</b> is a real copy built with <code>new</code>. Every object has its own copy of the <b>instance variables</b>; we make them <code>private</code> and reach them through <code>public</code> methods such as <code>getName()</code> and <code>setName(...)</code>. This is <b>data hiding (encapsulation)</b>.'),
  what:A(`<h4>كلاس بسيط</h4><pre dir="ltr" class="qcode">public class Account {
     private String name;            // instance variable (each object has its own)
@@ -2736,7 +2684,7 @@ public class CarTest {
         System.out.println(c.getModel() + " " + c.getSpeed());
     }
 }`}},
-{slide:A('الشابتر 1 · المُنشئ (Constructor) و UML','Chapter 1 · Constructors and UML'),title:A('المُنشئ: الافتراضي، بدون معاملات، المُحمّل (overloaded) و this(...)، ورسم UML للكلاس','Constructors: default, no-argument, overloaded and this(...), and the UML class diagram'),lang:'java',
+{slide:A('الفصل 1 · المُنشئ (Constructor) و UML','Chapter 1 · Constructors and UML'),title:A('المُنشئ: الافتراضي، بدون معاملات، المُحمّل (overloaded) و this(...)، ورسم UML للكلاس','Constructors: default, no-argument, overloaded and this(...), and the UML class diagram'),lang:'java',
  idea:A('<b>المُنشئ (constructor)</b> ينادى تلقائياً مع <code>new</code> عشان يعطي متغيرات الأوبجكت قيمها الأولى. اسمه <b>نفس اسم الكلاس</b> و<b>ما له نوع راجع</b> (ولا حتى void). لو ما كتبت ولا مُنشئ، الجافا تسوي لك <b>default constructor</b> بدون معاملات، بس <b>أول ما تكتب واحد</b> ما تسويه.','A <b>constructor</b> runs automatically with <code>new</code> to give the object\'s variables their first values. It has the <b>same name as the class</b> and <b>no return type</b> (not even void). If you write none, Java supplies a no-argument <b>default constructor</b>, but <b>once you write one</b> it does not.'),
  what:A(`<h4>الشكل</h4><pre dir="ltr" class="qcode">public class Time2 {
     private int hour, minute, second;
@@ -2964,7 +2912,7 @@ const TEST={mc:[
         System.out.println(Book.totalBooks);
     }
 }`,lang:'java',answer:'1984\n1984\ntrue\n1984 has been borrowed.\n1984 is already borrowed.\n3',sol:'1984\n1984\ntrue\n1984 has been borrowed.\n1984 is already borrowed.\n3\n\nbook2 = new Book(book1) calls this(other.title), so totalBooks also counts it: 3.'}]};
-return {num:'1',label:A('الشابتر 1','Chapter 1'),short:A('الكلاس والأوبجكت','Classes and objects'),title:A('مقدمة في البرمجة الكائنية (Classes and Objects)','Introduction to object-oriented programming (classes and objects)'),sub:A('الكلاس والأوبجكت، get و set، الصلاحيات، القيم الافتراضية، المُنشئات و UML','Classes and objects, get and set, access modifiers, default values, constructors and UML'),
+return {num:'1',label:A('الفصل 1','Chapter 1'),short:A('الكلاس والأوبجكت','Classes and objects'),title:A('مقدمة في البرمجة الكائنية (Classes and Objects)','Introduction to object-oriented programming (classes and objects)'),sub:A('الكلاس والأوبجكت، get و set، الصلاحيات، القيم الافتراضية، المُنشئات و UML','Classes and objects, get and set, access modifiers, default values, constructors and UML'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>object</td><td>ClassName x = new ClassName(args);</td></tr><tr><td>defaults</td><td>numbers 0 · boolean false · references null</td></tr><tr><td>access</td><td>public · protected · (package) · private</td></tr><tr><td>constructor</td><td>same name, no return type, not static</td></tr><tr><td>this(...)</td><td>first line of a constructor</td></tr><tr><td>UML</td><td>− private · + public · # protected · name : Type</td></tr></tbody></table></div>`};
 })();
@@ -2972,7 +2920,7 @@ return {num:'1',label:A('الشابتر 1','Chapter 1'),short:A('الكلاس و
 /* ---------- Chapter 2: Classes and other concepts (book ch. 8) ---------- */
 const C2=(()=>{
 const L=[
-{slide:A('الشابتر 2 · this و static','Chapter 2 · this and static'),title:A('this، والأعضاء الثابتة (static): متغير مشترك بين كل الأوبجكتات، ودوال static وحدودها','this, and static members: one variable shared by all objects, and static methods and their limits'),lang:'java',
+{slide:A('الفصل 2 · this و static','Chapter 2 · this and static'),title:A('this، والأعضاء الثابتة (static): متغير مشترك بين كل الأوبجكتات، ودوال static وحدودها','this, and static members: one variable shared by all objects, and static methods and their limits'),lang:'java',
  idea:A('متغير الكائن (instance) لكل أوبجكت نسخته. أما المتغير <b>static</b> (متغير الكلاس) فهو <b>نسخة وحدة مشتركة</b> بين كل الأوبجكتات، مثل عدّاد يحسب كم أوبجكت انبنى. والدالة static تنادى باسم الكلاس <code>Math.sqrt(...)</code> و<b>ما تقدر توصل لمتغيرات ودوال الكائن ولا تستخدم this</b>، لأنها ممكن تشتغل وما فيه ولا أوبجكت.','An instance variable has one copy per object. A <b>static</b> variable (class variable) is <b>one copy shared</b> by all objects, such as a counter of objects created. A static method is called with the class name, <code>Math.sqrt(...)</code>, and <b>cannot use instance variables or instance methods, nor this</b>, because it can run when no object exists.'),
  what:A(`<h4>this</h4><ul><li>كل دالة كائن عندها مرجع خفي <code>this</code> للأوبجكت اللي نادها.</li><li>نستخدمه صراحة لما المعامل يغطي الحقل: <code>this.hour = hour;</code></li><li>وفي المُنشئ <code>this(...)</code> لمُنشئ ثاني.</li><li>ما ينفع داخل دالة static.</li></ul>
  <h4>static</h4><pre dir="ltr" class="qcode">public class Employee {
@@ -3098,7 +3046,7 @@ public class TicketTest {
         System.out.println("Issued: " + Ticket.getIssued());
     }
 }`}},
-{slide:A('الشابتر 2 · final والثوابت وبقية المفاهيم','Chapter 2 · final, constants and other concepts'),title:A('final والثوابت (static final)، static import، جمع القمامة (garbage collection)، package access، والنصوص الثابتة (immutable)','final and constants (static final), static import, garbage collection, package access and immutable Strings'),lang:'java',
+{slide:A('الفصل 2 · final والثوابت وبقية المفاهيم','Chapter 2 · final, constants and other concepts'),title:A('final والثوابت (static final)، static import، جمع القمامة (garbage collection)، package access، والنصوص الثابتة (immutable)','final and constants (static final), static import, garbage collection, package access and immutable Strings'),lang:'java',
  idea:A('<code>final</code> = ما يتغير بعد أول قيمة. متغير الكائن final ياخذ قيمته <b>في التعريف أو في كل مُنشئ</b> (فممكن يختلف من أوبجكت لثاني، مثل تاريخ الميلاد). والثابت المشترك للكل نكتبه <b>static final</b> مثل <code>static final double TAX_RATE = 0.12;</code>.','<code>final</code> = cannot change after the first value. A final instance variable is set <b>at its declaration or in every constructor</b> (so it may differ per object, like a date of birth). A constant shared by all objects is <b>static final</b>, e.g. <code>static final double TAX_RATE = 0.12;</code>.'),
  what:A(`<h4>final</h4><pre dir="ltr" class="qcode">private final int INCREMENT;              // set once, in every constructor
 public static final double PI = 3.14159;  // one shared constant
@@ -3270,7 +3218,7 @@ const TEST={mc:[
 Line 9    a static method cannot use the instance variable strength:
           make the method non-static (public int getStrength()) or the field static
 Line 12   price is final and cannot be assigned again: remove price = 4.50 (or drop final)`}]};
-return {num:'2',label:A('الشابتر 2','Chapter 2'),short:A('this و static و final','this, static and final'),title:A('مفاهيم إضافية للكلاسات (this, static, final)','Classes and other concepts (this, static, final)'),sub:A('this، الأعضاء static، الثوابت final و static final، static import، جمع القمامة و String immutable','this, static members, final and static final constants, static import, garbage collection and immutable Strings'),
+return {num:'2',label:A('الفصل 2','Chapter 2'),short:A('this و static و final','this, static and final'),title:A('مفاهيم إضافية للكلاسات (this, static, final)','Classes and other concepts (this, static, final)'),sub:A('this، الأعضاء static، الثوابت final و static final، static import، جمع القمامة و String immutable','this, static members, final and static final constants, static import, garbage collection and immutable Strings'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>static field</td><td>one copy, shared by all objects</td></tr><tr><td>static method</td><td>ClassName.m(); no this, no instance members</td></tr><tr><td>final</td><td>assigned once (declaration or every constructor)</td></tr><tr><td>constant</td><td>public static final double RATE = 0.12;</td></tr><tr><td>static import</td><td>import static java.lang.Math.*;</td></tr><tr><td>GC</td><td>object with no references is eligible</td></tr></tbody></table></div>`};
 })();
@@ -3278,7 +3226,7 @@ return {num:'2',label:A('الشابتر 2','Chapter 2'),short:A('this و static 
 /* ---------- Chapter 3: Relationships among classes — composition and inheritance (book ch. 8–9) ---------- */
 const C3=(()=>{
 const L=[
-{slide:A('الشابتر 3 · التركيب (Composition)','Chapter 3 · Composition'),title:A('التركيب (has-a): كلاس فيه أوبجكتات من كلاسات ثانية، ورسمه في UML','Composition (has-a): a class holding objects of other classes, and its UML'),lang:'java',
+{slide:A('الفصل 3 · التركيب (Composition)','Chapter 3 · Composition'),title:A('التركيب (has-a): كلاس فيه أوبجكتات من كلاسات ثانية، ورسمه في UML','Composition (has-a): a class holding objects of other classes, and its UML'),lang:'java',
  idea:A('<b>التركيب (composition)</b> = كلاس عنده متغير نوعه <b>كلاس ثاني</b>. العلاقة اسمها <b>has-a</b>: الموظف <i>عنده</i> تاريخ ميلاد، والجوال <i>عنده</i> بطارية. الكلاس الكبير يستخدم دوال الأوبجكت اللي داخله بدل ما يعيد كتابتها.','<b>Composition</b> = a class has a field whose type is <b>another class</b>. The relationship is <b>has-a</b>: an employee <i>has a</i> birth date, a phone <i>has a</i> battery. The outer class uses the inner object\'s methods instead of rewriting them.'),
  what:A(`<pre dir="ltr" class="qcode">class Date {
     private int day, month, year;
@@ -3460,7 +3408,7 @@ public class TestDevice {
         System.out.println(d1.getInfo());
     }
 }`}},
-{slide:A('الشابتر 3 · الوراثة (Inheritance)','Chapter 3 · Inheritance'),title:A('الوراثة (is-a): extends، protected، super(...) وسلسلة المُنشئات، إعادة التعريف (override) و @Override، وكلاس Object و toString','Inheritance (is-a): extends, protected, super(...) and the constructor chain, overriding and @Override, the Object class and toString'),lang:'java',
+{slide:A('الفصل 3 · الوراثة (Inheritance)','Chapter 3 · Inheritance'),title:A('الوراثة (is-a): extends، protected، super(...) وسلسلة المُنشئات، إعادة التعريف (override) و @Override، وكلاس Object و toString','Inheritance (is-a): extends, protected, super(...) and the constructor chain, overriding and @Override, the Object class and toString'),lang:'java',
  idea:A('<b>الوراثة</b>: كلاس جديد (<b>subclass</b>) ياخذ أعضاء كلاس موجود (<b>superclass</b>) بـ <code>extends</code> ويضيف أو يعدّل عليها. العلاقة <b>is-a</b>: السيارة <i>هي</i> مركبة. الجافا تسمح بـ <b>superclass واحد مباشر</b> فقط، وكل الكلاسات ترجع في النهاية لـ <code>Object</code>.','<b>Inheritance</b>: a new class (<b>subclass</b>) takes the members of an existing class (<b>superclass</b>) with <code>extends</code> and adds or changes them. The relationship is <b>is-a</b>: a car <i>is a</i> vehicle. Java allows <b>one direct superclass</b> only, and every class ultimately extends <code>Object</code>.'),
  what:A(`<pre dir="ltr" class="qcode">class CommissionEmployee {                       // extends Object implicitly
     protected double grossSales, commissionRate;
@@ -3667,7 +3615,7 @@ public class Test {
         v.start();
     }
 }`,lang:'java',answer:'Vehicle started\nCar started\nCar started',sol:'Vehicle started\nCar started\nCar started\n\nSportsCar does not override start(), so it inherits Car\'s version.'}]};
-return {num:'3',label:A('الشابتر 3','Chapter 3'),short:A('التركيب والوراثة','Composition and inheritance'),title:A('العلاقات بين الكلاسات (Composition و Inheritance)','Relationships among classes (composition and inheritance)'),sub:A('has-a و is-a، extends، protected، super و سلسلة المُنشئات، override و toString','has-a and is-a, extends, protected, super and the constructor chain, overriding and toString'),
+return {num:'3',label:A('الفصل 3','Chapter 3'),short:A('التركيب والوراثة','Composition and inheritance'),title:A('العلاقات بين الكلاسات (Composition و Inheritance)','Relationships among classes (composition and inheritance)'),sub:A('has-a و is-a، extends، protected، super و سلسلة المُنشئات، override و toString','has-a and is-a, extends, protected, super and the constructor chain, overriding and toString'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>composition</td><td>has-a · a field of another class</td></tr><tr><td>inheritance</td><td>is-a · class B extends A (one superclass)</td></tr><tr><td>constructor chain</td><td>super(...) first line; parents run first</td></tr><tr><td>override</td><td>same signature; access not weaker; @Override</td></tr><tr><td>super.m()</td><td>call the parent's version</td></tr><tr><td>Object</td><td>root of every class; toString, equals, hashCode</td></tr></tbody></table></div>`};
 })();
@@ -3675,7 +3623,7 @@ return {num:'3',label:A('الشابتر 3','Chapter 3'),short:A('التركيب 
 /* ---------- Chapter 4: Polymorphism, abstract classes and interfaces (book ch. 10) ---------- */
 const C4=(()=>{
 const L=[
-{slide:A('الشابتر 4 · تعدد الأشكال (Polymorphism)','Chapter 4 · Polymorphism'),title:A('تعدد الأشكال: مرجع الأب يشير لأوبجكت الابن، الربط الديناميكي (dynamic binding)، upcasting و downcasting و instanceof','Polymorphism: a superclass reference to a subclass object, dynamic binding, upcasting, downcasting and instanceof'),lang:'java',
+{slide:A('الفصل 4 · تعدد الأشكال (Polymorphism)','Chapter 4 · Polymorphism'),title:A('تعدد الأشكال: مرجع الأب يشير لأوبجكت الابن، الربط الديناميكي (dynamic binding)، upcasting و downcasting و instanceof','Polymorphism: a superclass reference to a subclass object, dynamic binding, upcasting, downcasting and instanceof'),lang:'java',
  idea:A('<b>تعدد الأشكال (polymorphism)</b>: نفس النداء <code>animal.move()</code> يعطي نتايج مختلفة حسب <b>نوع الأوبجكت الحقيقي</b>. نبرمج "بالعام": مصفوفة من نوع الأب فيها أبناء مختلفين، وكل واحد "يسوي الصح". <b>نوع المتغير</b> يحدد وش يسمح الكومبايلر تنادي، و<b>نوع الأوبجكت</b> يحدد أي نسخة تشتغل وقت التشغيل (dynamic / late binding).','<b>Polymorphism</b>: the same call <code>animal.move()</code> behaves differently depending on the <b>actual object type</b>. We "program in the general": an array of the superclass type holds different subclasses and each "does the right thing". The <b>variable type</b> decides what the compiler lets you call; the <b>object type</b> decides which version runs at run time (dynamic / late binding).'),
  what:A(`<pre dir="ltr" class="qcode">Animal a = new Fish();     // upcasting: superclass variable, subclass object  ✓
 a.move();                  // Fish's move()  (dynamic binding)
@@ -3828,7 +3776,7 @@ public class ShapeTest {
         System.out.println("Squares: " + squares);
     }
 }`}},
-{slide:A('الشابتر 4 · الكلاس المجرد و final','Chapter 4 · Abstract classes and final'),title:A('الكلاس والدالة المجردة (abstract)، الكلاس الملموس (concrete)، نظام الرواتب، والدوال والكلاسات final','Abstract classes and methods, concrete classes, the payroll system, and final methods and classes'),lang:'java',
+{slide:A('الفصل 4 · الكلاس المجرد و final','Chapter 4 · Abstract classes and final'),title:A('الكلاس والدالة المجردة (abstract)، الكلاس الملموس (concrete)، نظام الرواتب، والدوال والكلاسات final','Abstract classes and methods, concrete classes, the payroll system, and final methods and classes'),lang:'java',
  idea:A('<b>الكلاس المجرد (abstract)</b> عام زيادة إنه يصير أوبجكت، فهو بس "أب" مشترك. فيه عادة <b>دوال مجردة</b> (رأس بدون جسم ينتهي بـ ;) لازم كل ابن <b>ملموس (concrete)</b> يكتبها، وإلا الابن نفسه يصير abstract. ما تقدر تسوي <code>new</code> لكلاس abstract، بس تقدر تعرّف متغير من نوعه.','An <b>abstract class</b> is too general to be an object; it is only a shared parent. It usually has <b>abstract methods</b> (a header ending in ; with no body) that every <b>concrete</b> subclass must implement, otherwise that subclass must be abstract too. You cannot <code>new</code> an abstract class, but you can declare variables of its type.'),
  what:A(`<pre dir="ltr" class="qcode">public abstract class Employee {             // cannot be instantiated
     private String name;
@@ -4019,7 +3967,7 @@ public class HealthTest {
         System.out.println(p.getDetails());
     }
 }`}},
-{slide:A('الشابتر 4 · الواجهات (Interfaces)','Chapter 4 · Interfaces'),title:A('الواجهة (interface): implements، أكثر من واجهة، الثوابت، default و static في Java 8، و Payable','Interfaces: implements, several interfaces, constants, default and static methods in Java 8, and Payable'),lang:'java',
+{slide:A('الفصل 4 · الواجهات (Interfaces)','Chapter 4 · Interfaces'),title:A('الواجهة (interface): implements، أكثر من واجهة، الثوابت، default و static في Java 8، و Payable','Interfaces: implements, several interfaces, constants, default and static methods in Java 8, and Payable'),lang:'java',
  idea:A('<b>الواجهة (interface)</b> عقد: تقول <b>وش</b> الدوال المطلوبة بدون <b>كيف</b>. الكلاس اللي يكتب <code>implements</code> يلتزم يكتب كل دوالها (أو يصير abstract). فايدتها: كلاسات <b>ما بينها علاقة وراثة</b> (فاتورة وموظف) تتعامل معها بنفس الطريقة (polymorphism) لأنها كلها Payable.','An <b>interface</b> is a contract: it says <b>what</b> methods are needed, not <b>how</b>. A class that writes <code>implements</code> promises to write all of them (or be abstract). The point: <b>unrelated</b> classes (an invoice and an employee) can be handled the same way (polymorphism) because they are all Payable.'),
  what:A(`<pre dir="ltr" class="qcode">public interface Payable {
     double getPaymentAmount();          // implicitly public abstract
@@ -4221,7 +4169,7 @@ for (Publication d : p) {
         d.discount();
 }
 System.out.println((p[2]).title + " new price: " + (p[2]).price + " SR");`,lang:'java',answer:'AI by Zadah - 30.0 SR, pages:250\nJava by Meyer - 25.0 SR, pages:250\nThe Life by Smith - 20.0 SR, size: 175 MB\nThe Life new price: 18.0 SR',sol:'AI by Zadah - 30.0 SR, pages:250\nJava by Meyer - 25.0 SR, pages:250\nThe Life by Smith - 20.0 SR, size: 175 MB\nThe Life new price: 18.0 SR\n\nThe prices are doubles (30 → 30.0). Only the CD is discounted: CD.discount() gives 20 × 0.90 = 18.0.'}]};
-return {num:'4',label:A('الشابتر 4','Chapter 4'),short:A('Polymorphism والواجهات','Polymorphism and interfaces'),title:A('تعدد الأشكال، الكلاس المجرد والواجهات (Polymorphism, Abstract, Interfaces)','Polymorphism, abstract classes and interfaces'),sub:A('dynamic binding، upcasting و downcasting، abstract و final، interface و Java 8','Dynamic binding, upcasting and downcasting, abstract and final, interfaces and Java 8'),
+return {num:'4',label:A('الفصل 4','Chapter 4'),short:A('Polymorphism والواجهات','Polymorphism and interfaces'),title:A('تعدد الأشكال، الكلاس المجرد والواجهات (Polymorphism, Abstract, Interfaces)','Polymorphism, abstract classes and interfaces'),sub:A('dynamic binding، upcasting و downcasting، abstract و final، interface و Java 8','Dynamic binding, upcasting and downcasting, abstract and final, interfaces and Java 8'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>Super s = new Sub()</td><td>OK; compile checks Super, run uses Sub</td></tr><tr><td>Sub b = s</td><td>compile error → (Sub) s</td></tr><tr><td>wrong cast</td><td>ClassCastException at run time</td></tr><tr><td>abstract class</td><td>no new; abstract methods end with ;</td></tr><tr><td>final</td><td>method: no override · class: no extends</td></tr><tr><td>interface</td><td>public abstract methods, public static final fields</td></tr><tr><td>class</td><td>extends one, implements many</td></tr></tbody></table></div>`};
 })();
@@ -4229,7 +4177,7 @@ return {num:'4',label:A('الشابتر 4','Chapter 4'),short:A('Polymorphism و
 /* ---------- Chapter 5: Exception handling (book ch. 11) ---------- */
 const C5=(()=>{
 const L=[
-{slide:A('الشابتر 5 · try و catch و finally','Chapter 5 · try, catch and finally'),title:A('معالجة الاستثناءات: try و catch و finally، multi-catch، شجرة الاستثناءات، و checked مقابل unchecked','Exception handling: try, catch and finally, multi-catch, the exception hierarchy, and checked versus unchecked'),lang:'java',
+{slide:A('الفصل 5 · try و catch و finally','Chapter 5 · try, catch and finally'),title:A('معالجة الاستثناءات: try و catch و finally، multi-catch، شجرة الاستثناءات، و checked مقابل unchecked','Exception handling: try, catch and finally, multi-catch, the exception hierarchy, and checked versus unchecked'),lang:'java',
  idea:A('<b>الاستثناء (exception)</b> مشكلة تصير <b>وقت التشغيل</b> (قسمة على صفر، خانة برا المصفوفة، مدخل غلط). بدل ما ينهار البرنامج، نحط الكود الخطر في <code>try</code> ونعالج المشكلة في <code>catch</code>، والبرنامج <b>يكمل</b> بعدها. و <code>finally</code> تشتغل <b>دايماً</b> (صار استثناء أو لا) عشان نقفل الموارد.','An <b>exception</b> is a problem that happens <b>at run time</b> (division by zero, an index outside an array, bad input). Instead of crashing, we put the risky code in <code>try</code>, handle the problem in <code>catch</code>, and the program <b>continues</b> afterwards. <code>finally</code> runs <b>always</b> (exception or not) so we can release resources.'),
  what:A(`<pre dir="ltr" class="qcode">try {
     int result = numerator / denominator;     // may throw ArithmeticException
@@ -4406,7 +4354,7 @@ public class SafeDivide {
         }
     }
 }`}},
-{slide:A('الشابتر 5 · throw و throws واستثناء خاص','Chapter 5 · throw, throws and custom exceptions'),title:A('throw و throws، إعادة الرمي، stack unwinding، الاستثناء الخاص (custom exception)، preconditions و assertions','throw and throws, rethrowing, stack unwinding, custom exceptions, preconditions and assertions'),lang:'java',
+{slide:A('الفصل 5 · throw و throws واستثناء خاص','Chapter 5 · throw, throws and custom exceptions'),title:A('throw و throws، إعادة الرمي، stack unwinding، الاستثناء الخاص (custom exception)، preconditions و assertions','throw and throws, rethrowing, stack unwinding, custom exceptions, preconditions and assertions'),lang:'java',
  idea:A('<code>throw</code> = <b>ترمي</b> استثناء بنفسك لما تكتشف مشكلة (مثلاً ساعات عمل غلط): <code>throw new IllegalArgumentException("...");</code>. و <code>throws</code> في رأس الدالة = <b>تعلن</b> إنها ممكن ترمي هالأنواع وتخلي اللي ناداها يتصرف. وتقدر تسوي <b>استثناءك الخاص</b> بكلاس يرث من Exception (checked) أو RuntimeException (unchecked).','<code>throw</code> = you <b>throw</b> an exception yourself when you detect a problem (e.g. invalid working hours): <code>throw new IllegalArgumentException("...");</code>. <code>throws</code> in a method header = you <b>declare</b> it may throw these types and let the caller deal with it. You can make <b>your own exception</b> with a class extending Exception (checked) or RuntimeException (unchecked).'),
  what:A(`<pre dir="ltr" class="qcode">class OvertimeLimitException extends Exception {          // checked custom exception
     public OvertimeLimitException(String message) {
@@ -4639,7 +4587,7 @@ const TEST={mc:[
         new Laptop().start();
     }
 }`,lang:'java',answer:'\nStarting up\n\nProblem',sol:'(blank line)\n Starting up\n(blank line)\n Problem\n\nSystem.exit(0) ends the program inside catch, so finally never runs.',solNote:A('ملاحظة: الورقة كاتبة <code>printLn</code> بحرف L كبير في سطرين، والأدق <code>println</code> (وإلا ما يترجم).','Note: the paper writes <code>printLn</code> with a capital L on two lines; it should be <code>println</code> (otherwise it does not compile).')}]};
-return {num:'5',label:A('الشابتر 5','Chapter 5'),short:A('معالجة الاستثناءات','Exception handling'),title:A('معالجة الاستثناءات (Exception Handling)','Exception handling'),sub:A('try و catch و finally، checked و unchecked، throw و throws، الاستثناء الخاص و assert','try, catch and finally, checked and unchecked, throw and throws, custom exceptions and assert'),
+return {num:'5',label:A('الفصل 5','Chapter 5'),short:A('معالجة الاستثناءات','Exception handling'),title:A('معالجة الاستثناءات (Exception Handling)','Exception handling'),sub:A('try و catch و finally، checked و unchecked، throw و throws، الاستثناء الخاص و assert','try, catch and finally, checked and unchecked, throw and throws, custom exceptions and assert'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>try { } catch (T e) { } finally { }</td><td>first matching catch; finally always (not after System.exit)</td></tr><tr><td>order</td><td>specific catch before general</td></tr><tr><td>Throwable</td><td>Error · Exception → RuntimeException</td></tr><tr><td>checked</td><td>catch or declare with throws</td></tr><tr><td>throw</td><td>throw new X("message");</td></tr><tr><td>custom</td><td>class X extends Exception { X(String m) { super(m); } }</td></tr><tr><td>assert</td><td>AssertionError if false; enable with java -ea</td></tr></tbody></table></div>`};
 })();
@@ -4647,7 +4595,7 @@ return {num:'5',label:A('الشابتر 5','Chapter 5'),short:A('معالجة ا
 /* ---------- Chapter 6: Generic classes and methods (book ch. 20) ---------- */
 const C6=(()=>{
 const L=[
-{slide:A('الشابتر 6 · الدوال العامة (Generic Methods)','Chapter 6 · Generic methods'),title:A('الدالة العامة &lt;T&gt;: لماذا نحتاجها، المحو (erasure)، الحد الأعلى &lt;T extends Comparable&lt;T&gt;&gt;، و overload للدوال العامة','Generic methods &lt;T&gt;: why we need them, erasure, the upper bound &lt;T extends Comparable&lt;T&gt;&gt;, and overloading generic methods'),lang:'java',
+{slide:A('الفصل 6 · الدوال العامة (Generic Methods)','Chapter 6 · Generic methods'),title:A('الدالة العامة &lt;T&gt;: لماذا نحتاجها، المحو (erasure)، الحد الأعلى &lt;T extends Comparable&lt;T&gt;&gt;، و overload للدوال العامة','Generic methods &lt;T&gt;: why we need them, erasure, the upper bound &lt;T extends Comparable&lt;T&gt;&gt;, and overloading generic methods'),lang:'java',
  idea:A('بدل ما تكتب <code>printArray</code> ثلاث مرات (Integer[] و Double[] و Character[]) بنفس الكود، تكتب دالة <b>عامة (generic)</b> وحدة فيها <b>متغير نوع</b> <code>&lt;T&gt;</code>، والكومبايلر يتأكد من الأنواع وقت الترجمة. <code>T</code> يمثل <b>أنواع مرجعية فقط</b> (Integer مو int).','Instead of writing <code>printArray</code> three times (Integer[], Double[], Character[]) with the same code, you write one <b>generic</b> method with a <b>type parameter</b> <code>&lt;T&gt;</code>, and the compiler checks the types at compile time. <code>T</code> stands for <b>reference types only</b> (Integer, not int).'),
  what:A(`<pre dir="ltr" class="qcode">public static &lt;T&gt; void printArray(T[] inputArray) {     // type-parameter section before the return type
     for (T element : inputArray)
@@ -4789,7 +4737,7 @@ public static &lt;T&gt; void printArray(T[] a)                     →   public 
         System.out.println(minimum(d));
     }
 }`}},
-{slide:A('الشابتر 6 · الكلاسات العامة (Generic Classes)','Chapter 6 · Generic classes'),title:A('الكلاس العام Box&lt;T&gt; و Stack&lt;T&gt;، الأنواع المعاملة (parameterized types)، الحد الأعلى للكلاس، و ArrayList&lt;T&gt;','Generic classes Box&lt;T&gt; and Stack&lt;T&gt;, parameterized types, bounded classes, and ArrayList&lt;T&gt;'),lang:'java',
+{slide:A('الفصل 6 · الكلاسات العامة (Generic Classes)','Chapter 6 · Generic classes'),title:A('الكلاس العام Box&lt;T&gt; و Stack&lt;T&gt;، الأنواع المعاملة (parameterized types)، الحد الأعلى للكلاس، و ArrayList&lt;T&gt;','Generic classes Box&lt;T&gt; and Stack&lt;T&gt;, parameterized types, bounded classes, and ArrayList&lt;T&gt;'),lang:'java',
  idea:A('<b>الكلاس العام</b> يوصف فكرة (مثل Stack أو صندوق) <b>بغض النظر عن نوع العناصر</b>: <code>class Box&lt;T&gt;</code>. وقت الاستخدام تحدد النوع: <code>Box&lt;Integer&gt;</code>، <code>Box&lt;String&gt;</code>. هذي اسمها <b>parameterized types</b>، والكومبايلر يمنعك تحط نوع غلط.','A <b>generic class</b> describes a concept (a stack, a box) <b>regardless of the element type</b>: <code>class Box&lt;T&gt;</code>. When you use it you choose the type: <code>Box&lt;Integer&gt;</code>, <code>Box&lt;String&gt;</code>. These are <b>parameterized types</b>, and the compiler stops you from adding the wrong type.'),
  what:A(`<pre dir="ltr" class="qcode">public class Box&lt;T&gt; {                   // type parameter after the class name
     private T item;
@@ -5028,7 +4976,7 @@ const TEST={mc:[
         return e1;
     return e2;
 }`,solNote:A('لأن calculateSalary ترمي OvertimeLimitException (checked)، لازم compareSalary تعلنها بـ throws أو تمسكها.','Because calculateSalary throws OvertimeLimitException (checked), compareSalary must declare it with throws or catch it.')}]};
-return {num:'6',label:A('الشابتر 6','Chapter 6'),short:A('Generics','Generics'),title:A('الكلاسات والدوال العامة (Generics)','Generic classes and methods'),sub:A('&lt;T&gt;، erasure، الحد الأعلى بـ extends، الكلاس العام و ArrayList','&lt;T&gt;, erasure, upper bounds with extends, generic classes and ArrayList'),
+return {num:'6',label:A('الفصل 6','Chapter 6'),short:A('Generics','Generics'),title:A('الكلاسات والدوال العامة (Generics)','Generic classes and methods'),sub:A('&lt;T&gt;، erasure، الحد الأعلى بـ extends، الكلاس العام و ArrayList','&lt;T&gt;, erasure, upper bounds with extends, generic classes and ArrayList'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>generic method</td><td>public static &lt;T&gt; void m(T[] a)</td></tr><tr><td>bound</td><td>&lt;T extends Comparable&lt;T&gt;&gt; (always extends)</td></tr><tr><td>erasure</td><td>T → bound (Object by default)</td></tr><tr><td>generic class</td><td>class Box&lt;T&gt; · Box&lt;Integer&gt; b = new Box&lt;&gt;(1);</td></tr><tr><td>limits</td><td>no primitives, no new T(), no new T[]</td></tr><tr><td>ArrayList</td><td>add · get · set · remove · size · isEmpty · contains</td></tr></tbody></table></div>`};
 })();
@@ -5038,7 +4986,7 @@ const C7=(()=>{
 const G=(kind,extra)=>Object.assign({type:'sim',fn:'gui',preset:Object.assign({kind},extra||{})});
 const GP=(kind,extra)=>['gui',Object.assign({kind},extra||{})];
 const L=[
-{slide:A('الشابتر 7 · المكوّنات والحاويات والـ Layouts','Chapter 7 · Components, containers and layouts'),title:A('واجهات Swing: JFrame و JPanel، JLabel و JTextField و JButton، و FlowLayout و GridLayout و BorderLayout','Swing GUIs: JFrame and JPanel, JLabel, JTextField and JButton, and FlowLayout, GridLayout and BorderLayout'),lang:'java',
+{slide:A('الفصل 7 · المكوّنات والحاويات والـ Layouts','Chapter 7 · Components, containers and layouts'),title:A('واجهات Swing: JFrame و JPanel، JLabel و JTextField و JButton، و FlowLayout و GridLayout و BorderLayout','Swing GUIs: JFrame and JPanel, JLabel, JTextField and JButton, and FlowLayout, GridLayout and BorderLayout'),lang:'java',
  idea:A('الـ <b>GUI</b> تنبني من <b>مكوّنات (components)</b> مثل الزر وحقل النص، داخل <b>حاويات (containers)</b> مثل النافذة <code>JFrame</code> واللوحة <code>JPanel</code>. وكل حاوية عندها <b>layout manager</b> يرتّب المكوّنات: Flow (سطر ورا سطر)، Grid (جدول خانات متساوية)، Border (خمس مناطق).','A <b>GUI</b> is built from <b>components</b> such as buttons and text fields inside <b>containers</b> such as the window <code>JFrame</code> and the panel <code>JPanel</code>. Each container has a <b>layout manager</b> that arranges its components: Flow (row after row), Grid (equal cells) or Border (five zones).'),
  what:A(`<h4>المكتبات</h4><ul><li><b>AWT</b> (قديمة، أغلبها انتهى)، <b>Swing</b> (اللي ندرسها، الحزمة <code>javax.swing</code>)، و <b>JavaFX</b> (الأحدث). مظهر Swing المشترك اسمه <b>Nimbus</b>.</li><li>ثلاث مجموعات: <b>Containers</b> (JFrame, JDialog, JPanel)، <b>Components</b> (JButton, JLabel, JTextField)، <b>Layout managers</b> (FlowLayout, GridLayout, BorderLayout من <code>java.awt</code>).</li></ul>
  <h4>النافذة</h4><pre dir="ltr" class="qcode">import java.awt.*;
@@ -5146,7 +5094,7 @@ public class Login extends JFrame {
     setSize(300, 150);
     setVisible(true);
 }`,solLang:'java'}},
-{slide:A('الشابتر 7 · معالجة الأحداث (Event Handling)','Chapter 7 · Event handling'),title:A('البرمجة بالأحداث: المصدر والحدث والمستمع، ActionListener و actionPerformed، و addActionListener','Event-driven programming: source, event and listener, ActionListener and actionPerformed, and addActionListener'),lang:'java',
+{slide:A('الفصل 7 · معالجة الأحداث (Event Handling)','Chapter 7 · Event handling'),title:A('البرمجة بالأحداث: المصدر والحدث والمستمع، ActionListener و actionPerformed، و addActionListener','Event-driven programming: source, event and listener, ActionListener and actionPerformed, and addActionListener'),lang:'java',
  idea:A('في الـ GUI البرنامج <b>ينتظر</b> المستخدم. لما يضغط زر يصير <b>حدث (event)</b>، و <b>المصدر</b> (الزر) يبلّغ <b>المستمع (listener)</b> المسجّل عنده. المستمع ينفّذ واجهة <code>ActionListener</code> ويكتب دالتها الوحيدة <code>actionPerformed(ActionEvent e)</code>، وهذي <b>callback</b>: أنت ما تناديها، النظام يناديها.','In a GUI the program <b>waits</b> for the user. Pressing a button fires an <b>event</b>, and the <b>source</b> (the button) notifies the <b>listener</b> registered with it. The listener implements <code>ActionListener</code> and writes its single method <code>actionPerformed(ActionEvent e)</code>; it is a <b>callback</b>: you never call it, the system does.'),
  what:A(`<pre dir="ltr" class="qcode">import java.awt.*;
 import java.awt.event.*;          // ActionListener, ActionEvent
@@ -5331,7 +5279,7 @@ public void actionPerformed(ActionEvent ev) {
     double tax = Double.parseDouble(tf3.getText());
     tfResult.setText(String.valueOf((base + commission) * (1 - tax)));
 }`,solNote:A('ملاحظة على الورقة: تعليق p2 يقول GridLayout والصورة تقول FlowLayout؛ الأدق FlowLayout حسب الصورة.','Note on the paper: the p2 comment says GridLayout but the picture says FlowLayout; FlowLayout matches the picture.')}]};
-return {num:'7',label:A('الشابتر 7','Chapter 7'),short:A('واجهات GUI','GUI'),title:A('مكوّنات الواجهة الرسومية (GUI Components)','GUI components'),sub:A('Swing، الحاويات والمكوّنات، Flow و Grid و Border، و ActionListener','Swing, containers and components, Flow, Grid and Border layouts, and ActionListener'),
+return {num:'7',label:A('الفصل 7','Chapter 7'),short:A('واجهات GUI','GUI'),title:A('مكوّنات الواجهة الرسومية (GUI Components)','GUI components'),sub:A('Swing، الحاويات والمكوّنات، Flow و Grid و Border، و ActionListener','Swing, containers and components, Flow, Grid and Border layouts, and ActionListener'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات وفاينل 2025.','Questions from the slides and the 2025 final.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>containers</td><td>JFrame (top-level) · JPanel · JDialog</td></tr><tr><td>components</td><td>JLabel · JTextField · JButton</td></tr><tr><td>steps</td><td>declare → new → container.add(c)</td></tr><tr><td>FlowLayout</td><td>rows, wraps; CENTER, gaps 5</td></tr><tr><td>GridLayout(r, c)</td><td>equal cells, row by row</td></tr><tr><td>BorderLayout</td><td>add(c, BorderLayout.NORTH | SOUTH | EAST | WEST | CENTER)</td></tr><tr><td>events</td><td>implements ActionListener · addActionListener(this) · actionPerformed(ActionEvent e)</td></tr></tbody></table></div>`};
 })();
@@ -6278,8 +6226,8 @@ public class Registration {
 
 const PM=(no,seed,chs,nmc,ntf,tag,title)=>{const s=split(chs.flatMap(c=>take(c,nmc,ntf,seed,'m')));return MAKE('mid',no,tag,title,s.mc,s.tf,[])};
 const MIDSET=[M26,MK26,M25a,M25b,M25c,M24,
- PM(7,11,[C1,C2,C3,C4],3,1,A('ميد · تدريب 1','Midterm · practice 1'),A('نموذج تدريبي للميد (الشابترات 1 إلى 4)','Midterm practice model (chapters 1 to 4)')),
- PM(8,19,[C2,C3,C4,C5,C6],3,1,A('ميد · تدريب 2','Midterm · practice 2'),A('نموذج تدريبي للميد (الشابترات 2 إلى 6)','Midterm practice model (chapters 2 to 6)'))];
+ PM(7,11,[C1,C2,C3,C4],3,1,A('ميد · تدريب 1','Midterm · practice 1'),A('نموذج تدريبي للميد (الفصول 1 إلى 4)','Midterm practice model (chapters 1 to 4)')),
+ PM(8,19,[C2,C3,C4,C5,C6],3,1,A('ميد · تدريب 2','Midterm · practice 2'),A('نموذج تدريبي للميد (الفصول 2 إلى 6)','Midterm practice model (chapters 2 to 6)'))];
 
 /* ===================== FINALS ===================== */
 const F25=MAKE('fin',1,A('فاينل · 2025','Final · 2025'),A('الفاينل · الفصل الأول 2025/2026','Final · first semester 2025/2026'),[
@@ -7054,7 +7002,7 @@ const LABSET=[L26,L25b,L25a,L25c,L24c,L24b];
 
 return [
  {id:'mid',label:A('الميدات','Midterms'),course:'Midterm · ch 1–4 (sometimes 5–6)',title:A('الميدات','Midterms'),
-  intro:A('اختبارات سابقة من الأحدث للأقدم، كل ورقة باسم الفصل والسنة. الميد غالباً يغطي الشابتر 1 إلى 4 (الكلاسات، static و final، الوراثة والتركيب، polymorphism و abstract و interface)، وميد الإعادة 2026 جاب كمان استثناءات و Generics. أسئلة "اكتب البرنامج" تقدر تكتبها هنا وتشغّلها وتتصحح تلقائياً.','Past exams, newest first, labelled by semester and year. The midterm usually covers chapters 1 to 4 (classes, static and final, inheritance and composition, polymorphism, abstract classes and interfaces); the 2026 makeup also had exceptions and generics. "Write the program" questions can be written, run and auto-checked here.'),models:MIDSET},
+  intro:A('اختبارات سابقة من الأحدث للأقدم، كل ورقة باسم الفصل والسنة. الميد غالباً يغطي الفصل 1 إلى 4 (الكلاسات، static و final، الوراثة والتركيب، polymorphism و abstract و interface)، وميد الإعادة 2026 جاب كمان استثناءات و Generics. أسئلة "اكتب البرنامج" تقدر تكتبها هنا وتشغّلها وتتصحح تلقائياً.','Past exams, newest first, labelled by semester and year. The midterm usually covers chapters 1 to 4 (classes, static and final, inheritance and composition, polymorphism, abstract classes and interfaces); the 2026 makeup also had exceptions and generics. "Write the program" questions can be written, run and auto-checked here.'),models:MIDSET},
  {id:'fin',label:A('الفاينل','Final'),course:'Final · whole course',title:A('الاختبار النهائي (المنهج كامل)','Final exam (whole course)'),
   intro:A('فاينلات سابقة من الأحدث، ثم نماذج تدريبية. الشكل: اختيار من متعدد، أخطاء في أكواد قصيرة، ناتج، سؤال GUI (تكمل نافذة Swing و ActionListener)، وبرنامج فيه استثناء خاص و Generics.','Past finals, newest first, then practice models. The format: multiple choice, errors in short snippets, output, a GUI question (complete a Swing window and an ActionListener), and a program with a custom exception and generics.'),models:FINSET},
  {id:'lab',label:A('العملي','Lab exams'),course:'Lab exams · write and run classes',title:A('الاختبارات العملية (Lab Exams)','Lab exams'),
@@ -7158,10 +7106,10 @@ function lessonHTML(ch,l,k){
    <div class="step"><span class="sn">٣</span><div class="sc"><h3>جرّبه بيدك</h3>${demoHTML(l,id)}</div></div>
    <div class="step"><span class="sn">٤</span><div class="sc"><h3>وش يصير لو غلطت؟</h3><p>${l.errIntro||''}</p>${errs}${l.errOutro||''}</div></div>
    <div class="step"><span class="sn">٥</span><div class="sc"><h3>احفظ للاختبار</h3><div class="exam"><ol>${l.exam.map(x=>`<li>${exFmt(x)}</li>`).join('')}</ol></div></div></div>
-   <div class="skipq"><span>الاختبار والتطبيق اختياريين.</span><button type="button" class="linkbtn" data-skip="t${c}-${i}">تخطَّ الاختبار</button><button type="button" class="linkbtn" data-go="${next}">${last?'روح لاختبار الشابتر':'روح للدرس التالي'}</button></div>
+   <div class="skipq"><span>الاختبار والتطبيق اختياريين.</span><button type="button" class="linkbtn" data-skip="t${c}-${i}">تخطَّ الاختبار</button><button type="button" class="linkbtn" data-go="${next}">${last?'روح لاختبار الفصل':'روح للدرس التالي'}</button></div>
    <div class="box quiz" id="q${c}-${i}" dir="ltr" lang="en" style="margin-top:10px"></div>
    <div class="box task" id="t${c}-${i}"></div>
-   <div class="passed" id="p${c}-${i}" hidden><span>الدرس ${i} مكتمل.</span><button type="button" class="btn" data-go="${next}">${last?'لاختبار الشابتر':'الدرس التالي'}</button></div>
+   <div class="passed" id="p${c}-${i}" hidden><span>الدرس ${i} مكتمل.</span><button type="button" class="btn" data-go="${next}">${last?'لاختبار الفصل':'الدرس التالي'}</button></div>
   </div></section>`;
 }
 function chapterHTML(ch){
@@ -7261,7 +7209,7 @@ function taskBox(box,t,taId,isDone,onDone,title){
 }
 
 /* ---------- mock midterms ---------- */
-const CHL=s=>{s=String(s);const sec=/\d\.\d/.test(s),pl=/[–,-]/.test(s);return `<bdi dir="rtl">${sec?(pl?'الأقسام ':'القسم '):(pl?'الشابترات ':'الشابتر ')}${s}</bdi> · <bdi dir="ltr">${sec?(pl?'Sections ':'Section '):(pl?'Chapters ':'Chapter ')}${s}</bdi>`};
+const CHL=s=>{s=String(s);const sec=/\d\.\d/.test(s),pl=/[–,-]/.test(s);return `<bdi dir="rtl">${sec?(pl?'الأقسام ':'القسم '):(pl?'الفصول ':'الفصل ')}${s}</bdi> · <bdi dir="ltr">${sec?(pl?'Sections ':'Section '):(pl?'Chapters ':'Chapter ')}${s}</bdi>`};
 function midHTML(m,n){
   const q=(x,k,sec)=>{const lt=x[1]!==TF;return `<li class="mq" data-sec="${sec}" data-k="${k}"><div class="mqh">${x[6]?`<span class="chp">${CHL(x[6])}</span>`:''}${freqTag(x[5])}${x[4]?`<span class="src">${esc(SRC[x[4]]||x[4])}</span>`:''}</div>${stemHTML(x[0])}
     <div class="opts">${x[1].map((o,j)=>`<button type="button" class="opt${isCode(o)?' code':''}" data-j="${j}">${lt?'abcd'[j]+') ':''}${esc(o)}</button>`).join('')}</div><p class="why" hidden></p></li>`};
@@ -7318,7 +7266,7 @@ function refresh(){
     document.getElementById('ptext').textContent=`\u2068${XS.label}\u2069: ${tried} من ${ix.length} نماذج`;rs.textContent='ابدأ النماذج من جديد';}
   else{const ch=CHAPTERS.find(x=>'c'+x.num===v)||CHAPTERS[0],c=ch.num,cnt=ch.lessons.filter((_,k)=>done(c,k+1)).length;
     document.getElementById('dots').innerHTML=ch.lessons.map((_,k)=>`<span class="dot ${done(c,k+1)?'on':''}" title="الدرس ${k+1}"></span>`).join('');
-    document.getElementById('ptext').textContent=`\u2068${CNAME(c)}\u2069: ${cnt} من ${ch.lessons.length} دروس`;rs.textContent='ابدأ الشابتر من جديد';}
+    document.getElementById('ptext').textContent=`\u2068${CNAME(c)}\u2069: ${cnt} من ${ch.lessons.length} دروس`;rs.textContent='ابدأ الفصل من جديد';}
 }
 function show(view){
   if(!document.getElementById('v-'+view))view='c1';
@@ -8243,7 +8191,7 @@ const JD=(code,input,more,extra)=>Object.assign({type:'sim',fn:'java',preset:Obj
 const JP=(code,input,extra)=>['java',Object.assign({code,input:input||''},extra||{})];
 const C1=(()=>{
 const L=[
-{slide:A('الشابتر 1 · الكلاس والأوبجكت','Chapter 1 · Classes and objects'),title:A('الكلاس والأوبجكت: متغيرات الكائن (instance variables)، get و set، private و public، والقيم الافتراضية','Classes and objects: instance variables, get and set, private and public, and default values'),lang:'java',
+{slide:A('الفصل 1 · الكلاس والأوبجكت','Chapter 1 · Classes and objects'),title:A('الكلاس والأوبجكت: متغيرات الكائن (instance variables)، get و set، private و public، والقيم الافتراضية','Classes and objects: instance variables, get and set, private and public, and default values'),lang:'java',
  idea:A('<b>الكلاس (class)</b> مخطط، و<b>الأوبجكت (object)</b> نسخة حقيقية منه تنبني بـ <code>new</code>. كل أوبجكت عنده نسخته الخاصة من <b>متغيرات الكائن</b> (instance variables)، ونخليها <code>private</code> ونوصل لها بدوال <code>public</code> مثل <code>getName()</code> و <code>setName(...)</code>. هذا اسمه <b>إخفاء البيانات (data hiding / encapsulation)</b>.','A <b>class</b> is a blueprint and an <b>object</b> is a real copy built with <code>new</code>. Every object has its own copy of the <b>instance variables</b>; we make them <code>private</code> and reach them through <code>public</code> methods such as <code>getName()</code> and <code>setName(...)</code>. This is <b>data hiding (encapsulation)</b>.'),
  what:A(`<h4>كلاس بسيط</h4><pre dir="ltr" class="qcode">public class Account {
     private String name;            // instance variable (each object has its own)
@@ -8402,7 +8350,7 @@ public class CarTest {
         System.out.println(c.getModel() + " " + c.getSpeed());
     }
 }`}},
-{slide:A('الشابتر 1 · المُنشئ (Constructor) و UML','Chapter 1 · Constructors and UML'),title:A('المُنشئ: الافتراضي، بدون معاملات، المُحمّل (overloaded) و this(...)، ورسم UML للكلاس','Constructors: default, no-argument, overloaded and this(...), and the UML class diagram'),lang:'java',
+{slide:A('الفصل 1 · المُنشئ (Constructor) و UML','Chapter 1 · Constructors and UML'),title:A('المُنشئ: الافتراضي، بدون معاملات، المُحمّل (overloaded) و this(...)، ورسم UML للكلاس','Constructors: default, no-argument, overloaded and this(...), and the UML class diagram'),lang:'java',
  idea:A('<b>المُنشئ (constructor)</b> ينادى تلقائياً مع <code>new</code> عشان يعطي متغيرات الأوبجكت قيمها الأولى. اسمه <b>نفس اسم الكلاس</b> و<b>ما له نوع راجع</b> (ولا حتى void). لو ما كتبت ولا مُنشئ، الجافا تسوي لك <b>default constructor</b> بدون معاملات، بس <b>أول ما تكتب واحد</b> ما تسويه.','A <b>constructor</b> runs automatically with <code>new</code> to give the object\'s variables their first values. It has the <b>same name as the class</b> and <b>no return type</b> (not even void). If you write none, Java supplies a no-argument <b>default constructor</b>, but <b>once you write one</b> it does not.'),
  what:A(`<h4>الشكل</h4><pre dir="ltr" class="qcode">public class Time2 {
     private int hour, minute, second;
@@ -8630,7 +8578,7 @@ const TEST={mc:[
         System.out.println(Book.totalBooks);
     }
 }`,lang:'java',answer:'1984\n1984\ntrue\n1984 has been borrowed.\n1984 is already borrowed.\n3',sol:'1984\n1984\ntrue\n1984 has been borrowed.\n1984 is already borrowed.\n3\n\nbook2 = new Book(book1) calls this(other.title), so totalBooks also counts it: 3.'}]};
-return {num:'1',label:A('الشابتر 1','Chapter 1'),short:A('الكلاس والأوبجكت','Classes and objects'),title:A('مقدمة في البرمجة الكائنية (Classes and Objects)','Introduction to object-oriented programming (classes and objects)'),sub:A('الكلاس والأوبجكت، get و set، الصلاحيات، القيم الافتراضية، المُنشئات و UML','Classes and objects, get and set, access modifiers, default values, constructors and UML'),
+return {num:'1',label:A('الفصل 1','Chapter 1'),short:A('الكلاس والأوبجكت','Classes and objects'),title:A('مقدمة في البرمجة الكائنية (Classes and Objects)','Introduction to object-oriented programming (classes and objects)'),sub:A('الكلاس والأوبجكت، get و set، الصلاحيات، القيم الافتراضية، المُنشئات و UML','Classes and objects, get and set, access modifiers, default values, constructors and UML'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>object</td><td>ClassName x = new ClassName(args);</td></tr><tr><td>defaults</td><td>numbers 0 · boolean false · references null</td></tr><tr><td>access</td><td>public · protected · (package) · private</td></tr><tr><td>constructor</td><td>same name, no return type, not static</td></tr><tr><td>this(...)</td><td>first line of a constructor</td></tr><tr><td>UML</td><td>− private · + public · # protected · name : Type</td></tr></tbody></table></div>`};
 })();
@@ -8638,7 +8586,7 @@ return {num:'1',label:A('الشابتر 1','Chapter 1'),short:A('الكلاس و
 /* ---------- Chapter 2: Classes and other concepts (book ch. 8) ---------- */
 const C2=(()=>{
 const L=[
-{slide:A('الشابتر 2 · this و static','Chapter 2 · this and static'),title:A('this، والأعضاء الثابتة (static): متغير مشترك بين كل الأوبجكتات، ودوال static وحدودها','this, and static members: one variable shared by all objects, and static methods and their limits'),lang:'java',
+{slide:A('الفصل 2 · this و static','Chapter 2 · this and static'),title:A('this، والأعضاء الثابتة (static): متغير مشترك بين كل الأوبجكتات، ودوال static وحدودها','this, and static members: one variable shared by all objects, and static methods and their limits'),lang:'java',
  idea:A('متغير الكائن (instance) لكل أوبجكت نسخته. أما المتغير <b>static</b> (متغير الكلاس) فهو <b>نسخة وحدة مشتركة</b> بين كل الأوبجكتات، مثل عدّاد يحسب كم أوبجكت انبنى. والدالة static تنادى باسم الكلاس <code>Math.sqrt(...)</code> و<b>ما تقدر توصل لمتغيرات ودوال الكائن ولا تستخدم this</b>، لأنها ممكن تشتغل وما فيه ولا أوبجكت.','An instance variable has one copy per object. A <b>static</b> variable (class variable) is <b>one copy shared</b> by all objects, such as a counter of objects created. A static method is called with the class name, <code>Math.sqrt(...)</code>, and <b>cannot use instance variables or instance methods, nor this</b>, because it can run when no object exists.'),
  what:A(`<h4>this</h4><ul><li>كل دالة كائن عندها مرجع خفي <code>this</code> للأوبجكت اللي نادها.</li><li>نستخدمه صراحة لما المعامل يغطي الحقل: <code>this.hour = hour;</code></li><li>وفي المُنشئ <code>this(...)</code> لمُنشئ ثاني.</li><li>ما ينفع داخل دالة static.</li></ul>
  <h4>static</h4><pre dir="ltr" class="qcode">public class Employee {
@@ -8764,7 +8712,7 @@ public class TicketTest {
         System.out.println("Issued: " + Ticket.getIssued());
     }
 }`}},
-{slide:A('الشابتر 2 · final والثوابت وبقية المفاهيم','Chapter 2 · final, constants and other concepts'),title:A('final والثوابت (static final)، static import، جمع القمامة (garbage collection)، package access، والنصوص الثابتة (immutable)','final and constants (static final), static import, garbage collection, package access and immutable Strings'),lang:'java',
+{slide:A('الفصل 2 · final والثوابت وبقية المفاهيم','Chapter 2 · final, constants and other concepts'),title:A('final والثوابت (static final)، static import، جمع القمامة (garbage collection)، package access، والنصوص الثابتة (immutable)','final and constants (static final), static import, garbage collection, package access and immutable Strings'),lang:'java',
  idea:A('<code>final</code> = ما يتغير بعد أول قيمة. متغير الكائن final ياخذ قيمته <b>في التعريف أو في كل مُنشئ</b> (فممكن يختلف من أوبجكت لثاني، مثل تاريخ الميلاد). والثابت المشترك للكل نكتبه <b>static final</b> مثل <code>static final double TAX_RATE = 0.12;</code>.','<code>final</code> = cannot change after the first value. A final instance variable is set <b>at its declaration or in every constructor</b> (so it may differ per object, like a date of birth). A constant shared by all objects is <b>static final</b>, e.g. <code>static final double TAX_RATE = 0.12;</code>.'),
  what:A(`<h4>final</h4><pre dir="ltr" class="qcode">private final int INCREMENT;              // set once, in every constructor
 public static final double PI = 3.14159;  // one shared constant
@@ -8936,7 +8884,7 @@ const TEST={mc:[
 Line 9    a static method cannot use the instance variable strength:
           make the method non-static (public int getStrength()) or the field static
 Line 12   price is final and cannot be assigned again: remove price = 4.50 (or drop final)`}]};
-return {num:'2',label:A('الشابتر 2','Chapter 2'),short:A('this و static و final','this, static and final'),title:A('مفاهيم إضافية للكلاسات (this, static, final)','Classes and other concepts (this, static, final)'),sub:A('this، الأعضاء static، الثوابت final و static final، static import، جمع القمامة و String immutable','this, static members, final and static final constants, static import, garbage collection and immutable Strings'),
+return {num:'2',label:A('الفصل 2','Chapter 2'),short:A('this و static و final','this, static and final'),title:A('مفاهيم إضافية للكلاسات (this, static, final)','Classes and other concepts (this, static, final)'),sub:A('this، الأعضاء static، الثوابت final و static final، static import، جمع القمامة و String immutable','this, static members, final and static final constants, static import, garbage collection and immutable Strings'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>static field</td><td>one copy, shared by all objects</td></tr><tr><td>static method</td><td>ClassName.m(); no this, no instance members</td></tr><tr><td>final</td><td>assigned once (declaration or every constructor)</td></tr><tr><td>constant</td><td>public static final double RATE = 0.12;</td></tr><tr><td>static import</td><td>import static java.lang.Math.*;</td></tr><tr><td>GC</td><td>object with no references is eligible</td></tr></tbody></table></div>`};
 })();
@@ -8944,7 +8892,7 @@ return {num:'2',label:A('الشابتر 2','Chapter 2'),short:A('this و static 
 /* ---------- Chapter 3: Relationships among classes — composition and inheritance (book ch. 8–9) ---------- */
 const C3=(()=>{
 const L=[
-{slide:A('الشابتر 3 · التركيب (Composition)','Chapter 3 · Composition'),title:A('التركيب (has-a): كلاس فيه أوبجكتات من كلاسات ثانية، ورسمه في UML','Composition (has-a): a class holding objects of other classes, and its UML'),lang:'java',
+{slide:A('الفصل 3 · التركيب (Composition)','Chapter 3 · Composition'),title:A('التركيب (has-a): كلاس فيه أوبجكتات من كلاسات ثانية، ورسمه في UML','Composition (has-a): a class holding objects of other classes, and its UML'),lang:'java',
  idea:A('<b>التركيب (composition)</b> = كلاس عنده متغير نوعه <b>كلاس ثاني</b>. العلاقة اسمها <b>has-a</b>: الموظف <i>عنده</i> تاريخ ميلاد، والجوال <i>عنده</i> بطارية. الكلاس الكبير يستخدم دوال الأوبجكت اللي داخله بدل ما يعيد كتابتها.','<b>Composition</b> = a class has a field whose type is <b>another class</b>. The relationship is <b>has-a</b>: an employee <i>has a</i> birth date, a phone <i>has a</i> battery. The outer class uses the inner object\'s methods instead of rewriting them.'),
  what:A(`<pre dir="ltr" class="qcode">class Date {
     private int day, month, year;
@@ -9126,7 +9074,7 @@ public class TestDevice {
         System.out.println(d1.getInfo());
     }
 }`}},
-{slide:A('الشابتر 3 · الوراثة (Inheritance)','Chapter 3 · Inheritance'),title:A('الوراثة (is-a): extends، protected، super(...) وسلسلة المُنشئات، إعادة التعريف (override) و @Override، وكلاس Object و toString','Inheritance (is-a): extends, protected, super(...) and the constructor chain, overriding and @Override, the Object class and toString'),lang:'java',
+{slide:A('الفصل 3 · الوراثة (Inheritance)','Chapter 3 · Inheritance'),title:A('الوراثة (is-a): extends، protected، super(...) وسلسلة المُنشئات، إعادة التعريف (override) و @Override، وكلاس Object و toString','Inheritance (is-a): extends, protected, super(...) and the constructor chain, overriding and @Override, the Object class and toString'),lang:'java',
  idea:A('<b>الوراثة</b>: كلاس جديد (<b>subclass</b>) ياخذ أعضاء كلاس موجود (<b>superclass</b>) بـ <code>extends</code> ويضيف أو يعدّل عليها. العلاقة <b>is-a</b>: السيارة <i>هي</i> مركبة. الجافا تسمح بـ <b>superclass واحد مباشر</b> فقط، وكل الكلاسات ترجع في النهاية لـ <code>Object</code>.','<b>Inheritance</b>: a new class (<b>subclass</b>) takes the members of an existing class (<b>superclass</b>) with <code>extends</code> and adds or changes them. The relationship is <b>is-a</b>: a car <i>is a</i> vehicle. Java allows <b>one direct superclass</b> only, and every class ultimately extends <code>Object</code>.'),
  what:A(`<pre dir="ltr" class="qcode">class CommissionEmployee {                       // extends Object implicitly
     protected double grossSales, commissionRate;
@@ -9333,7 +9281,7 @@ public class Test {
         v.start();
     }
 }`,lang:'java',answer:'Vehicle started\nCar started\nCar started',sol:'Vehicle started\nCar started\nCar started\n\nSportsCar does not override start(), so it inherits Car\'s version.'}]};
-return {num:'3',label:A('الشابتر 3','Chapter 3'),short:A('التركيب والوراثة','Composition and inheritance'),title:A('العلاقات بين الكلاسات (Composition و Inheritance)','Relationships among classes (composition and inheritance)'),sub:A('has-a و is-a، extends، protected، super و سلسلة المُنشئات، override و toString','has-a and is-a, extends, protected, super and the constructor chain, overriding and toString'),
+return {num:'3',label:A('الفصل 3','Chapter 3'),short:A('التركيب والوراثة','Composition and inheritance'),title:A('العلاقات بين الكلاسات (Composition و Inheritance)','Relationships among classes (composition and inheritance)'),sub:A('has-a و is-a، extends، protected، super و سلسلة المُنشئات، override و toString','has-a and is-a, extends, protected, super and the constructor chain, overriding and toString'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>composition</td><td>has-a · a field of another class</td></tr><tr><td>inheritance</td><td>is-a · class B extends A (one superclass)</td></tr><tr><td>constructor chain</td><td>super(...) first line; parents run first</td></tr><tr><td>override</td><td>same signature; access not weaker; @Override</td></tr><tr><td>super.m()</td><td>call the parent's version</td></tr><tr><td>Object</td><td>root of every class; toString, equals, hashCode</td></tr></tbody></table></div>`};
 })();
@@ -9341,7 +9289,7 @@ return {num:'3',label:A('الشابتر 3','Chapter 3'),short:A('التركيب 
 /* ---------- Chapter 4: Polymorphism, abstract classes and interfaces (book ch. 10) ---------- */
 const C4=(()=>{
 const L=[
-{slide:A('الشابتر 4 · تعدد الأشكال (Polymorphism)','Chapter 4 · Polymorphism'),title:A('تعدد الأشكال: مرجع الأب يشير لأوبجكت الابن، الربط الديناميكي (dynamic binding)، upcasting و downcasting و instanceof','Polymorphism: a superclass reference to a subclass object, dynamic binding, upcasting, downcasting and instanceof'),lang:'java',
+{slide:A('الفصل 4 · تعدد الأشكال (Polymorphism)','Chapter 4 · Polymorphism'),title:A('تعدد الأشكال: مرجع الأب يشير لأوبجكت الابن، الربط الديناميكي (dynamic binding)، upcasting و downcasting و instanceof','Polymorphism: a superclass reference to a subclass object, dynamic binding, upcasting, downcasting and instanceof'),lang:'java',
  idea:A('<b>تعدد الأشكال (polymorphism)</b>: نفس النداء <code>animal.move()</code> يعطي نتايج مختلفة حسب <b>نوع الأوبجكت الحقيقي</b>. نبرمج "بالعام": مصفوفة من نوع الأب فيها أبناء مختلفين، وكل واحد "يسوي الصح". <b>نوع المتغير</b> يحدد وش يسمح الكومبايلر تنادي، و<b>نوع الأوبجكت</b> يحدد أي نسخة تشتغل وقت التشغيل (dynamic / late binding).','<b>Polymorphism</b>: the same call <code>animal.move()</code> behaves differently depending on the <b>actual object type</b>. We "program in the general": an array of the superclass type holds different subclasses and each "does the right thing". The <b>variable type</b> decides what the compiler lets you call; the <b>object type</b> decides which version runs at run time (dynamic / late binding).'),
  what:A(`<pre dir="ltr" class="qcode">Animal a = new Fish();     // upcasting: superclass variable, subclass object  ✓
 a.move();                  // Fish's move()  (dynamic binding)
@@ -9494,7 +9442,7 @@ public class ShapeTest {
         System.out.println("Squares: " + squares);
     }
 }`}},
-{slide:A('الشابتر 4 · الكلاس المجرد و final','Chapter 4 · Abstract classes and final'),title:A('الكلاس والدالة المجردة (abstract)، الكلاس الملموس (concrete)، نظام الرواتب، والدوال والكلاسات final','Abstract classes and methods, concrete classes, the payroll system, and final methods and classes'),lang:'java',
+{slide:A('الفصل 4 · الكلاس المجرد و final','Chapter 4 · Abstract classes and final'),title:A('الكلاس والدالة المجردة (abstract)، الكلاس الملموس (concrete)، نظام الرواتب، والدوال والكلاسات final','Abstract classes and methods, concrete classes, the payroll system, and final methods and classes'),lang:'java',
  idea:A('<b>الكلاس المجرد (abstract)</b> عام زيادة إنه يصير أوبجكت، فهو بس "أب" مشترك. فيه عادة <b>دوال مجردة</b> (رأس بدون جسم ينتهي بـ ;) لازم كل ابن <b>ملموس (concrete)</b> يكتبها، وإلا الابن نفسه يصير abstract. ما تقدر تسوي <code>new</code> لكلاس abstract، بس تقدر تعرّف متغير من نوعه.','An <b>abstract class</b> is too general to be an object; it is only a shared parent. It usually has <b>abstract methods</b> (a header ending in ; with no body) that every <b>concrete</b> subclass must implement, otherwise that subclass must be abstract too. You cannot <code>new</code> an abstract class, but you can declare variables of its type.'),
  what:A(`<pre dir="ltr" class="qcode">public abstract class Employee {             // cannot be instantiated
     private String name;
@@ -9685,7 +9633,7 @@ public class HealthTest {
         System.out.println(p.getDetails());
     }
 }`}},
-{slide:A('الشابتر 4 · الواجهات (Interfaces)','Chapter 4 · Interfaces'),title:A('الواجهة (interface): implements، أكثر من واجهة، الثوابت، default و static في Java 8، و Payable','Interfaces: implements, several interfaces, constants, default and static methods in Java 8, and Payable'),lang:'java',
+{slide:A('الفصل 4 · الواجهات (Interfaces)','Chapter 4 · Interfaces'),title:A('الواجهة (interface): implements، أكثر من واجهة، الثوابت، default و static في Java 8، و Payable','Interfaces: implements, several interfaces, constants, default and static methods in Java 8, and Payable'),lang:'java',
  idea:A('<b>الواجهة (interface)</b> عقد: تقول <b>وش</b> الدوال المطلوبة بدون <b>كيف</b>. الكلاس اللي يكتب <code>implements</code> يلتزم يكتب كل دوالها (أو يصير abstract). فايدتها: كلاسات <b>ما بينها علاقة وراثة</b> (فاتورة وموظف) تتعامل معها بنفس الطريقة (polymorphism) لأنها كلها Payable.','An <b>interface</b> is a contract: it says <b>what</b> methods are needed, not <b>how</b>. A class that writes <code>implements</code> promises to write all of them (or be abstract). The point: <b>unrelated</b> classes (an invoice and an employee) can be handled the same way (polymorphism) because they are all Payable.'),
  what:A(`<pre dir="ltr" class="qcode">public interface Payable {
     double getPaymentAmount();          // implicitly public abstract
@@ -9887,7 +9835,7 @@ for (Publication d : p) {
         d.discount();
 }
 System.out.println((p[2]).title + " new price: " + (p[2]).price + " SR");`,lang:'java',answer:'AI by Zadah - 30.0 SR, pages:250\nJava by Meyer - 25.0 SR, pages:250\nThe Life by Smith - 20.0 SR, size: 175 MB\nThe Life new price: 18.0 SR',sol:'AI by Zadah - 30.0 SR, pages:250\nJava by Meyer - 25.0 SR, pages:250\nThe Life by Smith - 20.0 SR, size: 175 MB\nThe Life new price: 18.0 SR\n\nThe prices are doubles (30 → 30.0). Only the CD is discounted: CD.discount() gives 20 × 0.90 = 18.0.'}]};
-return {num:'4',label:A('الشابتر 4','Chapter 4'),short:A('Polymorphism والواجهات','Polymorphism and interfaces'),title:A('تعدد الأشكال، الكلاس المجرد والواجهات (Polymorphism, Abstract, Interfaces)','Polymorphism, abstract classes and interfaces'),sub:A('dynamic binding، upcasting و downcasting، abstract و final، interface و Java 8','Dynamic binding, upcasting and downcasting, abstract and final, interfaces and Java 8'),
+return {num:'4',label:A('الفصل 4','Chapter 4'),short:A('Polymorphism والواجهات','Polymorphism and interfaces'),title:A('تعدد الأشكال، الكلاس المجرد والواجهات (Polymorphism, Abstract, Interfaces)','Polymorphism, abstract classes and interfaces'),sub:A('dynamic binding، upcasting و downcasting، abstract و final، interface و Java 8','Dynamic binding, upcasting and downcasting, abstract and final, interfaces and Java 8'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>Super s = new Sub()</td><td>OK; compile checks Super, run uses Sub</td></tr><tr><td>Sub b = s</td><td>compile error → (Sub) s</td></tr><tr><td>wrong cast</td><td>ClassCastException at run time</td></tr><tr><td>abstract class</td><td>no new; abstract methods end with ;</td></tr><tr><td>final</td><td>method: no override · class: no extends</td></tr><tr><td>interface</td><td>public abstract methods, public static final fields</td></tr><tr><td>class</td><td>extends one, implements many</td></tr></tbody></table></div>`};
 })();
@@ -9895,7 +9843,7 @@ return {num:'4',label:A('الشابتر 4','Chapter 4'),short:A('Polymorphism و
 /* ---------- Chapter 5: Exception handling (book ch. 11) ---------- */
 const C5=(()=>{
 const L=[
-{slide:A('الشابتر 5 · try و catch و finally','Chapter 5 · try, catch and finally'),title:A('معالجة الاستثناءات: try و catch و finally، multi-catch، شجرة الاستثناءات، و checked مقابل unchecked','Exception handling: try, catch and finally, multi-catch, the exception hierarchy, and checked versus unchecked'),lang:'java',
+{slide:A('الفصل 5 · try و catch و finally','Chapter 5 · try, catch and finally'),title:A('معالجة الاستثناءات: try و catch و finally، multi-catch، شجرة الاستثناءات، و checked مقابل unchecked','Exception handling: try, catch and finally, multi-catch, the exception hierarchy, and checked versus unchecked'),lang:'java',
  idea:A('<b>الاستثناء (exception)</b> مشكلة تصير <b>وقت التشغيل</b> (قسمة على صفر، خانة برا المصفوفة، مدخل غلط). بدل ما ينهار البرنامج، نحط الكود الخطر في <code>try</code> ونعالج المشكلة في <code>catch</code>، والبرنامج <b>يكمل</b> بعدها. و <code>finally</code> تشتغل <b>دايماً</b> (صار استثناء أو لا) عشان نقفل الموارد.','An <b>exception</b> is a problem that happens <b>at run time</b> (division by zero, an index outside an array, bad input). Instead of crashing, we put the risky code in <code>try</code>, handle the problem in <code>catch</code>, and the program <b>continues</b> afterwards. <code>finally</code> runs <b>always</b> (exception or not) so we can release resources.'),
  what:A(`<pre dir="ltr" class="qcode">try {
     int result = numerator / denominator;     // may throw ArithmeticException
@@ -10072,7 +10020,7 @@ public class SafeDivide {
         }
     }
 }`}},
-{slide:A('الشابتر 5 · throw و throws واستثناء خاص','Chapter 5 · throw, throws and custom exceptions'),title:A('throw و throws، إعادة الرمي، stack unwinding، الاستثناء الخاص (custom exception)، preconditions و assertions','throw and throws, rethrowing, stack unwinding, custom exceptions, preconditions and assertions'),lang:'java',
+{slide:A('الفصل 5 · throw و throws واستثناء خاص','Chapter 5 · throw, throws and custom exceptions'),title:A('throw و throws، إعادة الرمي، stack unwinding، الاستثناء الخاص (custom exception)، preconditions و assertions','throw and throws, rethrowing, stack unwinding, custom exceptions, preconditions and assertions'),lang:'java',
  idea:A('<code>throw</code> = <b>ترمي</b> استثناء بنفسك لما تكتشف مشكلة (مثلاً ساعات عمل غلط): <code>throw new IllegalArgumentException("...");</code>. و <code>throws</code> في رأس الدالة = <b>تعلن</b> إنها ممكن ترمي هالأنواع وتخلي اللي ناداها يتصرف. وتقدر تسوي <b>استثناءك الخاص</b> بكلاس يرث من Exception (checked) أو RuntimeException (unchecked).','<code>throw</code> = you <b>throw</b> an exception yourself when you detect a problem (e.g. invalid working hours): <code>throw new IllegalArgumentException("...");</code>. <code>throws</code> in a method header = you <b>declare</b> it may throw these types and let the caller deal with it. You can make <b>your own exception</b> with a class extending Exception (checked) or RuntimeException (unchecked).'),
  what:A(`<pre dir="ltr" class="qcode">class OvertimeLimitException extends Exception {          // checked custom exception
     public OvertimeLimitException(String message) {
@@ -10305,7 +10253,7 @@ const TEST={mc:[
         new Laptop().start();
     }
 }`,lang:'java',answer:'\nStarting up\n\nProblem',sol:'(blank line)\n Starting up\n(blank line)\n Problem\n\nSystem.exit(0) ends the program inside catch, so finally never runs.',solNote:A('ملاحظة: الورقة كاتبة <code>printLn</code> بحرف L كبير في سطرين، والأدق <code>println</code> (وإلا ما يترجم).','Note: the paper writes <code>printLn</code> with a capital L on two lines; it should be <code>println</code> (otherwise it does not compile).')}]};
-return {num:'5',label:A('الشابتر 5','Chapter 5'),short:A('معالجة الاستثناءات','Exception handling'),title:A('معالجة الاستثناءات (Exception Handling)','Exception handling'),sub:A('try و catch و finally، checked و unchecked، throw و throws، الاستثناء الخاص و assert','try, catch and finally, checked and unchecked, throw and throws, custom exceptions and assert'),
+return {num:'5',label:A('الفصل 5','Chapter 5'),short:A('معالجة الاستثناءات','Exception handling'),title:A('معالجة الاستثناءات (Exception Handling)','Exception handling'),sub:A('try و catch و finally، checked و unchecked، throw و throws، الاستثناء الخاص و assert','try, catch and finally, checked and unchecked, throw and throws, custom exceptions and assert'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>try { } catch (T e) { } finally { }</td><td>first matching catch; finally always (not after System.exit)</td></tr><tr><td>order</td><td>specific catch before general</td></tr><tr><td>Throwable</td><td>Error · Exception → RuntimeException</td></tr><tr><td>checked</td><td>catch or declare with throws</td></tr><tr><td>throw</td><td>throw new X("message");</td></tr><tr><td>custom</td><td>class X extends Exception { X(String m) { super(m); } }</td></tr><tr><td>assert</td><td>AssertionError if false; enable with java -ea</td></tr></tbody></table></div>`};
 })();
@@ -10313,7 +10261,7 @@ return {num:'5',label:A('الشابتر 5','Chapter 5'),short:A('معالجة ا
 /* ---------- Chapter 6: Generic classes and methods (book ch. 20) ---------- */
 const C6=(()=>{
 const L=[
-{slide:A('الشابتر 6 · الدوال العامة (Generic Methods)','Chapter 6 · Generic methods'),title:A('الدالة العامة &lt;T&gt;: لماذا نحتاجها، المحو (erasure)، الحد الأعلى &lt;T extends Comparable&lt;T&gt;&gt;، و overload للدوال العامة','Generic methods &lt;T&gt;: why we need them, erasure, the upper bound &lt;T extends Comparable&lt;T&gt;&gt;, and overloading generic methods'),lang:'java',
+{slide:A('الفصل 6 · الدوال العامة (Generic Methods)','Chapter 6 · Generic methods'),title:A('الدالة العامة &lt;T&gt;: لماذا نحتاجها، المحو (erasure)، الحد الأعلى &lt;T extends Comparable&lt;T&gt;&gt;، و overload للدوال العامة','Generic methods &lt;T&gt;: why we need them, erasure, the upper bound &lt;T extends Comparable&lt;T&gt;&gt;, and overloading generic methods'),lang:'java',
  idea:A('بدل ما تكتب <code>printArray</code> ثلاث مرات (Integer[] و Double[] و Character[]) بنفس الكود، تكتب دالة <b>عامة (generic)</b> وحدة فيها <b>متغير نوع</b> <code>&lt;T&gt;</code>، والكومبايلر يتأكد من الأنواع وقت الترجمة. <code>T</code> يمثل <b>أنواع مرجعية فقط</b> (Integer مو int).','Instead of writing <code>printArray</code> three times (Integer[], Double[], Character[]) with the same code, you write one <b>generic</b> method with a <b>type parameter</b> <code>&lt;T&gt;</code>, and the compiler checks the types at compile time. <code>T</code> stands for <b>reference types only</b> (Integer, not int).'),
  what:A(`<pre dir="ltr" class="qcode">public static &lt;T&gt; void printArray(T[] inputArray) {     // type-parameter section before the return type
     for (T element : inputArray)
@@ -10455,7 +10403,7 @@ public static &lt;T&gt; void printArray(T[] a)                     →   public 
         System.out.println(minimum(d));
     }
 }`}},
-{slide:A('الشابتر 6 · الكلاسات العامة (Generic Classes)','Chapter 6 · Generic classes'),title:A('الكلاس العام Box&lt;T&gt; و Stack&lt;T&gt;، الأنواع المعاملة (parameterized types)، الحد الأعلى للكلاس، و ArrayList&lt;T&gt;','Generic classes Box&lt;T&gt; and Stack&lt;T&gt;, parameterized types, bounded classes, and ArrayList&lt;T&gt;'),lang:'java',
+{slide:A('الفصل 6 · الكلاسات العامة (Generic Classes)','Chapter 6 · Generic classes'),title:A('الكلاس العام Box&lt;T&gt; و Stack&lt;T&gt;، الأنواع المعاملة (parameterized types)، الحد الأعلى للكلاس، و ArrayList&lt;T&gt;','Generic classes Box&lt;T&gt; and Stack&lt;T&gt;, parameterized types, bounded classes, and ArrayList&lt;T&gt;'),lang:'java',
  idea:A('<b>الكلاس العام</b> يوصف فكرة (مثل Stack أو صندوق) <b>بغض النظر عن نوع العناصر</b>: <code>class Box&lt;T&gt;</code>. وقت الاستخدام تحدد النوع: <code>Box&lt;Integer&gt;</code>، <code>Box&lt;String&gt;</code>. هذي اسمها <b>parameterized types</b>، والكومبايلر يمنعك تحط نوع غلط.','A <b>generic class</b> describes a concept (a stack, a box) <b>regardless of the element type</b>: <code>class Box&lt;T&gt;</code>. When you use it you choose the type: <code>Box&lt;Integer&gt;</code>, <code>Box&lt;String&gt;</code>. These are <b>parameterized types</b>, and the compiler stops you from adding the wrong type.'),
  what:A(`<pre dir="ltr" class="qcode">public class Box&lt;T&gt; {                   // type parameter after the class name
     private T item;
@@ -10694,7 +10642,7 @@ const TEST={mc:[
         return e1;
     return e2;
 }`,solNote:A('لأن calculateSalary ترمي OvertimeLimitException (checked)، لازم compareSalary تعلنها بـ throws أو تمسكها.','Because calculateSalary throws OvertimeLimitException (checked), compareSalary must declare it with throws or catch it.')}]};
-return {num:'6',label:A('الشابتر 6','Chapter 6'),short:A('Generics','Generics'),title:A('الكلاسات والدوال العامة (Generics)','Generic classes and methods'),sub:A('&lt;T&gt;، erasure، الحد الأعلى بـ extends، الكلاس العام و ArrayList','&lt;T&gt;, erasure, upper bounds with extends, generic classes and ArrayList'),
+return {num:'6',label:A('الفصل 6','Chapter 6'),short:A('Generics','Generics'),title:A('الكلاسات والدوال العامة (Generics)','Generic classes and methods'),sub:A('&lt;T&gt;، erasure، الحد الأعلى بـ extends، الكلاس العام و ArrayList','&lt;T&gt;, erasure, upper bounds with extends, generic classes and ArrayList'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات واختبارات سابقة وأسئلة تدريب.','Questions from the slides, past exams and practice.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>generic method</td><td>public static &lt;T&gt; void m(T[] a)</td></tr><tr><td>bound</td><td>&lt;T extends Comparable&lt;T&gt;&gt; (always extends)</td></tr><tr><td>erasure</td><td>T → bound (Object by default)</td></tr><tr><td>generic class</td><td>class Box&lt;T&gt; · Box&lt;Integer&gt; b = new Box&lt;&gt;(1);</td></tr><tr><td>limits</td><td>no primitives, no new T(), no new T[]</td></tr><tr><td>ArrayList</td><td>add · get · set · remove · size · isEmpty · contains</td></tr></tbody></table></div>`};
 })();
@@ -10704,7 +10652,7 @@ const C7=(()=>{
 const G=(kind,extra)=>Object.assign({type:'sim',fn:'gui',preset:Object.assign({kind},extra||{})});
 const GP=(kind,extra)=>['gui',Object.assign({kind},extra||{})];
 const L=[
-{slide:A('الشابتر 7 · المكوّنات والحاويات والـ Layouts','Chapter 7 · Components, containers and layouts'),title:A('واجهات Swing: JFrame و JPanel، JLabel و JTextField و JButton، و FlowLayout و GridLayout و BorderLayout','Swing GUIs: JFrame and JPanel, JLabel, JTextField and JButton, and FlowLayout, GridLayout and BorderLayout'),lang:'java',
+{slide:A('الفصل 7 · المكوّنات والحاويات والـ Layouts','Chapter 7 · Components, containers and layouts'),title:A('واجهات Swing: JFrame و JPanel، JLabel و JTextField و JButton، و FlowLayout و GridLayout و BorderLayout','Swing GUIs: JFrame and JPanel, JLabel, JTextField and JButton, and FlowLayout, GridLayout and BorderLayout'),lang:'java',
  idea:A('الـ <b>GUI</b> تنبني من <b>مكوّنات (components)</b> مثل الزر وحقل النص، داخل <b>حاويات (containers)</b> مثل النافذة <code>JFrame</code> واللوحة <code>JPanel</code>. وكل حاوية عندها <b>layout manager</b> يرتّب المكوّنات: Flow (سطر ورا سطر)، Grid (جدول خانات متساوية)، Border (خمس مناطق).','A <b>GUI</b> is built from <b>components</b> such as buttons and text fields inside <b>containers</b> such as the window <code>JFrame</code> and the panel <code>JPanel</code>. Each container has a <b>layout manager</b> that arranges its components: Flow (row after row), Grid (equal cells) or Border (five zones).'),
  what:A(`<h4>المكتبات</h4><ul><li><b>AWT</b> (قديمة، أغلبها انتهى)، <b>Swing</b> (اللي ندرسها، الحزمة <code>javax.swing</code>)، و <b>JavaFX</b> (الأحدث). مظهر Swing المشترك اسمه <b>Nimbus</b>.</li><li>ثلاث مجموعات: <b>Containers</b> (JFrame, JDialog, JPanel)، <b>Components</b> (JButton, JLabel, JTextField)، <b>Layout managers</b> (FlowLayout, GridLayout, BorderLayout من <code>java.awt</code>).</li></ul>
  <h4>النافذة</h4><pre dir="ltr" class="qcode">import java.awt.*;
@@ -10812,7 +10760,7 @@ public class Login extends JFrame {
     setSize(300, 150);
     setVisible(true);
 }`,solLang:'java'}},
-{slide:A('الشابتر 7 · معالجة الأحداث (Event Handling)','Chapter 7 · Event handling'),title:A('البرمجة بالأحداث: المصدر والحدث والمستمع، ActionListener و actionPerformed، و addActionListener','Event-driven programming: source, event and listener, ActionListener and actionPerformed, and addActionListener'),lang:'java',
+{slide:A('الفصل 7 · معالجة الأحداث (Event Handling)','Chapter 7 · Event handling'),title:A('البرمجة بالأحداث: المصدر والحدث والمستمع، ActionListener و actionPerformed، و addActionListener','Event-driven programming: source, event and listener, ActionListener and actionPerformed, and addActionListener'),lang:'java',
  idea:A('في الـ GUI البرنامج <b>ينتظر</b> المستخدم. لما يضغط زر يصير <b>حدث (event)</b>، و <b>المصدر</b> (الزر) يبلّغ <b>المستمع (listener)</b> المسجّل عنده. المستمع ينفّذ واجهة <code>ActionListener</code> ويكتب دالتها الوحيدة <code>actionPerformed(ActionEvent e)</code>، وهذي <b>callback</b>: أنت ما تناديها، النظام يناديها.','In a GUI the program <b>waits</b> for the user. Pressing a button fires an <b>event</b>, and the <b>source</b> (the button) notifies the <b>listener</b> registered with it. The listener implements <code>ActionListener</code> and writes its single method <code>actionPerformed(ActionEvent e)</code>; it is a <b>callback</b>: you never call it, the system does.'),
  what:A(`<pre dir="ltr" class="qcode">import java.awt.*;
 import java.awt.event.*;          // ActionListener, ActionEvent
@@ -10997,7 +10945,7 @@ public void actionPerformed(ActionEvent ev) {
     double tax = Double.parseDouble(tf3.getText());
     tfResult.setText(String.valueOf((base + commission) * (1 - tax)));
 }`,solNote:A('ملاحظة على الورقة: تعليق p2 يقول GridLayout والصورة تقول FlowLayout؛ الأدق FlowLayout حسب الصورة.','Note on the paper: the p2 comment says GridLayout but the picture says FlowLayout; FlowLayout matches the picture.')}]};
-return {num:'7',label:A('الشابتر 7','Chapter 7'),short:A('واجهات GUI','GUI'),title:A('مكوّنات الواجهة الرسومية (GUI Components)','GUI components'),sub:A('Swing، الحاويات والمكوّنات، Flow و Grid و Border، و ActionListener','Swing, containers and components, Flow, Grid and Border layouts, and ActionListener'),
+return {num:'7',label:A('الفصل 7','Chapter 7'),short:A('واجهات GUI','GUI'),title:A('مكوّنات الواجهة الرسومية (GUI Components)','GUI components'),sub:A('Swing، الحاويات والمكوّنات، Flow و Grid و Border، و ActionListener','Swing, containers and components, Flow, Grid and Border layouts, and ActionListener'),
  lessons:L,test:TEST,testNote:A('أسئلة من السلايدات وفاينل 2025.','Questions from the slides and the 2025 final.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>containers</td><td>JFrame (top-level) · JPanel · JDialog</td></tr><tr><td>components</td><td>JLabel · JTextField · JButton</td></tr><tr><td>steps</td><td>declare → new → container.add(c)</td></tr><tr><td>FlowLayout</td><td>rows, wraps; CENTER, gaps 5</td></tr><tr><td>GridLayout(r, c)</td><td>equal cells, row by row</td></tr><tr><td>BorderLayout</td><td>add(c, BorderLayout.NORTH | SOUTH | EAST | WEST | CENTER)</td></tr><tr><td>events</td><td>implements ActionListener · addActionListener(this) · actionPerformed(ActionEvent e)</td></tr></tbody></table></div>`};
 })();
@@ -11944,8 +11892,8 @@ public class Registration {
 
 const PM=(no,seed,chs,nmc,ntf,tag,title)=>{const s=split(chs.flatMap(c=>take(c,nmc,ntf,seed,'m')));return MAKE('mid',no,tag,title,s.mc,s.tf,[])};
 const MIDSET=[M26,MK26,M25a,M25b,M25c,M24,
- PM(7,11,[C1,C2,C3,C4],3,1,A('ميد · تدريب 1','Midterm · practice 1'),A('نموذج تدريبي للميد (الشابترات 1 إلى 4)','Midterm practice model (chapters 1 to 4)')),
- PM(8,19,[C2,C3,C4,C5,C6],3,1,A('ميد · تدريب 2','Midterm · practice 2'),A('نموذج تدريبي للميد (الشابترات 2 إلى 6)','Midterm practice model (chapters 2 to 6)'))];
+ PM(7,11,[C1,C2,C3,C4],3,1,A('ميد · تدريب 1','Midterm · practice 1'),A('نموذج تدريبي للميد (الفصول 1 إلى 4)','Midterm practice model (chapters 1 to 4)')),
+ PM(8,19,[C2,C3,C4,C5,C6],3,1,A('ميد · تدريب 2','Midterm · practice 2'),A('نموذج تدريبي للميد (الفصول 2 إلى 6)','Midterm practice model (chapters 2 to 6)'))];
 
 /* ===================== FINALS ===================== */
 const F25=MAKE('fin',1,A('فاينل · 2025','Final · 2025'),A('الفاينل · الفصل الأول 2025/2026','Final · first semester 2025/2026'),[
@@ -12720,7 +12668,7 @@ const LABSET=[L26,L25b,L25a,L25c,L24c,L24b];
 
 return [
  {id:'mid',label:A('الميدات','Midterms'),course:'Midterm · ch 1–4 (sometimes 5–6)',title:A('الميدات','Midterms'),
-  intro:A('اختبارات سابقة من الأحدث للأقدم، كل ورقة باسم الفصل والسنة. الميد غالباً يغطي الشابتر 1 إلى 4 (الكلاسات، static و final، الوراثة والتركيب، polymorphism و abstract و interface)، وميد الإعادة 2026 جاب كمان استثناءات و Generics. أسئلة "اكتب البرنامج" تقدر تكتبها هنا وتشغّلها وتتصحح تلقائياً.','Past exams, newest first, labelled by semester and year. The midterm usually covers chapters 1 to 4 (classes, static and final, inheritance and composition, polymorphism, abstract classes and interfaces); the 2026 makeup also had exceptions and generics. "Write the program" questions can be written, run and auto-checked here.'),models:MIDSET},
+  intro:A('اختبارات سابقة من الأحدث للأقدم، كل ورقة باسم الفصل والسنة. الميد غالباً يغطي الفصل 1 إلى 4 (الكلاسات، static و final، الوراثة والتركيب، polymorphism و abstract و interface)، وميد الإعادة 2026 جاب كمان استثناءات و Generics. أسئلة "اكتب البرنامج" تقدر تكتبها هنا وتشغّلها وتتصحح تلقائياً.','Past exams, newest first, labelled by semester and year. The midterm usually covers chapters 1 to 4 (classes, static and final, inheritance and composition, polymorphism, abstract classes and interfaces); the 2026 makeup also had exceptions and generics. "Write the program" questions can be written, run and auto-checked here.'),models:MIDSET},
  {id:'fin',label:A('الفاينل','Final'),course:'Final · whole course',title:A('الاختبار النهائي (المنهج كامل)','Final exam (whole course)'),
   intro:A('فاينلات سابقة من الأحدث، ثم نماذج تدريبية. الشكل: اختيار من متعدد، أخطاء في أكواد قصيرة، ناتج، سؤال GUI (تكمل نافذة Swing و ActionListener)، وبرنامج فيه استثناء خاص و Generics.','Past finals, newest first, then practice models. The format: multiple choice, errors in short snippets, output, a GUI question (complete a Swing window and an ActionListener), and a program with a custom exception and generics.'),models:FINSET},
  {id:'lab',label:A('العملي','Lab exams'),course:'Lab exams · write and run classes',title:A('الاختبارات العملية (Lab Exams)','Lab exams'),

@@ -535,7 +535,7 @@
       if (cs.textAlign === 'left') e.style.textAlign = 'right';
     });
   });
-  // small monospace labels («IT1322 · الشابتر 5», the page logo) space their letters out, which pulls Arabic
+  // small monospace labels («IT1322 · الفصل 5», the page logo) space their letters out, which pulls Arabic
   // letters apart: when one holds Arabic it takes the body font with no extra spacing
   var spaced = safe(function () {
     document.querySelectorAll('.course, .page .logo, .bm').forEach(function (e) {
@@ -695,21 +695,21 @@
     bda: { fin: ['المنهج كامل (الفصول 1 إلى 7)', 'Whole course (chapters 1 to 7)'] },
     cyb: { mid: ['الفصول 1 إلى 7', 'Chapters 1 to 7'], fin: ['المنهج كامل (الفصول 1 إلى 10)', 'Whole course (chapters 1 to 10)'] },
     net: { mid: ['الفصول 1 إلى 3', 'Chapters 1 to 3'], fin: ['المنهج كامل (الفصول 1 إلى 5 و 8 و 9)', 'Whole course (chapters 1 to 5, 8 and 9)'] },
-    calc: { mid: ['1.4، 1.5، و 2.2 إلى 2.8', '1.4, 1.5 and 2.2 to 2.8'], pre: ['الشابتر 0 والنهايات', 'Chapter 0 and limits'], fin: ['المنهج كامل (الشابتر 0 إلى 3.5)', 'Whole course (chapter 0 to 3.5)'] },
-    calc2: { mid: ['6.4، 6.6، و 8.1 إلى 8.4', '6.4, 6.6 and 8.1 to 8.4'], pre: ['الشابتر 4، و 6.1 إلى 6.3', 'Chapter 4 and 6.1 to 6.3'], fin: ['المنهج كامل', 'Whole course'] },
-    cloud: { mid: ['الشابترات 2 إلى 6', 'Chapters 2 to 6'], fin: ['المنهج كامل (الشابترات 1 إلى 9)', 'Whole course (chapters 1 to 9)'] },
-    mat: { mid: ['الميد الأول: الشابترات 1 إلى 3 · الميد الثاني: الشابترات 3 إلى 5', 'Midterm 1: chapters 1 to 3 · Midterm 2: chapters 3 to 5'], fin: ['المنهج كامل (الشابترات 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
+    calc: { mid: ['1.4، 1.5، و 2.2 إلى 2.8', '1.4, 1.5 and 2.2 to 2.8'], pre: ['الفصل 0 والنهايات', 'Chapter 0 and limits'], fin: ['المنهج كامل (الفصل 0 إلى 3.5)', 'Whole course (chapter 0 to 3.5)'] },
+    calc2: { mid: ['6.4، 6.6، و 8.1 إلى 8.4', '6.4, 6.6 and 8.1 to 8.4'], pre: ['الفصل 4، و 6.1 إلى 6.3', 'Chapter 4 and 6.1 to 6.3'], fin: ['المنهج كامل', 'Whole course'] },
+    cloud: { mid: ['الفصول 2 إلى 6', 'Chapters 2 to 6'], fin: ['المنهج كامل (الفصول 1 إلى 9)', 'Whole course (chapters 1 to 9)'] },
+    mat: { mid: ['الميد الأول: الفصول 1 إلى 3 · الميد الثاني: الفصول 3 إلى 5', 'Midterm 1: chapters 1 to 3 · Midterm 2: chapters 3 to 5'], fin: ['المنهج كامل (الفصول 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
     eng2: { mid: ['Units 1.1 إلى 1.3: أساسيات الكتابة والقراءة النقدية', 'Units 1.1 to 1.3: writing basics and critical reading'], fin: ['المنهج كامل (Units 1.1 إلى 1.6)', 'Whole course (Units 1.1 to 1.6)'] },
-    rs: { mid: ['المحاضرات 1 إلى 5 (الشابترات 1 إلى 3): الشبكات، TCP/IP و IPv4، IPv6 والسويتشات', 'Lectures 1 to 5 (chapters 1 to 3): networks, TCP/IP and IPv4, IPv6 and switching'], fin: ['المنهج كامل، والتركيز على التوجيه (الشابترات 4 و 5)', 'Whole course, weighted towards routing (chapters 4 and 5)'] },
-    dl: { mid: ['الشابتر 1 و 2: الجبر البولياني و K-map والدوائر التركيبية', 'Chapters 1 and 2: Boolean algebra, K-maps and combinational circuits'], fin: ['المنهج كامل (الشابترات 1 إلى 4)', 'Whole course (chapters 1 to 4)'] },
-    dis: { mid: ['الميد الأول: المنطق والمجموعات · الميد الثاني: العلاقات والدوال والبراهين', 'Midterm 1: logic and sets · Midterm 2: relations, functions and proofs'], fin: ['المنهج كامل (الشابترات 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
-    java: { mid: ['الميد الأول: الشابترات 1 إلى 5 · الميد الثاني: الحلقات والدوال والمصفوفات والاستدعاء الذاتي', 'Midterm 1: chapters 1 to 5 · Midterm 2: loops, methods, arrays and recursion'], fin: ['المنهج كامل', 'Whole course'], lab: ['كتابة برنامج كامل وتشغيله', 'Writing and running a complete program'] },
-    oop: { mid: ['الشابترات 1 إلى 4 غالباً (وأحياناً 5 و 6)', 'Chapters 1 to 4 usually (sometimes 5 and 6)'], fin: ['المنهج كامل (الشابترات 1 إلى 7)', 'Whole course (chapters 1 to 7)'], lab: ['كتابة كلاسات كاملة وتشغيلها', 'Writing and running complete classes'] },
-    sta: { mid: ['الميد الأول: الشابتر 1 و 2 · الميد الثاني: Bayes من الشابتر 2، والشابتر 3 و 4', 'Midterm 1: chapters 1 and 2 · Midterm 2: Bayes from chapter 2, chapters 3 and 4'], fin: ['المنهج كامل (الشابترات 1 إلى 5)', 'Whole course (chapters 1 to 5)'] },
-    isa: { mid: ['الشابترات 1 إلى 5', 'Chapters 1 to 5'], fin: ['المنهج كامل (الشابترات 1 إلى 11)', 'Whole course (chapters 1 to 11)'] },
-    mad: { mid: ['الشابترات 1 إلى 3', 'Chapters 1 to 3'], fin: ['المنهج كامل (الشابترات 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
-    ts: { mid: ['الشابترات 1 إلى 4', 'Chapters 1 to 4'], qz: ['كويز 1: الشابتر 1 و 2 · كويز 2: الشابتر 5 و 6', 'Quiz 1: chapters 1 and 2 · Quiz 2: chapters 5 and 6'], fin: ['المنهج كامل', 'Whole course'] },
-    eng: { mid: ['الشابترات 4 إلى 6', 'Chapters 4 to 6'], fin: ['المنهج كامل (الشابترات 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
+    rs: { mid: ['المحاضرات 1 إلى 5 (الفصول 1 إلى 3): الشبكات، TCP/IP و IPv4، IPv6 والسويتشات', 'Lectures 1 to 5 (chapters 1 to 3): networks, TCP/IP and IPv4, IPv6 and switching'], fin: ['المنهج كامل، والتركيز على التوجيه (الفصول 4 و 5)', 'Whole course, weighted towards routing (chapters 4 and 5)'] },
+    dl: { mid: ['الفصل 1 و 2: الجبر البولياني و K-map والدوائر التركيبية', 'Chapters 1 and 2: Boolean algebra, K-maps and combinational circuits'], fin: ['المنهج كامل (الفصول 1 إلى 4)', 'Whole course (chapters 1 to 4)'] },
+    dis: { mid: ['الميد الأول: المنطق والمجموعات · الميد الثاني: العلاقات والدوال والبراهين', 'Midterm 1: logic and sets · Midterm 2: relations, functions and proofs'], fin: ['المنهج كامل (الفصول 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
+    java: { mid: ['الميد الأول: الفصول 1 إلى 5 · الميد الثاني: الحلقات والدوال والمصفوفات والاستدعاء الذاتي', 'Midterm 1: chapters 1 to 5 · Midterm 2: loops, methods, arrays and recursion'], fin: ['المنهج كامل', 'Whole course'], lab: ['كتابة برنامج كامل وتشغيله', 'Writing and running a complete program'] },
+    oop: { mid: ['الفصول 1 إلى 4 غالباً (وأحياناً 5 و 6)', 'Chapters 1 to 4 usually (sometimes 5 and 6)'], fin: ['المنهج كامل (الفصول 1 إلى 7)', 'Whole course (chapters 1 to 7)'], lab: ['كتابة كلاسات كاملة وتشغيلها', 'Writing and running complete classes'] },
+    sta: { mid: ['الميد الأول: الفصل 1 و 2 · الميد الثاني: Bayes من الفصل 2، والفصل 3 و 4', 'Midterm 1: chapters 1 and 2 · Midterm 2: Bayes from chapter 2, chapters 3 and 4'], fin: ['المنهج كامل (الفصول 1 إلى 5)', 'Whole course (chapters 1 to 5)'] },
+    isa: { mid: ['الفصول 1 إلى 5', 'Chapters 1 to 5'], fin: ['المنهج كامل (الفصول 1 إلى 11)', 'Whole course (chapters 1 to 11)'] },
+    mad: { mid: ['الفصول 1 إلى 3', 'Chapters 1 to 3'], fin: ['المنهج كامل (الفصول 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
+    ts: { mid: ['الفصول 1 إلى 4', 'Chapters 1 to 4'], qz: ['كويز 1: الفصل 1 و 2 · كويز 2: الفصل 5 و 6', 'Quiz 1: chapters 1 and 2 · Quiz 2: chapters 5 and 6'], fin: ['المنهج كامل', 'Whole course'] },
+    eng: { mid: ['الفصول 4 إلى 6', 'Chapters 4 to 6'], fin: ['المنهج كامل (الفصول 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
     hci: { mid: ['الفصول 1 إلى 5', 'Chapters 1 to 5'], fin: ['المنهج كامل (الفصول 1 إلى 9)', 'Whole course (chapters 1 to 9)'] }
   };
   var KIND = { qz: ['الكويزات', 'Quizzes'], pre: ['الميد الأول السابق', 'Past Midterm 1'], mid: ['الميد', 'Midterm'], fin: ['الفاينل', 'Final'], lab: ['اللاب', 'Lab'], q2c6: ['كويز 2', 'Quiz 2'], q2c7: ['كويز 2', 'Quiz 2'] };
@@ -1230,30 +1230,7 @@ pre,.qcode,.tblwrap{max-width:100%}
 .seg button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
 :root[data-theme="light"]{color-scheme:light}
 [dir="ltr"] .course,[dir="ltr"] td.m,[dir="ltr"] .pnote,[dir="ltr"] .qmix{text-align:left}
-/* ---------- Data Structures palette: aubergine ink, plum links and teal nodes ---------- */
-:root{
-  --bg:#F5F3F7; --surface:#FFFFFF; --ink:#1E1626; --muted:#625A6B; --line:#DDD6E3;
-  --accent:#7B2D8E; --accent-soft:#F1E4F5; --accent2:#0B7A80; --accent2-soft:#DDF1F1;
-  --amber:#93600A; --amber-soft:#FCF0D6;
-  --ok:#1D7A43; --ok-soft:#DFF2E5; --bad:#B42335; --bad-soft:#FBE3E6;
-  --hero-a:#22102C; --hero-b:#5A2370; --hero-ink:#F8F2FA;
-  --code-bg:#1A1220; --code-ink:#EDE4F2; --c-tag:#E39BF5; --c-attr:#7FD9DC; --c-val:#B7E39B; --okbar:#1D7A43;
-  --grid:rgba(255,255,255,.10);
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#110C15; --surface:#1A1320; --ink:#EDE6F2; --muted:#ABA0B5; --line:#30263A;
-  --accent:#D79BEB; --accent-soft:#33203D; --accent2:#5CCFD4; --accent2-soft:#123134; --amber:#F0B85A; --amber-soft:#2F2412;
-  --ok:#62D18F; --ok-soft:#10301F; --bad:#FF8A97; --bad-soft:#3A1520; --hero-a:#0F0714; --hero-b:#43195A; --hero-ink:#F8F2FA;
-  --code-bg:#0B070E; --okbar:#26A05C; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#110C15; --surface:#1A1320; --ink:#EDE6F2; --muted:#ABA0B5; --line:#30263A;
-  --accent:#D79BEB; --accent-soft:#33203D; --accent2:#5CCFD4; --accent2-soft:#123134; --amber:#F0B85A; --amber-soft:#2F2412;
-  --ok:#62D18F; --ok-soft:#10301F; --bad:#FF8A97; --bad-soft:#3A1520; --hero-a:#0F0714; --hero-b:#43195A; --hero-ink:#F8F2FA;
-  --code-bg:#0B070E; --okbar:#26A05C; color-scheme:dark}
-:root[data-theme="light"]{color-scheme:light}
-[dir="ltr"] .course,[dir="ltr"] td.m,[dir="ltr"] .pnote,[dir="ltr"] .qmix{text-align:left}
-
-body{line-height:1.85}
+:root{--accent2:var(--accent);--accent2-soft:var(--accent-soft)}
 .lesson,.box,.lab{transition:background-color .2s,border-color .2s}
 .exam{border-radius:10px}
 /* sort + calc demos */
@@ -1309,29 +1286,6 @@ textarea.simin{resize:vertical}
 .rec.part{background:repeating-linear-gradient(135deg,var(--accent-soft) 0 6px,transparent 6px 10px)}
 .rec small,.wst small{font-weight:400;font-size:10px;color:var(--muted)}
 .wst{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 7px);min-width:0;overflow:hidden}
-
-/* richer chapter header, tabs and lesson markers */
-.chead{background:linear-gradient(125deg,var(--hero-a),var(--hero-b));color:var(--hero-ink);border-radius:16px;padding:22px 22px 38px;position:relative;overflow:hidden}
-.chead::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 78% 30%,rgba(92,207,212,.55) 0 6px,transparent 7px),radial-gradient(circle at 70% 62%,rgba(255,255,255,.35) 0 5px,transparent 6px),radial-gradient(circle at 86% 62%,rgba(255,255,255,.35) 0 5px,transparent 6px),radial-gradient(circle at 92% 88%,rgba(215,155,235,.5) 0 4px,transparent 5px),linear-gradient(118deg,transparent 0 calc(50% - 1px),rgba(255,255,255,.18) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),radial-gradient(circle,var(--grid) 1px,transparent 1.5px);background-size:auto,auto,auto,auto,100% 100%,16px 16px;pointer-events:none}
-.chead>*{position:relative}
-.chead::after{content:"";position:absolute;inset:auto -40px -60px auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 70%);pointer-events:none}
-.chead .course{color:var(--hero-ink);opacity:.8}
-.chead h1{color:var(--hero-ink)}
-.chead .lead{color:var(--hero-ink);opacity:.9}
-.chead .lead b{color:var(--hero-ink)}
-.tab[aria-current="page"]{background:linear-gradient(125deg,var(--hero-a),var(--hero-b));border-color:transparent;color:var(--hero-ink)}
-.tab[aria-current="page"] small{color:var(--hero-ink)}
-.tab.extab{border-color:var(--accent2);background:var(--accent2-soft)}
-.tab.extab small{color:var(--accent2)}
-.tab.extab[aria-current="page"]{background:linear-gradient(125deg,#5A2604,var(--accent2));color:#fff;border-color:transparent}
-.tab.extab[aria-current="page"] small{color:#fff}
-.lesson:not(.done)>.lh .num{background:linear-gradient(135deg,var(--accent-soft),var(--accent2-soft));color:var(--accent)}
-.lesson.mid:not(.done)>.lh .num{background:var(--accent2-soft);color:var(--accent2)}
-.idea{border-inline-start:4px solid var(--accent2)}
-.eyebrow{color:var(--accent2);font-weight:500}
-.lesson.done>.lh .eyebrow{color:var(--okbar-ink)}
-.how{background:linear-gradient(var(--accent-soft),var(--accent-soft)) padding-box}
-.dot.on{background:linear-gradient(90deg,var(--hero-a),var(--hero-b))}
 
 /* UML figures */
 .uml{display:block;max-width:100%;height:auto;margin:10px auto;color:var(--ink);font-family:var(--f-body);direction:ltr;unicode-bidi:isolate}
@@ -1581,7 +1535,7 @@ span.lx-flow{display:inline-flex;margin:.25rem .1rem}
 @media (prefers-reduced-motion:reduce){.opts .opt{transition:none}}
 @media print{.lx-map,.lx-bar button{display:none}}
 
-:root{--lx-c:#B07CFF}
+:root{--lx-c:#FF8A4C}
 </style>
 </head>
 <body>

@@ -535,7 +535,7 @@
       if (cs.textAlign === 'left') e.style.textAlign = 'right';
     });
   });
-  // small monospace labels («IT1322 · الشابتر 5», the page logo) space their letters out, which pulls Arabic
+  // small monospace labels («IT1322 · الفصل 5», the page logo) space their letters out, which pulls Arabic
   // letters apart: when one holds Arabic it takes the body font with no extra spacing
   var spaced = safe(function () {
     document.querySelectorAll('.course, .page .logo, .bm').forEach(function (e) {
@@ -695,21 +695,21 @@
     bda: { fin: ['المنهج كامل (الفصول 1 إلى 7)', 'Whole course (chapters 1 to 7)'] },
     cyb: { mid: ['الفصول 1 إلى 7', 'Chapters 1 to 7'], fin: ['المنهج كامل (الفصول 1 إلى 10)', 'Whole course (chapters 1 to 10)'] },
     net: { mid: ['الفصول 1 إلى 3', 'Chapters 1 to 3'], fin: ['المنهج كامل (الفصول 1 إلى 5 و 8 و 9)', 'Whole course (chapters 1 to 5, 8 and 9)'] },
-    calc: { mid: ['1.4، 1.5، و 2.2 إلى 2.8', '1.4, 1.5 and 2.2 to 2.8'], pre: ['الشابتر 0 والنهايات', 'Chapter 0 and limits'], fin: ['المنهج كامل (الشابتر 0 إلى 3.5)', 'Whole course (chapter 0 to 3.5)'] },
-    calc2: { mid: ['6.4، 6.6، و 8.1 إلى 8.4', '6.4, 6.6 and 8.1 to 8.4'], pre: ['الشابتر 4، و 6.1 إلى 6.3', 'Chapter 4 and 6.1 to 6.3'], fin: ['المنهج كامل', 'Whole course'] },
-    cloud: { mid: ['الشابترات 2 إلى 6', 'Chapters 2 to 6'], fin: ['المنهج كامل (الشابترات 1 إلى 9)', 'Whole course (chapters 1 to 9)'] },
-    mat: { mid: ['الميد الأول: الشابترات 1 إلى 3 · الميد الثاني: الشابترات 3 إلى 5', 'Midterm 1: chapters 1 to 3 · Midterm 2: chapters 3 to 5'], fin: ['المنهج كامل (الشابترات 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
+    calc: { mid: ['1.4، 1.5، و 2.2 إلى 2.8', '1.4, 1.5 and 2.2 to 2.8'], pre: ['الفصل 0 والنهايات', 'Chapter 0 and limits'], fin: ['المنهج كامل (الفصل 0 إلى 3.5)', 'Whole course (chapter 0 to 3.5)'] },
+    calc2: { mid: ['6.4، 6.6، و 8.1 إلى 8.4', '6.4, 6.6 and 8.1 to 8.4'], pre: ['الفصل 4، و 6.1 إلى 6.3', 'Chapter 4 and 6.1 to 6.3'], fin: ['المنهج كامل', 'Whole course'] },
+    cloud: { mid: ['الفصول 2 إلى 6', 'Chapters 2 to 6'], fin: ['المنهج كامل (الفصول 1 إلى 9)', 'Whole course (chapters 1 to 9)'] },
+    mat: { mid: ['الميد الأول: الفصول 1 إلى 3 · الميد الثاني: الفصول 3 إلى 5', 'Midterm 1: chapters 1 to 3 · Midterm 2: chapters 3 to 5'], fin: ['المنهج كامل (الفصول 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
     eng2: { mid: ['Units 1.1 إلى 1.3: أساسيات الكتابة والقراءة النقدية', 'Units 1.1 to 1.3: writing basics and critical reading'], fin: ['المنهج كامل (Units 1.1 إلى 1.6)', 'Whole course (Units 1.1 to 1.6)'] },
-    rs: { mid: ['المحاضرات 1 إلى 5 (الشابترات 1 إلى 3): الشبكات، TCP/IP و IPv4، IPv6 والسويتشات', 'Lectures 1 to 5 (chapters 1 to 3): networks, TCP/IP and IPv4, IPv6 and switching'], fin: ['المنهج كامل، والتركيز على التوجيه (الشابترات 4 و 5)', 'Whole course, weighted towards routing (chapters 4 and 5)'] },
-    dl: { mid: ['الشابتر 1 و 2: الجبر البولياني و K-map والدوائر التركيبية', 'Chapters 1 and 2: Boolean algebra, K-maps and combinational circuits'], fin: ['المنهج كامل (الشابترات 1 إلى 4)', 'Whole course (chapters 1 to 4)'] },
-    dis: { mid: ['الميد الأول: المنطق والمجموعات · الميد الثاني: العلاقات والدوال والبراهين', 'Midterm 1: logic and sets · Midterm 2: relations, functions and proofs'], fin: ['المنهج كامل (الشابترات 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
-    java: { mid: ['الميد الأول: الشابترات 1 إلى 5 · الميد الثاني: الحلقات والدوال والمصفوفات والاستدعاء الذاتي', 'Midterm 1: chapters 1 to 5 · Midterm 2: loops, methods, arrays and recursion'], fin: ['المنهج كامل', 'Whole course'], lab: ['كتابة برنامج كامل وتشغيله', 'Writing and running a complete program'] },
-    oop: { mid: ['الشابترات 1 إلى 4 غالباً (وأحياناً 5 و 6)', 'Chapters 1 to 4 usually (sometimes 5 and 6)'], fin: ['المنهج كامل (الشابترات 1 إلى 7)', 'Whole course (chapters 1 to 7)'], lab: ['كتابة كلاسات كاملة وتشغيلها', 'Writing and running complete classes'] },
-    sta: { mid: ['الميد الأول: الشابتر 1 و 2 · الميد الثاني: Bayes من الشابتر 2، والشابتر 3 و 4', 'Midterm 1: chapters 1 and 2 · Midterm 2: Bayes from chapter 2, chapters 3 and 4'], fin: ['المنهج كامل (الشابترات 1 إلى 5)', 'Whole course (chapters 1 to 5)'] },
-    isa: { mid: ['الشابترات 1 إلى 5', 'Chapters 1 to 5'], fin: ['المنهج كامل (الشابترات 1 إلى 11)', 'Whole course (chapters 1 to 11)'] },
-    mad: { mid: ['الشابترات 1 إلى 3', 'Chapters 1 to 3'], fin: ['المنهج كامل (الشابترات 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
-    ts: { mid: ['الشابترات 1 إلى 4', 'Chapters 1 to 4'], qz: ['كويز 1: الشابتر 1 و 2 · كويز 2: الشابتر 5 و 6', 'Quiz 1: chapters 1 and 2 · Quiz 2: chapters 5 and 6'], fin: ['المنهج كامل', 'Whole course'] },
-    eng: { mid: ['الشابترات 4 إلى 6', 'Chapters 4 to 6'], fin: ['المنهج كامل (الشابترات 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
+    rs: { mid: ['المحاضرات 1 إلى 5 (الفصول 1 إلى 3): الشبكات، TCP/IP و IPv4، IPv6 والسويتشات', 'Lectures 1 to 5 (chapters 1 to 3): networks, TCP/IP and IPv4, IPv6 and switching'], fin: ['المنهج كامل، والتركيز على التوجيه (الفصول 4 و 5)', 'Whole course, weighted towards routing (chapters 4 and 5)'] },
+    dl: { mid: ['الفصل 1 و 2: الجبر البولياني و K-map والدوائر التركيبية', 'Chapters 1 and 2: Boolean algebra, K-maps and combinational circuits'], fin: ['المنهج كامل (الفصول 1 إلى 4)', 'Whole course (chapters 1 to 4)'] },
+    dis: { mid: ['الميد الأول: المنطق والمجموعات · الميد الثاني: العلاقات والدوال والبراهين', 'Midterm 1: logic and sets · Midterm 2: relations, functions and proofs'], fin: ['المنهج كامل (الفصول 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
+    java: { mid: ['الميد الأول: الفصول 1 إلى 5 · الميد الثاني: الحلقات والدوال والمصفوفات والاستدعاء الذاتي', 'Midterm 1: chapters 1 to 5 · Midterm 2: loops, methods, arrays and recursion'], fin: ['المنهج كامل', 'Whole course'], lab: ['كتابة برنامج كامل وتشغيله', 'Writing and running a complete program'] },
+    oop: { mid: ['الفصول 1 إلى 4 غالباً (وأحياناً 5 و 6)', 'Chapters 1 to 4 usually (sometimes 5 and 6)'], fin: ['المنهج كامل (الفصول 1 إلى 7)', 'Whole course (chapters 1 to 7)'], lab: ['كتابة كلاسات كاملة وتشغيلها', 'Writing and running complete classes'] },
+    sta: { mid: ['الميد الأول: الفصل 1 و 2 · الميد الثاني: Bayes من الفصل 2، والفصل 3 و 4', 'Midterm 1: chapters 1 and 2 · Midterm 2: Bayes from chapter 2, chapters 3 and 4'], fin: ['المنهج كامل (الفصول 1 إلى 5)', 'Whole course (chapters 1 to 5)'] },
+    isa: { mid: ['الفصول 1 إلى 5', 'Chapters 1 to 5'], fin: ['المنهج كامل (الفصول 1 إلى 11)', 'Whole course (chapters 1 to 11)'] },
+    mad: { mid: ['الفصول 1 إلى 3', 'Chapters 1 to 3'], fin: ['المنهج كامل (الفصول 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
+    ts: { mid: ['الفصول 1 إلى 4', 'Chapters 1 to 4'], qz: ['كويز 1: الفصل 1 و 2 · كويز 2: الفصل 5 و 6', 'Quiz 1: chapters 1 and 2 · Quiz 2: chapters 5 and 6'], fin: ['المنهج كامل', 'Whole course'] },
+    eng: { mid: ['الفصول 4 إلى 6', 'Chapters 4 to 6'], fin: ['المنهج كامل (الفصول 1 إلى 6)', 'Whole course (chapters 1 to 6)'] },
     hci: { mid: ['الفصول 1 إلى 5', 'Chapters 1 to 5'], fin: ['المنهج كامل (الفصول 1 إلى 9)', 'Whole course (chapters 1 to 9)'] }
   };
   var KIND = { qz: ['الكويزات', 'Quizzes'], pre: ['الميد الأول السابق', 'Past Midterm 1'], mid: ['الميد', 'Midterm'], fin: ['الفاينل', 'Final'], lab: ['اللاب', 'Lab'], q2c6: ['كويز 2', 'Quiz 2'], q2c7: ['كويز 2', 'Quiz 2'] };
@@ -976,22 +976,22 @@
 <style>
 /* Layout: one reading column; every lesson follows the same path: الفكرة → وش هو → كيف تكتبه → جرّبه → لو غلطت → للميد → اختبار 10 أسئلة → طبّق */
 :root{
-  --bg:#EEEFF6; --surface:#FFFFFF; --ink:#1B1E33; --muted:#5D6180; --line:#D8DAEA;
-  --accent:#0F7A6B; --accent-soft:#DCF0EA; --amber:#9A6508; --amber-soft:#FBF0D9;
+  --bg:#EDF1F2; --surface:#FFFFFF; --ink:#18282E; --muted:#5A6C72; --line:#D3DDE0;
+  --accent:#2C6E7D; --accent-soft:#DCEBEE; --amber:#9A6508; --amber-soft:#FBF0D9;
   --ok:#2C7A4B; --ok-soft:#DFF1E6; --bad:#B0372E; --bad-soft:#F8E1DE;
-  --code-bg:#181B30; --code-ink:#DDE0F2; --c-tag:#9AA8F2; --c-attr:#E8B867; --c-val:#A6D99B;
+  --code-bg:#17252A; --code-ink:#D9E6E8; --c-tag:#7FC8D8; --c-attr:#E8B867; --c-val:#A6D99B;
   --f-display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
   --f-body:"IBM Plex Sans Arabic",system-ui,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#11131F; --surface:#191C2C; --ink:#E5E7F4; --muted:#9A9EBD; --line:#2C3048;
-  --accent:#5FD3B7; --accent-soft:#163A31; --amber:#E2B04A; --amber-soft:#352B16;
-  --ok:#6CCB91; --ok-soft:#173226; --bad:#EE8A80; --bad-soft:#3A1E1B; --code-bg:#0C0E18; color-scheme:dark}}
+  --bg:#101719; --surface:#182225; --ink:#E3ECEE; --muted:#97AAB0; --line:#2B3A3E;
+  --accent:#74B8C7; --accent-soft:#1D3439; --amber:#E2B04A; --amber-soft:#352B16;
+  --ok:#6CCB91; --ok-soft:#173226; --bad:#EE8A80; --bad-soft:#3A1E1B; --code-bg:#0B1214; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#11131F; --surface:#191C2C; --ink:#E5E7F4; --muted:#9A9EBD; --line:#2C3048;
-  --accent:#5FD3B7; --accent-soft:#163A31; --amber:#E2B04A; --amber-soft:#352B16;
-  --ok:#6CCB91; --ok-soft:#173226; --bad:#EE8A80; --bad-soft:#3A1E1B; --code-bg:#0C0E18; color-scheme:dark}
+  --bg:#101719; --surface:#182225; --ink:#E3ECEE; --muted:#97AAB0; --line:#2B3A3E;
+  --accent:#74B8C7; --accent-soft:#1D3439; --amber:#E2B04A; --amber-soft:#352B16;
+  --ok:#6CCB91; --ok-soft:#173226; --bad:#EE8A80; --bad-soft:#3A1E1B; --code-bg:#0B1214; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.8;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
@@ -1199,9 +1199,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .mq{display:flex;flex-direction:column;gap:8px}
 .mq::marker{font-weight:600;color:var(--accent)}
 .mqh{display:flex;gap:6px;flex-wrap:wrap}
-.chp{display:inline-block;font:700 12px/1.6 var(--f-sans,inherit);color:var(--accent2);background:var(--accent2-soft);border-radius:999px;padding:1px 10px;margin:0 0 6px}
-.mqh .chp{margin:0}
-p.chp{width:fit-content;margin:6px 0 8px}
 .mqh .src{font-size:11.5px}
 .opt.sel{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
 .grade{margin-top:8px}
@@ -1233,30 +1230,7 @@ pre,.qcode,.tblwrap{max-width:100%}
 .seg button:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
 :root[data-theme="light"]{color-scheme:light}
 [dir="ltr"] .course,[dir="ltr"] td.m,[dir="ltr"] .pnote,[dir="ltr"] .qmix{text-align:left}
-/* ---------- Digital palette: warm paper, copper accent, slate blocks ---------- */
-:root{
-  --bg:#F6F3EE; --surface:#FFFFFF; --ink:#211A12; --muted:#6A5E50; --line:#E6DCCD;
-  --accent:#A0460F; --accent-soft:#F8E6D6; --accent2:#2F5D8A; --accent2-soft:#E1EAF4;
-  --amber:#8A5A00; --amber-soft:#FBF0D6;
-  --ok:#1F7A45; --ok-soft:#DFF2E5; --bad:#B42335; --bad-soft:#FBE3E6;
-  --hero-a:#2B1406; --hero-b:#4A250C; --hero-ink:#FFF3E6;
-  --code-bg:#1C1712; --code-ink:#F2E8DC; --c-tag:#FFB27A; --c-attr:#8EC1FF; --c-val:#B7E39A; --okbar:#1F7A45;
-  --grid:rgba(255,255,255,.10);
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#14110D; --surface:#1E1914; --ink:#F2E8DC; --muted:#BFAF9C; --line:#3A3026;
-  --accent:#F4A267; --accent-soft:#3D2210; --accent2:#8EB8FF; --accent2-soft:#1C2A44; --amber:#EFC35A; --amber-soft:#2F2611;
-  --ok:#62D18F; --ok-soft:#10301F; --bad:#FF8A97; --bad-soft:#3A1520; --hero-a:#1E0E04; --hero-b:#2E1808; --hero-ink:#FFF3E6;
-  --code-bg:#0E0B08; --okbar:#26A05C; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#14110D; --surface:#1E1914; --ink:#F2E8DC; --muted:#BFAF9C; --line:#3A3026;
-  --accent:#F4A267; --accent-soft:#3D2210; --accent2:#8EB8FF; --accent2-soft:#1C2A44; --amber:#EFC35A; --amber-soft:#2F2611;
-  --ok:#62D18F; --ok-soft:#10301F; --bad:#FF8A97; --bad-soft:#3A1520; --hero-a:#1E0E04; --hero-b:#2E1808; --hero-ink:#FFF3E6;
-  --code-bg:#0E0B08; --okbar:#26A05C; color-scheme:dark}
-:root[data-theme="light"]{color-scheme:light}
-[dir="ltr"] .course,[dir="ltr"] td.m,[dir="ltr"] .pnote,[dir="ltr"] .qmix{text-align:left}
-
-body{line-height:1.85}
+:root{--accent2:var(--accent);--accent2-soft:var(--accent-soft)}
 .lesson,.box,.lab{transition:background-color .2s,border-color .2s}
 .exam{border-radius:10px}
 /* sort + calc demos */
@@ -1319,32 +1293,6 @@ textarea.simin{resize:vertical}
 .gantt span b{white-space:nowrap;overflow:hidden;text-overflow:clip}
 .swatch{width:100%;max-width:220px;height:56px;border-radius:10px;border:1px solid var(--line);margin:8px 0}
 table.tt td,table.tt th{text-align:center;font-family:var(--f-mono);min-width:38px}
-/* richer chapter header, tabs and lesson markers */
-.chead{background:linear-gradient(125deg,var(--hero-a),var(--hero-b));color:var(--hero-ink);border-radius:16px;padding:22px 22px 38px;position:relative;overflow:hidden}
-.chead::before{content:"{ ; }\A ( ) =\A [ ] ;";white-space:pre;position:absolute;left:22px;right:auto;top:16px;font:600 15px/1.35 var(--f-mono);letter-spacing:3px;color:rgba(245,163,207,.55)}
-.chead::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
-[dir="ltr"] .chead::before{right:auto;left:auto;right:22px}
-@media (max-width:640px){.chead::before{display:none}}
-.chead>*{position:relative}
-.chead::after{content:"";position:absolute;inset:auto -40px -60px auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 70%);pointer-events:none}
-.chead .course{color:var(--hero-ink);opacity:.8}
-.chead h1{color:var(--hero-ink)}
-.chead .lead{color:var(--hero-ink);opacity:.9}
-.chead .lead b{color:var(--hero-ink)}
-.tab[aria-current="page"]{background:linear-gradient(125deg,var(--hero-a),var(--hero-b));border-color:transparent;color:var(--hero-ink)}
-.tab[aria-current="page"] small{color:var(--hero-ink)}
-.tab.extab{border-color:var(--accent2);background:var(--accent2-soft)}
-.tab.extab small{color:var(--accent2)}
-.tab.extab[aria-current="page"]{background:linear-gradient(125deg,#5A2604,var(--accent2));color:#fff;border-color:transparent}
-.tab.extab[aria-current="page"] small{color:#fff}
-.lesson:not(.done)>.lh .num{background:linear-gradient(135deg,var(--accent-soft),var(--accent2-soft));color:var(--accent)}
-.lesson.mid:not(.done)>.lh .num{background:var(--accent2-soft);color:var(--accent2)}
-.idea{border-inline-start:4px solid var(--accent2)}
-.eyebrow{color:var(--accent2);font-weight:500}
-.lesson.done>.lh .eyebrow{color:var(--okbar-ink)}
-.how{background:linear-gradient(var(--accent-soft),var(--accent-soft)) padding-box}
-.dot.on{background:linear-gradient(90deg,var(--hero-a),var(--hero-b))}
-
 /* UML figures */
 .uml{display:block;max-width:100%;height:auto;margin:10px auto;color:var(--ink);font-family:var(--f-body);direction:ltr;unicode-bidi:isolate}
 .uml text{fill:currentColor;font-size:12px}
@@ -1638,7 +1586,7 @@ span.lx-flow{display:inline-flex;margin:.25rem .1rem}
 @media (prefers-reduced-motion:reduce){.opts .opt{transition:none}}
 @media print{.lx-map,.lx-bar button{display:none}}
 
-:root{--lx-c:#F472B6}
+:root{--lx-c:#FF8A4C}
 </style>
 </head>
 <body>
@@ -2005,7 +1953,7 @@ function wave(rows,cw){cw=cw||22;const n=Math.max(...rows.map(r=>r[1]?r[1].lengt
 /* ---------- Chapter 1: Boolean algebra and digital logic (textbook ch. 3) ---------- */
 const C1=(()=>{
 const L=[
-{slide:A('الشابتر 1 · الجزء 1 البوابات','Chapter 1 · Part 1 Gates'),title:A('البوابات المنطقية وقوانين الجبر البولياني و De Morgan','Logic gates, Boolean algebra laws and De Morgan'),lang:'text',
+{slide:A('الفصل 1 · الجزء 1 البوابات','Chapter 1 · Part 1 Gates'),title:A('البوابات المنطقية وقوانين الجبر البولياني و De Morgan','Logic gates, Boolean algebra laws and De Morgan'),lang:'text',
  idea:A('كل إشارة رقمية 0 أو 1. <b>البوابات</b> تنفّذ العمليات: AND (·)، OR (+)، NOT (\')، ومنها NAND و NOR و XOR (⊕) و XNOR. ونبسّط الصيغ بقوانين الجبر البولياني عشان نقلل عدد البوابات والأسلاك.','Every digital signal is 0 or 1. <b>Gates</b> carry out the operations AND (·), OR (+) and NOT (\'), and from them NAND, NOR, XOR (⊕) and XNOR. We simplify expressions with the laws of Boolean algebra to reduce the number of gates and wires.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><th>x y</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th><th>XNOR</th></tr><tr><td>0 0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>0 1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1 0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1 1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div>
  <p>الأولوية: الأقواس ثم NOT ثم AND ثم OR. <b>Literal</b> = متغير بشكله العادي أو المنفي.</p>
@@ -2046,7 +1994,7 @@ W'X(Z' + Y'Z) + X(W + W'YZ)
   ['NAND and NOR are called universal gates.',TF,0,A('نبني منهم أي شي.','Anything can be built from them.'),'sl']],
  task:{kind:'output',prompt:A("اكتب ناتج كل بوابة للمدخلين x = 1، y = 0، سطر بسطر: AND، OR، NAND، NOR، XOR، XNOR.","Write the output of each gate for x = 1, y = 0, one per line: AND, OR, NAND, NOR, XOR, XNOR."),answer:'0\n1\n1\n0\n1\n0',sol:'0\n1\n1\n0\n1\n0'}},
 
-{slide:A('الشابتر 1 · الجزء 1 الصيغ القانونية','Chapter 1 · Part 1 Canonical forms'),title:A('Minterms و maxterms، و Σm و ΠM، و SoP و PoS','Minterms and maxterms, Σm and ΠM, SoP and PoS'),lang:'text',
+{slide:A('الفصل 1 · الجزء 1 الصيغ القانونية','Chapter 1 · Part 1 Canonical forms'),title:A('Minterms و maxterms، و Σm و ΠM، و SoP و PoS','Minterms and maxterms, Σm and ΠM, SoP and PoS'),lang:'text',
  idea:A('كل صف في جدول الصدق له <b>minterm</b> (حد AND فيه كل المتغيرات، المتغير منفي لو قيمته 0) و<b>maxterm</b> (حد OR، المتغير منفي لو قيمته 1). <b>Sum of minterms</b> = OR للصفوف اللي F فيها 1، و <b>Product of maxterms</b> = AND للصفوف اللي F فيها 0.','Each truth-table row has a <b>minterm</b> (an AND of all variables, complemented where the bit is 0) and a <b>maxterm</b> (an OR, complemented where the bit is 1). The <b>sum of minterms</b> ORs the rows where F = 1; the <b>product of maxterms</b> ANDs the rows where F = 0.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><th>x y z</th><th>minterm</th><th>maxterm</th></tr><tr><td>0 0 0</td><td>m0 = x'y'z'</td><td>M0 = x + y + z</td></tr><tr><td>0 1 0</td><td>m2 = x'yz'</td><td>M2 = x + y' + z</td></tr><tr><td>1 0 1</td><td>m5 = xy'z</td><td>M5 = x' + y + z'</td></tr></tbody></table></div>
  <h4>التحويل</h4><p>F = Σ(1, 3, 6, 7) ⇔ F = Π(0, 2, 4, 5): بدّل Σ بـ Π واكتب الأرقام <b>الناقصة</b>. و F' = Σ(0, 2, 4, 5).</p>
@@ -2085,7 +2033,7 @@ xy = 1 at 6, 7;  xz = 1 at 5, 7   ⇒  F = Σ(5, 6, 7) = Π(0, 1, 2, 3, 4)`,
   ['A sum of products is implemented by AND gates followed by a single OR gate.',TF,0,A('مستويين.','Two levels.'),'sl']],
  task:{kind:'output',prompt:A('F(x, y, z) = xy + x\'z. اكتب في سطر Σm (بالشكل 1,3,6,7) وفي السطر الثاني ΠM.','F(x, y, z) = xy + x\'z. Write Σm on one line (as 1,3,6,7) and ΠM on the next.'),answer:'1,3,6,7\n0,2,4,5',sol:'1,3,6,7\n0,2,4,5'}},
 
-{slide:A('الشابتر 1 · الجزء 2 الـ K-map','Chapter 1 · Part 2 K-maps'),title:A('خريطة كارنو (K-map) بمتغيرين وثلاث وأربع، والتبسيط لـ SoP','Karnaugh maps with two, three and four variables; simplifying to SoP'),lang:'text',
+{slide:A('الفصل 1 · الجزء 2 الـ K-map','Chapter 1 · Part 2 K-maps'),title:A('خريطة كارنو (K-map) بمتغيرين وثلاث وأربع، والتبسيط لـ SoP','Karnaugh maps with two, three and four variables; simplifying to SoP'),lang:'text',
  idea:A('<b>K-map</b> ترتيب ثاني لجدول الصدق: كل خانة minterm، والخانات المتجاورة تختلف في متغير واحد (ترتيب Gray: 00، 01، 11، 10). نجمّع الواحدات في مستطيلات حجمها <b>قوة 2</b> (1، 2، 4، 8)، وكل ما كبرت المجموعة قلّت الحروف.','A <b>K-map</b> rearranges the truth table: each cell is a minterm and neighbouring cells differ in one variable (Gray order 00, 01, 11, 10). Group the 1s into rectangles whose size is a <b>power of 2</b> (1, 2, 4, 8); the bigger the group, the fewer the literals.'),
  what:A(`<h4>القواعد</h4><ul><li>المجموعة مستطيل وحجمها 1 أو 2 أو 4 أو 8 أو 16.</li><li>دايماً اختر <b>أكبر</b> مجموعة ممكنة (prime implicant)، وأقل عدد مجموعات، وشيل المكرر.</li><li>الحواف تلتف: العمود الأيسر جار الأيمن، والصف الأعلى جار الأسفل، والزوايا الأربع مجموعة.</li></ul>
  <h4>كم حرف يبقى (4 متغيرات)</h4><p>1 خانة = 4 حروف، 2 = 3، 4 = 2، 8 = 1، 16 = الدالة 1. وفي 3 متغيرات أكبر مجموعة 8 خانات (F = 1).</p>
@@ -2123,7 +2071,7 @@ E = A'B + BC' + A'CD`,
   ['A K-map group may contain 6 cells.',TF,1,A('قوى 2.','Powers of 2.'),'sl']],
  task:{kind:'output',prompt:A("بسّط F(A, B, C, D) = Σ(0, 2, 5, 7, 8, 10, 13, 15) لـ SoP. اكتب الجواب بالشكل B'D' + BD.","Simplify F(A, B, C, D) = Σ(0, 2, 5, 7, 8, 10, 13, 15) to SoP. Write it in the form B'D' + BD."),answer:"B'D' + BD",sol:"B'D' + BD   (the four corners give B'D', the middle square BD)",ph:"B'D' + BD"}},
 
-{slide:A('الشابتر 1 · الجزء 2 PoS و don\'t care','Chapter 1 · Part 2 PoS and don\'t cares'),title:A("التبسيط لـ PoS، وحالات الـ don't care","Simplifying to PoS, and don't-care conditions"),lang:'text',
+{slide:A('الفصل 1 · الجزء 2 PoS و don\'t care','Chapter 1 · Part 2 PoS and don\'t cares'),title:A("التبسيط لـ PoS، وحالات الـ don't care","Simplifying to PoS, and don't-care conditions"),lang:'text',
  idea:A("<b>PoS</b> من الخريطة: جمّع <b>الأصفار</b> عشان تطلع F'، وبعدين خذ المكملة (De Morgan) فيصير كل مجموعة قوس OR. و<b>don't care</b> (x) خانة قيمتها ما تهمنا: نعتبرها 1 لو تكبّر مجموعة، وإلا نتجاهلها.","<b>PoS</b> from the map: group the <b>0s</b> to get F', then complement it (De Morgan) so each group becomes an OR bracket. A <b>don't care</b> (x) is a cell whose value does not matter: treat it as 1 when it enlarges a group, otherwise ignore it."),
  what:A(`<h4>خطوات PoS</h4><ol><li>علّم الخانات الفاضية بـ 0.</li><li>جمّع الأصفار في مستطيلات.</li><li>اقرأ F' كـ SoP.</li><li>F = (F')' ← كل حد يصير قوس، والمتغير اللي قيمته 1 في المجموعة ينكتب منفي.</li></ol>
  <p>مثال السلايد: F = Σm(3, 9, 11, 12, 13, 14, 15) + Σd(1, 4, 6) ← PoS: F = (B + D)(A + B').</p>
@@ -2157,7 +2105,7 @@ F = (B + D)(A + B')`,
   ['Every don\'t-care cell must be covered by some group.',TF,1,A('لا.','No.'),'sl']],
  task:{kind:'output',prompt:A("F(A, B, C) = Σ(0, 1, 2, 5) + d(7). اكتب أبسط PoS بالشكل (A + B)(A' + C).","F(A, B, C) = Σ(0, 1, 2, 5) + d(7). Write the simplest PoS in the form (A + B)(A' + C)."),answer:"(A' + C)(B' + C')",sol:"(A' + C)(B' + C')   zeros 3, 4, 6: {4,6} = AC' → (A' + C); {3,7 using x} = BC → (B' + C')",ph:"(A' + C)(B' + C')"}},
 
-{slide:A('الشابتر 1 · الجزء 3 التحليل والتصميم','Chapter 1 · Part 3 Analysis and design'),title:A('تحليل وتصميم الدوائر التركيبية (combinational): BCD إلى Excess-3 وكاشف الخطأ','Analysing and designing combinational circuits: BCD to Excess-3 and an error detector'),lang:'text',
+{slide:A('الفصل 1 · الجزء 3 التحليل والتصميم','Chapter 1 · Part 3 Analysis and design'),title:A('تحليل وتصميم الدوائر التركيبية (combinational): BCD إلى Excess-3 وكاشف الخطأ','Analysing and designing combinational circuits: BCD to Excess-3 and an error detector'),lang:'text',
  idea:A('الدائرة <b>التركيبية</b> مخرجها يعتمد على المداخل <b>الحالية</b> بس (ما فيها ذاكرة ولا feedback). <b>التحليل</b>: من الرسم نكتب الصيغة. <b>التصميم</b>: المتطلبات ← المداخل والمخارج ← جدول الصدق ← K-map ← الرسم.','A <b>combinational</b> circuit\'s output depends only on the <b>present</b> inputs (no memory, no feedback). <b>Analysis</b>: write the expression from the drawing. <b>Design</b>: requirements → inputs and outputs → truth table → K-map → drawing.'),
  what:A(`<h4>التحليل</h4><p>امشِ من المداخل للمخرج واكتب ناتج كل بوابة. مثال: (A'B' + C)' = (A + B)C'. ومثال الميد: (BC)·(B' + A) = ABC.</p>
  <h4>خطوات التصميم</h4><ol><li>Specification: افهم المطلوب.</li><li>Formulation: حدد المداخل والمخارج، وابنِ جدول الصدق.</li><li>Optimization: بسّط بالـ K-map وارسم بـ AND و OR و NOT.</li></ol>
@@ -2200,7 +2148,7 @@ e = Y'   f = X'Y'   g = X`,
   ['A 4-input majority function (at least three 1s) is ABC + ABD + ACD + BCD.',TF,0,A('كل ثلاثي.','Every triple.'),'ex']],
  task:{kind:'output',prompt:A("دائرة بمدخلين لرقم الدور XY (0 إلى 3) وشاشة 7-segment. اكتب صيغ المخارج سطر بسطر: e ثم f ثم g (بالشكل X'Y').","A 2-bit floor number XY (0 to 3) drives a 7-segment display. Write the outputs, one per line: e, then f, then g (in the form X'Y')."),answer:"Y'\nX'Y'\nX",sol:"Y'\nX'Y'\nX"}},
 
-{slide:A('الشابتر 1 · الجزء 3 الـ Decoder','Chapter 1 · Part 3 Decoders'),title:A('الـ Decoder: n إلى 2ⁿ، مع enable، والتوسيع، وتنفيذ الدوال','Decoders: n to 2ⁿ, with enable, expansion, and implementing functions'),lang:'text',
+{slide:A('الفصل 1 · الجزء 3 الـ Decoder','Chapter 1 · Part 3 Decoders'),title:A('الـ Decoder: n إلى 2ⁿ، مع enable، والتوسيع، وتنفيذ الدوال','Decoders: n to 2ⁿ, with enable, expansion, and implementing functions'),lang:'text',
  idea:A('<b>Decoder</b> n × 2ⁿ ياخذ رقم من n بت ويشغّل مخرج <b>واحد بس</b> (رقمه نفس قيمة المدخل). يعني كل مخرج minterm، فأي دالة = decoder + <b>OR</b> للمخارج اللي فيها 1.','An n × 2ⁿ <b>decoder</b> takes an n-bit number and activates <b>exactly one</b> output (the one whose index equals the input). Each output is a minterm, so any function = a decoder + an <b>OR</b> of the outputs where F = 1.'),
  what:A(`<h4>2 × 4</h4><p>D0 = A'B'، D1 = A'B، D2 = AB'، D3 = AB.</p>
  <h4>Enable (E)</h4><p>لو E = 0 كل المخارج 0. نستخدمه للتوسيع: 3 × 8 من اثنين 2 × 4 (البت الأعلى يشغّل وحدة منهم). و 4 × 16 من اثنين 3 × 8. و 5 × 32 من أربع 3 × 8 مع 2 × 4، أو من ثمانية 2 × 4 مع 3 × 8.</p>
@@ -2237,7 +2185,7 @@ outputs 0–7, 8–15, 16–23, 24–31`,
   ['With enable E = 0, a decoder activates output 0.',TF,1,A('كلها 0.','All are 0.'),'sl']],
  task:{kind:'output',prompt:A('F(A, B, C) = Σ(1, 2, 5, 6) بـ 3 × 8 decoder و OR. اكتب أرقام المخارج اللي تدخل الـ OR (بالشكل 1,2,5,6)، وفي السطر الثاني أقل decoder لدالة فيها 5 متغيرات (بالشكل 5x32).','F(A, B, C) = Σ(1, 2, 5, 6) with a 3 × 8 decoder and an OR. Write the outputs that feed the OR (as 1,2,5,6), and on the next line the smallest decoder for a 5-variable function (as 5x32).'),answer:'1,2,5,6\n5x32',sol:'1,2,5,6\n5x32'}},
 
-{slide:A('الشابتر 1 · الجزء 3 الـ Multiplexer','Chapter 1 · Part 3 Multiplexers'),title:A('الـ Multiplexer: 2 × 1 و 4 × 1، والتوسيع، وتنفيذ الدوال بطريقة n و n − 1','Multiplexers: 2 × 1 and 4 × 1, expansion, and implementing functions with n and n − 1 select lines'),lang:'text',
+{slide:A('الفصل 1 · الجزء 3 الـ Multiplexer','Chapter 1 · Part 3 Multiplexers'),title:A('الـ Multiplexer: 2 × 1 و 4 × 1، والتوسيع، وتنفيذ الدوال بطريقة n و n − 1','Multiplexers: 2 × 1 and 4 × 1, expansion, and implementing functions with n and n − 1 select lines'),lang:'text',
  idea:A('<b>MUX</b> 2ⁿ × 1 يختار مدخل واحد من 2ⁿ ويوصله للمخرج حسب n خطوط اختيار. Y = S\'I0 + SI1 للـ 2 × 1. ونقدر ننفذ أي دالة: بـ n سلكتر (كل مدخل 0 أو 1)، أو بـ n − 1 سلكتر (كل مدخل 0 أو 1 أو المتغير الأخير أو نفيه).','A 2ⁿ × 1 <b>MUX</b> selects one of 2ⁿ inputs and passes it to the output according to n select lines. Y = S\'I0 + SI1 for a 2 × 1. Any function can be implemented: with n select lines (each input 0 or 1), or with n − 1 (each input 0, 1, the last variable or its complement).'),
  what:A(`<p>4 × 1: Y = S1'S0'I0 + S1'S0I1 + S1S0'I2 + S1S0I3.</p>
  <h4>التوسيع</h4><p>8 × 1 = أربع 2 × 1 ثم اثنين ثم واحد = <b>7</b> من 2 × 1، أو اثنين 4 × 1 وواحد 2 × 1. و 4 × 1 = <b>ثلاث</b> 2 × 1. و 32 × 1 = اثنين 16 × 1 وواحد 2 × 1، وفيه <b>5</b> خطوط اختيار.</p>
@@ -2273,7 +2221,7 @@ AB  rows   F(C=0) F(C=1)  input
   ['With the n − 1 method, a data input can only be 0 or 1.',TF,1,A('أو المتغير ونفيه.','Or the variable and its complement.'),'sl']],
  task:{kind:'output',prompt:A('F(x, y, z) = Σ(0, 3, 4, 6, 7) بـ 4 × 1 MUX (S1 = x، S0 = y). اكتب I0 و I1 و I2 و I3 سطر بسطر (0 أو 1 أو z أو z\').','F(x, y, z) = Σ(0, 3, 4, 6, 7) with a 4 × 1 MUX (S1 = x, S0 = y). Write I0, I1, I2 and I3, one per line (0, 1, z or z\').'),answer:"z'\nz\nz'\n1",sol:"z'\nz\nz'\n1"}},
 
-{slide:A('الشابتر 1 · الجزء 3 الجوامع','Chapter 1 · Part 3 Adders'),title:A('Half adder و full adder، والجامع المتتالي (ripple)، والجامع/الطارح بالـ 2\'s complement','Half and full adders, the ripple-carry adder, and the 2\'s-complement adder-subtractor'),lang:'text',
+{slide:A('الفصل 1 · الجزء 3 الجوامع','Chapter 1 · Part 3 Adders'),title:A('Half adder و full adder، والجامع المتتالي (ripple)، والجامع/الطارح بالـ 2\'s complement','Half and full adders, the ripple-carry adder, and the 2\'s-complement adder-subtractor'),lang:'text',
  idea:A('<b>Half adder</b> يجمع بتين: S = X ⊕ Y، C = XY. <b>Full adder</b> يجمع 3 بتات (مع carry in): S = X ⊕ Y ⊕ Z، C = XY + XZ + YZ، ويتبنى من half adder اثنين و OR. و<b>الجامع/الطارح</b>: كل B يمر على XOR مع M، و M داخل كـ C0؛ M = 0 جمع، M = 1 طرح (A + B\' + 1).','A <b>half adder</b> adds two bits: S = X ⊕ Y, C = XY. A <b>full adder</b> adds three bits (with carry in): S = X ⊕ Y ⊕ Z, C = XY + XZ + YZ, built from two half adders and an OR. The <b>adder-subtractor</b> passes each B bit through an XOR with M and feeds M as C0; M = 0 adds, M = 1 subtracts (A + B\' + 1).'),
  what:A(`<h4>Ripple-carry</h4><p>4 full adders متتالية، carry كل وحدة يدخل اللي بعدها (C1، C2، C3، C4).</p>
  <h4>الجامع/الطارح</h4><ul><li>M = 0: XOR يمرر B كما هو، C0 = 0 ← A + B.</li><li>M = 1: XOR يقلب B، C0 = 1 ← A + B' + 1 = A − B.</li><li>نحتاج <b>XOR gates</b> و <b>full adders</b>.</li></ul>
@@ -2321,7 +2269,7 @@ const TEST={mc:[
  {kind:'output',head:A('ميد الفصل الثاني 2025/2026 · سؤال 2-I','Second-semester 2025/2026 midterm · question 2-I'),marks:2,src:'ex',freq:1,prompt:A('حوّل F(A, B, C) = (A + B)(A + C)(AB\'C) إلى الصيغتين القانونيتين. اكتب أرقام Σm في سطر (بالشكل 5) وأرقام ΠM في سطر (بالشكل 0,1,2).','Convert F(A, B, C) = (A + B)(A + C)(AB\'C) to both canonical forms. Write the Σm numbers on one line (as 5) and the ΠM numbers on the next (as 0,1,2).'),answer:'5\n0,1,2,3,4,6,7',sol:'5\n0,1,2,3,4,6,7'},
  {kind:'output',head:A('ميد الفصل الأول 2025/2026 · سؤال 3.1','First-semester 2025/2026 midterm · question 3.1'),marks:4,src:'ex',freq:1,prompt:A('صمّم كاشف خطأ BCD: F = 1 لما المدخل ABCD واحد من الأكواد الست غير المستخدمة. اكتب أبسط SoP بالشكل AB + AC.','Design a BCD error detector: F = 1 when ABCD is one of the six unused codes. Write the simplest SoP in the form AB + AC.'),answer:'AB + AC',sol:'AB + AC'},
  {kind:'output',head:A('ميد الفصل الثاني 2024/2025 · سؤال 2','Second-semester 2024/2025 midterm · question 2'),marks:4,src:'ex',freq:1,prompt:A('4 مداخل A B C D: Y1 = 1 لما الأغلبية 1 (3 أو أكثر)، و Y2 = 1 لما كلهم متساويين. اكتب Y1 ثم Y2 بالشكل ABC + ABD + ACD + BCD.','Inputs A B C D: Y1 = 1 when the majority are 1 (3 or more); Y2 = 1 when all are equal. Write Y1, then Y2, in the form ABC + ABD + ACD + BCD.'),answer:"ABC + ABD + ACD + BCD\nA'B'C'D' + ABCD",sol:"ABC + ABD + ACD + BCD\nA'B'C'D' + ABCD"}]};
-return {num:'1',label:A('الشابتر 1','Chapter 1'),short:A('الجبر البولياني والتركيبية','Boolean & combinational'),title:A('الجبر البولياني والدوائر المنطقية (Boolean Algebra and Digital Logic)','Boolean algebra and digital logic'),sub:A('البوابات، الصيغ القانونية، K-map و don\'t care، التحليل والتصميم، decoder و MUX والجوامع','Gates, canonical forms, K-maps and don\'t cares, analysis and design, decoders, MUXes and adders'),
+return {num:'1',label:A('الفصل 1','Chapter 1'),short:A('الجبر البولياني والتركيبية','Boolean & combinational'),title:A('الجبر البولياني والدوائر المنطقية (Boolean Algebra and Digital Logic)','Boolean algebra and digital logic'),sub:A('البوابات، الصيغ القانونية، K-map و don\'t care، التحليل والتصميم، decoder و MUX والجوامع','Gates, canonical forms, K-maps and don\'t cares, analysis and design, decoders, MUXes and adders'),
  lessons:L,test:TEST,testNote:A('أسئلة من الميدات والفاينلات السابقة.','Questions from past midterms and finals.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>De Morgan</td><td>(x + y)' = x'y' · (xy)' = x' + y'</td></tr><tr><td>minterm / maxterm</td><td>0 → x' / 1 → x' · Σ ↔ Π missing numbers</td></tr><tr><td>K-map</td><td>Gray 00 01 11 10 · groups 1 2 4 8 16 · PoS from 0s</td></tr><tr><td>decoder</td><td>n × 2ⁿ · F = OR of minterm outputs</td></tr><tr><td>MUX</td><td>Y = S'I0 + SI1 · 8×1 = 7 × (2×1)</td></tr><tr><td>adders</td><td>HA: X⊕Y, XY · FA: X⊕Y⊕Z, XY + XZ + YZ · M = 1: A + B' + 1</td></tr></tbody></table></div>`};
 })();
@@ -2329,7 +2277,7 @@ return {num:'1',label:A('الشابتر 1','Chapter 1'),short:A('الجبر ال
 /* ---------- Chapter 2: Sequential logic circuits (textbook 3.6, 3.7) ---------- */
 const C2=(()=>{
 const L=[
-{slide:A('الشابتر 2 · الجزء 1 الـ Latch','Chapter 2 · Part 1 Latches'),title:A('الدوائر التتابعية (sequential)، والـ SR latch و D latch، والفرق بين latch و flip-flop','Sequential circuits, the SR and D latches, and latch versus flip-flop'),lang:'text',
+{slide:A('الفصل 2 · الجزء 1 الـ Latch','Chapter 2 · Part 1 Latches'),title:A('الدوائر التتابعية (sequential)، والـ SR latch و D latch، والفرق بين latch و flip-flop','Sequential circuits, the SR and D latches, and latch versus flip-flop'),lang:'text',
  idea:A('الدائرة <b>التتابعية</b> = دائرة تركيبية + عناصر ذاكرة مع feedback، فمخرجها يعتمد على المداخل <b>والحالة المخزنة</b>. <b>Synchronous</b> تتغير مع الساعة، و<b>asynchronous</b> ما لها ساعة عامة. والـ <b>latch</b> يحس بالمستوى (level)، والـ <b>flip-flop</b> يحس بالحافة (edge).','A <b>sequential</b> circuit = a combinational circuit + memory elements with feedback, so its output depends on the inputs <b>and the stored state</b>. <b>Synchronous</b> circuits change with a clock; <b>asynchronous</b> ones have no global clock. A <b>latch</b> is level-sensitive; a <b>flip-flop</b> is edge-triggered.'),
  what:A(`<h4>SR latch (بوابات NOR)</h4><div class="tblwrap" dir="ltr"><table><tbody><tr><th>S R</th><th>next state</th></tr><tr><td>0 0</td><td>no change</td></tr><tr><td>0 1</td><td>reset (Q = 0)</td></tr><tr><td>1 0</td><td>set (Q = 1)</td></tr><tr><td>1 1</td><td>indeterminate (ممنوع)</td></tr></tbody></table></div>
  <h4>D latch</h4><p>نضيف عاكس للـ SR latch (S = D، R = D') فتختفي الحالة الممنوعة. طول ما الـ control C = 1 المخرج يتبع D (transparent).</p>
@@ -2364,7 +2312,7 @@ D latch:   S = D, R = D'  →  Q follows D while C = 1`,
   ['A flip-flop can be built from latches.',TF,0,A('من السلايد.','From the slides.'),'sl']],
  task:{kind:'output',prompt:A('SR latch يبدأ بـ Q = 0. طبّق بالترتيب (S R): 10، 00، 01، 00. اكتب Q بعد كل خطوة سطر بسطر.','An SR latch starts with Q = 0. Apply in order (S R): 10, 00, 01, 00. Write Q after each step, one per line.'),answer:'1\n1\n0\n0',sol:'1\n1\n0\n0'}},
 
-{slide:A('الشابتر 2 · الجزء 1 الـ Flip-flops','Chapter 2 · Part 1 Flip-flops'),title:A('الـ Flip-flops: SR و JK و D و T، المعادلات المميزة ومخططات التوقيت','Flip-flops SR, JK, D and T: characteristic equations and timing diagrams'),lang:'text',
+{slide:A('الفصل 2 · الجزء 1 الـ Flip-flops','Chapter 2 · Part 1 Flip-flops'),title:A('الـ Flip-flops: SR و JK و D و T، المعادلات المميزة ومخططات التوقيت','Flip-flops SR, JK, D and T: characteristic equations and timing diagrams'),lang:'text',
  idea:A('كل flip-flop له <b>جدول مميز</b> و<b>معادلة مميزة</b> تعطي Q(t+1). وعند كل <b>حافة ساعة</b> (positive أو negative) يتغير المخرج حسبها، وبين الحواف يثبت.','Each flip-flop has a <b>characteristic table</b> and a <b>characteristic equation</b> giving Q(t+1). At each <b>clock edge</b> (positive or negative) the output changes accordingly, and it holds between edges.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><th>FF</th><th>characteristic equation</th><th>behaviour</th></tr>
  <tr><td>SR</td><td>Q(t+1) = S + R'Q</td><td>00 hold · 01 reset · 10 set · 11 ?</td></tr>
@@ -2408,7 +2356,7 @@ edge   T   Q(t) → Q(t+1)
   ['In a D flip-flop there is no indeterminate input combination.',TF,0,A('مدخل واحد.','One input.'),'sl']],
  task:{kind:'output',prompt:A('JK flip-flop يبدأ Q = 0، والمداخل (J K) عند الحواف: 10، 00، 11، 01، 11. اكتب Q بعد كل حافة في سطر واحد بمسافات.','A JK flip-flop starts at Q = 0 with (J K) at the edges: 10, 00, 11, 01, 11. Write Q after each edge on one line, separated by spaces.'),answer:'1 1 0 0 1',sol:'1 1 0 0 1'}},
 
-{slide:A('الشابتر 2 · الجزء 1 التحليل','Chapter 2 · Part 1 Analysis'),title:A('تحليل الدوائر التتابعية: معادلات المداخل، معادلات الحالة، جدول ومخطط الحالات، Mealy و Moore','Analysing sequential circuits: input equations, state equations, state table and diagram, Mealy and Moore'),lang:'text',
+{slide:A('الفصل 2 · الجزء 1 التحليل','Chapter 2 · Part 1 Analysis'),title:A('تحليل الدوائر التتابعية: معادلات المداخل، معادلات الحالة، جدول ومخطط الحالات، Mealy و Moore','Analysing sequential circuits: input equations, state equations, state table and diagram, Mealy and Moore'),lang:'text',
  idea:A('من رسم الدائرة: (1) اكتب <b>معادلات مداخل</b> الـ flip-flops والمخرج، (2) عوّضها في المعادلة المميزة عشان تطلع <b>معادلات الحالة</b> A(t+1)، (3) ابنِ <b>جدول الحالات</b> (2^(m+n) صف)، (4) ارسم <b>مخطط الحالات</b>.','From the circuit drawing: (1) write the flip-flop <b>input equations</b> and the output, (2) substitute them into the characteristic equation to get the <b>state equations</b> A(t+1), (3) build the <b>state table</b> (2^(m+n) rows), (4) draw the <b>state diagram</b>.'),
  what:A(`<h4>مثال D (السلايدات، وتكرر في الميدات)</h4><p>DA = Ax + Bx، DB = A'x، y = (A + B)x' ← A(t+1) = Ax + Bx، B(t+1) = A'x.</p>
  <h4>مثال JK</h4><p>JA = B، KA = Bx'، JB = x'، KB = A ⊕ x ← A(t+1) = A'B + AB' + Ax، B(t+1) = B'x' + ABx + A'Bx'.</p>
@@ -2449,7 +2397,7 @@ AB x | A+ B+ | y
   ['A Moore output depends on the present state and the input.',TF,1,A('الحالة بس.','The state only.'),'sl']],
  task:{kind:'output',prompt:A('DA = Ax + Bx، DB = A\'x. اكتب الحالة التالية AB لما الحالة 01 و x = 1 في سطر، ولما الحالة 10 و x = 1 في السطر الثاني.','DA = Ax + Bx, DB = A\'x. Write the next state AB from state 01 with x = 1 on one line, and from state 10 with x = 1 on the next.'),answer:'11\n10',sol:'11\n10'}},
 
-{slide:A('الشابتر 2 · الجزء 2 التصميم','Chapter 2 · Part 2 Design'),title:A('تصميم الدوائر التتابعية: من مخطط الحالات إلى معادلات الـ flip-flops (كاشف تسلسل وعدّاد)','Designing sequential circuits: from the state diagram to the flip-flop equations (a sequence detector and a counter)'),lang:'text',
+{slide:A('الفصل 2 · الجزء 2 التصميم','Chapter 2 · Part 2 Design'),title:A('تصميم الدوائر التتابعية: من مخطط الحالات إلى معادلات الـ flip-flops (كاشف تسلسل وعدّاد)','Designing sequential circuits: from the state diagram to the flip-flop equations (a sequence detector and a counter)'),lang:'text',
  idea:A('التصميم عكس التحليل: المواصفات ← <b>مخطط الحالات</b> ← ترميز الحالات بالبتات ← <b>جدول الحالات</b> ← نختار نوع الـ flip-flop ← نبسّط معادلات المداخل والمخرج بالـ K-map ← نرسم. مع D: المدخل = الحالة التالية مباشرة.','Design is analysis in reverse: specification → <b>state diagram</b> → binary state codes → <b>state table</b> → choose the flip-flop type → simplify the input and output equations with K-maps → draw. With D flip-flops the input is simply the next state.'),
  what:A(`<h4>كاشف 3 واحدات متتالية أو أكثر (Moore)</h4><p>الحالات 00 → 01 → 10 → 11 (عدد الواحدات المتتالية لين 3)، و y = 1 في الحالة 11. بـ D: DA = Ax + Bx، DB = Ax + B'x، y = AB.</p>
  <h4>مثال 2 من السلايد</h4><p>x = 0 تثبت، x = 1 تمشي 00 → 01 → 11 → 10 → 00.</p>
@@ -2490,10 +2438,10 @@ DC = 1 at 000, 001, 011                   →  DC = A'`,
   ['A sequential design starts from the circuit diagram and ends with the state table.',TF,1,A('هذا التحليل.','That is analysis.'),'sl']],
  task:{kind:'output',prompt:A('عدّاد بحالتين A B: x = 1 يمشي 00 → 01 → 11 → 10 → 00، و x = 0 يثبت. بـ D flip-flops، اكتب DA ثم DB بالشكل Bx + Ax\'.','A two-bit circuit A B: with x = 1 it steps 00 → 01 → 11 → 10 → 00; with x = 0 it holds. With D flip-flops, write DA, then DB, in the form Bx + Ax\'.'),answer:"Ax' + Bx\nA'x + Bx'",sol:"Ax' + Bx\nA'x + Bx'"}},
 
-{slide:A('الشابتر 2 · الجزء 2 السجلات والعدادات','Chapter 2 · Part 2 Registers and counters'),title:A('السجلات (registers)، سجلات الإزاحة (shift)، والعدادات (ripple و synchronous)','Registers, shift registers and counters (ripple and synchronous)'),lang:'text',
+{slide:A('الفصل 2 · الجزء 2 السجلات والعدادات','Chapter 2 · Part 2 Registers and counters'),title:A('السجلات (registers)، سجلات الإزاحة (shift)، والعدادات (ripple و synchronous)','Registers, shift registers and counters (ripple and synchronous)'),lang:'text',
  idea:A('<b>Register</b> = مجموعة flip-flops تخزن كلمة. التحميل <b>parallel</b> (كل البتات مرة وحدة) أو <b>serial</b> (بت بت). <b>Shift register</b> ينقل كل بت لجاره مع كل نبضة. <b>Counter</b> register يمشي على تسلسل محدد (يزيد أو ينقص).','A <b>register</b> is a group of flip-flops storing a word. Loading is <b>parallel</b> (all bits at once) or <b>serial</b> (one bit at a time). A <b>shift register</b> moves each bit to its neighbour on every pulse. A <b>counter</b> is a register that steps through a fixed sequence (up or down).'),
  what:A(`<h4>Shift register</h4><p>flip-flops متتالية: مخرج كل وحدة يدخل اللي بعدها. Unidirectional (اتجاه واحد) أو bidirectional. Serial input يدخل الأيسر، و serial output من الأيمن.</p>
- <h4>العدادات</h4><ul><li><b>Ripple</b>: مخرج flip-flop هو ساعة اللي بعده (مثال: عداد 3 بت up بـ T أو JK).</li><li><b>Synchronous</b>: كل الـ flip-flops على نفس الساعة.</li></ul><p>العداد والـ register نحتاجهم في الشابتر 3 و 4 (PC و SC عدادات).</p>`,
+ <h4>العدادات</h4><ul><li><b>Ripple</b>: مخرج flip-flop هو ساعة اللي بعده (مثال: عداد 3 بت up بـ T أو JK).</li><li><b>Synchronous</b>: كل الـ flip-flops على نفس الساعة.</li></ul><p>العداد والـ register نحتاجهم في الفصل 3 و 4 (PC و SC عدادات).</p>`,
  `<h4>Shift registers</h4><p>Flip-flops in a chain: each output feeds the next input. Unidirectional or bidirectional. The serial input enters the leftmost flip-flop and the serial output leaves the rightmost.</p>
  <h4>Counters</h4><ul><li><b>Ripple</b>: a flip-flop output is the clock of the next (e.g. a 3-bit up counter with T or JK).</li><li><b>Synchronous</b>: all flip-flops share one clock.</li></ul><p>Counters and registers are used in chapters 3 and 4 (PC and SC are counters).</p>`),
  how:A(`<p class="trap">فاينل الفصل الثاني 2025/2026: "…… is a sequential circuit capable of incrementing and/or decrementing its contents" ← <b>Counter</b>. وفاينل الفصل الأول 2025/2026: A shift register stores data and <b>shifts it left or right</b>.</p><p class="trap">ميد صيف 2024: "Parallel is one type of a logic circuit" ← <b>False</b> (الأنواع combinational و sequential؛ parallel نوع تحميل).</p>`,
@@ -2506,7 +2454,7 @@ pulse 3:  1110      serial output = rightmost bit
 
 3-bit ripple up counter:  000 → 001 → 010 → … → 111 → 000`,
  fmt:[['parallel load','all bits at once'],['serial','one bit at a time'],['ripple counter','output clocks next FF'],['synchronous','common clock']],
- demoTip:A('الأداة تعرض عمليات الإزاحة على سجل (shl و shr و cil و cir). نتعمق فيها في الشابتر 3.','The tool shows shifts on a register (shl, shr, cil, cir). Chapter 3 goes deeper.'),
+ demoTip:A('الأداة تعرض عمليات الإزاحة على سجل (shl و shr و cil و cir). نتعمق فيها في الفصل 3.','The tool shows shifts on a register (shl, shr, cil, cir). Chapter 3 goes deeper.'),
  demo:S('micro',{a:'10011010',b:''}),
  errIntro:A('أخطاء مشهورة:','Classic mistakes:'),
  errs:[[A('parallel = نوع دائرة','parallel = a circuit type'),A('نوع تحميل','a kind of transfer')],[A('ripple = نفس الساعة','ripple = the same clock'),A('هذا synchronous','that is synchronous')]],
@@ -2543,7 +2491,7 @@ const TEST={mc:[
     11 0 | 00 | 1     11 1 | 10 | 0
 (e) 00 -1/0-> 01 -1/0-> 11 -1/0-> 10 -1/0-> 10; every state -0/…-> 00 (output 1 except from 00)`,solLang:'text'},
  {kind:'output',head:A('ميد الفصل الثاني 2024/2025 · سؤال 3','Second-semester 2024/2025 midterm · question 3'),marks:4,src:'ex',freq:1,prompt:A('صمّم عدّاد 0 → 1 → 3 → 5 → 0 بثلاث D flip-flops (A B C). اكتب DA ثم DB ثم DC سطر بسطر (بالشكل A\'B\'C).','Design a counter 0 → 1 → 3 → 5 → 0 with three D flip-flops (A B C). Write DA, DB and DC, one per line (in the form A\'B\'C).'),answer:"B\nA'B'C\nA'",sol:"B\nA'B'C\nA'"}]};
-return {num:'2',label:A('الشابتر 2','Chapter 2'),short:A('الدوائر التتابعية','Sequential circuits'),title:A('الدوائر التتابعية (Sequential Logic Circuits)','Sequential logic circuits'),sub:A('الـ latch والـ flip-flops، التحليل والتصميم، السجلات والعدادات','Latches and flip-flops, analysis and design, registers and counters'),
+return {num:'2',label:A('الفصل 2','Chapter 2'),short:A('الدوائر التتابعية','Sequential circuits'),title:A('الدوائر التتابعية (Sequential Logic Circuits)','Sequential logic circuits'),sub:A('الـ latch والـ flip-flops، التحليل والتصميم، السجلات والعدادات','Latches and flip-flops, analysis and design, registers and counters'),
  lessons:L,test:TEST,testNote:A('أسئلة من الميدات والفاينلات السابقة.','Questions from past midterms and finals.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>SR · JK</td><td>S + R'Q · JQ' + K'Q</td></tr><tr><td>D · T</td><td>D · T ⊕ Q</td></tr><tr><td>JK → T / D</td><td>J = K = T / K = J'</td></tr><tr><td>analysis</td><td>input eqs → state eqs → table → diagram</td></tr><tr><td>Mealy / Moore</td><td>output on arrows / in the circle</td></tr><tr><td>FFs for N states</td><td>smallest k with 2^k ≥ N</td></tr></tbody></table></div>`};
 })();
@@ -2551,7 +2499,7 @@ return {num:'2',label:A('الشابتر 2','Chapter 2'),short:A('الدوائر 
 /* ---------- Chapter 3: Register transfer language and microoperations (textbook ch. 4) ---------- */
 const C3=(()=>{
 const L=[
-{slide:A('الشابتر 3 · الجزء 1 RTL','Chapter 3 · Part 1 RTL'),title:A('لغة نقل السجلات (RTL): التسمية، النقل R2 ← R1، ودوال التحكم P:','Register transfer language: naming, the transfer R2 ← R1, and control functions P:'),lang:'text',
+{slide:A('الفصل 3 · الجزء 1 RTL','Chapter 3 · Part 1 RTL'),title:A('لغة نقل السجلات (RTL): التسمية، النقل R2 ← R1، ودوال التحكم P:','Register transfer language: naming, the transfer R2 ← R1, and control functions P:'),lang:'text',
  idea:A('<b>Microoperation</b> = عملية أولية على بيانات سجل خلال نبضة ساعة وحدة (load، clear، increment، shift، add…). و<b>RTL</b> رموز نكتب فيها هذي العمليات بدل الكلام: R2 ← R1 يعني انسخ R1 في R2 (و R1 ما يتغير).','A <b>microoperation</b> is an elementary operation on register data within one clock pulse (load, clear, increment, shift, add…). <b>RTL</b> is the notation for writing them instead of words: R2 ← R1 copies R1 into R2 (R1 is unchanged).'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><th>symbol</th><th>meaning</th><th>example</th></tr><tr><td>capital letters, numerals</td><td>register</td><td>MAR, R2</td></tr><tr><td>( )</td><td>part of a register</td><td>R2(0-7), R2(L)</td></tr><tr><td>←</td><td>transfer</td><td>R2 ← R1</td></tr><tr><td>:</td><td>ends a control function</td><td>P:</td></tr><tr><td>,</td><td>simultaneous microoperations</td><td>A ← B, B ← A</td></tr></tbody></table></div>
  <h4>دالة التحكم</h4><p>P: R2 ← R1 يعني if (P = 1) then R2 ← R1. والـ hardware: P متصلة بـ LOAD حق R2، والنقل يصير عند الحافة الجاية للساعة.</p>
@@ -2589,7 +2537,7 @@ yT2: R2 ← R1, R1 ← R2    swap on one clock (both are loaded together)`,
   ['In the hardware for P: R2 ← R1, P is connected to:',['the load input of R2','the clock of R1','the clear input of R2','the output of R1'],0,A('LOAD.','LOAD.'),'sl']],
  task:{kind:'output',prompt:A('اكتب بالـ RTL سطرين: if (x = 1) then R1 ← R2 else R1 ← R3. (استخدم x\' للنفي، بالشكل x: R1 ← R2)','Write in RTL, two lines: if (x = 1) then R1 ← R2 else R1 ← R3. (Use x\' for the complement, in the form x: R1 ← R2)'),answer:"x: R1 ← R2\nx': R1 ← R3",sol:"x: R1 ← R2\nx': R1 ← R3"}},
 
-{slide:A('الشابتر 3 · الجزء 1 الـ Bus والذاكرة','Chapter 3 · Part 1 Bus and memory'),title:A('الـ Bus المشترك بالـ multiplexers، ونقل الذاكرة (قراءة وكتابة)','The common bus with multiplexers, and memory transfers (read and write)'),lang:'text',
+{slide:A('الفصل 3 · الجزء 1 الـ Bus والذاكرة','Chapter 3 · Part 1 Bus and memory'),title:A('الـ Bus المشترك بالـ multiplexers، ونقل الذاكرة (قراءة وكتابة)','The common bus with multiplexers, and memory transfers (read and write)'),lang:'text',
  idea:A('ربط كل سجل بكل سجل يحتاج n(n − 1) مجموعة خطوط، فنستخدم <b>bus</b> مشترك. نبنيه بـ multiplexers: <b>عدد الـ MUX = عدد بتات السجل</b>، و<b>حجم كل MUX = عدد السجلات × 1</b>، وخطوط الاختيار تحدد المصدر. والوجهة تتحدد بإشارة LOAD (بـ decoder).','Connecting every register to every other needs n(n − 1) sets of lines, so we use a common <b>bus</b>, built with multiplexers: <b>number of MUXes = bits per register</b>, <b>size of each MUX = number of registers × 1</b>, and the select lines pick the source. The destination is chosen by its LOAD signal (through a decoder).'),
  what:A(`<p>مثال: 8 سجلات × 16 بت ← <b>16 MUX حجمها 8 × 1</b> بـ 3 خطوط اختيار. و 4 سجلات × 4 بت ← 4 MUX حجمها 4 × 1.</p>
  <p>BUS ← R1، R2 ← BUS = R2 ← R1 (الـ bus مذكور صراحة أو ضمني).</p>
@@ -2627,7 +2575,7 @@ R1 ← M[MAR]   (read)        M[MAR] ← R1   (write)`,
   ['The memory address is held in the Memory Address Register (MAR or AR).',TF,0,A('تعريف.','Definition.'),'sl']],
  task:{kind:'output',prompt:A('Bus لـ 4 سجلات كل واحد 8 بت. اكتب سطر بسطر: عدد الـ MUX، حجم كل MUX (بالشكل 4x1)، عدد خطوط الاختيار.','A bus for 4 registers of 8 bits each. Write, one per line: the number of MUXes, the size of each MUX (as 4x1), the number of select lines.'),answer:'8\n4x1\n2',sol:'8\n4x1\n2'}},
 
-{slide:A('الشابتر 3 · الجزء 2 الحسابية','Chapter 3 · Part 2 Arithmetic'),title:A('العمليات الحسابية (arithmetic microoperations) ودائرة الحساب بجدول S1 S0 Cin','Arithmetic microoperations and the arithmetic circuit with its S1 S0 Cin table'),lang:'text',
+{slide:A('الفصل 3 · الجزء 2 الحسابية','Chapter 3 · Part 2 Arithmetic'),title:A('العمليات الحسابية (arithmetic microoperations) ودائرة الحساب بجدول S1 S0 Cin','Arithmetic microoperations and the arithmetic circuit with its S1 S0 Cin table'),lang:'text',
  idea:A('العمليات: جمع، طرح (R1 + R2\' + 1)، increment، decrement، complement. <b>دائرة الحساب</b>: full adders، وكل Y يجي من MUX 4 × 1 يختار B أو B\' أو 0 أو 1 حسب S1 S0، والناتج <b>D = A + Y + Cin</b>، فنطلع 8 عمليات.','The operations: add, subtract (R1 + R2\' + 1), increment, decrement, complement. The <b>arithmetic circuit</b>: full adders, each Y coming from a 4 × 1 MUX that picks B, B\', 0 or 1 by S1 S0, giving <b>D = A + Y + Cin</b> and eight operations.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><th>S1 S0</th><th>Y</th><th>Cin = 0</th><th>Cin = 1</th></tr><tr><td>0 0</td><td>B</td><td>D = A + B (add)</td><td>A + B + 1 (add with carry)</td></tr><tr><td>0 1</td><td>B'</td><td>A + B' (subtract with borrow)</td><td>A + B' + 1 (subtract)</td></tr><tr><td>1 0</td><td>0</td><td>A (transfer)</td><td>A + 1 (increment)</td></tr><tr><td>1 1</td><td>1…1</td><td>A − 1 (decrement)</td><td>A (transfer)</td></tr></tbody></table></div>
  <p>R3 ← R1 + R2، R3 ← R1 + R2' + 1 (طرح)، R2 ← R2' (complement)، R2 ← R2' + 1 (negate)، R1 ← R1 + 1، R1 ← R1 − 1.</p>`,
@@ -2661,7 +2609,7 @@ S1S0 = 10, Cin = 0, A = 1111:
   ['A binary incrementer can be built from half adders.',TF,0,A('من السلايد.','From the slides.'),'sl']],
  task:{kind:'output',prompt:A('دائرة الحساب 4 بت: A = 0110، B = 0011. اكتب D لكل حالة سطر بسطر: (S1S0 = 00, Cin = 0)، (01, 1)، (10, 1)، (11, 0).','The 4-bit arithmetic circuit: A = 0110, B = 0011. Write D for each case, one per line: (S1S0 = 00, Cin = 0), (01, 1), (10, 1), (11, 0).'),answer:'1001\n0011\n0111\n0101',sol:'1001  (A + B)\n0011  (A − B)\n0111  (A + 1)\n0101  (A − 1)'}},
 
-{slide:A('الشابتر 3 · الجزء 2 المنطقية','Chapter 3 · Part 2 Logic'),title:A('العمليات المنطقية (logic microoperations) وتطبيقاتها: selective set و complement و clear، و mask و insert','Logic microoperations and their uses: selective set, complement and clear, mask and insert'),lang:'text',
+{slide:A('الفصل 3 · الجزء 2 المنطقية','Chapter 3 · Part 2 Logic'),title:A('العمليات المنطقية (logic microoperations) وتطبيقاتها: selective set و complement و clear، و mask و insert','Logic microoperations and their uses: selective set, complement and clear, mask and insert'),lang:'text',
  idea:A('عمليات بت ببت بين سجلين (16 دالة ممكنة لمتغيرين). نستخدم سجل B كـ"نمط" يعدّل بتات معينة في A: OR يشغّلها، XOR يقلبها، AND مع B\' يمسحها، و AND يحتفظ بها (mask).','Bit-wise operations between two registers (16 possible two-variable functions). Register B is a pattern that modifies chosen bits of A: OR sets them, XOR complements them, AND with B\' clears them, and AND keeps them (mask).'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><th>operation</th><th>RTL</th><th>A = 1100, B = 1010</th></tr>
  <tr><td>selective set</td><td>A ← A ∨ B</td><td>1110</td></tr><tr><td>selective complement</td><td>A ← A ⊕ B</td><td>0110</td></tr><tr><td>selective clear</td><td>A ← A ∧ B'</td><td>0100</td></tr><tr><td>mask (delete)</td><td>A ← A ∧ B</td><td>1000</td></tr><tr><td>clear (compare)</td><td>A ← A ⊕ B</td><td>0110</td></tr><tr><td>insert</td><td>A ← (A ∧ B) ∨ C</td><td>mask ثم OR</td></tr></tbody></table></div>
@@ -2698,7 +2646,7 @@ Selective complement: B = A_before ⊕ A_after = 1101 1101 ⊕ 1101 1110 = 0000 
   ['Logic microoperations act on individual bits.',TF,0,A('bit-wise.','Bit-wise.'),'sl']],
  task:{kind:'output',prompt:A('A = 1011 0110 و B = 0000 1111. اكتب A بعد كل عملية (كل وحدة على A الأصلي) سطر بسطر: selective set، selective complement، selective clear، mask.','A = 1011 0110 and B = 0000 1111. Write A after each operation (each on the original A), one per line: selective set, selective complement, selective clear, mask.'),answer:'10111111\n10111001\n10110000\n00000110',sol:'1011 1111\n1011 1001\n1011 0000\n0000 0110'}},
 
-{slide:A('الشابتر 3 · الجزء 2 الإزاحة','Chapter 3 · Part 2 Shifts'),title:A('عمليات الإزاحة: logical و circular و arithmetic، و overflow، ووحدة ALU-Shift','Shift microoperations: logical, circular and arithmetic, overflow, and the arithmetic logic shift unit'),lang:'text',
+{slide:A('الفصل 3 · الجزء 2 الإزاحة','Chapter 3 · Part 2 Shifts'),title:A('عمليات الإزاحة: logical و circular و arithmetic، و overflow، ووحدة ALU-Shift','Shift microoperations: logical, circular and arithmetic, overflow, and the arithmetic logic shift unit'),lang:'text',
  idea:A('الفرق بين الأنواع الثلاث هو <b>اللي يدخل</b> من الطرف: <b>logical</b> يدخل 0 (shl، shr)، <b>circular</b> يدخل البت اللي طلع من الطرف الثاني (cil، cir)، <b>arithmetic</b> يحافظ على الإشارة: ashr ينسخ بت الإشارة، و ashl = ضرب في 2 ويصير overflow لو أول بتين مختلفين قبل الإزاحة.','The three kinds differ in <b>what enters</b> at the end: <b>logical</b> shifts in 0 (shl, shr), <b>circular</b> shifts in the bit that left the other end (cil, cir), and <b>arithmetic</b> keeps the sign: ashr copies the sign bit, and ashl multiplies by 2 and overflows if the two leftmost bits differ before the shift.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><th>R = 100110</th><th>result</th></tr><tr><td>shr</td><td>010011</td></tr><tr><td>shl</td><td>001100</td></tr><tr><td>cir</td><td>010011</td></tr><tr><td>cil</td><td>001101</td></tr><tr><td>ashr</td><td>110011</td></tr><tr><td>ashl</td><td>001100 (overflow: الإشارة تغيرت)</td></tr></tbody></table></div>
  <p><b>ALSU</b> (Arithmetic Logic Shift Unit): مرحلة فيها دائرة حساب ودائرة منطق و shift، و MUX يختار الناتج.</p>`,
@@ -2740,7 +2688,7 @@ const TEST={mc:[
  {kind:'output',head:A('فاينل الفصل الأول 2025/2026 · سؤال 2D','First-semester 2025/2026 final · question 2D'),marks:2,src:'ex',freq:1,prompt:A('سطر 1: mask مع A = 1010 0100 و B = 1000 1000 ← A بعد؟\nسطر 2: selective complement من A = 1101 1101 إلى 1101 1110 ← B؟','Line 1: mask with A = 1010 0100 and B = 1000 1000 → A after?\nLine 2: selective complement from A = 1101 1101 to 1101 1110 → B?'),answer:'10000000\n00000011',sol:'1000 0000\n0000 0011'},
  {kind:'output',head:A('فاينل الفصل الثاني 2025/2026 · سؤال 3-II B','Second-semester 2025/2026 final · question 3-II B'),marks:2,src:'ex',freq:1,prompt:A('مرحلة حساب فيها MUX 4 × 1 سلكتره (S، Cin) ومداخله 0: B، 1: 0، 2: 1 (كلها واحدات)، 3: B\'. اكتب العملية لكل (S Cin) = 00، 01، 10، 11 سطر بسطر: add أو increment أو decrement أو subtract.','An arithmetic stage with a 4 × 1 MUX selected by (S, Cin) and inputs 0: B, 1: 0, 2: 1 (all ones), 3: B\'. Write the operation for (S Cin) = 00, 01, 10, 11, one per line: add, increment, decrement or subtract.'),answer:'add\nincrement\ndecrement\nsubtract',sol:'add          (A + B)\nincrement    (A + 0 + 1)\ndecrement    (A + 1111 + 0 = A − 1)\nsubtract     (A + B\' + 1)'},
  {kind:'self',head:A('فاينل الفصل الثاني 2025/2026 · سؤال 3-II C','Second-semester 2025/2026 final · question 3-II C'),marks:2,src:'ex',freq:1,prompt:A('الرسم: T يدخل LD حق R1، و x يمر على عاكس ثم AND مع T يعطي S لـ 2x1 MUX. مدخل 0 للـ MUX = مخرج المجمّع (R1 + R2)، ومدخل 1 = R2، ومخرج الـ MUX يدخل R1. اكتب جملتين RTL.','The drawing: T drives LD of R1; x through an inverter, ANDed with T, gives S of a 2x1 MUX. MUX input 0 = the adder output (R1 + R2), input 1 = R2, and the MUX output feeds R1. Write the two RTL statements.'),sol:"xT: R1 ← R1 + R2\nx'T: R1 ← R2",solLang:'text'}]};
-return {num:'3',label:A('الشابتر 3','Chapter 3'),short:A('RTL والعمليات الدقيقة','RTL & microoperations'),title:A('لغة نقل السجلات والعمليات الدقيقة (RTL and Microoperations)','Register transfer language and microoperations'),sub:A('النقل ودوال التحكم، الـ bus والذاكرة، العمليات الحسابية والمنطقية والإزاحة','Transfers and control functions, the bus and memory, arithmetic, logic and shift microoperations'),
+return {num:'3',label:A('الفصل 3','Chapter 3'),short:A('RTL والعمليات الدقيقة','RTL & microoperations'),title:A('لغة نقل السجلات والعمليات الدقيقة (RTL and Microoperations)','Register transfer language and microoperations'),sub:A('النقل ودوال التحكم، الـ bus والذاكرة، العمليات الحسابية والمنطقية والإزاحة','Transfers and control functions, the bus and memory, arithmetic, logic and shift microoperations'),
  lessons:L,test:TEST,testNote:A('أسئلة من الفاينلات السابقة.','Questions from past finals.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>RTL</td><td>P: R2 ← R1 · comma = simultaneous · + in P = OR</td></tr><tr><td>bus</td><td>MUX count = bits · size = registers × 1</td></tr><tr><td>arithmetic</td><td>D = A + Y + Cin · Y ∈ {B, B', 0, 1…1}</td></tr><tr><td>logic</td><td>set ∨ · complement ⊕ · clear ∧B' · mask ∧</td></tr><tr><td>shifts</td><td>shl shr (0) · cil cir (rotate) · ashr (sign) · ashl overflow</td></tr></tbody></table></div>`};
 })();
@@ -2748,7 +2696,7 @@ return {num:'3',label:A('الشابتر 3','Chapter 3'),short:A('RTL والعم�
 /* ---------- Chapter 4: Basic computer organization and design (Mano's Basic Computer) ---------- */
 const C4=(()=>{
 const L=[
-{slide:A('الشابتر 4 · الجزء 1 شفرة التعليمة','Chapter 4 · Part 1 Instruction codes'),title:A('الـ Basic Computer: الذاكرة 4096 × 16، شكل التعليمة (I | opcode | address)، و direct و indirect','The Basic Computer: 4096 × 16 memory, the instruction format (I | opcode | address), direct and indirect'),lang:'text',
+{slide:A('الفصل 4 · الجزء 1 شفرة التعليمة','Chapter 4 · Part 1 Instruction codes'),title:A('الـ Basic Computer: الذاكرة 4096 × 16، شكل التعليمة (I | opcode | address)، و direct و indirect','The Basic Computer: 4096 × 16 memory, the instruction format (I | opcode | address), direct and indirect'),lang:'text',
  idea:A('<b>التعليمة</b> 16 بت: البت 15 = <b>I</b> (0 direct، 1 indirect)، والبتات 12 إلى 14 = <b>opcode</b> (3 بت)، والبتات 0 إلى 11 = <b>العنوان</b> (12 بت، لأن الذاكرة 4096 = 2¹² كلمة). <b>Effective address</b> = مكان المعامل الفعلي.','An <b>instruction</b> is 16 bits: bit 15 = <b>I</b> (0 direct, 1 indirect), bits 12 to 14 = the <b>opcode</b> (3 bits), bits 0 to 11 = the <b>address</b> (12 bits, because memory is 4096 = 2¹² words). The <b>effective address</b> is where the operand really is.'),
  what:A(`<h4>شفرة العملية</h4><p>عشان 2ⁿ عملية نحتاج n بت على الأقل. الـ opcode يقول وش نسوي، والجزء الثاني (address) يقول وين المعامل.</p>
  <h4>Direct و indirect</h4><ul><li><b>Direct</b> (I = 0): العنوان في التعليمة هو عنوان المعامل.</li><li><b>Indirect</b> (I = 1): العنوان في التعليمة يشير لكلمة فيها عنوان المعامل (نحتاج قراءة ذاكرة زيادة).</li></ul>
@@ -2782,7 +2730,7 @@ A410 (hex) = 1 010 …  →  LDA 410 I (indirect): AR ← M[410] first`,
   ['The effective address is the address where the operand is physically located.',TF,0,A('تعريف.','Definition.'),'sl']],
  task:{kind:'output',prompt:A('فك التعليمة 9123 (hex). اكتب سطر بسطر: I، الـ opcode (3 بت)، العنوان (hex)، اسم التعليمة.','Decode the instruction 9123 (hex). Write, one per line: I, the opcode (3 bits), the address (hex), the instruction name.'),answer:'1\n001\n123\nADD',sol:'1\n001\n123\nADD   (ADD 123 I, indirect)'}},
 
-{slide:A('الشابتر 4 · الجزء 1 الـ Bus والتعليمات','Chapter 4 · Part 1 Bus and instructions'),title:A('الـ Bus المشترك (S2 S1 S0) ومجموعة التعليمات: memory-reference و register-reference و I/O','The common bus (S2 S1 S0) and the instruction set: memory-reference, register-reference and I/O'),lang:'text',
+{slide:A('الفصل 4 · الجزء 1 الـ Bus والتعليمات','Chapter 4 · Part 1 Bus and instructions'),title:A('الـ Bus المشترك (S2 S1 S0) ومجموعة التعليمات: memory-reference و register-reference و I/O','The common bus (S2 S1 S0) and the instruction set: memory-reference, register-reference and I/O'),lang:'text',
  idea:A('الـ Basic Computer فيه bus مشترك 16 بت تختاره ثلاث خطوط S2 S1 S0. والتعليمات ثلاث أنواع حسب الـ opcode والبت I: opcode من 000 إلى 110 = <b>memory-reference</b>، و 111 مع I = 0 = <b>register-reference</b> (7xxx)، و 111 مع I = 1 = <b>I/O</b> (Fxxx).','The Basic Computer has a 16-bit common bus selected by S2 S1 S0. Instructions come in three kinds by opcode and I: opcodes 000 to 110 = <b>memory-reference</b>, 111 with I = 0 = <b>register-reference</b> (7xxx), and 111 with I = 1 = <b>I/O</b> (Fxxx).'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><th>S2S1S0</th><th>source</th></tr><tr><td>000</td><td>none</td></tr><tr><td>001</td><td>AR</td></tr><tr><td>010</td><td>PC</td></tr><tr><td>011</td><td>DR</td></tr><tr><td>100</td><td>AC</td></tr><tr><td>101</td><td>IR</td></tr><tr><td>110</td><td>TR</td></tr><tr><td>111</td><td>Memory</td></tr></tbody></table></div>
  <div class="tblwrap" dir="ltr"><table><tbody><tr><th>symbol</th><th>I = 0</th><th>I = 1</th><th>description</th></tr><tr><td>AND</td><td>0xxx</td><td>8xxx</td><td>AND memory word to AC</td></tr><tr><td>ADD</td><td>1xxx</td><td>9xxx</td><td>add memory word to AC</td></tr><tr><td>LDA</td><td>2xxx</td><td>Axxx</td><td>load memory word to AC</td></tr><tr><td>STA</td><td>3xxx</td><td>Bxxx</td><td>store AC in memory</td></tr><tr><td>BUN</td><td>4xxx</td><td>Cxxx</td><td>branch unconditionally</td></tr><tr><td>BSA</td><td>5xxx</td><td>Dxxx</td><td>branch and save return address</td></tr><tr><td>ISZ</td><td>6xxx</td><td>Exxx</td><td>increment and skip if zero</td></tr></tbody></table></div>
@@ -2818,7 +2766,7 @@ F800  → I/O, B11 → INP
   ['The 12-bit registers AR and PC load 0s into the high-order 4 bits of the bus.',TF,0,A('من السلايد.','From the slides.'),'sl']],
  task:{kind:'output',prompt:A('اكتب اسم كل تعليمة (hex) سطر بسطر: 3456، 7800، 7008، C200، F400.','Write the name of each instruction (hex), one per line: 3456, 7800, 7008, C200, F400.'),answer:'STA\nCLA\nSNA\nBUN\nOUT',sol:'STA   (direct)\nCLA\nSNA\nBUN   (indirect)\nOUT'}},
 
-{slide:A('الشابتر 4 · الجزء 2 دورة التعليمة','Chapter 4 · Part 2 Instruction cycle'),title:A('التوقيت والتحكم ودورة التعليمة: fetch و decode و T3 (D7 و I)','Timing and control and the instruction cycle: fetch, decode and T3 (D7 and I)'),lang:'text',
+{slide:A('الفصل 4 · الجزء 2 دورة التعليمة','Chapter 4 · Part 2 Instruction cycle'),title:A('التوقيت والتحكم ودورة التعليمة: fetch و decode و T3 (D7 و I)','Timing and control and the instruction cycle: fetch, decode and T3 (D7 and I)'),lang:'text',
  idea:A('الـ <b>SC</b> (عداد 4 بت) مع decoder 4 × 16 يطلع T0، T1، T2… ودورة كل تعليمة: <b>fetch</b> (T0، T1)، <b>decode</b> (T2)، قراءة العنوان الفعلي لو indirect (T3)، ثم <b>التنفيذ</b>، وبعدين SC ← 0 ونبدأ تعليمة جديدة.','The <b>SC</b> (a 4-bit counter) with a 4 × 16 decoder produces T0, T1, T2… Each instruction cycle is <b>fetch</b> (T0, T1), <b>decode</b> (T2), reading the effective address if indirect (T3), then <b>execute</b>; then SC ← 0 and the next instruction begins.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>T0</td><td>AR ← PC   (S2S1S0 = 010)</td></tr><tr><td>T1</td><td>IR ← M[AR], PC ← PC + 1   (S2S1S0 = 111)</td></tr><tr><td>T2</td><td>D0…D7 ← decode IR(12-14), AR ← IR(0-11), I ← IR(15)</td></tr></tbody></table></div>
  <h4>T3: أربع طرق</h4><div class="tblwrap" dir="ltr"><table><tbody><tr><td>D7' I T3</td><td>AR ← M[AR]  (memory-reference, indirect)</td></tr><tr><td>D7' I' T3</td><td>nothing  (memory-reference, direct)</td></tr><tr><td>D7 I' T3</td><td>execute a register-reference instruction</td></tr><tr><td>D7 I T3</td><td>execute an I/O instruction</td></tr></tbody></table></div>
@@ -2855,7 +2803,7 @@ SC is cleared (SC ← 0) at the last step of every instruction.`,
   ['During T0, the bus selection inputs are S2S1S0 = 010.',TF,0,A('PC على الـ bus.','PC on the bus.'),'sl']],
  task:{kind:'output',prompt:A('PC = 100، والذاكرة 100: 2200، 200: 1234. اكتب قيمة AR بعد T0 ثم IR بعد T1 ثم PC بعد T1 ثم AR بعد T2 (hex) سطر بسطر.','PC = 100, memory 100: 2200, 200: 1234. Write AR after T0, IR after T1, PC after T1 and AR after T2 (hex), one per line.'),answer:'100\n2200\n101\n200',sol:'100\n2200\n101\n200'}},
 
-{slide:A('الشابتر 4 · الجزء 2 تنفيذ التعليمات','Chapter 4 · Part 2 Executing instructions'),title:A('تنفيذ تعليمات الذاكرة (AND و ADD و LDA و STA و BUN و BSA و ISZ) والسجلات (CLA … HLT)','Executing memory-reference (AND, ADD, LDA, STA, BUN, BSA, ISZ) and register-reference (CLA … HLT) instructions'),lang:'text',
+{slide:A('الفصل 4 · الجزء 2 تنفيذ التعليمات','Chapter 4 · Part 2 Executing instructions'),title:A('تنفيذ تعليمات الذاكرة (AND و ADD و LDA و STA و BUN و BSA و ISZ) والسجلات (CLA … HLT)','Executing memory-reference (AND, ADD, LDA, STA, BUN, BSA, ISZ) and register-reference (CLA … HLT) instructions'),lang:'text',
  idea:A('تعليمات الذاكرة تبدأ من T4 والعنوان الفعلي في AR. وتعليمات السجلات تتنفذ في T3 ببت وحدة من IR(0-11) (B11 إلى B0). وكل تعليمة تنتهي بـ SC ← 0.','Memory-reference instructions start at T4 with the effective address in AR. Register-reference instructions execute at T3, one bit of IR(0-11) each (B11 to B0). Every instruction ends with SC ← 0.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>AND</td><td>D0T4: DR ← M[AR] · D0T5: AC ← AC ∧ DR, SC ← 0</td></tr><tr><td>ADD</td><td>D1T4: DR ← M[AR] · D1T5: AC ← AC + DR, E ← Cout, SC ← 0</td></tr><tr><td>LDA</td><td>D2T4: DR ← M[AR] · D2T5: AC ← DR, SC ← 0</td></tr><tr><td>STA</td><td>D3T4: M[AR] ← AC, SC ← 0</td></tr><tr><td>BUN</td><td>D4T4: PC ← AR, SC ← 0</td></tr><tr><td>BSA</td><td>D5T4: M[AR] ← PC, AR ← AR + 1 · D5T5: PC ← AR, SC ← 0</td></tr><tr><td>ISZ</td><td>D6T4: DR ← M[AR] · D6T5: DR ← DR + 1 · D6T6: M[AR] ← DR, if DR = 0 then PC ← PC + 1</td></tr></tbody></table></div>
  <h4>Register-reference (r = D7 I' T3)</h4><p>B11 CLA (AC ← 0)، B10 CLE، B9 CMA (AC ← AC')، B8 CME، B7 CIR، B6 CIL، B5 INC، B4 SPA (skip لو AC موجب)، B3 SNA (skip لو سالب)، B2 SZA (skip لو صفر)، B1 SZE، B0 HLT.</p>
@@ -2892,7 +2840,7 @@ ISZ: a negative count in memory is incremented each pass; at 0 the next instruct
   ['LD(AR) = R\'T0 + R\'T2 + D7\'IT3.',TF,0,A('من السلايد.','From the slides.'),'sl']],
  task:{kind:'output',prompt:A('AC = 0005 و E = 0. نفّذ بالترتيب: CMA، INC، SPA (تخطي؟)، CLA. اكتب AC (hex) بعد كل وحدة سطر بسطر.','AC = 0005 and E = 0. Run in order: CMA, INC, SPA (skip?), CLA. Write AC (hex) after each, one per line.'),answer:'FFFA\nFFFB\nFFFB\n0000',sol:'FFFA\nFFFB\nFFFB   (AC is negative, so SPA does not skip)\n0000'}},
 
-{slide:A('الشابتر 4 · الجزء 2 برامج Assembly','Chapter 4 · Part 2 Assembly programs'),title:A('برامج Assembly بتعليمات الـ Basic Computer (single accumulator)','Assembly programs with the Basic Computer instructions (single accumulator)'),lang:'text',
+{slide:A('الفصل 4 · الجزء 2 برامج Assembly','Chapter 4 · Part 2 Assembly programs'),title:A('برامج Assembly بتعليمات الـ Basic Computer (single accumulator)','Assembly programs with the Basic Computer instructions (single accumulator)'),lang:'text',
  idea:A('في تنظيم <b>single accumulator</b> كل عملية تستخدم AC ضمنياً، والتعليمة فيها عنوان واحد بس (أو ولا عنوان مثل CMA و INC). الطرح = A + B\' + 1 (CMA ثم INC)، و OR = (A\' AND B\')\' لأن ما فيه OR.','In a <b>single-accumulator</b> organization every operation uses AC implicitly, and an instruction has one address field at most (none for CMA or INC). Subtraction = A + B\' + 1 (CMA, then INC), and OR = (A\' AND B\')\' because there is no OR.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><th>task</th><th>program</th></tr><tr><td>A AND B</td><td>LDA 100, AND 101</td></tr><tr><td>A − B</td><td>LDA 101, CMA, INC, ADD 100</td></tr><tr><td>X = (A + B)(C + D)</td><td>LDA A, ADD B, STA T, LDA C, ADD D, MUL T, STA X</td></tr><tr><td>A OR B</td><td>LDA 100, CMA, STA 200, LDA 101, CMA, AND 200, CMA</td></tr></tbody></table></div>
  <p>MUL مو من تعليمات الـ Basic Computer، بس السلايدات والاختبارات تستخدمه في التمارين.</p>`,
@@ -2944,7 +2892,7 @@ const TEST={mc:[
 2     2  3B2  020  7020  7EC3  7EC3   (register-reference)
 2     3  3B2  020  7020  7EC3  7EC4   (INC)`,solLang:'text'},
  {kind:'output',head:A('فاينل الفصل الأول 2025/2026 · سؤال 3-II A','First-semester 2025/2026 final · question 3-II A'),marks:3,src:'ex',freq:1,prompt:A('A و B و C و D عناوين ذاكرة. اكتب برنامج A = B − (C + D) سطر لكل تعليمة.','A, B, C and D are memory addresses. Write a program for A = B − (C + D), one instruction per line.'),answer:'LDA C\nADD D\nCMA\nINC\nADD B\nSTA A',sol:'LDA C\nADD D\nCMA\nINC\nADD B\nSTA A'}]};
-return {num:'4',label:A('الشابتر 4','Chapter 4'),short:A('الـ Basic Computer','The Basic Computer'),title:A('تنظيم وتصميم الكمبيوتر الأساسي (Basic Computer Organization and Design)','Basic computer organization and design'),sub:A('شفرة التعليمة والسجلات، الـ bus ومجموعة التعليمات، دورة التعليمة، التنفيذ، وبرامج Assembly','Instruction codes and registers, the bus and instruction set, the instruction cycle, execution and assembly programs'),
+return {num:'4',label:A('الفصل 4','Chapter 4'),short:A('الـ Basic Computer','The Basic Computer'),title:A('تنظيم وتصميم الكمبيوتر الأساسي (Basic Computer Organization and Design)','Basic computer organization and design'),sub:A('شفرة التعليمة والسجلات، الـ bus ومجموعة التعليمات، دورة التعليمة، التنفيذ، وبرامج Assembly','Instruction codes and registers, the bus and instruction set, the instruction cycle, execution and assembly programs'),
  lessons:L,test:TEST,testNote:A('أسئلة من الفاينلات السابقة.','Questions from past finals.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>format</td><td>I (15) · opcode (14–12) · address (11–0)</td></tr><tr><td>registers</td><td>PC, AR 12 bits · DR, AC, IR, TR 16 · INPR, OUTR 8</td></tr><tr><td>bus</td><td>001 AR · 010 PC · 011 DR · 100 AC · 101 IR · 110 TR · 111 M</td></tr><tr><td>fetch/decode</td><td>T0 AR ← PC · T1 IR ← M[AR], PC + 1 · T2 decode</td></tr><tr><td>mem-ref hex</td><td>AND 0/8 · ADD 1/9 · LDA 2/A · STA 3/B · BUN 4/C · BSA 5/D · ISZ 6/E</td></tr><tr><td>reg-ref</td><td>7800 CLA … 7020 INC · 7010 SPA · 7008 SNA · 7004 SZA · 7001 HLT</td></tr></tbody></table></div>`};
 })();
@@ -3063,8 +3011,8 @@ const M24s=MAKE('mid',5,A('ميد · صيف 2024','Midterm · summer 2024'),A('�
 
 const PM=(no,seed,chs,nmc,ntf,tag,title)=>{const s=split(chs.flatMap(c=>take(c,nmc,ntf,seed,'m')));return MAKE('mid',no,tag,title,s.mc,s.tf,[])};
 const MIDSET=[M26,M25,M25s,M24a,M24s,
- PM(6,11,[C1,C2],8,2,A('ميد · تدريب 1','Midterm · practice 1'),A('نموذج تدريبي للميد (الشابتر 1 و 2)','Midterm practice model (chapters 1 and 2)')),
- PM(7,19,[C1,C2],8,2,A('ميد · تدريب 2','Midterm · practice 2'),A('نموذج تدريبي ثاني للميد (الشابتر 1 و 2)','Second midterm practice model (chapters 1 and 2)'))];
+ PM(6,11,[C1,C2],8,2,A('ميد · تدريب 1','Midterm · practice 1'),A('نموذج تدريبي للميد (الفصل 1 و 2)','Midterm practice model (chapters 1 and 2)')),
+ PM(7,19,[C1,C2],8,2,A('ميد · تدريب 2','Midterm · practice 2'),A('نموذج تدريبي ثاني للميد (الفصل 1 و 2)','Second midterm practice model (chapters 1 and 2)'))];
 
 /* ===================== FINALS ===================== */
 const F26=MAKE('fin',1,A('فاينل · 2026','Final · 2026'),A('الفاينل · الفصل الثاني 2025/2026','Final · second semester 2025/2026'),[
@@ -3111,9 +3059,9 @@ const FINSET=[F26,F25,PF(3,23),PF(4,29)];
 
 return [
  {id:'mid',label:A('الميدات','Midterms'),course:'Midterm · chapters 1–2',title:A('الميدات','Midterms'),
-  intro:A('اختبارات سابقة من الأحدث للأقدم، كل ورقة باسم الفصل والسنة. الميد يغطي الشابتر 1 و 2: الجبر البولياني و K-map، الدوائر التركيبية (decoder و MUX والجوامع)، والـ flip-flops وتحليل الدوائر التتابعية.','Past exams, newest first, labelled by semester and year. The midterm covers chapters 1 and 2: Boolean algebra and K-maps, combinational circuits (decoders, MUXes and adders), and flip-flops and sequential-circuit analysis.'),models:MIDSET},
+  intro:A('اختبارات سابقة من الأحدث للأقدم، كل ورقة باسم الفصل والسنة. الميد يغطي الفصل 1 و 2: الجبر البولياني و K-map، الدوائر التركيبية (decoder و MUX والجوامع)، والـ flip-flops وتحليل الدوائر التتابعية.','Past exams, newest first, labelled by semester and year. The midterm covers chapters 1 and 2: Boolean algebra and K-maps, combinational circuits (decoders, MUXes and adders), and flip-flops and sequential-circuit analysis.'),models:MIDSET},
  {id:'fin',label:A('الفاينل','Final'),course:'Final · whole course',title:A('الاختبار النهائي (المنهج كامل)','Final exam (whole course)'),
-  intro:A('فاينلات سابقة من الأحدث، ثم نماذج تدريبية. الفاينل يجمع الأربع شابترات: تصميم تركيبي، تحليل تتابعي، RTL والعمليات الدقيقة، والـ Basic Computer (دورة التعليمة وبرامج Assembly).','Past finals, newest first, then practice models. The final covers all four chapters: combinational design, sequential analysis, RTL and microoperations, and the Basic Computer (the instruction cycle and assembly programs).'),models:FINSET}
+  intro:A('فاينلات سابقة من الأحدث، ثم نماذج تدريبية. الفاينل يجمع الفصول الأربعة: تصميم تركيبي، تحليل تتابعي، RTL والعمليات الدقيقة، والـ Basic Computer (دورة التعليمة وبرامج Assembly).','Past finals, newest first, then practice models. The final covers all four chapters: combinational design, sequential analysis, RTL and microoperations, and the Basic Computer (the instruction cycle and assembly programs).'),models:FINSET}
 ];
 })();
 const MIDTERMS=EXAMSETS.flatMap(s=>s.models);
@@ -3213,10 +3161,10 @@ function lessonHTML(ch,l,k){
    <div class="step"><span class="sn">٣</span><div class="sc"><h3>جرّبه بيدك</h3>${demoHTML(l,id)}</div></div>
    <div class="step"><span class="sn">٤</span><div class="sc"><h3>وش يصير لو غلطت؟</h3><p>${l.errIntro||''}</p>${errs}${l.errOutro||''}</div></div>
    <div class="step"><span class="sn">٥</span><div class="sc"><h3>احفظ للاختبار</h3><div class="exam"><ol>${l.exam.map(x=>`<li>${exFmt(x)}</li>`).join('')}</ol></div></div></div>
-   <div class="skipq"><span>الاختبار والتطبيق اختياريين.</span><button type="button" class="linkbtn" data-skip="t${c}-${i}">تخطَّ الاختبار</button><button type="button" class="linkbtn" data-go="${next}">${last?'روح لاختبار الشابتر':'روح للدرس التالي'}</button></div>
+   <div class="skipq"><span>الاختبار والتطبيق اختياريين.</span><button type="button" class="linkbtn" data-skip="t${c}-${i}">تخطَّ الاختبار</button><button type="button" class="linkbtn" data-go="${next}">${last?'روح لاختبار الفصل':'روح للدرس التالي'}</button></div>
    <div class="box quiz" id="q${c}-${i}" dir="ltr" lang="en" style="margin-top:10px"></div>
    <div class="box task" id="t${c}-${i}"></div>
-   <div class="passed" id="p${c}-${i}" hidden><span>الدرس ${i} مكتمل.</span><button type="button" class="btn" data-go="${next}">${last?'لاختبار الشابتر':'الدرس التالي'}</button></div>
+   <div class="passed" id="p${c}-${i}" hidden><span>الدرس ${i} مكتمل.</span><button type="button" class="btn" data-go="${next}">${last?'لاختبار الفصل':'الدرس التالي'}</button></div>
   </div></section>`;
 }
 function chapterHTML(ch){
@@ -3316,7 +3264,7 @@ function taskBox(box,t,taId,isDone,onDone,title){
 }
 
 /* ---------- mock midterms ---------- */
-const CHL=s=>{s=String(s);const sec=/\d\.\d/.test(s),pl=/[–,-]/.test(s);return `<bdi dir="rtl">${sec?(pl?'الأقسام ':'القسم '):(pl?'الشابترات ':'الشابتر ')}${s}</bdi> · <bdi dir="ltr">${sec?(pl?'Sections ':'Section '):(pl?'Chapters ':'Chapter ')}${s}</bdi>`};
+const CHL=s=>{s=String(s);const sec=/\d\.\d/.test(s),pl=/[–,-]/.test(s);return `<bdi dir="rtl">${sec?(pl?'الأقسام ':'القسم '):(pl?'الفصول ':'الفصل ')}${s}</bdi> · <bdi dir="ltr">${sec?(pl?'Sections ':'Section '):(pl?'Chapters ':'Chapter ')}${s}</bdi>`};
 function midHTML(m,n){
   const q=(x,k,sec)=>{const lt=x[1]!==TF;return `<li class="mq" data-sec="${sec}" data-k="${k}"><div class="mqh">${x[6]?`<span class="chp">${CHL(x[6])}</span>`:''}${freqTag(x[5])}${x[4]?`<span class="src">${esc(SRC[x[4]]||x[4])}</span>`:''}</div>${stemHTML(x[0])}
     <div class="opts">${x[1].map((o,j)=>`<button type="button" class="opt${isCode(o)?' code':''}" data-j="${j}">${lt?'abcd'[j]+') ':''}${esc(o)}</button>`).join('')}</div><p class="why" hidden></p></li>`};
@@ -3373,7 +3321,7 @@ function refresh(){
     document.getElementById('ptext').textContent=`\u2068${XS.label}\u2069: ${tried} من ${ix.length} نماذج`;rs.textContent='ابدأ النماذج من جديد';}
   else{const ch=CHAPTERS.find(x=>'c'+x.num===v)||CHAPTERS[0],c=ch.num,cnt=ch.lessons.filter((_,k)=>done(c,k+1)).length;
     document.getElementById('dots').innerHTML=ch.lessons.map((_,k)=>`<span class="dot ${done(c,k+1)?'on':''}" title="الدرس ${k+1}"></span>`).join('');
-    document.getElementById('ptext').textContent=`\u2068${CNAME(c)}\u2069: ${cnt} من ${ch.lessons.length} دروس`;rs.textContent='ابدأ الشابتر من جديد';}
+    document.getElementById('ptext').textContent=`\u2068${CNAME(c)}\u2069: ${cnt} من ${ch.lessons.length} دروس`;rs.textContent='ابدأ الفصل من جديد';}
 }
 function show(view){
   if(!document.getElementById('v-'+view))view='c1';
@@ -3712,7 +3660,7 @@ function wave(rows,cw){cw=cw||22;const n=Math.max(...rows.map(r=>r[1]?r[1].lengt
 /* ---------- Chapter 1: Boolean algebra and digital logic (textbook ch. 3) ---------- */
 const C1=(()=>{
 const L=[
-{slide:A('الشابتر 1 · الجزء 1 البوابات','Chapter 1 · Part 1 Gates'),title:A('البوابات المنطقية وقوانين الجبر البولياني و De Morgan','Logic gates, Boolean algebra laws and De Morgan'),lang:'text',
+{slide:A('الفصل 1 · الجزء 1 البوابات','Chapter 1 · Part 1 Gates'),title:A('البوابات المنطقية وقوانين الجبر البولياني و De Morgan','Logic gates, Boolean algebra laws and De Morgan'),lang:'text',
  idea:A('كل إشارة رقمية 0 أو 1. <b>البوابات</b> تنفّذ العمليات: AND (·)، OR (+)، NOT (\')، ومنها NAND و NOR و XOR (⊕) و XNOR. ونبسّط الصيغ بقوانين الجبر البولياني عشان نقلل عدد البوابات والأسلاك.','Every digital signal is 0 or 1. <b>Gates</b> carry out the operations AND (·), OR (+) and NOT (\'), and from them NAND, NOR, XOR (⊕) and XNOR. We simplify expressions with the laws of Boolean algebra to reduce the number of gates and wires.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><th>x y</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th><th>XNOR</th></tr><tr><td>0 0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>0 1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1 0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1 1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div>
  <p>الأولوية: الأقواس ثم NOT ثم AND ثم OR. <b>Literal</b> = متغير بشكله العادي أو المنفي.</p>
@@ -3753,7 +3701,7 @@ W'X(Z' + Y'Z) + X(W + W'YZ)
   ['NAND and NOR are called universal gates.',TF,0,A('نبني منهم أي شي.','Anything can be built from them.'),'sl']],
  task:{kind:'output',prompt:A("اكتب ناتج كل بوابة للمدخلين x = 1، y = 0، سطر بسطر: AND، OR، NAND، NOR، XOR، XNOR.","Write the output of each gate for x = 1, y = 0, one per line: AND, OR, NAND, NOR, XOR, XNOR."),answer:'0\n1\n1\n0\n1\n0',sol:'0\n1\n1\n0\n1\n0'}},
 
-{slide:A('الشابتر 1 · الجزء 1 الصيغ القانونية','Chapter 1 · Part 1 Canonical forms'),title:A('Minterms و maxterms، و Σm و ΠM، و SoP و PoS','Minterms and maxterms, Σm and ΠM, SoP and PoS'),lang:'text',
+{slide:A('الفصل 1 · الجزء 1 الصيغ القانونية','Chapter 1 · Part 1 Canonical forms'),title:A('Minterms و maxterms، و Σm و ΠM، و SoP و PoS','Minterms and maxterms, Σm and ΠM, SoP and PoS'),lang:'text',
  idea:A('كل صف في جدول الصدق له <b>minterm</b> (حد AND فيه كل المتغيرات، المتغير منفي لو قيمته 0) و<b>maxterm</b> (حد OR، المتغير منفي لو قيمته 1). <b>Sum of minterms</b> = OR للصفوف اللي F فيها 1، و <b>Product of maxterms</b> = AND للصفوف اللي F فيها 0.','Each truth-table row has a <b>minterm</b> (an AND of all variables, complemented where the bit is 0) and a <b>maxterm</b> (an OR, complemented where the bit is 1). The <b>sum of minterms</b> ORs the rows where F = 1; the <b>product of maxterms</b> ANDs the rows where F = 0.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><th>x y z</th><th>minterm</th><th>maxterm</th></tr><tr><td>0 0 0</td><td>m0 = x'y'z'</td><td>M0 = x + y + z</td></tr><tr><td>0 1 0</td><td>m2 = x'yz'</td><td>M2 = x + y' + z</td></tr><tr><td>1 0 1</td><td>m5 = xy'z</td><td>M5 = x' + y + z'</td></tr></tbody></table></div>
  <h4>التحويل</h4><p>F = Σ(1, 3, 6, 7) ⇔ F = Π(0, 2, 4, 5): بدّل Σ بـ Π واكتب الأرقام <b>الناقصة</b>. و F' = Σ(0, 2, 4, 5).</p>
@@ -3792,7 +3740,7 @@ xy = 1 at 6, 7;  xz = 1 at 5, 7   ⇒  F = Σ(5, 6, 7) = Π(0, 1, 2, 3, 4)`,
   ['A sum of products is implemented by AND gates followed by a single OR gate.',TF,0,A('مستويين.','Two levels.'),'sl']],
  task:{kind:'output',prompt:A('F(x, y, z) = xy + x\'z. اكتب في سطر Σm (بالشكل 1,3,6,7) وفي السطر الثاني ΠM.','F(x, y, z) = xy + x\'z. Write Σm on one line (as 1,3,6,7) and ΠM on the next.'),answer:'1,3,6,7\n0,2,4,5',sol:'1,3,6,7\n0,2,4,5'}},
 
-{slide:A('الشابتر 1 · الجزء 2 الـ K-map','Chapter 1 · Part 2 K-maps'),title:A('خريطة كارنو (K-map) بمتغيرين وثلاث وأربع، والتبسيط لـ SoP','Karnaugh maps with two, three and four variables; simplifying to SoP'),lang:'text',
+{slide:A('الفصل 1 · الجزء 2 الـ K-map','Chapter 1 · Part 2 K-maps'),title:A('خريطة كارنو (K-map) بمتغيرين وثلاث وأربع، والتبسيط لـ SoP','Karnaugh maps with two, three and four variables; simplifying to SoP'),lang:'text',
  idea:A('<b>K-map</b> ترتيب ثاني لجدول الصدق: كل خانة minterm، والخانات المتجاورة تختلف في متغير واحد (ترتيب Gray: 00، 01، 11، 10). نجمّع الواحدات في مستطيلات حجمها <b>قوة 2</b> (1، 2، 4، 8)، وكل ما كبرت المجموعة قلّت الحروف.','A <b>K-map</b> rearranges the truth table: each cell is a minterm and neighbouring cells differ in one variable (Gray order 00, 01, 11, 10). Group the 1s into rectangles whose size is a <b>power of 2</b> (1, 2, 4, 8); the bigger the group, the fewer the literals.'),
  what:A(`<h4>القواعد</h4><ul><li>المجموعة مستطيل وحجمها 1 أو 2 أو 4 أو 8 أو 16.</li><li>دايماً اختر <b>أكبر</b> مجموعة ممكنة (prime implicant)، وأقل عدد مجموعات، وشيل المكرر.</li><li>الحواف تلتف: العمود الأيسر جار الأيمن، والصف الأعلى جار الأسفل، والزوايا الأربع مجموعة.</li></ul>
  <h4>كم حرف يبقى (4 متغيرات)</h4><p>1 خانة = 4 حروف، 2 = 3، 4 = 2، 8 = 1، 16 = الدالة 1. وفي 3 متغيرات أكبر مجموعة 8 خانات (F = 1).</p>
@@ -3830,7 +3778,7 @@ E = A'B + BC' + A'CD`,
   ['A K-map group may contain 6 cells.',TF,1,A('قوى 2.','Powers of 2.'),'sl']],
  task:{kind:'output',prompt:A("بسّط F(A, B, C, D) = Σ(0, 2, 5, 7, 8, 10, 13, 15) لـ SoP. اكتب الجواب بالشكل B'D' + BD.","Simplify F(A, B, C, D) = Σ(0, 2, 5, 7, 8, 10, 13, 15) to SoP. Write it in the form B'D' + BD."),answer:"B'D' + BD",sol:"B'D' + BD   (the four corners give B'D', the middle square BD)",ph:"B'D' + BD"}},
 
-{slide:A('الشابتر 1 · الجزء 2 PoS و don\'t care','Chapter 1 · Part 2 PoS and don\'t cares'),title:A("التبسيط لـ PoS، وحالات الـ don't care","Simplifying to PoS, and don't-care conditions"),lang:'text',
+{slide:A('الفصل 1 · الجزء 2 PoS و don\'t care','Chapter 1 · Part 2 PoS and don\'t cares'),title:A("التبسيط لـ PoS، وحالات الـ don't care","Simplifying to PoS, and don't-care conditions"),lang:'text',
  idea:A("<b>PoS</b> من الخريطة: جمّع <b>الأصفار</b> عشان تطلع F'، وبعدين خذ المكملة (De Morgan) فيصير كل مجموعة قوس OR. و<b>don't care</b> (x) خانة قيمتها ما تهمنا: نعتبرها 1 لو تكبّر مجموعة، وإلا نتجاهلها.","<b>PoS</b> from the map: group the <b>0s</b> to get F', then complement it (De Morgan) so each group becomes an OR bracket. A <b>don't care</b> (x) is a cell whose value does not matter: treat it as 1 when it enlarges a group, otherwise ignore it."),
  what:A(`<h4>خطوات PoS</h4><ol><li>علّم الخانات الفاضية بـ 0.</li><li>جمّع الأصفار في مستطيلات.</li><li>اقرأ F' كـ SoP.</li><li>F = (F')' ← كل حد يصير قوس، والمتغير اللي قيمته 1 في المجموعة ينكتب منفي.</li></ol>
  <p>مثال السلايد: F = Σm(3, 9, 11, 12, 13, 14, 15) + Σd(1, 4, 6) ← PoS: F = (B + D)(A + B').</p>
@@ -3864,7 +3812,7 @@ F = (B + D)(A + B')`,
   ['Every don\'t-care cell must be covered by some group.',TF,1,A('لا.','No.'),'sl']],
  task:{kind:'output',prompt:A("F(A, B, C) = Σ(0, 1, 2, 5) + d(7). اكتب أبسط PoS بالشكل (A + B)(A' + C).","F(A, B, C) = Σ(0, 1, 2, 5) + d(7). Write the simplest PoS in the form (A + B)(A' + C)."),answer:"(A' + C)(B' + C')",sol:"(A' + C)(B' + C')   zeros 3, 4, 6: {4,6} = AC' → (A' + C); {3,7 using x} = BC → (B' + C')",ph:"(A' + C)(B' + C')"}},
 
-{slide:A('الشابتر 1 · الجزء 3 التحليل والتصميم','Chapter 1 · Part 3 Analysis and design'),title:A('تحليل وتصميم الدوائر التركيبية (combinational): BCD إلى Excess-3 وكاشف الخطأ','Analysing and designing combinational circuits: BCD to Excess-3 and an error detector'),lang:'text',
+{slide:A('الفصل 1 · الجزء 3 التحليل والتصميم','Chapter 1 · Part 3 Analysis and design'),title:A('تحليل وتصميم الدوائر التركيبية (combinational): BCD إلى Excess-3 وكاشف الخطأ','Analysing and designing combinational circuits: BCD to Excess-3 and an error detector'),lang:'text',
  idea:A('الدائرة <b>التركيبية</b> مخرجها يعتمد على المداخل <b>الحالية</b> بس (ما فيها ذاكرة ولا feedback). <b>التحليل</b>: من الرسم نكتب الصيغة. <b>التصميم</b>: المتطلبات ← المداخل والمخارج ← جدول الصدق ← K-map ← الرسم.','A <b>combinational</b> circuit\'s output depends only on the <b>present</b> inputs (no memory, no feedback). <b>Analysis</b>: write the expression from the drawing. <b>Design</b>: requirements → inputs and outputs → truth table → K-map → drawing.'),
  what:A(`<h4>التحليل</h4><p>امشِ من المداخل للمخرج واكتب ناتج كل بوابة. مثال: (A'B' + C)' = (A + B)C'. ومثال الميد: (BC)·(B' + A) = ABC.</p>
  <h4>خطوات التصميم</h4><ol><li>Specification: افهم المطلوب.</li><li>Formulation: حدد المداخل والمخارج، وابنِ جدول الصدق.</li><li>Optimization: بسّط بالـ K-map وارسم بـ AND و OR و NOT.</li></ol>
@@ -3907,7 +3855,7 @@ e = Y'   f = X'Y'   g = X`,
   ['A 4-input majority function (at least three 1s) is ABC + ABD + ACD + BCD.',TF,0,A('كل ثلاثي.','Every triple.'),'ex']],
  task:{kind:'output',prompt:A("دائرة بمدخلين لرقم الدور XY (0 إلى 3) وشاشة 7-segment. اكتب صيغ المخارج سطر بسطر: e ثم f ثم g (بالشكل X'Y').","A 2-bit floor number XY (0 to 3) drives a 7-segment display. Write the outputs, one per line: e, then f, then g (in the form X'Y')."),answer:"Y'\nX'Y'\nX",sol:"Y'\nX'Y'\nX"}},
 
-{slide:A('الشابتر 1 · الجزء 3 الـ Decoder','Chapter 1 · Part 3 Decoders'),title:A('الـ Decoder: n إلى 2ⁿ، مع enable، والتوسيع، وتنفيذ الدوال','Decoders: n to 2ⁿ, with enable, expansion, and implementing functions'),lang:'text',
+{slide:A('الفصل 1 · الجزء 3 الـ Decoder','Chapter 1 · Part 3 Decoders'),title:A('الـ Decoder: n إلى 2ⁿ، مع enable، والتوسيع، وتنفيذ الدوال','Decoders: n to 2ⁿ, with enable, expansion, and implementing functions'),lang:'text',
  idea:A('<b>Decoder</b> n × 2ⁿ ياخذ رقم من n بت ويشغّل مخرج <b>واحد بس</b> (رقمه نفس قيمة المدخل). يعني كل مخرج minterm، فأي دالة = decoder + <b>OR</b> للمخارج اللي فيها 1.','An n × 2ⁿ <b>decoder</b> takes an n-bit number and activates <b>exactly one</b> output (the one whose index equals the input). Each output is a minterm, so any function = a decoder + an <b>OR</b> of the outputs where F = 1.'),
  what:A(`<h4>2 × 4</h4><p>D0 = A'B'، D1 = A'B، D2 = AB'، D3 = AB.</p>
  <h4>Enable (E)</h4><p>لو E = 0 كل المخارج 0. نستخدمه للتوسيع: 3 × 8 من اثنين 2 × 4 (البت الأعلى يشغّل وحدة منهم). و 4 × 16 من اثنين 3 × 8. و 5 × 32 من أربع 3 × 8 مع 2 × 4، أو من ثمانية 2 × 4 مع 3 × 8.</p>
@@ -3944,7 +3892,7 @@ outputs 0–7, 8–15, 16–23, 24–31`,
   ['With enable E = 0, a decoder activates output 0.',TF,1,A('كلها 0.','All are 0.'),'sl']],
  task:{kind:'output',prompt:A('F(A, B, C) = Σ(1, 2, 5, 6) بـ 3 × 8 decoder و OR. اكتب أرقام المخارج اللي تدخل الـ OR (بالشكل 1,2,5,6)، وفي السطر الثاني أقل decoder لدالة فيها 5 متغيرات (بالشكل 5x32).','F(A, B, C) = Σ(1, 2, 5, 6) with a 3 × 8 decoder and an OR. Write the outputs that feed the OR (as 1,2,5,6), and on the next line the smallest decoder for a 5-variable function (as 5x32).'),answer:'1,2,5,6\n5x32',sol:'1,2,5,6\n5x32'}},
 
-{slide:A('الشابتر 1 · الجزء 3 الـ Multiplexer','Chapter 1 · Part 3 Multiplexers'),title:A('الـ Multiplexer: 2 × 1 و 4 × 1، والتوسيع، وتنفيذ الدوال بطريقة n و n − 1','Multiplexers: 2 × 1 and 4 × 1, expansion, and implementing functions with n and n − 1 select lines'),lang:'text',
+{slide:A('الفصل 1 · الجزء 3 الـ Multiplexer','Chapter 1 · Part 3 Multiplexers'),title:A('الـ Multiplexer: 2 × 1 و 4 × 1، والتوسيع، وتنفيذ الدوال بطريقة n و n − 1','Multiplexers: 2 × 1 and 4 × 1, expansion, and implementing functions with n and n − 1 select lines'),lang:'text',
  idea:A('<b>MUX</b> 2ⁿ × 1 يختار مدخل واحد من 2ⁿ ويوصله للمخرج حسب n خطوط اختيار. Y = S\'I0 + SI1 للـ 2 × 1. ونقدر ننفذ أي دالة: بـ n سلكتر (كل مدخل 0 أو 1)، أو بـ n − 1 سلكتر (كل مدخل 0 أو 1 أو المتغير الأخير أو نفيه).','A 2ⁿ × 1 <b>MUX</b> selects one of 2ⁿ inputs and passes it to the output according to n select lines. Y = S\'I0 + SI1 for a 2 × 1. Any function can be implemented: with n select lines (each input 0 or 1), or with n − 1 (each input 0, 1, the last variable or its complement).'),
  what:A(`<p>4 × 1: Y = S1'S0'I0 + S1'S0I1 + S1S0'I2 + S1S0I3.</p>
  <h4>التوسيع</h4><p>8 × 1 = أربع 2 × 1 ثم اثنين ثم واحد = <b>7</b> من 2 × 1، أو اثنين 4 × 1 وواحد 2 × 1. و 4 × 1 = <b>ثلاث</b> 2 × 1. و 32 × 1 = اثنين 16 × 1 وواحد 2 × 1، وفيه <b>5</b> خطوط اختيار.</p>
@@ -3980,7 +3928,7 @@ AB  rows   F(C=0) F(C=1)  input
   ['With the n − 1 method, a data input can only be 0 or 1.',TF,1,A('أو المتغير ونفيه.','Or the variable and its complement.'),'sl']],
  task:{kind:'output',prompt:A('F(x, y, z) = Σ(0, 3, 4, 6, 7) بـ 4 × 1 MUX (S1 = x، S0 = y). اكتب I0 و I1 و I2 و I3 سطر بسطر (0 أو 1 أو z أو z\').','F(x, y, z) = Σ(0, 3, 4, 6, 7) with a 4 × 1 MUX (S1 = x, S0 = y). Write I0, I1, I2 and I3, one per line (0, 1, z or z\').'),answer:"z'\nz\nz'\n1",sol:"z'\nz\nz'\n1"}},
 
-{slide:A('الشابتر 1 · الجزء 3 الجوامع','Chapter 1 · Part 3 Adders'),title:A('Half adder و full adder، والجامع المتتالي (ripple)، والجامع/الطارح بالـ 2\'s complement','Half and full adders, the ripple-carry adder, and the 2\'s-complement adder-subtractor'),lang:'text',
+{slide:A('الفصل 1 · الجزء 3 الجوامع','Chapter 1 · Part 3 Adders'),title:A('Half adder و full adder، والجامع المتتالي (ripple)، والجامع/الطارح بالـ 2\'s complement','Half and full adders, the ripple-carry adder, and the 2\'s-complement adder-subtractor'),lang:'text',
  idea:A('<b>Half adder</b> يجمع بتين: S = X ⊕ Y، C = XY. <b>Full adder</b> يجمع 3 بتات (مع carry in): S = X ⊕ Y ⊕ Z، C = XY + XZ + YZ، ويتبنى من half adder اثنين و OR. و<b>الجامع/الطارح</b>: كل B يمر على XOR مع M، و M داخل كـ C0؛ M = 0 جمع، M = 1 طرح (A + B\' + 1).','A <b>half adder</b> adds two bits: S = X ⊕ Y, C = XY. A <b>full adder</b> adds three bits (with carry in): S = X ⊕ Y ⊕ Z, C = XY + XZ + YZ, built from two half adders and an OR. The <b>adder-subtractor</b> passes each B bit through an XOR with M and feeds M as C0; M = 0 adds, M = 1 subtracts (A + B\' + 1).'),
  what:A(`<h4>Ripple-carry</h4><p>4 full adders متتالية، carry كل وحدة يدخل اللي بعدها (C1، C2، C3، C4).</p>
  <h4>الجامع/الطارح</h4><ul><li>M = 0: XOR يمرر B كما هو، C0 = 0 ← A + B.</li><li>M = 1: XOR يقلب B، C0 = 1 ← A + B' + 1 = A − B.</li><li>نحتاج <b>XOR gates</b> و <b>full adders</b>.</li></ul>
@@ -4028,7 +3976,7 @@ const TEST={mc:[
  {kind:'output',head:A('ميد الفصل الثاني 2025/2026 · سؤال 2-I','Second-semester 2025/2026 midterm · question 2-I'),marks:2,src:'ex',freq:1,prompt:A('حوّل F(A, B, C) = (A + B)(A + C)(AB\'C) إلى الصيغتين القانونيتين. اكتب أرقام Σm في سطر (بالشكل 5) وأرقام ΠM في سطر (بالشكل 0,1,2).','Convert F(A, B, C) = (A + B)(A + C)(AB\'C) to both canonical forms. Write the Σm numbers on one line (as 5) and the ΠM numbers on the next (as 0,1,2).'),answer:'5\n0,1,2,3,4,6,7',sol:'5\n0,1,2,3,4,6,7'},
  {kind:'output',head:A('ميد الفصل الأول 2025/2026 · سؤال 3.1','First-semester 2025/2026 midterm · question 3.1'),marks:4,src:'ex',freq:1,prompt:A('صمّم كاشف خطأ BCD: F = 1 لما المدخل ABCD واحد من الأكواد الست غير المستخدمة. اكتب أبسط SoP بالشكل AB + AC.','Design a BCD error detector: F = 1 when ABCD is one of the six unused codes. Write the simplest SoP in the form AB + AC.'),answer:'AB + AC',sol:'AB + AC'},
  {kind:'output',head:A('ميد الفصل الثاني 2024/2025 · سؤال 2','Second-semester 2024/2025 midterm · question 2'),marks:4,src:'ex',freq:1,prompt:A('4 مداخل A B C D: Y1 = 1 لما الأغلبية 1 (3 أو أكثر)، و Y2 = 1 لما كلهم متساويين. اكتب Y1 ثم Y2 بالشكل ABC + ABD + ACD + BCD.','Inputs A B C D: Y1 = 1 when the majority are 1 (3 or more); Y2 = 1 when all are equal. Write Y1, then Y2, in the form ABC + ABD + ACD + BCD.'),answer:"ABC + ABD + ACD + BCD\nA'B'C'D' + ABCD",sol:"ABC + ABD + ACD + BCD\nA'B'C'D' + ABCD"}]};
-return {num:'1',label:A('الشابتر 1','Chapter 1'),short:A('الجبر البولياني والتركيبية','Boolean & combinational'),title:A('الجبر البولياني والدوائر المنطقية (Boolean Algebra and Digital Logic)','Boolean algebra and digital logic'),sub:A('البوابات، الصيغ القانونية، K-map و don\'t care، التحليل والتصميم، decoder و MUX والجوامع','Gates, canonical forms, K-maps and don\'t cares, analysis and design, decoders, MUXes and adders'),
+return {num:'1',label:A('الفصل 1','Chapter 1'),short:A('الجبر البولياني والتركيبية','Boolean & combinational'),title:A('الجبر البولياني والدوائر المنطقية (Boolean Algebra and Digital Logic)','Boolean algebra and digital logic'),sub:A('البوابات، الصيغ القانونية، K-map و don\'t care، التحليل والتصميم، decoder و MUX والجوامع','Gates, canonical forms, K-maps and don\'t cares, analysis and design, decoders, MUXes and adders'),
  lessons:L,test:TEST,testNote:A('أسئلة من الميدات والفاينلات السابقة.','Questions from past midterms and finals.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>De Morgan</td><td>(x + y)' = x'y' · (xy)' = x' + y'</td></tr><tr><td>minterm / maxterm</td><td>0 → x' / 1 → x' · Σ ↔ Π missing numbers</td></tr><tr><td>K-map</td><td>Gray 00 01 11 10 · groups 1 2 4 8 16 · PoS from 0s</td></tr><tr><td>decoder</td><td>n × 2ⁿ · F = OR of minterm outputs</td></tr><tr><td>MUX</td><td>Y = S'I0 + SI1 · 8×1 = 7 × (2×1)</td></tr><tr><td>adders</td><td>HA: X⊕Y, XY · FA: X⊕Y⊕Z, XY + XZ + YZ · M = 1: A + B' + 1</td></tr></tbody></table></div>`};
 })();
@@ -4036,7 +3984,7 @@ return {num:'1',label:A('الشابتر 1','Chapter 1'),short:A('الجبر ال
 /* ---------- Chapter 2: Sequential logic circuits (textbook 3.6, 3.7) ---------- */
 const C2=(()=>{
 const L=[
-{slide:A('الشابتر 2 · الجزء 1 الـ Latch','Chapter 2 · Part 1 Latches'),title:A('الدوائر التتابعية (sequential)، والـ SR latch و D latch، والفرق بين latch و flip-flop','Sequential circuits, the SR and D latches, and latch versus flip-flop'),lang:'text',
+{slide:A('الفصل 2 · الجزء 1 الـ Latch','Chapter 2 · Part 1 Latches'),title:A('الدوائر التتابعية (sequential)، والـ SR latch و D latch، والفرق بين latch و flip-flop','Sequential circuits, the SR and D latches, and latch versus flip-flop'),lang:'text',
  idea:A('الدائرة <b>التتابعية</b> = دائرة تركيبية + عناصر ذاكرة مع feedback، فمخرجها يعتمد على المداخل <b>والحالة المخزنة</b>. <b>Synchronous</b> تتغير مع الساعة، و<b>asynchronous</b> ما لها ساعة عامة. والـ <b>latch</b> يحس بالمستوى (level)، والـ <b>flip-flop</b> يحس بالحافة (edge).','A <b>sequential</b> circuit = a combinational circuit + memory elements with feedback, so its output depends on the inputs <b>and the stored state</b>. <b>Synchronous</b> circuits change with a clock; <b>asynchronous</b> ones have no global clock. A <b>latch</b> is level-sensitive; a <b>flip-flop</b> is edge-triggered.'),
  what:A(`<h4>SR latch (بوابات NOR)</h4><div class="tblwrap" dir="ltr"><table><tbody><tr><th>S R</th><th>next state</th></tr><tr><td>0 0</td><td>no change</td></tr><tr><td>0 1</td><td>reset (Q = 0)</td></tr><tr><td>1 0</td><td>set (Q = 1)</td></tr><tr><td>1 1</td><td>indeterminate (ممنوع)</td></tr></tbody></table></div>
  <h4>D latch</h4><p>نضيف عاكس للـ SR latch (S = D، R = D') فتختفي الحالة الممنوعة. طول ما الـ control C = 1 المخرج يتبع D (transparent).</p>
@@ -4071,7 +4019,7 @@ D latch:   S = D, R = D'  →  Q follows D while C = 1`,
   ['A flip-flop can be built from latches.',TF,0,A('من السلايد.','From the slides.'),'sl']],
  task:{kind:'output',prompt:A('SR latch يبدأ بـ Q = 0. طبّق بالترتيب (S R): 10، 00، 01، 00. اكتب Q بعد كل خطوة سطر بسطر.','An SR latch starts with Q = 0. Apply in order (S R): 10, 00, 01, 00. Write Q after each step, one per line.'),answer:'1\n1\n0\n0',sol:'1\n1\n0\n0'}},
 
-{slide:A('الشابتر 2 · الجزء 1 الـ Flip-flops','Chapter 2 · Part 1 Flip-flops'),title:A('الـ Flip-flops: SR و JK و D و T، المعادلات المميزة ومخططات التوقيت','Flip-flops SR, JK, D and T: characteristic equations and timing diagrams'),lang:'text',
+{slide:A('الفصل 2 · الجزء 1 الـ Flip-flops','Chapter 2 · Part 1 Flip-flops'),title:A('الـ Flip-flops: SR و JK و D و T، المعادلات المميزة ومخططات التوقيت','Flip-flops SR, JK, D and T: characteristic equations and timing diagrams'),lang:'text',
  idea:A('كل flip-flop له <b>جدول مميز</b> و<b>معادلة مميزة</b> تعطي Q(t+1). وعند كل <b>حافة ساعة</b> (positive أو negative) يتغير المخرج حسبها، وبين الحواف يثبت.','Each flip-flop has a <b>characteristic table</b> and a <b>characteristic equation</b> giving Q(t+1). At each <b>clock edge</b> (positive or negative) the output changes accordingly, and it holds between edges.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><th>FF</th><th>characteristic equation</th><th>behaviour</th></tr>
  <tr><td>SR</td><td>Q(t+1) = S + R'Q</td><td>00 hold · 01 reset · 10 set · 11 ?</td></tr>
@@ -4115,7 +4063,7 @@ edge   T   Q(t) → Q(t+1)
   ['In a D flip-flop there is no indeterminate input combination.',TF,0,A('مدخل واحد.','One input.'),'sl']],
  task:{kind:'output',prompt:A('JK flip-flop يبدأ Q = 0، والمداخل (J K) عند الحواف: 10، 00، 11، 01، 11. اكتب Q بعد كل حافة في سطر واحد بمسافات.','A JK flip-flop starts at Q = 0 with (J K) at the edges: 10, 00, 11, 01, 11. Write Q after each edge on one line, separated by spaces.'),answer:'1 1 0 0 1',sol:'1 1 0 0 1'}},
 
-{slide:A('الشابتر 2 · الجزء 1 التحليل','Chapter 2 · Part 1 Analysis'),title:A('تحليل الدوائر التتابعية: معادلات المداخل، معادلات الحالة، جدول ومخطط الحالات، Mealy و Moore','Analysing sequential circuits: input equations, state equations, state table and diagram, Mealy and Moore'),lang:'text',
+{slide:A('الفصل 2 · الجزء 1 التحليل','Chapter 2 · Part 1 Analysis'),title:A('تحليل الدوائر التتابعية: معادلات المداخل، معادلات الحالة، جدول ومخطط الحالات، Mealy و Moore','Analysing sequential circuits: input equations, state equations, state table and diagram, Mealy and Moore'),lang:'text',
  idea:A('من رسم الدائرة: (1) اكتب <b>معادلات مداخل</b> الـ flip-flops والمخرج، (2) عوّضها في المعادلة المميزة عشان تطلع <b>معادلات الحالة</b> A(t+1)، (3) ابنِ <b>جدول الحالات</b> (2^(m+n) صف)، (4) ارسم <b>مخطط الحالات</b>.','From the circuit drawing: (1) write the flip-flop <b>input equations</b> and the output, (2) substitute them into the characteristic equation to get the <b>state equations</b> A(t+1), (3) build the <b>state table</b> (2^(m+n) rows), (4) draw the <b>state diagram</b>.'),
  what:A(`<h4>مثال D (السلايدات، وتكرر في الميدات)</h4><p>DA = Ax + Bx، DB = A'x، y = (A + B)x' ← A(t+1) = Ax + Bx، B(t+1) = A'x.</p>
  <h4>مثال JK</h4><p>JA = B، KA = Bx'، JB = x'، KB = A ⊕ x ← A(t+1) = A'B + AB' + Ax، B(t+1) = B'x' + ABx + A'Bx'.</p>
@@ -4156,7 +4104,7 @@ AB x | A+ B+ | y
   ['A Moore output depends on the present state and the input.',TF,1,A('الحالة بس.','The state only.'),'sl']],
  task:{kind:'output',prompt:A('DA = Ax + Bx، DB = A\'x. اكتب الحالة التالية AB لما الحالة 01 و x = 1 في سطر، ولما الحالة 10 و x = 1 في السطر الثاني.','DA = Ax + Bx, DB = A\'x. Write the next state AB from state 01 with x = 1 on one line, and from state 10 with x = 1 on the next.'),answer:'11\n10',sol:'11\n10'}},
 
-{slide:A('الشابتر 2 · الجزء 2 التصميم','Chapter 2 · Part 2 Design'),title:A('تصميم الدوائر التتابعية: من مخطط الحالات إلى معادلات الـ flip-flops (كاشف تسلسل وعدّاد)','Designing sequential circuits: from the state diagram to the flip-flop equations (a sequence detector and a counter)'),lang:'text',
+{slide:A('الفصل 2 · الجزء 2 التصميم','Chapter 2 · Part 2 Design'),title:A('تصميم الدوائر التتابعية: من مخطط الحالات إلى معادلات الـ flip-flops (كاشف تسلسل وعدّاد)','Designing sequential circuits: from the state diagram to the flip-flop equations (a sequence detector and a counter)'),lang:'text',
  idea:A('التصميم عكس التحليل: المواصفات ← <b>مخطط الحالات</b> ← ترميز الحالات بالبتات ← <b>جدول الحالات</b> ← نختار نوع الـ flip-flop ← نبسّط معادلات المداخل والمخرج بالـ K-map ← نرسم. مع D: المدخل = الحالة التالية مباشرة.','Design is analysis in reverse: specification → <b>state diagram</b> → binary state codes → <b>state table</b> → choose the flip-flop type → simplify the input and output equations with K-maps → draw. With D flip-flops the input is simply the next state.'),
  what:A(`<h4>كاشف 3 واحدات متتالية أو أكثر (Moore)</h4><p>الحالات 00 → 01 → 10 → 11 (عدد الواحدات المتتالية لين 3)، و y = 1 في الحالة 11. بـ D: DA = Ax + Bx، DB = Ax + B'x، y = AB.</p>
  <h4>مثال 2 من السلايد</h4><p>x = 0 تثبت، x = 1 تمشي 00 → 01 → 11 → 10 → 00.</p>
@@ -4197,10 +4145,10 @@ DC = 1 at 000, 001, 011                   →  DC = A'`,
   ['A sequential design starts from the circuit diagram and ends with the state table.',TF,1,A('هذا التحليل.','That is analysis.'),'sl']],
  task:{kind:'output',prompt:A('عدّاد بحالتين A B: x = 1 يمشي 00 → 01 → 11 → 10 → 00، و x = 0 يثبت. بـ D flip-flops، اكتب DA ثم DB بالشكل Bx + Ax\'.','A two-bit circuit A B: with x = 1 it steps 00 → 01 → 11 → 10 → 00; with x = 0 it holds. With D flip-flops, write DA, then DB, in the form Bx + Ax\'.'),answer:"Ax' + Bx\nA'x + Bx'",sol:"Ax' + Bx\nA'x + Bx'"}},
 
-{slide:A('الشابتر 2 · الجزء 2 السجلات والعدادات','Chapter 2 · Part 2 Registers and counters'),title:A('السجلات (registers)، سجلات الإزاحة (shift)، والعدادات (ripple و synchronous)','Registers, shift registers and counters (ripple and synchronous)'),lang:'text',
+{slide:A('الفصل 2 · الجزء 2 السجلات والعدادات','Chapter 2 · Part 2 Registers and counters'),title:A('السجلات (registers)، سجلات الإزاحة (shift)، والعدادات (ripple و synchronous)','Registers, shift registers and counters (ripple and synchronous)'),lang:'text',
  idea:A('<b>Register</b> = مجموعة flip-flops تخزن كلمة. التحميل <b>parallel</b> (كل البتات مرة وحدة) أو <b>serial</b> (بت بت). <b>Shift register</b> ينقل كل بت لجاره مع كل نبضة. <b>Counter</b> register يمشي على تسلسل محدد (يزيد أو ينقص).','A <b>register</b> is a group of flip-flops storing a word. Loading is <b>parallel</b> (all bits at once) or <b>serial</b> (one bit at a time). A <b>shift register</b> moves each bit to its neighbour on every pulse. A <b>counter</b> is a register that steps through a fixed sequence (up or down).'),
  what:A(`<h4>Shift register</h4><p>flip-flops متتالية: مخرج كل وحدة يدخل اللي بعدها. Unidirectional (اتجاه واحد) أو bidirectional. Serial input يدخل الأيسر، و serial output من الأيمن.</p>
- <h4>العدادات</h4><ul><li><b>Ripple</b>: مخرج flip-flop هو ساعة اللي بعده (مثال: عداد 3 بت up بـ T أو JK).</li><li><b>Synchronous</b>: كل الـ flip-flops على نفس الساعة.</li></ul><p>العداد والـ register نحتاجهم في الشابتر 3 و 4 (PC و SC عدادات).</p>`,
+ <h4>العدادات</h4><ul><li><b>Ripple</b>: مخرج flip-flop هو ساعة اللي بعده (مثال: عداد 3 بت up بـ T أو JK).</li><li><b>Synchronous</b>: كل الـ flip-flops على نفس الساعة.</li></ul><p>العداد والـ register نحتاجهم في الفصل 3 و 4 (PC و SC عدادات).</p>`,
  `<h4>Shift registers</h4><p>Flip-flops in a chain: each output feeds the next input. Unidirectional or bidirectional. The serial input enters the leftmost flip-flop and the serial output leaves the rightmost.</p>
  <h4>Counters</h4><ul><li><b>Ripple</b>: a flip-flop output is the clock of the next (e.g. a 3-bit up counter with T or JK).</li><li><b>Synchronous</b>: all flip-flops share one clock.</li></ul><p>Counters and registers are used in chapters 3 and 4 (PC and SC are counters).</p>`),
  how:A(`<p class="trap">فاينل الفصل الثاني 2025/2026: "…… is a sequential circuit capable of incrementing and/or decrementing its contents" ← <b>Counter</b>. وفاينل الفصل الأول 2025/2026: A shift register stores data and <b>shifts it left or right</b>.</p><p class="trap">ميد صيف 2024: "Parallel is one type of a logic circuit" ← <b>False</b> (الأنواع combinational و sequential؛ parallel نوع تحميل).</p>`,
@@ -4213,7 +4161,7 @@ pulse 3:  1110      serial output = rightmost bit
 
 3-bit ripple up counter:  000 → 001 → 010 → … → 111 → 000`,
  fmt:[['parallel load','all bits at once'],['serial','one bit at a time'],['ripple counter','output clocks next FF'],['synchronous','common clock']],
- demoTip:A('الأداة تعرض عمليات الإزاحة على سجل (shl و shr و cil و cir). نتعمق فيها في الشابتر 3.','The tool shows shifts on a register (shl, shr, cil, cir). Chapter 3 goes deeper.'),
+ demoTip:A('الأداة تعرض عمليات الإزاحة على سجل (shl و shr و cil و cir). نتعمق فيها في الفصل 3.','The tool shows shifts on a register (shl, shr, cil, cir). Chapter 3 goes deeper.'),
  demo:S('micro',{a:'10011010',b:''}),
  errIntro:A('أخطاء مشهورة:','Classic mistakes:'),
  errs:[[A('parallel = نوع دائرة','parallel = a circuit type'),A('نوع تحميل','a kind of transfer')],[A('ripple = نفس الساعة','ripple = the same clock'),A('هذا synchronous','that is synchronous')]],
@@ -4250,7 +4198,7 @@ const TEST={mc:[
     11 0 | 00 | 1     11 1 | 10 | 0
 (e) 00 -1/0-> 01 -1/0-> 11 -1/0-> 10 -1/0-> 10; every state -0/…-> 00 (output 1 except from 00)`,solLang:'text'},
  {kind:'output',head:A('ميد الفصل الثاني 2024/2025 · سؤال 3','Second-semester 2024/2025 midterm · question 3'),marks:4,src:'ex',freq:1,prompt:A('صمّم عدّاد 0 → 1 → 3 → 5 → 0 بثلاث D flip-flops (A B C). اكتب DA ثم DB ثم DC سطر بسطر (بالشكل A\'B\'C).','Design a counter 0 → 1 → 3 → 5 → 0 with three D flip-flops (A B C). Write DA, DB and DC, one per line (in the form A\'B\'C).'),answer:"B\nA'B'C\nA'",sol:"B\nA'B'C\nA'"}]};
-return {num:'2',label:A('الشابتر 2','Chapter 2'),short:A('الدوائر التتابعية','Sequential circuits'),title:A('الدوائر التتابعية (Sequential Logic Circuits)','Sequential logic circuits'),sub:A('الـ latch والـ flip-flops، التحليل والتصميم، السجلات والعدادات','Latches and flip-flops, analysis and design, registers and counters'),
+return {num:'2',label:A('الفصل 2','Chapter 2'),short:A('الدوائر التتابعية','Sequential circuits'),title:A('الدوائر التتابعية (Sequential Logic Circuits)','Sequential logic circuits'),sub:A('الـ latch والـ flip-flops، التحليل والتصميم، السجلات والعدادات','Latches and flip-flops, analysis and design, registers and counters'),
  lessons:L,test:TEST,testNote:A('أسئلة من الميدات والفاينلات السابقة.','Questions from past midterms and finals.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>SR · JK</td><td>S + R'Q · JQ' + K'Q</td></tr><tr><td>D · T</td><td>D · T ⊕ Q</td></tr><tr><td>JK → T / D</td><td>J = K = T / K = J'</td></tr><tr><td>analysis</td><td>input eqs → state eqs → table → diagram</td></tr><tr><td>Mealy / Moore</td><td>output on arrows / in the circle</td></tr><tr><td>FFs for N states</td><td>smallest k with 2^k ≥ N</td></tr></tbody></table></div>`};
 })();
@@ -4258,7 +4206,7 @@ return {num:'2',label:A('الشابتر 2','Chapter 2'),short:A('الدوائر 
 /* ---------- Chapter 3: Register transfer language and microoperations (textbook ch. 4) ---------- */
 const C3=(()=>{
 const L=[
-{slide:A('الشابتر 3 · الجزء 1 RTL','Chapter 3 · Part 1 RTL'),title:A('لغة نقل السجلات (RTL): التسمية، النقل R2 ← R1، ودوال التحكم P:','Register transfer language: naming, the transfer R2 ← R1, and control functions P:'),lang:'text',
+{slide:A('الفصل 3 · الجزء 1 RTL','Chapter 3 · Part 1 RTL'),title:A('لغة نقل السجلات (RTL): التسمية، النقل R2 ← R1، ودوال التحكم P:','Register transfer language: naming, the transfer R2 ← R1, and control functions P:'),lang:'text',
  idea:A('<b>Microoperation</b> = عملية أولية على بيانات سجل خلال نبضة ساعة وحدة (load، clear، increment، shift، add…). و<b>RTL</b> رموز نكتب فيها هذي العمليات بدل الكلام: R2 ← R1 يعني انسخ R1 في R2 (و R1 ما يتغير).','A <b>microoperation</b> is an elementary operation on register data within one clock pulse (load, clear, increment, shift, add…). <b>RTL</b> is the notation for writing them instead of words: R2 ← R1 copies R1 into R2 (R1 is unchanged).'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><th>symbol</th><th>meaning</th><th>example</th></tr><tr><td>capital letters, numerals</td><td>register</td><td>MAR, R2</td></tr><tr><td>( )</td><td>part of a register</td><td>R2(0-7), R2(L)</td></tr><tr><td>←</td><td>transfer</td><td>R2 ← R1</td></tr><tr><td>:</td><td>ends a control function</td><td>P:</td></tr><tr><td>,</td><td>simultaneous microoperations</td><td>A ← B, B ← A</td></tr></tbody></table></div>
  <h4>دالة التحكم</h4><p>P: R2 ← R1 يعني if (P = 1) then R2 ← R1. والـ hardware: P متصلة بـ LOAD حق R2، والنقل يصير عند الحافة الجاية للساعة.</p>
@@ -4296,7 +4244,7 @@ yT2: R2 ← R1, R1 ← R2    swap on one clock (both are loaded together)`,
   ['In the hardware for P: R2 ← R1, P is connected to:',['the load input of R2','the clock of R1','the clear input of R2','the output of R1'],0,A('LOAD.','LOAD.'),'sl']],
  task:{kind:'output',prompt:A('اكتب بالـ RTL سطرين: if (x = 1) then R1 ← R2 else R1 ← R3. (استخدم x\' للنفي، بالشكل x: R1 ← R2)','Write in RTL, two lines: if (x = 1) then R1 ← R2 else R1 ← R3. (Use x\' for the complement, in the form x: R1 ← R2)'),answer:"x: R1 ← R2\nx': R1 ← R3",sol:"x: R1 ← R2\nx': R1 ← R3"}},
 
-{slide:A('الشابتر 3 · الجزء 1 الـ Bus والذاكرة','Chapter 3 · Part 1 Bus and memory'),title:A('الـ Bus المشترك بالـ multiplexers، ونقل الذاكرة (قراءة وكتابة)','The common bus with multiplexers, and memory transfers (read and write)'),lang:'text',
+{slide:A('الفصل 3 · الجزء 1 الـ Bus والذاكرة','Chapter 3 · Part 1 Bus and memory'),title:A('الـ Bus المشترك بالـ multiplexers، ونقل الذاكرة (قراءة وكتابة)','The common bus with multiplexers, and memory transfers (read and write)'),lang:'text',
  idea:A('ربط كل سجل بكل سجل يحتاج n(n − 1) مجموعة خطوط، فنستخدم <b>bus</b> مشترك. نبنيه بـ multiplexers: <b>عدد الـ MUX = عدد بتات السجل</b>، و<b>حجم كل MUX = عدد السجلات × 1</b>، وخطوط الاختيار تحدد المصدر. والوجهة تتحدد بإشارة LOAD (بـ decoder).','Connecting every register to every other needs n(n − 1) sets of lines, so we use a common <b>bus</b>, built with multiplexers: <b>number of MUXes = bits per register</b>, <b>size of each MUX = number of registers × 1</b>, and the select lines pick the source. The destination is chosen by its LOAD signal (through a decoder).'),
  what:A(`<p>مثال: 8 سجلات × 16 بت ← <b>16 MUX حجمها 8 × 1</b> بـ 3 خطوط اختيار. و 4 سجلات × 4 بت ← 4 MUX حجمها 4 × 1.</p>
  <p>BUS ← R1، R2 ← BUS = R2 ← R1 (الـ bus مذكور صراحة أو ضمني).</p>
@@ -4334,7 +4282,7 @@ R1 ← M[MAR]   (read)        M[MAR] ← R1   (write)`,
   ['The memory address is held in the Memory Address Register (MAR or AR).',TF,0,A('تعريف.','Definition.'),'sl']],
  task:{kind:'output',prompt:A('Bus لـ 4 سجلات كل واحد 8 بت. اكتب سطر بسطر: عدد الـ MUX، حجم كل MUX (بالشكل 4x1)، عدد خطوط الاختيار.','A bus for 4 registers of 8 bits each. Write, one per line: the number of MUXes, the size of each MUX (as 4x1), the number of select lines.'),answer:'8\n4x1\n2',sol:'8\n4x1\n2'}},
 
-{slide:A('الشابتر 3 · الجزء 2 الحسابية','Chapter 3 · Part 2 Arithmetic'),title:A('العمليات الحسابية (arithmetic microoperations) ودائرة الحساب بجدول S1 S0 Cin','Arithmetic microoperations and the arithmetic circuit with its S1 S0 Cin table'),lang:'text',
+{slide:A('الفصل 3 · الجزء 2 الحسابية','Chapter 3 · Part 2 Arithmetic'),title:A('العمليات الحسابية (arithmetic microoperations) ودائرة الحساب بجدول S1 S0 Cin','Arithmetic microoperations and the arithmetic circuit with its S1 S0 Cin table'),lang:'text',
  idea:A('العمليات: جمع، طرح (R1 + R2\' + 1)، increment، decrement، complement. <b>دائرة الحساب</b>: full adders، وكل Y يجي من MUX 4 × 1 يختار B أو B\' أو 0 أو 1 حسب S1 S0، والناتج <b>D = A + Y + Cin</b>، فنطلع 8 عمليات.','The operations: add, subtract (R1 + R2\' + 1), increment, decrement, complement. The <b>arithmetic circuit</b>: full adders, each Y coming from a 4 × 1 MUX that picks B, B\', 0 or 1 by S1 S0, giving <b>D = A + Y + Cin</b> and eight operations.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><th>S1 S0</th><th>Y</th><th>Cin = 0</th><th>Cin = 1</th></tr><tr><td>0 0</td><td>B</td><td>D = A + B (add)</td><td>A + B + 1 (add with carry)</td></tr><tr><td>0 1</td><td>B'</td><td>A + B' (subtract with borrow)</td><td>A + B' + 1 (subtract)</td></tr><tr><td>1 0</td><td>0</td><td>A (transfer)</td><td>A + 1 (increment)</td></tr><tr><td>1 1</td><td>1…1</td><td>A − 1 (decrement)</td><td>A (transfer)</td></tr></tbody></table></div>
  <p>R3 ← R1 + R2، R3 ← R1 + R2' + 1 (طرح)، R2 ← R2' (complement)، R2 ← R2' + 1 (negate)، R1 ← R1 + 1، R1 ← R1 − 1.</p>`,
@@ -4368,7 +4316,7 @@ S1S0 = 10, Cin = 0, A = 1111:
   ['A binary incrementer can be built from half adders.',TF,0,A('من السلايد.','From the slides.'),'sl']],
  task:{kind:'output',prompt:A('دائرة الحساب 4 بت: A = 0110، B = 0011. اكتب D لكل حالة سطر بسطر: (S1S0 = 00, Cin = 0)، (01, 1)، (10, 1)، (11, 0).','The 4-bit arithmetic circuit: A = 0110, B = 0011. Write D for each case, one per line: (S1S0 = 00, Cin = 0), (01, 1), (10, 1), (11, 0).'),answer:'1001\n0011\n0111\n0101',sol:'1001  (A + B)\n0011  (A − B)\n0111  (A + 1)\n0101  (A − 1)'}},
 
-{slide:A('الشابتر 3 · الجزء 2 المنطقية','Chapter 3 · Part 2 Logic'),title:A('العمليات المنطقية (logic microoperations) وتطبيقاتها: selective set و complement و clear، و mask و insert','Logic microoperations and their uses: selective set, complement and clear, mask and insert'),lang:'text',
+{slide:A('الفصل 3 · الجزء 2 المنطقية','Chapter 3 · Part 2 Logic'),title:A('العمليات المنطقية (logic microoperations) وتطبيقاتها: selective set و complement و clear، و mask و insert','Logic microoperations and their uses: selective set, complement and clear, mask and insert'),lang:'text',
  idea:A('عمليات بت ببت بين سجلين (16 دالة ممكنة لمتغيرين). نستخدم سجل B كـ"نمط" يعدّل بتات معينة في A: OR يشغّلها، XOR يقلبها، AND مع B\' يمسحها، و AND يحتفظ بها (mask).','Bit-wise operations between two registers (16 possible two-variable functions). Register B is a pattern that modifies chosen bits of A: OR sets them, XOR complements them, AND with B\' clears them, and AND keeps them (mask).'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><th>operation</th><th>RTL</th><th>A = 1100, B = 1010</th></tr>
  <tr><td>selective set</td><td>A ← A ∨ B</td><td>1110</td></tr><tr><td>selective complement</td><td>A ← A ⊕ B</td><td>0110</td></tr><tr><td>selective clear</td><td>A ← A ∧ B'</td><td>0100</td></tr><tr><td>mask (delete)</td><td>A ← A ∧ B</td><td>1000</td></tr><tr><td>clear (compare)</td><td>A ← A ⊕ B</td><td>0110</td></tr><tr><td>insert</td><td>A ← (A ∧ B) ∨ C</td><td>mask ثم OR</td></tr></tbody></table></div>
@@ -4405,7 +4353,7 @@ Selective complement: B = A_before ⊕ A_after = 1101 1101 ⊕ 1101 1110 = 0000 
   ['Logic microoperations act on individual bits.',TF,0,A('bit-wise.','Bit-wise.'),'sl']],
  task:{kind:'output',prompt:A('A = 1011 0110 و B = 0000 1111. اكتب A بعد كل عملية (كل وحدة على A الأصلي) سطر بسطر: selective set، selective complement، selective clear، mask.','A = 1011 0110 and B = 0000 1111. Write A after each operation (each on the original A), one per line: selective set, selective complement, selective clear, mask.'),answer:'10111111\n10111001\n10110000\n00000110',sol:'1011 1111\n1011 1001\n1011 0000\n0000 0110'}},
 
-{slide:A('الشابتر 3 · الجزء 2 الإزاحة','Chapter 3 · Part 2 Shifts'),title:A('عمليات الإزاحة: logical و circular و arithmetic، و overflow، ووحدة ALU-Shift','Shift microoperations: logical, circular and arithmetic, overflow, and the arithmetic logic shift unit'),lang:'text',
+{slide:A('الفصل 3 · الجزء 2 الإزاحة','Chapter 3 · Part 2 Shifts'),title:A('عمليات الإزاحة: logical و circular و arithmetic، و overflow، ووحدة ALU-Shift','Shift microoperations: logical, circular and arithmetic, overflow, and the arithmetic logic shift unit'),lang:'text',
  idea:A('الفرق بين الأنواع الثلاث هو <b>اللي يدخل</b> من الطرف: <b>logical</b> يدخل 0 (shl، shr)، <b>circular</b> يدخل البت اللي طلع من الطرف الثاني (cil، cir)، <b>arithmetic</b> يحافظ على الإشارة: ashr ينسخ بت الإشارة، و ashl = ضرب في 2 ويصير overflow لو أول بتين مختلفين قبل الإزاحة.','The three kinds differ in <b>what enters</b> at the end: <b>logical</b> shifts in 0 (shl, shr), <b>circular</b> shifts in the bit that left the other end (cil, cir), and <b>arithmetic</b> keeps the sign: ashr copies the sign bit, and ashl multiplies by 2 and overflows if the two leftmost bits differ before the shift.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><th>R = 100110</th><th>result</th></tr><tr><td>shr</td><td>010011</td></tr><tr><td>shl</td><td>001100</td></tr><tr><td>cir</td><td>010011</td></tr><tr><td>cil</td><td>001101</td></tr><tr><td>ashr</td><td>110011</td></tr><tr><td>ashl</td><td>001100 (overflow: الإشارة تغيرت)</td></tr></tbody></table></div>
  <p><b>ALSU</b> (Arithmetic Logic Shift Unit): مرحلة فيها دائرة حساب ودائرة منطق و shift، و MUX يختار الناتج.</p>`,
@@ -4447,7 +4395,7 @@ const TEST={mc:[
  {kind:'output',head:A('فاينل الفصل الأول 2025/2026 · سؤال 2D','First-semester 2025/2026 final · question 2D'),marks:2,src:'ex',freq:1,prompt:A('سطر 1: mask مع A = 1010 0100 و B = 1000 1000 ← A بعد؟\nسطر 2: selective complement من A = 1101 1101 إلى 1101 1110 ← B؟','Line 1: mask with A = 1010 0100 and B = 1000 1000 → A after?\nLine 2: selective complement from A = 1101 1101 to 1101 1110 → B?'),answer:'10000000\n00000011',sol:'1000 0000\n0000 0011'},
  {kind:'output',head:A('فاينل الفصل الثاني 2025/2026 · سؤال 3-II B','Second-semester 2025/2026 final · question 3-II B'),marks:2,src:'ex',freq:1,prompt:A('مرحلة حساب فيها MUX 4 × 1 سلكتره (S، Cin) ومداخله 0: B، 1: 0، 2: 1 (كلها واحدات)، 3: B\'. اكتب العملية لكل (S Cin) = 00، 01، 10، 11 سطر بسطر: add أو increment أو decrement أو subtract.','An arithmetic stage with a 4 × 1 MUX selected by (S, Cin) and inputs 0: B, 1: 0, 2: 1 (all ones), 3: B\'. Write the operation for (S Cin) = 00, 01, 10, 11, one per line: add, increment, decrement or subtract.'),answer:'add\nincrement\ndecrement\nsubtract',sol:'add          (A + B)\nincrement    (A + 0 + 1)\ndecrement    (A + 1111 + 0 = A − 1)\nsubtract     (A + B\' + 1)'},
  {kind:'self',head:A('فاينل الفصل الثاني 2025/2026 · سؤال 3-II C','Second-semester 2025/2026 final · question 3-II C'),marks:2,src:'ex',freq:1,prompt:A('الرسم: T يدخل LD حق R1، و x يمر على عاكس ثم AND مع T يعطي S لـ 2x1 MUX. مدخل 0 للـ MUX = مخرج المجمّع (R1 + R2)، ومدخل 1 = R2، ومخرج الـ MUX يدخل R1. اكتب جملتين RTL.','The drawing: T drives LD of R1; x through an inverter, ANDed with T, gives S of a 2x1 MUX. MUX input 0 = the adder output (R1 + R2), input 1 = R2, and the MUX output feeds R1. Write the two RTL statements.'),sol:"xT: R1 ← R1 + R2\nx'T: R1 ← R2",solLang:'text'}]};
-return {num:'3',label:A('الشابتر 3','Chapter 3'),short:A('RTL والعمليات الدقيقة','RTL & microoperations'),title:A('لغة نقل السجلات والعمليات الدقيقة (RTL and Microoperations)','Register transfer language and microoperations'),sub:A('النقل ودوال التحكم، الـ bus والذاكرة، العمليات الحسابية والمنطقية والإزاحة','Transfers and control functions, the bus and memory, arithmetic, logic and shift microoperations'),
+return {num:'3',label:A('الفصل 3','Chapter 3'),short:A('RTL والعمليات الدقيقة','RTL & microoperations'),title:A('لغة نقل السجلات والعمليات الدقيقة (RTL and Microoperations)','Register transfer language and microoperations'),sub:A('النقل ودوال التحكم، الـ bus والذاكرة، العمليات الحسابية والمنطقية والإزاحة','Transfers and control functions, the bus and memory, arithmetic, logic and shift microoperations'),
  lessons:L,test:TEST,testNote:A('أسئلة من الفاينلات السابقة.','Questions from past finals.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>RTL</td><td>P: R2 ← R1 · comma = simultaneous · + in P = OR</td></tr><tr><td>bus</td><td>MUX count = bits · size = registers × 1</td></tr><tr><td>arithmetic</td><td>D = A + Y + Cin · Y ∈ {B, B', 0, 1…1}</td></tr><tr><td>logic</td><td>set ∨ · complement ⊕ · clear ∧B' · mask ∧</td></tr><tr><td>shifts</td><td>shl shr (0) · cil cir (rotate) · ashr (sign) · ashl overflow</td></tr></tbody></table></div>`};
 })();
@@ -4455,7 +4403,7 @@ return {num:'3',label:A('الشابتر 3','Chapter 3'),short:A('RTL والعم�
 /* ---------- Chapter 4: Basic computer organization and design (Mano's Basic Computer) ---------- */
 const C4=(()=>{
 const L=[
-{slide:A('الشابتر 4 · الجزء 1 شفرة التعليمة','Chapter 4 · Part 1 Instruction codes'),title:A('الـ Basic Computer: الذاكرة 4096 × 16، شكل التعليمة (I | opcode | address)، و direct و indirect','The Basic Computer: 4096 × 16 memory, the instruction format (I | opcode | address), direct and indirect'),lang:'text',
+{slide:A('الفصل 4 · الجزء 1 شفرة التعليمة','Chapter 4 · Part 1 Instruction codes'),title:A('الـ Basic Computer: الذاكرة 4096 × 16، شكل التعليمة (I | opcode | address)، و direct و indirect','The Basic Computer: 4096 × 16 memory, the instruction format (I | opcode | address), direct and indirect'),lang:'text',
  idea:A('<b>التعليمة</b> 16 بت: البت 15 = <b>I</b> (0 direct، 1 indirect)، والبتات 12 إلى 14 = <b>opcode</b> (3 بت)، والبتات 0 إلى 11 = <b>العنوان</b> (12 بت، لأن الذاكرة 4096 = 2¹² كلمة). <b>Effective address</b> = مكان المعامل الفعلي.','An <b>instruction</b> is 16 bits: bit 15 = <b>I</b> (0 direct, 1 indirect), bits 12 to 14 = the <b>opcode</b> (3 bits), bits 0 to 11 = the <b>address</b> (12 bits, because memory is 4096 = 2¹² words). The <b>effective address</b> is where the operand really is.'),
  what:A(`<h4>شفرة العملية</h4><p>عشان 2ⁿ عملية نحتاج n بت على الأقل. الـ opcode يقول وش نسوي، والجزء الثاني (address) يقول وين المعامل.</p>
  <h4>Direct و indirect</h4><ul><li><b>Direct</b> (I = 0): العنوان في التعليمة هو عنوان المعامل.</li><li><b>Indirect</b> (I = 1): العنوان في التعليمة يشير لكلمة فيها عنوان المعامل (نحتاج قراءة ذاكرة زيادة).</li></ul>
@@ -4489,7 +4437,7 @@ A410 (hex) = 1 010 …  →  LDA 410 I (indirect): AR ← M[410] first`,
   ['The effective address is the address where the operand is physically located.',TF,0,A('تعريف.','Definition.'),'sl']],
  task:{kind:'output',prompt:A('فك التعليمة 9123 (hex). اكتب سطر بسطر: I، الـ opcode (3 بت)، العنوان (hex)، اسم التعليمة.','Decode the instruction 9123 (hex). Write, one per line: I, the opcode (3 bits), the address (hex), the instruction name.'),answer:'1\n001\n123\nADD',sol:'1\n001\n123\nADD   (ADD 123 I, indirect)'}},
 
-{slide:A('الشابتر 4 · الجزء 1 الـ Bus والتعليمات','Chapter 4 · Part 1 Bus and instructions'),title:A('الـ Bus المشترك (S2 S1 S0) ومجموعة التعليمات: memory-reference و register-reference و I/O','The common bus (S2 S1 S0) and the instruction set: memory-reference, register-reference and I/O'),lang:'text',
+{slide:A('الفصل 4 · الجزء 1 الـ Bus والتعليمات','Chapter 4 · Part 1 Bus and instructions'),title:A('الـ Bus المشترك (S2 S1 S0) ومجموعة التعليمات: memory-reference و register-reference و I/O','The common bus (S2 S1 S0) and the instruction set: memory-reference, register-reference and I/O'),lang:'text',
  idea:A('الـ Basic Computer فيه bus مشترك 16 بت تختاره ثلاث خطوط S2 S1 S0. والتعليمات ثلاث أنواع حسب الـ opcode والبت I: opcode من 000 إلى 110 = <b>memory-reference</b>، و 111 مع I = 0 = <b>register-reference</b> (7xxx)، و 111 مع I = 1 = <b>I/O</b> (Fxxx).','The Basic Computer has a 16-bit common bus selected by S2 S1 S0. Instructions come in three kinds by opcode and I: opcodes 000 to 110 = <b>memory-reference</b>, 111 with I = 0 = <b>register-reference</b> (7xxx), and 111 with I = 1 = <b>I/O</b> (Fxxx).'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><th>S2S1S0</th><th>source</th></tr><tr><td>000</td><td>none</td></tr><tr><td>001</td><td>AR</td></tr><tr><td>010</td><td>PC</td></tr><tr><td>011</td><td>DR</td></tr><tr><td>100</td><td>AC</td></tr><tr><td>101</td><td>IR</td></tr><tr><td>110</td><td>TR</td></tr><tr><td>111</td><td>Memory</td></tr></tbody></table></div>
  <div class="tblwrap" dir="ltr"><table><tbody><tr><th>symbol</th><th>I = 0</th><th>I = 1</th><th>description</th></tr><tr><td>AND</td><td>0xxx</td><td>8xxx</td><td>AND memory word to AC</td></tr><tr><td>ADD</td><td>1xxx</td><td>9xxx</td><td>add memory word to AC</td></tr><tr><td>LDA</td><td>2xxx</td><td>Axxx</td><td>load memory word to AC</td></tr><tr><td>STA</td><td>3xxx</td><td>Bxxx</td><td>store AC in memory</td></tr><tr><td>BUN</td><td>4xxx</td><td>Cxxx</td><td>branch unconditionally</td></tr><tr><td>BSA</td><td>5xxx</td><td>Dxxx</td><td>branch and save return address</td></tr><tr><td>ISZ</td><td>6xxx</td><td>Exxx</td><td>increment and skip if zero</td></tr></tbody></table></div>
@@ -4525,7 +4473,7 @@ F800  → I/O, B11 → INP
   ['The 12-bit registers AR and PC load 0s into the high-order 4 bits of the bus.',TF,0,A('من السلايد.','From the slides.'),'sl']],
  task:{kind:'output',prompt:A('اكتب اسم كل تعليمة (hex) سطر بسطر: 3456، 7800، 7008، C200، F400.','Write the name of each instruction (hex), one per line: 3456, 7800, 7008, C200, F400.'),answer:'STA\nCLA\nSNA\nBUN\nOUT',sol:'STA   (direct)\nCLA\nSNA\nBUN   (indirect)\nOUT'}},
 
-{slide:A('الشابتر 4 · الجزء 2 دورة التعليمة','Chapter 4 · Part 2 Instruction cycle'),title:A('التوقيت والتحكم ودورة التعليمة: fetch و decode و T3 (D7 و I)','Timing and control and the instruction cycle: fetch, decode and T3 (D7 and I)'),lang:'text',
+{slide:A('الفصل 4 · الجزء 2 دورة التعليمة','Chapter 4 · Part 2 Instruction cycle'),title:A('التوقيت والتحكم ودورة التعليمة: fetch و decode و T3 (D7 و I)','Timing and control and the instruction cycle: fetch, decode and T3 (D7 and I)'),lang:'text',
  idea:A('الـ <b>SC</b> (عداد 4 بت) مع decoder 4 × 16 يطلع T0، T1، T2… ودورة كل تعليمة: <b>fetch</b> (T0، T1)، <b>decode</b> (T2)، قراءة العنوان الفعلي لو indirect (T3)، ثم <b>التنفيذ</b>، وبعدين SC ← 0 ونبدأ تعليمة جديدة.','The <b>SC</b> (a 4-bit counter) with a 4 × 16 decoder produces T0, T1, T2… Each instruction cycle is <b>fetch</b> (T0, T1), <b>decode</b> (T2), reading the effective address if indirect (T3), then <b>execute</b>; then SC ← 0 and the next instruction begins.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>T0</td><td>AR ← PC   (S2S1S0 = 010)</td></tr><tr><td>T1</td><td>IR ← M[AR], PC ← PC + 1   (S2S1S0 = 111)</td></tr><tr><td>T2</td><td>D0…D7 ← decode IR(12-14), AR ← IR(0-11), I ← IR(15)</td></tr></tbody></table></div>
  <h4>T3: أربع طرق</h4><div class="tblwrap" dir="ltr"><table><tbody><tr><td>D7' I T3</td><td>AR ← M[AR]  (memory-reference, indirect)</td></tr><tr><td>D7' I' T3</td><td>nothing  (memory-reference, direct)</td></tr><tr><td>D7 I' T3</td><td>execute a register-reference instruction</td></tr><tr><td>D7 I T3</td><td>execute an I/O instruction</td></tr></tbody></table></div>
@@ -4562,7 +4510,7 @@ SC is cleared (SC ← 0) at the last step of every instruction.`,
   ['During T0, the bus selection inputs are S2S1S0 = 010.',TF,0,A('PC على الـ bus.','PC on the bus.'),'sl']],
  task:{kind:'output',prompt:A('PC = 100، والذاكرة 100: 2200، 200: 1234. اكتب قيمة AR بعد T0 ثم IR بعد T1 ثم PC بعد T1 ثم AR بعد T2 (hex) سطر بسطر.','PC = 100, memory 100: 2200, 200: 1234. Write AR after T0, IR after T1, PC after T1 and AR after T2 (hex), one per line.'),answer:'100\n2200\n101\n200',sol:'100\n2200\n101\n200'}},
 
-{slide:A('الشابتر 4 · الجزء 2 تنفيذ التعليمات','Chapter 4 · Part 2 Executing instructions'),title:A('تنفيذ تعليمات الذاكرة (AND و ADD و LDA و STA و BUN و BSA و ISZ) والسجلات (CLA … HLT)','Executing memory-reference (AND, ADD, LDA, STA, BUN, BSA, ISZ) and register-reference (CLA … HLT) instructions'),lang:'text',
+{slide:A('الفصل 4 · الجزء 2 تنفيذ التعليمات','Chapter 4 · Part 2 Executing instructions'),title:A('تنفيذ تعليمات الذاكرة (AND و ADD و LDA و STA و BUN و BSA و ISZ) والسجلات (CLA … HLT)','Executing memory-reference (AND, ADD, LDA, STA, BUN, BSA, ISZ) and register-reference (CLA … HLT) instructions'),lang:'text',
  idea:A('تعليمات الذاكرة تبدأ من T4 والعنوان الفعلي في AR. وتعليمات السجلات تتنفذ في T3 ببت وحدة من IR(0-11) (B11 إلى B0). وكل تعليمة تنتهي بـ SC ← 0.','Memory-reference instructions start at T4 with the effective address in AR. Register-reference instructions execute at T3, one bit of IR(0-11) each (B11 to B0). Every instruction ends with SC ← 0.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>AND</td><td>D0T4: DR ← M[AR] · D0T5: AC ← AC ∧ DR, SC ← 0</td></tr><tr><td>ADD</td><td>D1T4: DR ← M[AR] · D1T5: AC ← AC + DR, E ← Cout, SC ← 0</td></tr><tr><td>LDA</td><td>D2T4: DR ← M[AR] · D2T5: AC ← DR, SC ← 0</td></tr><tr><td>STA</td><td>D3T4: M[AR] ← AC, SC ← 0</td></tr><tr><td>BUN</td><td>D4T4: PC ← AR, SC ← 0</td></tr><tr><td>BSA</td><td>D5T4: M[AR] ← PC, AR ← AR + 1 · D5T5: PC ← AR, SC ← 0</td></tr><tr><td>ISZ</td><td>D6T4: DR ← M[AR] · D6T5: DR ← DR + 1 · D6T6: M[AR] ← DR, if DR = 0 then PC ← PC + 1</td></tr></tbody></table></div>
  <h4>Register-reference (r = D7 I' T3)</h4><p>B11 CLA (AC ← 0)، B10 CLE، B9 CMA (AC ← AC')، B8 CME، B7 CIR، B6 CIL، B5 INC، B4 SPA (skip لو AC موجب)، B3 SNA (skip لو سالب)، B2 SZA (skip لو صفر)، B1 SZE، B0 HLT.</p>
@@ -4599,7 +4547,7 @@ ISZ: a negative count in memory is incremented each pass; at 0 the next instruct
   ['LD(AR) = R\'T0 + R\'T2 + D7\'IT3.',TF,0,A('من السلايد.','From the slides.'),'sl']],
  task:{kind:'output',prompt:A('AC = 0005 و E = 0. نفّذ بالترتيب: CMA، INC، SPA (تخطي؟)، CLA. اكتب AC (hex) بعد كل وحدة سطر بسطر.','AC = 0005 and E = 0. Run in order: CMA, INC, SPA (skip?), CLA. Write AC (hex) after each, one per line.'),answer:'FFFA\nFFFB\nFFFB\n0000',sol:'FFFA\nFFFB\nFFFB   (AC is negative, so SPA does not skip)\n0000'}},
 
-{slide:A('الشابتر 4 · الجزء 2 برامج Assembly','Chapter 4 · Part 2 Assembly programs'),title:A('برامج Assembly بتعليمات الـ Basic Computer (single accumulator)','Assembly programs with the Basic Computer instructions (single accumulator)'),lang:'text',
+{slide:A('الفصل 4 · الجزء 2 برامج Assembly','Chapter 4 · Part 2 Assembly programs'),title:A('برامج Assembly بتعليمات الـ Basic Computer (single accumulator)','Assembly programs with the Basic Computer instructions (single accumulator)'),lang:'text',
  idea:A('في تنظيم <b>single accumulator</b> كل عملية تستخدم AC ضمنياً، والتعليمة فيها عنوان واحد بس (أو ولا عنوان مثل CMA و INC). الطرح = A + B\' + 1 (CMA ثم INC)، و OR = (A\' AND B\')\' لأن ما فيه OR.','In a <b>single-accumulator</b> organization every operation uses AC implicitly, and an instruction has one address field at most (none for CMA or INC). Subtraction = A + B\' + 1 (CMA, then INC), and OR = (A\' AND B\')\' because there is no OR.'),
  what:A(`<div class="tblwrap" dir="ltr"><table><tbody><tr><th>task</th><th>program</th></tr><tr><td>A AND B</td><td>LDA 100, AND 101</td></tr><tr><td>A − B</td><td>LDA 101, CMA, INC, ADD 100</td></tr><tr><td>X = (A + B)(C + D)</td><td>LDA A, ADD B, STA T, LDA C, ADD D, MUL T, STA X</td></tr><tr><td>A OR B</td><td>LDA 100, CMA, STA 200, LDA 101, CMA, AND 200, CMA</td></tr></tbody></table></div>
  <p>MUL مو من تعليمات الـ Basic Computer، بس السلايدات والاختبارات تستخدمه في التمارين.</p>`,
@@ -4651,7 +4599,7 @@ const TEST={mc:[
 2     2  3B2  020  7020  7EC3  7EC3   (register-reference)
 2     3  3B2  020  7020  7EC3  7EC4   (INC)`,solLang:'text'},
  {kind:'output',head:A('فاينل الفصل الأول 2025/2026 · سؤال 3-II A','First-semester 2025/2026 final · question 3-II A'),marks:3,src:'ex',freq:1,prompt:A('A و B و C و D عناوين ذاكرة. اكتب برنامج A = B − (C + D) سطر لكل تعليمة.','A, B, C and D are memory addresses. Write a program for A = B − (C + D), one instruction per line.'),answer:'LDA C\nADD D\nCMA\nINC\nADD B\nSTA A',sol:'LDA C\nADD D\nCMA\nINC\nADD B\nSTA A'}]};
-return {num:'4',label:A('الشابتر 4','Chapter 4'),short:A('الـ Basic Computer','The Basic Computer'),title:A('تنظيم وتصميم الكمبيوتر الأساسي (Basic Computer Organization and Design)','Basic computer organization and design'),sub:A('شفرة التعليمة والسجلات، الـ bus ومجموعة التعليمات، دورة التعليمة، التنفيذ، وبرامج Assembly','Instruction codes and registers, the bus and instruction set, the instruction cycle, execution and assembly programs'),
+return {num:'4',label:A('الفصل 4','Chapter 4'),short:A('الـ Basic Computer','The Basic Computer'),title:A('تنظيم وتصميم الكمبيوتر الأساسي (Basic Computer Organization and Design)','Basic computer organization and design'),sub:A('شفرة التعليمة والسجلات، الـ bus ومجموعة التعليمات، دورة التعليمة، التنفيذ، وبرامج Assembly','Instruction codes and registers, the bus and instruction set, the instruction cycle, execution and assembly programs'),
  lessons:L,test:TEST,testNote:A('أسئلة من الفاينلات السابقة.','Questions from past finals.'),
  ref:`<div class="tblwrap" dir="ltr"><table><tbody><tr><td>format</td><td>I (15) · opcode (14–12) · address (11–0)</td></tr><tr><td>registers</td><td>PC, AR 12 bits · DR, AC, IR, TR 16 · INPR, OUTR 8</td></tr><tr><td>bus</td><td>001 AR · 010 PC · 011 DR · 100 AC · 101 IR · 110 TR · 111 M</td></tr><tr><td>fetch/decode</td><td>T0 AR ← PC · T1 IR ← M[AR], PC + 1 · T2 decode</td></tr><tr><td>mem-ref hex</td><td>AND 0/8 · ADD 1/9 · LDA 2/A · STA 3/B · BUN 4/C · BSA 5/D · ISZ 6/E</td></tr><tr><td>reg-ref</td><td>7800 CLA … 7020 INC · 7010 SPA · 7008 SNA · 7004 SZA · 7001 HLT</td></tr></tbody></table></div>`};
 })();
@@ -4770,8 +4718,8 @@ const M24s=MAKE('mid',5,A('ميد · صيف 2024','Midterm · summer 2024'),A('�
 
 const PM=(no,seed,chs,nmc,ntf,tag,title)=>{const s=split(chs.flatMap(c=>take(c,nmc,ntf,seed,'m')));return MAKE('mid',no,tag,title,s.mc,s.tf,[])};
 const MIDSET=[M26,M25,M25s,M24a,M24s,
- PM(6,11,[C1,C2],8,2,A('ميد · تدريب 1','Midterm · practice 1'),A('نموذج تدريبي للميد (الشابتر 1 و 2)','Midterm practice model (chapters 1 and 2)')),
- PM(7,19,[C1,C2],8,2,A('ميد · تدريب 2','Midterm · practice 2'),A('نموذج تدريبي ثاني للميد (الشابتر 1 و 2)','Second midterm practice model (chapters 1 and 2)'))];
+ PM(6,11,[C1,C2],8,2,A('ميد · تدريب 1','Midterm · practice 1'),A('نموذج تدريبي للميد (الفصل 1 و 2)','Midterm practice model (chapters 1 and 2)')),
+ PM(7,19,[C1,C2],8,2,A('ميد · تدريب 2','Midterm · practice 2'),A('نموذج تدريبي ثاني للميد (الفصل 1 و 2)','Second midterm practice model (chapters 1 and 2)'))];
 
 /* ===================== FINALS ===================== */
 const F26=MAKE('fin',1,A('فاينل · 2026','Final · 2026'),A('الفاينل · الفصل الثاني 2025/2026','Final · second semester 2025/2026'),[
@@ -4818,9 +4766,9 @@ const FINSET=[F26,F25,PF(3,23),PF(4,29)];
 
 return [
  {id:'mid',label:A('الميدات','Midterms'),course:'Midterm · chapters 1–2',title:A('الميدات','Midterms'),
-  intro:A('اختبارات سابقة من الأحدث للأقدم، كل ورقة باسم الفصل والسنة. الميد يغطي الشابتر 1 و 2: الجبر البولياني و K-map، الدوائر التركيبية (decoder و MUX والجوامع)، والـ flip-flops وتحليل الدوائر التتابعية.','Past exams, newest first, labelled by semester and year. The midterm covers chapters 1 and 2: Boolean algebra and K-maps, combinational circuits (decoders, MUXes and adders), and flip-flops and sequential-circuit analysis.'),models:MIDSET},
+  intro:A('اختبارات سابقة من الأحدث للأقدم، كل ورقة باسم الفصل والسنة. الميد يغطي الفصل 1 و 2: الجبر البولياني و K-map، الدوائر التركيبية (decoder و MUX والجوامع)، والـ flip-flops وتحليل الدوائر التتابعية.','Past exams, newest first, labelled by semester and year. The midterm covers chapters 1 and 2: Boolean algebra and K-maps, combinational circuits (decoders, MUXes and adders), and flip-flops and sequential-circuit analysis.'),models:MIDSET},
  {id:'fin',label:A('الفاينل','Final'),course:'Final · whole course',title:A('الاختبار النهائي (المنهج كامل)','Final exam (whole course)'),
-  intro:A('فاينلات سابقة من الأحدث، ثم نماذج تدريبية. الفاينل يجمع الأربع شابترات: تصميم تركيبي، تحليل تتابعي، RTL والعمليات الدقيقة، والـ Basic Computer (دورة التعليمة وبرامج Assembly).','Past finals, newest first, then practice models. The final covers all four chapters: combinational design, sequential analysis, RTL and microoperations, and the Basic Computer (the instruction cycle and assembly programs).'),models:FINSET}
+  intro:A('فاينلات سابقة من الأحدث، ثم نماذج تدريبية. الفاينل يجمع الفصول الأربعة: تصميم تركيبي، تحليل تتابعي، RTL والعمليات الدقيقة، والـ Basic Computer (دورة التعليمة وبرامج Assembly).','Past finals, newest first, then practice models. The final covers all four chapters: combinational design, sequential analysis, RTL and microoperations, and the Basic Computer (the instruction cycle and assembly programs).'),models:FINSET}
 ];
 })();
 const MIDTERMS=EXAMSETS.flatMap(s=>s.models);

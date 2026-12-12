@@ -1565,7 +1565,7 @@ span.lx-flow{display:inline-flex;margin:.25rem .1rem}
 @media (prefers-reduced-motion:reduce){.opts .opt{transition:none}}
 @media print{.lx-map,.lx-bar button{display:none}}
 
-:root{--lx-c:#FB923C}
+:root{--lx-c:#FF8A4C}
 </style>
 </head>
 <body>
