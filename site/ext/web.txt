@@ -5280,7 +5280,7 @@ function initQ2(m,n,d){
 
 /* ---------- page assembly ---------- */
 const app=document.getElementById('app');
-const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`الفصل ${ch.num}`,sub:ch.short})),{id:'rev',label:'المراجعة',sub:'ليلة الفاينل'},{id:'fin',label:'نماذج الفاينل',sub:`${FINALS.length} نماذج`},{id:'mid',label:'نماذج الميد',sub:`${MIDTERMS.length} نماذج`},{id:'q2c6',label:QA('كويز 2 · الفصل 6','Quiz 2 · Ch. 6'),sub:'PHP'},{id:'q2c7',label:QA('كويز 2 · الفصل 7','Quiz 2 · Ch. 7'),sub:'JavaScript'}];
+const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`الفصل ${ch.num}`,sub:ch.short})),{id:'rev',label:'المراجعة',sub:'ليلة الفاينل'},{id:'fin',label:'نماذج الفاينل',sub:`${FINALS.length} نماذج`},{id:'mid',label:'نماذج الميد',sub:`${MIDTERMS.length} نماذج`}];
 app.innerHTML=`<nav class="tabs" aria-label="الفصول"><div class="tabin">${tabs.map(t=>`<button type="button" class="tab" data-view="${t.id}"><b>${t.label}</b><small>${t.sub}</small></button>`).join('')}</div></nav>
  ${CHAPTERS.map(chapterHTML).join('')}
  ${revHTML()}
@@ -5377,7 +5377,7 @@ document.getElementById('reset').onclick=()=>{const v=state.view;if(v==='rev'){s
   else{const c=v.slice(1);['quiz','code','seen','read'].forEach(g=>Object.keys(state[g]).filter(k=>k.split('-')[0]===c).forEach(k=>delete state[g][k]));delete state.test[c];Object.keys(state.ex).filter(k=>k.split('-')[0]===c).forEach(k=>delete state.ex[k]);}
   save();init();scrollTo(0,0)};
 init();
-show(/^#(c(?:[3-9]|11)|rev|fin|mid|q2c[67])$/.test(location.hash)?location.hash.slice(1):state.view);
+show(/^#(c(?:[3-9]|11)|rev|fin|mid)$/.test(location.hash)?location.hash.slice(1):(/^q2c/.test(state.view)?'c3':state.view));
 
 })();
 </script>
@@ -7941,7 +7941,7 @@ function initQ2(m,n,d){
 
 /* ---------- page assembly ---------- */
 const app=document.getElementById('app');
-const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`Chapter ${ch.num}`,sub:ch.short})),{id:'rev',label:'Final review',sub:'Night before the final'},{id:'fin',label:'Mock finals',sub:`${FINALS.length} models`},{id:'mid',label:'Mock midterms',sub:`${MIDTERMS.length} models`},{id:'q2c6',label:QA('كويز 2 · الفصل 6','Quiz 2 · Ch. 6'),sub:'PHP'},{id:'q2c7',label:QA('كويز 2 · الفصل 7','Quiz 2 · Ch. 7'),sub:'JavaScript'}];
+const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`Chapter ${ch.num}`,sub:ch.short})),{id:'rev',label:'Final review',sub:'Night before the final'},{id:'fin',label:'Mock finals',sub:`${FINALS.length} models`},{id:'mid',label:'Mock midterms',sub:`${MIDTERMS.length} models`}];
 app.innerHTML=`<nav class="tabs" aria-label="Chapters"><div class="tabin">${tabs.map(t=>`<button type="button" class="tab" data-view="${t.id}"><b>${t.label}</b><small>${t.sub}</small></button>`).join('')}</div></nav>
  ${CHAPTERS.map(chapterHTML).join('')}
  ${revHTML()}
@@ -8038,7 +8038,7 @@ document.getElementById('reset').onclick=()=>{const v=state.view;if(v==='rev'){s
   else{const c=v.slice(1);['quiz','code','seen','read'].forEach(g=>Object.keys(state[g]).filter(k=>k.split('-')[0]===c).forEach(k=>delete state[g][k]));delete state.test[c];Object.keys(state.ex).filter(k=>k.split('-')[0]===c).forEach(k=>delete state.ex[k]);}
   save();init();scrollTo(0,0)};
 init();
-show(/^#(c(?:[3-9]|11)|rev|fin|mid|q2c[67])$/.test(location.hash)?location.hash.slice(1):state.view);
+show(/^#(c(?:[3-9]|11)|rev|fin|mid)$/.test(location.hash)?location.hash.slice(1):(/^q2c/.test(state.view)?'c3':state.view));
 
 })();
 </script>
