@@ -1,419 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>window.__LX_COURSE="eng";</script><link rel="stylesheet" href="/vendor/katex/katex.min.css"><script src="/vendor/katex/katex.min.js"></script><style>/* «زبدة» math problems: one problem at a time, its solution step by step */
-.zm{--zm-eq:var(--accent-soft);font-size:15.5px;line-height:1.75}
-.zm .katex{font-size:1.08em;direction:ltr;unicode-bidi:isolate}
-.zm .katex-display{display:inline-block;max-width:100%;margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0;text-align:initial;vertical-align:middle}
-.zm .katex-display>.katex{white-space:nowrap}
-.zm .eq,.zm-law .f,.zm-ans .v,.zm-sum .it .f,.zm-sol li>div{text-align:center;direction:ltr;max-width:100%;overflow-x:auto}
-.zm-intro{margin:0 0 12px;color:var(--muted);font-size:14px}
-.zm-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.zm-tab{font:inherit;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
-.zm-tab[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
-.zm-tab.seen:not([aria-current="true"])::after{content:"✓";color:var(--ok);font-weight:700}
-.zm-tab.t2{border-style:dashed}
-.zm-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface)}
-.zm-card+.zm-card{margin-top:14px}
-.zm-sec{margin-top:16px}
-.zm-sec:first-child{margin-top:0}
-.zm-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15px;font-weight:700;color:var(--ink)}
-.zm-h .n{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:12.5px}
-.zm-src{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--amber-soft);color:var(--amber);margin-bottom:8px}
-.zm-src.gen{background:var(--accent-soft);color:var(--accent)}
-.zm-q{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--bg);border-radius:10px;padding:12px 14px;font-size:15.5px}
-.zm-q p{margin:0}.zm-q p+p{margin-top:6px}
-.zm-gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.zm-gr>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.zm-gr b{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
-.zm-gr ul{margin:0;padding-inline-start:18px}
-.zm-terms{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
-.zm-terms li{font-size:14px}.zm-terms .tt{font-weight:700;direction:ltr;unicode-bidi:isolate}
-.zm-law{border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px;background:var(--accent-soft)}
-.zm-law .f{text-align:center;font-size:1.05em}
-.zm-law dl{margin:8px 0 0;display:grid;gap:4px}
-.zm-law dt{font-weight:700;font-size:13px;color:var(--accent)}.zm-law dd{margin:0 0 4px;font-size:14.5px}
-.zm-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.zm-prog{font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px}
-.zm-dots{display:flex;gap:4px;flex:1;min-width:80px}
-.zm-dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
-.zm-dots i.on{background:var(--accent)}
-.zm-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.zm-step{border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
-.zm-step.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.zm-step .sh{display:flex;gap:8px;align-items:baseline;font-weight:700;font-size:14.5px}
-.zm-step .sh span{font-size:12px;color:var(--accent);white-space:nowrap}
-.zm-step .eq{background:var(--zm-eq);border-radius:8px;padding:6px 10px;margin:8px 0;direction:ltr;text-align:center}
-.zm-step .ex{margin:0}
-.zm-step .wy,.zm-step .nx{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
-.zm-step .wy b,.zm-step .nx b{color:var(--ink)}
-.zm-step{animation:zmIn .25s ease}
-@keyframes zmIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.zm-step{animation:none}}
-.zm-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.zm .btn[disabled]{opacity:.45;cursor:default}
-.zm-ans{margin-top:12px;border:2px solid var(--ok);background:var(--ok-soft);border-radius:12px;padding:12px 14px}
-.zm-ans .l{font-size:12.5px;font-weight:700;color:var(--ok)}
-.zm-ans .v{color:var(--ink);font-size:1.12em;direction:ltr;text-align:center;margin:4px 0}
-.zm-ans .ck{margin:6px 0 0;font-size:13.5px}
-.zm-zb{border-radius:12px;padding:12px 14px;background:var(--amber-soft)}
-.zm-zb ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
-.zm-zb li b{color:var(--amber)}
-.zm-pr .pq{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--bg);border-radius:10px;padding:10px 12px}
-.zm-in{display:grid;gap:8px;margin-top:10px}
-.zm-in label{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:10px;align-items:center;font-size:14px}
-.zm-in label .k{direction:ltr;text-align:left}
-.zm-in input,.zm-in select{font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);direction:ltr;min-width:0}
-.zm-in input.bad,.zm-in select.bad{border-color:var(--bad);background:var(--bad-soft)}
-.zm-in input.ok,.zm-in select.ok{border-color:var(--ok);background:var(--ok-soft)}
-.zm-msg{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:14.5px}
-.zm-msg.bad{background:var(--bad-soft);color:var(--ink);border:1px solid var(--bad)}
-.zm-msg.ok{background:var(--ok-soft);border:1px solid var(--ok)}
-.zm-msg b{display:block;margin-bottom:2px}
-.zm-sol{margin-top:10px}
-.zm-sol ol{margin:0;padding-inline-start:20px;display:grid;gap:6px}
-.zm-test .tq{direction:ltr;text-align:left;unicode-bidi:isolate;font-weight:600;margin:6px 0 10px}
-.zm-opts{display:grid;gap:8px}
-.zm-opt{font:inherit;text-align:left;direction:ltr;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.zm-opt:hover:not([disabled]){border-color:var(--accent)}
-.zm-opt.ok{border-color:var(--ok);background:var(--ok-soft)}
-.zm-opt.bad{border-color:var(--bad);background:var(--bad-soft)}
-.zm-opt[disabled]{cursor:default}
-.zm-score{font-size:1.1em;font-weight:700}
-.zm-sum{display:grid;gap:10px}
-.zm-sum .it{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.zm-sum .it h4{margin:0 0 4px;font-size:14.5px}
-.zm-sum .it .f{text-align:center;background:var(--accent-soft);border-radius:8px;padding:4px 8px;margin:6px 0}
-.zm-sum .it dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px}
-.zm-sum .it dt{font-weight:700;color:var(--muted)}.zm-sum .it dd{margin:0}
-.zm-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:14px}
-@media (max-width:620px){.zm{font-size:15px}.zm-card{padding:12px}.zm-gr{grid-template-columns:1fr}.zm-in label{grid-template-columns:1fr;gap:4px}.zm-sum .it dl{grid-template-columns:1fr}.zm-nav .btn{flex:1 1 auto}}
-/* grid children may shrink, so a wide equation scrolls inside its box instead of widening the page */
-.zm-steps,.zm-sum,.zm-opts,.zm-sol ol,.zm-terms,.zm-zb ul{grid-template-columns:minmax(0,1fr)}
-.zm-step,.zm-sum .it,.zm-opt,.zm-sol li,.zm-card,.zm-sec,.zm-law,.zm-ans,.zm-q,.zm-pr .pq{min-width:0;max-width:100%}
-.zm-opt{overflow-x:auto}
-
-.zm-ptl{margin:0;padding:0 22px 0 0;display:grid;gap:10px}.zm-ptl li{line-height:1.9}.zm-ptl li.hot{background:color-mix(in srgb,var(--accent,#2563eb) 8%,transparent);border-radius:10px;padding:6px 10px}.zm-hot{display:inline-block;font-size:12px;font-weight:700;color:var(--accent,#2563eb);border:1px solid currentColor;border-radius:999px;padding:0 8px;margin-inline-end:6px}
-</style><script>window.ZM_POINTS = true;
-window.ZMSRC = { px: 'من الاختبارات السابقة', nt: 'سؤال تدريبي', ex: 'مثال من الكتاب', bk: 'تمرين من الكتاب', pr: 'نموذج تدريبي' };
-
-(function(){var R=String.raw;var ZMD=window.ZMD=window.ZMD||{};
-ZMD["1-1"]={P:[],pts:[{"t": "القطعة عن Marcos اللي يعيش في Valencia بإسبانيا، ومهرجان Falles كل سنة في شهر March لعدة أيام", "hot": false}, {"t": "الأحياء تبني منحوتات ضخمة من wood و paper طول السنة وتعرضها بالشارع", "hot": false}, {"t": "المنحوتات تنحرق في آخر ليلة بس (bonfire)، والألعاب النارية (fireworks) كل ليلة", "hot": false}, {"t": "المنظمين محترفين + متطوعين محليين (volunteers)، مو متطوعين بس", "hot": false}, {"t": "أسئلة القطعة نوعين: مفتوحة (Why و Where و What) جوابها جملة من القطعة، و True/False", "hot": false}, {"t": "انتبه للكلمات المطلقة مثل all و only و never و every، غالبًا تخلي العبارة False", "hot": true}]};
-ZMD["1-2"]={P:[],pts:[{"t": "on مع الأيام والتواريخ: ”on Monday” و ”on July 4th” و ”on National Day”", "hot": false}, {"t": "in مع الشهور والسنين وأجزاء اليوم: ”in March” و ”in 2025” و ”in the morning”", "hot": false}, {"t": "at مع الساعة والأوقات المحددة: ”at 7:30 PM” و ”at night” و ”at midnight”", "hot": false}, {"t": "الفخ: ”in the morning” بس ”at night” (مو ”in the night”)", "hot": true}, {"t": "اليوم يبقى on حتى مع وقت: ”on Friday morning”، والشهر لحاله in: ”in July”", "hot": false}, {"t": "للمكان: at لمكان محدد (نقطة) مثل ”at the stadium”، و in لمكان مغلق أو مدينة أو دولة", "hot": false}]};
-ZMD["1-3"]={P:[],pts:[{"t": "المضارع البسيط للعادات والأشياء اللي تتكرر (every year)", "hot": false}, {"t": "مع he و she و it نضيف s أو es: ”celebrates” و ”watches” و ”goes” و ”studies” و ”has”", "hot": false}, {"t": "السؤال: Do (I و you و we و they) أو Does (he و she و it) + الفعل بدون s", "hot": false}, {"t": "النفي: don’t أو doesn’t + الفعل بدون s، فـ ”She doesn’t miss” مو ”misses”", "hot": false}, {"t": "أفعال الحالة ما تجي مستمرة: ”This soup tastes good” و ”That makes sense”", "hot": false}, {"t": "لما أداة السؤال هي الفاعل ما نستخدم does: ”Who speaks English?”", "hot": false}]};
-ZMD["1-4"]={P:[],pts:[{"t": "وصف مناسبة: مضارع بسيط (تتكرر كل سنة) + ترتيب زمني + تفاصيل وصفية", "hot": false}, {"t": "كلمات الترتيب: First ثم Next ثم Then ثم After that ثم Finally", "hot": false}, {"t": "حط فاصلة بعد كلمة الترتيب في أول الجملة: ”Then, the parade starts”", "hot": false}, {"t": "استخدم حاستين على الأقل: الشكل (bright flags) والصوت (loud cheering) والطعم والريحة", "hot": false}, {"t": "الشهور والأيام بحرف كبير: ”in October” و ”on Saturday”", "hot": false}]};
-ZMD["2-1"]={P:[],pts:[{"t": "Shona وجارتها Irene يخططون street party للجيران، وطلبوا مساعدة صديقتهم Tina لأنها creative", "hot": false}, {"t": "الفكرة الأساسية: التعاون يسهّل التخطيط ويخليه أكثر إبداع، وكل الأفكار مرحب فيها", "hot": false}, {"t": "أفكار Shona: فكرة الحفلة نفسها، و quiz night بجوائز، و photo exhibition، و bunting", "hot": false}, {"t": "أفكار Irene: video game competition للأطفال، و picnic، وطاولات بنص الشارع", "hot": false}, {"t": "Potluck: كل واحد يجيب أكل، بدل الـ caterers", "hot": false}, {"t": "Decline: يرفض بأدب (عكس accept)", "hot": false}]};
-ZMD["2-2"]={P:[],pts:[{"t": "بعد ”Why don’t we” و ”We could” و ”My suggestion is to” يجي الفعل بدون إضافات", "hot": false}, {"t": "بعد ”How about” و ”What about” يجي الفعل + ing", "hot": false}, {"t": "”How about having a picnic?” مو ”How about have”", "hot": false}, {"t": "”Why don’t we go?” مو ”Why don’t we going”", "hot": false}, {"t": "”We could hire a bus” مو ”We could to hire”", "hot": false}]};
-ZMD["2-3"]={P:[],pts:[{"t": "المضارع المستمر للخطط المتفق عليها: am أو is أو are + فعل ing + وقت مستقبلي", "hot": false}, {"t": "مثال: ”I’m meeting my friends tomorrow” و ”I’m not working on Sunday”", "hot": false}, {"t": "This Friday: أقرب جمعة جاية، و next Friday: جمعة الأسبوع اللي بعده", "hot": false}, {"t": "إملاء ing: ”making” (تسقط e) و ”running” (يتضاعف الحرف) و ”beginning” و ”dying” و ”playing”", "hot": false}, {"t": "العادة مضارع بسيط، والحين مستمر: ”She usually walks. Today she is going by bike”", "hot": false}, {"t": "لا تنسى am أو is أو are: ”I’m meeting him” مو ”I meeting him”", "hot": true}]};
-ZMD["2-4"]={P:[],pts:[{"t": "إيميل الدعوة: تحية (”Hi Sara,”) ثم افتتاحية ودية", "hot": false}, {"t": "ثم الخطة بالمضارع المستمر (وش ومتى ووين): ”I’m attending a food festival on Saturday”", "hot": false}, {"t": "ثم الدعوة بأدب: ”Would you like to come with me?” مو ”You must come!”", "hot": false}, {"t": "ثم التفاصيل (الوقت والمكان والأنشطة)، ثم الختام ”Hope to see you there!” واسمك", "hot": false}, {"t": "الاسم والأيام بحرف كبير: ”Hi Sara,” و ”on Saturday”", "hot": false}]};
-ZMD["3-1"]={P:[],pts:[{"t": "Ahmed يحب التصوير ويفكر يشتري كاميرا رقمية", "hot": false}, {"t": "الكاميرا الغالية بـ SAR 2,000 (جواله كان نص سعرها)، وفيها zoom أبعد وصور أوضح بالإضاءة الضعيفة", "hot": false}, {"t": "لقاها أونلاين أرخص بـ 10%، وهذا اسمه showrooming (تشوفها بالمحل وتشتريها أونلاين بأقل)", "hot": false}, {"t": "الكاميرا الأقدم أرخص بميزات أقل، وبطاريتها تقريبًا يومين", "hot": false}, {"t": "النهاية: ما اشترى كاميرا، رقّى جواله", "hot": false}]};
-ZMD["3-2"]={P:[],pts:[{"t": "المقارنة بين شيئين: صفة + er أو more ثم than", "hot": false}, {"t": "مقطع واحد + er: ”smaller” و ”faster”، وحرف ساكن متحرك ساكن يتضاعف: ”bigger” و ”thinner” و ”hotter”", "hot": false}, {"t": "اللي ينتهي بـ y يصير ier: ”heavier” و ”easier”", "hot": false}, {"t": "الصفات الطويلة تاخذ more: ”more expensive” و ”more comfortable”", "hot": false}, {"t": "الشاذ: good إلى better، و bad إلى worse، و far إلى farther، و little إلى less، و few إلى fewer", "hot": false}, {"t": "أخطاء: ”more cheaper” و ”gooder” و ”thiner” و ”expensiver” كلها غلط", "hot": false}]};
-ZMD["3-3"]={P:[],pts:[{"t": "little للكمية القليلة مع غير المعدود (time و money و water)، و few للعدد القليل مع المعدود (people و books)", "hot": false}, {"t": "less مع غير المعدود، و fewer مع المعدود الجمع: ”less time” و ”fewer gadgets”", "hot": false}, {"t": "”fewer people” مو ”less people”، و ”less time” مو ”fewer time”", "hot": false}, {"t": "much مع غير المعدود و many مع المعدود: ”We don’t have much time”", "hot": false}, {"t": "”a few” مع المعدود و ”a little” مع غير المعدود: ”Only a few people came”", "hot": false}, {"t": "السؤال الأساسي: الاسم اللي بعدها يتعد ولا لا؟", "hot": false}]};
-ZMD["3-4"]={P:[],pts:[{"t": "فقرة المقارنة: مقدمة (المنتجين والغرض)، ثم 2 أو 3 ميزات (السعر والحجم والسرعة)، ثم خاتمة برأيك", "hot": false}, {"t": "النمط: A + مقارنة + than + B، مثلًا ”The EcoClean vacuum is lighter than the PowerMax”", "hot": false}, {"t": "than مو then: ”cheaper than”", "hot": false}, {"t": "However تبدأ جملة وبعدها فاصلة وتجيب تضاد: ”However, B is quieter”", "hot": false}, {"t": "أدوات الربط: however و but و on the other hand", "hot": false}, {"t": "مثال الوحدة: EcoFan أرخص (120)، و CoolBreeze أهدى (200) وهو الاختيار", "hot": false}]};
-ZMD["4-1"]={P:[],pts:[{"t": "المرسل Martin Wheeler (مدير مدرسة Greenfield International School)، والمستلم Sally Silkins (مديرة التسويق في Design Life)", "hot": false}, {"t": "يطلب عرض سعر (quotation) لتأثيث 5 غرف دراسة لطلاب الـ senior", "hot": false}, {"t": "الشروط: durable، وتصميم مشرق وحديث ومريح، و storage كثير", "hot": false}, {"t": "الميزانية £1900 لكل غرفة شاملة التوصيل، مو للغرف كلها", "hot": false}, {"t": "الـ wardrobe و shower موجودين أصلًا، ما طلبهم", "hot": false}, {"t": "الأثاث الموفّر للمساحة اقتراح مرحب فيه، مو شرط", "hot": false}]};
-ZMD["4-2"]={P:[],pts:[{"t": "التفضيل لثلاثة أو أكثر: the + est للقصيرة: ”the cleanest” و ”the highest”", "hot": false}, {"t": "اللي تنتهي بـ e تاخذ st: ”the largest”، والمضاعفة: ”the biggest” و ”the thinnest”", "hot": false}, {"t": "y تصير iest: ”the easiest” و ”the coziest”", "hot": false}, {"t": "الطويلة تاخذ the most: ”the most expensive” و ”the most comfortable”", "hot": false}, {"t": "الشاذ: ”the best” و ”the worst” و ”the farthest”", "hot": false}, {"t": "لا تنسى the، ولا تجمع most مع est: ”the most cheapest” غلط", "hot": true}]};
-ZMD["4-3"]={P:[],pts:[{"t": "إيميل العرض الرسمي: التحية ”Dear Mr. Wheeler,” مو ”Hi Martin!”", "hot": false}, {"t": "المقدمة: شكر + الغرض، مثل ”Thank you for your email requesting a proposal”", "hot": false}, {"t": "الـ body: اقترح القطع، ووضح كيف كل وحدة تحقق شرط (durable و modern و storage)", "hot": false}, {"t": "السعر يجي في الـ body، وأكد إنه ضمن الميزانية، واذكر المرفقات", "hot": false}, {"t": "الخاتمة: ادعه للأسئلة أو التعديلات، ثم ”Regards,” والاسم والمنصب والشركة", "hot": false}, {"t": "جاوب كل شرط طلبه العميل", "hot": false}]};
-ZMD["4-4"]={P:[],pts:[{"t": "الإعلان: عنوان قصير وجذاب، ثم وصف بجملة أو جملتين، ثم 3 أو 4 ميزات كنقاط", "hot": false}, {"t": "ثم call to action: ”Order now and get 20% off!”، ثم راجع الأخطاء", "hot": false}, {"t": "استخدم صفات قوية وتفضيل وأفعال أمر", "hot": false}, {"t": "سؤال quantitative: أرقام وكميات (”How many?” و ”How much?” و ”Rate 1–5”)", "hot": false}, {"t": "سؤال qualitative: آراء وأسباب (”Why?” و ”How do you feel?”)", "hot": false}]};
-ZMD["5-1"]={P:[],pts:[{"t": "Zaha Hadid: ولدت 1950 في Baghdad، ودرست Mathematics في الجامعة الأمريكية ببيروت", "hot": false}, {"t": "درست العمارة في الـ AA بلندن (1972 لين 1977)، وفتحت مكتبها 1980", "hot": false}, {"t": "في الثمانينات فازت كثير بس بنت مباني قليلة (البداية كانت صعبة)", "hot": false}, {"t": "أول commission مهم: محطة إطفاء Vitra بألمانيا 1994، ومشروع Cardiff انلغى ففكرت تستسلم", "hot": false}, {"t": "الـ big break: Rosenthal Center في Cincinnati سنة 1998", "hot": false}, {"t": "جائزة Pritzker سنة 2004، و Stirling سنة 2010 و 2011", "hot": false}]};
-ZMD["5-2"]={P:[],pts:[{"t": "الـ quantifiers تتكلم عن الكمية بدون رقم محدد", "hot": false}, {"t": "من 0% لـ 100%: no one أو none، ثم a few، ثم some، ثم many، ثم most، ثم nearly all، ثم all أو everyone", "hot": false}, {"t": "most = أكثر من النص، و many ممكن تكون أقل من النص", "hot": false}, {"t": "nearly all = تقريبًا 90 لين 99%، و ”3 من 30” = a few", "hot": false}, {"t": "everyone مفرد: ”Everyone likes it” مو ”like”", "hot": false}, {"t": "”None of the students came” أو ”No one came”، مو ”No one students”", "hot": false}]};
-ZMD["5-3"]={P:[],pts:[{"t": "الماضي البسيط لحدث خلص في وقت محدد", "hot": false}, {"t": "المنتظم + ed: ”worked” و ”moved” و ”studied” (y تصير ied) و ”stopped” (يتضاعف)", "hot": false}, {"t": "الشاذ ينحفظ: go إلى went، و have إلى had، و see إلى saw، و make إلى made", "hot": false}, {"t": "النفي ”didn’t” + الفعل بدون تصريف: ”I didn’t go” مو ”didn’t went”", "hot": false}, {"t": "السؤال: ”Did” + الفاعل + الفعل بدون تصريف", "hot": false}, {"t": "نطق ed: /ɪd/ بعد t و d (”wanted”)، و /t/ (”watched”)، و /d/ (”planned”)", "hot": false}, {"t": "علامات الوقت: yesterday و last week و ago و in 2010", "hot": false}]};
-ZMD["5-4"]={P:[],pts:[{"t": "السرد الزمني: الأحداث بترتيب حدوثها، بالماضي البسيط، من الأقدم للأحدث", "hot": false}, {"t": "كلمات التتابع: after that و later و the following year و before long", "hot": false}, {"t": "اربط الأحداث بـ when و before و after", "hot": false}, {"t": "لو جملة الوقت جت أول، حط فاصلة: ”When I was 10, I broke my arm”", "hot": false}, {"t": "لا تخلط الأزمنة، خلّ الفقرة كلها ماضي بسيط", "hot": true}, {"t": "السيرة فيها turning point: حدث غيّر حياة الشخص", "hot": false}]};
-ZMD["6-1"]={P:[],pts:[{"t": "1945: نهاية الحرب العالمية الثانية، وطوكيو متضررة والناس اشتغلوا مع بعض عشان يعيدون البناء", "hot": false}, {"t": "Sony بدت شركة راديو صغيرة، مو شركة سيارات", "hot": false}, {"t": "1964: طوكيو استضافت الأولمبياد أول مرة، وافتتح القطار السريع Shinkansen", "hot": false}, {"t": "القطار قلل الرحلة بين Tokyo و Osaka من تقريبًا 7 ساعات إلى 4", "hot": false}, {"t": "آخر الستينات: سيارة وتلفزيون، و 1968 عائلة ممكن تسافر Hawaii", "hot": false}, {"t": "النمو استمر في السبعينات والثمانينات، واليوم طوكيو mega-city", "hot": false}]};
-ZMD["6-2"]={P:[],pts:[{"t": "النفي بالماضي لكل الأفعال (إلا be): ”didn’t” + الفعل بدون تصريف", "hot": false}, {"t": "”They didn’t go” مو ”didn’t went”، و ”didn’t have” مو ”didn’t had”", "hot": false}, {"t": "مع be ما نستخدم didn’t: ”She wasn’t at home” مو ”She didn’t at home”", "hot": false}, {"t": "was مع I و he و she و it، و were مع you و we و they", "hot": false}, {"t": "”They weren’t happy” مو ”They wasn’t”", "hot": false}]};
-ZMD["6-3"]={P:[],pts:[{"t": "سؤال yes/no: ”Did” + الفاعل + الفعل بدون تصريف، مثل ”Did you watch the movie?”", "hot": false}, {"t": "مع be اقلب الترتيب: ”Was she late?” مو ”Did she late?”", "hot": false}, {"t": "سؤال Wh: ”Where did you grow up?” مو ”Where you went?”", "hot": false}, {"t": "بعد did الفعل بدون تصريف: ”Did you see?” مو ”Did you saw?”", "hot": false}, {"t": "لما السؤال عن الفاعل نفسه ما فيه did: ”Who spoke English?”", "hot": false}]};
-ZMD["6-4"]={P:[],pts:[{"t": "المقال الإخباري 4 أجزاء: headline، و lead، و body، و conclusion", "hot": false}, {"t": "Headline: قصير بالمضارع وبدون a و the، وبحروف كبيرة: ”Local Student Wins Chess Tournament”", "hot": false}, {"t": "Lead: جملة أو جملتين تجاوب who و what و where و when، بصيغة الغائب وحقائق بس", "hot": false}, {"t": "Body: تفاصيل بالترتيب + اقتباس + خلفية، بالماضي البسيط وبنبرة محايدة", "hot": false}, {"t": "Conclusion: ليش يهم أو وش الخطوة الجاية، بدون معلومة جديدة", "hot": false}, {"t": "ما فيه رأي ولا صيغة المتكلم: ”I think she is amazing” غلط في المقال", "hot": false}]};
-
-(function(){var T={};
-T["1-1"]=[{"src": "nt", "q": "When does Valencia celebrate the Falles festival?", "o": ["Every year in March", "Every year in October", "Every two years in March", "On National Day"], "a": 0, "s": [["", "“Every year in March, his city celebrates a famous festival called Falles.”"]]}, {"src": "nt", "q": "What happens on the final night of the festival?", "o": ["All the large sculptures are burned in a bonfire", "A parade opens the festival", "The sculptures are sold to visitors", "The neighbourhoods start building new sculptures"], "a": 0, "s": [["", "The bonfire marks the end of the festival and is the highlight of the week."]]}, {"src": "nt", "q": "A “volunteer” is a person who:", "o": ["offers to work or help without pay", "plans and arranges an event", "shapes wood or stone into art", "watches a parade"], "a": 0, "s": [["", "From the unit vocabulary."]]}, {"src": "nt", "q": "There was a big ______ on National Day with flags and floats moving through the street.", "o": ["parade", "sculpture", "volunteer", "exhibition"], "a": 0, "s": [["", "A parade is a public procession."]]}, {"src": "nt", "q": "The museum held an ______ of historical photographs.", "o": ["exhibition", "organizer", "firework", "celebration"], "a": 0, "s": [["", "An exhibition is a public display."]]}];
-T["1-2"]=[{"src": "nt", "q": "The parade is ______ Saturday.", "o": ["on", "in", "at", "by"], "a": 0, "s": [["", "Days take on."]]}, {"src": "nt", "q": "The festival is ______ October.", "o": ["in", "on", "at", "for"], "a": 0, "s": [["", "Months take in."]]}, {"src": "nt", "q": "The lecture starts ______ 7:30 PM.", "o": ["at", "in", "on", "to"], "a": 0, "s": [["", "Clock times take at."]]}, {"src": "nt", "q": "The shops close late ______ night.", "o": ["at", "in", "on", "by"], "a": 0, "s": [["", "at night (but in the morning)."]]}, {"src": "nt", "q": "The meeting is ______ July 4th.", "o": ["on", "in", "at", "by"], "a": 0, "s": [["", "Dates take on."]]}];
-T["1-3"]=[{"src": "px", "q": "This soup ______ good. I really like it.", "o": ["tastes", "is tasting", "tasting", "taste"], "a": 0, "s": [["", "“Taste” here is a state verb → present simple; “soup” takes -s."]], "from": "ميد 1 · 2022 (الفصل الثاني)"}, {"src": "px", "q": "What he says ______ sense to me. He must be telling the truth.", "o": ["makes", "does makes", "is making", "had made"], "a": 0, "s": [["", "Present simple with a singular subject."]], "from": "ميد 1"}, {"src": "px", "q": "She walks home from school. (Ask about “She”.)", "o": ["Who walks home from school?", "Who does walk home from school?", "How walks home from school?", "How does walk home from school?"], "a": 0, "s": [["", "When the question word is the subject, no do/does."]], "from": "ميد 1 · 2022 (الفصل الثاني)"}, {"src": "px", "q": "They go to work by bus. (Ask about “by bus”.)", "o": ["How do they go to work?", "Who do they go to work?", "How they go to work?", "How does they go to work?"], "a": 0, "s": [["", "How + do + they + base verb."]], "from": "ميد 1 · 2022 (الفصل الثاني)"}, {"src": "px", "q": "Flight SV107 ______ at 8:30pm.", "o": ["take off", "takes off", "does take off", "do take off"], "a": 1, "s": [["", "Timetables use the present simple; “flight” is singular → takes off."]], "from": "ميد 1"}];
-T["1-4"]=[{"src": "nt", "q": "Which word introduces the last event in a description?", "o": ["Finally", "First", "Next", "Then"], "a": 0, "s": [["", "Finally = the last event."]]}, {"src": "nt", "q": "Which tense is best for describing an event that happens every year?", "o": ["Present simple", "Present continuous", "Past simple", "Future with will"], "a": 0, "s": [["", "Regular events → present simple."]]}, {"src": "nt", "q": "“The boom of the fireworks” describes the sense of:", "o": ["sound", "sight", "smell", "taste"], "a": 0, "s": [["", "Boom = a sound."]]}, {"src": "nt", "q": "Which sentence has correct subject-verb agreement?", "o": ["She enjoys the parade.", "She enjoy the parade.", "They enjoys the parade.", "He don’t enjoy the parade."], "a": 0, "s": [["", "she → enjoys."]]}, {"src": "nt", "q": "Which sentence uses capital letters correctly?", "o": ["The exhibition is in October.", "The exhibition is in october.", "the exhibition is in October.", "The Exhibition is in october."], "a": 0, "s": [["", "Months and the first word take capitals."]]}];
-T["2-1"]=[{"src": "nt", "q": "Who suggested a quiz night with prizes?", "o": ["Shona", "Irene", "Tina", "The caterers"], "a": 0, "s": [["", "“My idea is to have a quiz night with prizes,” Shona says."]]}, {"src": "nt", "q": "Who suggested a video game competition for the kids?", "o": ["Irene", "Shona", "Tina", "Marcos"], "a": 0, "s": [["", "Irene: “We could also set up a video game competition for the kids.”"]]}, {"src": "nt", "q": "Why do Shona and Irene ask Tina to help?", "o": ["Because she is very creative", "Because she owns the street", "Because she is a caterer", "Because she has official permission"], "a": 0, "s": [["", "“Because Tina is very creative.”"]]}, {"src": "nt", "q": "How will they provide the food?", "o": ["A potluck dinner where everyone brings something", "By hiring caterers to cook for everyone", "By ordering food from local restaurants", "Each family eats at home before coming"], "a": 0, "s": [["", "“Everyone will bring something to share instead of hiring caterers.”"]]}, {"src": "nt", "q": "“Bunting” means:", "o": ["decorative flags hung in a line", "a kind of food served at parties", "a place where events are held", "a written invitation to an event"], "a": 0, "s": [["", "Strings of small flags."]]}];
-T["2-2"]=[{"src": "nt", "q": "How about ______ the meeting outdoors?", "o": ["having", "have", "to have", "had"], "a": 0, "s": [["", "How about + -ing."]]}, {"src": "nt", "q": "Why don’t we ______ a science fair?", "o": ["organize", "organizing", "to organize", "organized"], "a": 0, "s": [["", "Why don’t we + base."]]}, {"src": "nt", "q": "We could ______ a bus for the trip.", "o": ["hire", "hiring", "to hire", "hires"], "a": 0, "s": [["", "could + base."]]}, {"src": "nt", "q": "My suggestion is ______ earlier.", "o": ["to start", "starting", "start", "started"], "a": 0, "s": [["", "is to + base."]]}, {"src": "nt", "q": "What about ______ a guest speaker?", "o": ["inviting", "invite", "to invite", "invited"], "a": 0, "s": [["", "What about + -ing."]]}];
-T["2-3"]=[{"src": "px", "q": "”Can you help me, please? I ______ for Mr. Ahmad.”", "o": ["looks", "look", "am looking", "looking"], "a": 2, "s": [["", "Happening now → present continuous."]], "from": "ميد 1 · 2022 (الفصل الثاني)"}, {"src": "px", "q": "Hurry up, Fahad. They ______ for us.", "o": ["are waiting", "wait", "waited", "has waited"], "a": 0, "s": [["", "Hurry up → happening now."]], "from": "ميد 2"}, {"src": "px", "q": "She usually ______ to school. But look! Today she ______ by bike.", "o": ["walks / goes", "is walking / is go", "walks / is going", "is walking / goes"], "a": 2, "s": [["", "usually → simple; Look! today → continuous."]], "from": "ميد 1 · 2022 (الفصل الثاني)"}, {"src": "px", "q": "Ahmad is writing a letter. (Ask about “a letter”.)", "o": ["What is Ahmad writing?", "What is Ahmad doing?", "What does Ahmad do?", "What is Ahmad do?"], "a": 0, "s": [["", "The underlined object → What is he writing?"]], "from": "ميد 1 · 2022 (الفصل الثاني)"}, {"src": "px", "q": "The children are sitting in the garden. (Ask about “in the garden”.)", "o": ["Where are the children sitting?", "Where the children are sitting?", "Where are the children sit?", "Where do the children sitting?"], "a": 0, "s": [["", "Wh- + are + subject + -ing."]], "from": "ميد 1 · 2022 (الفصل الثاني)"}];
-T["2-4"]=[{"src": "nt", "q": "Which is the best greeting for an invitation email to a friend?", "o": ["Hi Sara,", "hi sara", "Dear Sir/Madam:", "Sara."], "a": 0, "s": [["", "Name + comma, with capitals."]]}, {"src": "nt", "q": "Which sentence is a polite invitation?", "o": ["Would you like to come with me?", "You have to come with me.", "Come with me now.", "You must come."], "a": 0, "s": [["", "“Would you like to…?”"]]}, {"src": "nt", "q": "Which tense describes an arranged plan in the email?", "o": ["Present continuous", "Past simple", "Present simple", "Past continuous"], "a": 0, "s": [["", "I’m attending… on Saturday."]]}, {"src": "nt", "q": "An invitation should always answer:", "o": ["What, when and where", "Only who", "Only why", "How much and how many"], "a": 0, "s": [["", "Add who and why for context."]]}, {"src": "nt", "q": "“Hope to see you there!” belongs in the:", "o": ["closing", "greeting", "opening", "details"], "a": 0, "s": [["", "A friendly ending line."]]}];
-T["3-1"]=[{"src": "nt", "q": "How much does the expensive camera cost?", "o": ["SAR 2,000", "SAR 1,000", "SAR 200", "SAR 1,900"], "a": 0, "s": [["", "“It costs SAR 2,000.”"]]}, {"src": "nt", "q": "How much cheaper is the expensive camera online?", "o": ["10%", "20%", "half the price", "2%"], "a": 0, "s": [["", "“10% cheaper online”."]]}, {"src": "nt", "q": "How long does the older camera’s battery last?", "o": ["About 2 days", "About 2 hours", "About 10 hours", "About a week"], "a": 0, "s": [["", "“About 2 days of use”."]]}, {"src": "nt", "q": "What does Ahmed decide to do in the end?", "o": ["Upgrade his smartphone", "Buy the expensive camera online", "Buy the older camera", "Wait for a sale"], "a": 0, "s": [["", "He upgrades to a newer phone with a better camera."]]}, {"src": "nt", "q": "“Showrooming” means:", "o": ["looking at a product in a store but planning to buy it online for less", "buying a product only in a store and never buying anything online", "returning a product to the store after using it for a few days", "showing new products to the visitors of a large exhibition"], "a": 0, "s": [["", "From the passage."]]}];
-T["3-2"]=[{"src": "nt", "q": "This screen is ______ than my old one.", "o": ["bigger", "biger", "more big", "more bigger"], "a": 0, "s": [["", "big → bigger (double the g)."]]}, {"src": "nt", "q": "My old laptop was ______ than my new one.", "o": ["heavier", "heavyer", "more heavy", "more heavier"], "a": 0, "s": [["", "y → ier."]]}, {"src": "nt", "q": "This camera is ______ than that one.", "o": ["more expensive", "expensiver", "most expensive", "more expensiver"], "a": 0, "s": [["", "Long adjective → more."]]}, {"src": "nt", "q": "This laptop is ______ than my previous one.", "o": ["better", "gooder", "more good", "best"], "a": 0, "s": [["", "good → better."]]}, {"src": "nt", "q": "The old battery was ______ than the new one.", "o": ["worse", "badder", "more bad", "worst"], "a": 0, "s": [["", "bad → worse."]]}];
-T["3-3"]=[{"src": "nt", "q": "I spent ______ time shopping today than yesterday.", "o": ["less", "fewer", "few", "many"], "a": 0, "s": [["", "Time is uncountable → less."]]}, {"src": "nt", "q": "Now I have ______ gadgets than I used to have.", "o": ["fewer", "less", "little", "much"], "a": 0, "s": [["", "Gadgets are countable → fewer."]]}, {"src": "nt", "q": "“Little” is used with:", "o": ["uncountable nouns", "plural countable nouns", "people only", "numbers"], "a": 0, "s": [["", "little / less + uncountable."]]}, {"src": "nt", "q": "He bought ______ items because he had ______ money.", "o": ["fewer / less", "less / fewer", "less / less", "fewer / fewer"], "a": 0, "s": [["", "items countable; money uncountable."]]}, {"src": "nt", "q": "We don’t have ______ time to get to the airport.", "o": ["much", "many", "a few", "fewer"], "a": 0, "s": [["", "Uncountable in a negative → much."]]}];
-T["3-4"]=[{"src": "nt", "q": "How many comparison points does the unit suggest?", "o": ["2–3 key features", "Only one", "At least ten", "None"], "a": 0, "s": [["", "Introduction → 2–3 features → conclusion."]]}, {"src": "nt", "q": "In the unit’s example, how much does the EcoFan cost?", "o": ["SAR 120", "SAR 200", "SAR 2,000", "SAR 1,900"], "a": 0, "s": [["", "The CoolBreeze costs SAR 200."]]}, {"src": "nt", "q": "Why is the CoolBreeze the better choice in the example?", "o": ["It is quieter, which matters at night", "It is cheaper than the other two fans", "It is lighter and easier to carry around", "It has a longer battery life than others"], "a": 0, "s": [["", "I value quiet operation more than saving money."]]}, {"src": "nt", "q": "Which linking word shows a contrast?", "o": ["However", "First", "Finally", "Because"], "a": 0, "s": [["", "however / but / on the other hand."]]}, {"src": "nt", "q": "The basic comparison pattern is:", "o": ["A + comparative + than + B", "A + the + superlative", "A + as + B", "A + more + than"], "a": 0, "s": [["", "From the unit."]]}];
-T["4-1"]=[{"src": "nt", "q": "Who wrote the email?", "o": ["Martin Wheeler, the School Manager", "Sally Silkins, the Marketing Manager", "A senior student", "The Design Life delivery team"], "a": 0, "s": [["", "From Martin Wheeler to Sally Silkins."]]}, {"src": "nt", "q": "How many study bedrooms does the school want to furnish?", "o": ["Five", "Three", "Ten", "One"], "a": 0, "s": [["", "“Five new study bedrooms”."]]}, {"src": "nt", "q": "What is the budget?", "o": ["£1900 per room, including furniture and delivery", "£1900 for all the rooms, including delivery", "£1900 per room, without the delivery cost", "£190 per item, including all the furniture"], "a": 0, "s": [["", "From the email."]]}, {"src": "nt", "q": "Which item does each room already have?", "o": ["A fitted wardrobe", "A study desk", "A single bed", "A bookshelf"], "a": 0, "s": [["", "Plus an en-suite shower room."]]}, {"src": "nt", "q": "When should Sally send the proposal?", "o": ["By the end of this week", "By the end of the month", "Next year", "Tomorrow morning"], "a": 0, "s": [["", "From the email."]]}];
-T["4-2"]=[{"src": "nt", "q": "This is ______ room in the dormitory.", "o": ["the cleanest", "cleanest", "the most clean", "the cleaner"], "a": 0, "s": [["", "Short adjective → the + -est."]]}, {"src": "nt", "q": "That is ______ sofa in the store.", "o": ["the most expensive", "the expensivest", "most expensive", "the more expensive"], "a": 0, "s": [["", "Long → the most."]]}, {"src": "nt", "q": "large → ______", "o": ["the largest", "the largeest", "the most large", "the larger"], "a": 0, "s": [["", "Ends in -e → add -st."]]}, {"src": "nt", "q": "cozy → ______", "o": ["the coziest", "the cozyest", "the most cozy", "the cozier"], "a": 0, "s": [["", "y → iest."]]}, {"src": "nt", "q": "In my opinion, this is ______ option of all.", "o": ["the best", "the better", "the goodest", "best"], "a": 0, "s": [["", "good → the best."]]}];
-T["4-3"]=[{"src": "nt", "q": "Which is a formal greeting for a proposal email?", "o": ["Dear Mr. Wheeler,", "Hi Martin!", "Hey there,", "Wheeler:"], "a": 0, "s": [["", "From the unit."]]}, {"src": "nt", "q": "Which is a suitable formal closing?", "o": ["Regards, Sally Silkins, Marketing Manager", "Hope to see you there very soon!", "See ya, Sally (Marketing team)", "Cheers, Sally, from the Marketing team"], "a": 0, "s": [["", "From the unit."]]}, {"src": "nt", "q": "Where should the cost and the budget be mentioned?", "o": ["In the body", "In the greeting", "In the subject line only", "After the signature"], "a": 0, "s": [["", "Body: items, requirements, cost, attachments."]]}, {"src": "nt", "q": "“Please contact me if you need any changes to the plan.” is part of the:", "o": ["conclusion", "introduction", "greeting", "body"], "a": 0, "s": [["", "It invites questions or adjustments."]]}, {"src": "nt", "q": "The unit’s tip for a proposal email is to:", "o": ["address every requirement from the client’s email", "keep it to a single short sentence only", "avoid mentioning the cost to the client", "use casual language and some friendly slang"], "a": 0, "s": [["", "It shows professionalism."]]}];
-T["4-4"]=[{"src": "nt", "q": "“Order now and get 20% off plus free shipping!” is the:", "o": ["call to action", "headline", "product description", "features list"], "a": 0, "s": [["", "It tells the reader what to do next."]]}, {"src": "nt", "q": "How many features does the unit suggest listing?", "o": ["3–4 key benefits", "Only one", "At least 10", "None"], "a": 0, "s": [["", "From the unit."]]}, {"src": "nt", "q": "The unit suggests using ______ to persuade readers.", "o": ["strong adjectives, superlatives and imperative verbs", "long paragraphs and the passive voice", "questions only, with no statements at all", "past tense verbs and weak, plain adjectives"], "a": 0, "s": [["", "From the tip."]]}, {"src": "nt", "q": "“Meet the SmartChair 3000, the world’s smartest chair that adjusts itself to you.” is the:", "o": ["product description", "call to action", "headline", "proofreading"], "a": 0, "s": [["", "1–2 sentences explaining what it does."]]}, {"src": "nt", "q": "“How many hours do you study at your desk each day?” is a ______ question.", "o": ["quantitative", "qualitative", "closed yes/no only", "superlative"], "a": 0, "s": [["", "The answer is a number."]]}];
-T["5-1"]=[{"src": "nt", "q": "Where was Zaha Hadid born?", "o": ["Baghdad, Iraq", "Beirut, Lebanon", "London, UK", "Cardiff, Wales"], "a": 0, "s": [["", "Born in 1950 in Baghdad."]]}, {"src": "nt", "q": "What did she study at the American University of Beirut?", "o": ["Mathematics", "Architecture", "Art", "Engineering"], "a": 0, "s": [["", "Architecture came later at the AA in London."]]}, {"src": "nt", "q": "What was her first important commission?", "o": ["A fire station for Vitra in Germany", "An opera house in Cardiff, Wales", "The Rosenthal Center in Cincinnati", "The MAXXI Museum in Rome, Italy"], "a": 0, "s": [["", "In 1994."]]}, {"src": "nt", "q": "Why did she think about giving up architecture?", "o": ["The Cardiff opera house project was canceled", "She failed her final exams at university", "She lost an important design competition", "She moved to Germany to work on a station"], "a": 0, "s": [["", "It was a big disappointment."]]}, {"src": "nt", "q": "She received the Pritzker Architecture Prize in:", "o": ["2004", "1998", "2010", "2016"], "a": 0, "s": [["", "Often called the “Nobel Prize” of architecture."]]}];
-T["5-2"]=[{"src": "nt", "q": "Which quantifier means 0%?", "o": ["None / no one", "A few / several", "Some / a number of", "Most / almost all"], "a": 0, "s": [["", "From the scale."]]}, {"src": "nt", "q": "Which quantifier means “more than half”?", "o": ["Most", "Many", "Some", "A few"], "a": 0, "s": [["", "Most = the majority."]]}, {"src": "nt", "q": "“Nearly all” is about:", "o": ["90–99%", "50%", "10%", "100%"], "a": 0, "s": [["", "Almost everyone."]]}, {"src": "nt", "q": "______ of the students passed the surprise test. (0%)", "o": ["None", "Most", "A few", "Many"], "a": 0, "s": [["", "0% = none."]]}, {"src": "nt", "q": "Choose the correct order from 0% to 100%:", "o": ["no one → a few → some → many → most → nearly all → everyone", "no one → some → a few → most → many → everyone", "a few → no one → some → many → most → everyone", "everyone → most → many → some → a few → no one"], "a": 0, "s": [["", "From the unit."]]}];
-T["5-3"]=[{"src": "nt", "q": "Sam ______ (have) a cat ten years ago.", "o": ["had", "has", "have", "was having"], "a": 0, "s": [["", "“ago” → past simple; have → had."]]}, {"src": "nt", "q": "We ______ (have) a good time together last weekend.", "o": ["had", "was having", "have", "has had"], "a": 0, "s": [["", "A finished event + last weekend."]]}, {"src": "nt", "q": "The past simple of “study” is:", "o": ["studied", "studyed", "studed", "studying"], "a": 0, "s": [["", "Consonant + y → ied."]]}, {"src": "nt", "q": "The past simple of “stop” is:", "o": ["stopped", "stoped", "stopt", "stopping"], "a": 0, "s": [["", "Double the consonant."]]}, {"src": "nt", "q": "The -ed in “wanted” is pronounced:", "o": ["/ɪd/", "/t/", "/d/", "silent"], "a": 0, "s": [["", "After a /t/ sound."]]}];
-T["5-4"]=[{"src": "nt", "q": "Which sentence is punctuated correctly?", "o": ["When I finished school, I moved abroad.", "When I finished school I moved abroad.", "When, I finished school I moved abroad.", "When I finished, school I moved abroad."], "a": 0, "s": [["", "Time clause first → comma."]]}, {"src": "nt", "q": "Which sentence needs no comma?", "o": ["I called her before I left home.", "After we ate we went to the park.", "When I was ten I broke my arm.", "Before she left she called me."], "a": 0, "s": [["", "The time clause comes second."]]}, {"src": "nt", "q": "“Before” means:", "o": ["earlier than another event", "later than another event", "at the same time", "because of"], "a": 0, "s": [["", "From the unit."]]}, {"src": "nt", "q": "Which tense is the main tense for a chronological narrative of finished events?", "o": ["Past simple", "Present continuous", "Present simple", "Future"], "a": 0, "s": [["", "From the unit."]]}, {"src": "nt", "q": "Timeline: 2017 graduated, 2019 opened a bakery. Choose the best link: “She graduated in 2017. ______, she opened a bakery.”", "o": ["Two years later", "Two years ago", "Before long ago", "In two years before"], "a": 0, "s": [["", "Two years later."]]}];
-T["6-1"]=[{"src": "nt", "q": "When did World War II end?", "o": ["1945", "1964", "1968", "1950"], "a": 0, "s": [["", "From the passage."]]}, {"src": "nt", "q": "What did Tokyo host in 1964?", "o": ["The Olympic Games, for the first time", "The World Cup, for the first time", "An international car show", "A world technology fair"], "a": 0, "s": [["", "It put Japan on the world stage."]]}, {"src": "nt", "q": "How did the bullet train change the trip from Tokyo to Osaka?", "o": ["From about 7 hours to around 4 hours", "From about 4 hours to around 2 hours", "From about 10 hours to around 7 hours", "From about 7 hours to around 1 hour"], "a": 0, "s": [["", "From the passage."]]}, {"src": "nt", "q": "How did Sony start?", "o": ["As a small radio company", "As a big car company", "As a TV channel", "As a train company"], "a": 0, "s": [["", "From the passage."]]}, {"src": "nt", "q": "When my grandmother was a child, her family wasn’t ______, so they could not buy a television.", "o": ["well off", "abroad", "rebuilt", "hosted"], "a": 0, "s": [["", "Well off = having plenty of money."]]}];
-T["6-2"]=[{"src": "px", "q": "They said that they ______ enough money to buy a bigger house.", "o": ["didn’t have", "don’t have", "not to have", "to have not"], "a": 0, "s": [["", "Past negative."]], "from": "ميد 2024 (الأول)"}, {"src": "nt", "q": "People ______ cars in the 1940s.", "o": ["didn’t have", "didn’t had", "wasn’t have", "don’t had"], "a": 0, "s": [["", "didn’t + base."]]}, {"src": "nt", "q": "They didn’t ______ to school.", "o": ["go", "went", "gone", "going"], "a": 0, "s": [["", "Never the past form after didn’t."]]}, {"src": "nt", "q": "She ______ at home yesterday.", "o": ["wasn’t", "didn’t", "weren’t", "didn’t be"], "a": 0, "s": [["", "be → wasn’t."]]}, {"src": "nt", "q": "They ______ happy with the result.", "o": ["weren’t", "wasn’t", "didn’t", "didn’t were"], "a": 0, "s": [["", "they → weren’t."]]}];
-T["6-3"]=[{"src": "nt", "q": "______ you watch the movie last night?", "o": ["Did", "Were", "Was", "Do"], "a": 0, "s": [["", "Ordinary verb → did."]]}, {"src": "nt", "q": "______ she late for the meeting?", "o": ["Was", "Did", "Were", "Does"], "a": 0, "s": [["", "be → was."]]}, {"src": "nt", "q": "Where ______ you grow up?", "o": ["did", "were", "was", "do"], "a": 0, "s": [["", "Wh- + did + subject + base."]]}, {"src": "nt", "q": "How ______ the roads yesterday?", "o": ["were", "did", "was", "do"], "a": 0, "s": [["", "roads (plural) + be → were."]]}, {"src": "nt", "q": "What did she ______ for lunch?", "o": ["eat", "ate", "eaten", "eating"], "a": 0, "s": [["", "did + base."]]}];
-T["6-4"]=[{"src": "nt", "q": "Which is the best headline?", "o": ["Local Student Wins Chess Tournament", "A local student won the chess tournament yesterday.", "I am happy because a student won.", "the student wins the chess tournament"], "a": 0, "s": [["", "Short, present tense, no a/the, capitals."]]}, {"src": "nt", "q": "Headlines usually use the:", "o": ["present tense", "past perfect", "future tense", "past continuous"], "a": 0, "s": [["", "To sound immediate and fresh."]]}, {"src": "nt", "q": "A good lead answers:", "o": ["who, what, where and when", "only why", "the writer’s opinion", "what happens next year"], "a": 0, "s": [["", "From the unit."]]}, {"src": "nt", "q": "Which tense does the body of a news article mostly use?", "o": ["Past simple", "Present continuous", "Future", "Present perfect continuous"], "a": 0, "s": [["", "For events that already happened."]]}, {"src": "nt", "q": "“‘I couldn’t believe it when I won,’ Lina said.” This is an example of:", "o": ["a quote in the body", "a headline", "a lead", "a conclusion"], "a": 0, "s": [["", "Quotes add a personal touch."]]}];
-for(var k in T){if(ZMD[k])ZMD[k].T=T[k];}})();
-
-})();</script><script>/* «زبدة» math problems (ZM): replaces a lesson's text with its problems, each solved step by step.
-   Data: window.ZMD['<chapter>-<lesson>'] = {P: problems, T: 5-question test, S: summary}. Progress goes to the page's own
-   state through window.__zmMark (read = every problem solved to its end, quiz = the test finished). */
-(function () {
-  'use strict';
-  var D = window.ZMD || {}, SRC = window.ZMSRC || {};
-  var K = function (tex, disp) {
-    try { return window.katex ? katex.renderToString(tex, { displayMode: !!disp, throwOnError: false, strict: 'ignore', output: 'html' }) : '<code>' + esc(tex) + '</code>'; }
-    catch (e) { return '<code>' + esc(tex) + '</code>'; }
-  };
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  // text with $$display$$ and $inline$ math; the rest is trusted HTML written with the data
-  function m(s) {
-    if (s == null) return '';
-    return String(s).replace(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g, function (_, d, i) { return d != null ? K(d, true) : K(i, false); });
-  }
-  var srcName = function (s) { return s && SRC[s] ? SRC[s] : ''; };
-  var isPast = function (s) { return !!(s && SRC[s] && !/^(nt|ex|bk|pr)$/.test(s)); };
-  function srcChip(s, from) {
-    if (isPast(s)) return '<span class="zm-src">اختبار سابق · ' + esc(from || srcName(s)) + '</span>';
-    return '<span class="zm-src gen">' + esc(from || (s === 'ex' || s === 'bk' ? 'مثال من الكتاب' : 'سؤال تدريبي')) + '</span>';
-  }
-  var AR_N = function (n) { return String(n); };
-
-  /* ---------- one problem ---------- */
-  function probHTML(key, P, j) {
-    var id = 'zm' + key.replace(/\W/g, '_') + '_' + j, h = '';
-    h += '<div class="zm-card zm-p" id="' + id + '" data-zp="' + j + '"' + (j ? ' hidden' : '') + '>';
-    // 1. original question
-    h += '<div class="zm-sec">' + srcChip(P.src, P.from) + '<div class="zm-h"><span class="n">1</span>Original Question</div><div class="zm-q" lang="en">' + String(P.q).split('\n').map(function (x) { return '<p>' + m(x) + '</p>'; }).join('') + '</div></div>';
-    // 2. understanding
-    h += '<div class="zm-sec"><div class="zm-h"><span class="n">2</span>فهم السؤال</div><p style="margin:0">' + m(P.ar) + '</p>';
-    h += '<div class="zm-gr"><div><b>Given · المعطيات</b><ul>' + (P.g || []).map(function (x) { return '<li>' + m(x) + '</li>'; }).join('') + '</ul></div>';
-    h += '<div><b>Required · المطلوب</b>' + m(P.r) + (P.todo ? '<p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)"><b style="display:inline;color:var(--ink)">وش تسوي:</b> ' + m(P.todo) + '</p>' : '') + '</div></div>';
-    if (P.t && P.t.length) h += '<ul class="zm-terms">' + P.t.map(function (t) { return '<li><span class="tt">' + m(t[0]) + '</span>: ' + m(t[1]) + '</li>'; }).join('') + '</ul>';
-    h += '</div>';
-    // 3. the law
-    var L = P.law || {};
-    h += '<div class="zm-sec"><div class="zm-h"><span class="n">3</span>القانون المناسب</div><div class="zm-law"><div class="f">' + m(L.f) + '</div><dl>'
-      + (L.why ? '<dt>ليش هذا القانون؟</dt><dd>' + m(L.why) + '</dd>' : '')
-      + (L.know ? '<dt>كيف عرفنا إنه المناسب؟</dt><dd>' + m(L.know) + '</dd>' : '')
-      + (L.when ? '<dt>متى تستخدمه في الاختبار؟</dt><dd>' + m(L.when) + '</dd>' : '') + '</dl></div></div>';
-    // 4. steps
-    var S = P.s || [], n = S.length;
-    h += '<div class="zm-sec zm-solve" data-n="' + n + '"><div class="zm-h"><span class="n">4</span>Step-by-Step Solution</div>';
-    h += '<div class="zm-bar"><span class="zm-prog" aria-live="polite">Step 1 / ' + n + '</span><span class="zm-dots">' + S.map(function (_, k) { return '<i' + (k ? '' : ' class="on"') + '></i>'; }).join('') + '</span></div>';
-    h += '<ol class="zm-steps">' + S.map(function (st, k) {
-      return '<li class="zm-step' + (k ? '' : ' cur') + '" data-k="' + k + '"' + (k ? ' hidden' : '') + '><div class="sh"><span>Step ' + (k + 1) + '</span>' + m(st.o) + '</div>'
-        + (st.e ? '<div class="eq">' + m(st.e.indexOf('$') < 0 ? '$$' + st.e + '$$' : st.e) + '</div>' : '')
-        + (st.x ? '<p class="ex">' + m(st.x) + '</p>' : '')
-        + (st.w ? '<p class="wy"><b>ليش؟</b> ' + m(st.w) + '</p>' : '')
-        + (st.n && k < n - 1 ? '<p class="nx"><b>للخطوة الجاية:</b> ' + m(st.n) + '</p>' : '') + '</li>';
-    }).join('') + '</ol>';
-    h += '<div class="zm-nav"><button type="button" class="btn ghost" data-zm="prev" disabled>الخطوة السابقة</button><button type="button" class="btn" data-zm="next">' + (n > 1 ? 'Next Step' : 'Final Answer') + '</button><button type="button" class="btn ghost" data-zm="full">View Full Solution</button></div>';
-    // 5. final answer
-    h += '<div class="zm-ans" hidden><div class="l">Final Answer · الإجابة النهائية</div><div class="v">' + m(P.ans.indexOf('$') < 0 ? '$$' + P.ans + '$$' : P.ans) + '</div>' + (P.chk ? '<p class="ck"><b>تحقق:</b> ' + m(P.chk) + '</p>' : '') + '</div></div>';
-    // 6. zubda
-    var Z = P.zb || {};
-    h += '<div class="zm-sec zm-after" hidden><div class="zm-h"><span class="n">5</span>الزبدة للاختبار</div><div class="zm-zb"><ul>'
-      + (Z.law ? '<li><b>القانون:</b> ' + m(Z.law) + '</li>' : '') + (Z.when ? '<li><b>متى:</b> ' + m(Z.when) + '</li>' : '')
-      + (Z.key ? '<li><b>أهم خطوة:</b> ' + m(Z.key) + '</li>' : '') + (Z.trap ? '<li><b>انتبه:</b> ' + m(Z.trap) + '</li>' : '')
-      + (Z.spot ? '<li><b>كيف تعرفه بالاختبار:</b> ' + m(Z.spot) + '</li>' : '') + '</ul></div></div>';
-    // 7. practice
-    if (P.pr) h += prHTML(P.pr, id);
-    h += '</div>';
-    return h;
-  }
-  function prHTML(R, id) {
-    var h = '<div class="zm-sec zm-after zm-pr" hidden data-pid="' + id + '"><div class="zm-h"><span class="n">6</span>جرّب بنفسك</div>'
-      + '<p style="margin:0 0 6px;font-size:14px;color:var(--muted)">نفس الفكرة بأرقام ثانية. اكتب كل قيمة في خانتها: إذا غلطت نقولك وين الغلط.</p>'
-      + '<div class="pq" lang="en">' + String(R.q).split('\n').map(function (x) { return '<p style="margin:0">' + m(x) + '</p>'; }).join('') + '</div><div class="zm-in">';
-    (R.in || []).forEach(function (f, k) {
-      var fid = id + '_in' + k;
-      h += '<label for="' + fid + '"><span class="k">' + m(f.k) + '</span>';
-      if (f.opts) h += '<select id="' + fid + '" data-zi="' + k + '"><option value="">اختر…</option>' + order(f.opts.length, fid).map(function (q) { return '<option value="' + q + '">' + esc(f.opts[q]) + '</option>'; }).join('') + '</select>';
-      else h += '<input id="' + fid + '" data-zi="' + k + '" inputmode="text" autocomplete="off" spellcheck="false" placeholder="' + esc(f.ph || 'مثلاً 3 أو 1/6 أو -2') + '">';
-      h += '</label>';
-    });
-    h += '</div><div class="zm-nav"><button type="button" class="btn" data-zm="check">تحقق</button><button type="button" class="btn ghost" data-zm="hint">تلميح</button><button type="button" class="btn ghost" data-zm="psol" hidden>اعرض الحل</button></div><div class="zm-msg" hidden aria-live="polite"></div>'
-      + '<div class="zm-sol" hidden><b>الحل:</b><ol>' + (R.s || []).map(function (x) { return '<li>' + (x[0] ? '<div style="direction:ltr;text-align:center">' + m('$$' + x[0] + '$$') + '</div>' : '') + (x[1] ? m(x[1]) : '') + '</li>'; }).join('') + '</ol>' + (R.ans ? '<p style="margin:8px 0 0"><b>الجواب:</b> ' + m(R.ans) + '</p>' : '') + '</div></div>';
-    return h;
-  }
-  // the choices of a practice box in a fixed shuffled order (the right one is not always first)
-  function order(n, seed) {
-    var h = 0, i, a = []; for (i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
-    for (i = 0; i < n; i++) a.push(i);
-    for (i = n - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; var j = h % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
-    return a;
-  }
-  // a typed number: 3, -2, 1/6, 2/3, sqrt(3), 1/sqrt(3), pi/2, inf, -inf, e
-  function num(s) {
-    s = String(s).trim().replace(/(\d)\s*[x×X·*]\s*10\s*\^?/g, '$1*10^').replace(/⁻/g, '-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c); }).toLowerCase().replace(/[−–]/g, '-').replace(/(\d)e([+\-]?\d)/g, '$1*10^$2').replace(/\^-(\d+(?:\.\d+)?)/g, '^(-$1)').replace(/\s+/g, '').replace(/√/g, 'sqrt').replace(/π/g, 'pi').replace(/∞/g, 'inf');
-    if (!s) return NaN;
-    if (/^\+?inf(inity)?$/.test(s)) return Infinity;
-    if (/^-inf(inity)?$/.test(s)) return -Infinity;
-    if (!/^[0-9+\-*/^().a-z]+$/.test(s) || /[a-z]/.test(s.replace(/sqrt|pi|ln|log|sin|cos|tan|e/g, ''))) return NaN;
-    s = s.replace(/(\d)(?=[a-z(])/g, '$1*').replace(/\)(?=[0-9a-z(])/g, ')*');
-    var js = s.replace(/\^/g, '**').replace(/sqrt/g, 'Math.sqrt').replace(/ln/g, 'Math.log').replace(/log(?!\()/g, 'log').replace(/(^|[^.a-z])log\(/g, '$1Math.log10(').replace(/(^|[^.a-z])(sin|cos|tan)\(/g, '$1Math.$2(').replace(/pi/g, '(Math.PI)').replace(/(^|[^a-z.])e(?![a-z])/g, '$1(Math.E)');
-    try { var v = Function('"use strict";return (' + js + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
-  }
-  function same(a, b, tol) {
-    if (b === 'inf') b = Infinity; if (b === '-inf') b = -Infinity;
-    if (!isFinite(b)) return a === b;
-    var m = Math.abs(b) > 0 && Math.abs(b) < 1e-2 ? Math.abs(b) : Math.max(1, Math.abs(b));
-    return Math.abs(a - b) <= (tol || 1e-3) * m;
-  }
-
-  /* ---------- the 5-question test ---------- */
-  function testHTML(key, T) {
-    var h = '<div class="zm-card zm-test" data-zt="' + key + '"><div class="zm-h"><span class="n">✓</span>اختبار الدرس: ' + T.length + ' أسئلة</div>'
-      + '<p style="margin:0 0 8px;font-size:14px;color:var(--muted)">أسئلة حسابية من الاختبارات السابقة أول، وإذا ما كفت نكمل بأسئلة تدريبية. بعد كل إجابة يطلع لك الحل خطوة بخطوة.</p>';
-    T.forEach(function (q, k) {
-      h += '<div class="zm-tq" data-k="' + k + '"' + (k ? ' hidden' : '') + '><div class="zm-bar"><span class="zm-prog">سؤال ' + (k + 1) + ' من ' + T.length + '</span></div>' + srcChip(q.src, q.from)
-        + '<div class="tq" lang="en">' + m(q.q) + '</div><div class="zm-opts">' + order(q.o.length, key + ':' + k).map(function (i) { return '<button type="button" class="zm-opt" data-zo="' + i + '">' + m(q.o[i]) + '</button>'; }).join('') + '</div>'
-        + '<div class="zm-msg" hidden></div><div class="zm-sol" hidden><b>' + (window.ZM_POINTS ? 'التبرير:' : 'الحل خطوة بخطوة:') + '</b><ol>' + (q.s || []).map(function (x) { return '<li>' + (x[0] ? '<div style="direction:ltr;text-align:center">' + m('$$' + x[0] + '$$') + '</div>' : '') + (x[1] ? m(x[1]) : '') + '</li>'; }).join('') + '</ol></div>'
-        + '<div class="zm-nav" hidden><button type="button" class="btn" data-zm="tnext">' + (k < T.length - 1 ? 'السؤال التالي' : 'شوف نتيجتك') + '</button></div></div>';
-    });
-    h += '<div class="zm-tend" hidden><p class="zm-score"></p><div class="zm-nav"><button type="button" class="btn ghost" data-zm="tagain">أعد الاختبار</button></div></div></div>';
-    return h;
-  }
-  function sumHTML(S) {
-    return '<div class="zm-card"><div class="zm-h"><span class="n">≡</span>ملخص الدرس للمراجعة</div><div class="zm-sum">' + S.map(function (x) {
-      return '<div class="it"><h4>' + m(x.n) + '</h4><div class="f">' + m(x.f.indexOf('$') < 0 ? '$$' + x.f + '$$' : x.f) + '</div><dl>'
-        + (x.sym ? '<dt>الرموز</dt><dd>' + m(x.sym) + '</dd>' : '') + (x.when ? '<dt>متى؟</dt><dd>' + m(x.when) + '</dd>' : '')
-        + (x.ex ? '<dt>مثال</dt><dd>' + m(x.ex) + '</dd>' : '') + (x.note ? '<dt>للاختبار</dt><dd>' + m(x.note) + '</dd>' : '') + '</dl></div>';
-    }).join('') + '</div></div>';
-  }
-
-  /* ---------- lesson ---------- */
-  function lesson(ch, l, k) {
-    var c = ch.num, i = k + 1, key = c + '-' + i, d = D[key], last = i === ch.lessons.length, next = last ? 'lf' + c : 'l' + c + '-' + (i + 1);
-    var P = d.P || [];
-    var h = '<section class="lesson zml" id="l' + c + '-' + i + '" data-c="' + c + '" data-i="' + i + '" data-lx="1">'
-      + '<div class="lh"><span class="num">' + i + '</span><div><p class="eyebrow">' + l.slide + '</p><h2>' + l.title + '</h2></div><span class="badge"></span></div><div class="lbody"><div class="zm" data-key="' + key + '">';
-    if (!P.length && d.pts) {
-      h += '<p class="zm-intro">' + d.pts.length + ' نقاط من الدرس: اقرأ الشرح والنقاط، وبعدها اختبار الدرس.</p>';
-      if (l.idea || l.what) h += '<div class="zm-card zm-theory"><div class="zm-h"><span class="n">ⓘ</span>الشرح</div>' + (l.idea ? '<p>' + l.idea + '</p>' : '') + (l.what || '') + '</div>';
-      h += '<div class="zm-card zm-pts"><div class="zm-h"><span class="n">≡</span>نقاط الدرس</div><ol class="zm-ptl">' + d.pts.map(function (x) { return '<li' + (x.hot ? ' class="hot"' : '') + '>' + (x.hot ? '<span class="zm-hot">مهم للاختبار</span>' : '') + x.t + '</li>'; }).join('') + '</ol></div>';
-    } else {
-    h += '<p class="zm-intro">' + P.length + (P.length === 1 ? ' مسألة' : P.length <= 10 ? ' مسائل' : ' مسألة') + ' بترتيب الدرس. كل مسألة: السؤال، فهمه، القانون، الحل خطوة بخطوة، الزبدة، ثم مسألة تجربها بنفسك.' + (d.intro ? ' ' + m(d.intro) : '') + '</p>';
-    if (window.ZM_KEEP_THEORY && (l.idea || l.what)) h += '<div class="zm-card zm-theory"><div class="zm-h"><span class="n">ⓘ</span>التعاريف والشرح النظري</div>' + (l.idea ? '<p>' + l.idea + '</p>' : '') + (l.what || '') + '</div>';
-    h += '<div class="zm-tabs" role="tablist">' + P.map(function (p, j) { return '<button type="button" class="zm-tab' + (p.src && isPast(p.src) ? '' : ' t2') + '" data-zm="tab" data-j="' + j + '" aria-current="' + (j ? 'false' : 'true') + '">مسألة ' + (j + 1) + '</button>'; }).join('') + '</div>';
-    h += P.map(function (p, j) { return probHTML(key, p, j); }).join('');
-    h += '<div class="zm-foot"><button type="button" class="btn ghost" data-zm="pprev" disabled>المسألة السابقة</button><button type="button" class="btn" data-zm="pnext">' + (P.length > 1 ? 'المسألة التالية' : 'لاختبار الدرس') + '</button></div>';
-    }
-    if (d.T && d.T.length) h += '<div class="zm-sec" style="margin-top:18px">' + testHTML(key, d.T) + '</div>';
-    if (d.S && d.S.length) h += '<div class="zm-sec" style="margin-top:14px">' + sumHTML(d.S) + '</div>';
-    h += '</div>'
-      + '<div hidden><div class="box quiz" id="q' + c + '-' + i + '"></div><div class="box task" id="t' + c + '-' + i + '"></div></div>'
-      + '<div class="skipq"><span>الاختبار والتدريب اختياريين.</span><button type="button" class="linkbtn" data-go="' + next + '">' + (last ? 'روح لاختبار الشابتر' : 'روح للدرس التالي') + '</button></div>'
-      + '<div class="passed" id="p' + c + '-' + i + '" hidden><span>الدرس ' + i + ' مكتمل.</span><button type="button" class="btn" data-go="' + next + '">' + (last ? 'لاختبار الشابتر' : 'الدرس التالي') + '</button></div>'
-      + '</div></section>';
-    return h;
-  }
-
-  /* ---------- behaviour ---------- */
-  var seen = {};
-  function mark(key, kind) { try { window.__zmMark && window.__zmMark(key, kind); } catch (e) {} }
-  function setStep(sol, k, full) {
-    var steps = sol.querySelectorAll('.zm-step'), n = steps.length, card = sol.closest('.zm-p');
-    steps.forEach(function (s, q) { s.hidden = full ? false : q > k; s.classList.toggle('cur', !full && q === k); });
-    sol.dataset.k = k; sol.querySelector('.zm-prog').textContent = full ? 'Full Solution · ' + n + ' steps' : 'Step ' + (k + 1) + ' / ' + n;
-    sol.querySelectorAll('.zm-dots i').forEach(function (d, q) { d.classList.toggle('on', full || q <= k); });
-    var end = full || k >= n - 1, done = sol.dataset.done === '1' || (end && sol.dataset.shown === '1');
-    sol.querySelector('[data-zm="prev"]').disabled = full || k === 0;
-    var nb = sol.querySelector('[data-zm="next"]');
-    nb.textContent = full ? 'ارجع للحل التدريجي' : k < n - 2 ? 'Next Step' : k === n - 2 ? 'Next Step' : 'Final Answer';
-    nb.dataset.mode = full ? 'steps' : '';
-    sol.querySelector('[data-zm="full"]').hidden = !!full;
-    if (!full && steps[k]) { try { steps[k].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
-    return done;
-  }
-  function reveal(sol) {
-    sol.dataset.done = '1'; sol.querySelector('.zm-ans').hidden = false;
-    var card = sol.closest('.zm-p'); card.querySelectorAll('.zm-after').forEach(function (a) { a.hidden = false; });
-    var z = sol.closest('.zm'), key = z.dataset.key, j = +card.dataset.zp;
-    (seen[key] = seen[key] || {})[j] = 1;
-    var tab = z.querySelector('.zm-tab[data-j="' + j + '"]'); if (tab) tab.classList.add('seen');
-    if (Object.keys(seen[key]).length >= z.querySelectorAll('.zm-p').length) mark(key, 'read');
-  }
-  function showProb(z, j) {
-    var ps = z.querySelectorAll('.zm-p'); if (j < 0 || j >= ps.length) return;
-    ps.forEach(function (p, q) { p.hidden = q !== j; });
-    z.querySelectorAll('.zm-tab').forEach(function (t, q) { t.setAttribute('aria-current', q === j ? 'true' : 'false'); });
-    z.dataset.j = j;
-    z.querySelector('[data-zm="pprev"]').disabled = j === 0;
-    var nx = z.querySelector('[data-zm="pnext"]'); nx.textContent = j < ps.length - 1 ? 'المسألة التالية' : 'لاختبار الدرس'; nx.dataset.end = j < ps.length - 1 ? '' : '1';
-    try { z.querySelector('.zm-tabs').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
-  }
-  function check(pr, hintOnly) {
-    var card = pr.closest('.zm-p'), z = pr.closest('.zm'), key = z.dataset.key, P = D[key].P[+card.dataset.zp].pr, msg = pr.querySelector('.zm-msg');
-    var tries = (+pr.dataset.tries || 0);
-    if (hintOnly) {
-      var first = 0; for (var q = 0; q < P.in.length; q++) { var el = pr.querySelector('[data-zi="' + q + '"]'); if (!el.classList.contains('ok')) { first = q; break; } }
-      var f = P.in[first]; msg.hidden = false; msg.className = 'zm-msg'; msg.style.background = 'var(--amber-soft)'; msg.innerHTML = '<b>تلميح للخانة: ' + m(f.k) + '</b>' + m(f.h || P.hint || ''); return;
-    }
-    msg.style.background = '';
-    var bad = -1;
-    P.in.forEach(function (f, q) {
-      var el = pr.querySelector('[data-zi="' + q + '"]'), ok;
-      if (f.opts) ok = el.value !== '' && +el.value === f.v; else ok = same(num(el.value), f.v, f.tol);
-      el.classList.toggle('ok', ok); el.classList.toggle('bad', !ok && el.value !== '');
-      if (!ok && bad < 0) bad = q;
-    });
-    msg.hidden = false;
-    if (bad < 0) { msg.className = 'zm-msg ok'; msg.innerHTML = '<b>صح عليك!</b>' + (P.done ? m(P.done) : 'حليتها بنفسك بنفس الطريقة.'); pr.querySelector('[data-zm="psol"]').hidden = false; return; }
-    tries++; pr.dataset.tries = tries;
-    var f2 = P.in[bad], el2 = pr.querySelector('[data-zi="' + bad + '"]');
-    msg.className = 'zm-msg bad';
-    msg.innerHTML = el2.value === '' ? '<b>باقي خانة فاضية: ' + m(f2.k) + '</b>' + m(f2.h || '') :
-      '<b>الغلط في ' + (f2.st ? 'الخطوة: ' + m(f2.st) : 'الخانة: ' + m(f2.k)) + '</b>' + m(f2.w || 'راجع هذي الخطوة.') + (f2.h ? '<br><b style="display:inline">تلميح:</b> ' + m(f2.h) : '') + (tries >= 2 ? '<br>تقدر تشوف الحل كامل من زر «اعرض الحل».' : ' جرّب مرة ثانية.');
-    if (tries >= 2) pr.querySelector('[data-zm="psol"]').hidden = false;
-    try { el2.focus(); } catch (e) {}
-  }
-  function answer(tq, i) {
-    var t = tq.closest('.zm-test'), key = t.dataset.zt, k = +tq.dataset.k, Q = D[key].T[k], msg = tq.querySelector('.zm-msg');
-    if (tq.dataset.ans) return;
-    tq.dataset.ans = String(i);
-    tq.querySelectorAll('.zm-opt').forEach(function (b) { var q = +b.dataset.zo; b.disabled = true; if (q === Q.a) b.classList.add('ok'); if (q === i && i !== Q.a) b.classList.add('bad'); });
-    var ok = i === Q.a; t.dataset.score = (+t.dataset.score || 0) + (ok ? 1 : 0);
-    msg.hidden = false; msg.className = 'zm-msg ' + (ok ? 'ok' : 'bad');
-    msg.innerHTML = ok ? '<b>صح</b>' + (Q.why ? m(Q.why) : '') : '<b>غلط. الصحيح: ' + m(Q.o[Q.a]) + '</b>';
-    tq.querySelector('.zm-sol').hidden = false; tq.querySelector('.zm-nav').hidden = false;
-  }
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-zm], .zm-opt'); if (!b || !b.closest('.zm')) return;
-    var z = b.closest('.zm'), act = b.dataset.zm;
-    if (b.classList.contains('zm-opt')) { answer(b.closest('.zm-tq'), +b.dataset.zo); return; }
-    if (act === 'tab') { showProb(z, +b.dataset.j); return; }
-    if (act === 'pprev') { showProb(z, (+z.dataset.j || 0) - 1); return; }
-    if (act === 'pnext') { if (b.dataset.end) { var t = z.querySelector('.zm-test'); if (t) try { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (er) {} } else showProb(z, (+z.dataset.j || 0) + 1); return; }
-    var sol = b.closest('.zm-solve');
-    if (sol) {
-      var n = +sol.dataset.n, k = +sol.dataset.k || 0;
-      if (act === 'full') { setStep(sol, k, true); reveal(sol); return; }
-      if (act === 'prev') { setStep(sol, Math.max(0, k - 1)); return; }
-      if (act === 'next') {
-        if (b.dataset.mode === 'steps') { setStep(sol, n - 1); return; }
-        if (k < n - 1) setStep(sol, k + 1); else { reveal(sol); try { sol.querySelector('.zm-ans').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (er) {} }
-        return;
-      }
-    }
-    var pr = b.closest('.zm-pr');
-    if (pr) { if (act === 'check') check(pr); else if (act === 'hint') check(pr, true); else if (act === 'psol') { pr.querySelector('.zm-sol').hidden = false; b.hidden = true; } return; }
-    var tq = b.closest('.zm-tq');
-    if (act === 'tnext' && tq) {
-      var t2 = tq.closest('.zm-test'), all = t2.querySelectorAll('.zm-tq'), k2 = +tq.dataset.k;
-      tq.hidden = true;
-      if (k2 < all.length - 1) { all[k2 + 1].hidden = false; }
-      else { var end = t2.querySelector('.zm-tend'), s = +t2.dataset.score || 0; end.hidden = false; end.querySelector('.zm-score').textContent = 'نتيجتك: ' + s + ' من ' + all.length + (s === all.length ? ' 👏' : s >= Math.ceil(all.length * 0.6) ? '' : (window.ZM_POINTS ? ' · راجع النقاط وأعد المحاولة' : ' · راجع المسائل وأعد المحاولة')); mark(t2.dataset.zt, 'quiz'); if (!t2.closest('.zm').querySelector('.zm-p')) mark(t2.dataset.zt, 'read'); }
-      try { t2.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (er) {}
-      return;
-    }
-    if (act === 'tagain') {
-      var t3 = b.closest('.zm-test'); t3.dataset.score = 0; t3.querySelector('.zm-tend').hidden = true;
-      t3.querySelectorAll('.zm-tq').forEach(function (q, x) { q.hidden = x > 0; delete q.dataset.ans; q.querySelectorAll('.zm-opt').forEach(function (o) { o.disabled = false; o.classList.remove('ok', 'bad'); }); q.querySelector('.zm-msg').hidden = true; q.querySelector('.zm-sol').hidden = true; q.querySelector('.zm-nav').hidden = true; });
-    }
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && e.target.matches && e.target.matches('.zm-pr input')) { e.preventDefault(); check(e.target.closest('.zm-pr')); }
-  });
-  window.ZM = { has: function (c, i) { return !!D[c + '-' + i]; }, lesson: lesson, m: m, num: num };
-})();
-</script>
+<script>window.__LX_COURSE="eng";</script>
 <script>
 /* ===================== «زبدة» lesson design: structure added on top of every lesson =====================
    Nothing is removed: long lines are split at «·» into rows, arrow chains become small diagrams, code gets a window
@@ -904,7 +492,7 @@ for(var k in T){if(ZMD[k])ZMD[k].T=T[k];}})();
   });
 
   function enhance() {
-    if (window.__LANG === 'en') { document.querySelectorAll('.lesson:not(.zml)').forEach(function (l) { map(l); }); document.querySelectorAll('.lbody pre').forEach(code); document.querySelectorAll('.lbody table').forEach(table); return; }
+    if (window.__LANG === 'en') { document.querySelectorAll('.lesson').forEach(function (l) { map(l); }); document.querySelectorAll('.lbody pre').forEach(code); document.querySelectorAll('.lbody table').forEach(table); return; }
     document.querySelectorAll('.lesson:not([data-lx])').forEach(function (l) {
       l.setAttribute('data-lx', '1');
       var body = l.querySelector('.lbody'); if (!body) return;
@@ -925,7 +513,7 @@ for(var k in T){if(ZMD[k])ZMD[k].T=T[k];}})();
      switching the page to English undoes it. */
   var AR = /[؀-ۿ]/, LAT = /[A-Za-z]/;
   var DIR_SEL = 'li, p, td, th, dd, dt, h1, h2, h3, h4, h5, label, summary, figcaption, blockquote, .msg, .in, .qtext, .src, .course, .fmt span, .lx-node, .opt, .kwe, .kwcard li, .lx-row, .lx-lead, .note, .warn, .how, .what, .idea, .endef, .ans, .why, .exp, .hint';
-  var NOT_TEXT = '.zm, .katex, pre, code, textarea, input, svg, script, style, .lx-code, .uml, .mono, .schema, .mat, .grid8, .arr, .bpt, .gsvg, .dstree, .code-in';
+  var NOT_TEXT = 'pre, code, textarea, input, svg, script, style, .lx-code, .uml, .mono, .schema, .mat, .grid8, .arr, .bpt, .gsvg, .dstree, .code-in';
   var TAGS = '.src, .freq, .lx-tag, .badge, .num, .why, .exp, .hint';   // tags, and answer notes (they get their own direction)
   function ownText(e) {
     var w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var c = n.parentElement.closest(TAGS); return c && c !== e && e.contains(c) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), t = '', n;
@@ -3524,7 +3112,7 @@ const blank=()=>({quiz:{},code:{},test:{},ex:{},mid:{},seen:{},read:{},view:'c1'
 let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 if(state.mv!==2){state.mid={};Object.keys(state.ex).filter(x=>x[0]==='m').forEach(x=>delete state.ex[x]);state.mv=2;}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};window.__zmMark=(k,kind)=>{try{if(!state[kind][k]){state[kind][k]=1;save();refresh()}}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 const CHAPTERS=[C1,C2,C3,C4,C5,C6];
 const CNAME=c=>{const ch=CHAPTERS.find(x=>String(x.num)===String(c));return ch&&ch.label?ch.label:A('الفصل ','Chapter ')+c};
 const lessonKey=(c,i)=>c+'-'+i;
@@ -3578,7 +3166,6 @@ const CALC={
  pwm:v=>[`analogWrite(9, ${v})`,`duty cycle = ${v} / 255 = ${(v/255*100).toFixed(1)} %`,`average voltage = ${(v/255*5).toFixed(2)} V  (of 5 V)`]};
 const CALCMAX={adc:1023,pwm:255};
 function initDemo(id,l){
-  {const sec=document.getElementById(id);if(sec&&sec.classList.contains('zml'))return}
   const d=l.demo;if(!d||typeof d==='string')return;
   if(d.type==='sim'){SIMUI.init(id,l);return}
   if(d.type==='calc'){const inp=document.getElementById(id+'-cin'),out=document.querySelector('#'+id+'-calc .calcout'),bar=document.querySelector('#'+id+'-calc .calcbar i');
@@ -3602,7 +3189,6 @@ function initDemo(id,l){
 
 /* ---------- lesson markup ---------- */
 function lessonHTML(ch,l,k){
-  if(window.ZM&&ZM.has(ch.num,k+1))return ZM.lesson(ch,l,k);
   const i=k+1,c=ch.num,id=`l${c}-${i}`,last=i===ch.lessons.length,next=last?`lf${c}`:`l${c}-${i+1}`;
   const errs=l.errs&&l.errs.length?`<ul class="errs">${l.errs.map(([a,b])=>`<li><span class="in">${esc(a)}</span><span class="msg">${esc(b)}</span></li>`).join('')}</ul>`:'';
   return `<section class="lesson" id="${id}" data-c="${c}" data-i="${i}">
@@ -5196,7 +4782,7 @@ const blank=()=>({quiz:{},code:{},test:{},ex:{},mid:{},seen:{},read:{},view:'c1'
 let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 if(state.mv!==2){state.mid={};Object.keys(state.ex).filter(x=>x[0]==='m').forEach(x=>delete state.ex[x]);state.mv=2;}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};window.__zmMark=(k,kind)=>{try{if(!state[kind][k]){state[kind][k]=1;save();refresh()}}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 const CHAPTERS=[C1,C2,C3,C4,C5,C6];
 const CNAME=c=>{const ch=CHAPTERS.find(x=>String(x.num)===String(c));return ch&&ch.label?ch.label:'Chapter '+c};
 const lessonKey=(c,i)=>c+'-'+i;
@@ -5250,7 +4836,6 @@ const CALC={
  pwm:v=>[`analogWrite(9, ${v})`,`duty cycle = ${v} / 255 = ${(v/255*100).toFixed(1)} %`,`average voltage = ${(v/255*5).toFixed(2)} V  (of 5 V)`]};
 const CALCMAX={adc:1023,pwm:255};
 function initDemo(id,l){
-  {const sec=document.getElementById(id);if(sec&&sec.classList.contains('zml'))return}
   const d=l.demo;if(!d||typeof d==='string')return;
   if(d.type==='sim'){SIMUI.init(id,l);return}
   if(d.type==='calc'){const inp=document.getElementById(id+'-cin'),out=document.querySelector('#'+id+'-calc .calcout'),bar=document.querySelector('#'+id+'-calc .calcbar i');
@@ -5274,7 +4859,6 @@ function initDemo(id,l){
 
 /* ---------- lesson markup ---------- */
 function lessonHTML(ch,l,k){
-  if(window.ZM&&ZM.has(ch.num,k+1))return ZM.lesson(ch,l,k);
   const i=k+1,c=ch.num,id=`l${c}-${i}`,last=i===ch.lessons.length,next=last?`lf${c}`:`l${c}-${i+1}`;
   const errs=l.errs&&l.errs.length?`<ul class="errs">${l.errs.map(([a,b])=>`<li><span class="in">${esc(a)}</span><span class="msg">${esc(b)}</span></li>`).join('')}</ul>`:'';
   return `<section class="lesson" id="${id}" data-c="${c}" data-i="${i}">

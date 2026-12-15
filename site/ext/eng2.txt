@@ -1,401 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>window.__LX_COURSE="eng2";</script><link rel="stylesheet" href="/vendor/katex/katex.min.css"><script src="/vendor/katex/katex.min.js"></script><style>/* «زبدة» math problems: one problem at a time, its solution step by step */
-.zm{--zm-eq:var(--accent-soft);font-size:15.5px;line-height:1.75}
-.zm .katex{font-size:1.08em;direction:ltr;unicode-bidi:isolate}
-.zm .katex-display{display:inline-block;max-width:100%;margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0;text-align:initial;vertical-align:middle}
-.zm .katex-display>.katex{white-space:nowrap}
-.zm .eq,.zm-law .f,.zm-ans .v,.zm-sum .it .f,.zm-sol li>div{text-align:center;direction:ltr;max-width:100%;overflow-x:auto}
-.zm-intro{margin:0 0 12px;color:var(--muted);font-size:14px}
-.zm-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.zm-tab{font:inherit;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
-.zm-tab[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
-.zm-tab.seen:not([aria-current="true"])::after{content:"✓";color:var(--ok);font-weight:700}
-.zm-tab.t2{border-style:dashed}
-.zm-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface)}
-.zm-card+.zm-card{margin-top:14px}
-.zm-sec{margin-top:16px}
-.zm-sec:first-child{margin-top:0}
-.zm-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15px;font-weight:700;color:var(--ink)}
-.zm-h .n{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:12.5px}
-.zm-src{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--amber-soft);color:var(--amber);margin-bottom:8px}
-.zm-src.gen{background:var(--accent-soft);color:var(--accent)}
-.zm-q{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--bg);border-radius:10px;padding:12px 14px;font-size:15.5px}
-.zm-q p{margin:0}.zm-q p+p{margin-top:6px}
-.zm-gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.zm-gr>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.zm-gr b{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
-.zm-gr ul{margin:0;padding-inline-start:18px}
-.zm-terms{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
-.zm-terms li{font-size:14px}.zm-terms .tt{font-weight:700;direction:ltr;unicode-bidi:isolate}
-.zm-law{border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px;background:var(--accent-soft)}
-.zm-law .f{text-align:center;font-size:1.05em}
-.zm-law dl{margin:8px 0 0;display:grid;gap:4px}
-.zm-law dt{font-weight:700;font-size:13px;color:var(--accent)}.zm-law dd{margin:0 0 4px;font-size:14.5px}
-.zm-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.zm-prog{font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px}
-.zm-dots{display:flex;gap:4px;flex:1;min-width:80px}
-.zm-dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
-.zm-dots i.on{background:var(--accent)}
-.zm-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.zm-step{border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
-.zm-step.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.zm-step .sh{display:flex;gap:8px;align-items:baseline;font-weight:700;font-size:14.5px}
-.zm-step .sh span{font-size:12px;color:var(--accent);white-space:nowrap}
-.zm-step .eq{background:var(--zm-eq);border-radius:8px;padding:6px 10px;margin:8px 0;direction:ltr;text-align:center}
-.zm-step .ex{margin:0}
-.zm-step .wy,.zm-step .nx{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
-.zm-step .wy b,.zm-step .nx b{color:var(--ink)}
-.zm-step{animation:zmIn .25s ease}
-@keyframes zmIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.zm-step{animation:none}}
-.zm-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.zm .btn[disabled]{opacity:.45;cursor:default}
-.zm-ans{margin-top:12px;border:2px solid var(--ok);background:var(--ok-soft);border-radius:12px;padding:12px 14px}
-.zm-ans .l{font-size:12.5px;font-weight:700;color:var(--ok)}
-.zm-ans .v{color:var(--ink);font-size:1.12em;direction:ltr;text-align:center;margin:4px 0}
-.zm-ans .ck{margin:6px 0 0;font-size:13.5px}
-.zm-zb{border-radius:12px;padding:12px 14px;background:var(--amber-soft)}
-.zm-zb ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
-.zm-zb li b{color:var(--amber)}
-.zm-pr .pq{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--bg);border-radius:10px;padding:10px 12px}
-.zm-in{display:grid;gap:8px;margin-top:10px}
-.zm-in label{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:10px;align-items:center;font-size:14px}
-.zm-in label .k{direction:ltr;text-align:left}
-.zm-in input,.zm-in select{font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);direction:ltr;min-width:0}
-.zm-in input.bad,.zm-in select.bad{border-color:var(--bad);background:var(--bad-soft)}
-.zm-in input.ok,.zm-in select.ok{border-color:var(--ok);background:var(--ok-soft)}
-.zm-msg{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:14.5px}
-.zm-msg.bad{background:var(--bad-soft);color:var(--ink);border:1px solid var(--bad)}
-.zm-msg.ok{background:var(--ok-soft);border:1px solid var(--ok)}
-.zm-msg b{display:block;margin-bottom:2px}
-.zm-sol{margin-top:10px}
-.zm-sol ol{margin:0;padding-inline-start:20px;display:grid;gap:6px}
-.zm-test .tq{direction:ltr;text-align:left;unicode-bidi:isolate;font-weight:600;margin:6px 0 10px}
-.zm-opts{display:grid;gap:8px}
-.zm-opt{font:inherit;text-align:left;direction:ltr;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.zm-opt:hover:not([disabled]){border-color:var(--accent)}
-.zm-opt.ok{border-color:var(--ok);background:var(--ok-soft)}
-.zm-opt.bad{border-color:var(--bad);background:var(--bad-soft)}
-.zm-opt[disabled]{cursor:default}
-.zm-score{font-size:1.1em;font-weight:700}
-.zm-sum{display:grid;gap:10px}
-.zm-sum .it{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.zm-sum .it h4{margin:0 0 4px;font-size:14.5px}
-.zm-sum .it .f{text-align:center;background:var(--accent-soft);border-radius:8px;padding:4px 8px;margin:6px 0}
-.zm-sum .it dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px}
-.zm-sum .it dt{font-weight:700;color:var(--muted)}.zm-sum .it dd{margin:0}
-.zm-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:14px}
-@media (max-width:620px){.zm{font-size:15px}.zm-card{padding:12px}.zm-gr{grid-template-columns:1fr}.zm-in label{grid-template-columns:1fr;gap:4px}.zm-sum .it dl{grid-template-columns:1fr}.zm-nav .btn{flex:1 1 auto}}
-/* grid children may shrink, so a wide equation scrolls inside its box instead of widening the page */
-.zm-steps,.zm-sum,.zm-opts,.zm-sol ol,.zm-terms,.zm-zb ul{grid-template-columns:minmax(0,1fr)}
-.zm-step,.zm-sum .it,.zm-opt,.zm-sol li,.zm-card,.zm-sec,.zm-law,.zm-ans,.zm-q,.zm-pr .pq{min-width:0;max-width:100%}
-.zm-opt{overflow-x:auto}
-
-.zm-ptl{margin:0;padding:0 22px 0 0;display:grid;gap:10px}.zm-ptl li{line-height:1.9}.zm-ptl li.hot{background:color-mix(in srgb,var(--accent,#2563eb) 8%,transparent);border-radius:10px;padding:6px 10px}.zm-hot{display:inline-block;font-size:12px;font-weight:700;color:var(--accent,#2563eb);border:1px solid currentColor;border-radius:999px;padding:0 8px;margin-inline-end:6px}
-</style><script>window.ZM_POINTS = true;
-window.ZMSRC = { px: 'من الاختبارات السابقة', nt: 'سؤال تدريبي', ex: 'مثال من الكتاب', bk: 'تمرين من الكتاب', pr: 'نموذج تدريبي' };
-
-(function(){var R=String.raw;var ZMD=window.ZMD=window.ZMD||{};
-ZMD["1-1"]={P:[],pts:[{"t": "الكتابة الأكاديمية: أسلوب الجامعات، نبرته رسمية وواضحة ويتبع قواعد معيّنة", "hot": false}, {"t": "أشكالها: essays و research papers و literature reviews و dissertations", "hot": false}, {"t": "أغراضها: تقرير عن بحث سويته، أو جواب سؤال، أو نقاش موضوع ورأيك فيه", "hot": false}, {"t": "خصائصها الأربع: formal tone (بدون عامية) و objectivity و clarity و adding resources", "hot": false}, {"t": "Objectivity: تعتمد على الدليل والمنطق بدل رأيك الشخصي، مو ”بدون مصادر”", "hot": false}, {"t": "المصادر والمراجع تعطي مصداقية وتمنع السرقة الأدبية (plagiarism)", "hot": false}, {"t": "كلمات مثل super و kids و gonna و a lot of غير رسمية", "hot": false}]};
-ZMD["1-2"]={P:[],pts:[{"t": "Notes: النقاط الأساسية لاستخدامك الشخصي، و report: وصف لشي سويته (تجربة، استبيان)", "hot": false}, {"t": "Project: بحث فردي أو جماعي والطالب يختار الموضوع", "hot": false}, {"t": "Essay: الأشهر، والعنوان من الدكتور، وطوله 1,000 لين 5,000 كلمة", "hot": false}, {"t": "Dissertation: الأطول (20,000 كلمة وفوق) لدرجة أعلى", "hot": false}, {"t": "Foreword: يكتبه شخص ثاني، و preface: يكتبه المؤلف نفسه", "hot": false}, {"t": "References: المصادر اللي اقتبست منها، و bibliography: كل المصادر اللي رجعت لها", "hot": false}, {"t": "Findings: النتائج، و discussion: تفسير النتائج", "hot": false}]};
-ZMD["1-3"]={P:[],pts:[{"t": "Simple sentence: جملة مستقلة وحدة (فاعل + فعل) تعطي فكرة كاملة", "hot": false}, {"t": "فاعل واحد وفعلين تظل simple: ”I woke up and ate breakfast”", "hot": false}, {"t": "Compound: جملتين مستقلتين بفاصلة + FANBOYS (for و and و nor و but و or و yet و so)", "hot": false}, {"t": "Complex: جملة مستقلة + جملة تابعة بأداة مثل because و although و when و since", "hot": false}, {"t": "since و as أدوات تبعية، مو FANBOYS", "hot": false}, {"t": "”because of + اسم” phrase مو clause، فالجملة تظل simple", "hot": false}, {"t": "لو الجملة التابعة جت أول، حط فاصلة بعدها", "hot": false}]};
-ZMD["2-1"]={P:[],pts:[{"t": "خصائص النص الأكاديمي: مفردات رسمية، ومصادر مذكورة، وأسلوب موضوعي غير شخصي، ووضوح ودقة", "hot": false}, {"t": "Textbook: مرتب وموثوق لكن ممكن يكون قديم أو غالي أو يبسّط الجدل", "hot": false}, {"t": "Journal article: محكّم (peer-reviewed) وأعلى موثوقية", "hot": false}, {"t": "Edited book: فصول لمؤلفين مختلفين مع محرر، وعيبه أساليب مختلفة", "hot": false}, {"t": "Website: متاح ومحدث وغالبًا مجاني، بس موثوقيته تختلف", "hot": true}, {"t": "Newspaper و magazine: للعامة ومو محكّمة", "hot": false}, {"t": "Official report: موثوق بس ممكن يميل لأهداف سياسية", "hot": false}]};
-ZMD["2-2"]={P:[],pts:[{"t": "Reading list: كتب ومقالات مقررة أو مقترحة، وما يلزم تقرا كل كلمة", "hot": false}, {"t": "APA للكتاب: <b dir=\"ltr\" lang=\"en\">Author, A. A. (Year). Title. Publisher.</b>، والسنة بعد المؤلف", "hot": false}, {"t": "MLA للكتاب: <b dir=\"ltr\" lang=\"en\">Last, First. Title. Publisher, Year.</b>، والسنة قرب الآخر", "hot": false}, {"t": "APA يستخدم &amp; بين المؤلفين، و MLA يستخدم and", "hot": false}, {"t": "في MLA المؤلف الثاني ما ينقلب (Thomas D. Rossing)", "hot": false}, {"t": "عنوان الكتاب مائل، وعنوان المقال بين ” ” في MLA", "hot": false}, {"t": "في مقال APA: <b dir=\"ltr\" lang=\"en\">212(1)</b> = المجلد والعدد", "hot": false}]};
-ZMD["2-3"]={P:[],pts:[{"t": "فهرس المكتبة online: بالعنوان والمؤلف البحث سهل، وبالموضوع لازم تنوّع كلمات البحث", "hot": false}, {"t": "كلمة بحث محددة جدًا تعطي نتائج قليلة، والعامة تعطي أكثر (3 مقابل 57)", "hot": false}, {"t": "حقول الكتالوج: Full details و Year و Location (أي مكتبة) و Holdings (كم نسخة ومعارة أو لا)", "hot": false}, {"t": "الكتاب اللي له أكثر من طبعة يعتبر ناجح، وخذ الأحدث", "hot": false}, {"t": "E-journals وقواعد البيانات توصل لها من بوابة المكتبة", "hot": false}, {"t": "اقرا الـ abstract أول عشان تعرف إذا المقال يفيدك", "hot": false}]};
-ZMD["3-1"]={P:[],pts:[{"t": "ما تقدر تقرا كل شي، فالقراءة مرحلتين: اختر بعناية، ثم قيّم اللي اخترته بعمق ونقد", "hot": false}, {"t": "الأسلوب النقدي: تتحدى اللي تقراه بدل ما تقبله كأنه موثوق", "hot": false}, {"t": "الخطوات الخمس: العنوان والعنوان الفرعي، ثم survey (abstract و contents و index)", "hot": false}, {"t": "ثم skim (للفكرة العامة: يفيدك؟)، ثم intensive (بتمعن مع ملاحظات)، ثم extensive", "hot": false}, {"t": "العنوان الفرعي يعطي التركيز المحدد", "hot": false}, {"t": "Contents: الفصول بالترتيب، و index: أبجدي ويوضح إذا الشخص أو الموضوع مذكور وكم مرة", "hot": false}]};
-ZMD["3-2"]={P:[],pts:[{"t": "الـ abstract: ملخص في المقالات العلمية يساعدك تقرر تقرا المقال كامل أو لا", "hot": false}, {"t": "ترتيبه أربعة: background ثم aim (الهدف والفكرة) ثم method ثم results", "hot": false}, {"t": "الطلاب عادة يقرون الـ abstracts، ما يكتبونها", "hot": false}, {"t": "Fact: شي ينقاس ونتأكد منه (”The exam starts at 9:00”)", "hot": false}, {"t": "Opinion: حكم شخصي، وكلمات مثل best و terrible و amazing و difficult تدل عليه", "hot": false}, {"t": "الحقيقة ممكن تكون غلط، فتأكد منها حتى لو فيها رقم", "hot": false}]};
-ZMD["3-3"]={P:[],pts:[{"t": "مصادر الإنترنت كثيرة، فقيّم أي مصدر مو في القائمة: الموقع والمؤلف واللغة والأخطاء", "hot": false}, {"t": "<b dir=\"ltr\" lang=\"en\">.ac</b> و <b dir=\"ltr\" lang=\"en\">.edu</b> أكاديمي، و <b dir=\"ltr\" lang=\"en\">.gov</b> حكومي، و <b dir=\"ltr\" lang=\"en\">.org</b> تأكد من هدف المنظمة، و <b dir=\"ltr\" lang=\"en\">.com</b> تجاري", "hot": false}, {"t": "الـ domain لحاله ما يضمن الموثوقية", "hot": false}, {"t": "Red flags: بدون مؤلف أو تاريخ، وأخطاء إملائية كثيرة، ورأي متطرف أو من جهة وحدة، ولغة عامية", "hot": false}, {"t": "التفكير النقدي: تسأل وتقيّم، حتى مع المصدر الموثوق، مو قبول سلبي", "hot": false}, {"t": "الأسئلة الست: وش الأفكار الأساسية؟ منطقية؟ فيه أمثلة؟ فيه تحيز (bias)؟ فيه دليل؟ توافق؟", "hot": false}]};
-ZMD["4-1"]={P:[],pts:[{"t": "التخطيط ثلاث خطوات: حلّل كلمات العنوان، ثم قرر كم مساحة لكل جزء، ثم سوّ outline", "hot": false}, {"t": "Analyse: فكك لأجزاء وعلاقاتها، و describe: تفاصيل", "hot": false}, {"t": "Evaluate و assess: حكم على القيمة مع أسباب", "hot": false}, {"t": "Discuss: آراء وجوانب مختلفة (مزايا وعيوب)، مو لازم حكم نهائي", "hot": false}, {"t": "Illustrate: أعط أمثلة (مو ارسم)", "hot": false}, {"t": "Outline: مختصر وواضح (الهيكل)، و summarise: العناصر الأساسية", "hot": false}]};
-ZMD["4-2"]={P:[],pts:[{"t": "تحليل العنوان خمس خطوات: لقّ فعل التعليمات، ثم وش يطلب، ثم الموضوع", "hot": false}, {"t": "ثم السياق (زمان أو مكان أو فئة أو مجال)، ثم كم مهمة فيه", "hot": false}, {"t": "السياق يحد إجابتك، ولو تجاهلته (مثل since 2010) تنقص درجتك", "hot": false}, {"t": "بعض العناوين فيها مهمتين: ”Summarise ... and discuss ...”، فجاوب الاثنين", "hot": false}, {"t": "الموضوع = وش تكتب عنه، مو كلمة التعليمات", "hot": false}, {"t": "كلمات التعليمات غالبًا تجي أول السؤال", "hot": true}]};
-ZMD["4-3"]={P:[],pts:[{"t": "Brainstorming: أفكار كثيرة بحرية وبدون نقد وبأي ترتيب، ويفيد لما الوقت قصير (بالاختبار)", "hot": true}, {"t": "طول المقال غالبًا 1,000 لين 5,000 كلمة، و ±5% مقبول", "hot": true}, {"t": "المقدمة والخاتمة مع بعض 20%، والباقي للـ body", "hot": false}, {"t": "مثال: 2,000 كلمة تعطي 400 للمقدمة والخاتمة و 1,600 للـ body", "hot": false}, {"t": "±5% من 2,000 = من 1,900 لين 2,100", "hot": false}, {"t": "المراجع عادة ما تنحسب في عدد الكلمات", "hot": false}]};
-ZMD["4-4"]={P:[],pts:[{"t": "Outline: خريطة المقال، توضح الهيكل وترتيب المحتوى، غالبًا بأرقام أو نقاط", "hot": true}, {"t": "كل ما فيه تفاصيل أكثر صارت الكتابة أسهل، وفي الـ coursework يتعدّل وأنت تقرا", "hot": false}, {"t": "ما له شكل ثابت: قائمة أو mind map", "hot": false}, {"t": "Outline خطي وهرمي ومفصل (للأوراق والتقارير)، و mind map غير خطي ومرئي (للعصف الذهني)", "hot": false}, {"t": "العنوان بمهمتين يحتاج جزء لكل مهمة في الـ outline", "hot": false}]};
-ZMD["5-1"]={P:[],pts:[{"t": "الفكرة الرئيسية: أهم نقطة يبي الكاتب يوصلها عن الموضوع", "hot": true}, {"t": "في الفقرة اسمها topic sentence، وفي المقال كامل اسمها thesis statement", "hot": false}, {"t": "الاستراتيجيات الأربع: حدد الموضوع، ولخّص بجملة وحدة بكلماتك", "hot": false}, {"t": "وشوف أول وآخر جملة (الفكرة غالبًا فيهم)، ودوّر الأفكار المتكررة", "hot": true}, {"t": "النقاط المساندة لازم تتعلق بالعنوان، مو أي نقطة ممتعة", "hot": false}]};
-ZMD["5-2"]={P:[],pts:[{"t": "Note-making: ملاحظات بسيطة بكلماتك، تعيد صياغة أفكار غيرك حسب حاجتك", "hot": false}, {"t": "توفر وقت وتزيد الدقة، ولازم تفهمها بعد شهور", "hot": false}, {"t": "فوائدها: تبقى نشط، وتفهم، وتختار الأفكار الأساسية، وتتذكر، وتخطط وتراجع", "hot": false}, {"t": "القواعد: كلماتك بدون جمل كاملة، وبدون رأيك، ولا تنسى المصدر", "hot": true}, {"t": "اختصارات بنقطة في آخرها: ”Univ.” و ”Calif.” و ”govt.”", "hot": false}, {"t": "رموز: + تعني and، و &gt; تعني leads to، و = تعني equals، واحذف a و the و of و to", "hot": false}]};
-
-(function(){var T={};
-T["1-1"]=[{"src": "nt", "q": "Academic writing is characterised by:", "o": ["a formal tone, clarity and adherence to conventions", "slang, jokes and personal stories", "short messages with emoji and abbreviations", "emotional language and strong opinions"], "a": 0, "s": [["", "من التعريف."]]}, {"src": "nt", "q": "Which feature means relying on evidence and logical reasoning rather than personal opinions?", "o": ["Objectivity", "Formal tone", "Adding resources", "Clarity"], "a": 0, "s": [["", "موضوعي وغير منحاز."]]}, {"src": "nt", "q": "Which feature ensures credibility and avoids plagiarism?", "o": ["Adding resources (citations and references)", "A formal tone throughout the text", "Clarity of the main ideas in it", "Using long and complex sentences"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "Avoiding slang and colloquial expressions is part of:", "o": ["formal tone", "objectivity", "adding resources", "synthesis"], "a": 0, "s": [["", "Formal tone."]]}, {"src": "nt", "q": "Which is NOT one of the purposes of academic writing in the slides?", "o": ["to entertain friends with jokes", "to report on research the writer has conducted", "to answer a question the writer has been given", "to discuss a subject and synthesise others’ research"], "a": 0, "s": [["", "الباقي من السلايد."]]}];
-T["1-2"]=[{"src": "nt", "q": "Which is the most common type of written work, with the title given by the teacher?", "o": ["Essay", "Dissertation", "Project", "Notes"], "a": 0, "s": [["", "1,000–5,000 كلمة."]]}, {"src": "nt", "q": "The longest piece of writing normally done by a student (20,000+ words) is a:", "o": ["dissertation/thesis", "report (business)", "essay (short)", "paper (article)"], "a": 0, "s": [["", "للدرجات العليا غالبًا."]]}, {"src": "nt", "q": "A description of something a student has done, such as a survey or experiment, is a:", "o": ["report", "project", "paper", "foreword"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "A preface is:", "o": ["an introduction written by the author explaining the purpose of the work", "an introduction written by someone other than the author", "a list of sources consulted", "a summary of results"], "a": 0, "s": [["", "Foreword من شخص ثاني."]]}, {"src": "nt", "q": "Which part lists all sources consulted during the research?", "o": ["Bibliography", "References", "Appendices", "Notes"], "a": 0, "s": [["", "References = المستشهد بها."]]}];
-T["1-3"]=[{"src": "nt", "q": "A sentence with one independent clause is a:", "o": ["simple sentence", "compound sentence", "complex sentence", "fragment"], "a": 0, "s": [["", "subject + verb."]]}, {"src": "nt", "q": "”Scott was playing tennis, so Mary went to the beach.” is a:", "o": ["compound sentence", "simple sentence", "complex sentence", "question"], "a": 0, "s": [["", "so من FANBOYS."]]}, {"src": "nt", "q": "”Scott wore his hat because he was playing in the sun.” is a:", "o": ["complex sentence", "compound sentence", "simple sentence", "compound-complex sentence"], "a": 0, "s": [["", "because + clause."]]}, {"src": "nt", "q": "Which is a coordinating conjunction (FANBOYS)?", "o": ["yet", "although", "because", "unless"], "a": 0, "s": [["", "For And Nor But Or Yet So."]]}, {"src": "nt", "q": "Which is a subordinating conjunction of contrast?", "o": ["although", "because", "when", "where"], "a": 0, "s": [["", "من الجدول."]]}];
-T["2-1"]=[{"src": "nt", "q": "Which type of text is peer-reviewed and presents original research?", "o": ["Journal article", "Newspaper article", "Website", "Textbook"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "A collection of chapters by different authors compiled by one or more editors is:", "o": ["an edited book", "a textbook", "an e-book", "an official report"], "a": 0, "s": [["", "تعريف."]]}, {"src": "nt", "q": "A disadvantage of a textbook is that it:", "o": ["can become outdated quickly", "is not written by experts", "is never in a logical order", "is always peer-reviewed"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "Which is a disadvantage of newspapers and magazines?", "o": ["not academic or peer-reviewed", "too difficult for the public", "never about current events", "always too long"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "An official report is useful for:", "o": ["statistics and policy analysis", "entertainment and leisure", "personal opinions and views", "fiction and short stories"], "a": 0, "s": [["", "large-scale data."]]}];
-T["2-2"]=[{"src": "nt", "q": "In the APA citation ”Salinger, J. D. (1951). The catcher in the rye. Back Bay Books.”, ”Back Bay Books” is the:", "o": ["publisher", "author", "title", "edition"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "In APA style, the publication year comes:", "o": ["in brackets right after the author", "at the very end of the reference", "before the author’s name", "after the name of the publisher"], "a": 0, "s": [["", "(1951)."]]}, {"src": "nt", "q": "In the MLA book citation, ”2nd ed.” refers to the:", "o": ["edition", "volume", "issue", "pages"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "In ”Medical Journal of Australia, 212(1), 32-39”, the number 1 is the:", "o": ["issue", "volume", "page", "year"], "a": 0, "s": [["", "212 volume و 1 issue."]]}, {"src": "nt", "q": "In an MLA journal citation, the article title is written:", "o": ["in quotation marks", "in italics", "in capitals only", "in brackets"], "a": 0, "s": [["", "واسم المجلة مائل."]]}];
-T["2-3"]=[{"src": "nt", "q": "If you use a very specific search phrase in a library catalogue, you will probably:", "o": ["find only a few titles", "find thousands of titles", "find no catalogue", "get only websites"], "a": 0, "s": [["", "3 مقابل 57."]]}, {"src": "nt", "q": "Which catalogue field tells you how many copies the library holds and whether they are on loan?", "o": ["Holdings", "Location", "Year", "Full details"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "Which field tells you which library the book is kept in?", "o": ["Location", "Holdings", "Year", "Edition"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "If a book has had more than one edition, it suggests that:", "o": ["it is a successful title", "it is out of date", "it is not academic", "it has errors"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "Catalogue results are listed by year with:", "o": ["the most recent first", "the oldest first", "no order", "the cheapest first"], "a": 0, "s": [["", "استخدم الأحدث."]]}];
-T["3-1"]=[{"src": "nt", "q": "The two-stage process of selection is:", "o": ["carefully choose what you read, then assess it critically", "read everything first, then write a summary of it", "skim the texts quickly, then copy the useful parts", "ask a friend which texts are good, then read them"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "Skimming a text means reading it quickly to:", "o": ["get the gist and decide if it is relevant", "make detailed notes on every line", "memorise it for the exam", "check every reference it uses"], "a": 0, "s": [["", "خطوة 3."]]}, {"src": "nt", "q": "Which step comes first in the reading techniques?", "o": ["Read the title and subtitle carefully", "Read the whole text extensively first", "Skim the whole text quickly first", "Make notes on each paragraph first"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "In ”The Right to Have Rights: Citizenship Practice and the Political Constitution of the EU”, the part after the colon is the:", "o": ["subtitle", "title", "abstract", "index"], "a": 0, "s": [["", "التركيز المحدد."]]}, {"src": "nt", "q": "An alphabetical list of all topics and names in a book is the:", "o": ["index", "contents", "bibliography", "preface"], "a": 0, "s": [["", "من السلايد."]]}];
-T["3-2"]=[{"src": "nt", "q": "Abstracts are normally found in:", "o": ["journal articles", "newspapers", "novels", "dictionaries"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "What is the correct order of a standard abstract?", "o": ["background, aim, method, results", "results, method, aim, background", "aim, results, background, method", "method, background, results, aim"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "Which sentence is an opinion?", "o": ["Kuala Lumpur is a welcoming, bustling city.", "Kuala Lumpur is the capital of Malaysia.", "The exam starts at 9:00 a.m.", "Riyadh has over 7 million people."], "a": 0, "s": [["", "welcoming = حكم."]]}, {"src": "nt", "q": "Which sentence is a fact?", "o": ["The temperature today is 35°C.", "The weather today is terrible.", "Pizza tastes amazing.", "Exercise is boring."], "a": 0, "s": [["", "ينقاس."]]}, {"src": "nt", "q": "”Singapore was an ancient trading port” is given in the slides as an example of:", "o": ["a false fact", "an opinion", "a true fact", "an abstract"], "a": 0, "s": [["", "من السلايد."]]}];
-T["3-3"]=[{"src": "nt", "q": "Which URL feature suggests an academic source?", "o": [".ac. in the URL", ".com in the URL", "a long URL", "many advertisements"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "Spelling mistakes in an online text suggest:", "o": ["a careless approach", "high reliability", "peer review", "an official report"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "Which is a red flag for a website?", "o": ["no publication date", "formal, objective language", "references cited", "a named expert author"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "A .com website should be:", "o": ["evaluated carefully (commercial)", "trusted automatically", "ignored completely", "treated as government data"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "Critical thinking means:", "o": ["actively questioning and assessing what you read or hear", "accepting reliable texts without asking any questions", "memorising the texts that you read or hear", "reading only websites instead of printed books"], "a": 0, "s": [["", "من السلايد."]]}];
-T["4-1"]=[{"src": "nt", "q": "Which instruction word means ”give examples”?", "o": ["Illustrate", "Describe", "Outline", "Analyse"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "Which instruction word means ”decide the value or worth of a subject”?", "o": ["Assess / Evaluate", "Discuss / Debate", "Summarise / Outline", "Describe / Explain"], "a": 0, "s": [["", "حكم."]]}, {"src": "nt", "q": "”Break down into the various parts and their relationships” defines:", "o": ["analyse", "discuss", "illustrate", "trace"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "”Look at various aspects of a topic, compare benefits and drawbacks” defines:", "o": ["discuss", "describe", "summarise", "indicate"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "Which instruction word means ”make a proposal and support it”?", "o": ["Suggest / Indicate", "Outline / Trace", "Examine / Analyse", "Describe / Define"], "a": 0, "s": [["", "من السلايد."]]}];
-T["4-2"]=[{"src": "nt", "q": "In ”Summarise the reasons for climate change”, the subject is:", "o": ["reasons for climate change", "Summarise (the instruction)", "climate (one word only)", "the reasons only, nothing else"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "In ”Evaluate the effects of social media on teenagers in the last 10 years”, the context is:", "o": ["the last 10 years", "Evaluate", "social media", "effects"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "”Since 2010” in an essay title is an example of which type of context?", "o": ["time", "place", "age/group", "field"], "a": 0, "s": [["", "زمن."]]}, {"src": "nt", "q": "”In primary schools” or ”children” is which type of context?", "o": ["age/group", "time", "field", "method"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "”Summarise the causes and discuss the effects” requires you to:", "o": ["do both tasks", "only summarise", "only discuss", "choose one"], "a": 0, "s": [["", "خطوة 5."]]}];
-T["4-3"]=[{"src": "nt", "q": "As a basic guide, the introduction and conclusion together take about:", "o": ["20% of the essay", "50% of the essay", "5% of the essay", "80% of the essay"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "In a 2,000-word essay, the main body is approximately:", "o": ["1,600 words", "400 words", "1,000 words", "2,000 words"], "a": 0, "s": [["", "2,000 − 400."]]}, {"src": "nt", "q": "Coursework essays are normally between:", "o": ["1,000 and 5,000 words", "100 and 500 words", "20,000 and 30,000 words", "50 and 100 words"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "How much variation from the word limit is generally acceptable?", "o": ["5% more or less", "25%", "50%", "none at all"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "Brainstorming encourages participants to:", "o": ["propose any idea without fear of criticism", "reject most of the ideas immediately", "write full paragraphs before talking", "work only alone, without the group"], "a": 0, "s": [["", "من السلايد."]]}];
-T["4-4"]=[{"src": "nt", "q": "An outline is best described as:", "o": ["a map of your essay showing its structure", "the final version of the essay", "a list of the references you used", "a summary of one article you read"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "Mind mapping uses:", "o": ["nonlinear visuals to brainstorm and connect ideas", "a strict linear hierarchy of numbered headings", "only full sentences, written in a fixed order", "a table of word counts for each part of the essay"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "Outlining is best for:", "o": ["organising logical documents like academic papers or reports", "random creative doodles and quick sketches of ideas", "avoiding any planning at all before writing the essay", "writing the list of references at the end of the paper"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "Most outlines use:", "o": ["numbers and/or bullet points", "only pictures and drawings", "full paragraphs of text", "quotations from sources"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "With coursework, the outline:", "o": ["may be modified as you read more", "must never change", "is written after the essay", "is not needed"], "a": 0, "s": [["", "من السلايد."]]}];
-T["5-1"]=[{"src": "nt", "q": "When the main idea of a paragraph is stated directly, it is called the:", "o": ["topic sentence", "thesis statement", "abstract", "bibliography"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "In a multi-paragraph article, the main idea is expressed in the:", "o": ["thesis statement", "topic sentence of the last paragraph only", "index", "references"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "Strategy 2 asks you to summarise the passage:", "o": ["in your own words in one sentence", "by copying the first paragraph", "in three pages", "using only quotations"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "Authors often put the main idea:", "o": ["in or near the first or last sentence", "only in the middle of the paragraph", "in the references at the end", "in the title of another book"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "If a paragraph has too much information to summarise, you should look for:", "o": ["repetition of ideas, words or phrases", "the longest word in the paragraph", "the page number of the paragraph", "the publisher of the book"], "a": 0, "s": [["", "strategy 4."]]}];
-T["5-2"]=[{"src": "nt", "q": "Note-making is the process of:", "o": ["creating simple notes and rewriting them in your own words", "copying the whole text exactly as it is written", "writing a bibliography of all the sources", "reading the abstract only and nothing else"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "How many abbreviations must notes include, according to the slides?", "o": ["at least three, each with a full stop", "none at all, notes must be full words", "exactly one, written in capital letters", "at least ten, with no full stops"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "Which should NOT be included in notes?", "o": ["personal interpretations or opinions", "a meaningful title for the notes", "abbreviations for common words", "the source of the information"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "To keep notes simple, you should leave out:", "o": ["articles (a/the) and some prepositions (of/to)", "all the nouns in each of the sentences", "all the numbers, names and the dates", "all the verbs in each of the sentences"], "a": 0, "s": [["", "من السلايد."]]}, {"src": "nt", "q": "Why should you always record the source of your notes?", "o": ["it saves time when writing the list of references", "teachers give extra marks for it in every assignment", "it makes your notes longer and look more complete", "it replaces the abstract of the article that you read"], "a": 0, "s": [["", "من السلايد."]]}];
-for(var k in T){if(ZMD[k])ZMD[k].T=T[k];}})();
-
-})();</script><script>/* «زبدة» math problems (ZM): replaces a lesson's text with its problems, each solved step by step.
-   Data: window.ZMD['<chapter>-<lesson>'] = {P: problems, T: 5-question test, S: summary}. Progress goes to the page's own
-   state through window.__zmMark (read = every problem solved to its end, quiz = the test finished). */
-(function () {
-  'use strict';
-  var D = window.ZMD || {}, SRC = window.ZMSRC || {};
-  var K = function (tex, disp) {
-    try { return window.katex ? katex.renderToString(tex, { displayMode: !!disp, throwOnError: false, strict: 'ignore', output: 'html' }) : '<code>' + esc(tex) + '</code>'; }
-    catch (e) { return '<code>' + esc(tex) + '</code>'; }
-  };
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  // text with $$display$$ and $inline$ math; the rest is trusted HTML written with the data
-  function m(s) {
-    if (s == null) return '';
-    return String(s).replace(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g, function (_, d, i) { return d != null ? K(d, true) : K(i, false); });
-  }
-  var srcName = function (s) { return s && SRC[s] ? SRC[s] : ''; };
-  var isPast = function (s) { return !!(s && SRC[s] && !/^(nt|ex|bk|pr)$/.test(s)); };
-  function srcChip(s, from) {
-    if (isPast(s)) return '<span class="zm-src">اختبار سابق · ' + esc(from || srcName(s)) + '</span>';
-    return '<span class="zm-src gen">' + esc(from || (s === 'ex' || s === 'bk' ? 'مثال من الكتاب' : 'سؤال تدريبي')) + '</span>';
-  }
-  var AR_N = function (n) { return String(n); };
-
-  /* ---------- one problem ---------- */
-  function probHTML(key, P, j) {
-    var id = 'zm' + key.replace(/\W/g, '_') + '_' + j, h = '';
-    h += '<div class="zm-card zm-p" id="' + id + '" data-zp="' + j + '"' + (j ? ' hidden' : '') + '>';
-    // 1. original question
-    h += '<div class="zm-sec">' + srcChip(P.src, P.from) + '<div class="zm-h"><span class="n">1</span>Original Question</div><div class="zm-q" lang="en">' + String(P.q).split('\n').map(function (x) { return '<p>' + m(x) + '</p>'; }).join('') + '</div></div>';
-    // 2. understanding
-    h += '<div class="zm-sec"><div class="zm-h"><span class="n">2</span>فهم السؤال</div><p style="margin:0">' + m(P.ar) + '</p>';
-    h += '<div class="zm-gr"><div><b>Given · المعطيات</b><ul>' + (P.g || []).map(function (x) { return '<li>' + m(x) + '</li>'; }).join('') + '</ul></div>';
-    h += '<div><b>Required · المطلوب</b>' + m(P.r) + (P.todo ? '<p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)"><b style="display:inline;color:var(--ink)">وش تسوي:</b> ' + m(P.todo) + '</p>' : '') + '</div></div>';
-    if (P.t && P.t.length) h += '<ul class="zm-terms">' + P.t.map(function (t) { return '<li><span class="tt">' + m(t[0]) + '</span>: ' + m(t[1]) + '</li>'; }).join('') + '</ul>';
-    h += '</div>';
-    // 3. the law
-    var L = P.law || {};
-    h += '<div class="zm-sec"><div class="zm-h"><span class="n">3</span>القانون المناسب</div><div class="zm-law"><div class="f">' + m(L.f) + '</div><dl>'
-      + (L.why ? '<dt>ليش هذا القانون؟</dt><dd>' + m(L.why) + '</dd>' : '')
-      + (L.know ? '<dt>كيف عرفنا إنه المناسب؟</dt><dd>' + m(L.know) + '</dd>' : '')
-      + (L.when ? '<dt>متى تستخدمه في الاختبار؟</dt><dd>' + m(L.when) + '</dd>' : '') + '</dl></div></div>';
-    // 4. steps
-    var S = P.s || [], n = S.length;
-    h += '<div class="zm-sec zm-solve" data-n="' + n + '"><div class="zm-h"><span class="n">4</span>Step-by-Step Solution</div>';
-    h += '<div class="zm-bar"><span class="zm-prog" aria-live="polite">Step 1 / ' + n + '</span><span class="zm-dots">' + S.map(function (_, k) { return '<i' + (k ? '' : ' class="on"') + '></i>'; }).join('') + '</span></div>';
-    h += '<ol class="zm-steps">' + S.map(function (st, k) {
-      return '<li class="zm-step' + (k ? '' : ' cur') + '" data-k="' + k + '"' + (k ? ' hidden' : '') + '><div class="sh"><span>Step ' + (k + 1) + '</span>' + m(st.o) + '</div>'
-        + (st.e ? '<div class="eq">' + m(st.e.indexOf('$') < 0 ? '$$' + st.e + '$$' : st.e) + '</div>' : '')
-        + (st.x ? '<p class="ex">' + m(st.x) + '</p>' : '')
-        + (st.w ? '<p class="wy"><b>ليش؟</b> ' + m(st.w) + '</p>' : '')
-        + (st.n && k < n - 1 ? '<p class="nx"><b>للخطوة الجاية:</b> ' + m(st.n) + '</p>' : '') + '</li>';
-    }).join('') + '</ol>';
-    h += '<div class="zm-nav"><button type="button" class="btn ghost" data-zm="prev" disabled>الخطوة السابقة</button><button type="button" class="btn" data-zm="next">' + (n > 1 ? 'Next Step' : 'Final Answer') + '</button><button type="button" class="btn ghost" data-zm="full">View Full Solution</button></div>';
-    // 5. final answer
-    h += '<div class="zm-ans" hidden><div class="l">Final Answer · الإجابة النهائية</div><div class="v">' + m(P.ans.indexOf('$') < 0 ? '$$' + P.ans + '$$' : P.ans) + '</div>' + (P.chk ? '<p class="ck"><b>تحقق:</b> ' + m(P.chk) + '</p>' : '') + '</div></div>';
-    // 6. zubda
-    var Z = P.zb || {};
-    h += '<div class="zm-sec zm-after" hidden><div class="zm-h"><span class="n">5</span>الزبدة للاختبار</div><div class="zm-zb"><ul>'
-      + (Z.law ? '<li><b>القانون:</b> ' + m(Z.law) + '</li>' : '') + (Z.when ? '<li><b>متى:</b> ' + m(Z.when) + '</li>' : '')
-      + (Z.key ? '<li><b>أهم خطوة:</b> ' + m(Z.key) + '</li>' : '') + (Z.trap ? '<li><b>انتبه:</b> ' + m(Z.trap) + '</li>' : '')
-      + (Z.spot ? '<li><b>كيف تعرفه بالاختبار:</b> ' + m(Z.spot) + '</li>' : '') + '</ul></div></div>';
-    // 7. practice
-    if (P.pr) h += prHTML(P.pr, id);
-    h += '</div>';
-    return h;
-  }
-  function prHTML(R, id) {
-    var h = '<div class="zm-sec zm-after zm-pr" hidden data-pid="' + id + '"><div class="zm-h"><span class="n">6</span>جرّب بنفسك</div>'
-      + '<p style="margin:0 0 6px;font-size:14px;color:var(--muted)">نفس الفكرة بأرقام ثانية. اكتب كل قيمة في خانتها: إذا غلطت نقولك وين الغلط.</p>'
-      + '<div class="pq" lang="en">' + String(R.q).split('\n').map(function (x) { return '<p style="margin:0">' + m(x) + '</p>'; }).join('') + '</div><div class="zm-in">';
-    (R.in || []).forEach(function (f, k) {
-      var fid = id + '_in' + k;
-      h += '<label for="' + fid + '"><span class="k">' + m(f.k) + '</span>';
-      if (f.opts) h += '<select id="' + fid + '" data-zi="' + k + '"><option value="">اختر…</option>' + order(f.opts.length, fid).map(function (q) { return '<option value="' + q + '">' + esc(f.opts[q]) + '</option>'; }).join('') + '</select>';
-      else h += '<input id="' + fid + '" data-zi="' + k + '" inputmode="text" autocomplete="off" spellcheck="false" placeholder="' + esc(f.ph || 'مثلاً 3 أو 1/6 أو -2') + '">';
-      h += '</label>';
-    });
-    h += '</div><div class="zm-nav"><button type="button" class="btn" data-zm="check">تحقق</button><button type="button" class="btn ghost" data-zm="hint">تلميح</button><button type="button" class="btn ghost" data-zm="psol" hidden>اعرض الحل</button></div><div class="zm-msg" hidden aria-live="polite"></div>'
-      + '<div class="zm-sol" hidden><b>الحل:</b><ol>' + (R.s || []).map(function (x) { return '<li>' + (x[0] ? '<div style="direction:ltr;text-align:center">' + m('$$' + x[0] + '$$') + '</div>' : '') + (x[1] ? m(x[1]) : '') + '</li>'; }).join('') + '</ol>' + (R.ans ? '<p style="margin:8px 0 0"><b>الجواب:</b> ' + m(R.ans) + '</p>' : '') + '</div></div>';
-    return h;
-  }
-  // the choices of a practice box in a fixed shuffled order (the right one is not always first)
-  function order(n, seed) {
-    var h = 0, i, a = []; for (i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
-    for (i = 0; i < n; i++) a.push(i);
-    for (i = n - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; var j = h % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
-    return a;
-  }
-  // a typed number: 3, -2, 1/6, 2/3, sqrt(3), 1/sqrt(3), pi/2, inf, -inf, e
-  function num(s) {
-    s = String(s).trim().replace(/(\d)\s*[x×X·*]\s*10\s*\^?/g, '$1*10^').replace(/⁻/g, '-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c); }).toLowerCase().replace(/[−–]/g, '-').replace(/(\d)e([+\-]?\d)/g, '$1*10^$2').replace(/\^-(\d+(?:\.\d+)?)/g, '^(-$1)').replace(/\s+/g, '').replace(/√/g, 'sqrt').replace(/π/g, 'pi').replace(/∞/g, 'inf');
-    if (!s) return NaN;
-    if (/^\+?inf(inity)?$/.test(s)) return Infinity;
-    if (/^-inf(inity)?$/.test(s)) return -Infinity;
-    if (!/^[0-9+\-*/^().a-z]+$/.test(s) || /[a-z]/.test(s.replace(/sqrt|pi|ln|log|sin|cos|tan|e/g, ''))) return NaN;
-    s = s.replace(/(\d)(?=[a-z(])/g, '$1*').replace(/\)(?=[0-9a-z(])/g, ')*');
-    var js = s.replace(/\^/g, '**').replace(/sqrt/g, 'Math.sqrt').replace(/ln/g, 'Math.log').replace(/log(?!\()/g, 'log').replace(/(^|[^.a-z])log\(/g, '$1Math.log10(').replace(/(^|[^.a-z])(sin|cos|tan)\(/g, '$1Math.$2(').replace(/pi/g, '(Math.PI)').replace(/(^|[^a-z.])e(?![a-z])/g, '$1(Math.E)');
-    try { var v = Function('"use strict";return (' + js + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
-  }
-  function same(a, b, tol) {
-    if (b === 'inf') b = Infinity; if (b === '-inf') b = -Infinity;
-    if (!isFinite(b)) return a === b;
-    var m = Math.abs(b) > 0 && Math.abs(b) < 1e-2 ? Math.abs(b) : Math.max(1, Math.abs(b));
-    return Math.abs(a - b) <= (tol || 1e-3) * m;
-  }
-
-  /* ---------- the 5-question test ---------- */
-  function testHTML(key, T) {
-    var h = '<div class="zm-card zm-test" data-zt="' + key + '"><div class="zm-h"><span class="n">✓</span>اختبار الدرس: ' + T.length + ' أسئلة</div>'
-      + '<p style="margin:0 0 8px;font-size:14px;color:var(--muted)">أسئلة حسابية من الاختبارات السابقة أول، وإذا ما كفت نكمل بأسئلة تدريبية. بعد كل إجابة يطلع لك الحل خطوة بخطوة.</p>';
-    T.forEach(function (q, k) {
-      h += '<div class="zm-tq" data-k="' + k + '"' + (k ? ' hidden' : '') + '><div class="zm-bar"><span class="zm-prog">سؤال ' + (k + 1) + ' من ' + T.length + '</span></div>' + srcChip(q.src, q.from)
-        + '<div class="tq" lang="en">' + m(q.q) + '</div><div class="zm-opts">' + order(q.o.length, key + ':' + k).map(function (i) { return '<button type="button" class="zm-opt" data-zo="' + i + '">' + m(q.o[i]) + '</button>'; }).join('') + '</div>'
-        + '<div class="zm-msg" hidden></div><div class="zm-sol" hidden><b>' + (window.ZM_POINTS ? 'التبرير:' : 'الحل خطوة بخطوة:') + '</b><ol>' + (q.s || []).map(function (x) { return '<li>' + (x[0] ? '<div style="direction:ltr;text-align:center">' + m('$$' + x[0] + '$$') + '</div>' : '') + (x[1] ? m(x[1]) : '') + '</li>'; }).join('') + '</ol></div>'
-        + '<div class="zm-nav" hidden><button type="button" class="btn" data-zm="tnext">' + (k < T.length - 1 ? 'السؤال التالي' : 'شوف نتيجتك') + '</button></div></div>';
-    });
-    h += '<div class="zm-tend" hidden><p class="zm-score"></p><div class="zm-nav"><button type="button" class="btn ghost" data-zm="tagain">أعد الاختبار</button></div></div></div>';
-    return h;
-  }
-  function sumHTML(S) {
-    return '<div class="zm-card"><div class="zm-h"><span class="n">≡</span>ملخص الدرس للمراجعة</div><div class="zm-sum">' + S.map(function (x) {
-      return '<div class="it"><h4>' + m(x.n) + '</h4><div class="f">' + m(x.f.indexOf('$') < 0 ? '$$' + x.f + '$$' : x.f) + '</div><dl>'
-        + (x.sym ? '<dt>الرموز</dt><dd>' + m(x.sym) + '</dd>' : '') + (x.when ? '<dt>متى؟</dt><dd>' + m(x.when) + '</dd>' : '')
-        + (x.ex ? '<dt>مثال</dt><dd>' + m(x.ex) + '</dd>' : '') + (x.note ? '<dt>للاختبار</dt><dd>' + m(x.note) + '</dd>' : '') + '</dl></div>';
-    }).join('') + '</div></div>';
-  }
-
-  /* ---------- lesson ---------- */
-  function lesson(ch, l, k) {
-    var c = ch.num, i = k + 1, key = c + '-' + i, d = D[key], last = i === ch.lessons.length, next = last ? 'lf' + c : 'l' + c + '-' + (i + 1);
-    var P = d.P || [];
-    var h = '<section class="lesson zml" id="l' + c + '-' + i + '" data-c="' + c + '" data-i="' + i + '" data-lx="1">'
-      + '<div class="lh"><span class="num">' + i + '</span><div><p class="eyebrow">' + l.slide + '</p><h2>' + l.title + '</h2></div><span class="badge"></span></div><div class="lbody"><div class="zm" data-key="' + key + '">';
-    if (!P.length && d.pts) {
-      h += '<p class="zm-intro">' + d.pts.length + ' نقاط من الدرس: اقرأ الشرح والنقاط، وبعدها اختبار الدرس.</p>';
-      if (l.idea || l.what) h += '<div class="zm-card zm-theory"><div class="zm-h"><span class="n">ⓘ</span>الشرح</div>' + (l.idea ? '<p>' + l.idea + '</p>' : '') + (l.what || '') + '</div>';
-      h += '<div class="zm-card zm-pts"><div class="zm-h"><span class="n">≡</span>نقاط الدرس</div><ol class="zm-ptl">' + d.pts.map(function (x) { return '<li' + (x.hot ? ' class="hot"' : '') + '>' + (x.hot ? '<span class="zm-hot">مهم للاختبار</span>' : '') + x.t + '</li>'; }).join('') + '</ol></div>';
-    } else {
-    h += '<p class="zm-intro">' + P.length + (P.length === 1 ? ' مسألة' : P.length <= 10 ? ' مسائل' : ' مسألة') + ' بترتيب الدرس. كل مسألة: السؤال، فهمه، القانون، الحل خطوة بخطوة، الزبدة، ثم مسألة تجربها بنفسك.' + (d.intro ? ' ' + m(d.intro) : '') + '</p>';
-    if (window.ZM_KEEP_THEORY && (l.idea || l.what)) h += '<div class="zm-card zm-theory"><div class="zm-h"><span class="n">ⓘ</span>التعاريف والشرح النظري</div>' + (l.idea ? '<p>' + l.idea + '</p>' : '') + (l.what || '') + '</div>';
-    h += '<div class="zm-tabs" role="tablist">' + P.map(function (p, j) { return '<button type="button" class="zm-tab' + (p.src && isPast(p.src) ? '' : ' t2') + '" data-zm="tab" data-j="' + j + '" aria-current="' + (j ? 'false' : 'true') + '">مسألة ' + (j + 1) + '</button>'; }).join('') + '</div>';
-    h += P.map(function (p, j) { return probHTML(key, p, j); }).join('');
-    h += '<div class="zm-foot"><button type="button" class="btn ghost" data-zm="pprev" disabled>المسألة السابقة</button><button type="button" class="btn" data-zm="pnext">' + (P.length > 1 ? 'المسألة التالية' : 'لاختبار الدرس') + '</button></div>';
-    }
-    if (d.T && d.T.length) h += '<div class="zm-sec" style="margin-top:18px">' + testHTML(key, d.T) + '</div>';
-    if (d.S && d.S.length) h += '<div class="zm-sec" style="margin-top:14px">' + sumHTML(d.S) + '</div>';
-    h += '</div>'
-      + '<div hidden><div class="box quiz" id="q' + c + '-' + i + '"></div><div class="box task" id="t' + c + '-' + i + '"></div></div>'
-      + '<div class="skipq"><span>الاختبار والتدريب اختياريين.</span><button type="button" class="linkbtn" data-go="' + next + '">' + (last ? 'روح لاختبار الشابتر' : 'روح للدرس التالي') + '</button></div>'
-      + '<div class="passed" id="p' + c + '-' + i + '" hidden><span>الدرس ' + i + ' مكتمل.</span><button type="button" class="btn" data-go="' + next + '">' + (last ? 'لاختبار الشابتر' : 'الدرس التالي') + '</button></div>'
-      + '</div></section>';
-    return h;
-  }
-
-  /* ---------- behaviour ---------- */
-  var seen = {};
-  function mark(key, kind) { try { window.__zmMark && window.__zmMark(key, kind); } catch (e) {} }
-  function setStep(sol, k, full) {
-    var steps = sol.querySelectorAll('.zm-step'), n = steps.length, card = sol.closest('.zm-p');
-    steps.forEach(function (s, q) { s.hidden = full ? false : q > k; s.classList.toggle('cur', !full && q === k); });
-    sol.dataset.k = k; sol.querySelector('.zm-prog').textContent = full ? 'Full Solution · ' + n + ' steps' : 'Step ' + (k + 1) + ' / ' + n;
-    sol.querySelectorAll('.zm-dots i').forEach(function (d, q) { d.classList.toggle('on', full || q <= k); });
-    var end = full || k >= n - 1, done = sol.dataset.done === '1' || (end && sol.dataset.shown === '1');
-    sol.querySelector('[data-zm="prev"]').disabled = full || k === 0;
-    var nb = sol.querySelector('[data-zm="next"]');
-    nb.textContent = full ? 'ارجع للحل التدريجي' : k < n - 2 ? 'Next Step' : k === n - 2 ? 'Next Step' : 'Final Answer';
-    nb.dataset.mode = full ? 'steps' : '';
-    sol.querySelector('[data-zm="full"]').hidden = !!full;
-    if (!full && steps[k]) { try { steps[k].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
-    return done;
-  }
-  function reveal(sol) {
-    sol.dataset.done = '1'; sol.querySelector('.zm-ans').hidden = false;
-    var card = sol.closest('.zm-p'); card.querySelectorAll('.zm-after').forEach(function (a) { a.hidden = false; });
-    var z = sol.closest('.zm'), key = z.dataset.key, j = +card.dataset.zp;
-    (seen[key] = seen[key] || {})[j] = 1;
-    var tab = z.querySelector('.zm-tab[data-j="' + j + '"]'); if (tab) tab.classList.add('seen');
-    if (Object.keys(seen[key]).length >= z.querySelectorAll('.zm-p').length) mark(key, 'read');
-  }
-  function showProb(z, j) {
-    var ps = z.querySelectorAll('.zm-p'); if (j < 0 || j >= ps.length) return;
-    ps.forEach(function (p, q) { p.hidden = q !== j; });
-    z.querySelectorAll('.zm-tab').forEach(function (t, q) { t.setAttribute('aria-current', q === j ? 'true' : 'false'); });
-    z.dataset.j = j;
-    z.querySelector('[data-zm="pprev"]').disabled = j === 0;
-    var nx = z.querySelector('[data-zm="pnext"]'); nx.textContent = j < ps.length - 1 ? 'المسألة التالية' : 'لاختبار الدرس'; nx.dataset.end = j < ps.length - 1 ? '' : '1';
-    try { z.querySelector('.zm-tabs').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
-  }
-  function check(pr, hintOnly) {
-    var card = pr.closest('.zm-p'), z = pr.closest('.zm'), key = z.dataset.key, P = D[key].P[+card.dataset.zp].pr, msg = pr.querySelector('.zm-msg');
-    var tries = (+pr.dataset.tries || 0);
-    if (hintOnly) {
-      var first = 0; for (var q = 0; q < P.in.length; q++) { var el = pr.querySelector('[data-zi="' + q + '"]'); if (!el.classList.contains('ok')) { first = q; break; } }
-      var f = P.in[first]; msg.hidden = false; msg.className = 'zm-msg'; msg.style.background = 'var(--amber-soft)'; msg.innerHTML = '<b>تلميح للخانة: ' + m(f.k) + '</b>' + m(f.h || P.hint || ''); return;
-    }
-    msg.style.background = '';
-    var bad = -1;
-    P.in.forEach(function (f, q) {
-      var el = pr.querySelector('[data-zi="' + q + '"]'), ok;
-      if (f.opts) ok = el.value !== '' && +el.value === f.v; else ok = same(num(el.value), f.v, f.tol);
-      el.classList.toggle('ok', ok); el.classList.toggle('bad', !ok && el.value !== '');
-      if (!ok && bad < 0) bad = q;
-    });
-    msg.hidden = false;
-    if (bad < 0) { msg.className = 'zm-msg ok'; msg.innerHTML = '<b>صح عليك!</b>' + (P.done ? m(P.done) : 'حليتها بنفسك بنفس الطريقة.'); pr.querySelector('[data-zm="psol"]').hidden = false; return; }
-    tries++; pr.dataset.tries = tries;
-    var f2 = P.in[bad], el2 = pr.querySelector('[data-zi="' + bad + '"]');
-    msg.className = 'zm-msg bad';
-    msg.innerHTML = el2.value === '' ? '<b>باقي خانة فاضية: ' + m(f2.k) + '</b>' + m(f2.h || '') :
-      '<b>الغلط في ' + (f2.st ? 'الخطوة: ' + m(f2.st) : 'الخانة: ' + m(f2.k)) + '</b>' + m(f2.w || 'راجع هذي الخطوة.') + (f2.h ? '<br><b style="display:inline">تلميح:</b> ' + m(f2.h) : '') + (tries >= 2 ? '<br>تقدر تشوف الحل كامل من زر «اعرض الحل».' : ' جرّب مرة ثانية.');
-    if (tries >= 2) pr.querySelector('[data-zm="psol"]').hidden = false;
-    try { el2.focus(); } catch (e) {}
-  }
-  function answer(tq, i) {
-    var t = tq.closest('.zm-test'), key = t.dataset.zt, k = +tq.dataset.k, Q = D[key].T[k], msg = tq.querySelector('.zm-msg');
-    if (tq.dataset.ans) return;
-    tq.dataset.ans = String(i);
-    tq.querySelectorAll('.zm-opt').forEach(function (b) { var q = +b.dataset.zo; b.disabled = true; if (q === Q.a) b.classList.add('ok'); if (q === i && i !== Q.a) b.classList.add('bad'); });
-    var ok = i === Q.a; t.dataset.score = (+t.dataset.score || 0) + (ok ? 1 : 0);
-    msg.hidden = false; msg.className = 'zm-msg ' + (ok ? 'ok' : 'bad');
-    msg.innerHTML = ok ? '<b>صح</b>' + (Q.why ? m(Q.why) : '') : '<b>غلط. الصحيح: ' + m(Q.o[Q.a]) + '</b>';
-    tq.querySelector('.zm-sol').hidden = false; tq.querySelector('.zm-nav').hidden = false;
-  }
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-zm], .zm-opt'); if (!b || !b.closest('.zm')) return;
-    var z = b.closest('.zm'), act = b.dataset.zm;
-    if (b.classList.contains('zm-opt')) { answer(b.closest('.zm-tq'), +b.dataset.zo); return; }
-    if (act === 'tab') { showProb(z, +b.dataset.j); return; }
-    if (act === 'pprev') { showProb(z, (+z.dataset.j || 0) - 1); return; }
-    if (act === 'pnext') { if (b.dataset.end) { var t = z.querySelector('.zm-test'); if (t) try { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (er) {} } else showProb(z, (+z.dataset.j || 0) + 1); return; }
-    var sol = b.closest('.zm-solve');
-    if (sol) {
-      var n = +sol.dataset.n, k = +sol.dataset.k || 0;
-      if (act === 'full') { setStep(sol, k, true); reveal(sol); return; }
-      if (act === 'prev') { setStep(sol, Math.max(0, k - 1)); return; }
-      if (act === 'next') {
-        if (b.dataset.mode === 'steps') { setStep(sol, n - 1); return; }
-        if (k < n - 1) setStep(sol, k + 1); else { reveal(sol); try { sol.querySelector('.zm-ans').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (er) {} }
-        return;
-      }
-    }
-    var pr = b.closest('.zm-pr');
-    if (pr) { if (act === 'check') check(pr); else if (act === 'hint') check(pr, true); else if (act === 'psol') { pr.querySelector('.zm-sol').hidden = false; b.hidden = true; } return; }
-    var tq = b.closest('.zm-tq');
-    if (act === 'tnext' && tq) {
-      var t2 = tq.closest('.zm-test'), all = t2.querySelectorAll('.zm-tq'), k2 = +tq.dataset.k;
-      tq.hidden = true;
-      if (k2 < all.length - 1) { all[k2 + 1].hidden = false; }
-      else { var end = t2.querySelector('.zm-tend'), s = +t2.dataset.score || 0; end.hidden = false; end.querySelector('.zm-score').textContent = 'نتيجتك: ' + s + ' من ' + all.length + (s === all.length ? ' 👏' : s >= Math.ceil(all.length * 0.6) ? '' : (window.ZM_POINTS ? ' · راجع النقاط وأعد المحاولة' : ' · راجع المسائل وأعد المحاولة')); mark(t2.dataset.zt, 'quiz'); if (!t2.closest('.zm').querySelector('.zm-p')) mark(t2.dataset.zt, 'read'); }
-      try { t2.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (er) {}
-      return;
-    }
-    if (act === 'tagain') {
-      var t3 = b.closest('.zm-test'); t3.dataset.score = 0; t3.querySelector('.zm-tend').hidden = true;
-      t3.querySelectorAll('.zm-tq').forEach(function (q, x) { q.hidden = x > 0; delete q.dataset.ans; q.querySelectorAll('.zm-opt').forEach(function (o) { o.disabled = false; o.classList.remove('ok', 'bad'); }); q.querySelector('.zm-msg').hidden = true; q.querySelector('.zm-sol').hidden = true; q.querySelector('.zm-nav').hidden = true; });
-    }
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && e.target.matches && e.target.matches('.zm-pr input')) { e.preventDefault(); check(e.target.closest('.zm-pr')); }
-  });
-  window.ZM = { has: function (c, i) { return !!D[c + '-' + i]; }, lesson: lesson, m: m, num: num };
-})();
-</script>
+<script>window.__LX_COURSE="eng2";</script>
 <script>
 /* ===================== «زبدة» lesson design: structure added on top of every lesson =====================
    Nothing is removed: long lines are split at «·» into rows, arrow chains become small diagrams, code gets a window
@@ -886,7 +492,7 @@ for(var k in T){if(ZMD[k])ZMD[k].T=T[k];}})();
   });
 
   function enhance() {
-    if (window.__LANG === 'en') { document.querySelectorAll('.lesson:not(.zml)').forEach(function (l) { map(l); }); document.querySelectorAll('.lbody pre').forEach(code); document.querySelectorAll('.lbody table').forEach(table); return; }
+    if (window.__LANG === 'en') { document.querySelectorAll('.lesson').forEach(function (l) { map(l); }); document.querySelectorAll('.lbody pre').forEach(code); document.querySelectorAll('.lbody table').forEach(table); return; }
     document.querySelectorAll('.lesson:not([data-lx])').forEach(function (l) {
       l.setAttribute('data-lx', '1');
       var body = l.querySelector('.lbody'); if (!body) return;
@@ -907,7 +513,7 @@ for(var k in T){if(ZMD[k])ZMD[k].T=T[k];}})();
      switching the page to English undoes it. */
   var AR = /[؀-ۿ]/, LAT = /[A-Za-z]/;
   var DIR_SEL = 'li, p, td, th, dd, dt, h1, h2, h3, h4, h5, label, summary, figcaption, blockquote, .msg, .in, .qtext, .src, .course, .fmt span, .lx-node, .opt, .kwe, .kwcard li, .lx-row, .lx-lead, .note, .warn, .how, .what, .idea, .endef, .ans, .why, .exp, .hint';
-  var NOT_TEXT = '.zm, .katex, pre, code, textarea, input, svg, script, style, .lx-code, .uml, .mono, .schema, .mat, .grid8, .arr, .bpt, .gsvg, .dstree, .code-in';
+  var NOT_TEXT = 'pre, code, textarea, input, svg, script, style, .lx-code, .uml, .mono, .schema, .mat, .grid8, .arr, .bpt, .gsvg, .dstree, .code-in';
   var TAGS = '.src, .freq, .lx-tag, .badge, .num, .why, .exp, .hint';   // tags, and answer notes (they get their own direction)
   function ownText(e) {
     var w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var c = n.parentElement.closest(TAGS); return c && c !== e && e.contains(c) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), t = '', n;
@@ -3056,7 +2662,7 @@ const blank=()=>({quiz:{},code:{},test:{},ex:{},mid:{},seen:{},read:{},view:'c1'
 let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 if(state.mv!==2){state.mid={};Object.keys(state.ex).filter(x=>x[0]==='m').forEach(x=>delete state.ex[x]);state.mv=2;}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};window.__zmMark=(k,kind)=>{try{if(!state[kind][k]){state[kind][k]=1;save();refresh()}}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 const CHAPTERS=[C1,C2,C3,C4,C5];
 const CNAME=c=>{const ch=CHAPTERS.find(x=>String(x.num)===String(c));return ch&&ch.label?ch.label:A('الفصل ','Chapter ')+c};
 const lessonKey=(c,i)=>c+'-'+i;
@@ -3110,7 +2716,6 @@ const CALC={
  pwm:v=>[`analogWrite(9, ${v})`,`duty cycle = ${v} / 255 = ${(v/255*100).toFixed(1)} %`,`average voltage = ${(v/255*5).toFixed(2)} V  (of 5 V)`]};
 const CALCMAX={adc:1023,pwm:255};
 function initDemo(id,l){
-  {const sec=document.getElementById(id);if(sec&&sec.classList.contains('zml'))return}
   const d=l.demo;if(!d||typeof d==='string')return;
   if(d.type==='sim'){SIMUI.init(id,l);return}
   if(d.type==='calc'){const inp=document.getElementById(id+'-cin'),out=document.querySelector('#'+id+'-calc .calcout'),bar=document.querySelector('#'+id+'-calc .calcbar i');
@@ -3134,7 +2739,6 @@ function initDemo(id,l){
 
 /* ---------- lesson markup ---------- */
 function lessonHTML(ch,l,k){
-  if(window.ZM&&ZM.has(ch.num,k+1))return ZM.lesson(ch,l,k);
   const i=k+1,c=ch.num,id=`l${c}-${i}`,last=i===ch.lessons.length,next=last?`lf${c}`:`l${c}-${i+1}`;
   const errs=l.errs&&l.errs.length?`<ul class="errs">${l.errs.map(([a,b])=>`<li><span class="in">${esc(a)}</span><span class="msg">${esc(b)}</span></li>`).join('')}</ul>`:'';
   return `<section class="lesson" id="${id}" data-c="${c}" data-i="${i}">
@@ -4299,7 +3903,7 @@ const blank=()=>({quiz:{},code:{},test:{},ex:{},mid:{},seen:{},read:{},view:'c1'
 let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 if(state.mv!==2){state.mid={};Object.keys(state.ex).filter(x=>x[0]==='m').forEach(x=>delete state.ex[x]);state.mv=2;}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};window.__zmMark=(k,kind)=>{try{if(!state[kind][k]){state[kind][k]=1;save();refresh()}}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 const CHAPTERS=[C1,C2,C3,C4,C5];
 const CNAME=c=>{const ch=CHAPTERS.find(x=>String(x.num)===String(c));return ch&&ch.label?ch.label:'Chapter '+c};
 const lessonKey=(c,i)=>c+'-'+i;
@@ -4353,7 +3957,6 @@ const CALC={
  pwm:v=>[`analogWrite(9, ${v})`,`duty cycle = ${v} / 255 = ${(v/255*100).toFixed(1)} %`,`average voltage = ${(v/255*5).toFixed(2)} V  (of 5 V)`]};
 const CALCMAX={adc:1023,pwm:255};
 function initDemo(id,l){
-  {const sec=document.getElementById(id);if(sec&&sec.classList.contains('zml'))return}
   const d=l.demo;if(!d||typeof d==='string')return;
   if(d.type==='sim'){SIMUI.init(id,l);return}
   if(d.type==='calc'){const inp=document.getElementById(id+'-cin'),out=document.querySelector('#'+id+'-calc .calcout'),bar=document.querySelector('#'+id+'-calc .calcbar i');
@@ -4377,7 +3980,6 @@ function initDemo(id,l){
 
 /* ---------- lesson markup ---------- */
 function lessonHTML(ch,l,k){
-  if(window.ZM&&ZM.has(ch.num,k+1))return ZM.lesson(ch,l,k);
   const i=k+1,c=ch.num,id=`l${c}-${i}`,last=i===ch.lessons.length,next=last?`lf${c}`:`l${c}-${i+1}`;
   const errs=l.errs&&l.errs.length?`<ul class="errs">${l.errs.map(([a,b])=>`<li><span class="in">${esc(a)}</span><span class="msg">${esc(b)}</span></li>`).join('')}</ul>`:'';
   return `<section class="lesson" id="${id}" data-c="${c}" data-i="${i}">
