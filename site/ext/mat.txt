@@ -1,7 +1,949 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>window.__LX_COURSE="mat";</script>
+<script>window.__LX_COURSE="mat";</script><link rel="stylesheet" href="/vendor/katex/katex.min.css"><script src="/vendor/katex/katex.min.js"></script><style>/* «زبدة» math problems: one problem at a time, its solution step by step */
+.zm{--zm-eq:var(--accent-soft);font-size:15.5px;line-height:1.75}
+.zm .katex{font-size:1.08em;direction:ltr;unicode-bidi:isolate}
+.zm .katex-display{display:inline-block;max-width:100%;margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0;text-align:initial;vertical-align:middle}
+.zm .katex-display>.katex{white-space:nowrap}
+.zm .eq,.zm-law .f,.zm-ans .v,.zm-sum .it .f,.zm-sol li>div{text-align:center;direction:ltr;max-width:100%;overflow-x:auto}
+.zm-intro{margin:0 0 12px;color:var(--muted);font-size:14px}
+.zm-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.zm-tab{font:inherit;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.zm-tab[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.zm-tab.seen:not([aria-current="true"])::after{content:"✓";color:var(--ok);font-weight:700}
+.zm-tab.t2{border-style:dashed}
+.zm-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface)}
+.zm-card+.zm-card{margin-top:14px}
+.zm-sec{margin-top:16px}
+.zm-sec:first-child{margin-top:0}
+.zm-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15px;font-weight:700;color:var(--ink)}
+.zm-h .n{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:12.5px}
+.zm-src{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--amber-soft);color:var(--amber);margin-bottom:8px}
+.zm-src.gen{background:var(--accent-soft);color:var(--accent)}
+.zm-q{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--bg);border-radius:10px;padding:12px 14px;font-size:15.5px}
+.zm-q p{margin:0}.zm-q p+p{margin-top:6px}
+.zm-gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.zm-gr>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.zm-gr b{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.zm-gr ul{margin:0;padding-inline-start:18px}
+.zm-terms{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.zm-terms li{font-size:14px}.zm-terms .tt{font-weight:700;direction:ltr;unicode-bidi:isolate}
+.zm-law{border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px;background:var(--accent-soft)}
+.zm-law .f{text-align:center;font-size:1.05em}
+.zm-law dl{margin:8px 0 0;display:grid;gap:4px}
+.zm-law dt{font-weight:700;font-size:13px;color:var(--accent)}.zm-law dd{margin:0 0 4px;font-size:14.5px}
+.zm-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.zm-prog{font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px}
+.zm-dots{display:flex;gap:4px;flex:1;min-width:80px}
+.zm-dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.zm-dots i.on{background:var(--accent)}
+.zm-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.zm-step{border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.zm-step.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.zm-step .sh{display:flex;gap:8px;align-items:baseline;font-weight:700;font-size:14.5px}
+.zm-step .sh span{font-size:12px;color:var(--accent);white-space:nowrap}
+.zm-step .eq{background:var(--zm-eq);border-radius:8px;padding:6px 10px;margin:8px 0;direction:ltr;text-align:center}
+.zm-step .ex{margin:0}
+.zm-step .wy,.zm-step .nx{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.zm-step .wy b,.zm-step .nx b{color:var(--ink)}
+.zm-step{animation:zmIn .25s ease}
+@keyframes zmIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.zm-step{animation:none}}
+.zm-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.zm .btn[disabled]{opacity:.45;cursor:default}
+.zm-ans{margin-top:12px;border:2px solid var(--ok);background:var(--ok-soft);border-radius:12px;padding:12px 14px}
+.zm-ans .l{font-size:12.5px;font-weight:700;color:var(--ok)}
+.zm-ans .v{color:var(--ink);font-size:1.12em;direction:ltr;text-align:center;margin:4px 0}
+.zm-ans .ck{margin:6px 0 0;font-size:13.5px}
+.zm-zb{border-radius:12px;padding:12px 14px;background:var(--amber-soft)}
+.zm-zb ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.zm-zb li b{color:var(--amber)}
+.zm-pr .pq{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--bg);border-radius:10px;padding:10px 12px}
+.zm-in{display:grid;gap:8px;margin-top:10px}
+.zm-in label{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:10px;align-items:center;font-size:14px}
+.zm-in label .k{direction:ltr;text-align:left}
+.zm-in input,.zm-in select{font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);direction:ltr;min-width:0}
+.zm-in input.bad,.zm-in select.bad{border-color:var(--bad);background:var(--bad-soft)}
+.zm-in input.ok,.zm-in select.ok{border-color:var(--ok);background:var(--ok-soft)}
+.zm-msg{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:14.5px}
+.zm-msg.bad{background:var(--bad-soft);color:var(--ink);border:1px solid var(--bad)}
+.zm-msg.ok{background:var(--ok-soft);border:1px solid var(--ok)}
+.zm-msg b{display:block;margin-bottom:2px}
+.zm-sol{margin-top:10px}
+.zm-sol ol{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+.zm-test .tq{direction:ltr;text-align:left;unicode-bidi:isolate;font-weight:600;margin:6px 0 10px}
+.zm-opts{display:grid;gap:8px}
+.zm-opt{font:inherit;text-align:left;direction:ltr;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.zm-opt:hover:not([disabled]){border-color:var(--accent)}
+.zm-opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.zm-opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.zm-opt[disabled]{cursor:default}
+.zm-score{font-size:1.1em;font-weight:700}
+.zm-sum{display:grid;gap:10px}
+.zm-sum .it{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.zm-sum .it h4{margin:0 0 4px;font-size:14.5px}
+.zm-sum .it .f{text-align:center;background:var(--accent-soft);border-radius:8px;padding:4px 8px;margin:6px 0}
+.zm-sum .it dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px}
+.zm-sum .it dt{font-weight:700;color:var(--muted)}.zm-sum .it dd{margin:0}
+.zm-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:14px}
+@media (max-width:620px){.zm{font-size:15px}.zm-card{padding:12px}.zm-gr{grid-template-columns:1fr}.zm-in label{grid-template-columns:1fr;gap:4px}.zm-sum .it dl{grid-template-columns:1fr}.zm-nav .btn{flex:1 1 auto}}
+/* grid children may shrink, so a wide equation scrolls inside its box instead of widening the page */
+.zm-steps,.zm-sum,.zm-opts,.zm-sol ol,.zm-terms,.zm-zb ul{grid-template-columns:minmax(0,1fr)}
+.zm-step,.zm-sum .it,.zm-opt,.zm-sol li,.zm-card,.zm-sec,.zm-law,.zm-ans,.zm-q,.zm-pr .pq{min-width:0;max-width:100%}
+.zm-opt{overflow-x:auto}
+</style><script>window.ZMSRC = {
+  px: 'من الاختبارات السابقة', m26: 'الميد الأول 2026', m25a: 'الميد الأول 2025 (الفصل الأول)', m25b: 'الميد الأول 2025 (الفصل الثاني)', m24: 'الميد 2024',
+  m24s: 'الميد الثاني 2024', f24: 'الفاينل 2024', f24b: 'الفاينل 2024 (فبراير)', f23: 'الفاينل 2023',
+  nt: 'سؤال تدريبي', ex: 'مثال من الكتاب', bk: 'تمرين من الكتاب', pr: 'نموذج تدريبي'
+};
+
+(function(){var R=String.raw;var ZMD=window.ZMD=window.ZMD||{};
+ZMD['1-1'] = {
+P: [
+{ src: 'm26', from: 'الميد الأول 2026',
+  q: R`Solve by Gauss-Jordan elimination: $2x+y+2z=10,\ x+2y+z=8,\ 3x+y-z=2$.`,
+  ar: 'نكتب المصفوفة الموسعة ونصفّرها لين يصير الجزء اليسار مصفوفة الوحدة.',
+  g: ['3 معادلات، 3 مجاهيل'], r: R`$x,y,z$`, todo: 'عمليات صفية لين نوصل [I : X].',
+  t: [['augmented matrix', 'المصفوفة الموسعة [A : B]'], ['row operations', 'العمليات الصفية']],
+  law: { f: R`$$[A:B]\ \longrightarrow\ [I:X]$$`, why: 'السؤال يطلب Gauss-Jordan بالاسم.', know: 'اكتب كل عملية جنب الصف، لأن الدرجة على الخطوات.', when: 'حل نظام خطي.' },
+  s: [
+    { o: 'نبدّل R1 و R2', e: R`\left[\begin{array}{ccc|c}1&2&1&8\\2&1&2&10\\3&1&-1&2\end{array}\right]`, x: 'عشان يصير أول عنصر 1.', n: 'نصفّر تحت الـ 1.' },
+    { o: 'نصفّر العمود الأول', e: R`R_2-2R_1,\ R_3-3R_1:\ \left[\begin{array}{ccc|c}1&2&1&8\\0&-3&0&-6\\0&-5&-4&-22\end{array}\right]`, x: '', n: '' },
+    { o: 'من R2', e: R`-3y=-6\Rightarrow y=2`, x: '', n: '' },
+    { o: 'نكمل', e: R`-5(2)-4z=-22\Rightarrow z=3,\quad x=8-4-3=1`, x: 'بالـ Gauss-Jordan نوصل لنفس الأرقام في عمود B.' }
+  ],
+  ans: R`x=1,\ y=2,\ z=3`, chk: R`$2+2+6=10$ ✓`,
+  zb: { law: R`$[A:B]\to[I:X]$`, when: 'حل نظام.', key: 'عوّض في المعادلات الأصلية للتحقق.', trap: 'تطبيق العملية على جزء من الصف.', spot: 'Gauss-Jordan.' },
+  pr: { q: R`Solve $x+y+z=6,\ 2x+y-z=4,\ 3y+6z=3$. Enter $x$, $y$, $z$.`,
+    in: [ { k: '$x$', v: 12, st: '', h: R`$R_2-2R_1$: $-y-3z=-8$.`, w: '$12$.' }, { k: '$y$', v: -13, st: '', h: R`مع $3y+6z=3$.`, w: '$-13$.' }, { k: '$z$', v: 7, st: '', h: '', w: '$7$.' } ], s: [[R`(12,-13,7)`, '']], ans: R`$(12,-13,7)$` } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: 'Which is NOT an elementary row operation? (a) multiply a row by 0 (b) swap two rows (c) multiply a row by c ≠ 0 (d) add a multiple of a row to another.',
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$R_i\leftrightarrow R_j,\quad cR_i\ (c\ne0),\quad R_i+kR_j$$`, why: '', know: '', when: '' },
+  s: [ { o: 'نفحص', e: R`0\cdot R_i`, x: 'الضرب بصفر يمسح المعلومات، فمو مسموح.' } ],
+  ans: R`\text{(a)}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'A linear system can have exactly two solutions.',
+    in: [ { k: 'الجواب', opts: ['True', 'False'], v: 1, st: '', h: 'حل وحيد، أو ما فيه، أو لانهائي.', w: 'False.' } ], s: [['', '']], ans: 'False' } }
+],
+S: [
+  { n: 'Gauss-Jordan', f: R`[A:B]\to[I:X]`, sym: '', when: '', ex: '', note: 'اكتب العملية جنب الصف.' },
+  { n: 'أنواع الحل', f: R`\text{unique, none, infinitely many}`, sym: '', when: '', ex: '', note: '' }
+]
+};
+
+ZMD['1-2'] = {
+P: [
+{ src: 'm25b', from: 'الميد الأول 2025',
+  q: R`Solve $x+2y-z=3,\ 2x+4y-2z=6,\ 3x+6y+2z=-1$.`,
+  ar: 'إذا طلع صف أصفار كامل، فيه متغير حر وحلول لانهائية.',
+  g: [], r: 'الحل العام', todo: '',
+  t: [['free variable', 'متغير حر: بدون pivot'], ['back substitution', 'التعويض العكسي']],
+  law: { f: R`$$[0\ 0\ 0\mid0]\Rightarrow\text{free variable}$$`, why: '', know: R`$[0\ 0\ 0\mid b\ne0]$ يعني ما فيه حل.`, when: '' },
+  s: [
+    { o: 'نصفّر', e: R`R_2-2R_1:\ [0\ 0\ 0\mid0],\quad R_3-3R_1:\ [0\ 0\ 5\mid-10]`, x: '', n: '' },
+    { o: 'z', e: R`5z=-10\Rightarrow z=-2`, x: '', n: '' },
+    { o: 'y حر', e: R`y=r,\ x=3-2r+z=1-2r`, x: '' }
+  ],
+  ans: R`(x,y,z)=(1-2r,\ r,\ -2),\ r\in\mathbb R`, chk: '',
+  zb: { law: '', when: '', key: 'اكتب الحل بالباراميتر.', trap: 'تقول ما فيه حل لصف أصفار.', spot: '' },
+  pr: { q: R`$x+y+z=6,\ 2x+2y+z=9,\ x+y=3$. Let $y=r$. Find $z$.`,
+    in: [ { k: '$z$', v: 3, st: '', h: R`$R_2-2R_1$: $-z=-3$.`, w: '$3$.' } ], s: [[R`x=3-r,\ z=3`, '']], ans: '$z=3$' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: 'The last row of [A : B] is [0 0 0 | 5]. What does it mean?',
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$0=5$$`, why: '', know: '', when: '' },
+  s: [ { o: 'نقرأ الصف', e: R`0x+0y+0z=5`, x: 'مستحيل.' } ],
+  ans: R`\text{no solution}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'Gaussian elimination stops at:',
+    in: [ { k: 'الجواب', opts: ['echelon form, then back substitution', 'reduced echelon form', 'the identity matrix'], v: 0, st: '', h: '', w: 'echelon form.' } ], s: [['', '']], ans: 'echelon form' } }
+],
+S: [ { n: 'Gaussian', f: R`\text{echelon}+\text{back substitution}`, sym: '', when: '', ex: '', note: 'صف أصفار = متغير حر.' } ]
+};
+
+ZMD['2-1'] = {
+P: [
+{ src: 'm26', from: 'الميد الأول 2026',
+  q: R`$A=\begin{pmatrix}1&-2\\3&2\end{pmatrix}$, $B=\begin{pmatrix}2&0\\1&-1\end{pmatrix}$. Find $X$ with $AB+X=2B$.`,
+  ar: 'نحسب AB، وبعدين نعزل X مثل معادلة عادية.',
+  g: [], r: '$X$', todo: '',
+  t: [['matrix product', 'ضرب المصفوفات: صف × عمود']],
+  law: { f: R`$$(AB)_{ij}=\text{row}_i(A)\cdot\text{col}_j(B)$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'AB', e: R`AB=\begin{pmatrix}2-2&0+2\\6+2&0-2\end{pmatrix}=\begin{pmatrix}0&2\\8&-2\end{pmatrix}`, x: '', n: '' },
+    { o: 'نعزل X', e: R`X=2B-AB=\begin{pmatrix}4&0\\2&-2\end{pmatrix}-\begin{pmatrix}0&2\\8&-2\end{pmatrix}`, x: '', n: '' },
+    { o: 'النتيجة', e: R`X=\begin{pmatrix}4&-2\\-6&0\end{pmatrix}`, x: '' }
+  ],
+  ans: R`X=\begin{pmatrix}4&-2\\-6&0\end{pmatrix}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: R`$AB\ne BA$.`, spot: '' },
+  pr: { q: R`Same $A,B$: solve $AB+X=5B$. Enter $x_{11}$ and $x_{21}$.`,
+    in: [ { k: R`$x_{11}$`, v: 10, st: '', h: R`$5B-AB$.`, w: '$10$.' }, { k: R`$x_{21}$`, v: -3, st: '', h: '5 − 8.', w: '$-3$.' } ], s: [[R`X=\begin{pmatrix}10&-2\\-3&-3\end{pmatrix}`, '']], ans: '' } },
+
+{ src: 'm25b', from: 'الميد الأول 2025',
+  q: R`$\text{tr}(3A)=9$ and $\text{tr}(B)=5$. Find $\text{tr}(A^t+7B)$.`,
+  ar: 'الـ trace مجموع القطر، ويتوزع على الجمع والضرب بعدد.',
+  g: [], r: '', todo: '',
+  t: [['trace', 'مجموع عناصر القطر']],
+  law: { f: R`$$\text{tr}(A+B)=\text{tr}A+\text{tr}B,\ \text{tr}(cA)=c\,\text{tr}A,\ \text{tr}A^t=\text{tr}A$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'tr(A)', e: R`3\,\text{tr}A=9\Rightarrow\text{tr}A=3`, x: '', n: '' },
+    { o: 'نجمع', e: R`3+7\cdot5=38`, x: '' }
+  ],
+  ans: '38', chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`$B=2A$, $\text{tr}(A)=9$. Find $\text{tr}(5B)$.`,
+    in: [ { k: 'tr', v: 90, st: '', h: R`$10\,\text{tr}A$.`, w: '$90$.' } ], s: [['', '']], ans: '$90$' } }
+],
+S: [
+  { n: 'الضرب', f: R`(m\times n)(n\times p)=m\times p`, sym: '', when: '', ex: '', note: R`$(AB)^t=B^tA^t$` },
+  { n: 'الـ trace', f: R`\text{tr}(A)=\sum a_{ii}`, sym: '', when: '', ex: '', note: '' }
+]
+};
+
+ZMD['2-2'] = {
+P: [
+{ src: 'm26', from: 'الميد الأول 2026',
+  q: R`Simplify $A(A+2B)(B-4A)+5ABA-2BAB$.`,
+  ar: 'نوزع بدون ما نبدل الترتيب، ونجمع بس الحدود المتطابقة بالترتيب.',
+  g: [], r: 'أبسط شكل', todo: '',
+  law: { f: R`$$A(B+C)=AB+AC,\quad(B+C)A=BA+CA$$`, why: '', know: 'الضرب مو تبديلي.', when: '' },
+  s: [
+    { o: 'الأول', e: R`A(A+2B)=A^2+2AB`, x: '', n: '' },
+    { o: 'الثاني', e: R`(A^2+2AB)(B-4A)=A^2B-4A^3+2AB^2-8ABA`, x: '', n: '' },
+    { o: 'نجمع', e: R`A^2B-4A^3+2AB^2-3ABA-2BAB`, x: '−8ABA + 5ABA.' }
+  ],
+  ans: R`A^2B-4A^3+2AB^2-3ABA-2BAB`, chk: '',
+  zb: { law: '', when: '', key: '', trap: R`جمع $ABA$ مع $A^2B$.`, spot: 'simplify.' },
+  pr: { q: R`Simplify $A(A+3B)(B-8A)+10ABA-2BAB$. The coefficient of $ABA$ is:`,
+    in: [ { k: 'المعامل', v: -14, st: '', h: R`$-24+10$.`, w: '$-14$.' } ], s: [[R`A^2B-8A^3+3AB^2-14ABA-2BAB`, '']], ans: '$-14$' } },
+
+{ src: 'f24', from: 'الفاينل 2024',
+  q: R`$A=\begin{pmatrix}0&2&-1\\-2&0&-4\\1&-\delta&0\end{pmatrix}$ is antisymmetric. Find $\delta$.`,
+  ar: 'antisymmetric: $A^t=-A$، يعني $a_{ij}=-a_{ji}$.',
+  g: [], r: R`$\delta$`, todo: '',
+  law: { f: R`$$a_{32}=-a_{23}$$`, why: '', know: '', when: '' },
+  s: [ { o: 'نقارن', e: R`-\delta=-(-4)=4\Rightarrow\delta=-4`, x: '' } ],
+  ans: R`\delta=-4`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`If $A^2=A$, then $A$ is:`,
+    in: [ { k: 'الجواب', opts: ['idempotent', 'nilpotent', 'symmetric'], v: 0, st: '', h: '', w: 'idempotent.' } ], s: [['', '']], ans: 'idempotent' } }
+],
+S: [
+  { n: 'التبسيط', f: R`(A+B)^2=A^2+AB+BA+B^2`, sym: '', when: '', ex: '', note: '' },
+  { n: 'الأنواع', f: R`A^t=A,\ A^t=-A,\ A^2=A,\ A^k=0`, sym: 'symmetric, antisymmetric, idempotent, nilpotent', when: '', ex: '', note: '' }
+]
+};
+
+ZMD['2-3'] = {
+P: [
+{ src: 'm26', from: 'الميد الأول 2026',
+  q: R`Find $A^{-1}$ for $A=\begin{pmatrix}1&-1&-2\\2&-3&-5\\-1&3&5\end{pmatrix}$.`,
+  ar: 'نكتب [A : I] ونطبق Gauss-Jordan لين يصير الجزء اليسار I.',
+  g: [], r: R`$A^{-1}$`, todo: '',
+  t: [['inverse', 'المعكوس'], ['singular', 'ما لها معكوس']],
+  law: { f: R`$$[A:I]\longrightarrow[I:A^{-1}]$$`, why: 'مصفوفة 3×3.', know: '', when: '' },
+  s: [
+    { o: 'العمود الأول', e: R`R_2-2R_1,\ R_3+R_1`, x: '', n: '' },
+    { o: 'العمود الثاني', e: R`-R_2,\ R_1+R_2,\ R_3-2R_2`, x: '', n: '' },
+    { o: 'النتيجة', e: R`A^{-1}=\begin{pmatrix}0&1&1\\5&-3&-1\\-3&2&1\end{pmatrix}`, x: '' }
+  ],
+  ans: R`A^{-1}=\begin{pmatrix}0&1&1\\5&-3&-1\\-3&2&1\end{pmatrix}`, chk: R`الصف الأول × العمود الأول: $0-5+6=1$.`,
+  zb: { law: '', when: '', key: 'طبّق العملية على الصف كامل.', trap: '', spot: '' },
+  pr: { q: R`For $A=\begin{pmatrix}-2&3\\-4&7\end{pmatrix}$, find the entry $(A^{-1})_{11}$.`,
+    in: [ { k: 'العنصر', v: -3.5, st: '', h: R`$\frac{1}{-2}\cdot7$.`, w: R`$-\frac72$.` } ], s: [[R`A^{-1}=\tfrac1{-2}\begin{pmatrix}7&-3\\4&-2\end{pmatrix}`, '']], ans: R`$-\frac72$` } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: R`Solve $AX=B$ when $A$ is invertible. And what is $(AB)^{-1}$?`,
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$X=A^{-1}B,\qquad(AB)^{-1}=B^{-1}A^{-1}$$`, why: '', know: '', when: '' },
+  s: [ { o: 'نضرب من اليسار', e: R`A^{-1}AX=A^{-1}B\Rightarrow X=A^{-1}B`, x: '' } ],
+  ans: R`X=A^{-1}B`, chk: '',
+  zb: { law: '', when: '', key: '', trap: R`كتابة $BA^{-1}$.`, spot: '' },
+  pr: { q: R`$(AB)^{-1}$ equals:`,
+    in: [ { k: 'الجواب', opts: ['B⁻¹A⁻¹', 'A⁻¹B⁻¹', 'AB', 'A⁻¹B'], v: 0, st: '', h: 'الترتيب ينقلب.', w: 'B⁻¹A⁻¹.' } ], s: [['', '']], ans: 'B⁻¹A⁻¹' } }
+],
+S: [
+  { n: 'معكوس 2×2', f: R`\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}`, sym: '', when: '', ex: '', note: '' },
+  { n: 'Gauss-Jordan', f: R`[A:I]\to[I:A^{-1}]`, sym: '', when: '', ex: '', note: '' }
+]
+};
+
+ZMD['3-1'] = {
+P: [
+{ src: 'm24', from: 'الميد 2024',
+  q: R`Find $|A|$ for $A=\begin{pmatrix}1&1&1\\2&3&5\\4&0&5\end{pmatrix}$ by cofactor expansion.`,
+  ar: 'نختار الصف أو العمود اللي فيه أصفار أكثر.',
+  g: [], r: R`$|A|$`, todo: 'نفك على الصف الثالث.',
+  t: [['minor', 'محدد بعد حذف الصف والعمود'], ['cofactor', R`$C_{ij}=(-1)^{i+j}M_{ij}$`]],
+  law: { f: R`$$|A|=\sum_j a_{ij}C_{ij}$$`, why: '', know: 'الصفر يوفر حد كامل.', when: '' },
+  s: [
+    { o: 'الفك', e: R`|A|=4C_{31}+0+5C_{33}`, x: '', n: '' },
+    { o: 'الـ cofactors', e: R`C_{31}=+\begin{vmatrix}1&1\\3&5\end{vmatrix}=2,\quad C_{33}=+\begin{vmatrix}1&1\\2&3\end{vmatrix}=1`, x: '', n: '' },
+    { o: 'النتيجة', e: R`4(2)+5(1)=13`, x: '' }
+  ],
+  ans: R`|A|=13`, chk: '',
+  zb: { law: '', when: '', key: '', trap: 'نسيان الإشارة.', spot: '' },
+  pr: { q: R`$A=\begin{pmatrix}2&0&3\\-1&4&-2\\1&-3&3\end{pmatrix}$. Find $|A|$.`,
+    in: [ { k: R`$|A|$`, v: 9, st: '', h: 'فك على الصف الأول.', w: R`$2(6)+3(-1)$.` } ], s: [[R`2(12-6)+3(3-4)=9`, '']], ans: '$9$' } },
+
+{ src: 'm25b', from: 'الميد الأول 2025',
+  q: R`For $M=\begin{pmatrix}4&-3&2\\7&-2&4\\-4&-8&9\end{pmatrix}$ find $C_{12}$.`,
+  ar: '', g: [], r: R`$C_{12}$`, todo: '',
+  law: { f: R`$$C_{12}=-M_{12}$$`, why: '', know: '1 + 2 فردي.', when: '' },
+  s: [ { o: 'نحسب', e: R`-\begin{vmatrix}7&4\\-4&9\end{vmatrix}=-(63+16)=-79`, x: '' } ],
+  ans: '-79', chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`For the same $M$, find $C_{31}$.`,
+    in: [ { k: R`$C_{31}$`, v: -8, st: '', h: R`$+\begin{vmatrix}-3&2\\-2&4\end{vmatrix}$.`, w: '$-12+4$.' } ], s: [['', '']], ans: '$-8$' } }
+],
+S: [ { n: 'الفك', f: R`|A|=\sum a_{ij}C_{ij}`, sym: '', when: '', ex: '', note: 'المثلثية = ضرب القطر.' } ]
+};
+
+ZMD['3-2'] = {
+P: [
+{ src: 'm25a', from: 'الميد الأول 2025',
+  q: R`$A$ is $3\times3$ with $|A|=5$. Find $|6AA^tA^{-1}|$.`,
+  ar: 'نفك المحدد على الضرب، وما ننسى $k^n$.',
+  g: [R`$n=3,\ |A|=5$`], r: '', todo: '',
+  law: { f: R`$$|kA|=k^n|A|,\ |AB|=|A||B|,\ |A^t|=|A|,\ |A^{-1}|=\tfrac1{|A|}$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'الثابت', e: R`6^3=216`, x: '', n: '' },
+    { o: 'نضرب', e: R`216\cdot5\cdot5\cdot\tfrac15=1080`, x: '' }
+  ],
+  ans: '1080', chk: '',
+  zb: { law: '', when: '', key: '', trap: R`$|kA|=k|A|$.`, spot: '' },
+  pr: { q: R`$A,B$ are $4\times4$, $|A|=2$. Find $|4B^{-1}A^2B^tA^{-1}|$.`,
+    in: [ { k: 'القيمة', v: 512, st: '', h: R`$4^4\cdot|A|$.`, w: R`$256\cdot2$.` } ], s: [['', '']], ans: '$512$' } },
+
+{ src: 'f24', from: 'الفاينل 2024',
+  q: R`$A,B$ are $3\times3$, $|A|=-1$ and $|3A^2BA^{-1}|=-54$. Find $|B|$.`,
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$|kA|=k^n|A|$$`, why: '', know: '', when: '' },
+  s: [ { o: 'نفك', e: R`27\cdot1\cdot|B|\cdot(-1)=-54\Rightarrow|B|=2`, x: '' } ],
+  ans: R`|B|=2`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`$A$ is $4\times4$, $|A|=3$. Find $|5A|$.`,
+    in: [ { k: 'القيمة', v: 1875, st: '', h: R`$5^4\cdot3$.`, w: '$1875$.' } ], s: [['', '']], ans: '$1875$' } }
+],
+S: [ { n: 'الخصائص', f: R`|kA|=k^n|A|`, sym: '', when: '', ex: '', note: 'تبديل صفين يغير الإشارة.' } ]
+};
+
+ZMD['3-3'] = {
+P: [
+{ src: 'm24', from: 'الميد 2024',
+  q: R`Solve by Cramer's rule: $x_1+2x_2=3,\ 3x_1+x_2=-1$.`,
+  ar: 'Cramer: نبدّل عمود المتغير بعمود الثوابت.',
+  g: [], r: '', todo: '',
+  t: [["Cramer's rule", R`$x_k=|A_k|/|A|$`]],
+  law: { f: R`$$x_k=\frac{|A_k|}{|A|}$$`, why: '', know: '', when: '' },
+  s: [
+    { o: '|A|', e: R`1-6=-5`, x: '', n: '' },
+    { o: 'x₁', e: R`\frac{\begin{vmatrix}3&2\\-1&1\end{vmatrix}}{-5}=\frac{5}{-5}=-1`, x: '', n: '' },
+    { o: 'x₂', e: R`\frac{\begin{vmatrix}1&3\\3&-1\end{vmatrix}}{-5}=\frac{-10}{-5}=2`, x: '' }
+  ],
+  ans: R`(x_1,x_2)=(-1,2)`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`Same system: enter $|A_2|$.`,
+    in: [ { k: R`$|A_2|$`, v: -10, st: '', h: '', w: '$-10$.' } ], s: [['', '']], ans: '$-10$' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: R`Find $A^{-1}$ using the adjoint for $A=\begin{pmatrix}2&1\\5&3\end{pmatrix}$.`,
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$A^{-1}=\frac{1}{|A|}\text{adj}(A)$$`, why: '', know: 'adj = منقول الـ cofactors.', when: '' },
+  s: [
+    { o: '|A|', e: R`6-5=1`, x: '', n: '' },
+    { o: 'adj', e: R`\begin{pmatrix}3&-1\\-5&2\end{pmatrix}`, x: '' }
+  ],
+  ans: R`A^{-1}=\begin{pmatrix}3&-1\\-5&2\end{pmatrix}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: 'نسيان المنقول.', spot: '' },
+  pr: { q: R`$A$ is invertible exactly when:`,
+    in: [ { k: 'الجواب', opts: ['|A| ≠ 0', '|A| = 0', 'A is symmetric'], v: 0, st: '', h: '', w: '|A| ≠ 0.' } ], s: [['', '']], ans: '|A| ≠ 0' } }
+],
+S: [
+  { n: 'Cramer', f: R`x_k=|A_k|/|A|`, sym: '', when: '', ex: '', note: '' },
+  { n: 'Adjoint', f: R`A^{-1}=\text{adj}(A)/|A|`, sym: '', when: '', ex: '', note: '' }
+]
+};
+
+ZMD['4-1'] = {
+P: [
+{ src: 'nt', from: 'سؤال تدريبي على نمط الميد',
+  q: R`$u=(1,2,2)$, $v=(2,-1,0)$. Find $u\cdot v$, $\|u\|$, the unit vector of $u$, and decide if $u\perp v$.`,
+  ar: 'الـ dot product يطلع رقم، والـ norm جذر الـ dot مع نفسه.',
+  g: [], r: '', todo: '',
+  t: [['dot product', 'الضرب النقطي'], ['norm', 'الطول'], ['orthogonal', 'متعامدين: الضرب النقطي صفر']],
+  law: { f: R`$$u\cdot v=\sum u_iv_i,\quad\|u\|=\sqrt{u\cdot u},\quad\cos\theta=\frac{u\cdot v}{\|u\|\|v\|}$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'الضرب النقطي', e: R`2-2+0=0`, x: 'صفر، فهم متعامدين.', n: '' },
+    { o: 'الطول', e: R`\|u\|=\sqrt{1+4+4}=3`, x: '', n: '' },
+    { o: 'متجه الوحدة', e: R`\frac{u}{\|u\|}=\left(\tfrac13,\tfrac23,\tfrac23\right)`, x: '' }
+  ],
+  ans: R`u\cdot v=0,\ \|u\|=3,\ u\perp v`, chk: '',
+  zb: { law: '', when: '', key: '', trap: 'نسيان الجذر.', spot: '' },
+  pr: { q: R`$u=(2,1,-2)$, $v=(1,0,3)$. Find $u\cdot v$ and $\|u\|$.`,
+    in: [ { k: R`$u\cdot v$`, v: -4, st: '', h: '2 + 0 − 6.', w: '$-4$.' }, { k: R`$\|u\|$`, v: 3, st: '', h: R`$\sqrt9$.`, w: '$3$.' } ], s: [['', '']], ans: '' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: R`Find the distance between $u=(1,0,2)$ and $v=(3,2,1)$.`,
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$d(u,v)=\|u-v\|$$`, why: '', know: '', when: '' },
+  s: [ { o: 'الفرق', e: R`u-v=(-2,-2,1)\Rightarrow\sqrt{4+4+1}=3`, x: '' } ],
+  ans: '3', chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`Find $k$ so that $(1,k,2)\perp(3,1,-1)$.`,
+    in: [ { k: '$k$', v: -1, st: '', h: '3 + k − 2 = 0.', w: '$-1$.' } ], s: [['', '']], ans: '$-1$' } }
+],
+S: [ { n: 'Rⁿ', f: R`u\cdot v,\ \|u\|,\ \cos\theta`, sym: '', when: '', ex: '', note: 'متعامدين ⇔ u·v = 0.' } ]
+};
+
+ZMD['4-2'] = {
+P: [
+{ src: 'm24', from: 'الميد 2024',
+  q: R`Show that $W=\{(a,b,3b-5a)\mid a,b\in\mathbb R\}$ is a subspace of $\mathbb R^3$, and find a basis and its dimension.`,
+  ar: 'الـ subspace: فيها الصفر، ومغلقة تحت الجمع والضرب بعدد.',
+  g: [], r: '', todo: '',
+  t: [['subspace', 'فضاء جزئي'], ['closed', 'مغلقة: الناتج يبقى داخل W']],
+  law: { f: R`$$0\in W,\ u+v\in W,\ cu\in W$$`, why: '', know: 'لازم برموز عامة، مو أمثلة.', when: '' },
+  s: [
+    { o: 'الصفر', e: R`a=b=0\Rightarrow(0,0,0)\in W`, x: '', n: '' },
+    { o: 'الجمع والضرب', e: R`u+v=(a_1+a_2,\ b_1+b_2,\ 3(b_1+b_2)-5(a_1+a_2))\in W`, x: 'ونفس الشي لـ cu.', n: '' },
+    { o: 'الأساس', e: R`(a,b,3b-5a)=a(1,0,-5)+b(0,1,3)`, x: 'متجهين مستقلين، فالبعد 2.' }
+  ],
+  ans: R`\{(1,0,-5),(0,1,3)\},\ \dim W=2`, chk: '',
+  zb: { law: '', when: '', key: 'للنفي: مثال مضاد واحد يكفي.', trap: '', spot: '' },
+  pr: { q: R`Is $U=\{(a,b,1)\}$ a subspace of $\mathbb R^3$?`,
+    in: [ { k: 'الجواب', opts: ['Yes', 'No'], v: 1, st: '', h: 'الصفر موجود؟', w: 'No: (0, 0, 0) مو فيها.' } ], s: [['', '']], ans: 'No' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: R`Is the set of $2\times2$ matrices with determinant 0 a subspace of $M_{22}$?`,
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$u+v\in W?$$`, why: '', know: '', when: '' },
+  s: [ { o: 'مثال مضاد', e: R`\begin{pmatrix}1&0\\0&0\end{pmatrix}+\begin{pmatrix}0&0\\0&1\end{pmatrix}=I,\ |I|=1`, x: 'مو مغلقة تحت الجمع.' } ],
+  ans: R`\text{No}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`$\dim P_2$ (polynomials of degree ≤ 2) is:`,
+    in: [ { k: 'البعد', v: 3, st: '', h: R`$1,x,x^2$.`, w: '$3$.' } ], s: [['', '']], ans: '$3$' } }
+],
+S: [ { n: 'الـ subspace', f: R`0\in W,\ u+v\in W,\ cu\in W`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['4-3'] = {
+P: [
+{ src: 'm24', from: 'الميد 2024',
+  q: R`Is $[8,-2,2]$ in $\text{span}\{[4,2,6],[2,4,8]\}$?`,
+  ar: 'نحل نظام: إذا له حل فهو في الـ span.',
+  g: [], r: 'Yes/No', todo: '',
+  t: [['span', 'كل التركيبات الخطية'], ['linear combination', 'تركيب خطي']],
+  law: { f: R`$$c_1v_1+c_2v_2=v$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'النظام', e: R`4c_1+2c_2=8,\ 2c_1+4c_2=-2,\ 6c_1+8c_2=2`, x: '', n: '' },
+    { o: 'أول معادلتين', e: R`c_1=3,\ c_2=-2`, x: '', n: '' },
+    { o: 'نتحقق من الثالثة', e: R`18-16=2`, x: 'صح، فهو في الـ span.' }
+  ],
+  ans: R`\text{Yes: }3v_1-2v_2`, chk: '',
+  zb: { law: '', when: '', key: 'عوّض في المعادلة الباقية.', trap: '', spot: '' },
+  pr: { q: R`Is $(2,6,7)$ a linear combination of $(1,0,-1)$ and $(0,2,3)$? Enter $c_2$.`,
+    in: [ { k: R`$c_2$`, v: 3, st: '', h: R`$2c_2=6$.`, w: '$3$.' } ], s: [[R`c_1=2,\ -2+9=7`, '']], ans: '$3$' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: R`Are $(1,2),(3,4),(5,6)$ linearly independent in $\mathbb R^2$?`,
+  ar: 'عدد المتجهات أكبر من البعد، فهي مرتبطة مباشرة.',
+  g: [], r: '', todo: '',
+  law: { f: R`$$k>n\Rightarrow\text{dependent}$$`, why: '', know: '', when: '' },
+  s: [ { o: 'نقارن', e: R`3>2`, x: 'مرتبطة.' } ],
+  ans: R`\text{dependent}`, chk: '',
+  zb: { law: '', when: '', key: 'شيك على الاختصارات أول.', trap: '', spot: '' },
+  pr: { q: R`Is $\{(1,2,3),(2,4,1),(3,0,0)\}$ a basis of $\mathbb R^3$?`,
+    in: [ { k: 'الجواب', opts: ['Yes', 'No'], v: 0, st: '', h: 'المحدد ≠ 0.', w: 'Yes.' } ], s: [['', '']], ans: 'Yes' } }
+],
+S: [
+  { n: 'الاستقلال', f: R`\sum c_iv_i=0\Rightarrow c_i=0`, sym: '', when: '', ex: '', note: 'متجه صفري أو k > n = مرتبطة.' },
+  { n: 'الأساس', f: R`\text{independent}+\text{span}`, sym: '', when: '', ex: '', note: 'عددها = البعد.' }
+]
+};
+
+ZMD['5-1'] = {
+P: [
+{ src: 'm24', from: 'الميد 2024',
+  q: R`Find the eigenvalues of $A=\begin{pmatrix}4&0&1\\-2&1&0\\-2&0&1\end{pmatrix}$.`,
+  ar: 'نحل |A − λI| = 0، ونفك على العمود اللي فيه أصفار.',
+  g: [], r: 'القيم الذاتية', todo: '',
+  t: [['eigenvalue', 'قيمة ذاتية'], ['characteristic equation', 'المعادلة المميزة']],
+  law: { f: R`$$|A-\lambda I|=0$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'نفك على العمود 2', e: R`(1-\lambda)\begin{vmatrix}4-\lambda&1\\-2&1-\lambda\end{vmatrix}`, x: '', n: '' },
+    { o: 'نبسط', e: R`(1-\lambda)(\lambda^2-5\lambda+6)=(1-\lambda)(\lambda-2)(\lambda-3)`, x: '' }
+  ],
+  ans: R`\lambda=1,2,3`, chk: R`المجموع 6 = trace.`,
+  zb: { law: '', when: '', key: 'فك على الأصفار.', trap: '', spot: '' },
+  pr: { q: R`$A=\begin{pmatrix}4&-4&2\\2&-2&2\\0&0&3\end{pmatrix}$. Enter the largest and smallest eigenvalue.`,
+    in: [ { k: 'largest', v: 3, st: '', h: 'فك على الصف الثالث.', w: '$3$.' }, { k: 'smallest', v: 0, st: '', h: R`$\lambda(\lambda-2)$.`, w: '$0$.' } ], s: [[R`(3-\lambda)\lambda(\lambda-2)`, '']], ans: R`$3,\\ 0$` } },
+
+{ src: 'm24', from: 'الميد 2024',
+  q: R`For the same $A$, find an eigenvector for $\lambda=3$.`,
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$(A-3I)x=0$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'المصفوفة', e: R`\begin{pmatrix}1&0&1\\-2&-2&0\\-2&0&-2\end{pmatrix}x=0`, x: '', n: '' },
+    { o: 'نحل', e: R`x_1=-x_3,\ x_2=x_3`, x: 'نختار x₃ = 1.' }
+  ],
+  ans: R`(-1,1,1)`, chk: '',
+  zb: { law: '', when: '', key: '', trap: 'المتجه الذاتي ما يكون صفري.', spot: '' },
+  pr: { q: 'An eigenvector can be the zero vector.',
+    in: [ { k: 'الجواب', opts: ['True', 'False'], v: 1, st: '', h: '', w: 'False.' } ], s: [['', '']], ans: 'False' } }
+],
+S: [ { n: 'القيم الذاتية', f: R`|A-\lambda I|=0,\ (A-\lambda I)x=0`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['5-2'] = {
+P: [
+{ src: 'm24', from: 'الميد 2024',
+  q: R`Diagonalize $A=\begin{pmatrix}4&0&1\\-2&1&0\\-2&0&1\end{pmatrix}$ (eigenvalues 3, 2, 1).`,
+  ar: 'C أعمدتها المتجهات الذاتية، و D قطرها القيم بنفس الترتيب.',
+  g: [], r: 'C و D', todo: '',
+  t: [['diagonalizable', 'قابلة للتقطير']],
+  law: { f: R`$$C^{-1}AC=D$$`, why: 'قيم مختلفة، فهي قابلة للتقطير.', know: '', when: '' },
+  s: [
+    { o: 'المتجهات', e: R`\lambda=3:(-1,1,1),\ \lambda=2:(-1,2,2),\ \lambda=1:(0,1,0)`, x: '', n: '' },
+    { o: 'C و D', e: R`C=\begin{pmatrix}-1&-1&0\\1&2&1\\1&2&0\end{pmatrix},\ D=\text{diag}(3,2,1)`, x: '' }
+  ],
+  ans: R`D=\text{diag}(3,2,1)`, chk: '',
+  zb: { law: '', when: '', key: 'نفس الترتيب في C و D.', trap: '', spot: '' },
+  pr: { q: R`A $3\times3$ matrix has 3 distinct eigenvalues. Is it diagonalizable?`,
+    in: [ { k: 'الجواب', opts: ['Yes', 'No', 'Not enough information'], v: 0, st: '', h: '', w: 'Yes.' } ], s: [['', '']], ans: 'Yes' } },
+
+{ src: 'f24', from: 'الفاينل 2024',
+  q: R`$B=\begin{pmatrix}0&0&-2\\1&2&1\\1&0&3\end{pmatrix}$ has $\lambda=2$ repeated. Find the dimension of its eigenspace. Is $B$ diagonalizable?`,
+  ar: 'القيمة المكررة: نشوف بعد الـ eigenspace.',
+  g: [], r: '', todo: '',
+  law: { f: R`$$\dim E_\lambda=n-\text{rank}(A-\lambda I)$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'B − 2I', e: R`\begin{pmatrix}-2&0&-2\\1&0&1\\1&0&1\end{pmatrix}`, x: 'الصفوف كلها متناسبة: rank 1.', n: '' },
+    { o: 'البعد', e: R`3-1=2`, x: 'يساوي التكرار، فهي قابلة للتقطير.' }
+  ],
+  ans: R`\dim=2,\ \text{diagonalizable}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: 'المكررة ما تعني مو قابلة.', spot: '' },
+  pr: { q: R`Rank of $B-2I$ above:`,
+    in: [ { k: 'rank', v: 1, st: '', h: '', w: '$1$.' } ], s: [['', '']], ans: '$1$' } }
+],
+S: [ { n: 'التقطير', f: R`C^{-1}AC=D`, sym: '', when: 'n متجهات مستقلة', ex: '', note: '' } ]
+};
+
+ZMD['6-1'] = {
+P: [
+{ src: 'f24', from: 'الفاينل 2024',
+  q: R`Solve $y'=\dfrac{x-5}{y^2}$, $y(1)=2$.`,
+  ar: 'separable: نفصل y عن x ونكامل الطرفين.',
+  g: [R`$y(1)=2$`], r: R`$y$`, todo: '',
+  t: [['separable', 'قابلة للفصل'], ['initial condition', 'الشرط الابتدائي']],
+  law: { f: R`$$\int p(y)\,dy=\int g(x)\,dx$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'نفصل', e: R`y^2\,dy=(x-5)\,dx`, x: '', n: '' },
+    { o: 'نكامل', e: R`\frac{y^3}3=\frac{x^2}2-5x+C`, x: '', n: '' },
+    { o: 'الشرط', e: R`\frac83=\frac12-5+C\Rightarrow C=\frac{43}6`, x: '', n: '' },
+    { o: 'الحل', e: R`y^3=\frac32x^2-15x+\frac{43}2`, x: '' }
+  ],
+  ans: R`y=\sqrt[3]{\tfrac32x^2-15x+\tfrac{43}2}`, chk: '',
+  zb: { law: '', when: '', key: 'C قبل الشرط.', trap: '', spot: '' },
+  pr: { q: R`Order of $(y''')^8+y=x$?`,
+    in: [ { k: 'الرتبة', v: 3, st: '', h: 'أعلى مشتقة.', w: '$3$.' } ], s: [['', '']], ans: '$3$' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: R`Classify $yy'-y=1$ and $y'''-xy=0$: order and linearity.`,
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$\text{linear: } y, y', \dots \text{ to the first power}$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'الأولى', e: R`yy'`, x: 'رتبة 1، غير خطية.', n: '' },
+    { o: 'الثانية', e: R`y'''-xy`, x: 'رتبة 3، خطية.' }
+  ],
+  ans: R`1\text{ nonlinear};\ 3\text{ linear}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`Is $y''+\sin y=0$ linear?`,
+    in: [ { k: 'الجواب', opts: ['linear', 'nonlinear'], v: 1, st: '', h: R`$\sin y$.`, w: 'nonlinear.' } ], s: [['', '']], ans: 'nonlinear' } }
+],
+S: [ { n: 'Separable', f: R`\frac{dy}{p(y)}=g(x)dx`, sym: '', when: '', ex: '', note: 'الرتبة = أعلى مشتقة.' } ]
+};
+
+ZMD['6-2'] = {
+P: [
+{ src: 'f24', from: 'الفاينل 2024',
+  q: R`Solve $\dfrac{dy}{dx}+\dfrac yx=1$, $y(1)=0$.`,
+  ar: 'خطية من الرتبة الأولى: نحسب معامل التكامل.',
+  g: [], r: '', todo: '',
+  t: [['integrating factor', 'معامل التكامل']],
+  law: { f: R`$$\mu=e^{\int P\,dx},\quad(\mu y)'=\mu Q$$`, why: '', know: 'قسّم على معامل y′ أول.', when: '' },
+  s: [
+    { o: 'μ', e: R`P=\tfrac1x\Rightarrow\mu=x`, x: '', n: '' },
+    { o: 'نكامل', e: R`(xy)'=x\Rightarrow xy=\tfrac{x^2}2+C`, x: '', n: '' },
+    { o: 'الشرط', e: R`0=\tfrac12+C\Rightarrow C=-\tfrac12`, x: '' }
+  ],
+  ans: R`y=\frac x2-\frac1{2x}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: 'حساب μ قبل القسمة.', spot: '' },
+  pr: { q: R`Solve $xy'+2y=x^3$: $y=\frac{x^a}{b}+\frac C{x^2}$. Enter $b$.`,
+    in: [ { k: '$b$', v: 5, st: '', h: R`$\mu=x^2$، $(x^2y)'=x^4$.`, w: '$5$.' } ], s: [[R`y=\tfrac{x^3}5+\tfrac C{x^2}`, '']], ans: '$5$' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: R`Find $\mu$ for $y'-\frac yx=x$.`,
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$\mu=e^{\int P}$$`, why: '', know: '', when: '' },
+  s: [ { o: 'P', e: R`P=-\tfrac1x\Rightarrow\mu=e^{-\ln x}=\tfrac1x`, x: '' } ],
+  ans: R`\mu=\frac1x`, chk: '',
+  zb: { law: '', when: '', key: '', trap: 'الإشارة.', spot: '' },
+  pr: { q: R`$\mu$ for $y'+2y=e^x$ is $e^{kx}$. Enter $k$.`,
+    in: [ { k: '$k$', v: 2, st: '', h: '', w: '$2$.' } ], s: [['', '']], ans: '$2$' } }
+],
+S: [ { n: 'الخطية', f: R`y'+Py=Q,\ \mu=e^{\int P}`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['6-3'] = {
+P: [
+{ src: 'f23', from: 'الفاينل 2023',
+  q: R`Solve $(3x^2+y)\,dx-(y^2-x)\,dy=0$.`,
+  ar: 'نشيك إذا تامة، وبعدين نلاقي F.',
+  g: [], r: '', todo: '',
+  t: [['exact', 'تامة']],
+  law: { f: R`$$M_y=N_x,\quad F_x=M,\ F_y=N$$`, why: '', know: 'انتبه لإشارة N.', when: '' },
+  s: [
+    { o: 'M و N', e: R`M=3x^2+y,\ N=x-y^2`, x: '', n: '' },
+    { o: 'نتحقق', e: R`M_y=1=N_x`, x: 'تامة.', n: '' },
+    { o: 'نكامل', e: R`F=x^3+xy+g(y),\ F_y=x+g'=x-y^2\Rightarrow g=-\tfrac{y^3}3`, x: '' }
+  ],
+  ans: R`x^3+xy-\frac{y^3}3=C`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`$(4x^3y-15x^2-\alpha y)dx+(x^4+3y^2-x)dy=0$ is exact. Find $\alpha$.`,
+    in: [ { k: R`$\alpha$`, v: 1, st: '', h: R`$4x^3-\alpha=4x^3-1$.`, w: '$1$.' } ], s: [['', '']], ans: '$1$' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: R`Is $y\,dx-x\,dy=0$ exact?`,
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$M_y=N_x?$$`, why: '', know: '', when: '' },
+  s: [ { o: 'نقارن', e: R`M_y=1,\ N_x=-1`, x: 'مو تامة.' } ],
+  ans: R`\text{not exact}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`Multiplying $y\,dx-x\,dy=0$ by $\frac1{y^2}$ makes it:`,
+    in: [ { k: 'الجواب', opts: ['exact', 'still not exact'], v: 0, st: '', h: R`$M_y=-\frac1{y^2}=N_x$.`, w: 'exact.' } ], s: [['', '']], ans: 'exact' } }
+],
+S: [ { n: 'التامة', f: R`M_y=N_x`, sym: '', when: '', ex: '', note: 'وإلا نضرب في μ.' } ]
+};
+
+ZMD['6-4'] = {
+P: [
+{ src: 'nt', from: 'سؤال تدريبي على نمط الفاينل',
+  q: R`Solve the Bernoulli equation $y'+y=y^2$.`,
+  ar: 'Bernoulli: نعوض v = y^{1−n} فتصير خطية.',
+  g: [R`$n=2$`], r: '', todo: '',
+  t: [['Bernoulli', R`$y'+Py=Qy^n$`]],
+  law: { f: R`$$v=y^{1-n}$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'التعويض', e: R`v=y^{-1},\ v'=-y^{-2}y'`, x: '', n: '' },
+    { o: 'نقسم على y²', e: R`y^{-2}y'+y^{-1}=1\Rightarrow-v'+v=1`, x: '', n: '' },
+    { o: 'نحل', e: R`v'-v=-1\Rightarrow v=1+Ce^x`, x: '' }
+  ],
+  ans: R`y=\frac1{1+Ce^x}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`For $y'+Py=Qy^3$, the substitution is $v=y^k$. Enter $k$.`,
+    in: [ { k: '$k$', v: -2, st: '', h: '1 − 3.', w: '$-2$.' } ], s: [['', '']], ans: '$-2$' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: R`Solve the homogeneous equation $\dfrac{dy}{dx}=\dfrac{x+y}{x}$.`,
+  ar: 'نعوض y = vx.',
+  g: [], r: '', todo: '',
+  law: { f: R`$$y=vx,\ y'=v+xv'$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'نعوض', e: R`v+xv'=1+v\Rightarrow v'=\tfrac1x`, x: '', n: '' },
+    { o: 'نكامل', e: R`v=\ln|x|+C`, x: '' }
+  ],
+  ans: R`y=x\ln|x|+Cx`, chk: '',
+  zb: { law: '', when: '', key: '', trap: R`نسيان $xv'$.`, spot: '' },
+  pr: { q: R`In $y=vx$, $\frac{dy}{dx}$ equals:`,
+    in: [ { k: 'الجواب', opts: ['v + x dv/dx', 'dv/dx', 'x dv/dx'], v: 0, st: '', h: 'قاعدة الضرب.', w: 'v + x dv/dx.' } ], s: [['', '']], ans: 'v + x dv/dx' } }
+],
+S: [
+  { n: 'المتجانسة', f: R`y=vx`, sym: '', when: '', ex: '', note: '' },
+  { n: 'Bernoulli', f: R`v=y^{1-n}`, sym: '', when: '', ex: '', note: '' }
+]
+};
+
+(function(){var T={};
+T["1-1"]=[{"src": "nt", "q": "Which is NOT an elementary row operation?", "o": ["Multiply a row by zero", "Interchange two rows", "Multiply a row by a nonzero constant", "Add a multiple of one row to another"], "a": 0, "s": [["", "Scaling must use c ≠ 0."]]}, {"src": "nt", "q": "If an n×n system has a unique solution, Gauss-Jordan turns [A : B] into:", "o": ["[I_n : X]", "[0 : X]", "[A : 0]", "[X : I_n]"], "a": 0, "s": [["", "Slide note."]]}, {"src": "nt", "q": "Solve x + y + z = 5, 2x + 3y + 5z = 8, 4x + 5z = 2. Then (x, y, z) =", "o": ["(3, 4, −2)", "(1, 2, 2)", "(4, 3, −2)", "(2, 4, −1)"], "a": 0, "s": [["", "GJ gives x=3, y=4, z=−2 (midterm 1, 2024)."]]}, {"src": "nt", "q": "Two parallel lines −2x + y = 3 and −4x + 2y = 2 represent a system with:", "o": ["no solution", "a unique solution", "infinitely many solutions", "exactly two solutions"], "a": 0, "s": [["", "Parallel lines never meet."]]}, {"src": "nt", "q": "Which matrix is in reduced echelon form?", "o": ["[1 0 8; 0 1 2]", "[1 2 0; 0 2 1]", "[0 1; 1 0]", "[1 3; 0 1]"], "a": 0, "s": [["", "[1 3; 0 1] still needs a zero above the second leading 1."]]}];
+T["1-2"]=[{"src": "nt", "q": "If the final row of [A : B] is [0 0 0 | 5], the system has:", "o": ["no solution", "a unique solution", "infinitely many solutions", "exactly three solutions"], "a": 0, "s": [["", "0 = 5 is impossible."]]}, {"src": "nt", "q": "If the final row is [0 0 0 | 0] and the other variables have pivots except one, the system has:", "o": ["infinitely many solutions", "no solution (inconsistent)", "a unique solution", "no free variable at all"], "a": 0, "s": [["", "A variable without a pivot is free."]]}, {"src": "nt", "q": "Let AX = O be a homogeneous system where A is a 3×3 invertible matrix. All solutions are:", "o": ["X = 0 only", "X = (r, r, r), r ∈ ℝ", "X = (r, r, −r), r ∈ ℝ", "No solution"], "a": 0, "s": [["", "Final 2024: an invertible A gives only the trivial solution."]]}, {"src": "nt", "q": "Solving x + 2y − z = 3, 2x + 4y − 2z = 6, 3x + 6y + 2z = −1 gives z =", "o": ["−2", "2", "3", "1"], "a": 0, "s": [["", "Midterm 1, 2025."]]}, {"src": "nt", "q": "For the solution of x + 2y − z = 3, 2x + 4y − 2z = 6, 3x + 6y + 2z = −1, which variable is free?", "o": ["y", "x", "z", "none"], "a": 0, "s": [["", "Pivots are in the x and z columns."]]}];
+T["2-1"]=[{"src": "px", "q": "If D = [[2,0,0],[0,6,0],[0,0,1]], then the trace of D is:", "o": ["9", "12", "0", "13"], "a": 0, "s": [["", "2 + 6 + 1 = 9 (final 2024)."]], "from": "الفاينل · الفصل الثالث 2024"}, {"src": "nt", "q": "If A is 2×3 and B is 3×4, then AB is:", "o": ["2×4", "3×3", "4×2", "undefined"], "a": 0, "s": [["", "(m×n)(n×p) = m×p."]]}, {"src": "nt", "q": "(AB)^t equals:", "o": ["B^t A^t", "A^t B^t", "A B^t", "B A"], "a": 0, "s": [["", "Theorem 2.4."]]}, {"src": "nt", "q": "If tr(3A) = 9 and tr(B) = 5 for 2×2 matrices, then tr(A^t + 7B) =", "o": ["38", "14", "44", "12"], "a": 0, "s": [["", "tr(A) = 3; 3 + 35 = 38 (midterm 2025)."]]}, {"src": "nt", "q": "If B = 2A and tr(A) = 9, then tr(5B) =", "o": ["90", "45", "18", "10"], "a": 0, "s": [["", "tr(5B) = 10 tr(A) = 90 (finals 2023, 2024)."]]}];
+T["2-2"]=[{"src": "nt", "q": "Simplify A(A − 4B) + 2B(A + B) − A² + 7B² + 3AB.", "o": ["9B² − AB + 2BA", "9B² + BA", "9B² − AB − 2BA", "7B² + AB"], "a": 0, "s": [["", "Midterm 1, 2025."]]}, {"src": "nt", "q": "If A^t = A, then A is:", "o": ["symmetric", "antisymmetric", "idempotent", "nilpotent"], "a": 0, "s": [["", "Definition."]]}, {"src": "nt", "q": "If A = [[0,2,−1],[−2,0,−4],[1,−δ,0]] is antisymmetric, then δ =", "o": ["−4", "0", "−2", "4"], "a": 0, "s": [["", "a32 = −a23 = 4 = −δ (final 2024)."]]}, {"src": "nt", "q": "The matrix N = [[2,−1],[4,−2]] is nilpotent of degree:", "o": ["2", "1", "3", "4"], "a": 0, "s": [["", "N² = O (midterm 2025)."]]}, {"src": "nt", "q": "A matrix with A² = A is called:", "o": ["idempotent", "nilpotent", "orthogonal", "antisymmetric"], "a": 0, "s": [["", "Definition."]]}];
+T["2-3"]=[{"src": "nt", "q": "The inverse of A = [[−2,3],[−4,7]] is:", "o": ["[[−7/2, 3/2],[−2, 1]]", "[[7, −3],[4, −2]]", "[[−2, −4],[3, 7]]", "[[7/2, −3/2],[2, −1]]"], "a": 0, "s": [["", "(1/(−14+12))[7 −3; 4 −2] (midterm 2024)."]]}, {"src": "nt", "q": "(AB)^−1 equals:", "o": ["B^−1 A^−1", "A^−1 B^−1", "AB", "A^−1 B"], "a": 0, "s": [["", "Order reverses."]]}, {"src": "nt", "q": "If (2X − I)^t = [[1,4],[2,5]], then X =", "o": ["[[1,1],[2,3]]", "[[1,2],[1,3]]", "[[2,2],[4,6]]", "[[1,2],[4,5]]"], "a": 0, "s": [["", "2X − I = [1 2; 4 5], X = [1 1; 2 3] (final 2024)."]]}, {"src": "nt", "q": "Find t: ([1 0; 6 −1][1 0; t −1/3])^−1 = 3[1/3 0; 1 1].", "o": ["7", "−7", "5", "1/3"], "a": 0, "s": [["", "Midterm 2025."]]}, {"src": "nt", "q": "For A = [1 −1 0; 1 0 −1; −6 2 3] and B = (2, 1, −1)^t, the solution of AX = B is:", "o": ["(−6, −8, −7)", "(6, 8, 7)", "(−2, −3, −1)", "(2, 1, −1)"], "a": 0, "s": [["", "X = A^−1B (midterm 2025)."]]}];
+T["3-1"]=[{"src": "nt", "q": "For M = [[4,−3,2],[7,−2,4],[−4,−8,9]], the cofactor C12 is:", "o": ["−79", "79", "47", "−47"], "a": 0, "s": [["", "−(63 + 16) (midterm 2025)."]]}, {"src": "nt", "q": "For the same M, the cofactor C31 is:", "o": ["−8", "8", "−16", "4"], "a": 0, "s": [["", "+(−12 + 4) = −8."]]}, {"src": "nt", "q": "|2 4; −3 1| =", "o": ["14", "−10", "2", "10"], "a": 0, "s": [["", "2·1 − 4·(−3) = 14 (slide example)."]]}, {"src": "nt", "q": "The determinant of A = [[1,1,1],[2,3,5],[4,0,5]] is:", "o": ["13", "−13", "7", "0"], "a": 0, "s": [["", "Expand along row 3 (midterm 2024)."]]}, {"src": "nt", "q": "The equation |x−2  −2; x+1  x−1| = 0 has:", "o": ["no real solution", "x = 1 only", "x = 2 and x = −1", "x = 4"], "a": 0, "s": [["", "x² − x + 4 = 0 has a negative discriminant (midterm 2025)."]]}];
+T["3-2"]=[{"src": "nt", "q": "If A is 4×4 with |A| = 3, then |5A| =", "o": ["1875", "15", "375", "75"], "a": 0, "s": [["", "5⁴ · 3 (midterm 2025)."]]}, {"src": "nt", "q": "If A and B are 3×3 with |A| = −1 and |3A²BA^−1| = −54, then |B| =", "o": ["2", "−2", "18", "−18"], "a": 0, "s": [["", "27·|A|·|B| = −27|B| = −54 (final 2024)."]]}, {"src": "nt", "q": "The determinant of M = [[2,4,−2,6],[1,2,5,4],[1,1,2,4],[0,2,−6,3]] is:", "o": ["60", "−60", "30", "0"], "a": 0, "s": [["", "Midterm 2025."]]}, {"src": "nt", "q": "|A^−1| equals:", "o": ["1/|A|", "|A|", "−|A|", "|A|²"], "a": 0, "s": [["", "|A||A^−1| = |I| = 1."]]}, {"src": "nt", "q": "For B = [[2+t, 4+t],[2, 1+t]], the matrix is singular when t =", "o": ["2 or −3", "−2 or 3", "1 or 6", "0 only"], "a": 0, "s": [["", "t² + t − 6 = 0 (final 2023)."]]}];
+T["3-3"]=[{"src": "nt", "q": "Solve x1 + 2x2 = 3, 3x1 + x2 = −1 by Cramer’s rule. Then (x1, x2) =", "o": ["(−1, 2)", "(1, 1)", "(2, −1)", "(−1, −2)"], "a": 0, "s": [["", "|A| = −5, |A1| = 5, |A2| = −10 (midterm 2024)."]]}, {"src": "nt", "q": "If |A| ≠ 0, then A^−1 =", "o": ["adj(A)/|A|", "|A|·adj(A)", "adj(A)", "C/|A|"], "a": 0, "s": [["", "Theorem in 3.4."]]}, {"src": "nt", "q": "Solve 2x1 + x2 = −1, −2x1 + 2x2 = 10 by Cramer. Then x2 =", "o": ["3", "−2", "2", "−3"], "a": 0, "s": [["", "|A| = 6, |A2| = 18 (midterm 2024)."]]}, {"src": "nt", "q": "For A = [[3,4],[2,−4]], |adj(A)| =", "o": ["−20", "20", "400", "−1/20"], "a": 0, "s": [["", "|adj A| = |A|^(n−1) = −20 (final 2023)."]]}, {"src": "nt", "q": "For A = [[1,2,3],[0,1,2],[4,5,3]], |A| =", "o": ["−3", "3", "1", "−1"], "a": 0, "s": [["", "Midterm 2024."]]}];
+T["4-1"]=[{"src": "nt", "q": "The norm of u = (1, 2, 2) is:", "o": ["3", "5", "9", "√5"], "a": 0, "s": [["", "√(1+4+4)."]]}, {"src": "nt", "q": "The dot product of (1, 2, 2) and (2, −1, 0) is:", "o": ["0", "4", "(2, −2, 0)", "2"], "a": 0, "s": [["", "2 − 2 + 0."]]}, {"src": "nt", "q": "The distance between u and v is:", "o": ["‖u − v‖", "u·v", "‖u‖ + ‖v‖", "‖u‖‖v‖"], "a": 0, "s": [["", "Definition."]]}, {"src": "nt", "q": "cos θ for the angle between u and v equals:", "o": ["u·v / (‖u‖‖v‖)", "‖u‖‖v‖ / u·v", "u·v", "‖u − v‖"], "a": 0, "s": [["", "Definition."]]}, {"src": "nt", "q": "The unit vector of (3, 4) is:", "o": ["(3/5, 4/5)", "(3/7, 4/7)", "(1, 1)", "(3/25, 4/25)"], "a": 0, "s": [["", "‖(3, 4)‖ = 5."]]}];
+T["4-2"]=[{"src": "px", "q": "The set U = {(x, y, z, 5) | x, y, z ∈ ℝ} is a subspace of R⁴.", "o": ["True", "False"], "a": 1, "s": [["", "Zero is not in U (final 2024)."]], "from": "الفاينل · الفصل الثاني (فبراير 2024)"}, {"src": "nt", "q": "Which is NOT one of the subspace conditions?", "o": ["Closed under division", "Nonempty", "Closed under addition", "Closed under scalar multiplication"], "a": 0, "s": [["", "Definition."]]}, {"src": "nt", "q": "P2 is the vector space of polynomials of degree at most:", "o": ["2", "3", "1", "any degree"], "a": 0, "s": [["", "Definition."]]}, {"src": "nt", "q": "U = {[a b c; d e 3]} is a subspace of M23.", "o": ["True", "False"], "a": 1, "s": [["", "The zero matrix is not in U (midterm 2024)."]]}, {"src": "nt", "q": "U = {[a 2a; 0 b] | a, b ∈ ℝ} is a subspace of M22.", "o": ["True", "False"], "a": 0, "s": [["", "Final 2024."]]}];
+T["4-3"]=[{"src": "px", "q": "The dimension of the vector space M42 is:", "o": ["8", "6", "2", "4"], "a": 0, "s": [["", "4·2 (final 2024)."]], "from": "الفاينل · الفصل الثالث 2024"}, {"src": "nt", "q": "Which set is linearly independent in R²?", "o": ["{(0,6), (1,0)}", "{(0,0), (1,0)}", "{(1,2), (1,1), (3,4)}", "{(1,1), (2,2)}"], "a": 0, "s": [["", "Final 2024."]]}, {"src": "nt", "q": "{(3, t), (6, t − 1)} is linearly dependent when t =", "o": ["−1", "1", "0", "3"], "a": 0, "s": [["", "3(t−1) − 6t = 0 (midterm 2024)."]]}, {"src": "nt", "q": "The dimension of M22 is six.", "o": ["True", "False"], "a": 1, "s": [["", "It is 4 (final 2024)."]]}, {"src": "nt", "q": "{(1,1,0), (2,3,7), (3,4,9), (0,0,0)} is linearly dependent in R³.", "o": ["True", "False"], "a": 0, "s": [["", "It contains the zero vector (final 2024)."]]}];
+T["5-1"]=[{"src": "nt", "q": "The eigenvalues of A = [[4,0,1],[−2,1,0],[−2,0,1]] are:", "o": ["1, 2, 3", "4, 1, 1", "0, 2, 3", "−1, 2, 3"], "a": 0, "s": [["", "(1 − λ)(λ − 2)(λ − 3) (midterm 2024)."]]}, {"src": "nt", "q": "If A = [[2,0],[0,4]], the eigenvalues of A^−1 are:", "o": ["1/2 and 1/4", "2 and 4", "−2 and −4", "−1/2 and −1/4"], "a": 0, "s": [["", "Final 2024."]]}, {"src": "nt", "q": "The characteristic polynomial of [[3,2,4],[2,0,2],[4,2,3]] factors as:", "o": ["(λ − 8)(λ + 1)²", "(λ − 8)(λ − 1)²", "(λ + 8)(λ − 1)²", "(λ − 4)(λ + 2)²"], "a": 0, "s": [["", "Final 2023: eigenvalues 8, −1, −1."]]}, {"src": "nt", "q": "For B = [[0,0,−2],[1,2,1],[1,0,3]], the dimension of the eigenspace for λ = 2 is:", "o": ["2", "1", "3", "0"], "a": 0, "s": [["", "Two free variables (final 2024)."]]}, {"src": "nt", "q": "The product of the eigenvalues of A equals:", "o": ["|A|", "tr(A)", "0", "n"], "a": 0, "s": [["", "Constant term of the characteristic polynomial."]]}];
+T["5-2"]=[{"src": "nt", "q": "In C^−1AC = D, the columns of C are:", "o": ["eigenvectors of A", "rows of A", "eigenvalues of A", "columns of A"], "a": 0, "s": [["", "Theorem 5.4."]]}, {"src": "nt", "q": "If C^−1AC = D, then A^k equals:", "o": ["C D^k C^−1", "C^−1 D^k C", "D^k", "C^k D"], "a": 0, "s": [["", "A = CDC^−1."]]}, {"src": "nt", "q": "The diagonal entries of D are:", "o": ["the eigenvalues of A", "the eigenvectors of A", "the trace of A", "the cofactors of A"], "a": 0, "s": [["", "Theorem 5.4."]]}, {"src": "nt", "q": "An n×n matrix with n linearly independent eigenvectors is diagonalizable.", "o": ["True", "False"], "a": 0, "s": [["", "Theorem 5.4."]]}, {"src": "nt", "q": "A matrix with n distinct eigenvalues is diagonalizable.", "o": ["True", "False"], "a": 0, "s": [["", "Distinct eigenvalues give independent eigenvectors."]]}];
+T["6-1"]=[{"src": "nt", "q": "Which differential equation is linear?", "o": ["y″ + x²y′ + y = 0", "y″ − x²y′ = sin y", "y″ − yy′ = 0", "(y″)³ − x²y′ = x"], "a": 0, "s": [["", "Final 2024."]]}, {"src": "nt", "q": "dy/dx = g(x)p(y) is called:", "o": ["separable", "exact", "Bernoulli", "homogeneous of degree 2"], "a": 0, "s": [["", "Definition 1 in 2.2."]]}, {"src": "nt", "q": "The order of (y″)² + 3y = x is:", "o": ["2", "4", "1", "3"], "a": 0, "s": [["", "Final 2024."]]}, {"src": "nt", "q": "The solution of y′ = y(x − 2) is:", "o": ["y = Ce^(x²/2 − 2x)", "y = x²/2 − 2x + C", "y = Ce^(x − 2)", "y = C(x − 2)"], "a": 0, "s": [["", "Separate dy/y = (x − 2)dx."]]}, {"src": "nt", "q": "For y′ = (x − 5)/y², y(1) = 2, the constant in y³/3 = x²/2 − 5x + C is:", "o": ["43/6", "8/3", "−9/2", "1/2"], "a": 0, "s": [["", "8/3 = 1/2 − 5 + C."]]}];
+T["6-2"]=[{"src": "nt", "q": "The integrating factor of y′ + (1/x)y = 1 is:", "o": ["x", "1/x", "e^x", "ln x"], "a": 0, "s": [["", "e^(∫1/x dx) = x."]]}, {"src": "nt", "q": "The general solution of xy′ = y + 3x is:", "o": ["y = x(3 ln|x| + C)", "y = 3x + C", "y = Ce^(3x)", "y = 3x² + C"], "a": 0, "s": [["", "Final 2024."]]}, {"src": "nt", "q": "The solution of y′ + y/x = 1 with y(1) = 0 is:", "o": ["y = x/2 − 1/(2x)", "y = x − 1", "y = x²/2", "y = 1/x"], "a": 0, "s": [["", "Final 2024."]]}, {"src": "nt", "q": "The general solution of y′ + 4y = e^(−x) is:", "o": ["y = e^(−x)/3 + Ce^(−4x)", "y = e^(−x) + Ce^(4x)", "y = −e^(−x)/5 + C", "y = Ce^(−x)"], "a": 0, "s": [["", "Final 2024."]]}, {"src": "nt", "q": "For xy′ + 2y = x³, the integrating factor is:", "o": ["x²", "e^(2x)", "2x", "1/x²"], "a": 0, "s": [["", "P = 2/x (final 2023)."]]}];
+T["6-3"]=[{"src": "nt", "q": "M dx + N dy = 0 is exact if and only if:", "o": ["∂M/∂y = ∂N/∂x", "∂M/∂x = ∂N/∂y", "M = N", "M_x = 0"], "a": 0, "s": [["", "Theorem 2."]]}, {"src": "nt", "q": "For (4x³y − 15x² − αy)dx + (x⁴ + 3y² − x)dy = 0 to be exact, α =", "o": ["1", "−1", "4", "15"], "a": 0, "s": [["", "Final 2023."]]}, {"src": "nt", "q": "The solution of 2xy dx + (x² − y²)dy = 0 is:", "o": ["x²y − y³/3 = C", "x²y = C", "x² − y² = C", "xy − y³ = C"], "a": 0, "s": [["", "Exact equation."]]}, {"src": "nt", "q": "In (3x² + y)dx − (y² − x)dy = 0, N equals:", "o": ["x − y²", "y² − x", "3x² + y", "−y²"], "a": 0, "s": [["", "Take the minus sign into N."]]}, {"src": "nt", "q": "The solution of (y² + 2xy)dx − x²dy = 0 is:", "o": ["y = x²/(C − x)", "y = Cx²", "y = x² + C", "y = C/x"], "a": 0, "s": [["", "Final 2024."]]}];
+T["6-4"]=[{"src": "nt", "q": "For a homogeneous equation we substitute:", "o": ["y = vx", "y = x + v", "v = y^(1−n)", "y = e^v"], "a": 0, "s": [["", "Section 2.6."]]}, {"src": "nt", "q": "With y = vx, dy/dx equals:", "o": ["v + x dv/dx", "dv/dx", "x dv/dx", "v dv/dx"], "a": 0, "s": [["", "Product rule."]]}, {"src": "nt", "q": "A Bernoulli equation has the form:", "o": ["y′ + P(x)y = Q(x)yⁿ", "y′ = G(y/x)", "M dx + N dy = 0 with M_y = N_x", "y′ = g(x)p(y)"], "a": 0, "s": [["", "Section 2.6."]]}, {"src": "nt", "q": "For a Bernoulli equation with n = 3, the substitution is:", "o": ["v = y^(−2)", "v = y³", "v = y^(−3)", "v = y/x"], "a": 0, "s": [["", "v = y^(1−n)."]]}, {"src": "nt", "q": "The general solution of y′ + y = y² is:", "o": ["y = 1/(1 + Ce^x)", "y = Ce^x", "y = 1 + Ce^x", "y = x + C"], "a": 0, "s": [["", "v = 1/y."]]}];
+for(var k in T){if(ZMD[k])ZMD[k].T=T[k];}})();
+
+})();</script><script>/* «زبدة» math problems (ZM): replaces a lesson's text with its problems, each solved step by step.
+   Data: window.ZMD['<chapter>-<lesson>'] = {P: problems, T: 5-question test, S: summary}. Progress goes to the page's own
+   state through window.__zmMark (read = every problem solved to its end, quiz = the test finished). */
+(function () {
+  'use strict';
+  var D = window.ZMD || {}, SRC = window.ZMSRC || {};
+  var K = function (tex, disp) {
+    try { return window.katex ? katex.renderToString(tex, { displayMode: !!disp, throwOnError: false, strict: 'ignore', output: 'html' }) : '<code>' + esc(tex) + '</code>'; }
+    catch (e) { return '<code>' + esc(tex) + '</code>'; }
+  };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // text with $$display$$ and $inline$ math; the rest is trusted HTML written with the data
+  function m(s) {
+    if (s == null) return '';
+    return String(s).replace(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g, function (_, d, i) { return d != null ? K(d, true) : K(i, false); });
+  }
+  var srcName = function (s) { return s && SRC[s] ? SRC[s] : ''; };
+  var isPast = function (s) { return !!(s && SRC[s] && !/^(nt|ex|bk|pr)$/.test(s)); };
+  function srcChip(s, from) {
+    if (isPast(s)) return '<span class="zm-src">اختبار سابق · ' + esc(from || srcName(s)) + '</span>';
+    return '<span class="zm-src gen">' + esc(from || (s === 'ex' || s === 'bk' ? 'مثال من الكتاب' : 'سؤال تدريبي')) + '</span>';
+  }
+  var AR_N = function (n) { return String(n); };
+
+  /* ---------- one problem ---------- */
+  function probHTML(key, P, j) {
+    var id = 'zm' + key.replace(/\W/g, '_') + '_' + j, h = '';
+    h += '<div class="zm-card zm-p" id="' + id + '" data-zp="' + j + '"' + (j ? ' hidden' : '') + '>';
+    // 1. original question
+    h += '<div class="zm-sec">' + srcChip(P.src, P.from) + '<div class="zm-h"><span class="n">1</span>Original Question</div><div class="zm-q" lang="en">' + String(P.q).split('\n').map(function (x) { return '<p>' + m(x) + '</p>'; }).join('') + '</div></div>';
+    // 2. understanding
+    h += '<div class="zm-sec"><div class="zm-h"><span class="n">2</span>فهم السؤال</div><p style="margin:0">' + m(P.ar) + '</p>';
+    h += '<div class="zm-gr"><div><b>Given · المعطيات</b><ul>' + (P.g || []).map(function (x) { return '<li>' + m(x) + '</li>'; }).join('') + '</ul></div>';
+    h += '<div><b>Required · المطلوب</b>' + m(P.r) + (P.todo ? '<p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)"><b style="display:inline;color:var(--ink)">وش تسوي:</b> ' + m(P.todo) + '</p>' : '') + '</div></div>';
+    if (P.t && P.t.length) h += '<ul class="zm-terms">' + P.t.map(function (t) { return '<li><span class="tt">' + m(t[0]) + '</span>: ' + m(t[1]) + '</li>'; }).join('') + '</ul>';
+    h += '</div>';
+    // 3. the law
+    var L = P.law || {};
+    h += '<div class="zm-sec"><div class="zm-h"><span class="n">3</span>القانون المناسب</div><div class="zm-law"><div class="f">' + m(L.f) + '</div><dl>'
+      + (L.why ? '<dt>ليش هذا القانون؟</dt><dd>' + m(L.why) + '</dd>' : '')
+      + (L.know ? '<dt>كيف عرفنا إنه المناسب؟</dt><dd>' + m(L.know) + '</dd>' : '')
+      + (L.when ? '<dt>متى تستخدمه في الاختبار؟</dt><dd>' + m(L.when) + '</dd>' : '') + '</dl></div></div>';
+    // 4. steps
+    var S = P.s || [], n = S.length;
+    h += '<div class="zm-sec zm-solve" data-n="' + n + '"><div class="zm-h"><span class="n">4</span>Step-by-Step Solution</div>';
+    h += '<div class="zm-bar"><span class="zm-prog" aria-live="polite">Step 1 / ' + n + '</span><span class="zm-dots">' + S.map(function (_, k) { return '<i' + (k ? '' : ' class="on"') + '></i>'; }).join('') + '</span></div>';
+    h += '<ol class="zm-steps">' + S.map(function (st, k) {
+      return '<li class="zm-step' + (k ? '' : ' cur') + '" data-k="' + k + '"' + (k ? ' hidden' : '') + '><div class="sh"><span>Step ' + (k + 1) + '</span>' + m(st.o) + '</div>'
+        + (st.e ? '<div class="eq">' + m(st.e.indexOf('$') < 0 ? '$$' + st.e + '$$' : st.e) + '</div>' : '')
+        + (st.x ? '<p class="ex">' + m(st.x) + '</p>' : '')
+        + (st.w ? '<p class="wy"><b>ليش؟</b> ' + m(st.w) + '</p>' : '')
+        + (st.n && k < n - 1 ? '<p class="nx"><b>للخطوة الجاية:</b> ' + m(st.n) + '</p>' : '') + '</li>';
+    }).join('') + '</ol>';
+    h += '<div class="zm-nav"><button type="button" class="btn ghost" data-zm="prev" disabled>الخطوة السابقة</button><button type="button" class="btn" data-zm="next">' + (n > 1 ? 'Next Step' : 'Final Answer') + '</button><button type="button" class="btn ghost" data-zm="full">View Full Solution</button></div>';
+    // 5. final answer
+    h += '<div class="zm-ans" hidden><div class="l">Final Answer · الإجابة النهائية</div><div class="v">' + m(P.ans.indexOf('$') < 0 ? '$$' + P.ans + '$$' : P.ans) + '</div>' + (P.chk ? '<p class="ck"><b>تحقق:</b> ' + m(P.chk) + '</p>' : '') + '</div></div>';
+    // 6. zubda
+    var Z = P.zb || {};
+    h += '<div class="zm-sec zm-after" hidden><div class="zm-h"><span class="n">5</span>الزبدة للاختبار</div><div class="zm-zb"><ul>'
+      + (Z.law ? '<li><b>القانون:</b> ' + m(Z.law) + '</li>' : '') + (Z.when ? '<li><b>متى:</b> ' + m(Z.when) + '</li>' : '')
+      + (Z.key ? '<li><b>أهم خطوة:</b> ' + m(Z.key) + '</li>' : '') + (Z.trap ? '<li><b>انتبه:</b> ' + m(Z.trap) + '</li>' : '')
+      + (Z.spot ? '<li><b>كيف تعرفه بالاختبار:</b> ' + m(Z.spot) + '</li>' : '') + '</ul></div></div>';
+    // 7. practice
+    if (P.pr) h += prHTML(P.pr, id);
+    h += '</div>';
+    return h;
+  }
+  function prHTML(R, id) {
+    var h = '<div class="zm-sec zm-after zm-pr" hidden data-pid="' + id + '"><div class="zm-h"><span class="n">6</span>جرّب بنفسك</div>'
+      + '<p style="margin:0 0 6px;font-size:14px;color:var(--muted)">نفس الفكرة بأرقام ثانية. اكتب كل قيمة في خانتها: إذا غلطت نقولك وين الغلط.</p>'
+      + '<div class="pq" lang="en">' + String(R.q).split('\n').map(function (x) { return '<p style="margin:0">' + m(x) + '</p>'; }).join('') + '</div><div class="zm-in">';
+    (R.in || []).forEach(function (f, k) {
+      var fid = id + '_in' + k;
+      h += '<label for="' + fid + '"><span class="k">' + m(f.k) + '</span>';
+      if (f.opts) h += '<select id="' + fid + '" data-zi="' + k + '"><option value="">اختر…</option>' + order(f.opts.length, fid).map(function (q) { return '<option value="' + q + '">' + esc(f.opts[q]) + '</option>'; }).join('') + '</select>';
+      else h += '<input id="' + fid + '" data-zi="' + k + '" inputmode="text" autocomplete="off" spellcheck="false" placeholder="' + esc(f.ph || 'مثلاً 3 أو 1/6 أو -2') + '">';
+      h += '</label>';
+    });
+    h += '</div><div class="zm-nav"><button type="button" class="btn" data-zm="check">تحقق</button><button type="button" class="btn ghost" data-zm="hint">تلميح</button><button type="button" class="btn ghost" data-zm="psol" hidden>اعرض الحل</button></div><div class="zm-msg" hidden aria-live="polite"></div>'
+      + '<div class="zm-sol" hidden><b>الحل:</b><ol>' + (R.s || []).map(function (x) { return '<li>' + (x[0] ? '<div style="direction:ltr;text-align:center">' + m('$$' + x[0] + '$$') + '</div>' : '') + (x[1] ? m(x[1]) : '') + '</li>'; }).join('') + '</ol>' + (R.ans ? '<p style="margin:8px 0 0"><b>الجواب:</b> ' + m(R.ans) + '</p>' : '') + '</div></div>';
+    return h;
+  }
+  // the choices of a practice box in a fixed shuffled order (the right one is not always first)
+  function order(n, seed) {
+    var h = 0, i, a = []; for (i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+    for (i = 0; i < n; i++) a.push(i);
+    for (i = n - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; var j = h % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  // a typed number: 3, -2, 1/6, 2/3, sqrt(3), 1/sqrt(3), pi/2, inf, -inf, e
+  function num(s) {
+    s = String(s).trim().toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/√/g, 'sqrt').replace(/π/g, 'pi').replace(/∞/g, 'inf');
+    if (!s) return NaN;
+    if (/^\+?inf(inity)?$/.test(s)) return Infinity;
+    if (/^-inf(inity)?$/.test(s)) return -Infinity;
+    if (!/^[0-9+\-*/^().a-z]+$/.test(s) || /[a-z]/.test(s.replace(/sqrt|pi|ln|log|sin|cos|tan|e/g, ''))) return NaN;
+    s = s.replace(/(\d)(?=[a-z(])/g, '$1*').replace(/\)(?=[0-9a-z(])/g, ')*');
+    var js = s.replace(/\^/g, '**').replace(/sqrt/g, 'Math.sqrt').replace(/ln/g, 'Math.log').replace(/log(?!\()/g, 'log').replace(/(^|[^.a-z])log\(/g, '$1Math.log10(').replace(/(^|[^.a-z])(sin|cos|tan)\(/g, '$1Math.$2(').replace(/pi/g, '(Math.PI)').replace(/(^|[^a-z.])e(?![a-z])/g, '$1(Math.E)');
+    try { var v = Function('"use strict";return (' + js + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
+  }
+  function same(a, b, tol) {
+    if (b === 'inf') b = Infinity; if (b === '-inf') b = -Infinity;
+    if (!isFinite(b)) return a === b;
+    return Math.abs(a - b) <= (tol || 1e-3) * Math.max(1, Math.abs(b));
+  }
+
+  /* ---------- the 5-question test ---------- */
+  function testHTML(key, T) {
+    var h = '<div class="zm-card zm-test" data-zt="' + key + '"><div class="zm-h"><span class="n">✓</span>اختبار الدرس: ' + T.length + ' أسئلة</div>'
+      + '<p style="margin:0 0 8px;font-size:14px;color:var(--muted)">أسئلة حسابية من الاختبارات السابقة أول، وإذا ما كفت نكمل بأسئلة تدريبية. بعد كل إجابة يطلع لك الحل خطوة بخطوة.</p>';
+    T.forEach(function (q, k) {
+      h += '<div class="zm-tq" data-k="' + k + '"' + (k ? ' hidden' : '') + '><div class="zm-bar"><span class="zm-prog">سؤال ' + (k + 1) + ' من ' + T.length + '</span></div>' + srcChip(q.src, q.from)
+        + '<div class="tq" lang="en">' + m(q.q) + '</div><div class="zm-opts">' + order(q.o.length, key + ':' + k).map(function (i) { return '<button type="button" class="zm-opt" data-zo="' + i + '">' + m(q.o[i]) + '</button>'; }).join('') + '</div>'
+        + '<div class="zm-msg" hidden></div><div class="zm-sol" hidden><b>الحل خطوة بخطوة:</b><ol>' + (q.s || []).map(function (x) { return '<li>' + (x[0] ? '<div style="direction:ltr;text-align:center">' + m('$$' + x[0] + '$$') + '</div>' : '') + (x[1] ? m(x[1]) : '') + '</li>'; }).join('') + '</ol></div>'
+        + '<div class="zm-nav" hidden><button type="button" class="btn" data-zm="tnext">' + (k < T.length - 1 ? 'السؤال التالي' : 'شوف نتيجتك') + '</button></div></div>';
+    });
+    h += '<div class="zm-tend" hidden><p class="zm-score"></p><div class="zm-nav"><button type="button" class="btn ghost" data-zm="tagain">أعد الاختبار</button></div></div></div>';
+    return h;
+  }
+  function sumHTML(S) {
+    return '<div class="zm-card"><div class="zm-h"><span class="n">≡</span>ملخص الدرس للمراجعة</div><div class="zm-sum">' + S.map(function (x) {
+      return '<div class="it"><h4>' + m(x.n) + '</h4><div class="f">' + m(x.f.indexOf('$') < 0 ? '$$' + x.f + '$$' : x.f) + '</div><dl>'
+        + (x.sym ? '<dt>الرموز</dt><dd>' + m(x.sym) + '</dd>' : '') + (x.when ? '<dt>متى؟</dt><dd>' + m(x.when) + '</dd>' : '')
+        + (x.ex ? '<dt>مثال</dt><dd>' + m(x.ex) + '</dd>' : '') + (x.note ? '<dt>للاختبار</dt><dd>' + m(x.note) + '</dd>' : '') + '</dl></div>';
+    }).join('') + '</div></div>';
+  }
+
+  /* ---------- lesson ---------- */
+  function lesson(ch, l, k) {
+    var c = ch.num, i = k + 1, key = c + '-' + i, d = D[key], last = i === ch.lessons.length, next = last ? 'lf' + c : 'l' + c + '-' + (i + 1);
+    var P = d.P || [];
+    var h = '<section class="lesson zml" id="l' + c + '-' + i + '" data-c="' + c + '" data-i="' + i + '" data-lx="1">'
+      + '<div class="lh"><span class="num">' + i + '</span><div><p class="eyebrow">' + l.slide + '</p><h2>' + l.title + '</h2></div><span class="badge"></span></div><div class="lbody"><div class="zm" data-key="' + key + '">';
+    h += '<p class="zm-intro">' + P.length + (P.length === 1 ? ' مسألة' : P.length <= 10 ? ' مسائل' : ' مسألة') + ' بترتيب الدرس. كل مسألة: السؤال، فهمه، القانون، الحل خطوة بخطوة، الزبدة، ثم مسألة تجربها بنفسك.' + (d.intro ? ' ' + m(d.intro) : '') + '</p>';
+    h += '<div class="zm-tabs" role="tablist">' + P.map(function (p, j) { return '<button type="button" class="zm-tab' + (p.src && isPast(p.src) ? '' : ' t2') + '" data-zm="tab" data-j="' + j + '" aria-current="' + (j ? 'false' : 'true') + '">مسألة ' + (j + 1) + '</button>'; }).join('') + '</div>';
+    h += P.map(function (p, j) { return probHTML(key, p, j); }).join('');
+    h += '<div class="zm-foot"><button type="button" class="btn ghost" data-zm="pprev" disabled>المسألة السابقة</button><button type="button" class="btn" data-zm="pnext">' + (P.length > 1 ? 'المسألة التالية' : 'لاختبار الدرس') + '</button></div>';
+    if (d.T && d.T.length) h += '<div class="zm-sec" style="margin-top:18px">' + testHTML(key, d.T) + '</div>';
+    if (d.S && d.S.length) h += '<div class="zm-sec" style="margin-top:14px">' + sumHTML(d.S) + '</div>';
+    h += '</div>'
+      + '<div hidden><div class="box quiz" id="q' + c + '-' + i + '"></div><div class="box task" id="t' + c + '-' + i + '"></div></div>'
+      + '<div class="skipq"><span>الاختبار والتدريب اختياريين.</span><button type="button" class="linkbtn" data-go="' + next + '">' + (last ? 'روح لاختبار الشابتر' : 'روح للدرس التالي') + '</button></div>'
+      + '<div class="passed" id="p' + c + '-' + i + '" hidden><span>الدرس ' + i + ' مكتمل.</span><button type="button" class="btn" data-go="' + next + '">' + (last ? 'لاختبار الشابتر' : 'الدرس التالي') + '</button></div>'
+      + '</div></section>';
+    return h;
+  }
+
+  /* ---------- behaviour ---------- */
+  var seen = {};
+  function mark(key, kind) { try { window.__zmMark && window.__zmMark(key, kind); } catch (e) {} }
+  function setStep(sol, k, full) {
+    var steps = sol.querySelectorAll('.zm-step'), n = steps.length, card = sol.closest('.zm-p');
+    steps.forEach(function (s, q) { s.hidden = full ? false : q > k; s.classList.toggle('cur', !full && q === k); });
+    sol.dataset.k = k; sol.querySelector('.zm-prog').textContent = full ? 'Full Solution · ' + n + ' steps' : 'Step ' + (k + 1) + ' / ' + n;
+    sol.querySelectorAll('.zm-dots i').forEach(function (d, q) { d.classList.toggle('on', full || q <= k); });
+    var end = full || k >= n - 1, done = sol.dataset.done === '1' || (end && sol.dataset.shown === '1');
+    sol.querySelector('[data-zm="prev"]').disabled = full || k === 0;
+    var nb = sol.querySelector('[data-zm="next"]');
+    nb.textContent = full ? 'ارجع للحل التدريجي' : k < n - 2 ? 'Next Step' : k === n - 2 ? 'Next Step' : 'Final Answer';
+    nb.dataset.mode = full ? 'steps' : '';
+    sol.querySelector('[data-zm="full"]').hidden = !!full;
+    if (!full && steps[k]) { try { steps[k].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+    return done;
+  }
+  function reveal(sol) {
+    sol.dataset.done = '1'; sol.querySelector('.zm-ans').hidden = false;
+    var card = sol.closest('.zm-p'); card.querySelectorAll('.zm-after').forEach(function (a) { a.hidden = false; });
+    var z = sol.closest('.zm'), key = z.dataset.key, j = +card.dataset.zp;
+    (seen[key] = seen[key] || {})[j] = 1;
+    var tab = z.querySelector('.zm-tab[data-j="' + j + '"]'); if (tab) tab.classList.add('seen');
+    if (Object.keys(seen[key]).length >= z.querySelectorAll('.zm-p').length) mark(key, 'read');
+  }
+  function showProb(z, j) {
+    var ps = z.querySelectorAll('.zm-p'); if (j < 0 || j >= ps.length) return;
+    ps.forEach(function (p, q) { p.hidden = q !== j; });
+    z.querySelectorAll('.zm-tab').forEach(function (t, q) { t.setAttribute('aria-current', q === j ? 'true' : 'false'); });
+    z.dataset.j = j;
+    z.querySelector('[data-zm="pprev"]').disabled = j === 0;
+    var nx = z.querySelector('[data-zm="pnext"]'); nx.textContent = j < ps.length - 1 ? 'المسألة التالية' : 'لاختبار الدرس'; nx.dataset.end = j < ps.length - 1 ? '' : '1';
+    try { z.querySelector('.zm-tabs').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+  }
+  function check(pr, hintOnly) {
+    var card = pr.closest('.zm-p'), z = pr.closest('.zm'), key = z.dataset.key, P = D[key].P[+card.dataset.zp].pr, msg = pr.querySelector('.zm-msg');
+    var tries = (+pr.dataset.tries || 0);
+    if (hintOnly) {
+      var first = 0; for (var q = 0; q < P.in.length; q++) { var el = pr.querySelector('[data-zi="' + q + '"]'); if (!el.classList.contains('ok')) { first = q; break; } }
+      var f = P.in[first]; msg.hidden = false; msg.className = 'zm-msg'; msg.style.background = 'var(--amber-soft)'; msg.innerHTML = '<b>تلميح للخانة: ' + m(f.k) + '</b>' + m(f.h || P.hint || ''); return;
+    }
+    msg.style.background = '';
+    var bad = -1;
+    P.in.forEach(function (f, q) {
+      var el = pr.querySelector('[data-zi="' + q + '"]'), ok;
+      if (f.opts) ok = el.value !== '' && +el.value === f.v; else ok = same(num(el.value), f.v, f.tol);
+      el.classList.toggle('ok', ok); el.classList.toggle('bad', !ok && el.value !== '');
+      if (!ok && bad < 0) bad = q;
+    });
+    msg.hidden = false;
+    if (bad < 0) { msg.className = 'zm-msg ok'; msg.innerHTML = '<b>صح عليك!</b>' + (P.done ? m(P.done) : 'حليتها بنفسك بنفس الطريقة.'); pr.querySelector('[data-zm="psol"]').hidden = false; return; }
+    tries++; pr.dataset.tries = tries;
+    var f2 = P.in[bad], el2 = pr.querySelector('[data-zi="' + bad + '"]');
+    msg.className = 'zm-msg bad';
+    msg.innerHTML = el2.value === '' ? '<b>باقي خانة فاضية: ' + m(f2.k) + '</b>' + m(f2.h || '') :
+      '<b>الغلط في ' + (f2.st ? 'الخطوة: ' + m(f2.st) : 'الخانة: ' + m(f2.k)) + '</b>' + m(f2.w || 'راجع هذي الخطوة.') + (f2.h ? '<br><b style="display:inline">تلميح:</b> ' + m(f2.h) : '') + (tries >= 2 ? '<br>تقدر تشوف الحل كامل من زر «اعرض الحل».' : ' جرّب مرة ثانية.');
+    if (tries >= 2) pr.querySelector('[data-zm="psol"]').hidden = false;
+    try { el2.focus(); } catch (e) {}
+  }
+  function answer(tq, i) {
+    var t = tq.closest('.zm-test'), key = t.dataset.zt, k = +tq.dataset.k, Q = D[key].T[k], msg = tq.querySelector('.zm-msg');
+    if (tq.dataset.ans) return;
+    tq.dataset.ans = String(i);
+    tq.querySelectorAll('.zm-opt').forEach(function (b) { var q = +b.dataset.zo; b.disabled = true; if (q === Q.a) b.classList.add('ok'); if (q === i && i !== Q.a) b.classList.add('bad'); });
+    var ok = i === Q.a; t.dataset.score = (+t.dataset.score || 0) + (ok ? 1 : 0);
+    msg.hidden = false; msg.className = 'zm-msg ' + (ok ? 'ok' : 'bad');
+    msg.innerHTML = ok ? '<b>صح</b>' + (Q.why ? m(Q.why) : '') : '<b>غلط. الصحيح: ' + m(Q.o[Q.a]) + '</b>';
+    tq.querySelector('.zm-sol').hidden = false; tq.querySelector('.zm-nav').hidden = false;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-zm], .zm-opt'); if (!b || !b.closest('.zm')) return;
+    var z = b.closest('.zm'), act = b.dataset.zm;
+    if (b.classList.contains('zm-opt')) { answer(b.closest('.zm-tq'), +b.dataset.zo); return; }
+    if (act === 'tab') { showProb(z, +b.dataset.j); return; }
+    if (act === 'pprev') { showProb(z, (+z.dataset.j || 0) - 1); return; }
+    if (act === 'pnext') { if (b.dataset.end) { var t = z.querySelector('.zm-test'); if (t) try { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (er) {} } else showProb(z, (+z.dataset.j || 0) + 1); return; }
+    var sol = b.closest('.zm-solve');
+    if (sol) {
+      var n = +sol.dataset.n, k = +sol.dataset.k || 0;
+      if (act === 'full') { setStep(sol, k, true); reveal(sol); return; }
+      if (act === 'prev') { setStep(sol, Math.max(0, k - 1)); return; }
+      if (act === 'next') {
+        if (b.dataset.mode === 'steps') { setStep(sol, n - 1); return; }
+        if (k < n - 1) setStep(sol, k + 1); else { reveal(sol); try { sol.querySelector('.zm-ans').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (er) {} }
+        return;
+      }
+    }
+    var pr = b.closest('.zm-pr');
+    if (pr) { if (act === 'check') check(pr); else if (act === 'hint') check(pr, true); else if (act === 'psol') { pr.querySelector('.zm-sol').hidden = false; b.hidden = true; } return; }
+    var tq = b.closest('.zm-tq');
+    if (act === 'tnext' && tq) {
+      var t2 = tq.closest('.zm-test'), all = t2.querySelectorAll('.zm-tq'), k2 = +tq.dataset.k;
+      tq.hidden = true;
+      if (k2 < all.length - 1) { all[k2 + 1].hidden = false; }
+      else { var end = t2.querySelector('.zm-tend'), s = +t2.dataset.score || 0; end.hidden = false; end.querySelector('.zm-score').textContent = 'نتيجتك: ' + s + ' من ' + all.length + (s === all.length ? ' 👏' : s >= Math.ceil(all.length * 0.6) ? '' : ' · راجع المسائل وأعد المحاولة'); mark(t2.dataset.zt, 'quiz'); }
+      try { t2.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (er) {}
+      return;
+    }
+    if (act === 'tagain') {
+      var t3 = b.closest('.zm-test'); t3.dataset.score = 0; t3.querySelector('.zm-tend').hidden = true;
+      t3.querySelectorAll('.zm-tq').forEach(function (q, x) { q.hidden = x > 0; delete q.dataset.ans; q.querySelectorAll('.zm-opt').forEach(function (o) { o.disabled = false; o.classList.remove('ok', 'bad'); }); q.querySelector('.zm-msg').hidden = true; q.querySelector('.zm-sol').hidden = true; q.querySelector('.zm-nav').hidden = true; });
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.matches && e.target.matches('.zm-pr input')) { e.preventDefault(); check(e.target.closest('.zm-pr')); }
+  });
+  window.ZM = { has: function (c, i) { return !!D[c + '-' + i]; }, lesson: lesson, m: m, num: num };
+})();
+</script>
 <script>
 /* ===================== «زبدة» lesson design: structure added on top of every lesson =====================
    Nothing is removed: long lines are split at «·» into rows, arrow chains become small diagrams, code gets a window
@@ -492,7 +1434,7 @@
   });
 
   function enhance() {
-    if (window.__LANG === 'en') { document.querySelectorAll('.lesson').forEach(function (l) { map(l); }); document.querySelectorAll('.lbody pre').forEach(code); document.querySelectorAll('.lbody table').forEach(table); return; }
+    if (window.__LANG === 'en') { document.querySelectorAll('.lesson:not(.zml)').forEach(function (l) { map(l); }); document.querySelectorAll('.lbody pre').forEach(code); document.querySelectorAll('.lbody table').forEach(table); return; }
     document.querySelectorAll('.lesson:not([data-lx])').forEach(function (l) {
       l.setAttribute('data-lx', '1');
       var body = l.querySelector('.lbody'); if (!body) return;
@@ -513,7 +1455,7 @@
      switching the page to English undoes it. */
   var AR = /[؀-ۿ]/, LAT = /[A-Za-z]/;
   var DIR_SEL = 'li, p, td, th, dd, dt, h1, h2, h3, h4, h5, label, summary, figcaption, blockquote, .msg, .in, .qtext, .src, .course, .fmt span, .lx-node, .opt, .kwe, .kwcard li, .lx-row, .lx-lead, .note, .warn, .how, .what, .idea, .endef, .ans, .why, .exp, .hint';
-  var NOT_TEXT = 'pre, code, textarea, input, svg, script, style, .lx-code, .uml, .mono, .schema, .mat, .grid8, .arr, .bpt, .gsvg, .dstree, .code-in';
+  var NOT_TEXT = '.zm, .katex, pre, code, textarea, input, svg, script, style, .lx-code, .uml, .mono, .schema, .mat, .grid8, .arr, .bpt, .gsvg, .dstree, .code-in';
   var TAGS = '.src, .freq, .lx-tag, .badge, .num, .why, .exp, .hint';   // tags, and answer notes (they get their own direction)
   function ownText(e) {
     var w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var c = n.parentElement.closest(TAGS); return c && c !== e && e.contains(c) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), t = '', n;
@@ -2821,7 +3763,7 @@ const blank=()=>({quiz:{},code:{},test:{},ex:{},mid:{},seen:{},read:{},view:'c1'
 let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 if(state.mv!==2){state.mid={};Object.keys(state.ex).filter(x=>x[0]==='m').forEach(x=>delete state.ex[x]);state.mv=2;}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};window.__zmMark=(k,kind)=>{try{if(!state[kind][k]){state[kind][k]=1;save();refresh()}}catch(e){}};
 const CHAPTERS=[C1,C2,C3,C4,C5,C6];
 const CNAME=c=>{const ch=CHAPTERS.find(x=>String(x.num)===String(c));return ch&&ch.label?ch.label:A('الفصل ','Chapter ')+c};
 const lessonKey=(c,i)=>c+'-'+i;
@@ -2875,6 +3817,7 @@ const CALC={
  pwm:v=>[`analogWrite(9, ${v})`,`duty cycle = ${v} / 255 = ${(v/255*100).toFixed(1)} %`,`average voltage = ${(v/255*5).toFixed(2)} V  (of 5 V)`]};
 const CALCMAX={adc:1023,pwm:255};
 function initDemo(id,l){
+  {const sec=document.getElementById(id);if(sec&&sec.classList.contains('zml'))return}
   const d=l.demo;if(!d||typeof d==='string')return;
   if(d.type==='sim'){SIMUI.init(id,l);return}
   if(d.type==='calc'){const inp=document.getElementById(id+'-cin'),out=document.querySelector('#'+id+'-calc .calcout'),bar=document.querySelector('#'+id+'-calc .calcbar i');
@@ -2898,6 +3841,7 @@ function initDemo(id,l){
 
 /* ---------- lesson markup ---------- */
 function lessonHTML(ch,l,k){
+  if(window.ZM&&ZM.has(ch.num,k+1))return ZM.lesson(ch,l,k);
   const i=k+1,c=ch.num,id=`l${c}-${i}`,last=i===ch.lessons.length,next=last?`lf${c}`:`l${c}-${i+1}`;
   const errs=l.errs&&l.errs.length?`<ul class="errs">${l.errs.map(([a,b])=>`<li><span class="in">${esc(a)}</span><span class="msg">${esc(b)}</span></li>`).join('')}</ul>`:'';
   return `<section class="lesson" id="${id}" data-c="${c}" data-i="${i}">
@@ -4249,7 +5193,7 @@ const blank=()=>({quiz:{},code:{},test:{},ex:{},mid:{},seen:{},read:{},view:'c1'
 let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 if(state.mv!==2){state.mid={};Object.keys(state.ex).filter(x=>x[0]==='m').forEach(x=>delete state.ex[x]);state.mv=2;}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};window.__zmMark=(k,kind)=>{try{if(!state[kind][k]){state[kind][k]=1;save();refresh()}}catch(e){}};
 const CHAPTERS=[C1,C2,C3,C4,C5,C6];
 const CNAME=c=>{const ch=CHAPTERS.find(x=>String(x.num)===String(c));return ch&&ch.label?ch.label:'Chapter '+c};
 const lessonKey=(c,i)=>c+'-'+i;
@@ -4303,6 +5247,7 @@ const CALC={
  pwm:v=>[`analogWrite(9, ${v})`,`duty cycle = ${v} / 255 = ${(v/255*100).toFixed(1)} %`,`average voltage = ${(v/255*5).toFixed(2)} V  (of 5 V)`]};
 const CALCMAX={adc:1023,pwm:255};
 function initDemo(id,l){
+  {const sec=document.getElementById(id);if(sec&&sec.classList.contains('zml'))return}
   const d=l.demo;if(!d||typeof d==='string')return;
   if(d.type==='sim'){SIMUI.init(id,l);return}
   if(d.type==='calc'){const inp=document.getElementById(id+'-cin'),out=document.querySelector('#'+id+'-calc .calcout'),bar=document.querySelector('#'+id+'-calc .calcbar i');
@@ -4326,6 +5271,7 @@ function initDemo(id,l){
 
 /* ---------- lesson markup ---------- */
 function lessonHTML(ch,l,k){
+  if(window.ZM&&ZM.has(ch.num,k+1))return ZM.lesson(ch,l,k);
   const i=k+1,c=ch.num,id=`l${c}-${i}`,last=i===ch.lessons.length,next=last?`lf${c}`:`l${c}-${i+1}`;
   const errs=l.errs&&l.errs.length?`<ul class="errs">${l.errs.map(([a,b])=>`<li><span class="in">${esc(a)}</span><span class="msg">${esc(b)}</span></li>`).join('')}</ul>`:'';
   return `<section class="lesson" id="${id}" data-c="${c}" data-i="${i}">
