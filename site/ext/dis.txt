@@ -5278,10 +5278,12 @@ function wireLesson(sec){
   const t=()=>openL(sec,sec.classList.contains('shut'));
   h.onclick=t;h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}};
 }
+const PASTQ=q=>Array.isArray(q)&&typeof q[4]==='string'&&/^([mfq][A-Za-z0-9]{1,6}|e[A-H])$/.test(q[4])&&!/^(nt|sl|bk|ex|pr)$/.test(q[4]);
+const LQ=qs=>{const p=qs.filter(PASTQ),r=qs.filter(q=>!PASTQ(q)).sort(()=>Math.random()-.5);return p.length>=5?p:p.concat(r).slice(0,5)};
 function init(){
   CHAPTERS.forEach(ch=>{const c=ch.num;
     ch.lessons.forEach((l,k)=>{const i=k+1,key=lessonKey(c,i);
-      quiz(document.getElementById(`q${c}-${i}`),l.quiz,'Quiz (optional): '+l.quiz.length+' questions',()=>{state.quiz[key]=1;save();refresh()},!!state.quiz[key]);
+      quiz(document.getElementById(`q${c}-${i}`),(l.lq=l.lq||LQ(l.quiz)),'Quiz (optional): '+l.lq.length+' questions',()=>{state.quiz[key]=1;save();refresh()},!!state.quiz[key]);
       taskBox(document.getElementById(`t${c}-${i}`),l.task,`ta${c}-${i}`,()=>!!state.code[key],()=>{state.code[key]=1;save();refresh()},'طبّق بيدك (اختياري)')});
     if(ch.test.mc.length)quiz(document.getElementById('qf'+c),ch.test.mc,'Exam-style test: multiple choice and True/False',()=>{state.test[c]=1;save();refresh()},!!state.test[c]);
     if(ch.test.written.length){const host=document.getElementById('ew'+c);host.innerHTML=ch.test.written.map((_,k)=>`<div class="box task" id="ew${c}-${k}"></div>`).join('');
@@ -7464,10 +7466,12 @@ function wireLesson(sec){
   const t=()=>openL(sec,sec.classList.contains('shut'));
   h.onclick=t;h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}};
 }
+const PASTQ=q=>Array.isArray(q)&&typeof q[4]==='string'&&/^([mfq][A-Za-z0-9]{1,6}|e[A-H])$/.test(q[4])&&!/^(nt|sl|bk|ex|pr)$/.test(q[4]);
+const LQ=qs=>{const p=qs.filter(PASTQ),r=qs.filter(q=>!PASTQ(q)).sort(()=>Math.random()-.5);return p.length>=5?p:p.concat(r).slice(0,5)};
 function init(){
   CHAPTERS.forEach(ch=>{const c=ch.num;
     ch.lessons.forEach((l,k)=>{const i=k+1,key=lessonKey(c,i);
-      quiz(document.getElementById(`q${c}-${i}`),l.quiz,'Quiz (optional): '+l.quiz.length+' questions',()=>{state.quiz[key]=1;save();refresh()},!!state.quiz[key]);
+      quiz(document.getElementById(`q${c}-${i}`),(l.lq=l.lq||LQ(l.quiz)),'Quiz (optional): '+l.lq.length+' questions',()=>{state.quiz[key]=1;save();refresh()},!!state.quiz[key]);
       taskBox(document.getElementById(`t${c}-${i}`),l.task,`ta${c}-${i}`,()=>!!state.code[key],()=>{state.code[key]=1;save();refresh()},'Practice (optional)')});
     if(ch.test.mc.length)quiz(document.getElementById('qf'+c),ch.test.mc,'Exam-style test: multiple choice and True/False',()=>{state.test[c]=1;save();refresh()},!!state.test[c]);
     if(ch.test.written.length){const host=document.getElementById('ew'+c);host.innerHTML=ch.test.written.map((_,k)=>`<div class="box task" id="ew${c}-${k}"></div>`).join('');

@@ -17751,6 +17751,9 @@ const explain = t => !t ? '' : /[\u0600-\u06FF]/.test(t) ? arabic(t) : `<div cla
 
 const prep = q => ({ ...q, opts: q.tf ? q.o.map((t, i) => ({ t, i })) : shuffle(q.o.map((t, i) => ({ t, i }))) });
 const newRun = qs => ({ qs: qs.map(prep), i: 0, picked: null, score: 0, log: [], done: false });
+/* the lesson quiz: 5 questions with the past-exam ones first, or every past-exam question when the lesson has 5 or more */
+const lessonQs = qs => { const past = qs.filter(q => q.src), rest = qs.filter(q => !q.src).sort(() => Math.random() - .5); return past.length >= PER_SLIDE ? past : past.concat(rest).slice(0, PER_SLIDE); };
+const lessonN = qs => { const p = qs.filter(q => q.src).length; return p >= PER_SLIDE ? p : Math.min(PER_SLIDE, qs.length); };
 const wrongCount = () => Object.keys(P.wrong).length;
 /* the full chapter exam: every slide check, the extra past questions of each slide (more) and the chapter test (testMc) */
 const allQuestions = () => { const a = []; SLIDES.forEach(s => { s.qs.forEach(q => a.push(q)); (s.more || []).forEach(q => a.push(q)); }); (CH.testMc || []).forEach(q => a.push(q)); return a; };
@@ -17798,7 +17801,7 @@ function render(keep) {
   if (S.wctx) wSync();
   const app = $('#app'), y = window.scrollY;
   app.innerHTML = S.screen === 'chapters' ? chaptersHTML() : S.screen === 'home' ? homeHTML() : S.screen === 'summary' ? slideHTML() : S.screen === 'set' ? setHTML() : S.screen === 'written' ? writtenHTML() : S.screen === 'review' ? reviewHTML() : S.screen === 'model' ? modelHTML() : specialHTML();
-  if (S.screen === 'summary' && finishedReading()) { buildExplore(); toolInit(SLIDES[S.slide]); if (!S.runs[S.slide]) S.runs[S.slide] = newRun(SLIDES[S.slide].qs); renderQuiz(); }
+  if (S.screen === 'summary' && finishedReading()) { buildExplore(); toolInit(SLIDES[S.slide]); if (!S.runs[S.slide]) S.runs[S.slide] = newRun(lessonQs(SLIDES[S.slide].qs)); renderQuiz(); }
   if (S.screen === 'special' || S.screen === 'model') renderQuiz();
   if (keep) window.scrollTo({ top: y, behavior: 'instant' });
 }
@@ -17894,7 +17897,7 @@ function slideHTML() {
     ${cheatHTML(sl)}${toolHTML(sl)}
     ${summaryHTML(sl)}
     <section class="check" id="check"><h3>Check your understanding</h3>
-      <p class="sub">${PER_SLIDE} questions on this slide</p><div id="qbox"></div></section>
+      <p class="sub">${lessonN(sl.qs)} questions on this slide</p><div id="qbox"></div></section>
     ${taskHTML(sl)}
     <div class="row-btns" style="margin-top:2.1rem;gap:1.4rem">
       <button class="text" data-go="${S.slide - 1}" ${S.slide === 0 ? 'hidden' : ''}>&larr; Previous slide</button>
@@ -18281,7 +18284,7 @@ function next() {
   const run = activeRun(); if (!run || run.picked === null) return;
   if (run.i === run.qs.length - 1) {
     run.done = true;
-    if (S.screen === 'summary') { P.best[S.slide] = Math.max(P.best[S.slide] || 0, run.score); emit('end', { kind: 'lesson', ch: CH, u: S.slide, right: run.score, total: run.qs.length }); }
+    if (S.screen === 'summary') { P.best[S.slide] = Math.max(P.best[S.slide] || 0, Math.round(run.score / run.qs.length * PER_SLIDE)); emit('end', { kind: 'lesson', ch: CH, u: S.slide, right: run.score, total: run.qs.length }); }
     else if (S.screen === 'model') saveModel();
     else if (S.special.kind === 'full') { P.exam = Math.max(P.exam || 0, run.score); emit('end', { kind: 'test', ch: CH, right: run.score, total: run.qs.length }); }
     save();
@@ -18292,7 +18295,7 @@ function next() {
 function restart() {
   if (S.screen === 'model') return openModel(S.set.id, S.model.k);
   if (S.screen === 'special') return startSpecial(S.special.kind);
-  S.runs[S.slide] = newRun(SLIDES[S.slide].qs); renderQuiz(); smoothTo($('#check'), 40);
+  S.runs[S.slide] = newRun(lessonQs(SLIDES[S.slide].qs)); renderQuiz(); smoothTo($('#check'), 40);
 }
 function resetProgress() {
   if (!S.resetArm) { S.resetArm = true; render(true); setTimeout(() => { if (S.resetArm) { S.resetArm = false; if (S.screen === 'home') render(true); } }, 3500); return; }

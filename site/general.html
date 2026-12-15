@@ -296,7 +296,9 @@ html:not([data-theme="light"])[data-c="rd"] .hero,html:not([data-theme="light"])
 <script>
 /* ---------- data helpers ---------- */
 const COURSES=[];
-const M=(s,o,a,e)=>({s,o,a,e});          // multiple choice: stem, options, correct index, explanation
+const M=(s,o,a,e)=>({s,o,a,e})
+/* the lesson quiz: 5 questions (all of them when they come from past exams) */
+const LQG=qs=>{const p=qs.filter(q=>q&&q.src),r=qs.filter(q=>!(q&&q.src)).sort(()=>Math.random()-.5);return p.length>=5?p:p.concat(r).slice(0,5)};;          // multiple choice: stem, options, correct index, explanation
 const T=(s,a,e)=>({s,o:'TF',a,e});        // true/false
 const W=(w,m)=>({w,m});                   // written: prompt, model answer
 const tb=(h,rows)=>`<div class="tblwrap"><table>${h?`<thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead>`:''}<tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -2850,12 +2852,12 @@ function lesson(c,ci,li,lb){
   if(l.demo)S.push(step(++n,'جرّب بنفسك',`<div class="lab" data-w="demo"></div>`));
   if(l.errs&&l.errs.length)S.push(step(++n,'أخطاء شائعة',`<ul class="errs">${l.errs.map(([w,r])=>`<li><span class="w">${w}</span><span class="r">${r}</span></li>`).join('')}</ul>`));
   if(l.exam&&l.exam.length)S.push(step(++n,'للاختبار',`<div class="exam"><ol>${l.exam.map(x=>`<li>${x}</li>`).join('')}</ol></div>`));
-  lb.innerHTML=S.join('')+`<div class="box" data-quiz><div class="boxh"><h4>اختبار قصير (${l.quiz.length} أسئلة)</h4><span data-sc></span></div><ol class="qs"></ol></div>`+
+  lb.innerHTML=S.join('')+`<div class="box" data-quiz><div class="boxh"><h4>اختبار قصير (${(l.lq=l.lq||LQG(l.quiz)).length} أسئلة)</h4><span data-sc></span></div><ol class="qs"></ol></div>`+
     (l.task?`<div class="box"><div class="boxh"><h4>طبّق</h4><span>${esc(l.task.title||'')}</span></div><div class="lab" data-w="task"></div><div class="row"><button class="btn" data-done>${ST.done[lessonKey(c,ci,li)]?'✓ الدرس مكتمل':'علّم الدرس كمكتمل'}</button></div></div>`:
     `<div class="row" style="margin-top:14px"><button class="btn" data-done>${ST.done[lessonKey(c,ci,li)]?'✓ الدرس مكتمل':'علّم الدرس كمكتمل'}</button></div>`);
   if(l.demo)widget(l.demo,$('[data-w=demo]',lb),lessonKey(c,ci,li)+'d');
   if(l.task)widget(l.task,$('[data-w=task]',lb),lessonKey(c,ci,li)+'t');
-  quizInstant(l.quiz,$('[data-quiz]',lb),lessonKey(c,ci,li),ci+1);
+  quizInstant(l.lq,$('[data-quiz]',lb),lessonKey(c,ci,li),ci+1);
   bidiNums(lb);
   $('[data-done]',lb).onclick=e=>{const k=lessonKey(c,ci,li);ST.done[k]=!ST.done[k];save();e.target.textContent=ST.done[k]?'✓ الدرس مكتمل':'علّم الدرس كمكتمل';
     const L=lb.closest('.lesson');L.classList.toggle('done',!!ST.done[k]);$('.tick',L).textContent=ST.done[k]?'✓ تمّ':'لم يكتمل';
