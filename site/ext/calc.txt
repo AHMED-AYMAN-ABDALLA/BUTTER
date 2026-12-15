@@ -95,12 +95,389 @@
 </style><script>window.ZMSRC = {
   m26a: 'الميد الأول 2026', m26b: 'الميد الثاني 2026', m25a: 'الميد الأول 2025', m25b: 'الميد الثاني 2025',
   m24o: 'الميد الثاني 2024 (أكتوبر)', m24j: 'الميد الثاني 2024 (يناير)', m24c: 'الميد الثاني 2024 (الفصل الثالث)', m23b: 'الميد الثاني 2023',
-  m24s: 'الميد الأول 2024 (سبتمبر)', m24a2: 'الميد الأول 2024 (الفصل الثاني)', m24a3: 'الميد الأول 2024 (الفصل الثالث)',
+  m24s: 'الميد الأول 2024 (سبتمبر)', m24a: 'الميد الأول 2024 (الفصل الثاني)', m24d: 'الميد الأول 2024 (الفصل الثالث)', m24a2: 'الميد الأول 2024 (الفصل الثاني)', m24a3: 'الميد الأول 2024 (الفصل الثالث)',
   f25: 'فاينل 2025', f24f: 'فاينل 2024 (فبراير)', f24j: 'فاينل 2024 (يونيو)', f23: 'فاينل 2023',
   nt: 'سؤال تدريبي', ex: 'مثال من الكتاب', bk: 'تمرين من الكتاب', pr: 'نموذج تدريبي'
 };
 
 (function(){var R=String.raw;var ZMD=window.ZMD=window.ZMD||{};
+ZMD['0-1'] = {
+P: [
+{ src: 'm26a', from: 'الميد الأول 2026 · السؤال الأول (1)',
+  q: R`Solve the inequality $\dfrac{x+2}{x-4}\ge 0$.`,
+  ar: R`متباينة كسرية: فيها $x$ في البسط وفي المقام. المطلوب كل قيم $x$ اللي تخلي الكسر موجب أو صفر.`,
+  g: [R`$\dfrac{x+2}{x-4}\ge0$`], r: 'مجموعة الحل على شكل فترات',
+  todo: 'نلقى أصفار البسط والمقام، ونسوي جدول إشارات.',
+  t: [['sign chart', 'جدول الإشارات: نقسم خط الأعداد بالأصفار ونجرب رقم من كل فترة'], [R`$[\ ]$`, 'القوس المربع: النقطة داخلة في الحل'], [R`$(\ )$`, 'القوس الدائري: النقطة مو داخلة']],
+  law: { f: R`$$\frac{P(x)}{Q(x)}\ge0:\quad P=0\ \text{(included)},\quad Q=0\ \text{(never included)}$$`,
+    why: R`ما نقدر نضرب الطرفين في $x-4$ لأننا ما نعرف إشارته، فنستخدم جدول الإشارات.`,
+    know: 'الطرف الثاني صفر أصلاً، والكسر جاهز.', when: 'أي متباينة فيها $x$ في المقام.' },
+  s: [
+    { o: 'صفر البسط', e: R`x+2=0\Rightarrow x=-2`, x: R`عند $-2$ الكسر = 0، والمتباينة $\ge$ فالنقطة داخلة.`, w: 'أصفار البسط تخلي الكسر صفر.', n: 'نلقى صفر المقام.' },
+    { o: 'صفر المقام', e: R`x-4=0\Rightarrow x=4`, x: R`عند 4 الكسر غير معرّف، فـ 4 ما تدخل أبداً.`, w: 'القسمة على صفر ممنوعة.', n: 'نقسم خط الأعداد.' },
+    { o: 'جدول الإشارات', e: R`(-\infty,-2):+\quad(-2,4):-\quad(4,\infty):+`, x: R`نجرب $x=-3$: $\frac{-1}{-7}>0$. نجرب $x=0$: $\frac{2}{-4}<0$. نجرب $x=5$: $\frac{7}{1}>0$.`, w: 'الإشارة ثابتة داخل كل فترة، فرقم وحد يكفي.', n: 'ناخذ الفترات الموجبة.' },
+    { o: 'نكتب الحل', e: R`(-\infty,-2]\cup(4,\infty)`, x: R`الموجب: الفترة الأولى والثالثة. $-2$ داخلة (قوس مربع)، و 4 لا (قوس دائري).` }
+  ],
+  ans: R`(-\infty,-2]\cup(4,\infty)`,
+  chk: R`جرّب $x=10$: $\frac{12}{6}=2\ge0$ ✓. وجرب $x=1$: $\frac{3}{-3}=-1$ مو حل ✓.`,
+  zb: { law: 'أصفار البسط داخلة مع ≥، وصفر المقام دايم برا', when: 'كسر فيه $x$ تحت.', key: 'جدول الإشارات.', trap: R`لا تكتب $[4,\infty)$: صفر المقام ما يدخل حتى مع $\ge$.`, spot: R`$\frac{\dots}{\dots}\ \ge0$ أو $>0$.` },
+  pr: { q: R`Solve $\dfrac{x-1}{x+3}\le 0$. The answer is an interval $(a,b]$: write $a$ then $b$.`,
+    in: [ { k: 'a', v: -3, st: 'صفر المقام', h: R`صفر المقام $x+3=0$، ويكون قوس دائري.`, w: R`المقام يصفر عند $-3$، فهي الطرف المفتوح.` },
+          { k: 'b', v: 1, st: 'صفر البسط', h: R`صفر البسط داخل لأن المتباينة $\le$.`, w: R`$x-1=0$ يعطي 1.` } ],
+    s: [[R`x=1\ (\text{included}),\ x=-3\ (\text{excluded})`, ''], [R`(-\infty,-3):+\ \ (-3,1):-\ \ (1,\infty):+`, ''], [R`(-3,1]`, 'السالب في الوسط.']], ans: R`$(-3,1]$` } },
+
+{ src: 'f25', from: 'فاينل 2025 · السؤال 1 (a)',
+  q: R`Solve $|4x-3|<2$.`,
+  ar: R`قيمة مطلقة أصغر من رقم: يعني المسافة بين $4x$ و 3 أقل من 2. نفكها لمتباينة مركبة.`,
+  g: [R`$|4x-3|<2$`], r: 'فترة الحل', todo: R`نحولها لـ $-2<4x-3<2$.`,
+  t: [['compound', 'متباينة مركبة: لها طرفين ونسوي العملية على الثلاث أجزاء']],
+  law: { f: R`$$|u|<b\iff -b<u<b\qquad |u|>b\iff u>b\ \text{or}\ u<-b$$`, why: 'لأن المطلوب أصغر من، فالحل بين رقمين.', know: 'القيمة المطلقة معزولة لحالها.', when: R`$|\dots|<$ رقم موجب.` },
+  s: [
+    { o: 'نفك القيمة المطلقة', e: R`-2<4x-3<2`, x: R`أصغر من 2 يعني بين $-2$ و $2$.`, n: 'نضيف 3 للثلاث أطراف.' },
+    { o: 'نضيف 3', e: R`1<4x<5`, x: R`$-2+3=1$ و $2+3=5$.`, n: 'نقسم على 4.' },
+    { o: 'نقسم على 4', e: R`\tfrac14<x<\tfrac54`, x: '4 موجب فما تنقلب الإشارة.', n: 'نكتب الفترة.' },
+    { o: 'الحل', e: R`\left(\tfrac14,\tfrac54\right)`, x: R`أقواس دائرية لأن المتباينة $<$.` }
+  ],
+  ans: R`\left(\tfrac14,\tfrac54\right)`, chk: R`$x=1$: $|1|=1<2$ ✓. $x=2$: $|5|=5$ مو حل ✓.`,
+  zb: { law: R`$|u|<b\Rightarrow -b<u<b$`, when: 'قيمة مطلقة أصغر من.', key: 'نسوي نفس العملية على الثلاث أطراف.', trap: R`لا تكتب $(-\infty,\tfrac14)\cup(\tfrac54,\infty)$: هذا حل الأكبر من.`, spot: R`$|ax+b|<c$.` },
+  pr: { q: R`Solve $|x+5|\le 3$. The answer is $[a,b]$: write $a$ then $b$.`,
+    in: [ { k: 'a', v: -8, st: 'الطرف الأيسر', h: R`$-3\le x+5$ ثم اطرح 5.`, w: R`$-3-5=-8$.` }, { k: 'b', v: -2, st: 'الطرف الأيمن', h: R`$x+5\le3$.`, w: R`$3-5=-2$.` } ],
+    s: [[R`-3\le x+5\le3`, ''], [R`-8\le x\le-2`, '']], ans: R`$[-8,-2]$` } },
+
+{ src: 'm24d', from: 'الميد الأول 2024 (الفصل الثالث) · السؤال 1 (B)',
+  q: R`Solve $-2|5x+1|+3\le 1$.`,
+  ar: R`فيه أرقام برا القيمة المطلقة. لازم نعزل القيمة المطلقة أول، وانتبه للقسمة على سالب.`,
+  g: [R`$-2|5x+1|+3\le1$`], r: 'مجموعة الحل', todo: 'نعزل القيمة المطلقة ثم نفكها.',
+  t: [['isolate', 'اعزل: خل القيمة المطلقة لحالها في طرف']],
+  law: { f: R`$$\text{divide by a negative}\Rightarrow\text{flip the sign}\qquad |u|\ge b\iff u\ge b\ \text{or}\ u\le-b$$`, why: R`بعد العزل تطلع $|u|\ge1$، وهذي نوع الأكبر من.`, know: R`المعامل $-2$ سالب.`, when: 'قيمة مطلقة مضروبة في رقم وفيه رقم مضاف.' },
+  s: [
+    { o: 'نطرح 3', e: R`-2|5x+1|\le-2`, x: R`$1-3=-2$.`, n: R`نقسم على $-2$.` },
+    { o: R`نقسم على $-2$ ونقلب`, e: R`|5x+1|\ge1`, x: R`القسمة على سالب تقلب $\le$ إلى $\ge$.`, w: 'هذي أكثر نقطة يغلط فيها الطلاب.', n: 'نفكها لحالتين.' },
+    { o: 'الحالة الأولى', e: R`5x+1\ge1\Rightarrow x\ge0`, x: R`$5x\ge0$.`, n: 'الحالة الثانية.' },
+    { o: 'الحالة الثانية', e: R`5x+1\le-1\Rightarrow x\le-\tfrac25`, x: R`$5x\le-2$.`, n: 'نجمع الحلين.' },
+    { o: 'الحل', e: R`(-\infty,-\tfrac25]\cup[0,\infty)`, x: 'اتحاد الحالتين.' }
+  ],
+  ans: R`(-\infty,-\tfrac25]\cup[0,\infty)`, chk: R`$x=1$: $-2(6)+3=-9\le1$ ✓. $x=-0.2$: $-2(0)+3=3$ مو حل ✓.`,
+  zb: { law: 'اعزل، اقسم على السالب واقلب، ثم فك', when: 'أرقام برا القيمة المطلقة.', key: 'قلب الإشارة.', trap: R`لو ما قلبت تطلع $[-\tfrac25,0]$ وهي غلط.`, spot: R`$a|\dots|+b$ مع $a<0$.` },
+  pr: { q: R`Solve $-3|x+4|+3\ge-6$. The answer is $[a,b]$: write $a$ then $b$.`,
+    in: [ { k: 'a', v: -7, st: 'الطرف الأيسر', h: R`بعد العزل: $|x+4|\le3$.`, w: R`$-3\le x+4$ يعطي $-7$.` }, { k: 'b', v: -1, st: 'الطرف الأيمن', h: R`$x+4\le3$.`, w: R`$3-4=-1$.` } ],
+    s: [[R`-3|x+4|\ge-9`, ''], [R`|x+4|\le3`, 'قسمنا على −3 وقلبنا.'], [R`-7\le x\le-1`, '']], ans: R`$[-7,-1]$` } },
+
+{ src: 'm24a', from: 'الميد الأول 2024 (الفصل الثاني) · السؤال 1 (a)(1)',
+  q: R`Solve $-5<-2x-1\le 3$.`,
+  ar: 'متباينة مركبة خطية. نعزل $x$ في الوسط، ونقلب الإشارتين لما نقسم على سالب.',
+  g: [R`$-5<-2x-1\le3$`], r: 'فترة الحل', todo: 'نضيف 1، ثم نقسم على −2.',
+  law: { f: R`$$a<u<b:\ \text{do the same to all three parts};\ \div(-k)\Rightarrow\text{flip both signs}$$`, why: 'لأنها مركبة.', know: R`معامل $x$ سالب.`, when: 'متباينة لها ثلاث أطراف.' },
+  s: [
+    { o: 'نضيف 1', e: R`-4<-2x\le4`, x: R`$-5+1=-4$ و $3+1=4$.`, n: R`نقسم على $-2$.` },
+    { o: R`نقسم على $-2$`, e: R`2>x\ge-2`, x: 'الإشارتين انقلبوا.', w: 'القسمة على سالب.', n: 'نرتبها من الصغير.' },
+    { o: 'نرتب ونكتب الفترة', e: R`-2\le x<2\Rightarrow[-2,2)`, x: R`$-2$ مع $\ge$ داخلة، و 2 مع $<$ برا.` }
+  ],
+  ans: R`[-2,2)`, chk: R`$x=0$: $-1$ بين $-5$ و 3 ✓.`,
+  zb: { law: 'نفس العملية على الثلاث أطراف', when: 'متباينة مركبة.', key: 'اقلب الإشارتين مع السالب.', trap: R`لا تكتب $(-2,2]$: القلب يبدل مكان الأقواس.`, spot: 'رقم < تعبير ≤ رقم.' },
+  pr: { q: R`Solve $1<\dfrac{2x+5}{3}\le4$. The answer is $(a,b]$: write $a$ then $b$.`,
+    in: [ { k: 'a', v: -1, st: 'الطرف الأيسر', h: R`اضرب في 3 ثم اطرح 5 ثم اقسم على 2.`, w: R`$3<2x+5$ يعطي $-2<2x$ يعني $-1<x$.` }, { k: 'b', v: 3.5, st: 'الطرف الأيمن', h: R`$2x+5\le12$.`, w: R`$2x\le7$ يعني $x\le\tfrac72$.` } ],
+    s: [[R`3<2x+5\le12`, ''], [R`-2<2x\le7`, ''], [R`-1<x\le\tfrac72`, '']], ans: R`$(-1,\tfrac72]$` } }
+],
+T: [
+  { src: 'm25a', q: R`Solve $\dfrac{x-1}{x+2}>0$.`, o: [R`$(-\infty,-2)\cup(1,\infty)$`, R`$(-2,1)$`, R`$(-\infty,-2]\cup[1,\infty)$`, R`$(-2,\infty)$`], a: 0,
+    s: [[R`x=1,\ x=-2`, 'الأصفار.'], [R`+\ \ -\ \ +`, 'جدول الإشارات.'], [R`(-\infty,-2)\cup(1,\infty)`, 'المتباينة > فالأطراف برا.']] },
+  { src: 'f24f', q: R`Solve $\dfrac{x}{x+1}>\dfrac{5}{x+1}$.`, o: [R`$(-\infty,-1)\cup(5,\infty)$`, R`$(5,\infty)$`, R`$(-1,5)$`, R`$(-\infty,-1]\cup[5,\infty)$`], a: 0,
+    s: [[R`\frac{x-5}{x+1}>0`, 'نقلنا لطرف واحد بدل الضرب في المقام.'], [R`+\ \ -\ \ +`, ''], [R`(-\infty,-1)\cup(5,\infty)`, '']] },
+  { src: 'f24j', q: R`Solve $1\le 2(3x+1)<4$.`, o: [R`$[-\tfrac16,\tfrac13)$`, R`$(-\tfrac16,\tfrac13]$`, R`$[\tfrac16,\tfrac13)$`, R`$[-\tfrac16,\tfrac12)$`], a: 0,
+    s: [[R`1\le6x+2<4`, ''], [R`-1\le6x<2`, ''], [R`-\tfrac16\le x<\tfrac13`, '']] },
+  { src: 'm24s', q: R`Solve $x^2-1<0$.`, o: [R`$(-1,1)$`, R`$[-1,1]$`, R`$(-\infty,-1)\cup(1,\infty)$`, R`$(-\infty,1)$`], a: 0,
+    s: [[R`(x-1)(x+1)<0`, ''], [R`(-1,1)`, 'السالب بين الصفرين.']] },
+  { src: 'nt', q: 'When you multiply both sides of an inequality by a negative number, the sign:', o: ['flips', 'stays the same', 'becomes =', 'is removed'], a: 0,
+    s: [[R`-x<2\Rightarrow x>-2`, 'الضرب أو القسمة على سالب يقلب الإشارة.']] }
+],
+S: [
+  { n: 'المتباينة الخطية', f: R`ax+b<c`, sym: R`$a,b,c$ أرقام`, when: 'متباينة فيها $x$ أس واحد.', ex: R`$-2x<4\Rightarrow x>-2$`, note: 'اقلب الإشارة لما تقسم على سالب.' },
+  { n: 'القيمة المطلقة (أصغر من)', f: R`|u|<b\iff-b<u<b`, sym: R`$b>0$`, when: R`$|\dots|<b$`, ex: R`$|4x-3|<2\Rightarrow(\tfrac14,\tfrac54)$`, note: 'الحل فترة وحدة.' },
+  { n: 'القيمة المطلقة (أكبر من)', f: R`|u|>b\iff u>b\ \text{or}\ u<-b`, sym: R`$b>0$`, when: R`$|\dots|>b$`, ex: R`$|5x+1|\ge1\Rightarrow x\ge0$ أو $x\le-\tfrac25$`, note: 'الحل فترتين واتحاد.' },
+  { n: 'المتباينة الكسرية', f: R`\frac{P}{Q}\ge0`, sym: R`$P$ البسط، $Q$ المقام`, when: R`$x$ في المقام.`, ex: R`$\frac{x+2}{x-4}\ge0\Rightarrow(-\infty,-2]\cup(4,\infty)$`, note: 'صفر المقام دايم برا، ولا تضرب في المقام.' }
+]
+};
+
+ZMD['0-2'] = {
+P: [
+{ src: 'm24a', from: 'الميد الأول 2024 (الفصل الثاني) · السؤال 2',
+  q: R`Let $A(2,-1)$ and $B(-1,3)$. Find (a) the distance $AB$, (b) the slope of $AB$, (c) the line through $A$ perpendicular to $2y+3x=1$.`,
+  ar: 'نقطتين ونبي: المسافة بينهم، ميل الخط اللي يمر فيهم، ومعادلة خط عمودي على خط معطى ويمر بـ A.',
+  g: [R`$A(2,-1)$`, R`$B(-1,3)$`, R`الخط $2y+3x=1$`], r: R`$d$، الميل، ومعادلة الخط العمودي`,
+  todo: 'قانون المسافة، قانون الميل، ثم ميل العمودي.',
+  t: [['slope', R`الميل $m$: قد إيش الخط طالع أو نازل`], ['perpendicular', R`عمودي: ميله $-\frac1m$`]],
+  law: { f: R`$$d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}\qquad m=\frac{y_2-y_1}{x_2-x_1}\qquad m_\perp=-\frac{1}{m}$$`,
+    why: 'كل جزء من السؤال له قانونه.', know: 'معطى نقطتين وخط.', when: 'أسئلة النقاط والخطوط في الميد الأول.' },
+  s: [
+    { o: 'المسافة', e: R`d=\sqrt{(-1-2)^2+(3+1)^2}=\sqrt{9+16}=5`, x: R`الفرق في $x$ هو $-3$ وفي $y$ هو 4.`, n: 'نحسب الميل.' },
+    { o: 'ميل AB', e: R`m=\frac{3-(-1)}{-1-2}=\frac{4}{-3}=-\tfrac43`, x: 'الفرق في y على الفرق في x.', w: 'لازم نفس الترتيب فوق وتحت.', n: 'نلقى ميل الخط المعطى.' },
+    { o: 'ميل الخط المعطى', e: R`2y+3x=1\Rightarrow y=-\tfrac32x+\tfrac12\Rightarrow m=-\tfrac32`, x: R`نعزل $y$ عشان يبان الميل.`, n: 'نلقى ميل العمودي.' },
+    { o: 'ميل العمودي', e: R`m_\perp=-\frac{1}{-3/2}=\tfrac23`, x: 'نقلب الكسر ونغير الإشارة.', w: R`حاصل ضرب الميلين $-1$.`, n: 'نكتب المعادلة.' },
+    { o: 'معادلة الخط', e: R`y+1=\tfrac23(x-2)\Rightarrow y=\tfrac23x-\tfrac73`, x: R`$y-y_1=m(x-x_1)$ بالنقطة A.` }
+  ],
+  ans: R`d=5,\quad m_{AB}=-\tfrac43,\quad y=\tfrac23x-\tfrac73`,
+  chk: R`نعوض A في الخط: $\tfrac23(2)-\tfrac73=\tfrac43-\tfrac73=-1$ ✓.`,
+  zb: { law: R`$m_\perp=-1/m$`, when: 'خط عمودي على خط معطى.', key: R`رتب الخط المعطى على شكل $y=mx+b$.`, trap: R`ميل $2y+3x=1$ مو 3 ولا $-3$، هو $-\tfrac32$.`, spot: 'perpendicular / parallel to.' },
+  pr: { q: R`Find the line through $(1,-1)$ perpendicular to $y=-3x+2$. Write it as $y=mx+b$: give $m$ then $b$.`,
+    in: [ { k: 'm', v: 1/3, st: 'ميل العمودي', h: R`ميل المعطى $-3$، والعمودي $-1/(-3)$.`, w: R`$m=\tfrac13$.` }, { k: 'b', v: -4/3, st: 'التعويض بالنقطة', h: R`$y+1=\tfrac13(x-1)$.`, w: R`$y=\tfrac13x-\tfrac13-1$.` } ],
+    s: [[R`m=\tfrac13`, ''], [R`y+1=\tfrac13(x-1)`, ''], [R`y=\tfrac13x-\tfrac43`, '']], ans: R`$y=\tfrac13x-\tfrac43$` } },
+
+{ src: 'm26a', from: 'الميد الأول 2026 · السؤال الأول (2)',
+  q: R`Find the zeros of $f(x)=2x^2+4x-1$.`,
+  ar: 'أصفار الدالة يعني قيم x اللي تخلي f = 0. ما تتحلل بسهولة، فنستخدم القانون العام.',
+  g: [R`$a=2,\ b=4,\ c=-1$`], r: R`$x$ اللي $f(x)=0$`, todo: 'القانون العام ثم نبسط الجذر.',
+  law: { f: R`$$x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$$`, why: 'لأن التحليل ما يمشي بأرقام صحيحة.', know: 'دالة تربيعية.', when: 'أي معادلة تربيعية.' },
+  s: [
+    { o: 'المميز', e: R`b^2-4ac=16-4(2)(-1)=16+8=24`, x: R`انتبه: $-4ac=-4(2)(-1)=+8$.`, n: 'نعوض في القانون.' },
+    { o: 'نعوض', e: R`x=\frac{-4\pm\sqrt{24}}{4}`, x: R`$2a=4$.`, n: 'نبسط الجذر.' },
+    { o: 'نبسط', e: R`\sqrt{24}=2\sqrt6\Rightarrow x=\frac{-4\pm2\sqrt6}{4}=-1\pm\frac{\sqrt6}{2}`, x: R`نقسم كل حد على 4.` }
+  ],
+  ans: R`x=-1+\tfrac{\sqrt6}{2}\approx0.22,\quad x=-1-\tfrac{\sqrt6}{2}\approx-2.22`,
+  chk: R`$f(0.22)\approx2(0.05)+0.88-1\approx0$ ✓.`,
+  zb: { law: 'القانون العام', when: 'تربيعية ما تتحلل.', key: R`بسّط $\sqrt{24}=2\sqrt6$ ثم اقسم.`, trap: R`$-4ac$ مع $c$ سالب يصير موجب.`, spot: 'zeros of a quadratic.' },
+  pr: { q: R`Find the larger zero of $x^2-2x-3$.`,
+    in: [ { k: 'x', v: 3, st: 'التحليل أو القانون', h: R`$(x-3)(x+1)$.`, w: R`الأصفار 3 و $-1$، والأكبر 3.` } ],
+    s: [[R`(x-3)(x+1)=0`, ''], [R`x=3,\ x=-1`, '']], ans: '$3$' } },
+
+{ src: 'm24s', from: 'الميد الأول 2024 (سبتمبر) · السؤال 2 (A)',
+  q: R`Find the domain of $f(x)=\dfrac{\sqrt{x-2}}{x-5}$.`,
+  ar: 'المجال = كل قيم x اللي الدالة معرفة عندها. عندنا جذر وكسر، فلكل واحد شرط.',
+  g: [R`$\sqrt{x-2}$ في البسط`, R`$x-5$ في المقام`], r: 'المجال', todo: 'نكتب الشرطين ونأخذ التقاطع.',
+  law: { f: R`$$\sqrt{u}:\ u\ge0\qquad \frac{1}{Q}:\ Q\ne0\qquad \frac{1}{\sqrt u}:\ u>0$$`, why: 'الجذر الزوجي ما ياخذ سالب، والمقام ما يكون صفر.', know: 'الجذر في البسط.', when: 'أي دالة فيها جذر أو كسر.' },
+  s: [
+    { o: 'شرط الجذر', e: R`x-2\ge0\Rightarrow x\ge2`, x: 'تحت الجذر لازم موجب أو صفر.', n: 'شرط المقام.' },
+    { o: 'شرط المقام', e: R`x-5\ne0\Rightarrow x\ne5`, x: 'المقام ما يصفر.', n: 'التقاطع.' },
+    { o: 'التقاطع', e: R`[2,5)\cup(5,\infty)`, x: R`من 2 لـ ما لا نهاية، ونشيل 5.` }
+  ],
+  ans: R`[2,5)\cup(5,\infty)`, chk: R`$x=2$: $\frac{0}{-3}=0$ معرّفة ✓. $x=5$ مقام صفر ✗.`,
+  zb: { law: 'جذر ≥ 0، مقام ≠ 0', when: 'سؤال domain.', key: 'اكتب الشروط كلها وخذ التقاطع.', trap: R`لو الجذر في المقام يصير $>0$ مو $\ge0$.`, spot: 'Find the domain.' },
+  pr: { q: R`The domain of $\dfrac{1}{\sqrt{4-x^2}}$ is $(a,b)$. Write $a$ then $b$.`,
+    in: [ { k: 'a', v: -2, st: 'الشرط', h: R`الجذر في المقام: $4-x^2>0$.`, w: R`$x^2<4$ يعني $-2<x<2$.` }, { k: 'b', v: 2, st: 'الطرف الأيمن', h: R`$x^2<4$.`, w: R`$x<2$.` } ],
+    s: [[R`4-x^2>0`, 'الجذر في المقام: أكبر من صفر.'], [R`-2<x<2`, '']], ans: R`$(-2,2)$` } },
+
+{ src: 'm24s', from: 'الميد الأول 2024 (سبتمبر) · السؤال 1 (2)',
+  q: R`Are the lines $y=2-3x$ and $y=\dfrac{x}{3}-4$ parallel, perpendicular, or neither?`,
+  ar: 'نقارن الميلين: متساويين يعني متوازيين، وحاصل ضربهم −1 يعني متعامدين.',
+  g: [R`$m_1=-3$`, R`$m_2=\tfrac13$`], r: 'نوع العلاقة', todo: 'نضرب الميلين.',
+  law: { f: R`$$m_1=m_2\Rightarrow\parallel\qquad m_1m_2=-1\Rightarrow\perp$$`, why: 'هذا تعريف التوازي والتعامد بالميل.', know: R`المعادلتين على شكل $y=mx+b$.`, when: 'parallel or perpendicular.' },
+  s: [
+    { o: 'نطلع الميلين', e: R`m_1=-3,\quad m_2=\tfrac13`, x: R`معامل $x$ في كل معادلة.`, n: 'نضربهم.' },
+    { o: 'نضرب', e: R`(-3)\left(\tfrac13\right)=-1\Rightarrow\perp`, x: 'حاصل الضرب −1 فهم متعامدين.' }
+  ],
+  ans: R`\text{perpendicular}`, chk: R`الميلين مختلفين فمو متوازيين.`,
+  zb: { law: R`$m_1m_2=-1$`, when: 'مقارنة خطين.', key: 'طلّع الميل من كل معادلة.', trap: R`في $y=2-3x$ الميل $-3$ مو 2.`, spot: 'parallel, perpendicular or neither.' },
+  pr: { q: R`$y=2x+1$ and $y=2-\tfrac{x}{2}$: what is $m_1m_2$? Are they perpendicular?`,
+    in: [ { k: R`$m_1m_2$`, v: -1, st: 'حاصل الضرب', h: R`$m_1=2$ و $m_2=-\tfrac12$.`, w: R`$2\times(-\tfrac12)=-1$.` }, { k: 'perpendicular?', opts: ['نعم', 'لا'], v: 0, st: 'الحكم', h: 'حاصل الضرب −1؟', w: 'نعم، متعامدين.' } ],
+    s: [[R`2\cdot(-\tfrac12)=-1`, 'متعامدين.']], ans: 'متعامدين' } }
+],
+T: [
+  { src: 'm25a', q: R`The distance between $(2,4)$ and $(3,7)$ is:`, o: [R`$\sqrt{10}$`, '$10$', R`$\sqrt8$`, '$4$'], a: 0, s: [[R`\sqrt{1^2+3^2}=\sqrt{10}`, '']] },
+  { src: 'm25a', q: R`The line through $(2,4)$ and $(3,7)$ is:`, o: [R`$y=3x-2$`, R`$y=3x+2$`, R`$y=\tfrac x3+2$`, R`$y=-3x+10$`], a: 0, s: [[R`m=3`, ''], [R`y-4=3(x-2)\Rightarrow y=3x-2`, '']] },
+  { src: 'm24a', q: R`The domain of $\dfrac{\sqrt{1-x^2}}{x+1}$ is:`, o: [R`$(-1,1]$`, R`$[-1,1]$`, R`$(-1,1)$`, R`$[-1,1)$`], a: 0, s: [[R`1-x^2\ge0\Rightarrow[-1,1]`, ''], [R`x\ne-1\Rightarrow(-1,1]`, '']] },
+  { src: 'f25', q: R`The domain of $\dfrac{x^3-1}{\sqrt{x^2-9}}$ is:`, o: [R`$(-\infty,-3)\cup(3,\infty)$`, R`$(-\infty,-3]\cup[3,\infty)$`, R`$(-3,3)$`, R`$\mathbb R-\{3\}$`], a: 0, s: [[R`x^2-9>0`, 'الجذر في المقام.'], [R`|x|>3`, '']] },
+  { src: 'm24d', q: R`The domain of $g(x)=\sqrt[3]{2x+3}$ is:`, o: [R`$\mathbb R$`, R`$[-\tfrac32,\infty)$`, R`$(-\tfrac32,\infty)$`, R`$\mathbb R-\{-\tfrac32\}$`], a: 0, s: [[R`\sqrt[3]{u}`, 'الجذر التكعيبي ياخذ أي رقم.']] }
+],
+S: [
+  { n: 'المسافة', f: R`d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}`, sym: 'نقطتين', when: 'distance.', ex: R`$(2,-1),(-1,3)\Rightarrow5$`, note: '' },
+  { n: 'الميل ومعادلة الخط', f: R`m=\frac{y_2-y_1}{x_2-x_1},\ y-y_1=m(x-x_1)`, sym: '', when: 'line through.', ex: R`$y=3x-2$`, note: '' },
+  { n: 'التوازي والتعامد', f: R`\parallel:m_1=m_2,\ \perp:m_1m_2=-1`, sym: '', when: 'parallel / perpendicular.', ex: R`$-3\cdot\tfrac13=-1$`, note: R`العمودي $-1/m$ مو $-m$.` },
+  { n: 'القانون العام', f: R`x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}`, sym: '', when: 'zeros of a quadratic.', ex: R`$-1\pm\tfrac{\sqrt6}2$`, note: '' },
+  { n: 'المجال', f: R`\sqrt u:u\ge0,\ \frac1Q:Q\ne0`, sym: '', when: 'domain.', ex: R`$[2,5)\cup(5,\infty)$`, note: R`الجذر في المقام $>0$، والتكعيبي كل الأعداد.` }
+]
+};
+
+ZMD['0-3'] = {
+P: [
+{ src: 'm24s', from: 'الميد الأول 2024 (سبتمبر) · السؤال 2 (B)',
+  q: R`Show that $f(x)=4x^5-3$ is one-to-one, and find its inverse.`,
+  ar: 'جزئين: نثبت إن كل y يجي من x وحدة (one-to-one)، وبعدين نلقى الدالة العكسية.',
+  g: [R`$f(x)=4x^5-3$`], r: R`إثبات one-to-one، و $f^{-1}(x)$`, todo: R`نفرض $f(x_1)=f(x_2)$ ونوصل لـ $x_1=x_2$، ثم نبدل x و y.`,
+  t: [['one-to-one', 'واحد لواحد: مدخلين مختلفين ما يعطون نفس الناتج'], [R`$f^{-1}$`, R`الدالة العكسية: ترجعنا من $y$ إلى $x$`]],
+  law: { f: R`$$f(x_1)=f(x_2)\Rightarrow x_1=x_2\qquad y=f(x)\to\text{swap }x,y\to\text{solve for }y$$`, why: 'هذا تعريف one-to-one، وطريقة المعكوس الثابتة.', know: 'الأس فردي (5)، فالجذر الخامس ما فيه ±.', when: 'Show one-to-one and find the inverse.' },
+  s: [
+    { o: 'نفرض قيمتين متساويتين', e: R`4x_1^5-3=4x_2^5-3`, x: R`نبدأ من $f(x_1)=f(x_2)$.`, n: 'نبسط.' },
+    { o: 'نبسط', e: R`4x_1^5=4x_2^5\Rightarrow x_1^5=x_2^5`, x: 'نضيف 3 ونقسم على 4.', n: 'ناخذ الجذر الخامس.' },
+    { o: 'الجذر الخامس', e: R`x_1=x_2\Rightarrow f\ \text{is one-to-one}`, x: 'الجذر الفردي له جواب واحد.', w: 'وصلنا للمطلوب.', n: 'نلقى المعكوس.' },
+    { o: 'نبدل x و y', e: R`y=4x^5-3\ \to\ x=4y^5-3`, x: 'هذي خطوة المعكوس.', n: R`نحل لـ $y$.` },
+    { o: R`نحل لـ $y$`, e: R`y^5=\frac{x+3}{4}\Rightarrow f^{-1}(x)=\sqrt[5]{\frac{x+3}{4}}`, x: 'نضيف 3، نقسم على 4، ثم الجذر الخامس.' }
+  ],
+  ans: R`f^{-1}(x)=\sqrt[5]{\dfrac{x+3}{4}}`, chk: R`$f(1)=1$، و $f^{-1}(1)=\sqrt[5]{1}=1$ ✓.`,
+  zb: { law: R`$f(a)=f(b)\Rightarrow a=b$`, when: 'إثبات one-to-one.', key: 'بدّل ثم اعزل y.', trap: R`القسمة على 4 (المعامل)، مو على 5 (الأس).`, spot: 'one-to-one and inverse.' },
+  pr: { q: R`For $f(x)=x^5+4$, compute $f^{-1}(36)$.`,
+    in: [ { k: R`$f^{-1}(36)$`, v: 2, st: 'المعكوس', h: R`$f^{-1}(x)=\sqrt[5]{x-4}$.`, w: R`$\sqrt[5]{32}=2$.` } ],
+    s: [[R`f^{-1}(x)=\sqrt[5]{x-4}`, ''], [R`\sqrt[5]{36-4}=\sqrt[5]{32}=2`, '']], ans: '$2$' } },
+
+{ src: 'f24j', from: 'فاينل 2024 (يونيو) · السؤال 1 (iii)',
+  q: R`Show that $f(x)=x^2+1$ has no inverse on $(-\infty,\infty)$.`,
+  ar: 'نبي نثبت إنها مو one-to-one. يكفي مثال واحد: رقمين مختلفين يعطون نفس الناتج.',
+  g: [R`$f(x)=x^2+1$`], r: 'إثبات إن ما لها معكوس', todo: 'نجيب مثال مضاد.',
+  law: { f: R`$$f(a)=f(b)\ \text{with}\ a\ne b\Rightarrow\text{not one-to-one}\Rightarrow\text{no inverse}$$`, why: 'لأن المعكوس يحتاج one-to-one.', know: 'الأس زوجي، فـ $x$ و $-x$ يعطون نفس الناتج.', when: 'دالة فيها أس زوجي.' },
+  s: [
+    { o: 'نختار رقمين', e: R`f(1)=1+1=2,\quad f(-1)=1+1=2`, x: R`نجرب 1 و $-1$.`, n: 'نقارن.' },
+    { o: 'نحكم', e: R`f(1)=f(-1)\ \text{but}\ 1\ne-1`, x: 'مدخلين مختلفين ونفس الناتج، فهي مو one-to-one وما لها معكوس.' }
+  ],
+  ans: R`\text{not one-to-one}\Rightarrow\text{no inverse}`, chk: 'اختبار الخط الأفقي: الخط y = 2 يقطع الرسم مرتين.',
+  zb: { law: 'مثال مضاد واحد يكفي', when: 'إثبات إنها مو one-to-one.', key: R`$f(a)=f(-a)$ للأسس الزوجية.`, trap: 'لا تحاول تثبتها بالتعريف العام، المثال يكفي.', spot: 'has no inverse.' },
+  pr: { q: R`For $g(x)=x^4$, $g(2)=g(b)$ with $b\ne2$. Find $b$.`,
+    in: [ { k: 'b', v: -2, st: 'المثال المضاد', h: 'الأس زوجي.', w: R`$(-2)^4=16=2^4$.` } ], s: [[R`(-2)^4=16`, '']], ans: '$-2$' } },
+
+{ src: 'm24d', from: 'الميد الأول 2024 (الفصل الثالث) · السؤال 3 (B)',
+  q: R`Let $f(x)=3-x^5$. (a) Show $f$ is one-to-one. (b) Find $f^{-1}$.`,
+  ar: 'نفس فكرة السؤال الأول، بس الإشارة السالبة تحتاج انتباه في الحل.',
+  g: [R`$f(x)=3-x^5$`], r: R`$f^{-1}(x)$`, todo: 'نفس الخطوات.',
+  law: { f: R`$$f(x_1)=f(x_2)\Rightarrow x_1=x_2\qquad x=3-y^5\Rightarrow y^5=3-x$$`, why: 'نفس تعريف one-to-one، ونفس طريقة المعكوس: نبدّل ثم نعزل.', know: R`الأس فردي، والإشارة قدام $x^5$ سالبة.`, when: R`دالة على شكل $a-x^n$ بأس فردي.` },
+  s: [
+    { o: 'one-to-one', e: R`3-x_1^5=3-x_2^5\Rightarrow x_1^5=x_2^5\Rightarrow x_1=x_2`, x: R`نطرح 3 ونضرب في $-1$.`, n: 'المعكوس.' },
+    { o: 'نبدل', e: R`x=3-y^5`, x: '', n: 'نعزل.' },
+    { o: 'نعزل', e: R`y^5=3-x\Rightarrow f^{-1}(x)=\sqrt[5]{3-x}`, x: R`ننقل $y^5$ يمين و $x$ يسار.` }
+  ],
+  ans: R`f^{-1}(x)=\sqrt[5]{3-x}`, chk: R`$f(1)=2$ و $f^{-1}(2)=\sqrt[5]{1}=1$ ✓.`,
+  zb: { law: 'بدّل واعزل', when: 'معكوس فيه سالب.', key: R`$y^5=3-x$ مو $x-3$.`, trap: R`انتبه للإشارة: $\sqrt[5]{x-3}$ غلط.`, spot: R`$a-x^n$.` },
+  pr: { q: R`For $f(x)=2x^3+1$, compute $f^{-1}(17)$.`,
+    in: [ { k: R`$f^{-1}(17)$`, v: 2, st: 'المعكوس', h: R`$f^{-1}(x)=\sqrt[3]{\frac{x-1}{2}}$.`, w: R`$\sqrt[3]{8}=2$.` } ], s: [[R`\sqrt[3]{(17-1)/2}=\sqrt[3]8=2`, '']], ans: '$2$' } }
+],
+T: [
+  { src: 'm26a', q: R`The inverse of $f(x)=x^5+4$ is:`, o: [R`$\sqrt[5]{x-4}$`, R`$\sqrt[5]{x}-4$`, R`$\sqrt[5]{x+4}$`, R`$\frac{1}{x^5+4}$`], a: 0, s: [[R`x=y^5+4\Rightarrow y^5=x-4`, '']] },
+  { src: 'f23', q: R`The inverse of $f(x)=5x^5+2$ is:`, o: [R`$\sqrt[5]{\frac{x-2}{5}}$`, R`$\frac{\sqrt[5]{x-2}}{5}$`, R`$\sqrt[5]{\frac x5-2}$`, R`$\sqrt[5]{\frac{x+2}{5}}$`], a: 0, s: [[R`y^5=\frac{x-2}{5}`, '']] },
+  { src: 'nt', q: 'To prove $f$ is one-to-one we show:', o: [R`$f(a)=f(b)\Rightarrow a=b$`, R`$a=b\Rightarrow f(a)=f(b)$`, R`$f(a)\ne f(b)$ for some $a,b$`, R`$f(0)=0$`], a: 0, s: [[R`f(a)=f(b)\Rightarrow a=b`, 'هذا التعريف.']] },
+  { src: 'nt', q: R`The graph of $f^{-1}$ is the reflection of the graph of $f$ about:`, o: [R`the line $y=x$`, 'the x-axis', 'the y-axis', 'the origin'], a: 0, s: [[R`(a,b)\to(b,a)`, 'تبديل x و y.']] },
+  { src: 'm24a', q: R`The inverse of $f(x)=x^5+6$ is:`, o: [R`$\sqrt[5]{x-6}$`, R`$\sqrt[5]x-6$`, R`$\sqrt[5]{x+6}$`, R`$x^5-6$`], a: 0, s: [[R`y^5=x-6`, '']] }
+],
+S: [
+  { n: 'one-to-one', f: R`f(a)=f(b)\Rightarrow a=b`, sym: '', when: 'Show one-to-one.', ex: R`$4a^5-3=4b^5-3\Rightarrow a=b$`, note: 'الأسس الفردية one-to-one، الزوجية لا.' },
+  { n: 'إيجاد المعكوس', f: R`y=f(x)\to x=f(y)\to y=f^{-1}(x)`, sym: '', when: 'Find the inverse.', ex: R`$x^5+4\to\sqrt[5]{x-4}$`, note: R`$f^{-1}\ne\frac1f$.` },
+  { n: 'ما لها معكوس', f: R`f(a)=f(b),\ a\ne b`, sym: '', when: 'has no inverse.', ex: R`$f(1)=f(-1)$ لـ $x^2+1$`, note: 'مثال واحد يكفي.' }
+]
+};
+
+ZMD['0-4'] = {
+P: [
+{ src: 'm24a', from: 'الميد الأول 2024 (الفصل الثاني) · السؤال 3 (a)',
+  q: R`Evaluate $\sin^{-1}\!\left(\sin\dfrac{7\pi}{6}\right)$.`,
+  ar: R`الجواب مو $\frac{7\pi}{6}$ على طول! $\sin^{-1}$ يرجع زاوية داخل مداه بس.`,
+  g: [R`$\sin^{-1}(\sin\frac{7\pi}{6})$`], r: 'قيمة رقمية', todo: R`نحسب الداخل أول، ثم $\sin^{-1}$.`,
+  t: [['range', R`المدى: $\sin^{-1}$ يعطي زوايا بين $-\frac\pi2$ و $\frac\pi2$ بس`]],
+  law: { f: R`$$\sin^{-1}x\in\left[-\tfrac\pi2,\tfrac\pi2\right]\qquad\sin\tfrac{7\pi}{6}=-\tfrac12$$`, why: R`لأن $\frac{7\pi}6$ برا المدى، فما ترجع نفسها.`, know: 'الزاوية في الربع الثالث.', when: R`$\sin^{-1}(\sin\theta)$ و $\theta$ برا المدى.` },
+  s: [
+    { o: 'نحسب الداخل', e: R`\sin\tfrac{7\pi}{6}=-\sin\tfrac\pi6=-\tfrac12`, x: R`$\frac{7\pi}6=\pi+\frac\pi6$ في الربع الثالث، والجيب سالب.`, n: R`نطبق $\sin^{-1}$.` },
+    { o: R`$\sin^{-1}(-\tfrac12)$`, e: R`\sin^{-1}\left(-\tfrac12\right)=-\tfrac\pi6`, x: R`الزاوية اللي جيبها $-\frac12$ وداخل $[-\frac\pi2,\frac\pi2]$ هي $-\frac\pi6$.` }
+  ],
+  ans: R`-\dfrac{\pi}{6}`, chk: R`$-\frac\pi6$ داخل المدى، و $\sin(-\frac\pi6)=-\frac12$ ✓.`,
+  zb: { law: R`مدى $\sin^{-1}$: $[-\frac\pi2,\frac\pi2]$`, when: R`$\sin^{-1}(\sin\theta)$.`, key: 'احسب الداخل أول.', trap: R`لا تكتب $\frac{7\pi}6$.`, spot: 'inverse of a trig of a big angle.' },
+  pr: { q: R`Evaluate $\tan^{-1}(\sqrt3)$ (write it like pi/3).`,
+    in: [ { k: R`$\tan^{-1}\sqrt3$`, v: Math.PI / 3, st: 'الزاوية الخاصة', h: R`أي زاوية ظلها $\sqrt3$؟`, w: R`$\tan\frac\pi3=\sqrt3$.` } ], s: [[R`\tan\tfrac\pi3=\sqrt3`, '']], ans: R`$\frac\pi3$` } },
+
+{ src: 'm24s', from: 'الميد الأول 2024 (سبتمبر) · السؤال 3 (3)(A)',
+  q: R`Solve $\cos^2x-3\cos x+2=0$.`,
+  ar: R`معادلة تربيعية بس المتغير $\cos x$. نحللها كأنها $u^2-3u+2$.`,
+  g: [R`$\cos^2x-3\cos x+2=0$`], r: R`كل الحلول $x$`, todo: R`نحلل، ونرفض أي $\cos x$ برا $[-1,1]$.`,
+  law: { f: R`$$u=\cos x:\ u^2-3u+2=(u-1)(u-2)=0,\qquad -1\le\cos x\le1$$`, why: 'نعاملها كتربيعية.', know: R`$\cos x$ ما يتجاوز 1.`, when: 'معادلة مثلثية من الدرجة الثانية.' },
+  s: [
+    { o: 'نحلل', e: R`(\cos x-1)(\cos x-2)=0`, x: R`رقمين حاصل ضربهم 2 ومجموعهم $-3$.`, n: 'نحل كل عامل.' },
+    { o: 'نرفض المستحيل', e: R`\cos x=2\ \text{(impossible)}`, x: R`$\cos x$ أكبر قيمة له 1.`, n: 'العامل الثاني.' },
+    { o: R`$\cos x=1$`, e: R`x=2n\pi,\ n\in\mathbb Z`, x: R`$\cos x=1$ عند $0$ وكل دورة $2\pi$.` }
+  ],
+  ans: R`x=2n\pi,\ n\in\mathbb Z`, chk: R`$x=0$: $1-3+2=0$ ✓.`,
+  zb: { law: R`$-1\le\cos x\le1$`, when: R`تربيعية في $\cos$ أو $\sin$.`, key: 'حلل ثم ارفض المستحيل.', trap: R`لا تنسى $+2n\pi$.`, spot: R`$\cos^2x$ و $\cos x$ في نفس المعادلة.` },
+  pr: { q: R`Solve $16\cos x+1=9$. The solutions are $x=\pm a+2n\pi$: write $a$ (like pi/3).`,
+    in: [ { k: 'a', v: Math.PI / 3, st: 'نعزل cos', h: R`$\cos x=\frac12$.`, w: R`$\cos\frac\pi3=\frac12$.` } ], s: [[R`16\cos x=8\Rightarrow\cos x=\tfrac12`, ''], [R`x=\pm\tfrac\pi3+2n\pi`, '']], ans: R`$\pm\frac\pi3+2n\pi$` } },
+
+{ src: 'm24a', from: 'الميد الأول 2024 (الفصل الثاني) · السؤال 3 (b)',
+  q: R`Prove $\sin2\theta=2\sin\theta\cos\theta$, then solve $\sin2\theta-\cos\theta=0$.`,
+  ar: R`أول نثبت المتطابقة من قانون جمع الزوايا، ثم نستخدمها ونحلل. أهم شي: لا تقسم على $\cos\theta$.`,
+  g: [R`$\sin(A+B)=\sin A\cos B+\cos A\sin B$`], r: 'الإثبات، وكل الحلول', todo: R`$\sin2\theta=\sin(\theta+\theta)$، ثم عامل مشترك.`,
+  law: { f: R`$$\sin2\theta=2\sin\theta\cos\theta\qquad AB=0\Rightarrow A=0\ \text{or}\ B=0$$`, why: 'نحلل بدل القسمة عشان ما نضيع حلول.', know: R`$\cos\theta$ عامل مشترك.`, when: R`$\sin2\theta$ مع $\cos\theta$.` },
+  s: [
+    { o: 'الإثبات', e: R`\sin(\theta+\theta)=\sin\theta\cos\theta+\cos\theta\sin\theta=2\sin\theta\cos\theta`, x: R`نعوض $A=B=\theta$.`, n: 'نعوض في المعادلة.' },
+    { o: 'نعوض ونحلل', e: R`2\sin\theta\cos\theta-\cos\theta=\cos\theta(2\sin\theta-1)=0`, x: R`$\cos\theta$ عامل مشترك.`, w: 'لو قسمنا على cos نضيع حلول cos = 0.', n: 'نحل كل عامل.' },
+    { o: R`$\cos\theta=0$`, e: R`\theta=\tfrac\pi2+n\pi`, x: R`$\cos$ يصفر عند $\frac\pi2$ و $\frac{3\pi}2$.`, n: 'العامل الثاني.' },
+    { o: R`$\sin\theta=\tfrac12$`, e: R`\theta=\tfrac\pi6+2n\pi\ \text{or}\ \tfrac{5\pi}6+2n\pi`, x: 'الجيب موجب في الربع الأول والثاني.' }
+  ],
+  ans: R`\theta=\tfrac\pi2+n\pi,\ \tfrac\pi6+2n\pi,\ \tfrac{5\pi}6+2n\pi`, chk: R`$\theta=\frac\pi6$: $\sin\frac\pi3-\cos\frac\pi6=\frac{\sqrt3}2-\frac{\sqrt3}2=0$ ✓.`,
+  zb: { law: R`$\sin2\theta=2\sin\theta\cos\theta$`, when: R`$\sin2\theta$ في معادلة.`, key: 'عامل مشترك.', trap: R`القسمة على $\cos\theta$ تضيع $\frac\pi2+n\pi$.`, spot: R`$\sin2\theta-\cos\theta=0$.` },
+  pr: { q: R`Solve $2\cos x=1$. Write the smallest positive solution (like pi/3).`,
+    in: [ { k: 'x', v: Math.PI / 3, st: 'نعزل', h: R`$\cos x=\frac12$.`, w: R`$\frac\pi3$.` } ], s: [[R`\cos x=\tfrac12\Rightarrow x=\pm\tfrac\pi3+2n\pi`, '']], ans: R`$\frac\pi3$` } }
+],
+T: [
+  { src: 'm25a', q: R`$\sin^{-1}(1)=$`, o: [R`$\frac\pi2$`, '$0$', R`$\pi$`, '$1$'], a: 0, s: [[R`\sin\tfrac\pi2=1`, '']] },
+  { src: 'm24s', q: R`$\cos2\theta$ equals:`, o: [R`$1-2\sin^2\theta$`, R`$1-\sin^2\theta$`, R`$2\sin\theta\cos\theta$`, R`$\sin^2\theta-\cos^2\theta$`], a: 0, s: [[R`\cos^2\theta-\sin^2\theta=(1-\sin^2\theta)-\sin^2\theta`, '']] },
+  { src: 'f24j', q: R`$\dfrac{\tan^2x}{\sec^2x}$ equals:`, o: [R`$1-\cos^2x$`, R`$1+\cos^2x$`, R`$\cos^2x$`, R`$\sec^2x-1$`], a: 0, s: [[R`\frac{\sin^2x}{\cos^2x}\cdot\cos^2x=\sin^2x=1-\cos^2x`, '']] },
+  { src: 'nt', q: R`The range of $\cos^{-1}x$ is:`, o: [R`$[0,\pi]$`, R`$[-\frac\pi2,\frac\pi2]$`, R`$(-\frac\pi2,\frac\pi2)$`, R`$[-1,1]$`], a: 0, s: [[R`\cos^{-1}:[0,\pi]`, '']] },
+  { src: 'm24s', q: R`$\tan^{-1}\sqrt3=$`, o: [R`$\frac\pi3$`, R`$\frac\pi6$`, R`$\frac\pi4$`, R`$\sqrt3$`], a: 0, s: [[R`\tan\tfrac\pi3=\sqrt3`, '']] }
+],
+S: [
+  { n: 'الزوايا الخاصة', f: R`\sin\tfrac\pi6=\tfrac12,\ \sin\tfrac\pi4=\tfrac{\sqrt2}2,\ \sin\tfrac\pi3=\tfrac{\sqrt3}2`, sym: '', when: 'أي سؤال قيم.', ex: R`$\cos\frac\pi3=\frac12$`, note: '' },
+  { n: 'حل المعادلة', f: R`\cos x=\tfrac12\Rightarrow x=\pm\tfrac\pi3+2n\pi`, sym: '', when: 'Solve / find all solutions.', ex: '', note: 'لا تنسى الدورة، ولا تقسم على cos.' },
+  { n: 'المتطابقات', f: R`\sin^2+\cos^2=1,\ \sin2x=2\sin x\cos x,\ \cos2x=1-2\sin^2x`, sym: '', when: 'Derive / prove.', ex: '', note: '' },
+  { n: 'مدى المعكوسات', f: R`\sin^{-1}:[-\tfrac\pi2,\tfrac\pi2],\ \cos^{-1}:[0,\pi],\ \tan^{-1}:(-\tfrac\pi2,\tfrac\pi2)`, sym: '', when: R`$\sin^{-1}(\sin\theta)$.`, ex: R`$\sin^{-1}(\sin\frac{7\pi}6)=-\frac\pi6$`, note: '' }
+]
+};
+
+ZMD['0-5'] = {
+P: [
+{ src: 'm24a', from: 'الميد الأول 2024 (الفصل الثاني) · السؤال 4 (c)(i)',
+  q: R`Solve $e^x=2+3e^{-x}$.`,
+  ar: R`فيه $e^x$ و $e^{-x}$ مع بعض. نضرب في $e^x$ فتصير معادلة تربيعية في $e^x$.`,
+  g: [R`$e^x=2+3e^{-x}$`], r: R`قيمة $x$`, todo: R`نضرب في $e^x$، نحلل، ونرفض السالب.`,
+  t: [[R`$e^{-x}$`, R`يساوي $\frac{1}{e^x}$`]],
+  law: { f: R`$$e^x\cdot e^{-x}=1\qquad e^x>0\ \text{always}\qquad e^x=a\Rightarrow x=\ln a$$`, why: R`الضرب في $e^x$ يشيل الكسر.`, know: R`$e^x$ ما يكون سالب أبداً.`, when: R`$e^x$ و $e^{-x}$ في نفس المعادلة.` },
+  s: [
+    { o: R`نضرب في $e^x$`, e: R`e^{2x}=2e^x+3`, x: R`$e^x\cdot e^x=e^{2x}$ و $e^{-x}\cdot e^x=1$.`, n: 'نرتبها.' },
+    { o: 'نرتب ونحلل', e: R`e^{2x}-2e^x-3=(e^x-3)(e^x+1)=0`, x: R`نعتبر $u=e^x$: $u^2-2u-3$.`, n: 'نحل.' },
+    { o: 'نرفض السالب', e: R`e^x=-1\ \text{rejected}`, x: R`$e^x$ دايم موجب.`, n: 'الحل الثاني.' },
+    { o: R`$e^x=3$`, e: R`x=\ln3`, x: R`ناخذ ln للطرفين.` }
+  ],
+  ans: R`x=\ln3\approx1.0986`, chk: R`$3=2+3\cdot\frac13=3$ ✓.`,
+  zb: { law: R`$e^x>0$`, when: R`$e^x$ و $e^{-x}$.`, key: R`اضرب في $e^x$.`, trap: R`لا تكتب $\ln(-1)$.`, spot: R`$e^x=a+be^{-x}$.` },
+  pr: { q: R`Solve $e^{x+3}=3$ (you can type ln(3)-3).`,
+    in: [ { k: 'x', v: Math.log(3) - 3, st: 'ناخذ ln', h: R`$x+3=\ln3$.`, w: R`$x=\ln3-3$.` } ], s: [[R`x+3=\ln3`, ''], [R`x=\ln3-3`, '']], ans: R`$\ln3-3$` } },
+
+{ src: 'm24s', from: 'الميد الأول 2024 (سبتمبر) · السؤال 3 (3)(B)',
+  q: R`Solve $x^2\ln x-4\ln x=0$.`,
+  ar: R`فيه $\ln x$ عامل مشترك. ونتذكر: $\ln x$ يحتاج $x>0$.`,
+  g: [R`$x^2\ln x-4\ln x=0$`], r: R`كل قيم $x$`, todo: 'عامل مشترك، ثم شرط المجال.',
+  law: { f: R`$$\ln x=0\iff x=1\qquad \ln x\ \text{needs}\ x>0$$`, why: 'نحلل بدل القسمة على ln x.', know: '', when: R`$\ln x$ يتكرر في كل الحدود.` },
+  s: [
+    { o: 'عامل مشترك', e: R`\ln x\,(x^2-4)=0`, x: R`$\ln x$ موجود في الحدين.`, n: 'نحل كل عامل.' },
+    { o: R`$\ln x=0$`, e: R`x=e^0=1`, x: R`$\ln1=0$.`, n: 'العامل الثاني.' },
+    { o: R`$x^2-4=0$`, e: R`x=\pm2`, x: '', n: 'نشيك المجال.' },
+    { o: 'شرط المجال', e: R`x=-2\ \text{rejected}\ (x>0)`, x: R`$\ln(-2)$ غير معرف.` }
+  ],
+  ans: R`x=1\ \text{or}\ x=2`, chk: R`$x=2$: $4\ln2-4\ln2=0$ ✓.`,
+  zb: { law: R`مجال $\ln$: $x>0$`, when: 'معادلة لوغاريتمية.', key: 'عامل مشترك.', trap: R`لا تقبل $-2$، ولا تقسم على $\ln x$ (تضيع $x=1$).`, spot: R`$\ln x$ في كل الحدود.` },
+  pr: { q: R`Solve $\ln(x-3)=4$ (type 3+e^4).`,
+    in: [ { k: 'x', v: 3 + Math.exp(4), st: 'نحول لأسية', h: R`$x-3=e^4$.`, w: R`$x=3+e^4\approx57.6$.` } ], s: [[R`x-3=e^4`, ''], [R`x=3+e^4`, 'وهو أكبر من 3 ✓.']], ans: R`$3+e^4$` } },
+
+{ src: 'm24a', from: 'الميد الأول 2024 (الفصل الثاني) · السؤال 4 (a)',
+  q: R`Evaluate $\log_3\tfrac{1}{27}$, $\log1000$, $\ln e^7$, $e^{\ln2}$.`,
+  ar: R`أربع قيم سريعة. التعريف: $\log_b x=y$ يعني $b^y=x$.`,
+  g: [], r: 'القيم الأربع', todo: 'نطبق التعريف على كل واحدة.',
+  law: { f: R`$$\log_bx=y\iff b^y=x\qquad\ln e^a=a\qquad e^{\ln a}=a$$`, why: 'تعريف اللوغاريتم.', know: R`$\log$ بدون أساس = أساس 10.`, when: 'Evaluate.' },
+  s: [
+    { o: R`$\log_3\frac1{27}$`, e: R`3^{-3}=\tfrac1{27}\Rightarrow-3`, x: R`$27=3^3$، والكسر يعطي أس سالب.`, n: '' },
+    { o: R`$\log1000$`, e: R`10^3=1000\Rightarrow3`, x: '', n: '' },
+    { o: R`$\ln e^7$ و $e^{\ln2}$`, e: R`\ln e^7=7,\quad e^{\ln2}=2`, x: 'ln و e يلغون بعض.' }
+  ],
+  ans: R`-3,\ 3,\ 7,\ 2`, chk: '',
+  zb: { law: R`$\log_bx=y\iff b^y=x$`, when: 'Evaluate logs.', key: 'حوّل للأسية.', trap: R`$\log_3\frac1{27}$ سالب.`, spot: '' },
+  pr: { q: R`Evaluate $\log_3 27$.`, in: [ { k: R`$\log_327$`, v: 3, st: 'التعريف', h: R`$3^?=27$.`, w: R`$3^3=27$.` } ], s: [[R`3^3=27`, '']], ans: '$3$' } }
+],
+T: [
+  { src: 'm25a', q: R`Solve $e^{3x}=1$.`, o: [R`$x=0$`, R`$x=1$`, R`$x=\frac13$`, R`$x=\frac e3$`], a: 0, s: [[R`3x=\ln1=0`, '']] },
+  { src: 'm24d', q: R`Solve $e^x(x^2-1)=0$.`, o: [R`$x=\pm1$`, R`$x=0,\pm1$`, R`$x=1$ only`, 'no solution'], a: 0, s: [[R`e^x\ne0\Rightarrow x^2=1`, '']] },
+  { src: 'm24a', q: R`$(5^{3+x}\cdot5^x)^4=$`, o: [R`$5^{12+8x}$`, R`$5^{12+4x}$`, R`$5^{7+2x}$`, R`$25^{3+2x}$`], a: 0, s: [[R`(5^{3+2x})^4=5^{12+8x}`, '']] },
+  { src: 'nt', q: R`$\ln(a+b)$ equals:`, o: ['no simple rule', R`$\ln a+\ln b$`, R`$\ln a\cdot\ln b$`, R`$\ln(ab)$`], a: 0, s: [[R`\ln(ab)=\ln a+\ln b`, 'هذا للضرب مو للجمع.']] },
+  { src: 'm24a', q: R`$e^{\ln2}+\ln(e^7)=$`, o: ['$9$', R`$2e+7$`, '$14$', R`$e^2+7$`], a: 0, s: [[R`2+7=9`, '']] }
+],
+S: [
+  { n: 'التعريف', f: R`\log_bx=y\iff b^y=x`, sym: '', when: 'Evaluate.', ex: R`$\log_3\frac1{27}=-3$`, note: '' },
+  { n: 'القوانين', f: R`\ln(ab)=\ln a+\ln b,\ \ln\tfrac ab=\ln a-\ln b,\ \ln a^r=r\ln a`, sym: '', when: 'تبسيط.', ex: '', note: R`$\ln(a+b)$ ما ينفك.` },
+  { n: 'المعادلة الأسية', f: R`e^u=a\Rightarrow u=\ln a`, sym: '', when: 'Solve.', ex: R`$e^{x+3}=3\Rightarrow x=\ln3-3$`, note: R`$e^x>0$ فارفض السالب.` },
+  { n: 'المعادلة اللوغاريتمية', f: R`\ln u=a\Rightarrow u=e^a`, sym: '', when: 'Solve.', ex: R`$\ln(x-3)=4\Rightarrow x=3+e^4$`, note: 'شيك المجال.' }
+]
+};
+
 ZMD['1-1'] = {
 P: [
 { src: 'm25a', from: 'الميد الأول 2025 · السؤال 3 (a)',
@@ -947,6 +1324,610 @@ S: [
 };
 })();
 
+ZMD['2-1'] = {
+P: [
+{ src: 'm26b', from: 'الميد الثاني 2026 · السؤال الثاني (1)',
+  q: R`By using the definition of derivatives, show that $f(x)=\sqrt{2x+1}$ is differentiable at $x=1$.`,
+  ar: 'لازم نحسب المشتقة بالتعريف (النهاية)، مو بقوانين الاشتقاق. لو النهاية طلعت رقم، فالدالة قابلة للاشتقاق.',
+  g: [R`$f(x)=\sqrt{2x+1}$`, R`$a=1$`], r: R`$f'(1)$ بالتعريف`, todo: 'نعوض في التعريف، نضرب في المرافق، ونختصر h.',
+  t: [['differentiable', 'قابلة للاشتقاق: نهاية التعريف موجودة'], ['conjugate', R`المرافق: نفس التعبير بإشارة معاكسة، مثل $\sqrt a+\sqrt b$`]],
+  law: { f: R`$$f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}$$`, why: 'السؤال يقول by using the definition.', know: 'فيه جذر، فبنحتاج المرافق.', when: 'أي سؤال يقول using the definition.' },
+  s: [
+    { o: 'نعوض في التعريف', e: R`f'(1)=\lim_{h\to0}\frac{\sqrt{2(1+h)+1}-\sqrt3}{h}=\lim_{h\to0}\frac{\sqrt{3+2h}-\sqrt3}{h}`, x: R`$f(1)=\sqrt3$.`, w: 'التعويض المباشر يعطي 0/0.', n: 'نضرب في المرافق.' },
+    { o: 'نضرب في المرافق', e: R`=\lim_{h\to0}\frac{(3+2h)-3}{h(\sqrt{3+2h}+\sqrt3)}`, x: R`$(\sqrt a-\sqrt b)(\sqrt a+\sqrt b)=a-b$.`, w: 'عشان يروح الجذر من البسط.', n: 'نختصر h.' },
+    { o: 'نختصر h', e: R`=\lim_{h\to0}\frac{2}{\sqrt{3+2h}+\sqrt3}`, x: R`$\frac{2h}{h}=2$.`, n: 'نعوض h = 0.' },
+    { o: 'نعوض', e: R`=\frac{2}{2\sqrt3}=\frac{1}{\sqrt3}`, x: 'النهاية رقم، فالدالة قابلة للاشتقاق عند 1.' }
+  ],
+  ans: R`f'(1)=\tfrac{1}{\sqrt3}\ \Rightarrow\ f\ \text{is differentiable at}\ x=1`, chk: R`بالقانون: $f'=\frac{1}{\sqrt{2x+1}}$، و $f'(1)=\frac1{\sqrt3}$ ✓.`,
+  zb: { law: R`$f'(a)=\lim\frac{f(a+h)-f(a)}h$`, when: 'using the definition.', key: 'المرافق مع الجذر.', trap: 'لا تستخدم قوانين الاشتقاق، تنقص درجتك.', spot: 'by using the definition of derivatives.' },
+  pr: { q: R`Using the definition, find $f'(2)$ for $f(x)=3x^2+1$.`,
+    in: [ { k: R`$f'(2)$`, v: 12, st: 'التعريف', h: R`$\frac{3(2+h)^2+1-13}{h}=\frac{12h+3h^2}{h}$.`, w: R`$12+3h\to12$.` } ],
+    s: [[R`\frac{3(4+4h+h^2)+1-13}{h}=\frac{12h+3h^2}{h}`, ''], [R`=12+3h\to12`, '']], ans: '$12$' } },
+
+{ src: 'm25b', from: 'الميد الثاني 2025 · السؤال الثاني (Part 1)',
+  q: R`Let $f(x)=\begin{cases}x^3,&x<0\x^4,&x\ge0\end{cases}$. (a) Use the definition to show $f$ is differentiable at $0$. (b) Is $f$ continuous at $0$?`,
+  ar: 'دالة مجزأة عند الصفر. نحسب المشتقة من اليمين ومن اليسار بالتعريف، لو تساوت فهي قابلة للاشتقاق.',
+  g: [R`$f(0)=0^4=0$`], r: R`$D_+f(0)$ و $D_-f(0)$ والاتصال`, todo: 'كل جهة بصيغتها.',
+  law: { f: R`$$D_\pm f(0)=\lim_{h\to0^\pm}\frac{f(h)-f(0)}{h}\qquad\text{differentiable}\Rightarrow\text{continuous}$$`, why: 'نقطة تقسيم، فنحسب الجهتين.', know: '', when: 'مشتقة دالة مجزأة عند نقطة التقسيم.' },
+  s: [
+    { o: 'من اليمين', e: R`D_+f(0)=\lim_{h\to0^+}\frac{h^4-0}{h}=\lim h^3=0`, x: R`من اليمين $h>0$ فنستخدم $x^4$.`, n: 'من اليسار.' },
+    { o: 'من اليسار', e: R`D_-f(0)=\lim_{h\to0^-}\frac{h^3-0}{h}=\lim h^2=0`, x: R`من اليسار $h<0$ فنستخدم $x^3$.`, n: 'نقارن.' },
+    { o: 'نقارن', e: R`D_+=D_-=0\Rightarrow f'(0)=0`, x: 'الجهتين متساويتين.', n: 'الاتصال.' },
+    { o: 'الاتصال', e: R`\text{differentiable at }0\Rightarrow\text{continuous at }0`, x: 'نظرية: القابلة للاشتقاق متصلة.' }
+  ],
+  ans: R`f'(0)=0,\ \text{and}\ f\ \text{is continuous at}\ 0`, chk: R`مباشرة: $\lim x^3=0=\lim x^4=f(0)$ ✓.`,
+  zb: { law: R`$D_+=D_-$`, when: 'مشتقة دالة مجزأة.', key: 'كل جهة بصيغتها.', trap: 'العكس مو صحيح: متصلة ما يعني قابلة للاشتقاق.', spot: 'piecewise + using the definition.' },
+  pr: { q: R`For $f(x)=\begin{cases}2x+1,&x<0\\3x+1,&x\ge0\end{cases}$, find $D_-f(0)$ and $D_+f(0)$. Does $f'(0)$ exist?`,
+    in: [ { k: R`$D_-f(0)$`, v: 2, st: 'من اليسار', h: R`$\frac{2h+1-1}{h}$.`, w: '2' }, { k: R`$D_+f(0)$`, v: 3, st: 'من اليمين', h: R`$\frac{3h+1-1}{h}$.`, w: '3' }, { k: R`$f'(0)$`, opts: ['موجودة', 'غير موجودة'], v: 1, st: 'المقارنة', h: '2 = 3؟', w: 'غير موجودة لأن 2 ≠ 3.' } ],
+    s: [[R`D_-=2,\ D_+=3`, ''], [R`2\ne3\Rightarrow f'(0)\ \text{DNE}`, '']], ans: 'غير موجودة' } },
+
+{ src: 'm24o', from: 'الميد الثاني 2024 (أكتوبر) · السؤال 2 (3)',
+  q: R`For $f(x)=\sqrt{2x+1}$, the derivative is $f'(x)=\dfrac{1}{\sqrt{2x+1}}$. Find the tangent line at $x_0=0$.`,
+  ar: 'معادلة المماس تحتاج نقطة وميل: النقطة من f، والميل من المشتقة.',
+  g: [R`$f'(x)=\frac1{\sqrt{2x+1}}$`, R`$x_0=0$`], r: 'معادلة المماس', todo: 'نحسب f(0) و f′(0).',
+  law: { f: R`$$y-f(a)=f'(a)(x-a)$$`, why: 'معادلة خط بنقطة وميل.', know: '', when: 'tangent line.' },
+  s: [
+    { o: 'النقطة', e: R`f(0)=\sqrt1=1`, x: '', n: 'الميل.' },
+    { o: 'الميل', e: R`f'(0)=\frac1{\sqrt1}=1`, x: '', n: 'المعادلة.' },
+    { o: 'المعادلة', e: R`y-1=1(x-0)\Rightarrow y=x+1`, x: '' }
+  ],
+  ans: R`y=x+1`, chk: R`الخط يمر بـ $(0,1)$ ✓.`,
+  zb: { law: R`$y-f(a)=f'(a)(x-a)$`, when: 'tangent line at a point.', key: 'نقطة + ميل.', trap: R`لا تعوض في $f'$ قبل ما تشتق.`, spot: 'equation of the tangent line.' },
+  pr: { q: R`For $f(x)=4x^2+5x+1$ with $f'(x)=8x+5$, find the tangent at $x=2$ as $y=mx+b$: give $m$ then $b$.`,
+    in: [ { k: 'm', v: 21, st: 'الميل', h: R`$f'(2)$.`, w: '$16+5=21$' }, { k: 'b', v: -15, st: 'التعويض', h: R`$f(2)=27$، $y-27=21(x-2)$.`, w: '$27-42=-15$' } ],
+    s: [[R`f(2)=27,\ f'(2)=21`, ''], [R`y=21x-15`, '']], ans: R`$y=21x-15$` } }
+],
+T: [
+  { src: 'm24j', q: R`Using the definition, the derivative of $f(x)=4x^2+5x+1$ is:`, o: [R`$8x+5$`, R`$8x+4h+5$`, R`$4x+5$`, R`$8x$`], a: 0, s: [[R`\frac{8xh+4h^2+5h}{h}=8x+4h+5\to8x+5`, '']] },
+  { src: 'm23b', q: R`Using the definition, $f(x)=\dfrac{1}{2x-3}$ has $f'(x)=$`, o: [R`$\frac{-2}{(2x-3)^2}$`, R`$\frac{-1}{(2x-3)^2}$`, R`$\frac{2}{(2x-3)^2}$`, R`$\frac{1}{2x-3}$`], a: 0, s: [[R`\frac{-2h}{h(2x+2h-3)(2x-3)}`, 'نوحد المقامات ونختصر h.']] },
+  { src: 'm25b', q: R`If $f$ is differentiable at $x=0$, then $f$ is continuous at $x=0$.`, o: ['True', 'False'], a: 0, s: [[R`\text{differentiable}\Rightarrow\text{continuous}`, '']] },
+  { src: 'bk', q: R`$f(x)=\begin{cases}x^2,&x<0\x^3,&x\ge0\end{cases}$. $f'(0)$:`, o: ['$=0$', 'does not exist', '$=1$', '$=2$'], a: 0, s: [[R`D_-=\lim h=0,\ D_+=\lim h^2=0`, '']] },
+  { src: 'bk', q: R`Using the definition, $f(x)=\sqrt{3x+1}$ has $f'(1)=$`, o: [R`$\frac34$`, R`$\frac32$`, R`$\frac14$`, R`$\frac12$`], a: 0, s: [[R`\frac{3}{2\sqrt4}=\tfrac34`, '']] }
+],
+S: [
+  { n: 'تعريف المشتقة', f: R`f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h`, sym: '', when: 'using the definition.', ex: R`$4x^2+5x+1\to8x+5$`, note: 'جذر: مرافق. كسر: وحّد المقامات.' },
+  { n: 'معادلة المماس', f: R`y-f(a)=f'(a)(x-a)`, sym: '', when: 'tangent line.', ex: R`$\sqrt{2x+1}$ عند 0: $y=x+1$`, note: '' },
+  { n: 'المشتقة من الجهتين', f: R`D_-f(a)=D_+f(a)`, sym: '', when: 'دالة مجزأة.', ex: R`$x^3/x^4$ عند 0: $f'(0)=0$`, note: 'قابلة للاشتقاق ⇒ متصلة، والعكس لا.' }
+]
+};
+
+ZMD['2-2'] = {
+P: [
+{ src: 'm24j', from: 'الميد الثاني 2024 (يناير) · السؤال 3 (b)',
+  q: R`Find an equation of the tangent line to $f(x)=7-4\sqrt x+\dfrac{16}{x}$ at $x=4$.`,
+  ar: 'نحول الجذر والكسر لأسس، نشتق بقانون القوة، ثم نكتب المماس.',
+  g: [R`$f(x)=7-4x^{1/2}+16x^{-1}$`, R`$a=4$`], r: 'معادلة المماس', todo: 'f(4)، f′(x)، f′(4).',
+  t: [['power rule', R`قانون القوة: $(x^n)'=nx^{n-1}$`]],
+  law: { f: R`$$(x^n)'=nx^{n-1}\qquad\sqrt x=x^{1/2},\ \tfrac1x=x^{-1}$$`, why: 'كل الحدود قوى بعد التحويل.', know: '', when: 'جذور وكسور مقامها x بس.' },
+  s: [
+    { o: 'النقطة', e: R`f(4)=7-4(2)+\tfrac{16}4=7-8+4=3`, x: '', n: 'نشتق.' },
+    { o: 'نشتق', e: R`f'(x)=-4\cdot\tfrac12x^{-1/2}-16x^{-2}=-\frac{2}{\sqrt x}-\frac{16}{x^2}`, x: R`مشتقة 7 صفر.`, n: 'الميل عند 4.' },
+    { o: 'الميل', e: R`f'(4)=-\tfrac22-\tfrac{16}{16}=-2`, x: '', n: 'المعادلة.' },
+    { o: 'المعادلة', e: R`y-3=-2(x-4)\Rightarrow y=-2x+11`, x: '' }
+  ],
+  ans: R`y=-2x+11`, chk: R`$x=4$: $-8+11=3$ ✓.`,
+  zb: { law: R`$(x^n)'=nx^{n-1}$`, when: 'جذور وكسور.', key: 'حوّل لأسس قبل الاشتقاق.', trap: R`$(16/x)'=-16/x^2$ مو $16$.`, spot: R`$\sqrt x$ أو $\frac{c}{x^n}$.` },
+  pr: { q: R`For $f(x)=x^2-2$, find the tangent at $x=2$: give the slope then the y-intercept.`,
+    in: [ { k: 'slope', v: 4, st: 'الميل', h: R`$f'=2x$.`, w: '4' }, { k: 'intercept', v: -6, st: 'المعادلة', h: R`$f(2)=2$.`, w: R`$y=4x-6$.` } ], s: [[R`y-2=4(x-2)`, ''], [R`y=4x-6`, '']], ans: R`$y=4x-6$` } },
+
+{ src: 'm24c', from: 'الميد الثاني 2024 (الفصل الثالث)',
+  q: R`Find $f'(x)$ for $f(x)=3x^2-\dfrac4x+\pi$.`,
+  ar: 'ثلاث حدود: قوة، كسر، وثابت. π رقم ثابت.',
+  g: [R`$f=3x^2-4x^{-1}+\pi$`], r: R`$f'(x)$`, todo: 'نشتق حد حد.',
+  law: { f: R`$$(cx^n)'=cnx^{n-1}\qquad(\text{constant})'=0$$`, why: 'الدالة مجموع حدود، فنشتق كل حد لحاله.', know: R`$\pi\approx3.14$ ثابت.`, when: 'دالة مكونة من قوى وثوابت.' },
+  s: [
+    { o: R`$(3x^2)'$`, e: R`6x`, x: '', n: '' },
+    { o: R`$(-4x^{-1})'$`, e: R`-4(-1)x^{-2}=\frac{4}{x^2}`, x: 'سالب في سالب موجب.', n: '' },
+    { o: R`$(\pi)'$`, e: R`0`, x: 'ثابت.' }
+  ],
+  ans: R`f'(x)=6x+\dfrac{4}{x^2}`, chk: '',
+  zb: { law: 'مشتقة الثابت صفر', when: '', key: R`$x^{-1}$.`, trap: R`$(\pi)'=0$ مو 1.`, spot: '' },
+  pr: { q: R`$f(x)=(x^2-1)(x^4+x^2+1)$. Expand it ($=x^6-1$) and find $f'(1)$.`,
+    in: [ { k: R`$f'(1)$`, v: 6, st: 'نشتق', h: R`$f'=6x^5$.`, w: '6' } ], s: [[R`f=x^6-1\Rightarrow f'=6x^5`, '']], ans: '$6$' } },
+
+{ src: 'm24o', from: 'الميد الثاني 2024 (أكتوبر) · Bonus',
+  q: R`Find the $n$th derivative of $f(x)=\dfrac1x$.`,
+  ar: 'نشتق كم مرة ونشوف النمط: الإشارة تتبدل، والأعداد تصير مضروب (factorial).',
+  g: [R`$f=x^{-1}$`], r: R`$f^{(n)}(x)$`, todo: '4 مشتقات ونلاحظ.',
+  law: { f: R`$$\left(\tfrac1x\right)^{(n)}=\frac{(-1)^n\,n!}{x^{n+1}}$$`, why: 'النمط يتكرر.', know: '', when: 'nth derivative.' },
+  s: [
+    { o: 'أول مشتقتين', e: R`f'=-x^{-2},\quad f''=2x^{-3}`, x: '', n: '' },
+    { o: 'الثالثة والرابعة', e: R`f'''=-6x^{-4},\quad f^{(4)}=24x^{-5}`, x: R`$6=3!$ و $24=4!$.`, n: 'النمط.' },
+    { o: 'النمط', e: R`f^{(n)}=\frac{(-1)^nn!}{x^{n+1}}`, x: R`الإشارة $(-1)^n$، والعدد $n!$، والأس $n+1$.` }
+  ],
+  ans: R`f^{(n)}(x)=\dfrac{(-1)^n\,n!}{x^{n+1}}`, chk: R`$n=2$: $\frac{2}{x^3}$ ✓.`,
+  zb: { law: R`$(-1)^nn!/x^{n+1}$`, when: 'nth derivative of 1/x.', key: 'اكتب 4 مشتقات.', trap: R`الأس $n+1$ مو $n$.`, spot: '' },
+  pr: { q: R`For $f(x)=\frac1x$, compute $f'''(1)$.`, in: [ { k: R`$f'''(1)$`, v: -6, st: 'النمط', h: R`$\frac{(-1)^3 3!}{1^4}$.`, w: '−6' } ], s: [[R`-\tfrac{6}{x^4}\to-6`, '']], ans: '$-6$' } }
+],
+T: [
+  { src: 'bk', q: R`$f(x)=x^9-3x^5+4x^2-4x$. $f'(x)=$`, o: [R`$9x^8-15x^4+8x-4$`, R`$9x^8-15x^4+8x$`, R`$9x^8-3x^4+4x-4$`, R`$x^8-15x^4+8x-4$`], a: 0, s: [[R`9x^8-15x^4+8x-4`, '']] },
+  { src: 'bk', q: R`$f(s)=5\sqrt s-4s^2+3$. $f'(s)=$`, o: [R`$\frac{5}{2\sqrt s}-8s$`, R`$\frac5{\sqrt s}-8s$`, R`$\frac5{2\sqrt s}-8s+3$`, R`$\frac52\sqrt s-8s$`], a: 0, s: [[R`5\cdot\tfrac12s^{-1/2}-8s`, '']] },
+  { src: 'bk', q: R`$f(y)=\frac2{y^4}-y^3+2$. $f'(y)=$`, o: [R`$-\frac8{y^5}-3y^2$`, R`$\frac8{y^5}-3y^2$`, R`$-\frac8{y^3}-3y^2$`, R`$-\frac2{y^5}-3y^2$`], a: 0, s: [[R`(2y^{-4})'=-8y^{-5}`, '']] },
+  { src: 'bk', q: R`$f(x)=2x^4-\frac3{\sqrt x}$. $f''(x)=$`, o: [R`$24x^2-\frac94x^{-5/2}$`, R`$24x^2+\frac94x^{-5/2}$`, R`$8x^3+\frac32x^{-3/2}$`, R`$24x^2-\frac34x^{-5/2}$`], a: 0, s: [[R`f'=8x^3+\tfrac32x^{-3/2}`, ''], [R`f''=24x^2-\tfrac94x^{-5/2}`, '']] },
+  { src: 'bk', q: R`$f(x)=(x+1)(3x^2-4)$. $f'(x)=$`, o: [R`$9x^2+6x-4$`, R`$6x$`, R`$9x^2-4$`, R`$3x^2+6x-4$`], a: 0, s: [[R`f=3x^3+3x^2-4x-4`, '']] }
+],
+S: [
+  { n: 'قانون القوة', f: R`(x^n)'=nx^{n-1}`, sym: '', when: 'أي قوة.', ex: R`$(x^{-1})'=-x^{-2}$`, note: 'حوّل الجذور والكسور لأسس.' },
+  { n: 'المشتقات العليا', f: R`f''=(f')'`, sym: '', when: 'second derivative.', ex: '', note: '' },
+  { n: 'النونية لـ 1/x', f: R`\frac{(-1)^nn!}{x^{n+1}}`, sym: '', when: 'nth derivative.', ex: '', note: '' }
+]
+};
+
+ZMD['2-3'] = {
+P: [
+{ src: 'm25b', from: 'الميد الثاني 2025 · السؤال الثالث (B)',
+  q: R`Find $g'(x)$ for $g(x)=\dfrac{x^2+1}{2x+2}$.`,
+  ar: 'كسر فيه x فوق وتحت، فنستخدم قاعدة القسمة. أهم شي الترتيب.',
+  g: [R`البسط $x^2+1$، مشتقته $2x$`, R`المقام $2x+2$، مشتقته $2$`], r: R`$g'(x)$`, todo: 'نطبق قاعدة القسمة ونبسط البسط.',
+  t: [['quotient rule', 'قاعدة القسمة']],
+  law: { f: R`$$\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}$$`, why: 'كسر بين دالتين.', know: '', when: 'كسر ما يتبسط.' },
+  s: [
+    { o: 'نطبق القاعدة', e: R`g'=\frac{2x(2x+2)-(x^2+1)(2)}{(2x+2)^2}`, x: 'مشتقة البسط × المقام − البسط × مشتقة المقام.', w: 'لو عكست الترتيب تنقلب الإشارة.', n: 'نبسط البسط.' },
+    { o: 'نبسط', e: R`=\frac{4x^2+4x-2x^2-2}{(2x+2)^2}=\frac{2x^2+4x-2}{(2x+2)^2}`, x: '' }
+  ],
+  ans: R`g'(x)=\dfrac{2x^2+4x-2}{(2x+2)^2}`, chk: '',
+  zb: { law: R`$\frac{f'g-fg'}{g^2}$`, when: 'كسر.', key: 'الترتيب.', trap: R`$(f/g)'\ne f'/g'$.`, spot: 'fraction of two functions.' },
+  pr: { q: R`$f(x)=\dfrac{x^2+3}{x-4}$. Compute $f'(0)$.`,
+    in: [ { k: R`$f'(0)$`, v: -3 / 16, st: 'القسمة', h: R`$f'=\frac{x^2-8x-3}{(x-4)^2}$.`, w: R`$\frac{-3}{16}$.` } ], s: [[R`f'=\frac{2x(x-4)-(x^2+3)}{(x-4)^2}=\frac{x^2-8x-3}{(x-4)^2}`, ''], [R`f'(0)=-\tfrac3{16}`, '']], ans: R`$-\frac3{16}$` } },
+
+{ src: 'm24o', from: 'الميد الثاني 2024 (أكتوبر) · السؤال 3 (a)',
+  q: R`Find $f'(x)$ for $f(x)=(x^3-1)(x^4+x^2-7)$.`,
+  ar: 'ضرب دالتين، فنستخدم قاعدة الضرب.',
+  g: [R`$u=x^3-1,\ u'=3x^2$`, R`$v=x^4+x^2-7,\ v'=4x^3+2x$`], r: R`$f'(x)$`, todo: '',
+  law: { f: R`$$(uv)'=u'v+uv'$$`, why: 'ضرب دالتين.', know: '', when: 'ضرب.' },
+  s: [
+    { o: 'المشتقات', e: R`u'=3x^2,\quad v'=4x^3+2x`, x: '', n: '' },
+    { o: 'نطبق', e: R`f'=3x^2(x^4+x^2-7)+(x^3-1)(4x^3+2x)`, x: 'هذا يكفي في الاختبار.' }
+  ],
+  ans: R`f'(x)=3x^2(x^4+x^2-7)+(x^3-1)(4x^3+2x)`, chk: '',
+  zb: { law: R`$u'v+uv'$`, when: 'ضرب.', key: '', trap: R`$(uv)'\ne u'v'$.`, spot: '' },
+  pr: { q: R`$f(x)=(x^2+3)(x^3-3x+1)$. Find $f'(1)$.`,
+    in: [ { k: R`$f'(1)$`, v: -2, st: 'الضرب', h: R`$u'(1)=2,\ v(1)=-1,\ u(1)=4,\ v'(1)=0$.`, w: R`$2(-1)+4(0)=-2$.` } ], s: [[R`2(-1)+4\cdot0=-2`, '']], ans: '$-2$' } },
+
+{ src: 'bk', from: 'تمرين 20 من الكتاب',
+  q: R`Find the tangent line to $f(x)=\dfrac{x+3}{x^2+1}$ at $x=1$.`,
+  ar: 'مماس لدالة كسرية: النقطة من f، والميل من قاعدة القسمة.',
+  g: [R`$a=1$`], r: 'معادلة المماس', todo: '',
+  law: { f: R`$$\left(\frac fg\right)'=\frac{f'g-fg'}{g^2},\quad y-f(a)=f'(a)(x-a)$$`, why: '', know: '', when: 'tangent of a fraction.' },
+  s: [
+    { o: 'النقطة', e: R`f(1)=\tfrac42=2`, x: '', n: '' },
+    { o: 'المشتقة', e: R`f'=\frac{(x^2+1)-(x+3)(2x)}{(x^2+1)^2}=\frac{-x^2-6x+1}{(x^2+1)^2}`, x: '', n: '' },
+    { o: 'الميل', e: R`f'(1)=\frac{-6}{4}=-\tfrac32`, x: '', n: '' },
+    { o: 'المعادلة', e: R`y-2=-\tfrac32(x-1)\Rightarrow y=-\tfrac32x+\tfrac72`, x: '' }
+  ],
+  ans: R`y=-\tfrac32x+\tfrac72`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`Tangent to $f(x)=\dfrac{x+1}{x+2}$ at $x=0$: give the slope then the y-intercept.`,
+    in: [ { k: 'slope', v: 0.25, st: 'الميل', h: R`$f'=\frac{(x+2)-(x+1)}{(x+2)^2}=\frac1{(x+2)^2}$.`, w: R`$\frac14$.` }, { k: 'intercept', v: 0.5, st: 'النقطة', h: R`$f(0)=\frac12$.`, w: R`$\frac12$.` } ], s: [[R`y=\tfrac14x+\tfrac12`, '']], ans: R`$y=\frac x4+\frac12$` } }
+],
+T: [
+  { src: 'm26b', q: R`$f(x)=\dfrac{(x+1)(x^2-1)}{x^2+x}$. $f'(x)=$`, o: [R`$1+\frac1{x^2}$`, R`$1-\frac1{x^2}$`, R`$2x$`, R`$\frac{3x^2+2x-1}{2x+1}$`], a: 0, s: [[R`f=\frac{(x+1)(x-1)(x+1)}{x(x+1)}=x-\tfrac1x`, 'بسّطها أول.'], [R`f'=1+\tfrac1{x^2}`, '']] },
+  { src: 'm24c', q: R`$f(x)=x(1+\sec x)$. $f'(x)=$`, o: [R`$1+\sec x+x\sec x\tan x$`, R`$\sec x\tan x$`, R`$1+x\sec x\tan x$`, R`$1+\sec x\tan x$`], a: 0, s: [[R`1\cdot(1+\sec x)+x\sec x\tan x`, '']] },
+  { src: 'f24j', q: R`$h(x)=\dfrac{e^{2x}}{x+2}$. $h'(x)=$`, o: [R`$\frac{e^{2x}(2x+3)}{(x+2)^2}$`, R`$2e^{2x}$`, R`$\frac{e^{2x}(2x+5)}{(x+2)^2}$`, R`$\frac{e^{2x}(2x+3)}{x+2}$`], a: 0, s: [[R`\frac{2e^{2x}(x+2)-e^{2x}}{(x+2)^2}`, '']] },
+  { src: 'bk', q: R`$f(x)=\dfrac{x^2-2x}{x^2+5x}$. $f'(x)=$`, o: [R`$\frac{7}{(x+5)^2}$`, R`$\frac{-7}{(x+5)^2}$`, R`$\frac{2x-2}{2x+5}$`, R`$\frac7{(x^2+5x)^2}$`], a: 0, s: [[R`f=\frac{x-2}{x+5}`, ''], [R`\frac{(x+5)-(x-2)}{(x+5)^2}=\frac7{(x+5)^2}`, '']] },
+  { src: 'bk', q: R`Tangent to $f(x)=(x^2+2x)(x^4+x^2+1)$ at $x=0$:`, o: [R`$y=2x$`, R`$y=0$`, R`$y=x$`, R`$y=2x+1$`], a: 0, s: [[R`f(0)=0,\ f'(0)=2\cdot1`, '']] }
+],
+S: [
+  { n: 'قاعدة الضرب', f: R`(uv)'=u'v+uv'`, sym: '', when: 'ضرب دالتين.', ex: '', note: R`$(uv)'\ne u'v'$.` },
+  { n: 'قاعدة القسمة', f: R`\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}`, sym: '', when: 'كسر.', ex: '', note: 'الترتيب مهم، وبسّط قبل إذا تقدر.' }
+]
+};
+
+ZMD['2-4'] = {
+P: [
+{ src: 'm26b', from: 'الميد الثاني 2026 · تمرين 16(b) من الكتاب',
+  q: R`Find $f'(x)$ for $f(x)=\left(\sqrt{4x^2+8}-x^2\right)^2$.`,
+  ar: 'دالة داخل دالة: تربيع من برا، وجذر من جوا. نشتق من برا لجوا.',
+  g: [R`الخارج: $u^2$`, R`الداخل: $u=\sqrt{4x^2+8}-x^2$`], r: R`$f'(x)$`, todo: 'قاعدة السلسلة مرتين.',
+  t: [['chain rule', 'قاعدة السلسلة'], ['outer / inner', 'الدالة الخارجية والداخلية']],
+  law: { f: R`$$\frac{d}{dx}u^n=nu^{n-1}u',\qquad (\sqrt u)'=\frac{u'}{2\sqrt u}$$`, why: 'فيه قوس مرفوع لأس، وداخله جذر.', know: 'إذا شفت قوس أو جذر فوق شي غير x لحاله، هذي سلسلة.', when: 'دالة مركبة.' },
+  s: [
+    { o: 'نشتق الخارج', e: R`2\left(\sqrt{4x^2+8}-x^2\right)\cdot u'`, x: 'الأس ينزل، والقوس يبقى زي ما هو.', w: 'الغلط الشائع: نسيان u′.', n: 'نحسب u′.' },
+    { o: 'مشتقة الجذر', e: R`(\sqrt{4x^2+8})'=\frac{8x}{2\sqrt{4x^2+8}}=\frac{4x}{\sqrt{4x^2+8}}`, x: 'مشتقة اللي تحت الجذر فوق، و 2√ تحت.', n: '' },
+    { o: 'نجمع', e: R`f'=2\left(\sqrt{4x^2+8}-x^2\right)\left(\frac{4x}{\sqrt{4x^2+8}}-2x\right)`, x: '' }
+  ],
+  ans: R`f'(x)=2\left(\sqrt{4x^2+8}-x^2\right)\left(\dfrac{4x}{\sqrt{4x^2+8}}-2x\right)`, chk: '',
+  zb: { law: R`$(u^n)'=nu^{n-1}u'$`, when: 'قوس أو جذر فوق دالة.', key: 'اشتق من برا لجوا واضرب.', trap: R`نسيان $u'$.`, spot: 'power of a bracket.' },
+  pr: { q: R`$f(x)=(2x+1)^4$. Compute $f'(0)$.`,
+    in: [ { k: R`$f'(0)$`, v: 8, st: 'السلسلة', h: R`$f'=4(2x+1)^3\cdot2$.`, w: '$8$.' } ], s: [[R`f'=8(2x+1)^3,\ f'(0)=8`, '']], ans: '$8$' } },
+
+{ src: 'm25b', from: 'الميد الثاني 2025',
+  q: R`Find the tangent line to $f(x)=\left(\sqrt{2x+1}\right)^7$ at $x=0$.`,
+  ar: 'مماس: نحتاج النقطة والميل. والأسهل نكتب الجذر كأس.',
+  g: [R`$a=0$`], r: 'معادلة المماس', todo: '',
+  law: { f: R`$$f=(2x+1)^{7/2},\quad y-f(a)=f'(a)(x-a)$$`, why: 'الجذر أس 1/2، فالأس الكلي 7/2.', know: '', when: '' },
+  s: [
+    { o: 'النقطة', e: R`f(0)=1^7=1`, x: '', n: '' },
+    { o: 'المشتقة', e: R`f'=\tfrac72(2x+1)^{5/2}\cdot2=7(2x+1)^{5/2}`, x: 'لا تنسى ×2 مشتقة الداخل.', n: '' },
+    { o: 'الميل', e: R`f'(0)=7`, x: '', n: '' },
+    { o: 'المعادلة', e: R`y-1=7x\Rightarrow y=7x+1`, x: '' }
+  ],
+  ans: R`y=7x+1`, chk: '',
+  zb: { law: '', when: '', key: 'حوّل الجذر لأس.', trap: '', spot: '' },
+  pr: { q: R`Tangent to $f(x)=\sqrt{x^2+16}$ at $x=3$: slope, then y-intercept.`,
+    in: [ { k: 'slope', v: 0.6, st: 'الميل', h: R`$f'=\frac{x}{\sqrt{x^2+16}}$.`, w: R`$\frac35$.` }, { k: 'intercept', v: 3.2, st: 'النقطة', h: R`$f(3)=5$، و $5-\frac35\cdot3$.`, w: R`$\frac{16}5$.` } ], s: [[R`y=\tfrac35x+\tfrac{16}5`, '']], ans: R`$y=\frac35x+\frac{16}5$` } }
+],
+T: [
+  { src: 'm24j', q: R`$h(x)=\left(\sqrt{x^2+9}+5x^2\right)^{2/3}$. $h'(x)=$`, o: [R`$\frac23(\sqrt{x^2+9}+5x^2)^{-1/3}\left(\frac{x}{\sqrt{x^2+9}}+10x\right)$`, R`$\frac23(\sqrt{x^2+9}+5x^2)^{-1/3}$`, R`$\frac23\left(\frac{x}{\sqrt{x^2+9}}+10x\right)^{-1/3}$`, R`$\frac23(\sqrt{x^2+9}+5x^2)^{-1/3}(2x+10x)$`], a: 0, s: [['', 'سلسلة مرتين.']] },
+  { src: 'm24c', q: R`$f(x)=\sqrt{2-3x^2}$. $f'(x)=$`, o: [R`$\frac{-3x}{\sqrt{2-3x^2}}$`, R`$\frac1{2\sqrt{2-3x^2}}$`, R`$-6x\sqrt{2-3x^2}$`, R`$\frac{3x}{\sqrt{2-3x^2}}$`], a: 0, s: [[R`\frac{-6x}{2\sqrt{2-3x^2}}`, '']] },
+  { src: 'm24o', q: R`$f(x)=\cos\left(\sqrt{x^3+2x^2}\right)$. $f'(x)=$`, o: [R`$-\sin(\sqrt{x^3+2x^2})\cdot\frac{3x^2+4x}{2\sqrt{x^3+2x^2}}$`, R`$-\sin(\sqrt{x^3+2x^2})$`, R`$\sin(\sqrt{x^3+2x^2})(3x^2+4x)$`, R`$-\sin\left(\frac{3x^2+4x}{2\sqrt{x^3+2x^2}}\right)$`], a: 0, s: [['', 'cos ثم الجذر ثم كثيرة الحدود.']] },
+  { src: 'm26b', q: R`$f(x)=\left(\sqrt{4x^2+8}-x^2\right)^2$. $f'(x)=$`, o: [R`$2(\sqrt{4x^2+8}-x^2)\left(\frac{4x}{\sqrt{4x^2+8}}-2x\right)$`, R`$2(\sqrt{4x^2+8}-x^2)$`, R`$2(\sqrt{4x^2+8}-x^2)(8x-2x)$`, R`$\left(\frac{4x}{\sqrt{4x^2+8}}-2x\right)^2$`], a: 0, s: [['', 'الخارج تربيع والداخل فرق.']] },
+  { src: 'bk', q: R`Tangent to $f(x)=\dfrac6{x^2+4}$ at $x=-2$:`, o: [R`$y=\frac38x+\frac32$`, R`$y=-\frac38x$`, R`$y=\frac38x+\frac34$`, R`$y=\frac34x+\frac32$`], a: 0, s: [[R`f(-2)=\tfrac34,\ f'=\tfrac{-12x}{(x^2+4)^2}=\tfrac{24}{64}`, '']] }
+],
+S: [
+  { n: 'قاعدة السلسلة', f: R`(f(g(x)))'=f'(g(x))\,g'(x)`, sym: '', when: 'دالة داخل دالة.', ex: R`((2x+1)^7)'=14(2x+1)^6`, note: 'من برا لجوا.' },
+  { n: 'مشتقة الجذر', f: R`(\sqrt u)'=\frac{u'}{2\sqrt u}`, sym: '', when: '', ex: '', note: R`لا تنسى $u'$ فوق.` }
+]
+};
+
+ZMD['2-5'] = {
+P: [
+{ src: 'm24c', from: 'الميد الثاني 2024 (الفصل الثالث)',
+  q: R`Find the tangent line to $f(x)=3\cos x$ at $\left(\frac\pi2,0\right)$.`,
+  ar: 'النقطة معطاة، نحتاج الميل بس.',
+  g: [R`النقطة $(\pi/2,0)$`], r: 'معادلة المماس', todo: '',
+  t: [['tangent line', 'خط المماس']],
+  law: { f: R`$$(\cos x)'=-\sin x$$`, why: 'الدالة cos.', know: 'اللي تبدأ بـ co مشتقتها فيها سالب.', when: '' },
+  s: [
+    { o: 'المشتقة', e: R`f'=-3\sin x`, x: '', n: '' },
+    { o: 'الميل', e: R`f'(\pi/2)=-3\sin\frac\pi2=-3`, x: '', n: '' },
+    { o: 'المعادلة', e: R`y=-3\left(x-\frac\pi2\right)=-3x+\frac{3\pi}2`, x: '' }
+  ],
+  ans: R`y=-3x+\dfrac{3\pi}2`, chk: '',
+  zb: { law: R`$(\cos x)'=-\sin x$`, when: '', key: '', trap: 'نسيان السالب.', spot: '' },
+  pr: { q: R`Tangent to $f(x)=\sin 4x$ at $x=\pi/8$: slope, then y-intercept.`,
+    in: [ { k: 'slope', v: 0, st: 'الميل', h: R`$4\cos\frac\pi2=0$.`, w: '$0$.' }, { k: 'intercept', v: 1, st: 'النقطة', h: R`$\sin\frac\pi2=1$.`, w: '$1$.' } ], s: [[R`y=1`, '']], ans: '$y=1$' } },
+
+{ src: 'm23b', from: 'الميد الثاني 2023',
+  q: R`Find $h'(x)$ for $h(x)=\sec^3x+\tan(x^3-2x)$.`,
+  ar: 'حدين، كل واحد فيه سلسلة.',
+  g: [], r: R`$h'(x)$`, todo: '',
+  law: { f: R`$$(\sec x)'=\sec x\tan x,\quad(\tan u)'=\sec^2u\cdot u'$$`, why: '', know: R`$\sec^3x=(\sec x)^3$.`, when: '' },
+  s: [
+    { o: 'الحد الأول', e: R`(\sec^3x)'=3\sec^2x\cdot\sec x\tan x=3\sec^3x\tan x`, x: 'قوة ثم مشتقة sec.', n: '' },
+    { o: 'الحد الثاني', e: R`(\tan(x^3-2x))'=\sec^2(x^3-2x)(3x^2-2)`, x: '', n: '' },
+    { o: 'نجمع', e: R`h'=3\sec^3x\tan x+(3x^2-2)\sec^2(x^3-2x)`, x: '' }
+  ],
+  ans: R`h'(x)=3\sec^3x\tan x+(3x^2-2)\sec^2(x^3-2x)`, chk: '',
+  zb: { law: '', when: '', key: '', trap: R`$(\sec^3x)'\ne3\sec^2x$.`, spot: '' },
+  pr: { q: R`$f(x)=4\sin3x-x$. Compute $f'(0)$.`,
+    in: [ { k: R`$f'(0)$`, v: 11, st: 'السلسلة', h: R`$f'=12\cos3x-1$.`, w: '$11$.' } ], s: [[R`12-1=11`, '']], ans: '$11$' } }
+],
+T: [
+  { src: 'm26b', q: R`$f(x)=\tan\left(\sqrt{x^2+1}\right)$. $f'(x)=$`, o: [R`$\sec^2(\sqrt{x^2+1})\cdot\frac{x}{\sqrt{x^2+1}}$`, R`$\sec^2(\sqrt{x^2+1})$`, R`$\sec^2\left(\frac{x}{\sqrt{x^2+1}}\right)$`, R`$\tan\left(\frac{x}{\sqrt{x^2+1}}\right)$`], a: 0, s: [['', 'سلسلة.']] },
+  { src: 'm23b', q: R`The tangent to $f(x)=x\cos2x+1$ at $x=\pi/4$ has slope:`, o: [R`$-\frac\pi2$`, R`$\frac\pi2$`, '$1$', '$0$'], a: 0, s: [[R`f'=\cos2x-2x\sin2x\Rightarrow0-\tfrac\pi2`, '']] },
+  { src: 'f23', q: R`$f(x)=\sec^3x\sin(x^2+x)$. $f'(x)=$`, o: [R`$3\sec^3x\tan x\sin(x^2+x)+\sec^3x\cos(x^2+x)(2x+1)$`, R`$3\sec^2x\cos(x^2+x)(2x+1)$`, R`$\sec^3x\cos(x^2+x)$`, R`$3\sec^3x\tan x\cos(x^2+x)$`], a: 0, s: [['', 'ضرب وسلسلة.']] },
+  { src: 'f24f', q: R`$g(x)=x\tan(x^2)+e^{x^2}$. $g'(x)=$`, o: [R`$\tan(x^2)+2x^2\sec^2(x^2)+2xe^{x^2}$`, R`$\tan(x^2)+x\sec^2(x^2)+e^{x^2}$`, R`$2x\sec^2(x^2)+2xe^{x^2}$`, R`$\tan(x^2)+2x\sec^2(x^2)+e^{x^2}$`], a: 0, s: [['', 'ضرب على x tan(x²).']] },
+  { src: 'bk', q: R`$f(x)=4x^2-3\tan2x$. $f'(x)=$`, o: [R`$8x-6\sec^22x$`, R`$8x-3\sec^22x$`, R`$8x-6\sec2x\tan2x$`, R`$8x+6\sec^22x$`], a: 0, s: [[R`(\tan2x)'=2\sec^22x`, '']] }
+],
+S: [
+  { n: 'المشتقات الست', f: R`\sin\to\cos,\ \cos\to-\sin,\ \tan\to\sec^2,\ \cot\to-\csc^2,\ \sec\to\sec\tan,\ \csc\to-\csc\cot`, sym: '', when: '', ex: '', note: 'اللي تبدأ بـ co فيها سالب.' },
+  { n: 'مع السلسلة', f: R`(\sin u)'=\cos u\cdot u'`, sym: '', when: '', ex: R`(\tan2x)'=2\sec^22x`, note: '' },
+  { n: 'نهايات أساسية', f: R`\lim_{x\to0}\frac{\sin x}x=1,\ \lim_{x\to0}\frac{\cos x-1}x=0`, sym: '', when: '', ex: '', note: '' }
+]
+};
+
+ZMD['2-6'] = {
+P: [
+{ src: 'm25b', from: 'الميد الثاني 2025',
+  q: R`Find $f'(x)$ for $f(x)=e^{5x^2+x}\ln(3x)$.`,
+  ar: 'ضرب أسية في لوغاريتم.',
+  g: [R`$u=e^{5x^2+x}$`, R`$v=\ln3x$`], r: R`$f'(x)$`, todo: 'ضرب، وداخل كل حد سلسلة.',
+  t: [['exponential', 'أسية'], ['natural log', 'اللوغاريتم الطبيعي']],
+  law: { f: R`$$(e^u)'=e^uu',\quad(\ln u)'=\frac{u'}u$$`, why: '', know: R`$(\ln3x)'=\frac3{3x}=\frac1x$.`, when: '' },
+  s: [
+    { o: 'المشتقات', e: R`u'=e^{5x^2+x}(10x+1),\quad v'=\frac1x`, x: '', n: '' },
+    { o: 'قاعدة الضرب', e: R`f'=e^{5x^2+x}(10x+1)\ln3x+\frac{e^{5x^2+x}}x`, x: '' }
+  ],
+  ans: R`f'(x)=e^{5x^2+x}(10x+1)\ln(3x)+\dfrac{e^{5x^2+x}}x`, chk: '',
+  zb: { law: '', when: '', key: '', trap: R`$(\ln3x)'\ne\frac1{3x}$.`, spot: '' },
+  pr: { q: R`Tangent to $f(x)=3e^{x^2}$ at $x=1$: slope then y-intercept (you can write 6e).`,
+    in: [ { k: 'slope', v: 6 * Math.E, st: 'الميل', h: R`$f'=6xe^{x^2}$.`, w: '$6e$.', tol: 0.001 }, { k: 'intercept', v: -3 * Math.E, st: 'النقطة', h: R`$f(1)=3e$.`, w: '$-3e$.', tol: 0.001 } ], s: [[R`y=6ex-3e`, '']], ans: '$y=6ex-3e$' } },
+
+{ src: 'm24o', from: 'الميد الثاني 2024 (أكتوبر)',
+  q: R`Find $f'(x)$ for $f(x)=\left(\tfrac12\right)^{\frac{x+2}{x^2-3}}$.`,
+  ar: 'الأساس ثابت والأس متغير، فهذي أسية عامة.',
+  g: [R`$a=\tfrac12$`, R`$u=\frac{x+2}{x^2-3}$`], r: R`$f'(x)$`, todo: '',
+  law: { f: R`$$(a^u)'=a^u\ln a\cdot u'$$`, why: 'الأس متغير.', know: R`لا تخلطها مع $(x^n)'=nx^{n-1}$.`, when: '' },
+  s: [
+    { o: 'مشتقة الأس', e: R`u'=\frac{(x^2-3)-(x+2)(2x)}{(x^2-3)^2}`, x: 'قاعدة القسمة.', n: '' },
+    { o: 'نطبق', e: R`f'=\left(\tfrac12\right)^{\frac{x+2}{x^2-3}}\ln\tfrac12\cdot\frac{(x^2-3)-2x(x+2)}{(x^2-3)^2}`, x: '' }
+  ],
+  ans: R`f'(x)=\left(\tfrac12\right)^{u}\ln\tfrac12\cdot\dfrac{(x^2-3)-2x(x+2)}{(x^2-3)^2}`, chk: '',
+  zb: { law: R`$a^u\ln a\,u'$`, when: 'أساس ثابت وأس متغير.', key: '', trap: '', spot: '' },
+  pr: { q: R`$f(x)=xe^{-2x}$ has a horizontal tangent at $x=$?`,
+    in: [ { k: '$x$', v: 0.5, st: 'f′=0', h: R`$f'=e^{-2x}(1-2x)$.`, w: R`$\frac12$.` } ], s: [[R`1-2x=0`, '']], ans: R`$x=\frac12$` } }
+],
+T: [
+  { src: 'm26b', q: R`$g(x)=\left(\tfrac13\right)^{x^2}$. $g'(x)=$`, o: [R`$(\frac13)^{x^2}\ln\frac13\cdot2x$`, R`$x^2(\frac13)^{x^2-1}$`, R`$(\frac13)^{x^2}\cdot2x$`, R`$(\frac13)^{x^2}\ln\frac13$`], a: 0, s: [[R`a^u\ln a\,u'`, '']] },
+  { src: 'm26b', q: R`$f(x)=\ln(\cos x)$. $f'(x)=$`, o: [R`$-\tan x$`, R`$\tan x$`, R`$\frac1{\cos x}$`, R`$-\frac1{\sin x}$`], a: 0, s: [[R`\frac{-\sin x}{\cos x}`, '']] },
+  { src: 'f24j', q: R`$f(x)=\ln(x^4+1)$. $f'(x)=$`, o: [R`$\frac{4x^3}{x^4+1}$`, R`$\frac1{x^4+1}$`, R`$4x^3\ln(x^4+1)$`, R`$\frac{4x^3}{(x^4+1)^2}$`], a: 0, s: [[R`u'/u`, '']] },
+  { src: 'f25', q: R`$f(x)=\tan^{-1}(x^5)\cdot2^{3x-1}$. $f'(x)=$`, o: [R`$\frac{5x^42^{3x-1}}{1+x^{10}}+3\ln2\tan^{-1}(x^5)2^{3x-1}$`, R`$\frac{5x^4}{1+x^{10}}\cdot3\ln2\cdot2^{3x-1}$`, R`$\frac{2^{3x-1}}{1+x^{10}}$`, R`$\frac{5x^42^{3x-1}}{1+x^{10}}$`], a: 0, s: [['', 'قاعدة الضرب.']] },
+  { src: 'bk', q: R`$f(x)=\ln\sqrt{8x}$. $f'(x)=$`, o: [R`$\frac1{2x}$`, R`$\frac1{\sqrt{8x}}$`, R`$\frac4{\sqrt{8x}}$`, R`$\frac1x$`], a: 0, s: [[R`=\tfrac12\ln8x`, '']] }
+],
+S: [
+  { n: 'الأسية', f: R`(e^u)'=e^uu',\ (a^u)'=a^u\ln a\,u'`, sym: '', when: '', ex: R`(2^x)'=2^x\ln2`, note: '' },
+  { n: 'اللوغاريتم', f: R`(\ln u)'=\frac{u'}u,\ (\log_au)'=\frac{u'}{u\ln a}`, sym: '', when: '', ex: R`(\ln\cos x)'=-\tan x`, note: '' }
+]
+};
+
+ZMD['2-7'] = {
+P: [
+{ src: 'f24f', from: 'فاينل 2024',
+  q: R`Find the tangent line to $x^2y^3+3y=4x$ at $(1,1)$.`,
+  ar: 'y ما تنعزل، فنشتق ضمنياً: كل حد فيه y ياخذ y′.',
+  g: [R`النقطة $(1,1)$`], r: 'معادلة المماس', todo: '',
+  t: [['implicit differentiation', 'الاشتقاق الضمني']],
+  law: { f: R`$$\frac{d}{dx}y^n=ny^{n-1}y'$$`, why: 'y دالة في x.', know: R`$(x^2y^3)'$ قاعدة ضرب.`, when: 'معادلة فيها x و y مخلوطة.' },
+  s: [
+    { o: 'نشتق الطرفين', e: R`2xy^3+3x^2y^2y'+3y'=4`, x: 'قاعدة الضرب على $x^2y^3$.', w: 'لا تنسى y′.', n: '' },
+    { o: 'نعزل y′', e: R`y'=\frac{4-2xy^3}{3x^2y^2+3}`, x: '', n: '' },
+    { o: 'نعوض (1,1)', e: R`y'=\frac{2}{6}=\frac13`, x: '', n: '' },
+    { o: 'المماس', e: R`y-1=\tfrac13(x-1)\Rightarrow y=\tfrac13x+\tfrac23`, x: '' }
+  ],
+  ans: R`y=\tfrac13x+\tfrac23`, chk: '',
+  zb: { law: R`$(y^n)'=ny^{n-1}y'$`, when: '', key: 'اجمع حدود y′ في طرف.', trap: '', spot: 'find dy/dx.' },
+  pr: { q: R`$x^2+4y^2=8$. Slope at $(2,1)$?`,
+    in: [ { k: 'slope', v: -0.5, st: 'الضمني', h: R`$2x+8yy'=0$.`, w: R`$-\frac12$.` } ], s: [[R`y'=-\tfrac{x}{4y}=-\tfrac12`, '']], ans: R`$-\frac12$` } },
+
+{ src: 'f24j', from: 'فاينل 2024 (يونيو)',
+  q: R`Find $y'$ for $x^2+y^2=\sin(xy)$.`,
+  ar: 'ضمني، والطرف الأيمن فيه سلسلة وضرب.',
+  g: [], r: R`$y'$`, todo: '',
+  law: { f: R`$$(\sin(xy))'=\cos(xy)(y+xy')$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'نشتق', e: R`2x+2yy'=\cos(xy)(y+xy')`, x: '', n: '' },
+    { o: 'نجمع y′', e: R`y'(2y-x\cos(xy))=y\cos(xy)-2x`, x: '', n: '' },
+    { o: 'نعزل', e: R`y'=\frac{y\cos(xy)-2x}{2y-x\cos(xy)}`, x: '' }
+  ],
+  ans: R`y'=\dfrac{y\cos(xy)-2x}{2y-x\cos(xy)}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`$f(x)=\sin^{-1}(x^2)$. Compute $f'(0.5)$.`,
+    in: [ { k: R`$f'(0.5)$`, v: 1 / Math.sqrt(1 - 0.0625), st: 'المعكوس', h: R`$f'=\frac{2x}{\sqrt{1-x^4}}$.`, w: R`$\frac1{\sqrt{0.9375}}\approx1.033$.`, tol: 0.001 } ], s: [[R`\frac{1}{\sqrt{1-1/16}}`, '']], ans: R`$\approx1.033$` } }
+],
+T: [
+  { src: 'm26b', q: R`$y'$ for $x^3+y^2-3y=2$ is:`, o: [R`$\frac{-3x^2}{2y-3}$`, R`$\frac{3x^2}{2y-3}$`, R`$\frac{-3x^2}{2y}$`, R`$\frac{2-3x^2}{2y-3}$`], a: 0, s: [[R`3x^2+2yy'-3y'=0`, '']] },
+  { src: 'f23', q: R`Tangent to $e^{2xy}+xy^3-4x=0$ at $\left(\frac14,0\right)$:`, o: [R`$y=8x-2$`, R`$y=8x-1$`, R`$y=4x-1$`, R`$y=8x$`], a: 0, s: [[R`y'=8`, 'الحل المنشور كتب 8x−1، والصحيح 8x−2.']] },
+  { src: 'f24f', q: R`$f(x)=\sin^{-1}(x^2)$. $f'(x)=$`, o: [R`$\frac{2x}{\sqrt{1-x^4}}$`, R`$\frac1{\sqrt{1-x^4}}$`, R`$\frac{2x}{\sqrt{1-x^2}}$`, R`$\frac{2x}{1+x^4}$`], a: 0, s: [[R`u=x^2`, '']] },
+  { src: 'f24f', q: R`$h(x)=\tan^{-1}(\sec x)$. $h'(x)=$`, o: [R`$\frac{\sec x\tan x}{1+\sec^2x}$`, R`$\frac1{1+\sec^2x}$`, R`$\frac{\sec^2x}{1+\sec^2x}$`, R`$\frac{\sec x}{1+x^2}$`], a: 0, s: [[R`\frac{u'}{1+u^2}`, '']] },
+  { src: 'f24j', q: R`$g(x)=x^2\tan^{-1}(3x)$. $g'(x)=$`, o: [R`$2x\tan^{-1}(3x)+\frac{3x^2}{1+9x^2}$`, R`$\frac{2x}{1+9x^2}$`, R`$2x\tan^{-1}(3x)+\frac{x^2}{1+9x^2}$`, R`$\frac{3x^2}{1+9x^2}$`], a: 0, s: [['', 'قاعدة الضرب.']] }
+],
+S: [
+  { n: 'الاشتقاق الضمني', f: R`(y^n)'=ny^{n-1}y',\ (xy)'=y+xy'`, sym: '', when: 'y ما تنعزل.', ex: '', note: 'اشتق، اجمع y′، اعزل، ثم عوّض النقطة.' },
+  { n: 'المعكوسات', f: R`(\sin^{-1}u)'=\frac{u'}{\sqrt{1-u^2}},\ (\tan^{-1}u)'=\frac{u'}{1+u^2}`, sym: '', when: '', ex: '', note: R`$(\cos^{-1}u)'$ نفس sin بإشارة سالبة.` }
+]
+};
+
+ZMD['2-8'] = {
+P: [
+{ src: 'f24j', from: 'فاينل 2024 (يونيو)',
+  q: R`Find the value $c$ guaranteed by the Mean Value Theorem for $f(x)=x^3-4x$ on $[-2,1]$.`,
+  ar: 'MVT: فيه نقطة داخل الفترة ميل المماس فيها يساوي ميل الخط بين الطرفين.',
+  g: [R`$[a,b]=[-2,1]$`], r: '$c$', todo: 'نحسب ميل الطرفين ونساويه بـ f′(c).',
+  t: [['Mean Value Theorem', 'نظرية القيمة المتوسطة']],
+  law: { f: R`$$f'(c)=\frac{f(b)-f(a)}{b-a}$$`, why: 'السؤال يطلب c من MVT.', know: 'كثيرة الحدود متصلة وقابلة للاشتقاق دائماً.', when: '' },
+  s: [
+    { o: 'الطرفين', e: R`f(1)=-3,\quad f(-2)=0`, x: '', n: '' },
+    { o: 'الميل', e: R`\frac{-3-0}{1-(-2)}=-1`, x: '', n: '' },
+    { o: 'نحل', e: R`3c^2-4=-1\Rightarrow c=\pm1`, x: '', n: '' },
+    { o: 'نختار', e: R`c=-1`, x: R`$c=1$ طرف الفترة، ولازم c داخل $(-2,1)$.` }
+  ],
+  ans: R`c=-1`, chk: '',
+  zb: { law: R`$f'(c)=\frac{f(b)-f(a)}{b-a}$`, when: '', key: 'c لازم داخل الفترة المفتوحة.', trap: 'قبول قيمة على الطرف.', spot: 'MVT / find c.' },
+  pr: { q: R`MVT for $f(x)=x^3+4x+1$ on $[0,1]$: find $c$.`,
+    in: [ { k: '$c$', v: 1 / Math.sqrt(3), st: 'MVT', h: R`الميل 5، و $3c^2+4=5$.`, w: R`$\frac1{\sqrt3}\approx0.577$.`, tol: 0.001 } ], s: [[R`c^2=\tfrac13`, '']], ans: R`$\frac1{\sqrt3}$` } },
+
+{ src: 'f23', from: 'فاينل 2023',
+  q: R`Find $c$ from Rolle's theorem for $f(x)=x^4-2x^2+2$ on $[0,\sqrt2]$.`,
+  ar: 'رول: الطرفين متساويين، فيه c مشتقتها صفر.',
+  g: [R`$[0,\sqrt2]$`], r: '$c$', todo: '',
+  law: { f: R`$$f(a)=f(b)\Rightarrow f'(c)=0$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'نتأكد', e: R`f(0)=2=f(\sqrt2)`, x: '', n: '' },
+    { o: 'نحل', e: R`4c^3-4c=0\Rightarrow c=0,\pm1`, x: '', n: '' },
+    { o: 'نختار', e: R`c=1`, x: R`0 طرف، و −1 برا.` }
+  ],
+  ans: 'c=1', chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`MVT for $f(x)=\sin x$ on $[0,\pi/2]$: $c=\cos^{-1}(?)$. Enter the value inside.`,
+    in: [ { k: R`$\cos c$`, v: 2 / Math.PI, st: 'الميل', h: R`الميل $\frac{1}{\pi/2}$.`, w: R`$\frac2\pi$.`, tol: 0.001 } ], s: [[R`\cos c=\tfrac2\pi`, '']], ans: R`$\frac2\pi$` } }
+],
+T: [
+  { src: 'f25', q: R`The value of $c$ from the MVT for $f(x)=\sin x$ on $[0,\pi/2]$:`, o: [R`$\cos^{-1}(2/\pi)$`, R`$\pi/4$`, R`$2/\pi$`, R`$\sin^{-1}(2/\pi)$`], a: 0, s: [[R`\cos c=\tfrac2\pi`, '']] },
+  { src: 'f24f', q: R`The value of $c$ from the MVT for $f(x)=x^3+4x+1$ on $[0,1]$:`, o: [R`$\frac1{\sqrt3}$`, R`$\frac13$`, R`$\sqrt3$`, R`$\frac12$`], a: 0, s: [[R`3c^2+4=5`, '']] },
+  { src: 'f24j', q: R`The value of $c$ from the MVT for $f(x)=x^3-4x$ on $[-2,1]$:`, o: ['$-1$', '$1$', R`$\pm1$`, '$0$'], a: 0, s: [['', '1 طرف.']] },
+  { src: 'f23', q: R`$c$ from Rolle for $x^4-2x^2+2$ on $[0,\sqrt2]$:`, o: ['$1$', '$0$', '$-1$', R`$\frac{\sqrt2}2$`], a: 0, s: [['', '']] },
+  { src: 'nt', q: R`$f(x)=|x|$ on $[-1,1]$ satisfies Rolle's theorem.`, o: ['True', 'False'], a: 1, s: [['', 'ما تقبل الاشتقاق عند 0.']] }
+],
+S: [
+  { n: 'MVT', f: R`f'(c)=\frac{f(b)-f(a)}{b-a}`, sym: '', when: 'متصلة على [a,b] وقابلة للاشتقاق على (a,b).', ex: '', note: 'c داخل الفترة.' },
+  { n: 'Rolle', f: R`f(a)=f(b)\Rightarrow f'(c)=0`, sym: '', when: '', ex: '', note: 'حالة خاصة من MVT.' }
+]
+};
+
+ZMD['3-1'] = {
+P: [
+{ src: 'f23', from: 'فاينل 2023',
+  q: R`Evaluate $\displaystyle\lim_{x\to0}\frac{\sin x-x}{x^3}$.`,
+  ar: 'التعويض يعطي 0/0، فنستخدم لوبيتال ونكرر لين يطلع رقم.',
+  g: [], r: 'قيمة النهاية', todo: 'لوبيتال ثلاث مرات.',
+  t: [['indeterminate form', 'صيغة غير محددة'], ["l'Hôpital's rule", 'قاعدة لوبيتال']],
+  law: { f: R`$$\lim\frac fg=\lim\frac{f'}{g'}\quad(0/0\ \text{or}\ \infty/\infty)$$`, why: 'التعويض أعطى 0/0.', know: 'نشتق البسط لحاله والمقام لحاله.', when: '0/0 أو ∞/∞.' },
+  s: [
+    { o: 'أول مرة', e: R`\lim\frac{\cos x-1}{3x^2}\quad(0/0)`, x: '', w: 'مو قاعدة القسمة.', n: 'لسا 0/0، نعيد.' },
+    { o: 'ثاني مرة', e: R`\lim\frac{-\sin x}{6x}\quad(0/0)`, x: '', n: '' },
+    { o: 'ثالث مرة', e: R`\lim\frac{-\cos x}{6}=-\frac16`, x: '' }
+  ],
+  ans: R`-\tfrac16`, chk: '',
+  zb: { law: R`$\lim f/g=\lim f'/g'$`, when: '0/0 أو ∞/∞.', key: 'تأكد من الشكل قبل كل مرة.', trap: 'استخدام قاعدة القسمة.', spot: '' },
+  pr: { q: R`$\displaystyle\lim_{x\to0}\frac{x-2\sin x}{3x}$`,
+    in: [ { k: 'limit', v: -1 / 3, st: 'لوبيتال', h: R`$\frac{1-2\cos x}{3}$.`, w: R`$-\frac13$.`, tol: 0.001 } ], s: [[R`\frac{1-2}{3}`, '']], ans: R`$-\frac13$` } },
+
+{ src: 'f24f', from: 'فاينل 2024',
+  q: R`Evaluate $\displaystyle\lim_{x\to0}\frac{x-\sin x}{x-1+e^{-x}}$.`,
+  ar: '0/0، لوبيتال مرتين.',
+  g: [], r: 'قيمة النهاية', todo: '',
+  law: { f: R`$$\lim\frac fg=\lim\frac{f'}{g'}$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'أول مرة', e: R`\lim\frac{1-\cos x}{1-e^{-x}}\quad(0/0)`, x: '', n: '' },
+    { o: 'ثاني مرة', e: R`\lim\frac{\sin x}{e^{-x}}=\frac01=0`, x: '' }
+  ],
+  ans: '0', chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`$\displaystyle\lim_{x\to0}\frac{\ln(x^2+1)}{x^2}$`,
+    in: [ { k: 'limit', v: 1, st: 'لوبيتال', h: R`$\frac{2x/(x^2+1)}{2x}$.`, w: '$1$.' } ], s: [[R`\frac1{x^2+1}\to1`, '']], ans: '$1$' } }
+],
+T: [
+  { src: 'f25', q: R`$\lim_{x\to0}\frac{x-\tan x}{x^2}=$`, o: ['$0$', '$1$', '$-1$', 'does not exist'], a: 0, s: [['', 'لوبيتال مرتين.']] },
+  { src: 'f25', q: R`$\lim_{x\to\infty}xe^{-x}=$`, o: ['$0$', '$1$', R`$\infty$`, R`$-\infty$`], a: 0, s: [[R`\frac x{e^x}\to\frac1{e^x}`, '']] },
+  { src: 'f24j', q: R`$\lim_{x\to\pi/2}\frac{1-\sin x}{\cos x}=$`, o: ['$0$', '$1$', '$-1$', R`$\infty$`], a: 0, s: [[R`\frac{-\cos x}{-\sin x}\to0`, '']] },
+  { src: 'f23', q: R`$\lim_{x\to\infty}\frac{e^{x^2+1}}{x^2+3}=$`, o: [R`$\infty$`, '$0$', '$e$', '$1$'], a: 0, s: [['', '']] },
+  { src: 'f23', q: R`$\lim_{x\to\infty}\frac{x^2+2}{x^4+x^2}=$`, o: ['$0$', '$1$', '$2$', R`$\infty$`], a: 0, s: [['', '']] }
+],
+S: [
+  { n: 'لوبيتال', f: R`\lim\frac fg=\lim\frac{f'}{g'}`, sym: '', when: '0/0 أو ∞/∞.', ex: '', note: 'البسط لحاله والمقام لحاله.' },
+  { n: '0·∞', f: R`x e^{-x}=\frac{x}{e^x}`, sym: '', when: '', ex: '', note: 'حوّلها لكسر أول.' }
+]
+};
+
+ZMD['3-2'] = {
+P: [
+{ src: 'f24f', from: 'فاينل 2024',
+  q: R`Find the absolute maximum and minimum of $f(x)=x^3+3x^2-9x-1$ on $[-1,3]$.`,
+  ar: 'القيم المطلقة على فترة مغلقة: نعوض الأطراف والنقاط الحرجة اللي داخل الفترة.',
+  g: [R`$[-1,3]$`], r: 'abs max و abs min', todo: '',
+  t: [['critical number', 'نقطة حرجة'], ['absolute extrema', 'القيم المطلقة']],
+  law: { f: R`$$f'(c)=0\ \text{or undefined}$$`, why: 'Extreme Value Theorem.', know: 'الأطراف دايماً تدخل.', when: 'فترة مغلقة.' },
+  s: [
+    { o: 'المشتقة', e: R`f'=3x^2+6x-9=3(x+3)(x-1)`, x: '', n: '' },
+    { o: 'النقاط الحرجة', e: R`x=1\ (\text{inside}),\quad x=-3\ (\text{outside})`, x: '', n: '' },
+    { o: 'نعوض', e: R`f(-1)=10,\ f(1)=-6,\ f(3)=26`, x: '', n: '' },
+    { o: 'النتيجة', e: R`\max=26\ \text{at}\ 3,\quad\min=-6\ \text{at}\ 1`, x: '' }
+  ],
+  ans: R`\text{abs max }26,\ \text{abs min }-6`, chk: '',
+  zb: { law: '', when: '', key: 'ارفض النقاط اللي برا الفترة.', trap: 'نسيان الأطراف.', spot: 'absolute extrema on [a,b].' },
+  pr: { q: R`$f(x)=2x^3-3x^2-12x+2$ on $[-2,0]$: abs max, then abs min.`,
+    in: [ { k: 'max', v: 9, st: 'العظمى', h: R`$f(-1)=9$.`, w: '$9$.' }, { k: 'min', v: -2, st: 'الصغرى', h: R`$f(-2)=-16-12+24+2$.`, w: '$-2$.' } ], s: [[R`f(-2)=-2,f(-1)=9,f(0)=2`, 'الحل المنشور كتب 22، والصحيح −2.']], ans: R`$9,\ -2$` } },
+
+{ src: 'f25', from: 'فاينل 2025 · سؤال إضافي',
+  q: R`Find the absolute extrema of $f(x)=(x-1)^{2/3}+2$ on $[0,9]$.`,
+  ar: 'هنا المشتقة ما تصير صفر، بس غير معرفة عند نقطة، وهذي نقطة حرجة بعد.',
+  g: [R`$[0,9]$`], r: 'abs max و abs min', todo: '',
+  law: { f: R`$$f'=\frac23(x-1)^{-1/3}$$`, why: '', know: 'f′ غير معرفة عند x = 1.', when: '' },
+  s: [
+    { o: 'النقطة الحرجة', e: R`x=1`, x: 'المقام صفر.', n: '' },
+    { o: 'نعوض', e: R`f(0)=3,\ f(1)=2,\ f(9)=8^{2/3}+2=6`, x: '', n: '' },
+    { o: 'النتيجة', e: R`\max=6\ \text{at}\ 9,\ \min=2\ \text{at}\ 1`, x: '' }
+  ],
+  ans: R`\max 6,\ \min 2`, chk: '',
+  zb: { law: '', when: '', key: 'f′ غير معرفة = نقطة حرجة.', trap: '', spot: '' },
+  pr: { q: R`$f(x)=x^2$ on $[-2,5]$: abs max then abs min.`,
+    in: [ { k: 'max', v: 25, st: '', h: R`$f(5)$.`, w: '$25$.' }, { k: 'min', v: 0, st: '', h: R`$f(0)$.`, w: '$0$.' } ], s: [[R`25,\ 0`, '']], ans: R`$25,\ 0$` } }
+],
+T: [
+  { src: 'f25', q: R`Abs extrema of $(x-1)^{2/3}+2$ on $[0,9]$:`, o: ['max 6 at 9, min 2 at 1', 'max 3 at 0, min 2 at 1', 'max 6 at 9, min 3 at 0', 'no minimum'], a: 0, s: [['', '']] },
+  { src: 'f24f', q: R`Critical numbers of $f(x)=3(x^3+x-2)^{2/3}$:`, o: ['$x=1$', '$x=0$', R`$x=\pm\frac1{\sqrt3}$`, 'none'], a: 0, s: [['', 'f′ غير معرفة عند 1.']] },
+  { src: 'f24j', q: R`Critical numbers of $f(x)=x^3-6x^2$:`, o: ['0 and 4', '0 and 2', '4 only', '2 and 4'], a: 0, s: [[R`3x(x-4)=0`, '']] },
+  { src: 'f23', q: R`Abs extrema of $2x^3-3x^2-12x+2$ on $[-2,0]$:`, o: ['max 9 at −1, min −2 at −2', 'max 22 at −2, min 2 at 0', 'max 9 at −1, min 2 at 0', 'max 2 at 0, min −2 at −2'], a: 0, s: [['', '']] },
+  { src: 'nt', q: 'Every critical number gives a local max or min.', o: ['True', 'False'], a: 1, s: [['', 'x³ عند 0.']] }
+],
+S: [
+  { n: 'نقطة حرجة', f: R`f'(c)=0\ \text{or undefined}`, sym: '', when: '', ex: '', note: 'لازم c في المجال.' },
+  { n: 'قيم مطلقة على [a,b]', f: R`\text{compare } f(a),f(b),f(c_i)`, sym: '', when: '', ex: '', note: 'الأكبر max، الأصغر min.' }
+]
+};
+
+ZMD['3-3'] = {
+P: [
+{ src: 'f24j', from: 'فاينل 2024 (يونيو) · السؤال 4',
+  q: R`For $f(x)=x^3-6x^2$, find the intervals of increase/decrease and the local extrema.`,
+  ar: 'إشارة f′ تقول لنا وين تزيد ووين تنقص.',
+  g: [], r: 'الفترات والقيم المحلية', todo: 'نحلل f′ ونسوي جدول إشارات.',
+  t: [['increasing', 'متزايدة'], ['First Derivative Test', 'اختبار المشتقة الأولى']],
+  law: { f: R`$$f'>0\Rightarrow\nearrow,\quad f'<0\Rightarrow\searrow$$`, why: '', know: 'من + إلى − عظمى، ومن − إلى + صغرى.', when: '' },
+  s: [
+    { o: 'نحلل', e: R`f'=3x^2-12x=3x(x-4)\Rightarrow x=0,4`, x: '', n: '' },
+    { o: 'جدول الإشارات', e: R`(-\infty,0):+\quad(0,4):-\quad(4,\infty):+`, x: 'جرب نقطة من كل فترة.', n: '' },
+    { o: 'الفترات', e: R`\nearrow(-\infty,0)\cup(4,\infty),\quad\searrow(0,4)`, x: '', n: '' },
+    { o: 'القيم', e: R`\text{local max }f(0)=0,\ \text{local min }f(4)=-32`, x: 'اكتب القيمة مع النقطة.' }
+  ],
+  ans: R`\text{max } f(0)=0,\ \text{min } f(4)=-32`, chk: '',
+  zb: { law: '', when: '', key: 'جدول الإشارات.', trap: 'كتابة x بدون f(x).', spot: 'increasing / decreasing.' },
+  pr: { q: R`$f(x)=x^4+4x^3-12$: local min at $x=$ ? and its value?`,
+    in: [ { k: '$x$', v: -3, st: 'f′', h: R`$f'=4x^2(x+3)$.`, w: '$-3$.' }, { k: R`$f(x)$`, v: -39, st: 'القيمة', h: R`$81-108-12$.`, w: '$-39$.' } ], s: [[R`f(-3)=-39`, 'عند 0 ما تتغير الإشارة.']], ans: '$-39$' } },
+
+{ src: 'f23', from: 'فاينل 2023',
+  q: R`For $f(x)=2x^3-3x^2-12x+2$, find the local maximum and minimum values.`,
+  ar: '', g: [], r: 'القيم المحلية', todo: '',
+  law: { f: R`$$f'=6(x-2)(x+1)$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'النقاط', e: R`x=-1,\ 2`, x: '', n: '' },
+    { o: 'الإشارات', e: R`+\ (-\infty,-1),\ -\ (-1,2),\ +\ (2,\infty)`, x: '', n: '' },
+    { o: 'القيم', e: R`\max f(-1)=9,\ \min f(2)=-18`, x: '' }
+  ],
+  ans: R`\max 9,\ \min -18`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`$f(x)=x^3-3x+1$: local max value then local min value.`,
+    in: [ { k: 'max', v: 3, st: '', h: R`$f(-1)$.`, w: '$3$.' }, { k: 'min', v: -1, st: '', h: R`$f(1)$.`, w: '$-1$.' } ], s: [[R`f'=3(x-1)(x+1)`, '']], ans: R`$3,\ -1$` } }
+],
+T: [
+  { src: 'f25', q: R`For $f(x)=x^4+4x^3-12$:`, o: [R`dec $(-\infty,-3)$, inc $(-3,\infty)$; local min $f(-3)=-39$`, 'local max at 0', 'local min at 0 and −3', R`inc on $(-\infty,-3)$`], a: 0, s: [['', '']] },
+  { src: 'f24f', q: R`Local extrema of $x^3+3x^2-9x-1$:`, o: [R`max $f(-3)=26$, min $f(1)=-6$`, R`max $f(1)=-6$, min $f(-3)=26$`, R`min $f(-3)=26$ only`, 'none'], a: 0, s: [['', '']] },
+  { src: 'f24j', q: R`$f(x)=x^3-6x^2$ is decreasing on:`, o: [R`$(0,4)$`, R`$(-\infty,0)$`, R`$(4,\infty)$`, R`$(0,2)$`], a: 0, s: [['', '']] },
+  { src: 'f23', q: R`$2x^3-3x^2-12x+2$ is increasing on:`, o: [R`$(-\infty,-1)\cup(2,\infty)$`, R`$(-1,2)$`, R`$(-\infty,2)$`, R`$(-1,\infty)$`], a: 0, s: [['', '']] },
+  { src: 'nt', q: R`If $f'$ changes from − to + at $c$, then $f(c)$ is:`, o: ['a local minimum', 'a local maximum', 'an inflection point', 'not defined'], a: 0, s: [['', '']] }
+],
+S: [
+  { n: 'التزايد والتناقص', f: R`f'>0\nearrow,\ f'<0\searrow`, sym: '', when: '', ex: '', note: 'جدول إشارات.' },
+  { n: 'اختبار المشتقة الأولى', f: R`+\to-:\max,\ -\to+:\min`, sym: '', when: '', ex: '', note: 'ما تتغير = لا شي.' }
+]
+};
+
+ZMD['3-4'] = {
+P: [
+{ src: 'f24f', from: 'فاينل 2024 · السؤال 4',
+  q: R`Where is $f(x)=x^4-6x^2+10$ concave up / down? Locate the inflection points.`,
+  ar: 'التقعر من إشارة f″.',
+  g: [], r: 'فترات التقعر ونقاط الانعطاف', todo: '',
+  t: [['concave up', 'مقعرة لفوق'], ['inflection point', 'نقطة انعطاف']],
+  law: { f: R`$$f''>0\ \cup,\quad f''<0\ \cap$$`, why: '', know: 'نقطة الانعطاف لازم يتغير فيها التقعر.', when: '' },
+  s: [
+    { o: 'المشتقة الثانية', e: R`f'=4x^3-12x,\ f''=12x^2-12=12(x-1)(x+1)`, x: '', n: '' },
+    { o: 'الإشارات', e: R`+\ (-\infty,-1),\ -\ (-1,1),\ +\ (1,\infty)`, x: '', n: '' },
+    { o: 'النقاط', e: R`f(\pm1)=1-6+10=5\Rightarrow(-1,5),\ (1,5)`, x: '' }
+  ],
+  ans: R`\cup\ (-\infty,-1)\cup(1,\infty),\ \cap\ (-1,1),\ \text{IP }(\pm1,5)`, chk: '',
+  zb: { law: '', when: '', key: 'اكتب النقطة (c, f(c)).', trap: 'اعتبار كل f″=0 انعطاف.', spot: 'concavity.' },
+  pr: { q: R`Inflection point of $f=2x^3-3x^2-12x+2$: $x$ then $y$.`,
+    in: [ { k: '$x$', v: 0.5, st: 'f″=0', h: R`$f''=12x-6$.`, w: R`$\frac12$.` }, { k: '$y$', v: -4.5, st: 'f(c)', h: R`$\frac14-\frac34-6+2$.`, w: R`$-\frac92$.` } ], s: [[R`(\tfrac12,-\tfrac92)`, '']], ans: R`$(\frac12,-\frac92)$` } },
+
+{ src: 'f25', from: 'فاينل 2025 · السؤال 4 (b)',
+  q: R`Find the concavity and inflection point of $f(x)=x^3-3x^2+4x-1$.`,
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$f''=6x-6$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'f″=0', e: R`x=1`, x: '', n: '' },
+    { o: 'التقعر', e: R`\cap\ (-\infty,1),\ \cup\ (1,\infty)`, x: '', n: '' },
+    { o: 'النقطة', e: R`f(1)=1-3+4-1=1\Rightarrow(1,1)`, x: '' }
+  ],
+  ans: R`\text{IP }(1,1)`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`Inflection point of $x^3-6x^2$: $x$ then $y$.`,
+    in: [ { k: '$x$', v: 2, st: '', h: R`$6x-12=0$.`, w: '$2$.' }, { k: '$y$', v: -16, st: '', h: R`$8-24$.`, w: '$-16$.' } ], s: [[R`(2,-16)`, '']], ans: '$(2,-16)$' } }
+],
+T: [
+  { src: 'f25', q: R`For $x^3-3x^2+4x-1$:`, o: [R`CD $(-\infty,1)$, CU $(1,\infty)$, IP $(1,1)$`, R`CU $(-\infty,1)$, CD $(1,\infty)$`, 'IP $(1,0)$', 'no inflection point'], a: 0, s: [['', '']] },
+  { src: 'f24f', q: R`For $x^4-6x^2+10$:`, o: [R`CU $(-\infty,-1)\cup(1,\infty)$, CD $(-1,1)$, IP $(\pm1,5)$`, R`CD $(-\infty,-1)\cup(1,\infty)$`, 'IP $(0,10)$', 'CU everywhere'], a: 0, s: [['', '']] },
+  { src: 'f24j', q: R`Inflection point of $x^3-6x^2$:`, o: ['$(2,-16)$', '$(4,-32)$', '$(0,0)$', '$(2,0)$'], a: 0, s: [['', '']] },
+  { src: 'nt', q: R`If $f'(c)=0$ and $f''(c)<0$, then at $c$:`, o: ['local maximum', 'local minimum', 'inflection point', 'nothing'], a: 0, s: [['', '']] },
+  { src: 'nt', q: R`$f(x)=x^4$ has an inflection point at $x=0$.`, o: ['True', 'False'], a: 1, s: [['', 'f″ ما تتغير إشارتها.']] }
+],
+S: [
+  { n: 'التقعر', f: R`f''>0\cup,\ f''<0\cap`, sym: '', when: '', ex: '', note: '' },
+  { n: 'اختبار المشتقة الثانية', f: R`f'(c)=0,\ f''(c)>0\Rightarrow\min`, sym: '', when: '', ex: '', note: R`$f''(c)<0$ عظمى.` }
+]
+};
+
 })();</script><script>/* «زبدة» math problems (ZM): replaces a lesson's text with its problems, each solved step by step.
    Data: window.ZMD['<chapter>-<lesson>'] = {P: problems, T: 5-question test, S: summary}. Progress goes to the page's own
    state through window.__zmMark (read = every problem solved to its end, quiz = the test finished). */
@@ -1042,8 +2023,9 @@ S: [
     if (!s) return NaN;
     if (/^\+?inf(inity)?$/.test(s)) return Infinity;
     if (/^-inf(inity)?$/.test(s)) return -Infinity;
-    if (!/^[0-9+\-*/^().a-z]+$/.test(s) || /[a-z]/.test(s.replace(/sqrt|pi|e/g, ''))) return NaN;
-    var js = s.replace(/\^/g, '**').replace(/sqrt/g, 'Math.sqrt').replace(/pi/g, '(Math.PI)').replace(/(^|[^a-z.])e(?![a-z])/g, '$1(Math.E)');
+    if (!/^[0-9+\-*/^().a-z]+$/.test(s) || /[a-z]/.test(s.replace(/sqrt|pi|ln|log|sin|cos|tan|e/g, ''))) return NaN;
+    s = s.replace(/(\d)(?=[a-z(])/g, '$1*').replace(/\)(?=[0-9a-z(])/g, ')*');
+    var js = s.replace(/\^/g, '**').replace(/sqrt/g, 'Math.sqrt').replace(/ln/g, 'Math.log').replace(/log(?!\()/g, 'log').replace(/(^|[^.a-z])log\(/g, '$1Math.log10(').replace(/(^|[^.a-z])(sin|cos|tan)\(/g, '$1Math.$2(').replace(/pi/g, '(Math.PI)').replace(/(^|[^a-z.])e(?![a-z])/g, '$1(Math.E)');
     try { var v = Function('"use strict";return (' + js + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
   }
   function same(a, b, tol) {
