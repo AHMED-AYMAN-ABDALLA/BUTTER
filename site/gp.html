@@ -329,6 +329,9 @@ const NameCheck = (() => {
 
   let S = { tab: 'gp1', surveys: null, projects: null, count: {}, hidden: {}, q1: '', q2: '', f1: 'all', f2: 'all', pid: {} };
   const DONE = 'study-gp-done-v1', LIKED = 'study-gp-liked-v1';
+  /* points: joining a listed survey or liking a project counts for this month's points (people/{id}/pt) */
+  const ryCyc = () => { let d = ''; try { d = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Riyadh', year: 'numeric', month: '2-digit' }).format(new Date()); } catch (e) {} return /^\d{4}-\d{2}/.test(d) ? d.slice(0, 4) + d.slice(5, 7) : new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 7).replace('-', ''); };
+  const ptMark = (k, pid) => { const u = me(); if (!u || u.banned === true || !/^[A-Za-z0-9_-]{22}$/.test(pid)) return; patch({ [`people/${u.id}/pt/${ryCyc()}/${k}/${pid}`]: true }).catch(() => {}); };
   const done = () => read(DONE) || {}, liked = () => read(LIKED) || {};
 
   async function load() {
@@ -556,11 +559,12 @@ const NameCheck = (() => {
     if (d.reg) { write('study-return-v1', { p: 'gp.html#' + d.reg, t: Date.now() }); return; }
     if (d.go) {   // count a participant once per device, then let the link open
       const x = done(); if (!x[d.go]) { x[d.go] = Date.now(); write(DONE, x); S.count[d.go] = (+S.count[d.go] || 0) + 1; patch({ [`gpCount/${d.go}`]: INC }); setTimeout(paint, 300); }
+      if ((S.surveys || []).some(v => v.id === d.go)) ptMark('v', d.go);
       return;
     }
     if (d.like) {
       e.stopPropagation(); const x = liked(); if (x[d.like]) return;
-      x[d.like] = Date.now(); write(LIKED, x); S.count[d.like] = (+S.count[d.like] || 0) + 1; patch({ [`gpCount/${d.like}`]: INC });
+      x[d.like] = Date.now(); write(LIKED, x); S.count[d.like] = (+S.count[d.like] || 0) + 1; patch({ [`gpCount/${d.like}`]: INC }); ptMark('k', d.like);
       document.querySelectorAll(`[data-like="${d.like}"]`).forEach(b => { b.setAttribute('aria-pressed', 'true'); b.innerHTML = ICO.heart + fmt.format(S.count[d.like]); });
       return;
     }

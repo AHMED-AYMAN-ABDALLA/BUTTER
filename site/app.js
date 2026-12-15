@@ -485,7 +485,7 @@ function landingHTML() {
     
     <h1 dir="${DIR()}">${T('أهلًا', 'Hi,')} ${esc(Stats.name())}</h1>${starsHTML()}
     <p class="lead" dir="${DIR()}">${T('وش تبي تذاكر اليوم؟', 'What would you like to study today?')}</p>
-    ${Replies.cardHTML()}${badgesHTML()}
+    ${Replies.cardHTML()}${Points.cardHTML(false)}${badgesHTML()}
     ${Dates.toggleHTML()}${Dates.cardHTML()}
     ${planCardHTML()}${Majors.cardHTML()}${CSearch.html()}
     <div class="levels" dir="${DIR()}" lang="${UI_EN() ? 'en' : 'ar'}">${chips}${body}</div>${teamHTML()}`;
@@ -974,6 +974,10 @@ const NameCheck = (() => {
 const BADGES = [{"id": "star", "stars": 4, "name": "متميز", "desc": "أداء متميز في المذاكرة والاختبارات", "color": "#C9A227", "points": 30, "icon": "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"}, {"id": "trophy", "stars": 5, "name": "الأول على المادة", "desc": "أعلى إنجاز في المادة", "color": "#B07A12", "points": 50, "icon": "M7 4h10v3a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 12v4M8 20h8M10 16h4l1 4H9z"}, {"id": "flame", "stars": 3, "name": "مثابر", "desc": "ملتزم بالمذاكرة باستمرار", "color": "#D9622B", "points": 20, "icon": "M12 3c1.2 3.3 5 5 5 9.5a5 5 0 0 1-10 0c0-2.4 1.2-3.9 2.5-5 .1 1.8.9 2.9 2.2 3.4.6-2.6-.6-5.4.3-7.9z"}, {"id": "trend", "stars": 2, "name": "تقدم ملحوظ", "desc": "تحسن واضح في الأداء", "color": "#2E8B7A", "points": 15, "icon": "M3 17l6-6 4 4 8-8M15 7h6v6"}, {"id": "check", "stars": 3, "name": "أنهى المادة", "desc": "خلّص المادة كاملة", "color": "#3C8D40", "points": 25, "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.2l2.8 2.8L16.2 9.5"}, {"id": "medal", "stars": 3, "name": "يساعد زملاءه", "desc": "يشارك ويساعد غيره", "color": "#6B5BB5", "points": 20, "icon": "M8 3l4 6 4-6M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 13l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 15.3l2-.3z"}, {"id": "hrs5", "stars": 1, "name": "5 ساعات مذاكرة", "desc": "ذاكر 5 ساعات في زبدة", "color": "#2E8B9A", "points": 10, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 5}, {"id": "hrs10", "stars": 2, "name": "10 ساعات مذاكرة", "desc": "ذاكر 10 ساعات في زبدة", "color": "#2F7FC1", "points": 20, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 10}, {"id": "hrs25", "stars": 3, "name": "25 ساعة مذاكرة", "desc": "ذاكر 25 ساعة في زبدة", "color": "#5B4BC4", "points": 35, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 25}, {"id": "hrs50", "stars": 4, "name": "50 ساعة مذاكرة", "desc": "ذاكر 50 ساعة في زبدة", "color": "#9A3FB0", "points": 60, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 50}, {"id": "hrs100", "stars": 5, "name": "100 ساعة مذاكرة", "desc": "ذاكر 100 ساعة في زبدة", "color": "#B07A12", "points": 100, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 100}, {"id": "spark", "stars": 1, "name": "شارة خاصة", "desc": "تكتب اسمها بنفسك", "color": "#A0436B", "points": 10, "icon": "M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"}];
 const TAGS = [{"name": "متميز", "color": "#B07A12"}, {"name": "مجتهد", "color": "#2E8B7A"}, {"name": "منتظم", "color": "#3C6E9E"}, {"name": "يحتاج متابعة", "color": "#D9622B"}, {"name": "متعثر", "color": "#B0372E"}];
 
+/* the evaluation cycle is the calendar month in Riyadh time */
+const ryDay = () => { let d = ''; try { d = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Riyadh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) {}
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { const t = new Date(Date.now() + 3 * 3600000); d = t.toISOString().slice(0, 10); }
+  return { cyc: d.slice(0, 4) + d.slice(5, 7), day: d.slice(8, 10), y: +d.slice(0, 4), m: +d.slice(5, 7), d: +d.slice(8, 10) }; };
 const Stats = (() => {
   const KEY = 'study-user-v1';
   const INC = { '.sv': { increment: 1 } }, NOW = { '.sv': 'timestamp' };
@@ -1051,6 +1055,12 @@ const Stats = (() => {
   if (typeof st.name !== 'string' || !NameCheck.check(st.name).ok) st.name = '';
   st.banned = st.banned === true;
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} saveCookie(st.id); };
+  /* this month's points data, mirrored here so the card updates at once */
+  const ptNow = () => { const r = ryDay(); if (!st.pt || st.pt.c !== r.cyc) st.pt = { c: r.cyc, s: 0, d: {}, l: {}, e: {}, v: {}, k: {}, p: false }; return r; };
+  const ptp = k => `people/${st.id}/pt/${ptNow().cyc}/${k}`;
+  function ptDay(u) { const r = ptNow(); if (!st.pt.d[r.day]) { st.pt.d[r.day] = true; u[ptp('d/' + r.day)] = true; } return u; }
+  /* points go in their own request, so a refused points write can never drop study data */
+  const ptSend = u => { if (Object.keys(u).length && st.name && !st.banned) queue(() => send(u)); };
   persist();
   const me = k => `people/${st.id}/${k}`;
   const mc = k => `people/${st.id}/c/${COURSE}/${k}`;
@@ -1245,6 +1255,9 @@ const Stats = (() => {
     if (!COURSE || !validCh(ch) || !validSlide(s)) return;
     const k = COURSE + ch + 's' + s, best = Math.max(Math.max(0, Math.min(5, Math.floor(score) || 0)), st.b[k] || 0);
     const u = qUpdates({ [mc(`sl/${ch}/s${s}/b`)]: best, [mc(`sl/${ch}/s${s}/n`)]: INC, [mc(`sl/${ch}/s${s}/t`)]: NOW, [mc('last')]: NOW, [me('last')]: NOW }, log);
+    const lk = `${COURSE}_${ch}_s${s}`; ptNow();
+    const pu = {}; if (Math.floor(score) >= 4 && !st.pt.l[lk] && /^[a-z][a-z0-9]{1,11}$/.test(COURSE)) { st.pt.l[lk] = true; pu[ptp('l/' + lk)] = true; }
+    ptDay(pu); persist(); ptSend(pu);
     queue(async () => { if (await send(u) === 'ok') { st.b[k] = Math.max(best, st.b[k] || 0); persist(); } });
   }
   function exam(ch, score, total, log) {
@@ -1252,6 +1265,9 @@ const Stats = (() => {
     const of = Math.max(1, Math.min(500, Math.floor(total) || 1));
     const n = Math.max(0, Math.min(of, Math.floor(score) || 0)), k = COURSE + 'x' + ch, best = Math.max(n, st.b[k] || 0);
     const u = qUpdates({ [mc(`ex/${ch}/b`)]: best, [mc(`ex/${ch}/n`)]: INC, [mc(`ex/${ch}/of`)]: of, [mc(`ex/${ch}/t`)]: NOW, [mc('last')]: NOW, [me('last')]: NOW }, log);
+    const ek = `${COURSE}_${ch}`, pc = Math.round(n / of * 100); ptNow();
+    const pu = {}; if (pc > (st.pt.e[ek] ?? -1) && /^[a-z][a-z0-9]{1,11}$/.test(COURSE)) { st.pt.e[ek] = pc; pu[ptp('e/' + ek)] = pc; }
+    ptDay(pu); persist(); ptSend(pu);
     queue(async () => { if (await send(u) === 'ok') { st.b[k] = Math.max(best, st.b[k] || 0); persist(); } });
   }
   function review(log) {
@@ -1274,6 +1290,7 @@ const Stats = (() => {
     lastBeat = t;
     const u = { [me('last')]: NOW }; if (COURSE) u[mc('last')] = NOW;
     queue(() => send(u));
+    if (st.name) { const pu = ptDay({}); persist(); ptSend(pu); }
   }
   setInterval(() => { if (document.visibilityState === 'visible' && Date.now() - lastInput < 180000) beat(); }, 30000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') beat(true); });
@@ -1290,6 +1307,8 @@ const Stats = (() => {
       }
       delete pend[key];
     });
+    const tot = Object.values(back).reduce((a, n) => a + n, 0);
+    if (tot > 0 && st.name && !st.banned) { const pu = { [ptp('s')]: { '.sv': { increment: tot } } }; st.pt.s += tot; ptDay(pu); persist(); ptSend(pu); }
     if (Object.keys(u).length && st.name && !st.banned) {
       // a failed save puts the seconds back so they are sent with the next batch instead of being lost
       const job = async () => { if (await send(u) === 'error') Object.keys(back).forEach(k => { pend[k] = (pend[k] || 0) + back[k]; }); };
@@ -1356,7 +1375,9 @@ const Stats = (() => {
     persist();
     return c;
   }
-  return { visit, enterCourse, open, read: readTo, quiz, exam, review, setChapter, setName, studySec, ping: () => { lastInput = Date.now(); },
+  function ptMark(k) { if (st.banned || !st.name) return; ptNow(); if (k === 'p' && st.pt.p) return; const u = {}; if (k === 'p') { st.pt.p = true; u[ptp('p')] = true; } ptDay(u); persist(); queue(() => send(u)); }
+  const ptLocal = () => { ptNow(); return st.pt; };
+  return { visit, enterCourse, open, read: readTo, quiz, exam, review, setChapter, setName, studySec, ptMark, ptLocal, ping: () => { lastInput = Date.now(); },
     uid: () => st.id, post: send,
     name: () => (st.f.n ? st.name : ''), draft: () => st.name,
     badges: () => st.bd.slice(), newBadges: () => { const s0 = new Set(seenBadges()); return st.bd.filter(b => !s0.has(b.k)); }, markBadgesSeen, refreshBadges: loadBadges, badgeCounts: () => badgeCounts, banned: () => st.banned, onChange: fn => { onChange = fn; } };
@@ -1396,6 +1417,7 @@ document.addEventListener('click', e => {
     case 'review': return startSpecial('review');
     case 'menu': S.menu = !S.menu; S.lmenu = false; return render(true);
     case 'reset': return resetProgress();
+    case 'profile-pts': Profile.go(); return;
     case 'editname': S.nameEdit = true; render(); { const i = $('#nm'); if (i) i.focus(); } return;
     case 'cancelname': S.nameEdit = false; return render();
   }
@@ -1952,6 +1974,7 @@ const Plan = (() => {
       if (body.length > 290000) { backupState = 'big'; return; }
       const r = await fetch(`${STATS_DB}/plans/${id}.json`, { method: 'PUT', body });
       backupState = r.ok ? 'ok' : 'off';
+      if (r.ok && typeof Stats !== 'undefined') Stats.ptMark('p');
     } catch (e) { backupState = 'offline'; }
     if (S.screen === 'plan' && TAB === 'settings') { const el = document.getElementById('plbk'); if (el) el.textContent = backupText(); }
   }
@@ -3491,6 +3514,78 @@ const Replies = (() => {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(); });
   return { load, cardHTML, profileHTML };
 })();
+/* ---------- points: 100 per monthly cycle ---------- */
+const Points = (() => {
+  const nAr = (k, one, two, few) => k === 1 ? one : k === 2 ? two : k >= 3 && k <= 10 ? `${k} ${few}` : `${k} ${one}`;
+  let remote = null, own = { p: false, s: false }, cyc = '', busy = false;
+  const n = o => Object.keys(o || {}).length;
+  async function pidOf(kind, uid) {
+    const b = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`zubda-${kind}:${uid}`)));
+    return btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '').slice(0, 22);
+  }
+  async function load(force) {
+    const id = Stats.uid(), r = ryDay();
+    if (busy || !/^[A-Za-z0-9_-]{22}$/.test(id) || (!force && cyc === r.cyc && remote)) return;
+    busy = true;
+    try {
+      const get = q => fetch(`${STATS_DB}/${q}.json`, { cache: 'no-store' }).then(x => (x.ok ? x.json() : null)).catch(() => null);
+      const [d, p1, p2] = await Promise.all([get(`people/${id}/pt/${r.cyc}`), pidOf('gp1', id).catch(() => ''), pidOf('gp2', id).catch(() => '')]);
+      const [s1, s2] = await Promise.all([p1 ? get(`gpSurveys/${p1}/title`) : null, p2 ? get(`gpProjects/${p2}/title`) : null]);
+      remote = d && typeof d === 'object' ? d : {}; own = { s: s1 !== null && s1 !== undefined, p: s2 !== null && s2 !== undefined }; cyc = r.cyc;
+      if (S.screen === 'landing' || S.screen === 'profile') render(true);
+    } finally { busy = false; }
+  }
+  /* local and saved data together: the larger count of each */
+  function data() {
+    const l = Stats.ptLocal(), d = remote && cyc === l.c ? remote : {};
+    const u = k => Object.assign({}, d[k] || {}, l[k] || {});
+    const e = Object.assign({}, d.e || {}); Object.entries(l.e || {}).forEach(([k, v]) => { e[k] = Math.max(e[k] || 0, v); });
+    return { s: Math.max(+d.s || 0, l.s || 0), d: u('d'), l: u('l'), e, v: u('v'), k: u('k'), p: !!(d.p || l.p) };
+  }
+  function score() {
+    const x = data();
+    const time = Math.min(15, Math.floor(x.s / 1800)), less = Math.min(15, n(x.l)), ex = Math.min(10, Object.values(x.e).reduce((a, v) => a + (v >= 80 ? 4 : v >= 60 ? 2 : 1), 0));
+    const days = Math.min(12, n(x.d)), likes = Math.min(4, n(x.k)), plan = x.p ? 4 : 0;
+    const surv = Math.min(20, n(x.v) * 4), proj = (own.p ? 14 : 0) + (own.s ? 6 : 0);
+    const cats = [
+      { id: 'st', ic: '📚', name: T('الدراسة والتعلم', 'Study & learning'), max: 40, v: time + less + ex, parts: [
+        [T('وقت المذاكرة', 'Study time'), time, 15, T('كل 30 دقيقة مذاكرة = نقطة', 'Every 30 minutes of study = 1 point')],
+        [T('سلايدات أتقنتها', 'Slides mastered'), less, 15, T('كل سلايد تجيب فيه 4 من 5 أو أكثر = نقطة', 'Every slide with 4/5 or better = 1 point')],
+        [T('الاختبارات الشاملة', 'Full exams'), ex, 10, T('اختبار شامل 80٪ = 4 نقاط، 60٪ = نقطتين', 'Full exam 80% = 4 points, 60% = 2')]] },
+      { id: 'in', ic: '💬', name: T('التفاعل والمشاركة', 'Engagement'), max: 20, v: days + likes + plan, parts: [
+        [T('أيام نشاطك', 'Active days'), days, 12, T('كل يوم تدخل وتذاكر فيه = نقطة', 'Every day you come in and study = 1 point')],
+        [T('إعجابك بمشاريع زملائك', 'Liking classmates’ projects'), likes, 4, T('كل إعجاب بمشروع تخرج = نقطة', 'Every like on a graduation project = 1 point')],
+        [T('خطتي', 'My plan'), plan, 4, T('سوّ خطة مذاكرتك واحفظها = 4 نقاط', 'Make and save your study plan = 4 points')]] },
+      { id: 'sv', ic: '📝', name: T('الاستبيانات', 'Surveys'), max: 20, v: surv, parts: [
+        [T('استبيانات شاركت فيها', 'Surveys you joined'), surv, 20, T('كل استبيان موثّق تشارك فيه من صفحة مشاريع التخرج = 4 نقاط', 'Every verified survey you join from the graduation projects page = 4 points')]] },
+      { id: 'gp', ic: '🎓', name: T('مشاريع التخرج', 'Graduation projects'), max: 20, v: proj, parts: [
+        [T('مشروعك منشور', 'Your project is listed'), own.p ? 14 : 0, 14, T('أضف مشروع تخرجك في صفحة مشاريع التخرج = 14 نقطة', 'Add your graduation project = 14 points')],
+        [T('استبيانك منشور', 'Your survey is listed'), own.s ? 6 : 0, 6, T('أضف استبيان مشروعك = 6 نقاط', 'Add your project survey = 6 points')]] }];
+    const total = cats.reduce((a, c) => a + c.v, 0);
+    return { total, cats };
+  }
+  const LEVELS = [[90, '🏆', 'أسطورة', 'Legend'], [75, '🌟', 'نجم', 'Star'], [50, '🚀', 'متميز', 'Outstanding'], [25, '🔥', 'نشيط', 'Active'], [0, '🌱', 'منطلق', 'Starter']];
+  const level = t => LEVELS.find(l => t >= l[0]);
+  function cardHTML(full) {
+    if (!Stats.name()) return '';
+    load();
+    const { total, cats } = score(), lv = level(total), nx = LEVELS.slice().reverse().find(l => l[0] > total), r = ryDay();
+    const left = new Date(r.y, r.m, 0).getDate() - r.d + 1;
+    const tip = cats.flatMap(c => c.parts.map(p => ({ c, p, gap: p[2] - p[1] }))).filter(x => x.gap > 0).sort((a, b) => b.gap - a.gap)[0];
+    const bar = c => `<div class="ptc"><div class="ptch"><span>${c.ic} ${c.name}</span><b>${c.v}<small>/${c.max}</small></b></div><span class="pttrk"><span style="width:${Math.round(c.v / c.max * 100)}%"></span></span>
+      ${full ? `<ul class="ptparts">${c.parts.map(p => `<li><span>${p[0]}</span><b>${p[1]}/${p[2]}</b><small>${p[3]}</small></li>`).join('')}</ul>` : ''}</div>`;
+    return `<section class="ptcard${full ? ' full' : ''}" dir="${DIR()}">
+      <div class="pttop"><div class="ptring" style="--p:${total}" role="img" aria-label="${T(`${total} من 100 نقطة`, `${total} of 100 points`)}"><b>${total}</b><small>/100</small></div>
+        <div class="ptwho"><span class="ptlv">${lv[1]} ${T(lv[2], lv[3])}</span><h2>${T('نقاطك هالشهر', 'Your points this month')}</h2>
+          <p>${nx ? T(`باقي ${nAr(nx[0] - total, 'نقطة', 'نقطتين', 'نقاط')} وتوصل «${nx[2]}» ${nx[1]}`, `${nx[0] - total} points to «${nx[3]}» ${nx[1]}`) : T('وصلت أعلى مستوى، كفو!', 'Top level reached, well done!')} · ${T(`باقي ${nAr(left, 'يوم', 'يومين', 'أيام')} على نهاية الدورة`, `${left} days left in this cycle`)}</p></div></div>
+      <div class="ptcats">${cats.map(bar).join('')}</div>
+      ${tip ? `<p class="pttip">💡 ${T('أسرع طريق تزيد نقاطك:', 'Quickest way to more points:')} ${tip.p[3]}</p>` : ''}
+      ${full ? '' : `<button type="button" class="text ptmore" data-act="profile-pts">${T('تفاصيل نقاطك وكيف تزيدها ←', 'Points details and how to earn more →')}</button>`}
+    </section>`;
+  }
+  return { cardHTML, score, load };
+})();
+
 const Profile = (() => {
   let FILTER = 'all';
   const ring = (v, size, label) => `<span class="pfring" style="--v:${Math.max(0, Math.min(100, v))};--s:${size}px"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="bg"/><circle cx="18" cy="18" r="15.9" class="fg" pathLength="100" stroke-dasharray="${Math.max(0, Math.min(100, v))} 100"/></svg><b>${label}</b></span>`;
@@ -3549,6 +3644,7 @@ const Profile = (() => {
         ${kpi(bd.length, T('شارات', 'Badges'), '🏅')}
         ${kpi(stars, T('نجوم', 'Stars'), '⭐')}
       </div>
+      ${Points.cardHTML(true)}
       ${pl ? `<button type="button" class="pfplan" data-pl="toplan"><span class="pfpi" aria-hidden="true">🗓️</span><span><b>${T('خطتي', 'My plan')} · ${pl.pct}٪</b><small>${T(`${pl.done} من ${pl.total} مهمة`, `${pl.done} of ${pl.total} tasks`)}${pl.exam ? ' · ' + T(`اختبار ${courseAr(pl.exam.c)} ${pl.exam.left === 0 ? 'اليوم' : `بعد ${pl.exam.left} يوم`}`, `${courseAr(pl.exam.c)} exam ${pl.exam.left === 0 ? 'today' : `in ${pl.exam.left} days`}`) : ''}</small></span><em>${T('افتح', 'Open')} ←</em></button>`
         : `<button type="button" class="pfplan soft" data-pl="toplan"><span class="pfpi" aria-hidden="true">🗓️</span><span><b>${T('رتّب مذاكرتك مع خطتي', 'Organise your study with My plan')}</b><small>${T('جدول يومي من موادك ومواعيد اختباراتك', 'A daily schedule from your courses and exam dates')}</small></span><em>${T('ابدأ', 'Start')} ←</em></button>`}
       <section class="pfsec">
