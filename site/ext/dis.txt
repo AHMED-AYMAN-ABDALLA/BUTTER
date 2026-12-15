@@ -1,7 +1,1408 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>window.__LX_COURSE="dis";</script>
+<script>window.__LX_COURSE="dis";</script><link rel="stylesheet" href="/vendor/katex/katex.min.css"><script src="/vendor/katex/katex.min.js"></script><style>/* «زبدة» math problems: one problem at a time, its solution step by step */
+.zm{--zm-eq:var(--accent-soft);font-size:15.5px;line-height:1.75}
+.zm .katex{font-size:1.08em;direction:ltr;unicode-bidi:isolate}
+.zm .katex-display{display:inline-block;max-width:100%;margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0;text-align:initial;vertical-align:middle}
+.zm .katex-display>.katex{white-space:nowrap}
+.zm .eq,.zm-law .f,.zm-ans .v,.zm-sum .it .f,.zm-sol li>div{text-align:center;direction:ltr;max-width:100%;overflow-x:auto}
+.zm-intro{margin:0 0 12px;color:var(--muted);font-size:14px}
+.zm-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.zm-tab{font:inherit;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.zm-tab[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.zm-tab.seen:not([aria-current="true"])::after{content:"✓";color:var(--ok);font-weight:700}
+.zm-tab.t2{border-style:dashed}
+.zm-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface)}
+.zm-card+.zm-card{margin-top:14px}
+.zm-sec{margin-top:16px}
+.zm-sec:first-child{margin-top:0}
+.zm-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15px;font-weight:700;color:var(--ink)}
+.zm-h .n{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:12.5px}
+.zm-src{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--amber-soft);color:var(--amber);margin-bottom:8px}
+.zm-src.gen{background:var(--accent-soft);color:var(--accent)}
+.zm-q{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--bg);border-radius:10px;padding:12px 14px;font-size:15.5px}
+.zm-q p{margin:0}.zm-q p+p{margin-top:6px}
+.zm-gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.zm-gr>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.zm-gr b{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.zm-gr ul{margin:0;padding-inline-start:18px}
+.zm-terms{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.zm-terms li{font-size:14px}.zm-terms .tt{font-weight:700;direction:ltr;unicode-bidi:isolate}
+.zm-law{border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px;background:var(--accent-soft)}
+.zm-law .f{text-align:center;font-size:1.05em}
+.zm-law dl{margin:8px 0 0;display:grid;gap:4px}
+.zm-law dt{font-weight:700;font-size:13px;color:var(--accent)}.zm-law dd{margin:0 0 4px;font-size:14.5px}
+.zm-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.zm-prog{font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px}
+.zm-dots{display:flex;gap:4px;flex:1;min-width:80px}
+.zm-dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.zm-dots i.on{background:var(--accent)}
+.zm-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.zm-step{border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.zm-step.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.zm-step .sh{display:flex;gap:8px;align-items:baseline;font-weight:700;font-size:14.5px}
+.zm-step .sh span{font-size:12px;color:var(--accent);white-space:nowrap}
+.zm-step .eq{background:var(--zm-eq);border-radius:8px;padding:6px 10px;margin:8px 0;direction:ltr;text-align:center}
+.zm-step .ex{margin:0}
+.zm-step .wy,.zm-step .nx{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.zm-step .wy b,.zm-step .nx b{color:var(--ink)}
+.zm-step{animation:zmIn .25s ease}
+@keyframes zmIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.zm-step{animation:none}}
+.zm-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.zm .btn[disabled]{opacity:.45;cursor:default}
+.zm-ans{margin-top:12px;border:2px solid var(--ok);background:var(--ok-soft);border-radius:12px;padding:12px 14px}
+.zm-ans .l{font-size:12.5px;font-weight:700;color:var(--ok)}
+.zm-ans .v{color:var(--ink);font-size:1.12em;direction:ltr;text-align:center;margin:4px 0}
+.zm-ans .ck{margin:6px 0 0;font-size:13.5px}
+.zm-zb{border-radius:12px;padding:12px 14px;background:var(--amber-soft)}
+.zm-zb ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.zm-zb li b{color:var(--amber)}
+.zm-pr .pq{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--bg);border-radius:10px;padding:10px 12px}
+.zm-in{display:grid;gap:8px;margin-top:10px}
+.zm-in label{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:10px;align-items:center;font-size:14px}
+.zm-in label .k{direction:ltr;text-align:left}
+.zm-in input,.zm-in select{font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);direction:ltr;min-width:0}
+.zm-in input.bad,.zm-in select.bad{border-color:var(--bad);background:var(--bad-soft)}
+.zm-in input.ok,.zm-in select.ok{border-color:var(--ok);background:var(--ok-soft)}
+.zm-msg{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:14.5px}
+.zm-msg.bad{background:var(--bad-soft);color:var(--ink);border:1px solid var(--bad)}
+.zm-msg.ok{background:var(--ok-soft);border:1px solid var(--ok)}
+.zm-msg b{display:block;margin-bottom:2px}
+.zm-sol{margin-top:10px}
+.zm-sol ol{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+.zm-test .tq{direction:ltr;text-align:left;unicode-bidi:isolate;font-weight:600;margin:6px 0 10px}
+.zm-opts{display:grid;gap:8px}
+.zm-opt{font:inherit;text-align:left;direction:ltr;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.zm-opt:hover:not([disabled]){border-color:var(--accent)}
+.zm-opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.zm-opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.zm-opt[disabled]{cursor:default}
+.zm-score{font-size:1.1em;font-weight:700}
+.zm-sum{display:grid;gap:10px}
+.zm-sum .it{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.zm-sum .it h4{margin:0 0 4px;font-size:14.5px}
+.zm-sum .it .f{text-align:center;background:var(--accent-soft);border-radius:8px;padding:4px 8px;margin:6px 0}
+.zm-sum .it dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px}
+.zm-sum .it dt{font-weight:700;color:var(--muted)}.zm-sum .it dd{margin:0}
+.zm-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:14px}
+@media (max-width:620px){.zm{font-size:15px}.zm-card{padding:12px}.zm-gr{grid-template-columns:1fr}.zm-in label{grid-template-columns:1fr;gap:4px}.zm-sum .it dl{grid-template-columns:1fr}.zm-nav .btn{flex:1 1 auto}}
+/* grid children may shrink, so a wide equation scrolls inside its box instead of widening the page */
+.zm-steps,.zm-sum,.zm-opts,.zm-sol ol,.zm-terms,.zm-zb ul{grid-template-columns:minmax(0,1fr)}
+.zm-step,.zm-sum .it,.zm-opt,.zm-sol li,.zm-card,.zm-sec,.zm-law,.zm-ans,.zm-q,.zm-pr .pq{min-width:0;max-width:100%}
+.zm-opt{overflow-x:auto}
+</style><script>window.ZMSRC = {
+  px: 'من الاختبارات السابقة', d26b: 'الميد الثاني · الفصل الثاني 2026', d26a2: 'الميد الثاني · الفصل الأول 2026', d26a1: 'الميد الأول · الفصل الأول 2026',
+  d25: 'الميد · الفصل الثاني 2025', d24c: 'الميد · الفصل الثالث 2024', d24a: 'الميد · الفصل الأول 2024', d23: 'الميد · الفصل الثاني 2023',
+  f26: 'الفاينل · الفصل الثاني 2026', f24c: 'الفاينل · الفصل الثالث 2024',
+  nt: 'سؤال تدريبي', ex: 'مثال من السلايدات', bk: 'تمرين من السلايدات', pr: 'نموذج تدريبي'
+};
+
+(function(){var R=String.raw;var ZMD=window.ZMD=window.ZMD||{};
+ZMD['1-1'] = {
+P: [
+{ src: 'nt', from: 'سؤال تدريبي على نمط الميد',
+  q: R`Let $p$: "4 + 3 = 7" and $q$: "5 is not prime". Find the truth value of $\neg p$, $p\land q$, $p\lor q$ and $p\oplus q$.`,
+  ar: 'أول شي نعرف قيمة كل قضية لحالها، بعدين نطبق جدول كل أداة.',
+  g: [R`$p$: 4 + 3 = 7`, R`$q$: 5 is not prime`], r: 'قيمة الأربع قضايا', todo: 'نحدد T و F ثم نطبق التعريف.',
+  t: [['proposition', 'قضية: جملة إما صح أو غلط'], ['XOR ⊕', 'صح إذا وحدة بس صح']],
+  law: { f: R`$$p\land q=T \iff \text{both }T,\quad p\lor q=F\iff\text{both }F,\quad p\oplus q=T\iff\text{exactly one }T$$`, why: 'السؤال كله أدوات ربط.', know: 'كل أداة لها جدول صدق ثابت.', when: 'أي سؤال قيمة قضية مركبة.' },
+  s: [
+    { o: 'قيمة كل قضية', e: R`p=T,\quad q=F`, x: '5 عدد أولي، فالجملة «5 ليس أولي» غلط.', n: 'نطبق الأدوات.' },
+    { o: 'النفي والـ AND', e: R`\neg p=F,\quad p\land q=T\land F=F`, x: 'AND تحتاج الاثنين صح.', n: '' },
+    { o: 'الـ OR والـ XOR', e: R`p\lor q=T,\quad p\oplus q=T`, x: 'OR يكفيه واحد صح، و XOR يبي واحد بس.' }
+  ],
+  ans: R`\neg p=F,\ p\land q=F,\ p\lor q=T,\ p\oplus q=T`, chk: '',
+  zb: { law: '∧ الاثنين صح، ∨ واحد يكفي، ⊕ واحد بس.', when: '', key: 'حدد قيمة كل قضية بسيطة أول.', trap: 'خلط ∨ مع ⊕ لما الاثنين صح.', spot: 'truth value of a compound proposition.' },
+  pr: { q: R`If $p=T$ and $q=T$, what is $p\oplus q$?`,
+    in: [ { k: R`$p\oplus q$`, opts: ['T', 'F'], v: 1, st: 'XOR', h: 'XOR يبي وحدة بس صح.', w: 'F، لأن الاثنين صح.' } ], s: [[R`T\oplus T=F`, '']], ans: 'F' } },
+
+{ src: 'd26a1', from: 'الميد الأول · الفصل الأول 2026',
+  q: R`Which of the following is NOT a compound proposition?\n(a) Today is a sunny day. (b) It is afternoon and it is raining. (c) p ∨ ¬p ≡ T (d) If x ≤ 0 and y ≥ 0, then xy ≤ 0.`,
+  ar: 'القضية المركبة فيها أداة ربط: and أو or أو not أو if. ندور الجملة اللي ما فيها ولا وحدة.',
+  g: ['أربع جمل'], r: 'الجملة البسيطة', todo: 'ندور أدوات الربط في كل جملة.',
+  t: [['compound proposition', 'قضية مركبة من أكثر من قضية']],
+  law: { f: R`$$\text{compound} = \text{propositions joined by } \neg,\land,\lor,\to,\leftrightarrow$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'نفحص (b) و (d)', e: R`\text{and},\ \text{if}\dots\text{then}`, x: 'فيها أدوات ربط، فهي مركبة.', n: '' },
+    { o: 'نفحص (c)', e: R`p\lor\neg p`, x: 'فيها ∨ و ¬، فهي مركبة.', n: '' },
+    { o: 'النتيجة', e: R`\text{(a)}`, x: '«Today is a sunny day» ما فيها أي أداة.' }
+  ],
+  ans: R`\text{(a) Today is a sunny day.}`, chk: '',
+  zb: { law: '', when: '', key: 'دوّر على and/or/not/if.', trap: '', spot: 'NOT a compound proposition.' },
+  pr: { q: 'How many rows does the truth table of a proposition with 3 variables have?',
+    in: [ { k: 'rows', v: 8, st: '2ⁿ', h: R`$2^n$.`, w: R`$2^3=8$.` } ], s: [[R`2^3=8`, '']], ans: '$8$' } }
+],
+S: [
+  { n: 'أدوات الربط', f: R`\neg,\ \land,\ \lor,\ \oplus`, sym: '', when: '', ex: R`$T\oplus T=F$`, note: '∨ شاملة، ⊕ حصرية.' },
+  { n: 'عدد صفوف الجدول', f: R`2^n`, sym: 'n عدد المتغيرات', when: '', ex: '3 متغيرات = 8 صفوف', note: '' }
+]
+};
+
+ZMD['1-2'] = {
+P: [
+{ src: 'f26', from: 'الفاينل · الفصل الثاني 2026',
+  q: 'Write the converse, inverse and contrapositive of: "If it ices today, I will play ice hockey tomorrow."',
+  ar: 'نحدد p (الشرط) و q (النتيجة)، وبعدين نطبق كل شكل.',
+  g: ['p: it ices today', 'q: I play ice hockey tomorrow'], r: 'الأشكال الثلاثة', todo: '',
+  t: [['converse', 'العكس q → p'], ['inverse', 'المعكوس ¬p → ¬q'], ['contrapositive', 'المعاكس الإيجابي ¬q → ¬p']],
+  law: { f: R`$$q\to p,\qquad \neg p\to\neg q,\qquad \neg q\to\neg p$$`, why: 'هذي تعريفات الأشكال الثلاثة.', know: '', when: '' },
+  s: [
+    { o: 'Converse', e: R`q\to p`, x: 'If I play ice hockey tomorrow, then it ices today.', n: '' },
+    { o: 'Inverse', e: R`\neg p\to\neg q`, x: 'If it does not ice today, then I will not play ice hockey tomorrow.', n: '' },
+    { o: 'Contrapositive', e: R`\neg q\to\neg p`, x: 'If I do not play ice hockey tomorrow, then it does not ice today.' }
+  ],
+  ans: R`\text{contrapositive}\equiv p\to q`, chk: 'المعاكس الإيجابي بس يكافئ الأصل.',
+  zb: { law: 'converse بدّل، inverse انفِ، contrapositive بدّل وانفِ.', when: '', key: '', trap: 'الخلط بين converse و inverse.', spot: '' },
+  pr: { q: '"The lights are off whenever the store is closed." Its contrapositive is:',
+    in: [ { k: 'الجواب', opts: ['If the lights are on, then the store is open.', 'If the store is open, then the lights are on.', 'If the lights are off, then the store is closed.', 'If the store is closed, then the lights are on.'], v: 0, st: 'p و q', h: 'الشرط بعد whenever: closed → off.', w: '¬off → ¬closed.' } ], s: [[R`\neg q\to\neg p`, '']], ans: 'If the lights are on, then the store is open.' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: R`When is $p\to q$ false? Find the value of $p\to q$ and $p\leftrightarrow q$ for $p=F,\ q=T$.`,
+  ar: 'الشرطية تغلط في حالة وحدة بس.',
+  g: [R`$p=F,\ q=T$`], r: 'القيم', todo: '',
+  law: { f: R`$$p\to q=F\iff p=T,\ q=F;\qquad p\leftrightarrow q=T\iff p=q$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'الشرطية', e: R`F\to T=T`, x: 'الشرط غلط، فالشرطية صح.', n: '' },
+    { o: 'ثنائية الشرط', e: R`F\leftrightarrow T=F`, x: 'القيمتين مختلفتين.' }
+  ],
+  ans: R`p\to q=T,\ p\leftrightarrow q=F`, chk: '',
+  zb: { law: '', when: '', key: 'p → q غلط بس T → F.', trap: '', spot: '' },
+  pr: { q: '"p only if q" means:',
+    in: [ { k: 'الجواب', opts: ['p → q', 'q → p', 'p ↔ q', '¬p → q'], v: 0, st: 'only if', h: 'only if تجيب النتيجة.', w: 'p → q.' } ], s: [[R`p\to q`, '']], ans: 'p → q' } }
+],
+S: [
+  { n: 'الشرطية', f: R`p\to q\equiv\neg p\lor q`, sym: '', when: '', ex: '', note: 'تغلط بس T → F.' },
+  { n: 'الأشكال الثلاثة', f: R`q\to p,\ \neg p\to\neg q,\ \neg q\to\neg p`, sym: 'converse, inverse, contrapositive', when: '', ex: '', note: 'contrapositive ≡ الأصل.' }
+]
+};
+
+ZMD['1-3'] = {
+P: [
+{ src: 'px', from: 'اختبار سابق',
+  q: 'Compute 10101100 XOR 00111010.',
+  ar: 'العمليات على الـ bits خانة خانة.',
+  g: ['10101100', '00111010'], r: 'الناتج', todo: '',
+  t: [['bitwise XOR', '1 إذا الخانتين مختلفتين']],
+  law: { f: R`$$0\oplus0=0,\ 1\oplus1=0,\ 0\oplus1=1$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'أول أربع خانات', e: R`1010\oplus0011=1001`, x: '', n: '' },
+    { o: 'آخر أربع خانات', e: R`1100\oplus1010=0110`, x: '' }
+  ],
+  ans: R`10010110`, chk: '',
+  zb: { law: 'XOR = مختلف.', when: '', key: 'رتب الخانات تحت بعض.', trap: '', spot: '' },
+  pr: { q: '(1111 0100) AND (1111 1111) =',
+    in: [ { k: 'الجواب', opts: ['1111 0100', '1111 1111', '0000 1011', '1010 0000'], v: 0, st: 'AND', h: 'AND مع 1 يرجع نفس الخانة.', w: '1111 0100.' } ], s: [[R`x\land1=x`, '']], ans: '1111 0100' } },
+
+{ src: 'd26a1', from: 'الميد الأول · الفصل الأول 2026',
+  q: '"Norah will be a physician when she finishes the medical school and completes the residency program." p: physician, q: finishes school, r: completes residency. Write it in symbols.',
+  ar: 'الجملة اللي بعد when هي الشرط.',
+  g: ['p, q, r'], r: 'الصيغة', todo: '',
+  law: { f: R`$$\text{q when p} \equiv p\to q$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'الشرط', e: R`q\land r`, x: 'بعد when: تخلص الكلية وتكمل الإقامة.', n: '' },
+    { o: 'الصيغة', e: R`(q\land r)\to p`, x: '' }
+  ],
+  ans: R`(q\land r)\to p`, chk: '',
+  zb: { law: '', when: '', key: 'when و whenever و if تجيب الشرط.', trap: '', spot: '' },
+  pr: { q: 'Compute 01101 OR 11011.',
+    in: [ { k: 'الجواب', opts: ['11111', '01001', '10110', '11011'], v: 0, st: 'OR', h: '1 إذا وحدة على الأقل 1.', w: '11111.' } ], s: [['', '']], ans: '11111' } }
+],
+S: [
+  { n: 'عمليات الـ bits', f: R`\text{AND, OR, XOR}`, sym: '', when: '', ex: '', note: 'خانة خانة.' },
+  { n: 'الترجمة', f: R`\text{q if p}\equiv\text{q when p}\equiv p\to q`, sym: '', when: '', ex: '', note: 'only if تجيب النتيجة.' }
+]
+};
+
+ZMD['1-4'] = {
+P: [
+{ src: 'f26', from: 'الفاينل · الفصل الثاني 2026',
+  q: R`Is $((p\to q)\land p)\to q$ a tautology, a contradiction or a contingency?`,
+  ar: 'نشوف إذا الصيغة صح دايماً.',
+  g: [], r: 'نوعها', todo: 'نحاول نخليها F ونشوف.',
+  t: [['tautology', 'صح دايماً'], ['contradiction', 'غلط دايماً'], ['contingency', 'مرة صح ومرة غلط']],
+  law: { f: R`$$a\to b=F\iff a=T,\ b=F$$`, why: 'الصيغة شرطية.', know: '', when: '' },
+  s: [
+    { o: 'نفرض إنها F', e: R`q=F,\quad (p\to q)\land p=T`, x: '', n: '' },
+    { o: 'نتابع', e: R`p=T\Rightarrow p\to q=T\to F=F`, x: 'تناقض، فما تقدر تكون F.', n: '' },
+    { o: 'النتيجة', e: R`\text{tautology}`, x: 'هذي قاعدة modus ponens.' }
+  ],
+  ans: R`\text{tautology}`, chk: '',
+  zb: { law: '', when: '', key: 'جرّب تخليها F.', trap: '', spot: '' },
+  pr: { q: R`Is $(s\land r)\land\neg(s\lor r)$:`,
+    in: [ { k: 'الجواب', opts: ['a contradiction', 'a tautology', 'a contingency'], v: 0, st: '', h: 'لو s ∧ r صح، s ∨ r صح.', w: 'contradiction.' } ], s: [['', '']], ans: 'contradiction' } },
+
+{ src: 'd25', from: 'الميد · الفصل الثاني 2025',
+  q: R`Find the negation of $(p\land q)\to r$ and show $\neg(p\to q)\equiv p\land\neg q$.`,
+  ar: 'نفي الشرطية = الشرط صح والنتيجة غلط.',
+  g: [], r: 'النفي', todo: '',
+  law: { f: R`$$p\to q\equiv\neg p\lor q,\qquad \neg(a\lor b)\equiv\neg a\land\neg b$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'نكتبها OR', e: R`\neg(p\to q)\equiv\neg(\neg p\lor q)`, x: '', n: '' },
+    { o: 'De Morgan', e: R`\equiv\neg\neg p\land\neg q\equiv p\land\neg q`, x: '', n: '' },
+    { o: 'نطبق على السؤال', e: R`\neg((p\land q)\to r)\equiv(p\land q)\land\neg r`, x: '' }
+  ],
+  ans: R`(p\land q)\land\neg r`, chk: '',
+  zb: { law: R`$\neg(a\to b)\equiv a\land\neg b$`, when: '', key: '', trap: R`النفي مو $\neg a\to\neg b$.`, spot: '' },
+  pr: { q: R`$p\land(p\to q)$ is equivalent to:`,
+    in: [ { k: 'الجواب', opts: ['p ∧ q', 'q', 'True', 'False'], v: 0, st: '', h: 'وزّع.', w: 'p ∧ q.' } ], s: [[R`p\land(\neg p\lor q)\equiv p\land q`, '']], ans: 'p ∧ q' } }
+],
+S: [
+  { n: 'أنواع الصيغ', f: R`\text{tautology, contradiction, contingency}`, sym: '', when: '', ex: '', note: '' },
+  { n: 'De Morgan', f: R`\neg(p\land q)\equiv\neg p\lor\neg q`, sym: '', when: '', ex: '', note: R`$\neg(p\to q)\equiv p\land\neg q$` }
+]
+};
+
+ZMD['1-5'] = {
+P: [
+{ src: 'd26a1', from: 'الميد الأول · الفصل الأول 2026',
+  q: '"Every brightly colored parrot can talk." P(x): parrot, C(x): brightly colored, T(x): can talk. Write it with quantifiers.',
+  ar: '«كل» = ∀، ومعها →.',
+  g: ['P, C, T'], r: 'الصيغة', todo: '',
+  t: [['universal ∀', 'لكل'], ['existential ∃', 'يوجد']],
+  law: { f: R`$$\forall x\,(\text{condition}\to\text{result}),\qquad \exists x\,(A\land B)$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'الشرط', e: R`P(x)\land C(x)`, x: 'ببغاء وملوّن.', n: '' },
+    { o: 'الصيغة', e: R`\forall x\,(P(x)\land C(x)\to T(x))`, x: '' }
+  ],
+  ans: R`\forall x\,(P(x)\land C(x)\to T(x))`, chk: '',
+  zb: { law: '∀ مع →، و ∃ مع ∧.', when: '', key: '', trap: '', spot: '' },
+  pr: { q: '"There is an engineering student who is a math major" is:',
+    in: [ { k: 'الجواب', opts: ['∃x (G(x) ∧ M(x))', '∃x (G(x) → M(x))', '∀x (G(x) → M(x))', '∃x (G(x) ∨ M(x))'], v: 0, st: '', h: '∃ مع ∧.', w: '∃x (G(x) ∧ M(x)).' } ], s: [['', '']], ans: '∃x (G(x) ∧ M(x))' } },
+
+{ src: 'f24c', from: 'الفاينل · الفصل الثالث 2024',
+  q: 'Negate "All your friends are funny" in symbols and in English. C(x): x is your friend, F(x): x is funny.',
+  ar: 'نفي ∀ يصير ∃ مع نفي اللي داخل.',
+  g: [], r: 'النفي', todo: '',
+  law: { f: R`$$\neg\forall x\,P(x)\equiv\exists x\,\neg P(x)$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'الأصل', e: R`\forall x\,(C(x)\to F(x))`, x: '', n: '' },
+    { o: 'ننفي', e: R`\exists x\,\neg(C(x)\to F(x))\equiv\exists x\,(C(x)\land\neg F(x))`, x: 'Some friend of yours is not funny.' }
+  ],
+  ans: R`\exists x\,(C(x)\land\neg F(x))`, chk: '',
+  zb: { law: '', when: '', key: '', trap: 'النفي مو «No friend is funny».', spot: '' },
+  pr: { q: 'Over the integers, is ∀n (n² > n) true?',
+    in: [ { k: 'الجواب', opts: ['True', 'False'], v: 1, st: '', h: 'جرّب n = 1.', w: 'False: 1 > 1 غلط.' } ], s: [['', '']], ans: 'False' } }
+],
+S: [
+  { n: 'المكممات', f: R`\forall x(A\to B),\ \exists x(A\land B)`, sym: '', when: '', ex: '', note: '' },
+  { n: 'النفي', f: R`\neg\forall\equiv\exists\neg,\ \neg\exists\equiv\forall\neg`, sym: '', when: '', ex: '', note: '' }
+]
+};
+
+ZMD['1-6'] = {
+P: [
+{ src: 'd26a1', from: 'الميد الأول · الفصل الأول 2026',
+  q: 'Over the integers, P(x, y): x < y. Which is true: ∀x∃y P(x,y), ∃x∀y P(x,y), ∀x∀y P(x,y)?',
+  ar: 'ترتيب المكممات يفرق.',
+  g: ['domain: ℤ'], r: 'الصح', todo: '',
+  t: [['nested quantifiers', 'مكممات متداخلة']],
+  law: { f: R`$$\forall x\exists y\ \ne\ \exists x\forall y$$`, why: '', know: '', when: '' },
+  s: [
+    { o: '∀x∃y', e: R`y=x+1`, x: 'لكل x فيه y أكبر منه، فهي صح.', n: '' },
+    { o: '∃x∀y', e: R`\text{no smallest integer}`, x: 'ما فيه x أصغر من كل الأعداد، فهي غلط.', n: '' },
+    { o: '∀x∀y', e: R`x=2,\ y=1`, x: 'مثال مضاد، فهي غلط.' }
+  ],
+  ans: R`\forall x\exists y\,(x<y)`, chk: '',
+  zb: { law: '', when: '', key: '∀x∃y: كل واحد له. ∃x∀y: واحد للكل.', trap: '', spot: '' },
+  pr: { q: '"A user follows everyone" (F(x, y): x follows y) is:',
+    in: [ { k: 'الجواب', opts: ['∃x∀y F(x, y)', '∀x∃y F(x, y)', '∀y∃x F(x, y)', '∃x∃y F(x, y)'], v: 0, st: '', h: 'مستخدم واحد للكل.', w: '∃x∀y.' } ], s: [['', '']], ans: '∃x∀y F(x, y)' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: 'Negate ∀x∃y (x + y = 0) step by step.',
+  ar: 'ننفي من برا لجوا، وكل مكمم يتقلب.',
+  g: [], r: 'النفي', todo: '',
+  law: { f: R`$$\neg\forall x\exists y\,P\equiv\exists x\forall y\,\neg P$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'الأول', e: R`\exists x\,\neg\exists y\,(x+y=0)`, x: '', n: '' },
+    { o: 'الثاني', e: R`\exists x\forall y\,(x+y\ne0)`, x: '' }
+  ],
+  ans: R`\exists x\forall y\,(x+y\ne0)`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: '"Everyone has helped someone" is:',
+    in: [ { k: 'الجواب', opts: ['∀x∃y H(x, y)', '∃x∀y H(x, y)', '∀x∀y H(x, y)', '∃x∃y H(x, y)'], v: 0, st: '', h: 'كل واحد ساعد واحد.', w: '∀x∃y.' } ], s: [['', '']], ans: '∀x∃y H(x, y)' } }
+],
+S: [
+  { n: 'الترتيب', f: R`\forall x\exists y\ \text{vs}\ \exists x\forall y`, sym: '', when: '', ex: '', note: 'الترتيب يغير المعنى.' },
+  { n: 'النفي', f: R`\neg\forall x\exists y\,P\equiv\exists x\forall y\,\neg P`, sym: '', when: '', ex: '', note: '' }
+]
+};
+
+ZMD['1-7'] = {
+P: [
+{ src: 'd24a', from: 'الميد · الفصل الأول 2024',
+  q: 'Show that the premises p ∧ q, p → r and s lead to the conclusion r ∧ s.',
+  ar: 'نمشي خطوة خطوة، وكل خطوة نكتب اسم القاعدة.',
+  g: ['p ∧ q', 'p → r', 's'], r: 'r ∧ s', todo: '',
+  t: [['modus ponens', 'p و p → q تعطي q'], ['simplification', 'p ∧ q تعطي p']],
+  law: { f: R`$$\frac{p,\ p\to q}{q}\qquad\frac{p\land q}{p}\qquad\frac{p,\ q}{p\land q}$$`, why: '', know: '', when: 'برهان بقواعد الاستنتاج.' },
+  s: [
+    { o: 'Simplification', e: R`p\land q\ \Rightarrow\ p`, x: '', n: '' },
+    { o: 'Modus ponens', e: R`p,\ p\to r\ \Rightarrow\ r`, x: '', n: '' },
+    { o: 'Conjunction', e: R`r,\ s\ \Rightarrow\ r\land s`, x: '' }
+  ],
+  ans: R`r\land s`, chk: '',
+  zb: { law: '', when: '', key: 'اكتب اسم القاعدة جنب كل خطوة.', trap: '', spot: '' },
+  pr: { q: '"If it snows today, the university will close. The university is not closed today." The conclusion is:',
+    in: [ { k: 'الجواب', opts: ['It did not snow today.', 'It snowed today.', 'The university is closed.', 'Nothing can be concluded.'], v: 0, st: 'Modus tollens', h: 'p → q و ¬q.', w: '¬p.' } ], s: [['', '']], ans: 'It did not snow today.' } },
+
+{ src: 'd24c', from: 'الميد · الفصل الثالث 2024',
+  q: 'Is the argument p → q, q ∴ p valid? Name it.',
+  ar: 'نجرب نخلي المقدمات صح والنتيجة غلط.',
+  g: [], r: 'صحيحة أو لا', todo: '',
+  law: { f: R`$$\text{valid}\iff\text{no row with premises }T\text{ and conclusion }F$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'نختار', e: R`p=F,\ q=T`, x: '', n: '' },
+    { o: 'نفحص', e: R`p\to q=T,\ q=T,\ p=F`, x: 'المقدمات صح والنتيجة غلط.' }
+  ],
+  ans: R`\text{invalid (affirming the conclusion)}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: 'تحسبها modus ponens.', spot: '' },
+  pr: { q: '"vanilla or chocolate; not vanilla ∴ chocolate" uses:',
+    in: [ { k: 'الجواب', opts: ['Disjunctive syllogism', 'Modus ponens', 'Hypothetical syllogism', 'Resolution'], v: 0, st: '', h: 'p ∨ q و ¬p.', w: 'Disjunctive syllogism.' } ], s: [['', '']], ans: 'Disjunctive syllogism' } }
+],
+S: [
+  { n: 'القواعد', f: R`\text{MP, MT, HS, DS, resolution}`, sym: '', when: '', ex: '', note: 'MT: p → q و ¬q تعطي ¬p.' },
+  { n: 'المغالطات', f: R`p\to q,\ q\ \therefore p`, sym: '', when: '', ex: '', note: 'غير صحيحة.' }
+]
+};
+
+ZMD['2-1'] = {
+P: [
+{ src: 'd26b', from: 'الميد الثاني · الفصل الثاني 2026',
+  q: R`Find $|\{9,\{9\},\{9,\{9\}\}\}|$ and $|P(\{3,4,\{3,4\}\})|$.`,
+  ar: 'العدد الأصلي = كم عنصر مختلف في المجموعة، والمجموعة اللي داخل المجموعة تنحسب عنصر واحد.',
+  g: [R`$A=\{9,\{9\},\{9,\{9\}\}\}$`, R`$B=\{3,4,\{3,4\}\}$`], r: R`$|A|$ و $|P(B)|$`, todo: 'نعد العناصر، وبعدين نستخدم $2^n$.',
+  t: [['cardinality', 'العدد الأصلي'], ['power set', 'مجموعة القوى: كل المجموعات الجزئية']],
+  law: { f: R`$$|P(S)|=2^{|S|}$$`, why: 'السؤال عن عدد المجموعات الجزئية.', know: '', when: 'أي سؤال power set.' },
+  s: [
+    { o: 'نعد عناصر A', e: R`9,\ \{9\},\ \{9,\{9\}\}\Rightarrow|A|=3`, x: 'ثلاث عناصر مختلفة.', n: '' },
+    { o: 'نعد عناصر B', e: R`3,\ 4,\ \{3,4\}\Rightarrow|B|=3`, x: '', n: '' },
+    { o: 'مجموعة القوى', e: R`|P(B)|=2^3=8`, x: '' }
+  ],
+  ans: R`|A|=3,\quad|P(B)|=8`, chk: '',
+  zb: { law: R`$|P(S)|=2^n$`, when: '', key: 'المجموعة الداخلية عنصر واحد.', trap: 'تفكيك المجموعة الداخلية.', spot: 'cardinality / power set.' },
+  pr: { q: R`Find $|\{1,\{2,2\},1\}|$.`,
+    in: [ { k: 'العدد', v: 2, st: 'التكرار', h: 'التكرار ما ينحسب.', w: R`$\{1,\{2\}\}$ عنصرين.` } ], s: [[R`\{1,\{2\}\}`, '']], ans: '$2$' } },
+
+{ src: 'd26b', from: 'الميد الثاني · الفصل الثاني 2026',
+  q: R`$C=\{1,2\}$, $D=\{3,4\}$. Find $D\times C$.`,
+  ar: 'الضرب الديكارتي: كل الأزواج (عنصر من الأولى، عنصر من الثانية) بالترتيب.',
+  g: [R`$C=\{1,2\},\ D=\{3,4\}$`], r: R`$D\times C$`, todo: '',
+  law: { f: R`$$A\times B=\{(a,b)\mid a\in A,\ b\in B\},\quad|A\times B|=|A||B|$$`, why: '', know: 'الترتيب مهم: الأول من D.', when: '' },
+  s: [
+    { o: 'نبدأ بـ 3', e: R`(3,1),\ (3,2)`, x: '', n: '' },
+    { o: 'ثم 4', e: R`(4,1),\ (4,2)`, x: '' }
+  ],
+  ans: R`D\times C=\{(3,1),(3,2),(4,1),(4,2)\}`, chk: R`$|D\times C|=2\cdot2=4$.`,
+  zb: { law: '', when: '', key: 'أول عنصر من المجموعة الأولى.', trap: R`$D\times C\ne C\times D$.`, spot: '' },
+  pr: { q: R`If $|A|=3$ and $|B|=4$, find $|A\times B|$.`,
+    in: [ { k: 'العدد', v: 12, st: '', h: R`$|A||B|$.`, w: '$12$.' } ], s: [[R`3\cdot4`, '']], ans: '$12$' } }
+],
+S: [
+  { n: 'العدد الأصلي', f: R`|S|`, sym: '', when: '', ex: R`$|\{\emptyset\}|=1$`, note: 'التكرار ما ينحسب.' },
+  { n: 'مجموعة القوى والضرب', f: R`|P(S)|=2^n,\ |A\times B|=|A||B|`, sym: '', when: '', ex: '', note: '' }
+]
+};
+
+ZMD['2-2'] = {
+P: [
+{ src: 'f26', from: 'الفاينل · الفصل الثاني 2026 · سؤال 2C',
+  q: R`$U=\{1,\dots,10\}$, $A=\{1,2,4,8,9\}$, $B=\{4,5,6,10\}$, $C=\{1,5,4,2\}$. Write the bit strings of $A$, $\bar A$ and $A\cap(C-B)$.`,
+  ar: 'الـ bit string: خانة لكل عنصر من U بالترتيب، 1 إذا العنصر موجود.',
+  g: ['U من 1 إلى 10'], r: 'ثلاث bit strings', todo: '',
+  t: [['complement', 'المكملة: اللي في U ومو في A'], ['difference', 'C − B: في C ومو في B']],
+  law: { f: R`$$\bar A=U-A,\qquad C-B=\{x\in C\mid x\notin B\}$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'A', e: R`1101000110`, x: 'الخانات 1، 2، 4، 8، 9.', n: '' },
+    { o: 'المكملة', e: R`\bar A=0010111001`, x: 'نقلب كل خانة.', n: '' },
+    { o: 'C − B', e: R`C-B=\{1,2\}`, x: '4 و 5 في B.', n: '' },
+    { o: 'التقاطع', e: R`A\cap\{1,2\}=\{1,2\}=1100000000`, x: '' }
+  ],
+  ans: R`1101000110,\ 0010111001,\ 1100000000`, chk: '',
+  zb: { law: '', when: '', key: 'رتّب الخانات حسب U.', trap: '', spot: 'bit string.' },
+  pr: { q: R`$A=\{1,3,4,8\}$, $B=\{4,6,7\}$. Find $|(A-B)\cap(A\cup B)|$.`,
+    in: [ { k: 'العدد', v: 3, st: '', h: R`$A-B=\{1,3,8\}$.`, w: R`$\{1,3,8\}$.` } ], s: [[R`A-B\subseteq A\cup B`, '']], ans: '$3$' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: R`Use De Morgan to simplify $\overline{A\cup B}$ and check with $U=\{1,\dots,5\}$, $A=\{1,2\}$, $B=\{2,3\}$.`,
+  ar: '', g: [], r: R`$\overline{A\cup B}$`, todo: '',
+  law: { f: R`$$\overline{A\cup B}=\bar A\cap\bar B$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'الاتحاد', e: R`A\cup B=\{1,2,3\}\Rightarrow\overline{A\cup B}=\{4,5\}`, x: '', n: '' },
+    { o: 'التحقق', e: R`\bar A\cap\bar B=\{3,4,5\}\cap\{1,4,5\}=\{4,5\}`, x: '' }
+  ],
+  ans: R`\{4,5\}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`With the same sets, find $|\bar A\cup\bar B|$.`,
+    in: [ { k: 'العدد', v: 4, st: '', h: R`$=\overline{A\cap B}$.`, w: R`$A\cap B=\{2\}$.` } ], s: [[R`\overline{\{2\}}=\{1,3,4,5\}`, '']], ans: '$4$' } }
+],
+S: [
+  { n: 'العمليات', f: R`\cup,\ \cap,\ -,\ \bar A`, sym: '', when: '', ex: '', note: '' },
+  { n: 'De Morgan', f: R`\overline{A\cup B}=\bar A\cap\bar B`, sym: '', when: '', ex: '', note: '' }
+]
+};
+
+ZMD['2-3'] = {
+P: [
+{ src: 'd24c', from: 'الميد · الفصل الثالث 2024',
+  q: R`$R=\{(1,1),(1,4),(2,3),(2,4),(3,1),(3,4)\}$ on $\{1,2,3,4\}$. Is $R$ reflexive, symmetric, antisymmetric, transitive?`,
+  ar: 'نفحص كل خاصية بتعريفها.',
+  g: ['A = {1, 2, 3, 4}'], r: 'Yes/No لكل خاصية', todo: '',
+  t: [['reflexive', '(a, a) لكل a'], ['symmetric', '(a, b) ⇒ (b, a)'], ['antisymmetric', '(a, b) و (b, a) ⇒ a = b'], ['transitive', '(a, b) و (b, c) ⇒ (a, c)']],
+  law: { f: R`$$\text{reflexive: }(a,a)\ \forall a$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'Reflexive', e: R`(2,2)\notin R`, x: 'No.', n: '' },
+    { o: 'Symmetric', e: R`(1,4)\in R,\ (4,1)\notin R`, x: 'No.', n: '' },
+    { o: 'Antisymmetric', e: R`\text{no pair }(a,b),(b,a),\ a\ne b`, x: 'Yes.', n: '' },
+    { o: 'Transitive', e: R`(2,3),(3,1)\in R,\ (2,1)\notin R`, x: 'No.' }
+  ],
+  ans: R`\text{No, No, Yes, No}`, chk: '',
+  zb: { law: '', when: '', key: 'دوّر على مثال مضاد واحد.', trap: '', spot: '' },
+  pr: { q: 'R = all nine pairs on {0, 1, 2}. Is it antisymmetric?',
+    in: [ { k: 'الجواب', opts: ['Yes', 'No'], v: 1, st: '', h: '(0, 1) و (1, 0) موجودين.', w: 'No.' } ], s: [['', '']], ans: 'No' } },
+
+{ src: 'd24a', from: 'الميد · الفصل الأول 2024',
+  q: 'R on ℝ: x R y ⇔ x = 2y. Check the four properties.',
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$x=2y$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'Reflexive', e: R`1\ne2\cdot1`, x: 'No.', n: '' },
+    { o: 'Symmetric', e: R`(2,1)\in R,\ (1,2)\notin R`, x: 'No.', n: '' },
+    { o: 'Antisymmetric', e: R`x=2y,\ y=2x\Rightarrow x=y=0`, x: 'Yes.', n: '' },
+    { o: 'Transitive', e: R`(4,2),(2,1)\in R,\ (4,1)\notin R`, x: 'No.' }
+  ],
+  ans: R`\text{No, No, Yes, No}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'Relation "≤" on ℤ is symmetric?',
+    in: [ { k: 'الجواب', opts: ['Yes', 'No'], v: 1, st: '', h: '1 ≤ 2 بس 2 ≤ 1 غلط.', w: 'No.' } ], s: [['', '']], ans: 'No' } }
+],
+S: [
+  { n: 'الخصائص', f: R`\text{reflexive, symmetric, antisymmetric, transitive}`, sym: '', when: '', ex: '', note: 'مثال مضاد واحد يكفي لـ No.' }
+]
+};
+
+ZMD['2-4'] = {
+P: [
+{ src: 'd25', from: 'الميد · الفصل الثاني 2025',
+  q: 'R on ℤ: a R b ⇔ 3 | (a − b). Is R an equivalence relation?',
+  ar: 'علاقة التكافؤ = reflexive و symmetric و transitive.',
+  g: [], r: 'equivalence أو لا', todo: '',
+  t: [['equivalence relation', 'علاقة تكافؤ'], ['equivalence class', 'صنف التكافؤ']],
+  law: { f: R`$$\text{equivalence}=\text{reflexive}+\text{symmetric}+\text{transitive}$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'Reflexive', e: R`a-a=0=3\cdot0`, x: '', n: '' },
+    { o: 'Symmetric', e: R`a-b=3k\Rightarrow b-a=3(-k)`, x: '', n: '' },
+    { o: 'Transitive', e: R`a-c=(a-b)+(b-c)=3(k+m)`, x: '' }
+  ],
+  ans: R`\text{equivalence relation}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'How many equivalence classes does a R b ⇔ 3 | (a − b) have?',
+    in: [ { k: 'العدد', v: 3, st: '', h: 'باقي القسمة على 3.', w: '0، 1، 2.' } ], s: [['', '']], ans: '$3$' } },
+
+{ src: 'd24c', from: 'الميد · الفصل الثالث 2024',
+  q: 'On ℤ⁺, a R b ⇔ a/b is an integer. Is R a partial order?',
+  ar: 'الترتيب الجزئي = reflexive و antisymmetric و transitive.',
+  g: [], r: '', todo: '',
+  law: { f: R`$$\text{partial order}=\text{reflexive}+\text{antisymmetric}+\text{transitive}$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'Reflexive', e: R`a/a=1`, x: 'Yes.', n: '' },
+    { o: 'Antisymmetric', e: R`a/b,\ b/a\in\mathbb Z^+\Rightarrow a=b`, x: 'Yes.', n: '' },
+    { o: 'Transitive', e: R`\frac ac=\frac ab\cdot\frac bc`, x: 'Yes.' }
+  ],
+  ans: R`\text{partial order}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'Is it symmetric?',
+    in: [ { k: 'الجواب', opts: ['Yes', 'No'], v: 1, st: '', h: '4/2 = 2 بس 2/4 مو صحيح.', w: 'No.' } ], s: [['', '']], ans: 'No' } }
+],
+S: [
+  { n: 'التكافؤ', f: R`\text{R + S + T}`, sym: '', when: '', ex: '', note: '' },
+  { n: 'الترتيب الجزئي', f: R`\text{R + A + T}`, sym: '', when: '', ex: '', note: 'poset.' }
+]
+};
+
+ZMD['2-5'] = {
+P: [
+{ src: 'f26', from: 'الفاينل · الفصل الثاني 2026 · سؤال 2D',
+  q: 'A = {1, 2, 3, 4}, B = {a, b, c, d, e}. R1 = {(1,a), (1,b), (2,c), (3,d), (4,e)}, R2 = {(1,a), (2,b), (3,c), (4,b)}. Which is a function? Is it injective, surjective, bijective?',
+  ar: 'الدالة: كل عنصر من A له صورة وحدة بالضبط.',
+  g: [], r: '', todo: '',
+  t: [['injective', 'one-to-one: ما فيه عنصرين لنفس الصورة'], ['surjective', 'onto: كل عنصر في B عليه سهم']],
+  law: { f: R`$$f(a)=f(b)\Rightarrow a=b$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'R1', e: R`1\mapsto a,\ 1\mapsto b`, x: '1 له صورتين، فمو دالة.', n: '' },
+    { o: 'R2 دالة', e: R`2\mapsto b,\ 4\mapsto b`, x: 'مو injective.', n: '' },
+    { o: 'Onto؟', e: R`d,e\ \text{have no arrow}`, x: 'مو surjective، ومو bijective.' }
+  ],
+  ans: R`\text{R1: No; R2: function, not injective, not surjective}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'f: ℝ → ℝ, f(x) = −3x² + 7. Is it injective?',
+    in: [ { k: 'الجواب', opts: ['Yes', 'No'], v: 1, st: '', h: 'f(1) = f(−1).', w: 'No.' } ], s: [['', '']], ans: 'No' } },
+
+{ src: 'd25', from: 'الميد · الفصل الثاني 2025',
+  q: 'f: ℝ → ℝ, f(x) = 2x + 1. Is it a bijection?',
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$\text{bijection}=\text{injective}+\text{surjective}$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'Injective', e: R`2a+1=2b+1\Rightarrow a=b`, x: '', n: '' },
+    { o: 'Surjective', e: R`x=\frac{y-1}2\Rightarrow f(x)=y`, x: '' }
+  ],
+  ans: R`\text{bijection}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'f: ℝ → ℝ, f(x) = −3x + 4. Is it a bijection?',
+    in: [ { k: 'الجواب', opts: ['Yes', 'No'], v: 0, st: '', h: 'خطية بميل غير صفر.', w: 'Yes.' } ], s: [['', '']], ans: 'Yes' } }
+],
+S: [
+  { n: 'أنواع الدوال', f: R`\text{injective, surjective, bijective}`, sym: '', when: '', ex: '', note: '' }
+]
+};
+
+ZMD['2-6'] = {
+P: [
+{ src: 'd26b', from: 'الميد الثاني · الفصل الثاني 2026',
+  q: R`$g(x)=x+4$, $h(x)=x^2-2x$. Find $(h\circ g)(x)$ and $(h\circ g)(-2)$.`,
+  ar: 'التركيب: نحط g داخل h.',
+  g: [], r: '', todo: '',
+  t: [['composition', 'تركيب الدوال']],
+  law: { f: R`$$(h\circ g)(x)=h(g(x))$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'نعوض', e: R`h(x+4)=(x+4)^2-2(x+4)`, x: '', n: '' },
+    { o: 'نبسط', e: R`=x^2+8x+16-2x-8=x^2+6x+8`, x: '', n: '' },
+    { o: 'القيمة', e: R`4-12+8=0`, x: '' }
+  ],
+  ans: R`x^2+6x+8,\quad0`, chk: '',
+  zb: { law: '', when: '', key: '', trap: R`$h\circ g\ne g\circ h$.`, spot: '' },
+  pr: { q: R`$f(x)=2x+1$, $g(x)=3x+4$. Find $(f\circ g)(1)$.`,
+    in: [ { k: 'القيمة', v: 15, st: '', h: R`$g(1)=7$.`, w: R`$f(7)=15$.` } ], s: [[R`6x+9`, '']], ans: '$15$' } },
+
+{ src: 'd25', from: 'الميد · الفصل الثاني 2025',
+  q: R`Find $f^{-1}$ for $f(x)=2x+1$.`,
+  ar: 'نكتب y = f(x) ونعزل x.',
+  g: [], r: '', todo: '',
+  law: { f: R`$$y=f(x)\Rightarrow x=f^{-1}(y)$$`, why: '', know: 'لازم f تكون bijection.', when: '' },
+  s: [
+    { o: 'نعزل', e: R`y=2x+1\Rightarrow x=\frac{y-1}2`, x: '', n: '' },
+    { o: 'نكتبها', e: R`f^{-1}(x)=\frac{x-1}2`, x: '' }
+  ],
+  ans: R`f^{-1}(x)=\frac{x-1}2`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`Find $\lceil 2.3\rceil+\lfloor-1.5\rfloor$.`,
+    in: [ { k: 'القيمة', v: 1, st: '', h: R`$3+(-2)$.`, w: '$1$.' } ], s: [[R`3-2`, '']], ans: '$1$' } }
+],
+S: [
+  { n: 'التركيب', f: R`(f\circ g)(x)=f(g(x))`, sym: '', when: '', ex: '', note: '' },
+  { n: 'المعكوس', f: R`y=f(x)\to x=f^{-1}(y)`, sym: '', when: 'bijection', ex: '', note: '' }
+]
+};
+
+ZMD['3-1'] = {
+P: [
+{ src: 'd26a2', from: 'الميد الثاني · الفصل الأول 2026',
+  q: 'Give a direct proof: if n is an odd integer, then 5n + 6 is odd.',
+  ar: 'البرهان المباشر: نفترض الشرط ونوصل للنتيجة بالتعريفات.',
+  g: ['n odd'], r: '5n + 6 odd', todo: 'نكتب n = 2k + 1 ونعوض.',
+  t: [['direct proof', 'برهان مباشر'], ['odd', 'فردي: 2k + 1']],
+  law: { f: R`$$\text{odd}=2k+1,\qquad\text{even}=2k$$`, why: 'السؤال عن فردي وزوجي.', know: '', when: '' },
+  s: [
+    { o: 'نفترض', e: R`n=2k+1,\ k\in\mathbb Z`, x: '', n: '' },
+    { o: 'نعوض', e: R`5n+6=10k+5+6=10k+11`, x: '', n: '' },
+    { o: 'نكتبها بشكل فردي', e: R`=2(5k+5)+1`, x: 'بما إن 5k + 5 عدد صحيح، فالناتج فردي.' }
+  ],
+  ans: R`5n+6=2(5k+5)+1\ \text{is odd}`, chk: '',
+  zb: { law: '', when: '', key: 'اكتب الناتج بالشكل 2(…) + 1.', trap: 'تجربة أمثلة بدل البرهان.', spot: 'direct proof.' },
+  pr: { q: 'If n is even, then n² is:',
+    in: [ { k: 'الجواب', opts: ['even', 'odd'], v: 0, st: '', h: R`$n=2k\Rightarrow n^2=2(2k^2)$.`, w: 'even.' } ], s: [[R`4k^2=2(2k^2)`, '']], ans: 'even' } },
+
+{ src: 'd26a2', from: 'الميد الثاني · الفصل الأول 2026',
+  q: 'Prove: if r and s are rational, then rs is rational.',
+  ar: 'النسبي = كسر a/b و b ≠ 0.',
+  g: [], r: '', todo: '',
+  law: { f: R`$$r=\frac ab,\ s=\frac cd,\ b,d\ne0$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'نفترض', e: R`r=\frac ab,\ s=\frac cd`, x: '', n: '' },
+    { o: 'نضرب', e: R`rs=\frac{ac}{bd},\ bd\ne0`, x: 'بسط ومقام أعداد صحيحة.' }
+  ],
+  ans: R`rs=\frac{ac}{bd}\in\mathbb Q`, chk: '',
+  zb: { law: '', when: '', key: 'اذكر b ≠ 0 و d ≠ 0.', trap: '', spot: '' },
+  pr: { q: 'A statement accepted as true without proof is called:',
+    in: [ { k: 'الجواب', opts: ['axiom', 'theorem', 'lemma', 'corollary'], v: 0, st: '', h: '', w: 'axiom.' } ], s: [['', '']], ans: 'axiom' } }
+],
+S: [
+  { n: 'البرهان المباشر', f: R`p\Rightarrow\dots\Rightarrow q`, sym: '', when: '', ex: '', note: 'odd = 2k + 1.' }
+]
+};
+
+ZMD['3-2'] = {
+P: [
+{ src: 'nt', from: 'سؤال تدريبي على نمط الفاينل',
+  q: 'Prove by contraposition: if n² − 1 is odd, then n is even.',
+  ar: 'نثبت المعاكس الإيجابي: إذا n فردي، فـ n² − 1 زوجي.',
+  g: [], r: '', todo: '',
+  t: [['contraposition', 'نثبت ¬q → ¬p']],
+  law: { f: R`$$p\to q\equiv\neg q\to\neg p$$`, why: 'البرهان المباشر صعب هنا.', know: '', when: '' },
+  s: [
+    { o: 'نفترض النفي', e: R`n=2k+1`, x: '', n: '' },
+    { o: 'نحسب', e: R`n^2-1=4k^2+4k=2(2k^2+2k)`, x: 'زوجي، فـ ¬p صح.' }
+  ],
+  ans: R`n\text{ odd}\Rightarrow n^2-1\text{ even}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: 'indirect proof.' },
+  pr: { q: '"To prove p → q we show that p is false." This is a:',
+    in: [ { k: 'الجواب', opts: ['vacuous proof', 'trivial proof', 'proof by contradiction', 'direct proof'], v: 0, st: '', h: 'الشرط غلط.', w: 'vacuous.' } ], s: [['', '']], ans: 'vacuous proof' } },
+
+{ src: 'f24c', from: 'الفاينل · الفصل الثالث 2024',
+  q: 'An indirect proof of p → q is a direct proof of which statement?',
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$\neg q\to\neg p$$`, why: '', know: '', when: '' },
+  s: [ { o: 'المعاكس الإيجابي', e: R`\neg q\to\neg p`, x: 'يكافئ الأصل.' } ],
+  ans: R`\neg q\to\neg p`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: '"To prove p → q we show q is true." This is a:',
+    in: [ { k: 'الجواب', opts: ['trivial proof', 'vacuous proof', 'counterexample'], v: 0, st: '', h: 'النتيجة صح.', w: 'trivial.' } ], s: [['', '']], ans: 'trivial proof' } }
+],
+S: [
+  { n: 'أنواع البرهان', f: R`\text{contraposition, vacuous, trivial}`, sym: '', when: '', ex: '', note: '' }
+]
+};
+
+ZMD['3-3'] = {
+P: [
+{ src: 'f26', from: 'الفاينل · الفصل الثاني 2026 · سؤال 3B',
+  q: 'Give a counterexample: "the sum of any two primes is prime."',
+  ar: 'المثال المضاد: حالة وحدة يكون فيها الشرط صح والنتيجة غلط.',
+  g: [], r: 'مثال مضاد', todo: '',
+  t: [['counterexample', 'مثال مضاد']],
+  law: { f: R`$$\neg\forall x\,P(x)\equiv\exists x\,\neg P(x)$$`, why: '', know: '', when: 'نقض عبارة عامة.' },
+  s: [
+    { o: 'نجرب', e: R`2+3=5`, x: 'أولي، ما ينفع.', n: '' },
+    { o: 'نجرب أولين فرديين', e: R`3+5=8`, x: '8 مو أولي.' }
+  ],
+  ans: R`3+5=8`, chk: '',
+  zb: { law: '', when: '', key: 'مثال واحد يكفي للنقض.', trap: '', spot: '' },
+  pr: { q: 'Which can only be used in disproving statements?',
+    in: [ { k: 'الجواب', opts: ['Counterexample', 'Direct proof', 'Contraposition', 'Induction'], v: 0, st: '', h: '', w: 'Counterexample.' } ], s: [['', '']], ans: 'Counterexample' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: R`Prove by contradiction that $\sqrt2$ is irrational. Which assumption do we start with?`,
+  ar: 'نفترض عكس المطلوب ونوصل لتناقض.',
+  g: [], r: '', todo: '',
+  law: { f: R`$$\neg p\Rightarrow F\ \therefore\ p$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'نفترض', e: R`\sqrt2=\frac ab,\ \gcd(a,b)=1`, x: '', n: '' },
+    { o: 'نربع', e: R`a^2=2b^2\Rightarrow a\text{ even}`, x: '', n: '' },
+    { o: 'التناقض', e: R`a=2c\Rightarrow b^2=2c^2\Rightarrow b\text{ even}`, x: 'a و b زوجيين، وهذا يناقض إن ما بينهم عامل مشترك.' }
+  ],
+  ans: R`\sqrt2\notin\mathbb Q`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'Proof by contradiction starts by assuming:',
+    in: [ { k: 'الجواب', opts: ['the negation of the statement', 'the statement', 'the converse'], v: 0, st: '', h: '', w: 'النفي.' } ], s: [['', '']], ans: 'negation' } }
+],
+S: [
+  { n: 'التناقض', f: R`\neg p\to F`, sym: '', when: '', ex: '', note: '' },
+  { n: 'المثال المضاد', f: R`\exists x\,\neg P(x)`, sym: '', when: 'للنقض بس', ex: '', note: '' }
+]
+};
+
+ZMD['3-4'] = {
+P: [
+{ src: 'f26', from: 'الفاينل · الفصل الثاني 2026 · سؤال 3D',
+  q: R`Prove by induction: $3+3^2+\dots+3^n=\dfrac{3^{n+1}-3}{2}$ for $n\ge1$.`,
+  ar: 'الاستقراء: الأساس، ثم نفترض صحتها عند k ونثبتها عند k + 1.',
+  g: [], r: '', todo: '',
+  t: [['basis step', 'خطوة الأساس'], ['inductive hypothesis', 'فرض الاستقراء']],
+  law: { f: R`$$P(1)\ \land\ (P(k)\to P(k+1))$$`, why: '', know: '', when: 'سؤال مجموع لكل n.' },
+  s: [
+    { o: 'الأساس', e: R`n=1:\ 3=\frac{9-3}2`, x: 'صح.', n: '' },
+    { o: 'الفرض', e: R`3+\dots+3^k=\frac{3^{k+1}-3}2`, x: '', n: '' },
+    { o: 'الخطوة', e: R`\frac{3^{k+1}-3}2+3^{k+1}=\frac{3\cdot3^{k+1}-3}2=\frac{3^{k+2}-3}2`, x: 'هذي P(k + 1).' }
+  ],
+  ans: R`P(n)\ \text{true for all } n\ge1`, chk: '',
+  zb: { law: '', when: '', key: 'أضف الحد k + 1 للطرفين.', trap: 'نسيان الأساس.', spot: '' },
+  pr: { q: R`Using $1+2+\dots+n=\frac{n(n+1)}2$, find the sum for $n=20$.`,
+    in: [ { k: 'المجموع', v: 210, st: '', h: R`$\frac{20\cdot21}2$.`, w: '$210$.' } ], s: [['', '']], ans: '$210$' } },
+
+{ src: 'f24c', from: 'الفاينل · الفصل الثالث 2024',
+  q: R`Prove $1+2+\dots+n=\frac{n(n+1)}2$. What must be shown in the inductive step?`,
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$\frac{k(k+1)}2+(k+1)$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'نجمع', e: R`\frac{k(k+1)}2+(k+1)=\frac{(k+1)(k+2)}2`, x: 'هذي P(k + 1).' }
+  ],
+  ans: R`\frac{(k+1)(k+2)}2`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'The basis step for a statement "for all n ≥ 3" checks:',
+    in: [ { k: 'الجواب', opts: ['P(3)', 'P(1)', 'P(0)', 'P(k)'], v: 0, st: '', h: '', w: 'P(3).' } ], s: [['', '']], ans: 'P(3)' } }
+],
+S: [
+  { n: 'الاستقراء', f: R`P(n_0),\ P(k)\to P(k+1)`, sym: '', when: '', ex: '', note: '' }
+]
+};
+
+ZMD['3-5'] = {
+P: [
+{ src: 'f24c', from: 'الفاينل · الفصل الثالث 2024',
+  q: 'Use strong induction: every amount n ≥ 24 cents can be formed with 5-cent and 7-cent stamps.',
+  ar: 'الاستقراء القوي: نثبت حالات أساس كثيرة، وبعدين نرجع لحالة قبلها بـ 5.',
+  g: [], r: '', todo: '',
+  t: [['strong induction', 'استقراء قوي (complete induction)']],
+  law: { f: R`$$P(24),\dots,P(28)\ \land\ P(n-5)\to P(n)$$`, why: 'الطابع 5، فنحتاج 5 حالات أساس.', know: '', when: '' },
+  s: [
+    { o: 'الأساس', e: R`24=2\cdot5+2\cdot7,\ 25=5\cdot5,\ 26=5+3\cdot7,\ 27=4\cdot5+7,\ 28=4\cdot7`, x: '', n: '' },
+    { o: 'الخطوة', e: R`n\ge29:\ P(n-5)\Rightarrow n=(n-5)+5`, x: 'نضيف طابع 5.' }
+  ],
+  ans: R`\text{true for all } n\ge24`, chk: '',
+  zb: { law: '', when: '', key: 'عدد حالات الأساس = قيمة أصغر طابع.', trap: '', spot: '' },
+  pr: { q: 'How many 5c and 7c stamps make 26 cents? Write the number of 7c stamps.',
+    in: [ { k: '7c', v: 3, st: '', h: '26 − 21 = 5.', w: '3.' } ], s: [['', '']], ans: '$3$' } },
+
+{ src: 'f24c', from: 'الفاينل · الفصل الثالث 2024',
+  q: 'True or false: strong induction is also called complete induction.',
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$P(1)\land\dots\land P(k)\to P(k+1)$$`, why: '', know: '', when: '' },
+  s: [ { o: 'التعريف', e: R`\text{complete induction}`, x: 'True.' } ],
+  ans: R`\text{True}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'In strong induction the hypothesis assumes:',
+    in: [ { k: 'الجواب', opts: ['P(j) for all j ≤ k', 'P(k) only', 'P(k + 1)'], v: 0, st: '', h: '', w: 'كل الحالات قبل.' } ], s: [['', '']], ans: 'P(j) for all j ≤ k' } }
+],
+S: [ { n: 'الاستقراء القوي', f: R`P(n_0..n_1),\ \forall j\le k\,P(j)\to P(k+1)`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['3-6'] = {
+P: [
+{ src: 'f26', from: 'الفاينل · الفصل الثاني 2026 · سؤال 2B',
+  q: R`$f(0)=1$ and $f(n)=2^{f(n-1)}$. Find $f(1)$, $f(2)$, $f(3)$.`,
+  ar: 'التعريف التكراري: نبدأ من الأساس ونطلع خطوة خطوة.',
+  g: [R`$f(0)=1$`], r: '', todo: '',
+  t: [['recursive definition', 'تعريف تكراري']],
+  law: { f: R`$$f(n)=2^{f(n-1)}$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'f(1)', e: R`2^{1}=2`, x: '', n: '' },
+    { o: 'f(2)', e: R`2^{2}=4`, x: '', n: '' },
+    { o: 'f(3)', e: R`2^{4}=16`, x: '' }
+  ],
+  ans: R`2,\ 4,\ 16`, chk: '',
+  zb: { law: '', when: '', key: 'استخدم القيمة اللي قبلها.', trap: '', spot: '' },
+  pr: { q: R`$f(0)=1$, $f(n)=f(n-1)+2$. Find $f(3)$.`,
+    in: [ { k: 'f(3)', v: 7, st: '', h: '1، 3، 5، 7.', w: '$7$.' } ], s: [['', '']], ans: '$7$' } },
+
+{ src: 'f24c', from: 'الفاينل · الفصل الثالث 2024',
+  q: R`$f(0)=3$, $f(n+1)=2f(n)+3$. Find $f(3)$.`,
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$f(n+1)=2f(n)+3$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'f(1), f(2)', e: R`9,\ 21`, x: '', n: '' },
+    { o: 'f(3)', e: R`2\cdot21+3=45`, x: '' }
+  ],
+  ans: '45', chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`Fibonacci $f_0=0,f_1=1$. Find $f_6$.`,
+    in: [ { k: 'f₆', v: 8, st: '', h: '0, 1, 1, 2, 3, 5, 8.', w: '$8$.' } ], s: [['', '']], ans: '$8$' } }
+],
+S: [ { n: 'التعريف التكراري', f: R`\text{basis}+\text{recursive step}`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['4-1'] = {
+P: [
+{ src: 'nt', from: 'سؤال تدريبي على نمط الفاينل',
+  q: 'How many strings of 4 letters (26 letters) are there (a) with repetition, (b) with all letters different?',
+  ar: 'خانات ورا بعض = ضرب. «مختلفة» تنقص الخيارات كل مرة.',
+  g: ['26 letters', 'length 4'], r: 'العدد', todo: '',
+  t: [['product rule', 'قاعدة الضرب']],
+  law: { f: R`$$n_1\cdot n_2\cdots n_k$$`, why: 'اختيارات متتالية.', know: '', when: '«و» أو «ثم».' },
+  s: [
+    { o: 'مع تكرار', e: R`26^4=456976`, x: '', n: '' },
+    { o: 'بدون تكرار', e: R`26\cdot25\cdot24\cdot23=358800`, x: '' }
+  ],
+  ans: R`456976,\ 358800`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'How many 3-digit numbers (100 to 999) are there?',
+    in: [ { k: 'العدد', v: 900, st: '', h: 'أول خانة ما تكون 0.', w: R`$9\cdot10\cdot10$.` } ], s: [['', '']], ans: '$900$' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: 'How many bit strings of length 8 start with 1 or end with 00?',
+  ar: 'فيه تداخل، فنطرح المشترك.',
+  g: [], r: '', todo: '',
+  t: [['inclusion–exclusion', 'قاعدة الطرح']],
+  law: { f: R`$$|A\cup B|=|A|+|B|-|A\cap B|$$`, why: '', know: '', when: '«أو» مع تداخل.' },
+  s: [
+    { o: 'يبدأ بـ 1', e: R`2^7=128`, x: '', n: '' },
+    { o: 'ينتهي بـ 00', e: R`2^6=64`, x: '', n: '' },
+    { o: 'الاثنين', e: R`2^5=32\Rightarrow128+64-32=160`, x: '' }
+  ],
+  ans: '160', chk: '',
+  zb: { law: '', when: '', key: '', trap: 'نسيان الطرح.', spot: '' },
+  pr: { q: 'A student picks a project from 23, 15 or 19 projects in three lists (no overlap). How many choices?',
+    in: [ { k: 'العدد', v: 57, st: '', h: 'جمع.', w: '$57$.' } ], s: [['', '']], ans: '$57$' } }
+],
+S: [ { n: 'قواعد العد', f: R`\times,\ +,\ |A|+|B|-|A\cap B|`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['4-2'] = {
+P: [
+{ src: 'nt', from: 'سؤال تدريبي على نمط الفاينل',
+  q: 'Among 100 people, at least how many were born in the same month?',
+  ar: 'برج الحمام المعمم: نقسم ونقرب لفوق.',
+  g: ['N = 100', 'k = 12'], r: '', todo: '',
+  t: [['pigeonhole principle', 'مبدأ برج الحمام']],
+  law: { f: R`$$\left\lceil\frac Nk\right\rceil$$`, why: '', know: '', when: '«at least».' },
+  s: [
+    { o: 'القسمة', e: R`\frac{100}{12}\approx8.33`, x: '', n: '' },
+    { o: 'لفوق', e: R`\lceil8.33\rceil=9`, x: '' }
+  ],
+  ans: '9', chk: '',
+  zb: { law: '', when: '', key: 'قرّب لفوق.', trap: '8 بدل 9.', spot: '' },
+  pr: { q: 'How many students guarantee that at least 6 get the same grade (5 grades)?',
+    in: [ { k: 'العدد', v: 26, st: '', h: R`$k(m-1)+1$.`, w: R`$5\cdot5+1$.` } ], s: [['', '']], ans: '$26$' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: 'A drawer has black and white socks. How many must you take to be sure of a matching pair?',
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$k(m-1)+1$$`, why: '', know: '', when: '' },
+  s: [ { o: 'نطبق', e: R`2(2-1)+1=3`, x: '' } ],
+  ans: '3', chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'Minimum people so that 2 share a birthday (366 days)?',
+    in: [ { k: 'العدد', v: 367, st: '', h: '366 + 1.', w: '$367$.' } ], s: [['', '']], ans: '$367$' } }
+],
+S: [ { n: 'برج الحمام', f: R`\lceil N/k\rceil,\ k(m-1)+1`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['4-3'] = {
+P: [
+{ src: 'nt', from: 'سؤال تدريبي على نمط الفاينل',
+  q: 'How many bit strings of length 10 contain exactly four 1s?',
+  ar: 'نختار أماكن الواحدات، والترتيب ما يفرق، فتوافيق.',
+  g: ['n = 10', 'r = 4'], r: '', todo: '',
+  t: [['combination', 'توافيق: الترتيب ما يهم'], ['permutation', 'تباديل: الترتيب يهم']],
+  law: { f: R`$$C(n,r)=\frac{n!}{r!(n-r)!}$$`, why: '', know: '', when: '' },
+  s: [ { o: 'نحسب', e: R`C(10,4)=\frac{10\cdot9\cdot8\cdot7}{24}=210`, x: '' } ],
+  ans: '210', chk: '',
+  zb: { law: '', when: '', key: 'الترتيب يفرق؟ P، ما يفرق؟ C.', trap: '', spot: '' },
+  pr: { q: 'In how many ways can a president and a vice-president be chosen from 10 people?',
+    in: [ { k: 'العدد', v: 90, st: '', h: R`$P(10,2)$.`, w: '$90$.' } ], s: [['', '']], ans: '$90$' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: 'In how many ways can 5 people stand in a row? And how many committees of 3 from 7?',
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$n!,\quad C(n,r)$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'الصف', e: R`5!=120`, x: '', n: '' },
+    { o: 'اللجنة', e: R`C(7,3)=35`, x: '' }
+  ],
+  ans: R`120,\ 35`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'Find C(6, 2).',
+    in: [ { k: 'القيمة', v: 15, st: '', h: R`$\frac{6\cdot5}2$.`, w: '$15$.' } ], s: [['', '']], ans: '$15$' } }
+],
+S: [ { n: 'التباديل والتوافيق', f: R`P(n,r)=\frac{n!}{(n-r)!},\ C(n,r)=\frac{n!}{r!(n-r)!}`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['5-1'] = {
+P: [
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: 'An undirected graph has a loop and two parallel edges. What type is it? What about a graph with parallel edges but no loops?',
+  ar: 'نوع الرسم يتحدد بالـ loops والأضلاع المتعددة والاتجاه.',
+  g: [], r: 'النوع', todo: '',
+  t: [['simple graph', 'بدون loops ولا أضلاع متعددة'], ['multigraph', 'أضلاع متعددة بدون loops'], ['pseudograph', 'فيه loops']],
+  law: { f: R`$$G=(V,E)$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'فيه loop', e: R`\text{pseudograph}`, x: '', n: '' },
+    { o: 'متعددة بدون loop', e: R`\text{multigraph}`, x: '' }
+  ],
+  ans: R`\text{pseudograph},\ \text{multigraph}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: '"x influences y" should be modeled by which graph?',
+    in: [ { k: 'الجواب', opts: ['directed graph', 'simple undirected graph', 'multigraph'], v: 0, st: '', h: 'التأثير له اتجاه.', w: 'directed.' } ], s: [['', '']], ans: 'directed graph' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: 'An acquaintanceship graph: should it be directed or undirected?',
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$\{u,v\}=\{v,u\}$$`, why: '', know: '', when: '' },
+  s: [ { o: 'المعرفة متبادلة', e: R`\text{undirected}`, x: '' } ],
+  ans: R`\text{undirected}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'A graph with no loops and no multiple edges is:',
+    in: [ { k: 'الجواب', opts: ['simple', 'pseudograph', 'multigraph'], v: 0, st: '', h: '', w: 'simple.' } ], s: [['', '']], ans: 'simple' } }
+],
+S: [ { n: 'الأنواع', f: R`\text{simple, multigraph, pseudograph, directed}`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['5-2'] = {
+P: [
+{ src: 'nt', from: 'سؤال تدريبي على نمط الفاينل',
+  q: 'Is there a simple graph with 5 vertices each of degree 3? How many edges in a graph with 10 vertices each of degree 6?',
+  ar: 'نظرية المصافحة: مجموع الدرجات = ضعف عدد الأضلاع، فلازم يكون زوجي.',
+  g: [], r: '', todo: '',
+  t: [['handshaking theorem', 'نظرية المصافحة']],
+  law: { f: R`$$\sum\deg(v)=2|E|$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'السؤال الأول', e: R`5\cdot3=15`, x: 'فردي، فمستحيل.', n: '' },
+    { o: 'السؤال الثاني', e: R`10\cdot6=60=2|E|\Rightarrow|E|=30`, x: '' }
+  ],
+  ans: R`\text{No};\ |E|=30`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'How many edges does K₄ have?',
+    in: [ { k: '|E|', v: 6, st: '', h: R`$\frac{n(n-1)}2$.`, w: '$6$.' } ], s: [['', '']], ans: '$6$' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: R`Find the number of vertices and edges of $Q_3$ and $W_4$.`,
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$Q_n: 2^n,\ n2^{n-1};\quad W_n: n+1,\ 2n$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'Q₃', e: R`8,\ 12`, x: '', n: '' },
+    { o: 'W₄', e: R`5,\ 8`, x: '' }
+  ],
+  ans: R`Q_3:8,12;\ W_4:5,8`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`How many edges does $C_6$ have?`,
+    in: [ { k: '|E|', v: 6, st: '', h: 'الدائرة n أضلاع.', w: '$6$.' } ], s: [['', '']], ans: '$6$' } }
+],
+S: [ { n: 'المصافحة', f: R`\sum\deg=2|E|`, sym: '', when: '', ex: R`$K_n$: $\frac{n(n-1)}2$`, note: '' } ]
+};
+
+ZMD['5-3'] = {
+P: [
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: R`The adjacency matrix of an undirected graph is $\begin{pmatrix}0&1&1\\1&0&2\\1&2&0\end{pmatrix}$. How many edges?`,
+  ar: 'للغير موجّه: نجمع اللي فوق القطر.',
+  g: [], r: '|E|', todo: '',
+  t: [['adjacency matrix', 'مصفوفة التجاور']],
+  law: { f: R`$$|E|=\sum_{i<j}a_{ij}+\sum a_{ii}$$`, why: '', know: '', when: '' },
+  s: [ { o: 'فوق القطر', e: R`1+1+2=4`, x: 'الـ 2 يعني ضلعين.' } ],
+  ans: '4', chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'Two graphs have 5 and 6 edges. Can they be isomorphic?',
+    in: [ { k: 'الجواب', opts: ['Yes', 'No'], v: 1, st: '', h: 'لازم نفس عدد الأضلاع.', w: 'No.' } ], s: [['', '']], ans: 'No' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: 'What do you check first to decide if two graphs are isomorphic?',
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$|V|,\ |E|,\ \text{degrees}$$`, why: '', know: '', when: '' },
+  s: [ { o: 'الثوابت', e: R`|V|,\ |E|,\ \deg`, x: 'لو اختلف واحد، مو متشاكلين.' } ],
+  ans: R`|V|,|E|,\deg`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'An incidence matrix has rows for:',
+    in: [ { k: 'الجواب', opts: ['vertices', 'edges'], v: 0, st: '', h: 'الصفوف رؤوس والأعمدة أضلاع.', w: 'vertices.' } ], s: [['', '']], ans: 'vertices' } }
+],
+S: [ { n: 'التمثيل', f: R`\text{adjacency list, adjacency matrix, incidence matrix}`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['6-1'] = {
+P: [
+{ src: 'f26', from: 'الفاينل · الفصل الثاني 2026',
+  q: R`Convert $(3C)_{16}$ to octal.`,
+  ar: 'من hex لـ octal نمر بالـ binary: كل خانة hex = 4 bits، وكل خانة octal = 3 bits.',
+  g: [R`$(3C)_{16}$`], r: 'octal', todo: '',
+  t: [['hexadecimal', 'الأساس 16'], ['octal', 'الأساس 8']],
+  law: { f: R`$$16=2^4,\quad8=2^3$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'إلى binary', e: R`3=0011,\ C=1100\Rightarrow00111100`, x: '', n: '' },
+    { o: 'نجمع ثلاث ثلاث', e: R`000\ 111\ 100`, x: 'من اليمين.', n: '' },
+    { o: 'octal', e: R`0\ 7\ 4\Rightarrow(74)_8`, x: '' }
+  ],
+  ans: R`(74)_8`, chk: R`$3\cdot16+12=60=7\cdot8+4$.`,
+  zb: { law: '', when: '', key: 'التجميع يبدأ من النقطة.', trap: '', spot: '' },
+  pr: { q: R`Convert $(745)_8$ to decimal.`,
+    in: [ { k: 'decimal', v: 485, st: '', h: R`$7\cdot64+4\cdot8+5$.`, w: '$485$.' } ], s: [['', '']], ans: '$485$' } },
+
+{ src: 'f24c', from: 'الفاينل · الفصل الثالث 2024',
+  q: R`$(158)_b$ can be in any base except:`,
+  ar: 'الخانة لازم تكون أصغر من الأساس.',
+  g: [], r: '', todo: '',
+  law: { f: R`$$\text{digit}<b$$`, why: '', know: '', when: '' },
+  s: [ { o: 'أكبر خانة', e: R`8\Rightarrow b>8`, x: 'الأساس 8 ما فيه خانة 8.' } ],
+  ans: R`b=8`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'Largest 3-digit hex number in decimal?',
+    in: [ { k: 'decimal', v: 4095, st: '', h: R`$FFF=16^3-1$.`, w: '$4095$.' } ], s: [['', '']], ans: '$4095$' } }
+],
+S: [ { n: 'التحويل', f: R`\text{hex}\leftrightarrow4\text{ bits},\ \text{oct}\leftrightarrow3\text{ bits}`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['6-2'] = {
+P: [
+{ src: 'f26', from: 'الفاينل · الفصل الثاني 2026',
+  q: R`Represent $-14$ in 8 bits using sign-magnitude, 1's complement and 2's complement.`,
+  ar: 'نكتب +14 ثم نطبق كل طريقة.',
+  g: ['8 bits'], r: 'ثلاث تمثيلات', todo: '',
+  t: [["1's complement", 'نقلب كل الخانات'], ["2's complement", R`1's complement + 1`]],
+  law: { f: R`$$+14=00001110$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'Sign-magnitude', e: R`10001110`, x: 'خانة الإشارة 1.', n: '' },
+    { o: "1's", e: R`11110001`, x: 'نقلب.', n: '' },
+    { o: "2's", e: R`11110010`, x: 'نضيف 1.' }
+  ],
+  ans: R`10001110,\ 11110001,\ 11110010`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: "The 5-bit number 11001 in 2's complement equals:",
+    in: [ { k: 'decimal', v: -7, st: '', h: 'اقلب وأضف 1: 00111.', w: '$-7$.' } ], s: [['', '']], ans: '$-7$' } },
+
+{ src: 'f24c', from: 'الفاينل · الفصل الثالث 2024',
+  q: R`$(11111)_2$: what is its value in sign-magnitude and in 2's complement?`,
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$\text{MSB}=1\Rightarrow\text{negative}$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'SM', e: R`-1111_2=-15`, x: '', n: '' },
+    { o: "2's", e: R`00001\Rightarrow-1`, x: '' }
+  ],
+  ans: R`-15,\ -1`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: '+19 in 8 bits is 00010011 in which representation?',
+    in: [ { k: 'الجواب', opts: ['All three', "Sign-magnitude only", "2's only"], v: 0, st: '', h: 'الموجب نفسه.', w: 'All.' } ], s: [['', '']], ans: 'All three' } }
+],
+S: [ { n: 'الأعداد بإشارة', f: R`\text{SM},\ 1's,\ 2's=1's+1`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['6-3'] = {
+P: [
+{ src: 'f26', from: 'الفاينل · الفصل الثاني 2026',
+  q: R`Compute $(01010100)_2-(01000011)_2$ using 2's complement. Is there overflow?`,
+  ar: R`الطرح = جمع مع 2's complement للثاني.`,
+  g: [], r: '', todo: '',
+  t: [['overflow', 'الناتج برا المدى']],
+  law: { f: R`$$A-B=A+(\bar B+1)$$`, why: '', know: 'overflow: جمع موجبين يعطي سالب أو العكس.', when: '' },
+  s: [
+    { o: "2's للثاني", e: R`10111101`, x: '', n: '' },
+    { o: 'نجمع', e: R`01010100+10111101=1\,00010001`, x: 'نهمل الـ carry.', n: '' },
+    { o: 'Overflow؟', e: R`84-67=17`, x: 'لا.' }
+  ],
+  ans: R`00010001,\ \text{no overflow}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: 'الـ carry مو overflow.', spot: '' },
+  pr: { q: R`4-bit 2's complement: 0111 + 0001. Overflow?`,
+    in: [ { k: 'الجواب', opts: ['Yes', 'No'], v: 0, st: '', h: '7 + 1 = 8 برا المدى.', w: 'Yes.' } ], s: [['', '']], ans: 'Yes' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: "What is the range of 8-bit 2's complement numbers?",
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$-2^{n-1}\dots2^{n-1}-1$$`, why: '', know: '', when: '' },
+  s: [ { o: 'نعوض', e: R`-128\dots127`, x: '' } ],
+  ans: R`-128\dots127`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`Largest 8-bit 2's complement number?`,
+    in: [ { k: 'القيمة', v: 127, st: '', h: R`$2^7-1$.`, w: '$127$.' } ], s: [['', '']], ans: '$127$' } }
+],
+S: [ { n: 'الطرح', f: R`A-B=A+(\bar B+1)`, sym: '', when: '', ex: '', note: 'carry ≠ overflow.' } ]
+};
+
+ZMD['6-4'] = {
+P: [
+{ src: 'nt', from: 'سؤال تدريبي على نمط الفاينل',
+  q: R`Represent $-6.5$ in IEEE 754 single precision.`,
+  ar: 'نكتب العدد binary، نطبعه بالشكل 1.xxx × 2^e، ونخزن الإشارة والأس + 127 والكسر.',
+  g: [R`$-6.5$`], r: '32 bit', todo: '',
+  t: [['bias', 'الإزاحة 127'], ['hidden bit', 'الـ 1 قبل النقطة ما ينخزن']],
+  law: { f: R`$$(-1)^s\times1.f\times2^{E-127}$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'binary', e: R`6.5=110.1=1.101\times2^2`, x: '', n: '' },
+    { o: 'الإشارة والأس', e: R`s=1,\ E=2+127=129=10000001`, x: '', n: '' },
+    { o: 'الكسر', e: R`f=1010000\dots0`, x: '23 bit.' }
+  ],
+  ans: R`1\ 10000001\ 10100000000000000000000`, chk: '',
+  zb: { law: '', when: '', key: '', trap: 'تخزين الـ 1.', spot: '' },
+  pr: { q: 'The stored exponent for 2⁻³ is:',
+    in: [ { k: 'E', v: 124, st: '', h: '−3 + 127.', w: '$124$.' } ], s: [['', '']], ans: '$124$' } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: 'How many bits are used for sign, exponent and fraction in single precision?',
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$1+8+23=32$$`, why: '', know: '', when: '' },
+  s: [ { o: 'التوزيع', e: R`1,\ 8,\ 23`, x: '' } ],
+  ans: R`1,\ 8,\ 23`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'Stored exponent 10000010 means the real exponent is:',
+    in: [ { k: 'e', v: 3, st: '', h: '130 − 127.', w: '$3$.' } ], s: [['', '']], ans: '$3$' } }
+],
+S: [ { n: 'IEEE 754', f: R`(-1)^s\,1.f\times2^{E-127}`, sym: '1 + 8 + 23', when: '', ex: '', note: '' } ]
+};
+
+(function(){var T={};
+T["1-1"]=[{"src": "px", "q": "Which of the following is NOT a compound proposition?", "o": ["Today is a sunny day.", "It is afternoon and it is raining.", "p ∨ ¬p ≡ T", "If x ≤ 0 and y ≥ 0, then xy ≤ 0."], "a": 0, "s": [["", "ما فيها أداة ربط."]]}, {"src": "px", "q": "Let p: \"4 + 3 = 7\" and q: \"5 is not prime\". The value of p ⊕ q is:", "o": ["True", "False", "Cannot be determined", "Not a proposition"], "a": 0, "s": [["", "T ⊕ F."]]}, {"src": "nt", "q": "Which of the following is a proposition?", "o": ["Riyadh is the capital of Saudi Arabia.", "What time is it in Riyadh right now?", "Read this sentence very carefully.", "x + 1 = 2, where x is not known."], "a": 0, "s": [["", "الباقي سؤال وأمر وجملة فيها متغير."]]}, {"src": "nt", "q": "p ∧ q is true exactly when:", "o": ["both p and q are true", "at least one of p, q is true", "exactly one of p, q is true", "both are false"], "a": 0, "s": [["", "AND."]]}, {"src": "nt", "q": "p ∨ q is false exactly when:", "o": ["both p and q are false", "both are true", "exactly one is true", "p is false"], "a": 0, "s": [["", "inclusive or."]]}];
+T["1-2"]=[{"src": "px", "q": "The converse of \"If I study hard tonight, then I will pass the exam tomorrow\" is:", "o": ["If I pass the exam tomorrow, then I studied hard tonight.", "If I do not pass the exam tomorrow, then I did not study hard tonight.", "If I do not study hard tonight, then I will not pass the exam tomorrow.", "If I will not pass the exam tomorrow, then I studied hard tonight."], "a": 0, "s": [["", "بدّل الطرفين."]], "from": "الفاينل · الفصل الثاني 2025/2026"}, {"src": "px", "q": "The converse of (p ∧ q) → r is:", "o": ["r → (p ∧ q)", "¬r → ¬(p ∧ q)", "¬(p ∧ q) → ¬r", "r → p ∨ q"], "a": 0, "s": [["", "بدّل الطرفين."]], "from": "الميد · الفصل الأول 2023/2024"}, {"src": "px", "q": "\"The lights are off whenever the store is closed.\" Its contrapositive is:", "o": ["If the lights are on, then the store is open.", "If the store is open, then the lights are on.", "If the lights are off, then the store is closed.", "If the store is closed, then the lights are on."], "a": 0, "s": [["", "الأصل: closed → off."]]}, {"src": "nt", "q": "p → q is false exactly when:", "o": ["p is true and q is false", "p is false and q is true", "both are false", "both are true"], "a": 0, "s": [["", "الحالة الوحيدة."]]}, {"src": "nt", "q": "The contrapositive of p → q is:", "o": ["¬q → ¬p", "q → p", "¬p → ¬q", "¬p → q"], "a": 0, "s": [["", "اقلب وانفِ."]]}];
+T["1-3"]=[{"src": "px", "q": "11110100 XOR 01011111 =", "o": ["10101011", "01010100", "11111111", "01011011"], "a": 0, "s": [["", "خانة خانة."]], "from": "الميد · الفصل الثالث 2023/2024"}, {"src": "px", "q": "(1111 0100) AND (1111 1111) =", "o": ["1111 0100", "1010 0000", "0101 0000", "1111 1111"], "a": 0, "s": [["", "AND مع واحدات يرجع نفس الرقم."]], "from": "الميد · الفصل الثاني 2022/2023"}, {"src": "px", "q": "0110110110 ⊕ 1100011101 =", "o": ["1010101011", "0100010100", "1110111111", "1010101010"], "a": 0, "s": [["", "XOR."]], "from": "الميد · الفصل الأول 2023/2024"}, {"src": "px", "q": "\"Norah will be a physician when she finishes the medical school and completes the residency program.\" With p: physician, q: finishes school, r: completes residency, this is:", "o": ["(q ∧ r) → p", "p → (q ∧ r)", "q ∧ (r → p)", "r → (q ∧ p)"], "a": 0, "s": [["", "الفرض بعد when."]], "from": "الميد الأول · الفصل الأول 2025/2026"}, {"src": "px", "q": "10101100 XOR 00111010 =", "o": ["10010110", "00101000", "10111110", "01101001"], "a": 0, "s": [["", "1 لو مختلفة."]]}];
+T["1-4"]=[{"src": "px", "q": "((p → q) ∧ p) → q is:", "o": ["a tautology", "a contradiction", "a contingency", "not a proposition"], "a": 0, "s": [["", "modus ponens."]], "from": "الميد الأول · الفصل الأول 2025/2026"}, {"src": "px", "q": "The negation of (p ∧ q) → r is:", "o": ["(p ∧ q) ∧ ¬r", "¬(p ∧ q) → ¬r", "r → (p ∧ q)", "¬p ∨ ¬q ∨ r"], "a": 0, "s": [["", "¬(a → b) ≡ a ∧ ¬b."]], "from": "الميد · الفصل الثالث 2023/2024"}, {"src": "px", "q": "p ∧ (p → q) is equivalent to:", "o": ["p ∧ q", "q", "False", "True"], "a": 0, "s": [["", "distributive."]], "from": "الفاينل · الفصل الثالث 2023/2024"}, {"src": "px", "q": "(s ∧ r) ∧ ¬(s ∨ r) is:", "o": ["a contradiction", "a tautology", "a contingency", "equivalent to s"], "a": 0, "s": [["", "لو s ∧ r صح فـ s ∨ r صح."]], "from": "الميد الأول · الفصل الأول 2025/2026"}, {"src": "px", "q": "(p ∧ q) → (p ∨ q) is:", "o": ["a tautology", "a contradiction", "a contingency", "equivalent to p"], "a": 0, "s": [["", "دايماً صح."]], "from": "الميد الأول · الفصل الأول 2025/2026"}];
+T["1-5"]=[{"src": "px", "q": "\"There is an engineering student who is a math major\" is:", "o": ["∃x (G(x) ∧ M(x))", "∃x (G(x) ∨ M(x))", "∃x (G(x) → M(x))", "∀x (G(x) → M(x))"], "a": 0, "s": [["", "∃ مع ∧."]], "from": "الفاينل · الفصل الثالث 2023/2024"}, {"src": "px", "q": "The negation of \"Every Koala can climb\" is:", "o": ["There is a Koala that cannot climb.", "Every Koala cannot climb.", "There is a Koala that can climb.", "No Koala can climb."], "a": 0, "s": [["", "¬∀ = ∃¬."]], "from": "الفاينل · الفصل الثالث 2023/2024"}, {"src": "px", "q": "The negation of ∃x (P(x) ∧ Q(x)) is:", "o": ["∀x (¬P(x) ∨ ¬Q(x))", "∃x (¬P(x) ∧ ¬Q(x))", "∀x (¬P(x) ∧ ¬Q(x))", "¬∀x (P(x) ∧ Q(x))"], "a": 0, "s": [["", "∃ يصير ∀، و De Morgan."]], "from": "الميد الأول · الفصل الأول 2025/2026"}, {"src": "px", "q": "Over the integers, ∃n (4n = 3n) is:", "o": ["True", "False"], "a": 0, "s": [["", "n = 0."]], "from": "الميد · الفصل الثاني 2024/2025"}, {"src": "px", "q": "Which equivalence is always true?", "o": ["∀x (P(x) ∧ Q(x)) ≡ ∀x P(x) ∧ ∀x Q(x)", "∀x (P(x) ∨ Q(x)) ≡ ∀x P(x) ∨ ∀x Q(x)", "∃x (P(x) ∧ Q(x)) ≡ ∃x P(x) ∧ ∃x Q(x)", "∃x (P(x) ∨ Q(x)) ≡ ∃x P(x) ∧ ∃x Q(x)"], "a": 0, "s": [["", "∀ توزع على ∧."]], "from": "الميد الأول · الفصل الأول 2025/2026"}];
+T["1-6"]=[{"src": "px", "q": "F(x, y): \"x sent an email to y\". \"Everyone has sent an email to someone\" is:", "o": ["∀x∃y F(x, y)", "∀x∀y F(x, y)", "∃x∀y F(x, y)", "∃x∃y F(x, y)"], "a": 0, "s": [["", "كل x له y."]], "from": "الفاينل · الفصل الثاني 2025/2026"}, {"src": "px", "q": "\"Everyone has helped someone\" is:", "o": ["∀x∃y H(x, y)", "∃x∀y H(x, y)", "∀x∀y H(x, y)", "∃x∃y H(x, y)"], "a": 0, "s": [["", "نفس الشكل."]], "from": "الميد الأول · الفصل الأول 2025/2026"}, {"src": "px", "q": "F(x, y): \"x follows y\". \"A user follows everyone\" is:", "o": ["∃x∀y F(x, y)", "∀x∃y F(x, y)", "∀y∃x F(x, y)", "∃x∃y F(x, y)"], "a": 0, "s": [["", "واحد للكل."]], "from": "الميد · الفصل الأول 2023/2024"}, {"src": "px", "q": "Over the integers with P(x, y): \"x &lt; y\", which is true?", "o": ["∀x∃y P(x, y)", "∃x∀y P(x, y)", "∀x∀y P(x, y)", "∃x∃y (P(x, y) ∧ P(y, x))"], "a": 0, "s": [["", "y = x + 1."]], "from": "الميد الأول · الفصل الأول 2025/2026"}, {"src": "px", "q": "The negation of ∃x P(x), where P(x) is \"x &gt; 2 and y &gt; 4\", is:", "o": ["∀x (x ≤ 2 ∨ y ≤ 4)", "∃x (x ≤ 2 ∨ y ≤ 4)", "∀x (x ≤ 2 ∧ y ≤ 4)", "∀x (x &gt; 2 ∨ y &gt; 4)"], "a": 0, "s": [["", "∃ يصير ∀، و De Morgan."]], "from": "الميد الأول · الفصل الأول 2025/2026"}];
+T["1-7"]=[{"src": "px", "q": "\"If it rains, the ground is wet. If the ground is wet, the flowers bloom. So if it rains, the flowers bloom.\" uses:", "o": ["Hypothetical syllogism", "Resolution rule", "Modus ponens rule", "Modus tollens rule"], "a": 0, "s": [["", "سلسلة شرطيات."]], "from": "الميد الأول · الفصل الأول 2025/2026"}, {"src": "px", "q": "\"You can have vanilla or chocolate. You do not have vanilla. Therefore you have chocolate.\" uses:", "o": ["Disjunctive syllogism", "Modus ponens", "Simplification", "Conjunction"], "a": 0, "s": [["", "p ∨ q، ¬p."]]}, {"src": "px", "q": "¬p → q and p → r, therefore q ∨ r. This rule is:", "o": ["Resolution", "Modus ponens", "Addition", "Conjunction"], "a": 0, "s": [["", "p ∨ q و ¬p ∨ r."]]}, {"src": "px", "q": "\"If it snows today, the university will close. The university is not closed today.\" The conclusion is:", "o": ["It did not snow today.", "It snowed today.", "The university is closed.", "Nothing can be concluded."], "a": 0, "s": [["", "Modus tollens."]]}, {"src": "px", "q": "The argument p → q, q ∴ p is:", "o": ["invalid (affirming the conclusion)", "valid by the modus ponens rule", "valid by the modus tollens rule", "valid by the addition rule of logic"], "a": 0, "s": [["", "مغالطة."]]}];
+T["2-1"]=[{"src": "px", "q": "|{9, {9}, {9, {9}}}| =", "o": ["3", "2", "1", "4"], "a": 0, "s": [["", "ثلاث عناصر مختلفة."]], "from": "الميد الثاني · الفصل الثاني 2025/2026"}, {"src": "px", "q": "|{1, {2, 2}, 1}| =", "o": ["2", "3", "4", "1"], "a": 0, "s": [["", "{1, {2}}."]], "from": "الميد الأول · الفصل الأول 2025/2026"}, {"src": "px", "q": "Which statement is true?", "o": ["∅ ⊂ {0}", "0 ∈ ∅", "{0} ⊂ ∅", "none of the above"], "a": 0, "s": [["", "∅ subset لأي مجموعة غير خالية."]], "from": "الميد الثاني · الفصل الثاني 2025/2026"}, {"src": "px", "q": "A = {1, {2, 3}, 2, 3}. Which is NOT true?", "o": ["∅ ∈ A", "{2, 3} ∈ A", "{2, 3} ⊆ A", "∅ ⊆ A"], "a": 0, "s": [["", "∅ مو عنصر."]], "from": "الميد الأول · الفصل الأول 2025/2026"}, {"src": "px", "q": "|P({3, 4, {3, 4}})| =", "o": ["8", "6", "4", "3"], "a": 0, "s": [["", "2³."]], "from": "الميد · الفصل الثالث 2023/2024"}];
+T["2-2"]=[{"src": "px", "q": "U = {1,…,10}, A = {1, 3, 4, 8}, B = {4, 6, 7, 8, 9}. (A − B) ∩ (A ∪ B) =", "o": ["{1, 3}", "{4, 8}", "{1, 3, 4, 8}", "∅"], "a": 0, "s": [["", "A − B = {1, 3}."]], "from": "الميد الأول · الفصل الأول 2025/2026"}, {"src": "px", "q": "A and B are disjoint when:", "o": ["A ∩ B = ∅", "A ∪ B = ∅", "A ⊆ B", "A − B = ∅"], "a": 0, "s": [["", "ما بينهم مشترك."]], "from": "الميد الأول · الفصل الأول 2025/2026"}, {"src": "px", "q": "{x | x ∈ A ∧ x ∉ B} is:", "o": ["A − B", "B − A", "A ∩ B", "A ∪ B"], "a": 0, "s": [["", "تعريف الفرق."]], "from": "الميد · الفصل الثالث 2023/2024"}, {"src": "px", "q": "(A ∩ B)‾ ∩ C is equivalent to:", "o": ["(Ā ∩ C) ∪ (B̄ ∩ C)", "Ā ∪ B̄ ∪ C", "(Ā ∪ C) ∩ (B̄ ∪ C)", "(Ā ∩ B̄) ∩ C"], "a": 0, "s": [["", "De Morgan ثم distributive."]], "from": "الميد الأول · الفصل الأول 2025/2026"}, {"src": "px", "q": "U = {c, a, t, r, e, d, o, g}, A = {c, a, t}, B = {r, a, t}. U − (A ∪ B) =", "o": ["{e, d, o, g}", "{c, a, t, r}", "{a, t}", "{d, o, g}"], "a": 0, "s": [["", "A ∪ B = {c, a, t, r}."]], "from": "الميد الأول · الفصل الأول 2025/2026"}];
+T["2-3"]=[{"src": "px", "q": "Which relation on {1, 2, 3} is NOT reflexive?", "o": ["{(1,1), (2,2)}", "{(1,1), (2,2), (3,3)}", "{(1,1), (2,2), (3,3), (1,2)}", "all are reflexive"], "a": 0, "s": [["", "(3,3) ناقص."]], "from": "الميد الثاني · الفصل الأول 2025/2026"}, {"src": "px", "q": "Which relation on {1, 2, 3} is antisymmetric?", "o": ["{(1,1), (2,2), (3,3)}", "{(1,2), (2,1)}", "{(1,2), (2,1), (1,1)}", "{(1,2), (2,3), (2,1), (3,1)}"], "a": 0, "s": [["", "ما فيه زوج وعكسه."]], "from": "الميد الثاني · الفصل الأول 2025/2026"}, {"src": "px", "q": "A relation from A to B is:", "o": ["a subset of A × B", "a function from A to B", "A ∪ B", "a set of elements of B"], "a": 0, "s": [["", "تعريف."]], "from": "الميد الثاني · الفصل الأول 2025/2026"}, {"src": "px", "q": "R = {(1,1), (1,4), (2,3), (2,4), (3,1), (3,4)} on {1, 2, 3, 4}. R is transitive?", "o": ["No", "Yes"], "a": 0, "s": [["", "(2,3),(3,1) بدون (2,1)."]]}, {"src": "px", "q": "The same R is antisymmetric?", "o": ["Yes", "No"], "a": 0, "s": [["", "ما فيه زوج وعكسه."]]}];
+T["2-4"]=[{"src": "px", "q": "R = {(a, b) | a + b ≤ 0} on ℤ⁺:", "o": ["contains no elements", "is an equivalence", "is a poset", "contains only one pair"], "a": 0, "s": [["", "مجموع موجبين موجب."]], "from": "الفاينل · الفصل الثالث 2023/2024"}, {"src": "px", "q": "R = {(a, b) | a = b} on ℤ is a total order.", "o": ["True", "False"], "a": 1, "s": [["", "1 و 2 غير قابلين للمقارنة."]], "from": "الفاينل · الفصل الثالث 2023/2024"}, {"src": "px", "q": "Which of the following is NOT an equivalence relation on the integers?", "o": ["x R y iff x ≤ y", "x R y iff x − y is even", "x R y iff x + y is even", "x R y iff x = y"], "a": 0, "s": [["", "مو symmetric."]]}, {"src": "px", "q": "Which is an equivalence relation on A = {1, 2}? A = {(1,1), (2,2)}, B = {(1,1), (1,2), (2,1), (2,2)}", "o": ["A and B", "A only", "B only", "neither"], "a": 0, "s": [["", "الاثنين R S T."]]}, {"src": "px", "q": "a R b iff 3 | (a − b) on ℤ is:", "o": ["an equivalence relation", "a partial order", "neither reflexive nor symmetric", "not transitive"], "a": 0, "s": [["", "R S T."]]}];
+T["2-5"]=[{"src": "px", "q": "f: {1, 2, 3, 4} → {a, b, c}, f(1) = a, f(2) = b, f(3) = c, f(4) = a. f is:", "o": ["surjective", "injective", "bijective", "not a function"], "a": 0, "s": [["", "كل B مغطى، و a مكررة."]], "from": "الميد الثاني · الفصل الأول 2025/2026"}, {"src": "px", "q": "If f: A → B is injective but not surjective (A, B finite), then:", "o": ["|A| &lt; |B|", "|A| &gt; |B|", "|A| = |B|", "no relationship"], "a": 0, "s": [["", "B فيها عناصر زيادة."]], "from": "الميد الثاني · الفصل الأول 2025/2026"}, {"src": "px", "q": "A function f: A → B is surjective (onto) if:", "o": ["every element in B has at least one preimage in A", "every element in A has exactly one image in B", "every element in B has at most one preimage in A", "every element in A can have different images in B"], "a": 0, "s": [["", "B كله مغطى."]]}, {"src": "px", "q": "f is injective if and only if:", "o": ["every element in B has at most one preimage", "every element in B has at least one preimage", "every element in B has exactly one preimage", "every element in A can have different images"], "a": 0, "s": [["", "ما فيه تكرار صورة."]]}, {"src": "px", "q": "A function f: ℤ → ℤ, f(x) = x² is:", "o": ["neither one-to-one nor onto", "one-to-one", "onto", "a one-to-one correspondence"], "a": 0, "s": [["", "f(1) = f(−1) و −1 ما له أصل."]]}];
+T["2-6"]=[{"src": "px", "q": "f(x) = 2x + 1, g(x) = 3x + 4. f ∘ g =", "o": ["6x + 9", "6x + 7", "5x + 5", "6x² + 11x + 4"], "a": 0, "s": [["", "2(3x + 4) + 1."]], "from": "الميد الثاني · الفصل الثاني 2025/2026"}, {"src": "px", "q": "f(x) = x² + 1, g(x) = 3x − 2. (g ∘ f)(2) =", "o": ["13", "17", "10", "14"], "a": 0, "s": [["", "f(2) = 5، g(5) = 13."]], "from": "الميد الثاني · الفصل الأول 2025/2026"}, {"src": "px", "q": "The composition (f ∘ g)(x) means:", "o": ["apply g first, then f", "apply f first, then g", "add f and g", "multiply f and g"], "a": 0, "s": [["", "من اليمين."]], "from": "الميد الثاني · الفصل الأول 2025/2026"}, {"src": "px", "q": "f(x) = 2x + 1 and g(x) = 2x + 2 on ℤ. f ∘ g =", "o": ["4x + 5", "4x + 4", "2x + 3", "undefined"], "a": 0, "s": [["", "2(2x + 2) + 1."]], "from": "الفاينل · الفصل الثالث 2023/2024"}, {"src": "px", "q": "f: ℝ → ℝ, f(x) = x² + 2. f⁻¹ is:", "o": ["undefined", "√(x − 2)", "x² − 2", "√(x² − 2)"], "a": 0, "s": [["", "مو bijection."]], "from": "الفاينل · الفصل الثالث 2023/2024"}];
+T["3-1"]=[{"src": "px", "q": "If r and s are rational numbers, then rs is rational. Which facts are assumed in a direct proof?", "o": ["r = a/b and s = c/d, with a, b, c, d integers, b ≠ 0 and d ≠ 0", "rs = a/b, where a and b are integers and a ≠ 0", "rs = a/b, where a and b are integers and b ≠ 0", "r = a/b and s = c/d, with a, b, c, d integers, a ≠ 0 and c ≠ 0"], "a": 0, "s": [["", "نبدأ من الفرض."]]}, {"src": "px", "q": "A statement assumed to be true without proof is:", "o": ["an axiom", "a theorem", "a lemma", "a corollary"], "a": 0, "s": [["", "axiom."]]}, {"src": "px", "q": "In the proof that n odd ⇒ 5n + 6 odd, 5n + 6 is written as:", "o": ["2(5k + 5) + 1", "2(5k + 3)", "5(2k + 1)", "10k + 6"], "a": 0, "s": [["", "10k + 11."]]}, {"src": "px", "q": "\"If x = y then x² = y²\" is proved most naturally by:", "o": ["a direct proof", "contradiction", "a vacuous proof", "a counterexample"], "a": 0, "s": [["", "ربّع الطرفين."]]}, {"src": "px", "q": "A theorem is a statement that is assumed true without proof.", "o": ["True", "False"], "a": 1, "s": [["", "هذا axiom."]]}];
+T["3-2"]=[{"src": "px", "q": "An indirect proof of p → q is a direct proof of:", "o": ["¬q → ¬p", "¬p → q", "p → ¬q", "¬p → ¬q"], "a": 0, "s": [["", "contraposition."]], "from": "الفاينل · الفصل الثالث 2023/2024"}, {"src": "px", "q": "The contrapositive approach to \"if n² is divisible by 3, then n is divisible by 3\" is:", "o": ["assume n is not divisible by 3 and show n² is not divisible by 3", "assume n is divisible by 3 and show n² is divisible by 3", "assume n² is divisible by 3 and n is not, then contradict", "show that 3 divides 9, so the statement holds for all n"], "a": 0, "s": [["", "¬q → ¬p."]], "from": "الفاينل · الفصل الثاني 2025/2026"}, {"src": "px", "q": "To prove that p → q is true, we show that p is false. This type of proof is:", "o": ["a vacuous proof", "a direct proof", "a proof by contraposition", "a counterexample"], "a": 0, "s": [["", "الفرض غلط."]]}, {"src": "px", "q": "\"If n is the sum of two primes, then n is odd or even\" is best proved by:", "o": ["a trivial proof", "a vacuous proof", "contradiction", "a counterexample"], "a": 0, "s": [["", "النتيجة دايماً صح."]]}, {"src": "px", "q": "\"If n is odd and even, then n² = n + n\" is proved by:", "o": ["a vacuous proof", "a trivial proof", "a direct proof", "induction"], "a": 0, "s": [["", "ما فيه n كذا."]]}];
+T["3-3"]=[{"src": "px", "q": "Which of the following can only be used in disproving statements?", "o": ["Counterexample", "Direct proof", "Contrapositive proof", "Vacuous proof"], "a": 0, "s": [["", "مثال ينقض."]], "from": "الميد الثاني · الفصل الأول 2025/2026"}, {"src": "px", "q": "Which is a proof by contradiction of \"If n³ + 5 is odd, then n is even\"?", "o": ["Assume n³ + 5 is odd and n is odd", "Assume n³ + 5 is odd and show directly that n is even", "Assume n is odd and compute n³ + 5 to show it is odd", "Assume n is even and show n³ + 5 is odd"], "a": 0, "s": [["", "p ∧ ¬q."]]}, {"src": "px", "q": "To prove \"√3 is irrational\" by contradiction we first assume:", "o": ["√3 is rational", "√3 is irrational", "3 is rational", "√3 &gt; 1"], "a": 0, "s": [["", "العكس."]]}, {"src": "px", "q": "A counterexample to \"the sum of any two primes is prime\" is:", "o": ["3 + 5 = 8", "2 + 3 = 5", "2 + 5 = 7", "none exists"], "a": 0, "s": [["", "8 مو أولي."]]}, {"src": "px", "q": "\"If n² is odd, then n is odd\" (second-semester 2025/2026 midterm 2) is listed as which method?", "o": ["Proof by contradiction", "Trivial proof (direct)", "Vacuous proof (empty)", "Proof by counterexample"], "a": 0, "s": [["", "افترض n² فردي و n زوجي."]]}];
+T["3-4"]=[{"src": "px", "q": "The basis step for \"3 + 3² + … + 3ⁿ = (3ⁿ⁺¹ − 3)/2, n ≥ 1\" checks:", "o": ["n = 1: 3 = (9 − 3)/2", "n = 0: 0 = 0", "n = 2: 12 = 12", "k + 1"], "a": 0, "s": [["", "أول قيمة."]]}, {"src": "px", "q": "In the inductive step for 1 + 2 + … + n = n(n + 1)/2 we add which term to both sides?", "o": ["k + 1", "k", "n", "2k"], "a": 0, "s": [["", "الحد الجديد."]]}, {"src": "px", "q": "(3ᵏ⁺¹ − 3)/2 + 3ᵏ⁺¹ simplifies to:", "o": ["(3ᵏ⁺² − 3)/2", "(3ᵏ⁺¹ − 3)/2", "3ᵏ⁺²", "(3ᵏ⁺² + 3)/2"], "a": 0, "s": [["", "3·3ᵏ⁺¹ = 3ᵏ⁺²."]]}, {"src": "px", "q": "P(n): n³ ≤ n². After the basis step only, we can say P(1) is true.", "o": ["True", "False"], "a": 0, "s": [["", "1 ≤ 1."]]}, {"src": "nt", "q": "In mathematical induction, the inductive step shows:", "o": ["P(k) → P(k + 1) for every k ≥ b", "P(1) is true for the base", "P(k + 1) → P(k) for every k", "P(n) for one value of n only"], "a": 0, "s": [["", "الخطوة."]]}];
+T["3-5"]=[{"src": "px", "q": "Strong induction is also called:", "o": ["complete induction", "weak induction", "direct induction", "recursion"], "a": 0, "s": [["", "تعريف."]]}, {"src": "px", "q": "To prove every n ≥ 24 is a sum of 5s and 7s, the basis cases are:", "o": ["24, 25, 26, 27, 28", "24 only, then induction", "24 and 25, then induction", "5 and 7, the two parts"], "a": 0, "s": [["", "خمس حالات."]]}, {"src": "px", "q": "26 cents with 5c and 7c stamps is:", "o": ["5 + 7 + 7 + 7", "5·5 + 1", "7·3 + 5", "5·4 + 6"], "a": 0, "s": [["", "5 + 21."]]}, {"src": "px", "q": "In the step for the 5/7 problem, k + 1 is obtained from:", "o": ["P(k − 4) plus one 5-cent stamp", "P(k) plus one 1-cent stamp", "P(k − 6) plus a 7", "P(1)"], "a": 0, "s": [["", "k + 1 − 5."]]}, {"src": "px", "q": "28 cents with 5c and 7c stamps is:", "o": ["7·4", "5·5 + 3", "5·4 + 7 + 1", "5 + 5 + 7 + 7"], "a": 0, "s": [["", "4 × 7."]]}];
+T["3-6"]=[{"src": "px", "q": "f(0) = 3, f(n + 1) = 2f(n) + 3. f(2) =", "o": ["21", "9", "45", "12"], "a": 0, "s": [["", "9 ثم 21."]], "from": "الفاينل · الفصل الثالث 2023/2024"}, {"src": "px", "q": "f(0) = 1, f(n) = f(n − 1) + 2. f(3) =", "o": ["7", "5", "9", "6"], "a": 0, "s": [["", "1، 3، 5، 7."]]}, {"src": "px", "q": "f(0) = 1, f(n) = 2^f(n − 1). f(3) =", "o": ["16", "8", "4", "6"], "a": 0, "s": [["", "2، 4، 16."]]}, {"src": "px", "q": "Basis (0, 0) ∈ S; if (x, y) ∈ S then (x, y + 1), (x + 1, y + 1), (x + 2, y + 1) ∈ S. The first application gives:", "o": ["(0, 1), (1, 1), (2, 1)", "(1, 0), (1, 2), (1, 3)", "(0, 0), (1, 1), (2, 2)", "(0, 2), (2, 1), (3, 1)"], "a": 0, "s": [["", "عوّض (0, 0)."]]}, {"src": "px", "q": "Basis 0 ∈ S; if x ∈ S then x + 1 ∈ S. S is:", "o": ["the natural numbers", "the prime numbers", "the real numbers", "the integers"], "a": 0, "s": [["", "0، 1، 2، …"]]}];
+T["4-1"]=[{"src": "nt", "q": "How many bit strings of length 7 are there?", "o": ["128", "64", "14", "49"], "a": 0, "s": [["", "2⁷."]]}, {"src": "nt", "q": "A plate has 3 letters followed by 3 digits. The number of plates is:", "o": ["26³·10³", "26·3 + 10·3", "(26 + 10)³", "26³ + 10³"], "a": 0, "s": [["", "ضرب."]]}, {"src": "nt", "q": "A representative is chosen from 37 faculty or 83 students. The number of choices is:", "o": ["120", "3071", "83", "37"], "a": 0, "s": [["", "جمع."]]}, {"src": "nt", "q": "How many functions are there from a set with 3 elements to a set with 5 elements?", "o": ["125", "15", "243", "60"], "a": 0, "s": [["", "5³."]]}, {"src": "nt", "q": "How many one-to-one functions are there from a 3-element set to a 5-element set?", "o": ["60", "125", "10", "15"], "a": 0, "s": [["", "5·4·3."]]}];
+T["4-2"]=[{"src": "nt", "q": "Among any group of 367 people, there must be at least two with the same birthday because:", "o": ["there are only 366 possible birthdays", "367 is a prime number of people", "people are born on every day of the year", "of the product rule for counting"], "a": 0, "s": [["", "pigeonhole."]]}, {"src": "nt", "q": "Among 100 people, at least how many were born in the same month?", "o": ["9", "8", "12", "10"], "a": 0, "s": [["", "⌈100/12⌉."]]}, {"src": "nt", "q": "How many students must be in a class to guarantee that at least 6 receive the same grade (A, B, C, D, F)?", "o": ["26", "30", "25", "31"], "a": 0, "s": [["", "5·5 + 1."]]}, {"src": "nt", "q": "A drawer has black and white socks. How many socks must be drawn to guarantee a matching pair?", "o": ["3", "2", "4", "5"], "a": 0, "s": [["", "2·1 + 1."]]}, {"src": "nt", "q": "If N objects are placed into k boxes, some box contains at least:", "o": ["⌈N/k⌉ objects", "⌊N/k⌋ objects", "N − k objects", "k objects"], "a": 0, "s": [["", "المعمم."]]}];
+T["4-3"]=[{"src": "nt", "q": "How many ways are there to select a first, second and third prize winner from 100 people?", "o": ["970,200", "161,700", "1,000,000", "300"], "a": 0, "s": [["", "P(100, 3)."]]}, {"src": "nt", "q": "C(10, 5) =", "o": ["252", "30,240", "50", "120"], "a": 0, "s": [["", "10!/(5!5!)."]]}, {"src": "nt", "q": "How many permutations of ABCDEFGH contain the string ABC?", "o": ["720", "40,320", "336", "120"], "a": 0, "s": [["", "6!."]]}, {"src": "nt", "q": "How many bit strings of length 10 contain exactly four 1s?", "o": ["210", "1024", "5040", "40"], "a": 0, "s": [["", "C(10, 4)."]]}, {"src": "nt", "q": "P(5, 3) =", "o": ["60", "10", "125", "15"], "a": 0, "s": [["", "5·4·3."]]}];
+T["5-1"]=[{"src": "nt", "q": "A graph with undirected edges, multiple edges allowed and loops allowed is a:", "o": ["pseudograph", "multigraph", "simple graph", "directed graph"], "a": 0, "s": [["", "loops."]]}, {"src": "nt", "q": "A graph with undirected edges, no multiple edges and no loops is a:", "o": ["simple graph", "multigraph", "pseudograph", "mixed graph"], "a": 0, "s": [["", "ولا شي."]]}, {"src": "nt", "q": "A multigraph allows:", "o": ["multiple edges but no loops", "loops but no multiple edges", "directed edges only", "neither"], "a": 0, "s": [["", "تعريف."]]}, {"src": "nt", "q": "An edge that connects a vertex to itself is called:", "o": ["a loop", "a multiple edge", "a bridge", "an arc"], "a": 0, "s": [["", "loop."]]}, {"src": "nt", "q": "An influence graph (A can influence B) is best modelled as:", "o": ["a directed graph", "an undirected simple graph", "a pseudograph", "a complete graph"], "a": 0, "s": [["", "التأثير له اتجاه."]]}];
+T["5-2"]=[{"src": "nt", "q": "The handshaking theorem states that:", "o": ["the sum of the degrees equals 2|E|", "the sum of the degrees equals |E|", "every vertex has even degree", "|V| = |E|"], "a": 0, "s": [["", "كل ضلع يعطي 2."]]}, {"src": "nt", "q": "How many edges does a graph with 10 vertices, each of degree 6, have?", "o": ["30", "60", "16", "10"], "a": 0, "s": [["", "60/2."]]}, {"src": "nt", "q": "Can a simple graph have 5 vertices each of degree 3?", "o": ["No, the sum of degrees would be odd", "Yes, for example K₅ minus edges", "Only if it has loops on vertices", "Only if the graph is directed"], "a": 0, "s": [["", "15 فردي."]]}, {"src": "nt", "q": "How many edges does K₆ have?", "o": ["15", "30", "6", "12"], "a": 0, "s": [["", "6·5/2."]]}, {"src": "nt", "q": "Q₃ has how many vertices and edges?", "o": ["8 vertices, 12 edges", "6 vertices, 9 edges", "8 vertices, 8 edges", "3 vertices, 3 edges"], "a": 0, "s": [["", "2³ و 3·4."]]}];
+T["5-3"]=[{"src": "nt", "q": "The adjacency matrix of an undirected graph is always:", "o": ["symmetric", "upper triangular", "the identity", "all ones"], "a": 0, "s": [["", "aᵢⱼ = aⱼᵢ."]]}, {"src": "nt", "q": "In the adjacency matrix of a simple undirected graph, the sum of row i equals:", "o": ["the degree of vᵢ", "|E|, the number of edges", "|V|, the number of vertices", "0 in every row of it"], "a": 0, "s": [["", "عدد الجيران."]]}, {"src": "nt", "q": "In the adjacency matrix of a simple graph, the diagonal entries are:", "o": ["all 0", "all 1", "the degrees", "undefined"], "a": 0, "s": [["", "ما فيه loops."]]}, {"src": "nt", "q": "In a directed graph's adjacency matrix, a column sum gives:", "o": ["the in-degree", "the out-degree", "the number of loops", "|E|"], "a": 0, "s": [["", "الأضلاع الداخلة."]]}, {"src": "nt", "q": "An incidence matrix has:", "o": ["a row per vertex and a column per edge", "a row and a column for each vertex", "a row for each edge only, no columns", "one single entry for each vertex"], "a": 0, "s": [["", "تعريف."]]}];
+T["6-1"]=[{"src": "px", "q": "(3C)₁₆ in octal is:", "o": ["74", "36", "60", "74.4"], "a": 0, "s": [["", "111 100."]], "from": "الفاينل · الفصل الثاني 2025/2026"}, {"src": "px", "q": "How many digits does the binary system use?", "o": ["Two", "One", "Three", "Four"], "a": 0, "s": [["", "0 و 1."]], "from": "الفاينل · الفصل الثالث 2023/2024"}, {"src": "px", "q": "The binary equivalent of (745)₈ is:", "o": ["111100101", "010010110", "101000100", "110001111"], "a": 0, "s": [["", "3 bits لكل خانة."]]}, {"src": "px", "q": "(3CD.8)₁₆ in octal is:", "o": ["1715.4", "1715.8", "3CD.4", "975.5"], "a": 0, "s": [["", "عبر binary."]]}, {"src": "px", "q": "(158)_b can be a number in any of these bases except:", "o": ["8", "9", "10", "16"], "a": 0, "s": [["", "الخانة 8."]]}];
+T["6-2"]=[{"src": "px", "q": "−14 in signed 1's complement (8 bits) is:", "o": ["11110001", "11110010", "10001110", "10100101"], "a": 0, "s": [["", "اقلب 00001110."]], "from": "الفاينل · الفصل الثاني 2025/2026"}, {"src": "px", "q": "(+19)₁₀ = 00010011 in which representation?", "o": ["All of them", "Sign-magnitude only", "1's complement only", "2's complement only"], "a": 0, "s": [["", "الموجب نفسه."]]}, {"src": "px", "q": "11001 as an unsigned integer is:", "o": ["25", "−9", "−7", "−6"], "a": 0, "s": [["", "16 + 8 + 1."]]}, {"src": "px", "q": "11001 in sign-magnitude is:", "o": ["−9", "25", "−7", "−6"], "a": 0, "s": [["", "−1001."]]}, {"src": "px", "q": "11001 in 1's complement is:", "o": ["−6", "−9", "−7", "25"], "a": 0, "s": [["", "−00110."]]}];
+T["6-3"]=[{"src": "px", "q": "(01010100)₂ − (01000011)₂ using 2's complement equals:", "o": ["00010001", "10010001", "00010010", "11101111"], "a": 0, "s": [["", "84 − 67 = 17."]]}, {"src": "px", "q": "Does 01010100 − 01000011 (8-bit 2's complement) overflow?", "o": ["No", "Yes"], "a": 0, "s": [["", "الإشارتين مختلفة بعد التحويل."]]}, {"src": "nt", "q": "In 2's complement, A − B is computed as:", "o": ["A + (flip(B) + 1)", "A + flip(B)", "flip(A) + B", "A − flip(B)"], "a": 0, "s": [["", "جمع السالب."]]}, {"src": "nt", "q": "01100100 + 00110010 in 8-bit 2's complement:", "o": ["overflows (the result looks negative)", "gives 150 with no problem at all", "gives a carry out only, no overflow", "is 00010110 after the addition"], "a": 0, "s": [["", "150 &gt; 127."]]}, {"src": "nt", "q": "The carry out of the most significant bit in 2's complement addition is:", "o": ["discarded", "added to the result", "the sign", "always overflow"], "a": 0, "s": [["", "ينهمل."]]}];
+T["6-4"]=[{"src": "px", "q": "In IEEE 754 single precision, −1100101.101 has exponent field:", "o": ["10000101", "10000110", "00000110", "10000100"], "a": 0, "s": [["", "6 + 127 = 133."]]}, {"src": "px", "q": "The fraction field of −1100101.101 is:", "o": ["10010110100000000000000", "11001011010000000000000", "10010110100000000000001", "00101101000000000000000"], "a": 0, "s": [["", "بعد 1."]]}, {"src": "px", "q": "The sign bit of −1100101.101 is:", "o": ["1", "0"], "a": 0, "s": [["", "سالب."]]}, {"src": "px", "q": "For +111.10001, the exponent field is:", "o": ["10000001", "10000010", "00000010", "01111111"], "a": 0, "s": [["", "2 + 127 = 129."]]}, {"src": "nt", "q": "IEEE 754 single precision uses how many bits for the exponent?", "o": ["8", "23", "1", "11"], "a": 0, "s": [["", "8."]]}];
+for(var k in T){if(ZMD[k])ZMD[k].T=T[k];}})();
+
+})();</script><script>/* «زبدة» math problems (ZM): replaces a lesson's text with its problems, each solved step by step.
+   Data: window.ZMD['<chapter>-<lesson>'] = {P: problems, T: 5-question test, S: summary}. Progress goes to the page's own
+   state through window.__zmMark (read = every problem solved to its end, quiz = the test finished). */
+(function () {
+  'use strict';
+  var D = window.ZMD || {}, SRC = window.ZMSRC || {};
+  var K = function (tex, disp) {
+    try { return window.katex ? katex.renderToString(tex, { displayMode: !!disp, throwOnError: false, strict: 'ignore', output: 'html' }) : '<code>' + esc(tex) + '</code>'; }
+    catch (e) { return '<code>' + esc(tex) + '</code>'; }
+  };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // text with $$display$$ and $inline$ math; the rest is trusted HTML written with the data
+  function m(s) {
+    if (s == null) return '';
+    return String(s).replace(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g, function (_, d, i) { return d != null ? K(d, true) : K(i, false); });
+  }
+  var srcName = function (s) { return s && SRC[s] ? SRC[s] : ''; };
+  var isPast = function (s) { return !!(s && SRC[s] && !/^(nt|ex|bk|pr)$/.test(s)); };
+  function srcChip(s, from) {
+    if (isPast(s)) return '<span class="zm-src">اختبار سابق · ' + esc(from || srcName(s)) + '</span>';
+    return '<span class="zm-src gen">' + esc(from || (s === 'ex' || s === 'bk' ? 'مثال من الكتاب' : 'سؤال تدريبي')) + '</span>';
+  }
+  var AR_N = function (n) { return String(n); };
+
+  /* ---------- one problem ---------- */
+  function probHTML(key, P, j) {
+    var id = 'zm' + key.replace(/\W/g, '_') + '_' + j, h = '';
+    h += '<div class="zm-card zm-p" id="' + id + '" data-zp="' + j + '"' + (j ? ' hidden' : '') + '>';
+    // 1. original question
+    h += '<div class="zm-sec">' + srcChip(P.src, P.from) + '<div class="zm-h"><span class="n">1</span>Original Question</div><div class="zm-q" lang="en">' + String(P.q).split('\n').map(function (x) { return '<p>' + m(x) + '</p>'; }).join('') + '</div></div>';
+    // 2. understanding
+    h += '<div class="zm-sec"><div class="zm-h"><span class="n">2</span>فهم السؤال</div><p style="margin:0">' + m(P.ar) + '</p>';
+    h += '<div class="zm-gr"><div><b>Given · المعطيات</b><ul>' + (P.g || []).map(function (x) { return '<li>' + m(x) + '</li>'; }).join('') + '</ul></div>';
+    h += '<div><b>Required · المطلوب</b>' + m(P.r) + (P.todo ? '<p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)"><b style="display:inline;color:var(--ink)">وش تسوي:</b> ' + m(P.todo) + '</p>' : '') + '</div></div>';
+    if (P.t && P.t.length) h += '<ul class="zm-terms">' + P.t.map(function (t) { return '<li><span class="tt">' + m(t[0]) + '</span>: ' + m(t[1]) + '</li>'; }).join('') + '</ul>';
+    h += '</div>';
+    // 3. the law
+    var L = P.law || {};
+    h += '<div class="zm-sec"><div class="zm-h"><span class="n">3</span>القانون المناسب</div><div class="zm-law"><div class="f">' + m(L.f) + '</div><dl>'
+      + (L.why ? '<dt>ليش هذا القانون؟</dt><dd>' + m(L.why) + '</dd>' : '')
+      + (L.know ? '<dt>كيف عرفنا إنه المناسب؟</dt><dd>' + m(L.know) + '</dd>' : '')
+      + (L.when ? '<dt>متى تستخدمه في الاختبار؟</dt><dd>' + m(L.when) + '</dd>' : '') + '</dl></div></div>';
+    // 4. steps
+    var S = P.s || [], n = S.length;
+    h += '<div class="zm-sec zm-solve" data-n="' + n + '"><div class="zm-h"><span class="n">4</span>Step-by-Step Solution</div>';
+    h += '<div class="zm-bar"><span class="zm-prog" aria-live="polite">Step 1 / ' + n + '</span><span class="zm-dots">' + S.map(function (_, k) { return '<i' + (k ? '' : ' class="on"') + '></i>'; }).join('') + '</span></div>';
+    h += '<ol class="zm-steps">' + S.map(function (st, k) {
+      return '<li class="zm-step' + (k ? '' : ' cur') + '" data-k="' + k + '"' + (k ? ' hidden' : '') + '><div class="sh"><span>Step ' + (k + 1) + '</span>' + m(st.o) + '</div>'
+        + (st.e ? '<div class="eq">' + m(st.e.indexOf('$') < 0 ? '$$' + st.e + '$$' : st.e) + '</div>' : '')
+        + (st.x ? '<p class="ex">' + m(st.x) + '</p>' : '')
+        + (st.w ? '<p class="wy"><b>ليش؟</b> ' + m(st.w) + '</p>' : '')
+        + (st.n && k < n - 1 ? '<p class="nx"><b>للخطوة الجاية:</b> ' + m(st.n) + '</p>' : '') + '</li>';
+    }).join('') + '</ol>';
+    h += '<div class="zm-nav"><button type="button" class="btn ghost" data-zm="prev" disabled>الخطوة السابقة</button><button type="button" class="btn" data-zm="next">' + (n > 1 ? 'Next Step' : 'Final Answer') + '</button><button type="button" class="btn ghost" data-zm="full">View Full Solution</button></div>';
+    // 5. final answer
+    h += '<div class="zm-ans" hidden><div class="l">Final Answer · الإجابة النهائية</div><div class="v">' + m(P.ans.indexOf('$') < 0 ? '$$' + P.ans + '$$' : P.ans) + '</div>' + (P.chk ? '<p class="ck"><b>تحقق:</b> ' + m(P.chk) + '</p>' : '') + '</div></div>';
+    // 6. zubda
+    var Z = P.zb || {};
+    h += '<div class="zm-sec zm-after" hidden><div class="zm-h"><span class="n">5</span>الزبدة للاختبار</div><div class="zm-zb"><ul>'
+      + (Z.law ? '<li><b>القانون:</b> ' + m(Z.law) + '</li>' : '') + (Z.when ? '<li><b>متى:</b> ' + m(Z.when) + '</li>' : '')
+      + (Z.key ? '<li><b>أهم خطوة:</b> ' + m(Z.key) + '</li>' : '') + (Z.trap ? '<li><b>انتبه:</b> ' + m(Z.trap) + '</li>' : '')
+      + (Z.spot ? '<li><b>كيف تعرفه بالاختبار:</b> ' + m(Z.spot) + '</li>' : '') + '</ul></div></div>';
+    // 7. practice
+    if (P.pr) h += prHTML(P.pr, id);
+    h += '</div>';
+    return h;
+  }
+  function prHTML(R, id) {
+    var h = '<div class="zm-sec zm-after zm-pr" hidden data-pid="' + id + '"><div class="zm-h"><span class="n">6</span>جرّب بنفسك</div>'
+      + '<p style="margin:0 0 6px;font-size:14px;color:var(--muted)">نفس الفكرة بأرقام ثانية. اكتب كل قيمة في خانتها: إذا غلطت نقولك وين الغلط.</p>'
+      + '<div class="pq" lang="en">' + String(R.q).split('\n').map(function (x) { return '<p style="margin:0">' + m(x) + '</p>'; }).join('') + '</div><div class="zm-in">';
+    (R.in || []).forEach(function (f, k) {
+      var fid = id + '_in' + k;
+      h += '<label for="' + fid + '"><span class="k">' + m(f.k) + '</span>';
+      if (f.opts) h += '<select id="' + fid + '" data-zi="' + k + '"><option value="">اختر…</option>' + order(f.opts.length, fid).map(function (q) { return '<option value="' + q + '">' + esc(f.opts[q]) + '</option>'; }).join('') + '</select>';
+      else h += '<input id="' + fid + '" data-zi="' + k + '" inputmode="text" autocomplete="off" spellcheck="false" placeholder="' + esc(f.ph || 'مثلاً 3 أو 1/6 أو -2') + '">';
+      h += '</label>';
+    });
+    h += '</div><div class="zm-nav"><button type="button" class="btn" data-zm="check">تحقق</button><button type="button" class="btn ghost" data-zm="hint">تلميح</button><button type="button" class="btn ghost" data-zm="psol" hidden>اعرض الحل</button></div><div class="zm-msg" hidden aria-live="polite"></div>'
+      + '<div class="zm-sol" hidden><b>الحل:</b><ol>' + (R.s || []).map(function (x) { return '<li>' + (x[0] ? '<div style="direction:ltr;text-align:center">' + m('$$' + x[0] + '$$') + '</div>' : '') + (x[1] ? m(x[1]) : '') + '</li>'; }).join('') + '</ol>' + (R.ans ? '<p style="margin:8px 0 0"><b>الجواب:</b> ' + m(R.ans) + '</p>' : '') + '</div></div>';
+    return h;
+  }
+  // the choices of a practice box in a fixed shuffled order (the right one is not always first)
+  function order(n, seed) {
+    var h = 0, i, a = []; for (i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+    for (i = 0; i < n; i++) a.push(i);
+    for (i = n - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; var j = h % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  // a typed number: 3, -2, 1/6, 2/3, sqrt(3), 1/sqrt(3), pi/2, inf, -inf, e
+  function num(s) {
+    s = String(s).trim().toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/√/g, 'sqrt').replace(/π/g, 'pi').replace(/∞/g, 'inf');
+    if (!s) return NaN;
+    if (/^\+?inf(inity)?$/.test(s)) return Infinity;
+    if (/^-inf(inity)?$/.test(s)) return -Infinity;
+    if (!/^[0-9+\-*/^().a-z]+$/.test(s) || /[a-z]/.test(s.replace(/sqrt|pi|ln|log|sin|cos|tan|e/g, ''))) return NaN;
+    s = s.replace(/(\d)(?=[a-z(])/g, '$1*').replace(/\)(?=[0-9a-z(])/g, ')*');
+    var js = s.replace(/\^/g, '**').replace(/sqrt/g, 'Math.sqrt').replace(/ln/g, 'Math.log').replace(/log(?!\()/g, 'log').replace(/(^|[^.a-z])log\(/g, '$1Math.log10(').replace(/(^|[^.a-z])(sin|cos|tan)\(/g, '$1Math.$2(').replace(/pi/g, '(Math.PI)').replace(/(^|[^a-z.])e(?![a-z])/g, '$1(Math.E)');
+    try { var v = Function('"use strict";return (' + js + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
+  }
+  function same(a, b, tol) {
+    if (b === 'inf') b = Infinity; if (b === '-inf') b = -Infinity;
+    if (!isFinite(b)) return a === b;
+    return Math.abs(a - b) <= (tol || 1e-3) * Math.max(1, Math.abs(b));
+  }
+
+  /* ---------- the 5-question test ---------- */
+  function testHTML(key, T) {
+    var h = '<div class="zm-card zm-test" data-zt="' + key + '"><div class="zm-h"><span class="n">✓</span>اختبار الدرس: ' + T.length + ' أسئلة</div>'
+      + '<p style="margin:0 0 8px;font-size:14px;color:var(--muted)">أسئلة حسابية من الاختبارات السابقة أول، وإذا ما كفت نكمل بأسئلة تدريبية. بعد كل إجابة يطلع لك الحل خطوة بخطوة.</p>';
+    T.forEach(function (q, k) {
+      h += '<div class="zm-tq" data-k="' + k + '"' + (k ? ' hidden' : '') + '><div class="zm-bar"><span class="zm-prog">سؤال ' + (k + 1) + ' من ' + T.length + '</span></div>' + srcChip(q.src, q.from)
+        + '<div class="tq" lang="en">' + m(q.q) + '</div><div class="zm-opts">' + order(q.o.length, key + ':' + k).map(function (i) { return '<button type="button" class="zm-opt" data-zo="' + i + '">' + m(q.o[i]) + '</button>'; }).join('') + '</div>'
+        + '<div class="zm-msg" hidden></div><div class="zm-sol" hidden><b>الحل خطوة بخطوة:</b><ol>' + (q.s || []).map(function (x) { return '<li>' + (x[0] ? '<div style="direction:ltr;text-align:center">' + m('$$' + x[0] + '$$') + '</div>' : '') + (x[1] ? m(x[1]) : '') + '</li>'; }).join('') + '</ol></div>'
+        + '<div class="zm-nav" hidden><button type="button" class="btn" data-zm="tnext">' + (k < T.length - 1 ? 'السؤال التالي' : 'شوف نتيجتك') + '</button></div></div>';
+    });
+    h += '<div class="zm-tend" hidden><p class="zm-score"></p><div class="zm-nav"><button type="button" class="btn ghost" data-zm="tagain">أعد الاختبار</button></div></div></div>';
+    return h;
+  }
+  function sumHTML(S) {
+    return '<div class="zm-card"><div class="zm-h"><span class="n">≡</span>ملخص الدرس للمراجعة</div><div class="zm-sum">' + S.map(function (x) {
+      return '<div class="it"><h4>' + m(x.n) + '</h4><div class="f">' + m(x.f.indexOf('$') < 0 ? '$$' + x.f + '$$' : x.f) + '</div><dl>'
+        + (x.sym ? '<dt>الرموز</dt><dd>' + m(x.sym) + '</dd>' : '') + (x.when ? '<dt>متى؟</dt><dd>' + m(x.when) + '</dd>' : '')
+        + (x.ex ? '<dt>مثال</dt><dd>' + m(x.ex) + '</dd>' : '') + (x.note ? '<dt>للاختبار</dt><dd>' + m(x.note) + '</dd>' : '') + '</dl></div>';
+    }).join('') + '</div></div>';
+  }
+
+  /* ---------- lesson ---------- */
+  function lesson(ch, l, k) {
+    var c = ch.num, i = k + 1, key = c + '-' + i, d = D[key], last = i === ch.lessons.length, next = last ? 'lf' + c : 'l' + c + '-' + (i + 1);
+    var P = d.P || [];
+    var h = '<section class="lesson zml" id="l' + c + '-' + i + '" data-c="' + c + '" data-i="' + i + '" data-lx="1">'
+      + '<div class="lh"><span class="num">' + i + '</span><div><p class="eyebrow">' + l.slide + '</p><h2>' + l.title + '</h2></div><span class="badge"></span></div><div class="lbody"><div class="zm" data-key="' + key + '">';
+    h += '<p class="zm-intro">' + P.length + (P.length === 1 ? ' مسألة' : P.length <= 10 ? ' مسائل' : ' مسألة') + ' بترتيب الدرس. كل مسألة: السؤال، فهمه، القانون، الحل خطوة بخطوة، الزبدة، ثم مسألة تجربها بنفسك.' + (d.intro ? ' ' + m(d.intro) : '') + '</p>';
+    h += '<div class="zm-tabs" role="tablist">' + P.map(function (p, j) { return '<button type="button" class="zm-tab' + (p.src && isPast(p.src) ? '' : ' t2') + '" data-zm="tab" data-j="' + j + '" aria-current="' + (j ? 'false' : 'true') + '">مسألة ' + (j + 1) + '</button>'; }).join('') + '</div>';
+    h += P.map(function (p, j) { return probHTML(key, p, j); }).join('');
+    h += '<div class="zm-foot"><button type="button" class="btn ghost" data-zm="pprev" disabled>المسألة السابقة</button><button type="button" class="btn" data-zm="pnext">' + (P.length > 1 ? 'المسألة التالية' : 'لاختبار الدرس') + '</button></div>';
+    if (d.T && d.T.length) h += '<div class="zm-sec" style="margin-top:18px">' + testHTML(key, d.T) + '</div>';
+    if (d.S && d.S.length) h += '<div class="zm-sec" style="margin-top:14px">' + sumHTML(d.S) + '</div>';
+    h += '</div>'
+      + '<div hidden><div class="box quiz" id="q' + c + '-' + i + '"></div><div class="box task" id="t' + c + '-' + i + '"></div></div>'
+      + '<div class="skipq"><span>الاختبار والتدريب اختياريين.</span><button type="button" class="linkbtn" data-go="' + next + '">' + (last ? 'روح لاختبار الشابتر' : 'روح للدرس التالي') + '</button></div>'
+      + '<div class="passed" id="p' + c + '-' + i + '" hidden><span>الدرس ' + i + ' مكتمل.</span><button type="button" class="btn" data-go="' + next + '">' + (last ? 'لاختبار الشابتر' : 'الدرس التالي') + '</button></div>'
+      + '</div></section>';
+    return h;
+  }
+
+  /* ---------- behaviour ---------- */
+  var seen = {};
+  function mark(key, kind) { try { window.__zmMark && window.__zmMark(key, kind); } catch (e) {} }
+  function setStep(sol, k, full) {
+    var steps = sol.querySelectorAll('.zm-step'), n = steps.length, card = sol.closest('.zm-p');
+    steps.forEach(function (s, q) { s.hidden = full ? false : q > k; s.classList.toggle('cur', !full && q === k); });
+    sol.dataset.k = k; sol.querySelector('.zm-prog').textContent = full ? 'Full Solution · ' + n + ' steps' : 'Step ' + (k + 1) + ' / ' + n;
+    sol.querySelectorAll('.zm-dots i').forEach(function (d, q) { d.classList.toggle('on', full || q <= k); });
+    var end = full || k >= n - 1, done = sol.dataset.done === '1' || (end && sol.dataset.shown === '1');
+    sol.querySelector('[data-zm="prev"]').disabled = full || k === 0;
+    var nb = sol.querySelector('[data-zm="next"]');
+    nb.textContent = full ? 'ارجع للحل التدريجي' : k < n - 2 ? 'Next Step' : k === n - 2 ? 'Next Step' : 'Final Answer';
+    nb.dataset.mode = full ? 'steps' : '';
+    sol.querySelector('[data-zm="full"]').hidden = !!full;
+    if (!full && steps[k]) { try { steps[k].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+    return done;
+  }
+  function reveal(sol) {
+    sol.dataset.done = '1'; sol.querySelector('.zm-ans').hidden = false;
+    var card = sol.closest('.zm-p'); card.querySelectorAll('.zm-after').forEach(function (a) { a.hidden = false; });
+    var z = sol.closest('.zm'), key = z.dataset.key, j = +card.dataset.zp;
+    (seen[key] = seen[key] || {})[j] = 1;
+    var tab = z.querySelector('.zm-tab[data-j="' + j + '"]'); if (tab) tab.classList.add('seen');
+    if (Object.keys(seen[key]).length >= z.querySelectorAll('.zm-p').length) mark(key, 'read');
+  }
+  function showProb(z, j) {
+    var ps = z.querySelectorAll('.zm-p'); if (j < 0 || j >= ps.length) return;
+    ps.forEach(function (p, q) { p.hidden = q !== j; });
+    z.querySelectorAll('.zm-tab').forEach(function (t, q) { t.setAttribute('aria-current', q === j ? 'true' : 'false'); });
+    z.dataset.j = j;
+    z.querySelector('[data-zm="pprev"]').disabled = j === 0;
+    var nx = z.querySelector('[data-zm="pnext"]'); nx.textContent = j < ps.length - 1 ? 'المسألة التالية' : 'لاختبار الدرس'; nx.dataset.end = j < ps.length - 1 ? '' : '1';
+    try { z.querySelector('.zm-tabs').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+  }
+  function check(pr, hintOnly) {
+    var card = pr.closest('.zm-p'), z = pr.closest('.zm'), key = z.dataset.key, P = D[key].P[+card.dataset.zp].pr, msg = pr.querySelector('.zm-msg');
+    var tries = (+pr.dataset.tries || 0);
+    if (hintOnly) {
+      var first = 0; for (var q = 0; q < P.in.length; q++) { var el = pr.querySelector('[data-zi="' + q + '"]'); if (!el.classList.contains('ok')) { first = q; break; } }
+      var f = P.in[first]; msg.hidden = false; msg.className = 'zm-msg'; msg.style.background = 'var(--amber-soft)'; msg.innerHTML = '<b>تلميح للخانة: ' + m(f.k) + '</b>' + m(f.h || P.hint || ''); return;
+    }
+    msg.style.background = '';
+    var bad = -1;
+    P.in.forEach(function (f, q) {
+      var el = pr.querySelector('[data-zi="' + q + '"]'), ok;
+      if (f.opts) ok = el.value !== '' && +el.value === f.v; else ok = same(num(el.value), f.v, f.tol);
+      el.classList.toggle('ok', ok); el.classList.toggle('bad', !ok && el.value !== '');
+      if (!ok && bad < 0) bad = q;
+    });
+    msg.hidden = false;
+    if (bad < 0) { msg.className = 'zm-msg ok'; msg.innerHTML = '<b>صح عليك!</b>' + (P.done ? m(P.done) : 'حليتها بنفسك بنفس الطريقة.'); pr.querySelector('[data-zm="psol"]').hidden = false; return; }
+    tries++; pr.dataset.tries = tries;
+    var f2 = P.in[bad], el2 = pr.querySelector('[data-zi="' + bad + '"]');
+    msg.className = 'zm-msg bad';
+    msg.innerHTML = el2.value === '' ? '<b>باقي خانة فاضية: ' + m(f2.k) + '</b>' + m(f2.h || '') :
+      '<b>الغلط في ' + (f2.st ? 'الخطوة: ' + m(f2.st) : 'الخانة: ' + m(f2.k)) + '</b>' + m(f2.w || 'راجع هذي الخطوة.') + (f2.h ? '<br><b style="display:inline">تلميح:</b> ' + m(f2.h) : '') + (tries >= 2 ? '<br>تقدر تشوف الحل كامل من زر «اعرض الحل».' : ' جرّب مرة ثانية.');
+    if (tries >= 2) pr.querySelector('[data-zm="psol"]').hidden = false;
+    try { el2.focus(); } catch (e) {}
+  }
+  function answer(tq, i) {
+    var t = tq.closest('.zm-test'), key = t.dataset.zt, k = +tq.dataset.k, Q = D[key].T[k], msg = tq.querySelector('.zm-msg');
+    if (tq.dataset.ans) return;
+    tq.dataset.ans = String(i);
+    tq.querySelectorAll('.zm-opt').forEach(function (b) { var q = +b.dataset.zo; b.disabled = true; if (q === Q.a) b.classList.add('ok'); if (q === i && i !== Q.a) b.classList.add('bad'); });
+    var ok = i === Q.a; t.dataset.score = (+t.dataset.score || 0) + (ok ? 1 : 0);
+    msg.hidden = false; msg.className = 'zm-msg ' + (ok ? 'ok' : 'bad');
+    msg.innerHTML = ok ? '<b>صح</b>' + (Q.why ? m(Q.why) : '') : '<b>غلط. الصحيح: ' + m(Q.o[Q.a]) + '</b>';
+    tq.querySelector('.zm-sol').hidden = false; tq.querySelector('.zm-nav').hidden = false;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-zm], .zm-opt'); if (!b || !b.closest('.zm')) return;
+    var z = b.closest('.zm'), act = b.dataset.zm;
+    if (b.classList.contains('zm-opt')) { answer(b.closest('.zm-tq'), +b.dataset.zo); return; }
+    if (act === 'tab') { showProb(z, +b.dataset.j); return; }
+    if (act === 'pprev') { showProb(z, (+z.dataset.j || 0) - 1); return; }
+    if (act === 'pnext') { if (b.dataset.end) { var t = z.querySelector('.zm-test'); if (t) try { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (er) {} } else showProb(z, (+z.dataset.j || 0) + 1); return; }
+    var sol = b.closest('.zm-solve');
+    if (sol) {
+      var n = +sol.dataset.n, k = +sol.dataset.k || 0;
+      if (act === 'full') { setStep(sol, k, true); reveal(sol); return; }
+      if (act === 'prev') { setStep(sol, Math.max(0, k - 1)); return; }
+      if (act === 'next') {
+        if (b.dataset.mode === 'steps') { setStep(sol, n - 1); return; }
+        if (k < n - 1) setStep(sol, k + 1); else { reveal(sol); try { sol.querySelector('.zm-ans').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (er) {} }
+        return;
+      }
+    }
+    var pr = b.closest('.zm-pr');
+    if (pr) { if (act === 'check') check(pr); else if (act === 'hint') check(pr, true); else if (act === 'psol') { pr.querySelector('.zm-sol').hidden = false; b.hidden = true; } return; }
+    var tq = b.closest('.zm-tq');
+    if (act === 'tnext' && tq) {
+      var t2 = tq.closest('.zm-test'), all = t2.querySelectorAll('.zm-tq'), k2 = +tq.dataset.k;
+      tq.hidden = true;
+      if (k2 < all.length - 1) { all[k2 + 1].hidden = false; }
+      else { var end = t2.querySelector('.zm-tend'), s = +t2.dataset.score || 0; end.hidden = false; end.querySelector('.zm-score').textContent = 'نتيجتك: ' + s + ' من ' + all.length + (s === all.length ? ' 👏' : s >= Math.ceil(all.length * 0.6) ? '' : ' · راجع المسائل وأعد المحاولة'); mark(t2.dataset.zt, 'quiz'); }
+      try { t2.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (er) {}
+      return;
+    }
+    if (act === 'tagain') {
+      var t3 = b.closest('.zm-test'); t3.dataset.score = 0; t3.querySelector('.zm-tend').hidden = true;
+      t3.querySelectorAll('.zm-tq').forEach(function (q, x) { q.hidden = x > 0; delete q.dataset.ans; q.querySelectorAll('.zm-opt').forEach(function (o) { o.disabled = false; o.classList.remove('ok', 'bad'); }); q.querySelector('.zm-msg').hidden = true; q.querySelector('.zm-sol').hidden = true; q.querySelector('.zm-nav').hidden = true; });
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.matches && e.target.matches('.zm-pr input')) { e.preventDefault(); check(e.target.closest('.zm-pr')); }
+  });
+  window.ZM = { has: function (c, i) { return !!D[c + '-' + i]; }, lesson: lesson, m: m, num: num };
+})();
+</script>
 <script>
 /* ===================== «زبدة» lesson design: structure added on top of every lesson =====================
    Nothing is removed: long lines are split at «·» into rows, arrow chains become small diagrams, code gets a window
@@ -492,7 +1893,7 @@
   });
 
   function enhance() {
-    if (window.__LANG === 'en') { document.querySelectorAll('.lesson').forEach(function (l) { map(l); }); document.querySelectorAll('.lbody pre').forEach(code); document.querySelectorAll('.lbody table').forEach(table); return; }
+    if (window.__LANG === 'en') { document.querySelectorAll('.lesson:not(.zml)').forEach(function (l) { map(l); }); document.querySelectorAll('.lbody pre').forEach(code); document.querySelectorAll('.lbody table').forEach(table); return; }
     document.querySelectorAll('.lesson:not([data-lx])').forEach(function (l) {
       l.setAttribute('data-lx', '1');
       var body = l.querySelector('.lbody'); if (!body) return;
@@ -513,7 +1914,7 @@
      switching the page to English undoes it. */
   var AR = /[؀-ۿ]/, LAT = /[A-Za-z]/;
   var DIR_SEL = 'li, p, td, th, dd, dt, h1, h2, h3, h4, h5, label, summary, figcaption, blockquote, .msg, .in, .qtext, .src, .course, .fmt span, .lx-node, .opt, .kwe, .kwcard li, .lx-row, .lx-lead, .note, .warn, .how, .what, .idea, .endef, .ans, .why, .exp, .hint';
-  var NOT_TEXT = 'pre, code, textarea, input, svg, script, style, .lx-code, .uml, .mono, .schema, .mat, .grid8, .arr, .bpt, .gsvg, .dstree, .code-in';
+  var NOT_TEXT = '.zm, .katex, pre, code, textarea, input, svg, script, style, .lx-code, .uml, .mono, .schema, .mat, .grid8, .arr, .bpt, .gsvg, .dstree, .code-in';
   var TAGS = '.src, .freq, .lx-tag, .badge, .num, .why, .exp, .hint';   // tags, and answer notes (they get their own direction)
   function ownText(e) {
     var w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var c = n.parentElement.closest(TAGS); return c && c !== e && e.contains(c) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), t = '', n;
@@ -3602,7 +5003,7 @@ const blank=()=>({quiz:{},code:{},test:{},ex:{},mid:{},seen:{},read:{},view:'c1'
 let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 if(state.mv!==2){state.mid={};Object.keys(state.ex).filter(x=>x[0]==='m').forEach(x=>delete state.ex[x]);state.mv=2;}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};window.__zmMark=(k,kind)=>{try{if(!state[kind][k]){state[kind][k]=1;save();refresh()}}catch(e){}};
 const CHAPTERS=[C1,C2,C3,C4,C5,C6];
 const CNAME=c=>{const ch=CHAPTERS.find(x=>String(x.num)===String(c));return ch&&ch.label?ch.label:A('الفصل ','Chapter ')+c};
 const lessonKey=(c,i)=>c+'-'+i;
@@ -3656,6 +5057,7 @@ const CALC={
  pwm:v=>[`analogWrite(9, ${v})`,`duty cycle = ${v} / 255 = ${(v/255*100).toFixed(1)} %`,`average voltage = ${(v/255*5).toFixed(2)} V  (of 5 V)`]};
 const CALCMAX={adc:1023,pwm:255};
 function initDemo(id,l){
+  {const sec=document.getElementById(id);if(sec&&sec.classList.contains('zml'))return}
   const d=l.demo;if(!d||typeof d==='string')return;
   if(d.type==='sim'){SIMUI.init(id,l);return}
   if(d.type==='calc'){const inp=document.getElementById(id+'-cin'),out=document.querySelector('#'+id+'-calc .calcout'),bar=document.querySelector('#'+id+'-calc .calcbar i');
@@ -3679,6 +5081,7 @@ function initDemo(id,l){
 
 /* ---------- lesson markup ---------- */
 function lessonHTML(ch,l,k){
+  if(window.ZM&&ZM.has(ch.num,k+1))return ZM.lesson(ch,l,k);
   const i=k+1,c=ch.num,id=`l${c}-${i}`,last=i===ch.lessons.length,next=last?`lf${c}`:`l${c}-${i+1}`;
   const errs=l.errs&&l.errs.length?`<ul class="errs">${l.errs.map(([a,b])=>`<li><span class="in">${esc(a)}</span><span class="msg">${esc(b)}</span></li>`).join('')}</ul>`:'';
   return `<section class="lesson" id="${id}" data-c="${c}" data-i="${i}">
@@ -5786,7 +7189,7 @@ const blank=()=>({quiz:{},code:{},test:{},ex:{},mid:{},seen:{},read:{},view:'c1'
 let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 if(state.mv!==2){state.mid={};Object.keys(state.ex).filter(x=>x[0]==='m').forEach(x=>delete state.ex[x]);state.mv=2;}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};window.__zmMark=(k,kind)=>{try{if(!state[kind][k]){state[kind][k]=1;save();refresh()}}catch(e){}};
 const CHAPTERS=[C1,C2,C3,C4,C5,C6];
 const CNAME=c=>{const ch=CHAPTERS.find(x=>String(x.num)===String(c));return ch&&ch.label?ch.label:'Chapter '+c};
 const lessonKey=(c,i)=>c+'-'+i;
@@ -5840,6 +7243,7 @@ const CALC={
  pwm:v=>[`analogWrite(9, ${v})`,`duty cycle = ${v} / 255 = ${(v/255*100).toFixed(1)} %`,`average voltage = ${(v/255*5).toFixed(2)} V  (of 5 V)`]};
 const CALCMAX={adc:1023,pwm:255};
 function initDemo(id,l){
+  {const sec=document.getElementById(id);if(sec&&sec.classList.contains('zml'))return}
   const d=l.demo;if(!d||typeof d==='string')return;
   if(d.type==='sim'){SIMUI.init(id,l);return}
   if(d.type==='calc'){const inp=document.getElementById(id+'-cin'),out=document.querySelector('#'+id+'-calc .calcout'),bar=document.querySelector('#'+id+'-calc .calcbar i');
@@ -5863,6 +7267,7 @@ function initDemo(id,l){
 
 /* ---------- lesson markup ---------- */
 function lessonHTML(ch,l,k){
+  if(window.ZM&&ZM.has(ch.num,k+1))return ZM.lesson(ch,l,k);
   const i=k+1,c=ch.num,id=`l${c}-${i}`,last=i===ch.lessons.length,next=last?`lf${c}`:`l${c}-${i+1}`;
   const errs=l.errs&&l.errs.length?`<ul class="errs">${l.errs.map(([a,b])=>`<li><span class="in">${esc(a)}</span><span class="msg">${esc(b)}</span></li>`).join('')}</ul>`:'';
   return `<section class="lesson" id="${id}" data-c="${c}" data-i="${i}">
