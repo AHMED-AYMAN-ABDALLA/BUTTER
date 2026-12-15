@@ -481,7 +481,7 @@ P: [
   ans: R`\lambda=1,2,3`, chk: R`المجموع 6 = trace.`,
   zb: { law: '', when: '', key: 'فك على الأصفار.', trap: '', spot: '' },
   pr: { q: R`$A=\begin{pmatrix}4&-4&2\\2&-2&2\\0&0&3\end{pmatrix}$. Enter the largest and smallest eigenvalue.`,
-    in: [ { k: 'largest', v: 3, st: '', h: 'فك على الصف الثالث.', w: '$3$.' }, { k: 'smallest', v: 0, st: '', h: R`$\lambda(\lambda-2)$.`, w: '$0$.' } ], s: [[R`(3-\lambda)\lambda(\lambda-2)`, '']], ans: R`$3,\\ 0$` } },
+    in: [ { k: 'largest', v: 3, st: '', h: 'فك على الصف الثالث.', w: '$3$.' }, { k: 'smallest', v: 0, st: '', h: R`$\lambda(\lambda-2)$.`, w: '$0$.' } ], s: [[R`(3-\lambda)\lambda(\lambda-2)`, '']], ans: R`$3,\ 0$` } },
 
 { src: 'm24', from: 'الميد 2024',
   q: R`For the same $A$, find an eigenvector for $\lambda=3$.`,
@@ -779,7 +779,7 @@ for(var k in T){if(ZMD[k])ZMD[k].T=T[k];}})();
   }
   // a typed number: 3, -2, 1/6, 2/3, sqrt(3), 1/sqrt(3), pi/2, inf, -inf, e
   function num(s) {
-    s = String(s).trim().toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/√/g, 'sqrt').replace(/π/g, 'pi').replace(/∞/g, 'inf');
+    s = String(s).trim().replace(/(\d)\s*[x×X·*]\s*10\s*\^?/g, '$1*10^').replace(/⁻/g, '-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c); }).toLowerCase().replace(/[−–]/g, '-').replace(/(\d)e([+\-]?\d)/g, '$1*10^$2').replace(/\^-(\d+(?:\.\d+)?)/g, '^(-$1)').replace(/\s+/g, '').replace(/√/g, 'sqrt').replace(/π/g, 'pi').replace(/∞/g, 'inf');
     if (!s) return NaN;
     if (/^\+?inf(inity)?$/.test(s)) return Infinity;
     if (/^-inf(inity)?$/.test(s)) return -Infinity;
@@ -791,7 +791,8 @@ for(var k in T){if(ZMD[k])ZMD[k].T=T[k];}})();
   function same(a, b, tol) {
     if (b === 'inf') b = Infinity; if (b === '-inf') b = -Infinity;
     if (!isFinite(b)) return a === b;
-    return Math.abs(a - b) <= (tol || 1e-3) * Math.max(1, Math.abs(b));
+    var m = Math.abs(b) > 0 && Math.abs(b) < 1e-2 ? Math.abs(b) : Math.max(1, Math.abs(b));
+    return Math.abs(a - b) <= (tol || 1e-3) * m;
   }
 
   /* ---------- the 5-question test ---------- */
@@ -822,6 +823,7 @@ for(var k in T){if(ZMD[k])ZMD[k].T=T[k];}})();
     var h = '<section class="lesson zml" id="l' + c + '-' + i + '" data-c="' + c + '" data-i="' + i + '" data-lx="1">'
       + '<div class="lh"><span class="num">' + i + '</span><div><p class="eyebrow">' + l.slide + '</p><h2>' + l.title + '</h2></div><span class="badge"></span></div><div class="lbody"><div class="zm" data-key="' + key + '">';
     h += '<p class="zm-intro">' + P.length + (P.length === 1 ? ' مسألة' : P.length <= 10 ? ' مسائل' : ' مسألة') + ' بترتيب الدرس. كل مسألة: السؤال، فهمه، القانون، الحل خطوة بخطوة، الزبدة، ثم مسألة تجربها بنفسك.' + (d.intro ? ' ' + m(d.intro) : '') + '</p>';
+    if (window.ZM_KEEP_THEORY && (l.idea || l.what)) h += '<div class="zm-card zm-theory"><div class="zm-h"><span class="n">ⓘ</span>التعاريف والشرح النظري</div>' + (l.idea ? '<p>' + l.idea + '</p>' : '') + (l.what || '') + '</div>';
     h += '<div class="zm-tabs" role="tablist">' + P.map(function (p, j) { return '<button type="button" class="zm-tab' + (p.src && isPast(p.src) ? '' : ' t2') + '" data-zm="tab" data-j="' + j + '" aria-current="' + (j ? 'false' : 'true') + '">مسألة ' + (j + 1) + '</button>'; }).join('') + '</div>';
     h += P.map(function (p, j) { return probHTML(key, p, j); }).join('');
     h += '<div class="zm-foot"><button type="button" class="btn ghost" data-zm="pprev" disabled>المسألة السابقة</button><button type="button" class="btn" data-zm="pnext">' + (P.length > 1 ? 'المسألة التالية' : 'لاختبار الدرس') + '</button></div>';

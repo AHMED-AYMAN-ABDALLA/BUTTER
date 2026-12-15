@@ -1,7 +1,854 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>window.__LX_COURSE="phy";</script>
+<script>window.__LX_COURSE="phy";</script><link rel="stylesheet" href="/vendor/katex/katex.min.css"><script src="/vendor/katex/katex.min.js"></script><style>/* «زبدة» math problems: one problem at a time, its solution step by step */
+.zm{--zm-eq:var(--accent-soft);font-size:15.5px;line-height:1.75}
+.zm .katex{font-size:1.08em;direction:ltr;unicode-bidi:isolate}
+.zm .katex-display{display:inline-block;max-width:100%;margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0;text-align:initial;vertical-align:middle}
+.zm .katex-display>.katex{white-space:nowrap}
+.zm .eq,.zm-law .f,.zm-ans .v,.zm-sum .it .f,.zm-sol li>div{text-align:center;direction:ltr;max-width:100%;overflow-x:auto}
+.zm-intro{margin:0 0 12px;color:var(--muted);font-size:14px}
+.zm-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.zm-tab{font:inherit;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.zm-tab[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.zm-tab.seen:not([aria-current="true"])::after{content:"✓";color:var(--ok);font-weight:700}
+.zm-tab.t2{border-style:dashed}
+.zm-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface)}
+.zm-card+.zm-card{margin-top:14px}
+.zm-sec{margin-top:16px}
+.zm-sec:first-child{margin-top:0}
+.zm-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15px;font-weight:700;color:var(--ink)}
+.zm-h .n{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:12.5px}
+.zm-src{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--amber-soft);color:var(--amber);margin-bottom:8px}
+.zm-src.gen{background:var(--accent-soft);color:var(--accent)}
+.zm-q{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--bg);border-radius:10px;padding:12px 14px;font-size:15.5px}
+.zm-q p{margin:0}.zm-q p+p{margin-top:6px}
+.zm-gr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.zm-gr>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.zm-gr b{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.zm-gr ul{margin:0;padding-inline-start:18px}
+.zm-terms{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.zm-terms li{font-size:14px}.zm-terms .tt{font-weight:700;direction:ltr;unicode-bidi:isolate}
+.zm-law{border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px;background:var(--accent-soft)}
+.zm-law .f{text-align:center;font-size:1.05em}
+.zm-law dl{margin:8px 0 0;display:grid;gap:4px}
+.zm-law dt{font-weight:700;font-size:13px;color:var(--accent)}.zm-law dd{margin:0 0 4px;font-size:14.5px}
+.zm-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.zm-prog{font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:999px}
+.zm-dots{display:flex;gap:4px;flex:1;min-width:80px}
+.zm-dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.zm-dots i.on{background:var(--accent)}
+.zm-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.zm-step{border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.zm-step.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.zm-step .sh{display:flex;gap:8px;align-items:baseline;font-weight:700;font-size:14.5px}
+.zm-step .sh span{font-size:12px;color:var(--accent);white-space:nowrap}
+.zm-step .eq{background:var(--zm-eq);border-radius:8px;padding:6px 10px;margin:8px 0;direction:ltr;text-align:center}
+.zm-step .ex{margin:0}
+.zm-step .wy,.zm-step .nx{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.zm-step .wy b,.zm-step .nx b{color:var(--ink)}
+.zm-step{animation:zmIn .25s ease}
+@keyframes zmIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.zm-step{animation:none}}
+.zm-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.zm .btn[disabled]{opacity:.45;cursor:default}
+.zm-ans{margin-top:12px;border:2px solid var(--ok);background:var(--ok-soft);border-radius:12px;padding:12px 14px}
+.zm-ans .l{font-size:12.5px;font-weight:700;color:var(--ok)}
+.zm-ans .v{color:var(--ink);font-size:1.12em;direction:ltr;text-align:center;margin:4px 0}
+.zm-ans .ck{margin:6px 0 0;font-size:13.5px}
+.zm-zb{border-radius:12px;padding:12px 14px;background:var(--amber-soft)}
+.zm-zb ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.zm-zb li b{color:var(--amber)}
+.zm-pr .pq{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--bg);border-radius:10px;padding:10px 12px}
+.zm-in{display:grid;gap:8px;margin-top:10px}
+.zm-in label{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:10px;align-items:center;font-size:14px}
+.zm-in label .k{direction:ltr;text-align:left}
+.zm-in input,.zm-in select{font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);direction:ltr;min-width:0}
+.zm-in input.bad,.zm-in select.bad{border-color:var(--bad);background:var(--bad-soft)}
+.zm-in input.ok,.zm-in select.ok{border-color:var(--ok);background:var(--ok-soft)}
+.zm-msg{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:14.5px}
+.zm-msg.bad{background:var(--bad-soft);color:var(--ink);border:1px solid var(--bad)}
+.zm-msg.ok{background:var(--ok-soft);border:1px solid var(--ok)}
+.zm-msg b{display:block;margin-bottom:2px}
+.zm-sol{margin-top:10px}
+.zm-sol ol{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+.zm-test .tq{direction:ltr;text-align:left;unicode-bidi:isolate;font-weight:600;margin:6px 0 10px}
+.zm-opts{display:grid;gap:8px}
+.zm-opt{font:inherit;text-align:left;direction:ltr;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.zm-opt:hover:not([disabled]){border-color:var(--accent)}
+.zm-opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.zm-opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.zm-opt[disabled]{cursor:default}
+.zm-score{font-size:1.1em;font-weight:700}
+.zm-sum{display:grid;gap:10px}
+.zm-sum .it{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.zm-sum .it h4{margin:0 0 4px;font-size:14.5px}
+.zm-sum .it .f{text-align:center;background:var(--accent-soft);border-radius:8px;padding:4px 8px;margin:6px 0}
+.zm-sum .it dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px}
+.zm-sum .it dt{font-weight:700;color:var(--muted)}.zm-sum .it dd{margin:0}
+.zm-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:14px}
+@media (max-width:620px){.zm{font-size:15px}.zm-card{padding:12px}.zm-gr{grid-template-columns:1fr}.zm-in label{grid-template-columns:1fr;gap:4px}.zm-sum .it dl{grid-template-columns:1fr}.zm-nav .btn{flex:1 1 auto}}
+/* grid children may shrink, so a wide equation scrolls inside its box instead of widening the page */
+.zm-steps,.zm-sum,.zm-opts,.zm-sol ol,.zm-terms,.zm-zb ul{grid-template-columns:minmax(0,1fr)}
+.zm-step,.zm-sum .it,.zm-opt,.zm-sol li,.zm-card,.zm-sec,.zm-law,.zm-ans,.zm-q,.zm-pr .pq{min-width:0;max-width:100%}
+.zm-opt{overflow-x:auto}
+</style><script>window.ZM_KEEP_THEORY = true;
+window.ZMSRC = {
+  px: 'من الاختبارات السابقة', m47: 'الميد · الفصل الأول 1447', f26: 'اختبار سابق 2026', mA: 'اختبار سابق (أ)', eB: 'اختبار سابق (ب)', eC: 'اختبار سابق (ج)',
+  eD: 'اختبار سابق (د)', eE: 'اختبار سابق (هـ)', eF: 'اختبار سابق (و)', eG: 'اختبار سابق (ز)', eH: 'اختبار سابق (ح)',
+  nt: 'سؤال تدريبي', ex: 'مثال من السلايدات', bk: 'تمرين من السلايدات', pr: 'نموذج تدريبي'
+};
+
+(function(){var R=String.raw;var ZMD=window.ZMD=window.ZMD||{};
+ZMD['1-1'] = {
+P: [
+{ src: 'nt', from: 'سؤال تدريبي من المذكرات',
+  q: R`Convert: (1) $0.75\ \text{m}$ to dm, (2) $3\ \text{km}$ to m, (3) $7\ \text{Hz}$ to MHz, (4) $2.5\ \mu\text{C}$ to C.`,
+  ar: 'نعوض البادئة بقيمتها من قوى العشرة.',
+  g: [R`$\text{d}=10^{-1},\ \text{k}=10^{3},\ \text{M}=10^{6},\ \mu=10^{-6}$`], r: 'القيم بعد التحويل', todo: 'من كبيرة لصغيرة نضرب، ومن صغيرة لكبيرة نقسم.',
+  t: [['SI units', 'وحدات النظام الدولي'], ['prefix', 'بادئة: نانو، ميكرو، كيلو...']],
+  law: { f: R`$$\text{value in new unit}=\frac{\text{value}\times\text{old prefix}}{\text{new prefix}}$$`, why: 'تحويل وحدات.', know: '', when: 'أي سؤال فيه μC أو nC أو cm.' },
+  s: [
+    { o: 'إلى dm', e: R`0.75\div10^{-1}=7.5\ \text{dm}`, x: '', n: '' },
+    { o: 'إلى m', e: R`3\times10^{3}=3000\ \text{m}`, x: '', n: '' },
+    { o: 'إلى MHz', e: R`7\div10^{6}=7\times10^{-6}\ \text{MHz}`, x: '', n: '' },
+    { o: 'إلى C', e: R`2.5\times10^{-6}\ \text{C}`, x: '' }
+  ],
+  ans: R`7.5\ \text{dm},\ 3000\ \text{m},\ 7\times10^{-6}\ \text{MHz},\ 2.5\times10^{-6}\ \text{C}`, chk: '',
+  zb: { law: 'عوّض البادئة بقيمتها.', when: '', key: 'μ = 10⁻⁶ و n = 10⁻⁹.', trap: 'تضرب بدل ما تقسم.', spot: '' },
+  pr: { q: R`Convert $45\ \text{nC}$ to C.`,
+    in: [ { k: 'C', v: 4.5e-8, tol: 0.01, st: 'البادئة', h: 'n = 10⁻⁹.', w: R`$45\times10^{-9}=4.5\times10^{-8}$.` } ], s: [[R`4.5\times10^{-8}\ \text{C}`, '']], ans: R`$4.5\times10^{-8}$ C` } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: 'Classify as scalar or vector: mass, force, temperature, velocity, electric field.',
+  ar: 'نسأل: لو قلت الرقم بس، فهمت كل شي؟',
+  g: [], r: 'scalar أو vector', todo: '',
+  t: [['scalar', 'مقدار بس'], ['vector', 'مقدار واتجاه']],
+  law: { f: R`$$\text{vector}=\text{magnitude}+\text{direction}$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'Scalar', e: R`\text{mass, temperature}`, x: '', n: '' },
+    { o: 'Vector', e: R`\text{force, velocity, electric field}`, x: 'كلها تحتاج اتجاه.' }
+  ],
+  ans: R`\text{scalar: mass, temperature; vector: force, velocity, }\vec E`, chk: '',
+  zb: { law: '', when: '', key: '', trap: 'السرعة القياسية speed غير velocity.', spot: '' },
+  pr: { q: 'Electric charge is a:',
+    in: [ { k: 'الجواب', opts: ['scalar', 'vector'], v: 0, st: '', h: 'ما لها اتجاه.', w: 'scalar.' } ], s: [['', '']], ans: 'scalar' } }
+],
+S: [ { n: 'البادئات', f: R`\text{p}=10^{-12},\ \text{n}=10^{-9},\ \mu=10^{-6},\ \text{m}=10^{-3},\ \text{k}=10^{3},\ \text{M}=10^{6}`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['1-2'] = {
+P: [
+{ src: 'mA', from: 'اختبار سابق (أ)',
+  q: R`A point has Cartesian coordinates $(-3,-4)\ \text{m}$. Find its polar coordinates $(r,\theta)$.`,
+  ar: 'r البعد عن الأصل، و θ الزاوية من محور x الموجب، ونصحح حسب الربع.',
+  g: [R`$x=-3,\ y=-4$`], r: R`$r,\ \theta$`, todo: '',
+  t: [['polar coordinates', 'الإحداثيات القطبية'], ['quadrant', 'الربع']],
+  law: { f: R`$$r=\sqrt{x^2+y^2},\qquad\theta=\tan^{-1}\frac yx\ (+180^\circ\text{ in Q2, Q3})$$`, why: '', know: 'x و y سالبين: الربع الثالث.', when: '' },
+  s: [
+    { o: 'r', e: R`r=\sqrt{9+16}=5\ \text{m}`, x: '', n: '' },
+    { o: 'الآلة', e: R`\tan^{-1}\frac{-4}{-3}=53.1^\circ`, x: 'هذي زاوية في الربع الأول، غلط.', n: '' },
+    { o: 'نصحح', e: R`\theta=53.1^\circ+180^\circ=233.1^\circ`, x: '' }
+  ],
+  ans: R`(5\ \text{m},\ 233.1^\circ)`, chk: '',
+  zb: { law: '', when: '', key: 'ارسم النقطة وحدد الربع.', trap: 'تكتب 53.1°.', spot: 'polar coordinates.' },
+  pr: { q: R`Point $(r,\theta)=(4\ \text{m},\ 30^\circ)$. Find $x$ and $y$.`,
+    in: [ { k: '$x$', v: 3.464, tol: 0.01, st: '', h: R`$r\cos\theta$.`, w: R`$4\cos30^\circ$.` }, { k: '$y$', v: 2, st: '', h: R`$r\sin\theta$.`, w: '$2$.' } ], s: [[R`x=3.46,\ y=2`, '']], ans: R`$(3.46,\ 2)$ m` } }
+],
+S: [ { n: 'التحويل', f: R`r=\sqrt{x^2+y^2},\ \theta=\tan^{-1}\tfrac yx,\ x=r\cos\theta,\ y=r\sin\theta`, sym: '', when: '', ex: '', note: 'صحح الربع.' } ]
+};
+
+ZMD['1-3'] = {
+P: [
+{ src: 'nt', from: 'سؤال من السلايدات',
+  q: R`$|\vec A|=12$ units and $|\vec B|=8$ units. Find the largest and smallest possible $|\vec A+\vec B|$.`,
+  ar: 'الأكبر لما يكونون بنفس الاتجاه، والأصغر لما يكونون عكس بعض.',
+  g: [R`$A=12,\ B=8$`], r: 'المدى', todo: '',
+  law: { f: R`$$|A-B|\le|\vec A+\vec B|\le A+B$$`, why: '', know: '', when: '«أكبر وأصغر قيمة».' },
+  s: [
+    { o: 'الأكبر', e: R`12+8=20`, x: 'متوازيين.', n: '' },
+    { o: 'الأصغر', e: R`12-8=4`, x: 'متعاكسين.' }
+  ],
+  ans: R`4\le|\vec A+\vec B|\le20`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`Two vectors of 5 and 3 units. Can their sum be 9 units?`,
+    in: [ { k: 'الجواب', opts: ['Yes', 'No'], v: 1, st: '', h: 'الأكبر 8.', w: 'No.' } ], s: [['', '']], ans: 'No' } }
+],
+S: [ { n: 'جمع المتجهات', f: R`|A-B|\le|\vec A+\vec B|\le A+B`, sym: '', when: '', ex: '', note: 'الطرح = جمع مع السالب.' } ]
+};
+
+ZMD['1-4'] = {
+P: [
+{ src: 'mA', from: 'اختبار سابق (أ)',
+  q: R`$\vec A=(\hat i-3\hat j)$ m/s, $\vec B=(-2\hat i-7\hat j)$ m/s. Find $\vec C=2\vec A+3\vec B$, $\vec D=\vec A-2\vec B$ and $|\vec D|$.`,
+  ar: 'نجمع كل محور لحاله بعد ما نضرب المعاملات.',
+  g: [], r: R`$\vec C,\ \vec D,\ |\vec D|$`, todo: '',
+  t: [['components', 'مركبات المتجه'], ['unit vector', 'متجه الوحدة î و ĵ']],
+  law: { f: R`$$R_x=\sum A_x,\ R_y=\sum A_y,\ |\vec R|=\sqrt{R_x^2+R_y^2}$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'المضاعفات', e: R`2\vec A=2\hat i-6\hat j,\ 3\vec B=-6\hat i-21\hat j`, x: '', n: '' },
+    { o: 'C', e: R`\vec C=-4\hat i-27\hat j`, x: '', n: '' },
+    { o: 'D', e: R`\vec D=(1+4)\hat i+(-3+14)\hat j=5\hat i+11\hat j`, x: '', n: '' },
+    { o: 'المقدار', e: R`|\vec D|=\sqrt{25+121}=12.08\ \text{m/s}`, x: '' }
+  ],
+  ans: R`\vec C=-4\hat i-27\hat j,\ \vec D=5\hat i+11\hat j,\ |\vec D|=12.08`, chk: '',
+  zb: { law: '', when: '', key: 'جدول مركبات.', trap: 'إشارة −2B.', spot: '' },
+  pr: { q: R`Same vectors: find $|\vec C|$.`,
+    in: [ { k: R`$|\vec C|$`, v: 27.29, tol: 0.01, st: '', h: R`$\sqrt{16+729}$.`, w: '$27.3$.' } ], s: [['', '']], ans: '$27.3$ m/s' } }
+],
+S: [ { n: 'المركبات', f: R`A_x=A\cos\theta,\ A_y=A\sin\theta`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['1-5'] = {
+P: [
+{ src: 'mA', from: 'اختبار سابق (أ)',
+  q: R`$\vec A=\hat i-3\hat j$, $\vec B=-2\hat i-7\hat j$. Find $\vec A\cdot\vec B$ and the angle between them.`,
+  ar: 'الضرب القياسي بالمركبات، وبعدين نساويه بـ AB cos θ.',
+  g: [], r: R`$\vec A\cdot\vec B,\ \theta$`, todo: '',
+  t: [['dot product', 'الضرب القياسي: يعطي رقم']],
+  law: { f: R`$$\vec A\cdot\vec B=A_xB_x+A_yB_y=AB\cos\theta$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'الضرب', e: R`(1)(-2)+(-3)(-7)=19`, x: '', n: '' },
+    { o: 'الأطوال', e: R`|\vec A|=\sqrt{10}=3.16,\ |\vec B|=\sqrt{53}=7.28`, x: '', n: '' },
+    { o: 'الزاوية', e: R`\theta=\cos^{-1}\frac{19}{3.16\times7.28}=34.4^\circ`, x: '' }
+  ],
+  ans: R`\vec A\cdot\vec B=19,\ \theta=34.4^\circ`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`$\vec A=2\hat i+\hat j$, $\vec B=\hat i-2\hat j$. Find $\vec A\cdot\vec B$.`,
+    in: [ { k: R`$\vec A\cdot\vec B$`, v: 0, st: '', h: '2 − 2.', w: '$0$: متعامدين.' } ], s: [['', '']], ans: '$0$' } }
+],
+S: [ { n: 'الضرب القياسي', f: R`\vec A\cdot\vec B=AB\cos\theta`, sym: '', when: '', ex: '', note: 'صفر = متعامدين.' } ]
+};
+
+ZMD['2-1'] = {
+P: [
+{ src: 'nt', from: 'سؤال تدريبي من المذكرات',
+  q: R`How many electrons make a charge of (1) $1\ \text{C}$, (2) $-3.2\ \mu\text{C}$?`,
+  ar: 'الشحنة مضاعفات صحيحة من شحنة الإلكترون.',
+  g: [R`$e=1.6\times10^{-19}\ \text{C}$`], r: 'عدد الإلكترونات', todo: '',
+  t: [['quantization', 'تكمية الشحنة: q = Ne']],
+  law: { f: R`$$q=Ne\Rightarrow N=\frac{|q|}{e}$$`, why: '', know: '', when: '' },
+  s: [
+    { o: '1 C', e: R`N=\frac{1}{1.6\times10^{-19}}=6.25\times10^{18}`, x: '', n: '' },
+    { o: '3.2 μC', e: R`N=\frac{3.2\times10^{-6}}{1.6\times10^{-19}}=2\times10^{13}`, x: '' }
+  ],
+  ans: R`6.25\times10^{18},\ 2\times10^{13}`, chk: '',
+  zb: { law: R`$N=q/e$`, when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`How many electrons in $-8\ \text{nC}$?`,
+    in: [ { k: 'N', v: 5e10, tol: 0.01, st: '', h: R`$8\times10^{-9}/1.6\times10^{-19}$.`, w: R`$5\times10^{10}$.` } ], s: [['', '']], ans: R`$5\times10^{10}$` } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: 'A charged rod attracts a small ball. What can you say about the ball’s charge?',
+  ar: 'التجاذب له احتمالين.',
+  g: [], r: '', todo: '',
+  law: { f: R`$$\text{like charges repel},\ \text{unlike attract}$$`, why: '', know: 'الجسم المتعادل ينجذب بالحث.', when: '' },
+  s: [ { o: 'الاحتمالات', e: R`\text{opposite charge or neutral}`, x: 'فالمعلومات ما تكفي.' } ],
+  ans: R`\text{not enough information}`, chk: '',
+  zb: { law: '', when: '', key: 'التنافر بس يحسم.', trap: '', spot: '' },
+  pr: { q: 'A charged rod repels a ball. The ball is:',
+    in: [ { k: 'الجواب', opts: ['same sign as the rod', 'opposite sign', 'neutral', 'not enough information'], v: 0, st: '', h: '', w: 'نفس الإشارة.' } ], s: [['', '']], ans: 'same sign' } }
+],
+S: [ { n: 'الشحنة', f: R`q=Ne,\ e=1.6\times10^{-19}\ \text{C}`, sym: '', when: '', ex: '', note: 'محفوظة ومكممة.' } ]
+};
+
+ZMD['2-2'] = {
+P: [
+{ src: 'nt', from: 'سؤال تدريبي من المذكرات',
+  q: 'A negative rubber rod is used to charge a neutral metal sphere by induction. What is the final charge of the sphere?',
+  ar: 'في الحث الشحنة اللي تبقى عكس شحنة القضيب.',
+  g: [], r: 'إشارة الشحنة', todo: '',
+  t: [['induction', 'الشحن بالحث بدون لمس'], ['grounding', 'التوصيل بالأرض']],
+  law: { f: R`$$q_{\text{sphere}}=-\,\text{sign}(q_{\text{rod}})$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'نقرّب', e: R`e^-\ \text{pushed to the far side}`, x: '', n: '' },
+    { o: 'نوصل بالأرض', e: R`e^-\to\text{ground}`, x: '', n: '' },
+    { o: 'نشيل الأرض ثم القضيب', e: R`q>0`, x: 'الكرة صارت موجبة.' }
+  ],
+  ans: R`\text{positive}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'In which material do electrons move freely?',
+    in: [ { k: 'الجواب', opts: ['conductor', 'insulator', 'semiconductor'], v: 0, st: '', h: '', w: 'conductor.' } ], s: [['', '']], ans: 'conductor' } }
+],
+S: [ { n: 'المواد', f: R`\text{conductor, insulator, semiconductor}`, sym: '', when: '', ex: '', note: 'الحث يعطي شحنة معاكسة.' } ]
+};
+
+ZMD['2-3'] = {
+P: [
+{ src: 'nt', from: 'سؤال من السلايدات',
+  q: R`Two spheres $0.30\ \text{m}$ apart carry $12.0\ \text{nC}$ and $-18.0\ \text{nC}$. Find the force between them.`,
+  ar: 'نحوّل الوحدات ونعوّض المقادير بس، والاتجاه من الإشارات.',
+  g: [R`$q_1=12\times10^{-9}\ \text{C}$`, R`$q_2=18\times10^{-9}\ \text{C}$`, R`$r=0.30\ \text{m}$`], r: 'F', todo: '',
+  t: [["Coulomb's law", 'قانون كولوم']],
+  law: { f: R`$$F=k\frac{|q_1||q_2|}{r^2},\quad k=9\times10^9$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'نعوض', e: R`F=\frac{9\times10^9(12\times10^{-9})(18\times10^{-9})}{0.09}`, x: '', n: '' },
+    { o: 'نحسب', e: R`F=2.16\times10^{-5}\ \text{N}`, x: 'إشارات مختلفة: تجاذب.' }
+  ],
+  ans: R`2.16\times10^{-5}\ \text{N (attraction)}`, chk: '',
+  zb: { law: '', when: '', key: 'حوّل nC و cm قبل التعويض.', trap: 'نسيان تربيع r.', spot: '' },
+  pr: { q: 'The repulsive force between two protons is 60 N. Find their separation r.',
+    in: [ { k: 'r (m)', v: 1.96e-15, tol: 0.01, st: '', h: R`$r=\sqrt{ke^2/F}$.`, w: R`$1.96\times10^{-15}$ m.` } ], s: [[R`r=\sqrt{\frac{9\times10^9(1.6\times10^{-19})^2}{60}}`, '']], ans: R`$1.96\times10^{-15}$ m` } },
+
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: 'If the distance between two charges is halved, what happens to the force?',
+  ar: '', g: [], r: '', todo: '',
+  law: { f: R`$$F\propto\frac1{r^2}$$`, why: '', know: '', when: '' },
+  s: [ { o: 'النسبة', e: R`\frac{1}{(1/2)^2}=4`, x: 'تصير 4 أضعاف.' } ],
+  ans: R`4F`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'Both charges doubled and distance doubled: the force becomes',
+    in: [ { k: 'المعامل', v: 1, st: '', h: R`$\frac{2\cdot2}{2^2}$.`, w: 'نفسها.' } ], s: [['', '']], ans: '$F$' } }
+],
+S: [ { n: 'كولوم', f: R`F=k\frac{|q_1q_2|}{r^2}`, sym: R`$k=9\times10^9$`, when: '', ex: '', note: 'تنافر أو تجاذب من الإشارات.' } ]
+};
+
+ZMD['2-4'] = {
+P: [
+{ src: 'mA', from: 'اختبار سابق (أ)',
+  q: R`$q_1=10\ \mu\text{C}$ at $x=-1$ m, $q_2=20\ \mu\text{C}$ at the origin, $q_3=-30\ \mu\text{C}$ at $x=2$ m. Find the net force on $q_1$.`,
+  ar: 'كل شحنة تأثر لحالها، ونجمع القوى كمتجهات.',
+  g: [], r: R`$\vec F_1$`, todo: 'نرسم الأسهم على q₁.',
+  t: [['superposition', 'التراكب']],
+  law: { f: R`$$\vec F_1=\vec F_{21}+\vec F_{31}$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'F₂₁', e: R`\frac{9\times10^9(10\times10^{-6})(20\times10^{-6})}{1^2}=1.8\ \text{N}\ (-\hat i)`, x: 'تنافر: q₁ تندفع لليسار.', n: '' },
+    { o: 'F₃₁', e: R`\frac{9\times10^9(10\times10^{-6})(30\times10^{-6})}{3^2}=0.3\ \text{N}\ (+\hat i)`, x: 'تجاذب: لليمين.', n: '' },
+    { o: 'المحصلة', e: R`\vec F_1=-1.8+0.3=-1.5\ \hat i\ \text{N}`, x: '' }
+  ],
+  ans: R`\vec F_1=-1.5\,\hat i\ \text{N}`, chk: '',
+  zb: { law: '', when: '', key: 'الاتجاه من الرسم.', trap: 'تعويض الإشارات في القانون.', spot: '' },
+  pr: { q: 'Same charges: find the magnitude of the force on q₂ (enter in N).',
+    in: [ { k: '|F₂|', v: 3.15, tol: 0.01, st: '', h: R`$F_{12}=1.8$ لليمين، $F_{32}=1.35$ لليمين.`, w: '$3.15$ N.' } ], s: [[R`1.8+\frac{9\times10^9(20\times10^{-6})(30\times10^{-6})}{4}`, '']], ans: '$3.15$ N' } }
+],
+S: [ { n: 'المحصلة', f: R`\vec F=\sum\vec F_i`, sym: '', when: '', ex: '', note: 'جدول قوى بالمركبات.' } ]
+};
+
+ZMD['2-5'] = {
+P: [
+{ src: 'm47', from: 'الميد · الفصل الأول 1447',
+  q: R`$q_1=+8\ \mu\text{C}$ at $(0,4)$ m, $q_2=+2\ \mu\text{C}$ at $(0,-2)$ m, $q_3=-4\ \mu\text{C}$ at $(-3,0)$ m. Find $\vec E$ at the origin.`,
+  ar: 'المجال من الموجبة يطلع بعيد عنها، ومن السالبة يدخل لها.',
+  g: [], r: R`$\vec E$`, todo: '',
+  t: [['electric field', 'المجال: القوة لكل كولوم']],
+  law: { f: R`$$E=k\frac{|q|}{r^2},\quad\vec F=q\vec E$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'E₁', e: R`\frac{9\times10^9\cdot8\times10^{-6}}{16}=4500\ (-\hat j)`, x: 'بعيد عن q₁: لتحت.', n: '' },
+    { o: 'E₂', e: R`\frac{9\times10^9\cdot2\times10^{-6}}{4}=4500\ (+\hat j)`, x: '', n: '' },
+    { o: 'E₃', e: R`\frac{9\times10^9\cdot4\times10^{-6}}{9}=4000\ (-\hat i)`, x: 'ناحية q₃.', n: '' },
+    { o: 'المحصلة', e: R`\vec E=-4000\,\hat i\ \text{N/C}`, x: '' }
+  ],
+  ans: R`\vec E=-4000\,\hat i\ \text{N/C}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`A $-2\ \mu\text{C}$ charge is placed at the origin. Find the magnitude of the force on it.`,
+    in: [ { k: 'F (N)', v: 0.008, tol: 0.01, st: '', h: R`$F=|q|E$.`, w: '$0.008$ N.' } ], s: [[R`2\times10^{-6}\times4000`, '']], ans: R`$8\times10^{-3}$ N` } }
+],
+S: [ { n: 'المجال', f: R`E=k|q|/r^2`, sym: '', when: '', ex: '', note: 'موجبة: بعيد. سالبة: ناحيتها.' } ]
+};
+
+ZMD['2-6'] = {
+P: [
+{ src: 'nt', from: 'سؤال تدريبي',
+  q: 'Charge A has 8 field lines leaving it and charge B has 16 lines entering it. Compare the charges.',
+  ar: 'عدد الخطوط يتناسب مع مقدار الشحنة، والاتجاه يحدد الإشارة.',
+  g: [], r: '', todo: '',
+  t: [['field lines', 'خطوط المجال']],
+  law: { f: R`$$N_{\text{lines}}\propto|q|$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'الإشارة', e: R`A>0,\ B<0`, x: 'تطلع من الموجبة وتدخل للسالبة.', n: '' },
+    { o: 'المقدار', e: R`|q_B|=2|q_A|`, x: '' }
+  ],
+  ans: R`q_B=-2q_A`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: 'Where the field lines are crowded, the field is:',
+    in: [ { k: 'الجواب', opts: ['stronger', 'weaker', 'zero'], v: 0, st: '', h: '', w: 'stronger.' } ], s: [['', '']], ans: 'stronger' } }
+],
+S: [ { n: 'قواعد الخطوط', f: R`+\to-,\ N\propto|q|,\ \text{no crossing}`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['3-1'] = {
+P: [
+{ src: 'nt', from: 'سؤال من السلايدات',
+  q: R`$\vec F=(20\hat i+4\hat j)$ N acts over $\Delta\vec r=(10\hat i+2\hat j)$ m. Find the work. Then find the work of a $5$ N force at $60^\circ$ to a $4$ m displacement.`,
+  ar: 'الشغل ضرب قياسي بين القوة والإزاحة.',
+  g: [], r: 'W', todo: '',
+  t: [['work', 'الشغل بالجول']],
+  law: { f: R`$$W=\vec F\cdot\Delta\vec r=F\,\Delta r\cos\theta$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'بالمركبات', e: R`W=(20)(10)+(4)(2)=208\ \text{J}`, x: '', n: '' },
+    { o: 'بالزاوية', e: R`W=(5)(4)\cos60^\circ=10\ \text{J}`, x: '' }
+  ],
+  ans: R`208\ \text{J},\ 10\ \text{J}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`A force perpendicular to the displacement does work equal to:`,
+    in: [ { k: 'W', v: 0, st: '', h: R`$\cos90^\circ=0$.`, w: '$0$.' } ], s: [['', '']], ans: '$0$' } }
+],
+S: [ { n: 'الشغل', f: R`W=F\Delta r\cos\theta`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['3-2'] = {
+P: [
+{ src: 'eG', from: 'اختبار سابق (ز)',
+  q: R`A charge $Q=7.8\times10^{-9}$ C has potential energy $U=750$ J. Find the electric potential $V$.`,
+  ar: 'الجهد = طاقة الوضع لكل كولوم.',
+  g: [R`$U=750$ J`, R`$q=7.8\times10^{-9}$ C`], r: 'V', todo: '',
+  t: [['electric potential', 'الجهد الكهربائي (V)'], ['potential energy', 'طاقة الوضع (J)']],
+  law: { f: R`$$V=\frac Uq,\qquad\Delta U=q\,\Delta V$$`, why: '', know: '', when: '' },
+  s: [ { o: 'نعوض', e: R`V=\frac{750}{7.8\times10^{-9}}=9.6\times10^{10}\ \text{V}`, x: '= 96 × 10⁹ V.' } ],
+  ans: R`9.6\times10^{10}\ \text{V}`, chk: '',
+  zb: { law: R`$V=U/q$`, when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`An ion gains $7.37\times10^{-17}$ J moving through $115$ V. Find its charge.`,
+    in: [ { k: 'q (C)', v: 6.41e-19, tol: 0.01, st: '', h: R`$q=\Delta K/\Delta V$.`, w: R`$6.41\times10^{-19}$ C.` } ], s: [['', '= 4e.']], ans: R`$6.41\times10^{-19}$ C` } }
+],
+S: [ { n: 'الجهد', f: R`V=U/q,\ \Delta U=q\Delta V`, sym: '', when: '', ex: '', note: 'الوحدة V = J/C.' } ]
+};
+
+ZMD['3-3'] = {
+P: [
+{ src: 'nt', from: 'سؤال من السلايدات والمذكرات',
+  q: R`A proton moves $0.5$ m along a uniform field $E=8\times10^4$ V/m. Find $\Delta V$ and $\Delta U$.`,
+  ar: 'مع اتجاه المجال الجهد ينقص.',
+  g: [], r: R`$\Delta V,\ \Delta U$`, todo: '',
+  t: [['uniform field', 'مجال منتظم']],
+  law: { f: R`$$\Delta V=-Ed,\qquad\Delta U=q\Delta V$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'ΔV', e: R`-(8\times10^4)(0.5)=-4\times10^4\ \text{V}`, x: '', n: '' },
+    { o: 'ΔU', e: R`(1.6\times10^{-19})(-4\times10^4)=-6.4\times10^{-15}\ \text{J}`, x: '' }
+  ],
+  ans: R`\Delta V=-4\times10^4\ \text{V},\ \Delta U=-6.4\times10^{-15}\ \text{J}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: 'نسيان السالب.', spot: '' },
+  pr: { q: R`An electron gun: $25$ kV across $1.50$ cm. Find $E$ (V/m).`,
+    in: [ { k: 'E', v: 1.667e6, tol: 0.01, st: '', h: R`$E=V/d$.`, w: R`$1.67\times10^6$.` } ], s: [['', '']], ans: R`$1.67\times10^6$ V/m` } }
+],
+S: [ { n: 'المجال المنتظم', f: R`\Delta V=-Ed`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['3-4'] = {
+P: [
+{ src: 'm47', from: 'الميد · الفصل الأول 1447',
+  q: R`$q_1=4.0\ \mu\text{C}$ is $0.06$ m from point P and $q_2=-2.0\ \mu\text{C}$ is $0.02$ m from P; the charges are $0.04$ m apart. Find $V_P$ and the potential energy $U$ of the pair.`,
+  ar: 'الجهد كمية قياسية: نجمع بالإشارات مباشرة.',
+  g: [], r: R`$V_P,\ U$`, todo: '',
+  law: { f: R`$$V=k\sum\frac{q_i}{r_i},\qquad U=k\frac{q_1q_2}{r_{12}}$$`, why: '', know: 'هنا نعوض بالإشارات.', when: '' },
+  s: [
+    { o: 'V_P', e: R`9\times10^9\left(\frac{4\times10^{-6}}{0.06}+\frac{-2\times10^{-6}}{0.02}\right)=-3\times10^5\ \text{V}`, x: '', n: '' },
+    { o: 'U', e: R`\frac{9\times10^9(4\times10^{-6})(-2\times10^{-6})}{0.04}=-1.8\ \text{J}`, x: '' }
+  ],
+  ans: R`V_P=-3\times10^5\ \text{V},\ U=-1.8\ \text{J}`, chk: '',
+  zb: { law: '', when: '', key: 'الجهد بالإشارات، والقوة بالمقادير.', trap: '', spot: '' },
+  pr: { q: R`Potential at $0.1$ m from a $+5$ nC charge (V):`,
+    in: [ { k: 'V', v: 450, st: '', h: R`$kq/r$.`, w: '$450$ V.' } ], s: [['', '']], ans: '$450$ V' } }
+],
+S: [ { n: 'الشحنات النقطية', f: R`V=kq/r,\ U=kq_1q_2/r`, sym: '', when: '', ex: '', note: 'بالإشارات.' } ]
+};
+
+ZMD['4-1'] = {
+P: [
+{ src: 'f26', from: 'اختبار سابق 2026 · Question 4',
+  q: R`A parallel-plate capacitor has $A=0.040\ \text{m}^2$ and $d=2.0$ mm, connected to $250$ V. Find $C$, $Q$, $E$ between the plates, and the stored energy $U$.`,
+  ar: 'نحسب السعة من الأبعاد، وبعدين الشحنة والمجال والطاقة.',
+  g: [R`$A=0.040\ \text{m}^2,\ d=2\times10^{-3}\ \text{m},\ V=250$ V`], r: R`$C,Q,E,U$`, todo: '',
+  t: [['capacitance', 'السعة (F)'], ['permittivity', R`$\varepsilon_0=8.85\times10^{-12}$`]],
+  law: { f: R`$$C=\frac{\varepsilon_0A}{d},\ Q=CV,\ E=\frac Vd,\ U=\tfrac12CV^2$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'C', e: R`\frac{8.85\times10^{-12}\times0.040}{2\times10^{-3}}=1.77\times10^{-10}\ \text{F}`, x: '', n: '' },
+    { o: 'Q', e: R`1.77\times10^{-10}\times250=4.43\times10^{-8}\ \text{C}`, x: '', n: '' },
+    { o: 'E', e: R`\frac{250}{2\times10^{-3}}=1.25\times10^5\ \text{V/m}`, x: '', n: '' },
+    { o: 'U', e: R`\tfrac12(1.77\times10^{-10})(250)^2=5.53\times10^{-6}\ \text{J}`, x: '' }
+  ],
+  ans: R`C=1.77\times10^{-10}\text{ F},\ Q=4.43\times10^{-8}\text{ C},\ E=1.25\times10^5,\ U=5.53\times10^{-6}\text{ J}`, chk: '',
+  zb: { law: '', when: '', key: 'حوّل mm.', trap: '', spot: '' },
+  pr: { q: R`Same capacitor: enter $C$ in F.`,
+    in: [ { k: 'C', v: 1.77e-10, tol: 0.01, st: '', h: R`$\varepsilon_0A/d$.`, w: R`$1.77\times10^{-10}$.` } ], s: [['', '']], ans: R`$1.77\times10^{-10}$ F` } }
+],
+S: [ { n: 'المكثف', f: R`C=Q/V=\varepsilon_0A/d`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['4-2'] = {
+P: [
+{ src: 'eG', from: 'اختبار سابق (ز)',
+  q: R`Find $C_{eq}$: (3 μF and 6 μF in series) in parallel with (2 μF and 4 μF in series).`,
+  ar: 'التوالي مثل المقاومات على التوازي، والتوازي نجمع مباشرة.',
+  g: [], r: R`$C_{eq}$`, todo: '',
+  t: [['series', 'توالي'], ['parallel', 'توازي']],
+  law: { f: R`$$\frac1{C_s}=\sum\frac1{C_i},\qquad C_p=\sum C_i$$`, why: '', know: R`لمكثفين: $C_s=\frac{C_1C_2}{C_1+C_2}$.`, when: '' },
+  s: [
+    { o: 'الفرع الأول', e: R`\frac{3\cdot6}{9}=2\ \mu\text{F}`, x: '', n: '' },
+    { o: 'الفرع الثاني', e: R`\frac{2\cdot4}{6}=1.33\ \mu\text{F}`, x: '', n: '' },
+    { o: 'التوازي', e: R`2+1.33=3.33\ \mu\text{F}`, x: '' }
+  ],
+  ans: R`3.33\ \mu\text{F}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: 'عكس القاعدة مع المقاومات.', spot: '' },
+  pr: { q: R`4 μF in series with (6 μF ∥ 2 μF). $C_{eq}$ in μF:`,
+    in: [ { k: R`$C_{eq}$`, v: 2.667, tol: 0.01, st: '', h: '6 + 2 = 8.', w: R`$\frac{4\cdot8}{12}$.` } ], s: [['', '']], ans: '$2.67$ μF' } }
+],
+S: [ { n: 'التوصيل', f: R`C_p=\sum C,\ \tfrac1{C_s}=\sum\tfrac1C`, sym: '', when: '', ex: '', note: 'توالي: نفس Q. توازي: نفس V.' } ]
+};
+
+ZMD['4-3'] = {
+P: [
+{ src: 'eC', from: 'اختبار سابق (ج) · Question 5',
+  q: R`$C_1=3\ \mu\text{F}$ and $C_2=6\ \mu\text{F}$ in series, both in parallel with $C_3=2\ \mu\text{F}$, across $8$ V. Find $C_{eq}$, $V_1$, $V_2$, $Q_3$ and the energy in each.`,
+  ar: 'في التوالي الشحنة نفسها، وفي التوازي الجهد نفسه.',
+  g: [], r: '', todo: '',
+  law: { f: R`$$Q=CV,\quad U=\tfrac12QV$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'C_eq', e: R`C_{12}=2\ \mu\text{F},\ C_{eq}=2+2=4\ \mu\text{F}`, x: '', n: '' },
+    { o: 'الشحنة في التوالي', e: R`Q_{12}=2\times8=16\ \mu\text{C}=Q_1=Q_2`, x: '', n: '' },
+    { o: 'الجهود', e: R`V_1=\tfrac{16}3=5.33\ \text{V},\ V_2=\tfrac{16}6=2.67\ \text{V}`, x: '', n: '' },
+    { o: 'C₃ والطاقات', e: R`Q_3=16\ \mu\text{C};\ U_1=4.27\times10^{-5},\ U_2=2.13\times10^{-5},\ U_3=6.4\times10^{-5}\ \text{J}`, x: '' }
+  ],
+  ans: R`C_{eq}=4\ \mu\text{F},\ V_1=5.33,\ V_2=2.67,\ Q_3=16\ \mu\text{C}`, chk: R`$V_1+V_2=8$ ✓`,
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`Same circuit: total stored energy (J)?`,
+    in: [ { k: 'U', v: 1.28e-4, tol: 0.01, st: '', h: R`$\tfrac12C_{eq}V^2$.`, w: R`$\tfrac12(4\times10^{-6})(64)$.` } ], s: [['', '']], ans: R`$1.28\times10^{-4}$ J` } }
+],
+S: [ { n: 'الطاقة', f: R`U=\tfrac12CV^2=\tfrac12QV=\tfrac{Q^2}{2C}`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['5-1'] = {
+P: [
+{ src: 'nt', from: 'تمرين 1 من السلايدات',
+  q: R`Charge $q=4t^3+5t+6$ (C) passes through an area of $2\ \text{cm}^2$. Find $I$ at $t=1$ s and the current density $J$.`,
+  ar: 'التيار معدل مرور الشحنة، والكثافة تيار لكل متر مربع.',
+  g: [R`$A=2\times10^{-4}\ \text{m}^2$`], r: R`$I,\ J$`, todo: '',
+  t: [['current', 'التيار (A)'], ['current density', 'كثافة التيار']],
+  law: { f: R`$$I=\frac{dq}{dt},\qquad J=\frac IA$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'I', e: R`I=12t^2+5=17\ \text{A}`, x: '', n: '' },
+    { o: 'J', e: R`\frac{17}{2\times10^{-4}}=8.5\times10^4\ \text{A/m}^2`, x: '' }
+  ],
+  ans: R`I=17\ \text{A},\ J=8.5\times10^4\ \text{A/m}^2`, chk: '',
+  zb: { law: '', when: '', key: 'حوّل cm².', trap: '', spot: '' },
+  pr: { q: R`A current of $30\ \mu\text{A}$ flows for $40$ s. How many electrons pass?`,
+    in: [ { k: 'N', v: 7.5e15, tol: 0.01, st: '', h: R`$N=I\Delta t/e$.`, w: R`$7.5\times10^{15}$.` } ], s: [['', '']], ans: R`$7.5\times10^{15}$` } }
+],
+S: [ { n: 'التيار', f: R`I=\Delta q/\Delta t,\ J=I/A`, sym: '', when: '', ex: '', note: 'الاتجاه الاصطلاحي عكس الإلكترونات.' } ]
+};
+
+ZMD['5-2'] = {
+P: [
+{ src: 'f26', from: 'اختبار سابق 2026 · Question 6',
+  q: R`A wire has $A=2.5\times10^{-6}\ \text{m}^2$, $L=0.80$ m and $R=4.0\ \Omega$, connected to $12$ V. Find $I$, $\rho$ and $E$ inside the wire.`,
+  ar: 'قانون أوم للتيار، والمقاومية من الأبعاد.',
+  g: [], r: R`$I,\ \rho,\ E$`, todo: '',
+  t: [['resistivity', 'المقاومية ρ'], ["Ohm's law", 'قانون أوم']],
+  law: { f: R`$$V=IR,\quad R=\rho\frac LA,\quad E=\frac VL$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'I', e: R`\frac{12}{4}=3\ \text{A}`, x: '', n: '' },
+    { o: 'ρ', e: R`\frac{4\times2.5\times10^{-6}}{0.8}=1.25\times10^{-5}\ \Omega\cdot\text{m}`, x: '', n: '' },
+    { o: 'E', e: R`\frac{12}{0.8}=15\ \text{V/m}`, x: '' }
+  ],
+  ans: R`I=3\ \text{A},\ \rho=1.25\times10^{-5}\ \Omega\text{m},\ E=15\ \text{V/m}`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`If the wire's length is doubled (same material and area), the resistance becomes (×?):`,
+    in: [ { k: 'المعامل', v: 2, st: '', h: R`$R\propto L$.`, w: '$2$.' } ], s: [['', '']], ans: '$2R$' } }
+],
+S: [ { n: 'المقاومة', f: R`R=\rho L/A,\ V=IR`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+ZMD['5-3'] = {
+P: [
+{ src: 'eG', from: 'اختبار سابق (ز)',
+  q: R`(1) A $9$ V battery across $100\ \Omega$: find $P$. (2) A $600$ W toaster on $120$ V: find $I$ and $R$.`,
+  ar: 'القدرة بثلاث صيغ، نختار اللي معطياتها عندنا.',
+  g: [], r: '', todo: '',
+  t: [['power', 'القدرة (W)']],
+  law: { f: R`$$P=IV=I^2R=\frac{V^2}R$$`, why: '', know: '', when: '' },
+  s: [
+    { o: '(1)', e: R`P=\frac{81}{100}=0.81\ \text{W}`, x: '', n: '' },
+    { o: '(2) I', e: R`I=\frac{600}{120}=5\ \text{A}`, x: '', n: '' },
+    { o: '(2) R', e: R`R=\frac{120}{5}=24\ \Omega`, x: '' }
+  ],
+  ans: R`0.81\ \text{W};\ 5\ \text{A},\ 24\ \Omega`, chk: '',
+  zb: { law: '', when: '', key: '', trap: '', spot: '' },
+  pr: { q: R`A $10$ V battery across $120\ \Omega$. $P$ in W:`,
+    in: [ { k: 'P', v: 0.8333, tol: 0.01, st: '', h: R`$V^2/R$.`, w: '$0.833$.' } ], s: [['', '']], ans: '$0.833$ W' } }
+],
+S: [ { n: 'القدرة', f: R`P=IV=I^2R=V^2/R`, sym: '', when: '', ex: '', note: '' } ]
+};
+
+(function(){var T={};
+T["1-1"]=[{"src": "px", "q": "Which pair represents scalar quantities?", "o": ["Force and velocity", "Displacement and acceleration", "Mass and energy", "Electric field and force"], "a": 2, "s": [["", "Mass and energy have no direction."]], "from": "اختبار سابق 2026"}, {"src": "px", "q": "The SI unit of electric potential difference is:", "o": ["Ampere", "Coulomb", "Volt", "Ohm"], "a": 2, "s": [["", "1 V = 1 J/C."]], "from": "اختبار سابق 2026"}, {"src": "nt", "q": "Which of the following quantities is scalar?", "o": ["Weight", "Time", "Force", "None"], "a": 1, "s": [["", "Time has magnitude only."]]}, {"src": "nt", "q": "Which of the following quantities is a vector?", "o": ["Force", "Time", "Mass", "Temperature"], "a": 0, "s": [["", "Force has a direction. (Mass is scalar.)"]]}, {"src": "nt", "q": "From the International System of Units (SI) base units:", "o": ["cm", "m", "km", "None"], "a": 1, "s": [["", "The metre is the SI base unit of length."]]}];
+T["1-2"]=[{"src": "px", "q": "A point has Cartesian coordinates (−3, −4) m. Its polar coordinates (r, θ) are:", "o": ["(5 m, 233.1°)", "(5 m, 53.1°)", "(7 m, 233.1°)", "(5 m, 126.9°)"], "a": 0, "s": [["", "r = 5, tan⁻¹(4/3) = 53.1° + 180°."]], "from": "اختبار سابق (أ)"}, {"src": "nt", "q": "The Cartesian coordinates of a point are (−3.50, −2.50) m. Its polar coordinates are:", "o": ["(4.30 m, 215.5°)", "(4.30 m, 35.5°)", "(6.00 m, 215.5°)", "(4.30 m, 144.5°)"], "a": 0, "s": [["", "3rd quadrant: +180°."]]}, {"src": "nt", "q": "If (x, y) = (3, 7), then (r, θ) =", "o": ["(7.62, 66.8°)", "(10, 66.8°)", "(7.62, 23.2°)", "(58, 66.8°)"], "a": 0, "s": [["", "√58 = 7.62; tan⁻¹(7/3) = 66.8°."]]}, {"src": "nt", "q": "If (r, θ) = (5, 70°), then (x, y) =", "o": ["(1.71, 4.70)", "(4.70, 1.71)", "(3.50, 3.50)", "(5, 70)"], "a": 0, "s": [["", "x = 5 cos 70°, y = 5 sin 70°."]]}, {"src": "nt", "q": "The angle θ in polar coordinates is measured from:", "o": ["the positive x-axis, counterclockwise", "the positive y-axis, clockwise", "the negative x-axis", "any axis"], "a": 0, "s": [["", "Slide 3."]]}];
+T["1-3"]=[{"src": "px", "q": "If a vector A is multiplied by −1, the new vector has:", "o": ["the same magnitude and opposite direction", "greater magnitude and same direction", "smaller magnitude and opposite direction", "zero magnitude"], "a": 0, "s": [["", "−A."]], "from": "اختبار سابق 2026"}, {"src": "nt", "q": "The magnitudes of A and B are 12 and 8 units. The largest and smallest possible values of |A + B| are:", "o": ["20 units, 4 units", "14.4 units, 4 units", "12 units, 8 units", "None of these"], "a": 0, "s": [["", "Parallel / anti-parallel."]]}, {"src": "nt", "q": "If B is added to A, which two must be true for the resultant to be zero?", "o": ["A and B parallel and in opposite directions, and they have the same magnitude", "A and B parallel and in the same direction, with the same magnitude", "A and B perpendicular to each other, with the same magnitude", "A and B in opposite directions, but with different magnitudes"], "a": 0, "s": [["", "(b) and (c) in the slide."]]}, {"src": "nt", "q": "You walk 3.0 m east then 4.0 m north. The magnitude of your displacement is:", "o": ["5.0 m", "7.0 m", "1.0 m", "12 m"], "a": 0, "s": [["", "√(9 + 16)."]]}, {"src": "nt", "q": "A component of a vector is ______ larger than the magnitude of the vector.", "o": ["never", "always", "sometimes", "usually"], "a": 0, "s": [["", "Slide 14."]]}];
+T["1-4"]=[{"src": "px", "q": "A = (3î + 2ĵ) m and B = (î + 2ĵ) m. If 2A + 3B + 2C = 0, then C =", "o": ["−4.5î − 5ĵ", "4.5î + 5ĵ", "−4.5î + 5ĵ", "−9î − 10ĵ"], "a": 0, "s": [["", "2C = −(2A + 3B) = −9î − 10ĵ."]], "from": "الميد · الفصل الأول 1447"}, {"src": "px", "q": "A = 6î − 4ĵ and B = −3î + 8ĵ. Using components, C = 4A − 3B =", "o": ["33î − 40ĵ", "15î + 8ĵ", "33î + 8ĵ", "15î − 40ĵ"], "a": 0, "s": [["", "24î − 16ĵ + 9î − 24ĵ."]], "from": "اختبار سابق 2026"}, {"src": "px", "q": "Same vectors: |C| and its direction from the +x-axis for C = 33î − 40ĵ are:", "o": ["51.9, 309.5°", "51.9, 50.5°", "73, 309.5°", "51.9, 230.5°"], "a": 0, "s": [["", "tan⁻¹(−40/33) = −50.5° → +360°."]], "from": "اختبار سابق 2026"}, {"src": "px", "q": "A = (î − 3ĵ) m/s and B = (−2î − 7ĵ) m/s. Then C = 2A + 3B =", "o": ["−4î − 27ĵ", "−4î + 15ĵ", "4î − 27ĵ", "−1î − 10ĵ"], "a": 0, "s": [["", "2î − 6ĵ − 6î − 21ĵ."]], "from": "اختبار سابق (أ)"}, {"src": "px", "q": "Same vectors: D = A − 2B and its magnitude are:", "o": ["5î + 11ĵ, 12.08", "−3î − 17ĵ, 17.3", "5î − 17ĵ, 17.7", "5î + 11ĵ, 16"], "a": 0, "s": [["", "î − 3ĵ + 4î + 14ĵ."]], "from": "اختبار سابق (أ)"}];
+T["1-5"]=[{"src": "px", "q": "Two forces F1 = (î − 3ĵ) N and F2 = (2î + ĵ) N. F1 · F2 and the angle between them are:", "o": ["−1, 98.1°", "−1, 81.9°", "5, 45°", "−1, 171.9°"], "a": 0, "s": [["", "2 − 3 = −1; cos⁻¹(−1/(√10 √5))."]], "from": "الميد · الفصل الأول 1447"}, {"src": "px", "q": "A = 6î − 4ĵ and B = −3î + 8ĵ. The angle between A and B (dot product) is:", "o": ["144.2°", "35.8°", "54.2°", "125.8°"], "a": 0, "s": [["", "A·B = −50; |A| = 7.21; |B| = 8.54."]], "from": "اختبار سابق 2026"}, {"src": "px", "q": "The scalar product of two vectors A and B is", "o": ["a vector parallel to A and B", "a scalar quantity", "a vector perpendicular to A and B", "zero"], "a": 1, "s": [["", "Dot product = scalar."]], "from": "اختبار سابق (أ)"}, {"src": "px", "q": "A = (î − 3ĵ) and B = (−2î − 7ĵ). The angle between A and B is:", "o": ["34.4°", "55.6°", "145.6°", "19°"], "a": 0, "s": [["", "cos⁻¹(19 / (3.16 × 7.28))."]], "from": "اختبار سابق (أ)"}, {"src": "nt", "q": "A = 2î + 3ĵ and B = −î + 2ĵ. A · B and the angle between them are:", "o": ["4, 60.3°", "8, 29.7°", "4, 29.7°", "−4, 119.7°"], "a": 0, "s": [["", "−2 + 6 = 4; cos⁻¹(4/√65)."]]}];
+T["2-1"]=[{"src": "px", "q": "Object A is repelled by object B. If object B is known to be negatively charged, object A is:", "o": ["positively charged", "negatively charged", "electrically neutral", "either neutral or positive"], "a": 1, "s": [["", "Repulsion means the same sign."]], "from": "اختبار سابق 2026"}, {"src": "px", "q": "Which of the following statements is correct?", "o": ["charges of the same sign attract and charges of opposite signs repel", "charges of the same sign repel and charges of opposite signs attract", "charges always attract each other", "charges always repel each other"], "a": 1, "s": [["", "Like repel, unlike attract."]], "from": "اختبار سابق (أ)"}, {"src": "nt", "q": "Object A is attracted to object B. If B is positively charged, what can we say about A?", "o": ["It is positively charged", "It is negatively charged", "It is electrically neutral", "Information is not enough"], "a": 3, "s": [["", "Negative or neutral (by induction)."]]}, {"src": "nt", "q": "Object A has a charge of +2 μC and object B has +6 μC. Which statement is true?", "o": ["F_AB = −3 F_BA", "F_AB = −F_BA", "3 F_AB = −F_BA", "F_AB = 3 F_BA"], "a": 1, "s": [["", "Newton’s third law: equal and opposite."]]}, {"src": "nt", "q": "How many electrons are in one coulomb?", "o": ["6.25 × 10¹⁸", "1.6 × 10⁻¹⁹", "6.25 × 10¹⁹", "9 × 10⁹"], "a": 0, "s": [["", "N = 1 / 1.6 × 10⁻¹⁹."]]}];
+T["2-2"]=[{"src": "nt", "q": "Materials in which some electrons are free to move and are not bound to their atoms are:", "o": ["conductors", "insulators", "semiconductors", "dielectrics"], "a": 0, "s": [["", "Slide 22."]]}, {"src": "nt", "q": "Which material is a semiconductor?", "o": ["Silicon", "Copper", "Glass", "Rubber"], "a": 0, "s": [["", "Slide 22."]]}, {"src": "nt", "q": "Which of the following is an insulator?", "o": ["Dry wood", "Aluminium", "Silver", "Gold"], "a": 0, "s": [["", "Slide 22."]]}, {"src": "nt", "q": "A neutral metal sphere is charged by induction with a negative rod and a ground wire. The sphere ends up:", "o": ["positive", "negative", "neutral", "with no charge on its surface ever"], "a": 0, "s": [["", "Opposite to the rod."]]}, {"src": "nt", "q": "Charging by induction requires:", "o": ["no contact between the rod and the object", "touching the object with the rod", "a battery", "a semiconductor"], "a": 0, "s": [["", "Slide 23."]]}];
+T["2-3"]=[{"src": "px", "q": "Two protons in a molecule are separated by 3.80 × 10⁻¹⁰ m. The electric force exerted by one proton on the other is:", "o": ["6.06 × 10⁻⁸ N", "1.59 × 10⁻⁹ N", "6.06 × 10⁻¹⁰ N", "3.80 × 10⁻¹⁰ N"], "a": 1, "s": [["", "9 × 10⁹ × (1.6 × 10⁻¹⁹)² / (3.8 × 10⁻¹⁰)²."]], "from": "اختبار سابق (أ)"}, {"src": "px", "q": "The magnitude of the repulsive force between two protons is 60 N. The distance between them is:", "o": ["1.96 × 10⁻¹⁵ m", "3.84 × 10⁻³⁰ m", "1.96 × 10⁻¹⁰ m", "6.2 × 10⁻⁸ m"], "a": 0, "s": [["", "r = √(k e² / F)."]], "from": "الميد · الفصل الأول 1447"}, {"src": "px", "q": "The electric force between two stationary charged particles is", "o": ["directly proportional to the square of r", "attractive if the charges are of opposite sign and repulsive if the same sign", "inversely proportional to the square of r", "(b) and (c)"], "a": 3, "s": [["", "Both statements are true."]], "from": "اختبار سابق (أ)"}, {"src": "px", "q": "The electric force between two point charges is 1 N at a distance r. If the distance is reduced to r/2, the force will be:", "o": ["2 N", "0.5 N", "0.25 N", "4 N"], "a": 3, "s": [["", "F ∝ 1/r²."]], "from": "اختبار سابق (أ)"}, {"src": "nt", "q": "Two identical small spheres 0.30 m apart carry 12.0 nC and −18.0 nC. The magnitude of the force is:", "o": ["2.16 × 10⁻⁵ N", "6.48 × 10⁻⁶ N", "7.2 × 10⁻⁶ N", "2.16 × 10⁻¹¹ N"], "a": 0, "s": [["", "9 × 10⁹ × 216 × 10⁻¹⁸ / 0.09."]]}];
+T["2-4"]=[{"src": "px", "q": "q1 = 10 μC at x = −1 m, q2 = 20 μC at the origin and q3 = −30 μC at x = 2 m. The resultant force on q1 is:", "o": ["−1.5 î N", "−2.1 î N", "+1.5 î N", "−1.8 î N"], "a": 0, "s": [["", "−1.8 î (repel) + 0.3 î (attract)."]], "from": "اختبار سابق (أ)"}, {"src": "px", "q": "Q1 = −9 μC at x = −0.2 m and Q2 = −20.25 μC at x = +0.3 m. The force on Q2 is:", "o": ["6.56 N in the +x direction", "6.56 N in the −x direction", "3.28 N in the +x direction", "13.1 N in the −x direction"], "a": 0, "s": [["", "Like charges repel: Q2 is pushed away from Q1."]], "from": "اختبار سابق 2026"}, {"src": "nt", "q": "q1 = 5 μC at (0, 0.15 m), q2 = −3 μC at the origin and q3 = −10 μC at (0.3 m, 0). The resultant force on q2 is:", "o": ["−3î + 6ĵ N", "3î − 6ĵ N", "6î − 3ĵ N", "−3î − 6ĵ N"], "a": 0, "s": [["", "Attracted to q1 (+ĵ, 6 N), repelled by q3 (−î, 3 N)."]]}, {"src": "nt", "q": "q1 = 15 μC at x = 2 m and q2 = 6 μC at the origin. The net force on q3 is zero at:", "o": ["x = 0.775 m", "x = 1.225 m", "x = 1 m", "x = −0.775 m"], "a": 0, "s": [["", "3x² + 8x − 8 = 0."]]}, {"src": "nt", "q": "q1 = −3 μC at x = −0.1 m, q2 = 5 μC at the origin, q3 = 6 μC at x = 0.3 m. The force on q2 is:", "o": ["−16.5 î N", "−10.5 î N", "+16.5 î N", "−13.5 î N"], "a": 0, "s": [["", "Both forces point −x."]]}];
+T["2-5"]=[{"src": "px", "q": "q1 = +8 μC at (0, 4 m), q2 = +2 μC at (0, −2 m) and q3 = −4 μC at (−3 m, 0). The net field at the origin is:", "o": ["−4000 î N/C", "+4000 î N/C", "−4000 î − 9000 ĵ N/C", "zero"], "a": 0, "s": [["", "The two ĵ fields cancel."]], "from": "الميد · الفصل الأول 1447"}, {"src": "px", "q": "Q1 = −9 μC at x = −0.2 m and Q2 at x = +0.3 m. The field at the origin is zero, so Q2 is:", "o": ["−20.25 μC", "+20.25 μC", "−13.5 μC", "+4 μC"], "a": 0, "s": [["", "E2 must point +x (toward a negative Q2)."]], "from": "اختبار سابق 2026"}, {"src": "nt", "q": "Two charges: q1 = −4 μC at (2 m, 0) and q2 = +2 μC at (0, 1 m). The resultant field at the origin is:", "o": ["9000 î − 18000 ĵ N/C", "−9000 î + 18000 ĵ N/C", "9000 î + 18000 ĵ N/C", "27000 î N/C"], "a": 0, "s": [["", "Toward q1 (+î), away from q2 (−ĵ)."]]}, {"src": "nt", "q": "Same field 9000 î − 18000 ĵ N/C: its direction from the +x-axis is:", "o": ["296.6°", "63.4°", "243.4°", "116.6°"], "a": 0, "s": [["", "−63.4° + 360°."]]}, {"src": "nt", "q": "The field midway between q1 = −2.5 μC and q2 = 6 μC separated by 1 cm has magnitude:", "o": ["3.1 × 10⁹ N/C", "1.3 × 10⁹ N/C", "2.2 × 10⁹ N/C", "3.1 × 10⁵ N/C"], "a": 0, "s": [["", "Both fields point toward q1."]]}];
+T["2-6"]=[{"src": "px", "q": "For a negative point charge, the electric field lines", "o": ["are directed radially outward", "are directed radially inward", "cross each other", "(a) and (c)"], "a": 1, "s": [["", "Lines end on negative charges."]], "from": "اختبار سابق (أ)"}, {"src": "px", "q": "Electric field lines around a positive point charge are directed:", "o": ["toward the charge", "away from the charge", "in circular paths around the charge", "only upward"], "a": 1, "s": [["", "They start on positive charges."]], "from": "اختبار سابق 2026"}, {"src": "nt", "q": "Which rule for drawing field lines is correct?", "o": ["No two field lines can cross", "Lines begin on negative charges", "The number of lines does not depend on the charge", "Lines are perpendicular to E"], "a": 0, "s": [["", "Slide 30."]]}, {"src": "nt", "q": "Where field lines are closer together, the field is:", "o": ["stronger", "weaker", "zero", "reversed"], "a": 0, "s": [["", "Line density ∝ E."]]}, {"src": "nt", "q": "The electric field between the plates of a parallel-plate capacitor is:", "o": ["uniform", "zero", "largest near the edges only", "radial"], "a": 0, "s": [["", "Slide 31."]]}];
+T["3-1"]=[{"src": "nt", "q": "A force F = (20î + 4ĵ) N causes a displacement Δr = (10î + 2ĵ) m. The work done is:", "o": ["208 J", "240 J", "200 J", "28 J"], "a": 0, "s": [["", "200 + 8."]]}, {"src": "nt", "q": "The SI unit of work is:", "o": ["joule (J)", "watt (W)", "newton (N)", "metre (m)"], "a": 0, "s": [["", "J = N·m."]]}, {"src": "nt", "q": "A force perpendicular to the displacement does work equal to:", "o": ["zero", "F d", "−F d", "F/d"], "a": 0, "s": [["", "cos 90° = 0."]]}, {"src": "nt", "q": "Work is a:", "o": ["scalar quantity", "vector quantity", "unit of force", "unit of power"], "a": 0, "s": [["", "Dot product."]]}, {"src": "nt", "q": "In an ideal situation, the work done on an object appears as an increase in its:", "o": ["kinetic energy", "mass", "charge", "temperature only"], "a": 0, "s": [["", "W = ΔK."]]}];
+T["3-2"]=[{"src": "px", "q": "If the electric potential energy of charge Q (7.8 × 10⁻⁹ C) is U = 750 J, the electric potential is:", "o": ["96 × 10⁹ V", "6.5 × 10⁻⁷ V", "8.7 × 10⁹ V", "9.6 × 10⁻⁸ V"], "a": 0, "s": [["", "V = U / q."]], "from": "اختبار سابق (ز)"}, {"src": "px", "q": "The SI unit of electric potential difference is:", "o": ["Ampere", "Coulomb", "Volt", "Ohm"], "a": 2, "s": [["", "1 V = 1 J/C."]], "from": "اختبار سابق 2026"}, {"src": "nt", "q": "Points A and B lie along the field direction (A first). ΔV = V_B − V_A is:", "o": ["negative", "positive", "zero", "undefined"], "a": 0, "s": [["", "Moving along E lowers V."]]}, {"src": "nt", "q": "A negative charge is moved from A to B (along the field). The change in potential energy is:", "o": ["positive", "negative", "zero", "undefined"], "a": 0, "s": [["", "ΔU = qΔV: (−)(−) = +."]]}, {"src": "nt", "q": "An ion accelerated through 115 V gains 7.37 × 10⁻¹⁷ J of kinetic energy. Its charge is:", "o": ["6.41 × 10⁻¹⁹ C", "8.48 × 10⁻¹⁵ C", "1.6 × 10⁻¹⁹ C", "6.41 × 10⁻¹⁷ C"], "a": 0, "s": [["", "q = ΔK / ΔV = 4e."]]}];
+T["3-3"]=[{"src": "nt", "q": "A 12 V battery is connected between parallel plates 0.3 cm apart. The field between the plates is:", "o": ["4 × 10³ V/m", "40 V/m", "3.6 × 10⁻² V/m", "4 × 10⁵ V/m"], "a": 0, "s": [["", "12 / 0.003."]]}, {"src": "nt", "q": "A proton moves 0.5 m along a uniform field of 8 × 10⁴ V/m. The potential difference V_B − V_A is:", "o": ["−4 × 10⁴ V", "+4 × 10⁴ V", "−1.6 × 10⁵ V", "−6.4 × 10⁻¹⁵ V"], "a": 0, "s": [["", "ΔV = −E d."]]}, {"src": "nt", "q": "For the same proton, the change in potential energy is:", "o": ["−6.4 × 10⁻¹⁵ J", "+6.4 × 10⁻¹⁵ J", "−4 × 10⁴ J", "zero"], "a": 0, "s": [["", "ΔU = qΔV."]]}, {"src": "nt", "q": "Will that proton gain or lose kinetic energy?", "o": ["gain", "lose", "no change", "depends on its mass"], "a": 0, "s": [["", "ΔU &lt; 0 → ΔK &gt; 0."]]}, {"src": "nt", "q": "The plates of a TV electron gun are 1.50 cm apart with 25 kV between them. The field is:", "o": ["1.67 × 10⁶ V/m", "1.67 × 10³ V/m", "3.75 × 10² V/m", "6 × 10⁻⁴ V/m"], "a": 0, "s": [["", "25 000 / 0.015."]]}];
+T["3-4"]=[{"src": "px", "q": "q1 = 4.0 μC is 0.06 m from P and q2 = −2.0 μC is 0.02 m from P. The total potential at P is:", "o": ["−3 × 10⁵ V", "+3 × 10⁵ V", "−9 × 10⁵ V", "1.5 × 10⁶ V"], "a": 0, "s": [["", "9×10⁹ (6.67×10⁻⁵ − 10⁻⁴)."]], "from": "الميد · الفصل الأول 1447"}, {"src": "px", "q": "The same charges are 0.04 m apart. The potential energy of the pair is:", "o": ["−1.8 J", "+1.8 J", "−0.072 J", "−45 J"], "a": 0, "s": [["", "k q1 q2 / r."]], "from": "الميد · الفصل الأول 1447"}, {"src": "px", "q": "Q1 = +5 μC and Q2 = −3 μC are separated by 1 m. The potential energy of the pair is:", "o": ["−0.135 J", "+0.135 J", "−1.35 J", "−0.0135 J"], "a": 0, "s": [["", "9×10⁹ (5×10⁻⁶)(−3×10⁻⁶) / 1."]], "from": "اختبار سابق (ب)"}, {"src": "px", "q": "For the same pair, the potential at the midpoint P is:", "o": ["36 000 V", "−36 000 V", "144 000 V", "18 000 V"], "a": 0, "s": [["", "9×10⁹ (5 − 3)×10⁻⁶ / 0.5."]], "from": "اختبار سابق (ب)"}, {"src": "px", "q": "Q1 = −9 μC and Q2 = −20.25 μC are 0.5 m apart. The electric energy of the system is:", "o": ["+3.28 J", "−3.28 J", "+6.56 J", "+1.64 J"], "a": 0, "s": [["", "Like signs → positive U."]], "from": "اختبار سابق 2026"}];
+T["4-1"]=[{"src": "px", "q": "If the plate area of a parallel-plate capacitor is increased while the distance is kept constant, the capacitance will:", "o": ["increase", "decrease", "stay the same", "become zero"], "a": 0, "s": [["", "C = ε₀A/d."]], "from": "اختبار سابق 2026"}, {"src": "px", "q": "If the distance between the parallel-plate capacitor plates is increased, the capacitance will:", "o": ["increase", "decrease", "remain constant"], "a": 1, "s": [["", "C ∝ 1/d."]], "from": "اختبار سابق (ز)"}, {"src": "px", "q": "Two parallel conducting plates each of area 0.004 m² are separated by 0.002 m. The capacitance is:", "o": ["9.0 × 10⁹ F", "4.0 × 10⁻¹² F", "17.7 × 10⁻¹² F", "3.54 × 10⁻¹¹ F"], "a": 2, "s": [["", "8.85 × 10⁻¹² × 2."]], "from": "اختبار سابق (ز)"}, {"src": "px", "q": "A parallel-plate capacitor: A = 0.040 m², d = 2.0 mm, connected to 250 V. Its capacitance is:", "o": ["1.77 × 10⁻¹⁰ F", "1.77 × 10⁻¹³ F", "4.43 × 10⁻⁸ F", "1.77 × 10⁻⁸ F"], "a": 0, "s": [["", "8.85×10⁻¹² × 0.04 / 0.002."]], "from": "اختبار سابق 2026"}, {"src": "nt", "q": "A capacitor stores charge Q at ΔV. If the battery voltage is doubled:", "o": ["the capacitance remains the same and the charge doubles", "the capacitance halves and the charge stays", "both double", "both halve"], "a": 0, "s": [["", "Example 4.1."]]}];
+T["4-2"]=[{"src": "px", "q": "C1 = 6 μF and C2 = 3 μF in series, both in parallel with C3 = 8 μF. C_eq =", "o": ["10 μF", "17 μF", "2 μF", "4.24 μF"], "a": 0, "s": [["", "2 + 8."]], "from": "اختبار سابق 2026"}, {"src": "px", "q": "The equivalent capacitance of 3.00 μF and 6.00 μF in series, in parallel with 2.00 μF and 4.00 μF in series, is:", "o": ["3.33 μF", "3.6 μF", "15 μF", "1.5 μF"], "a": 0, "s": [["", "2 + 1.33."]], "from": "اختبار سابق (ز)"}, {"src": "px", "q": "The equivalent capacitance of a parallel combination is less than any individual capacitance in the circuit.", "o": ["True", "False"], "a": 1, "s": [["", "That is true for series, not parallel."]], "from": "اختبار سابق (ز)"}, {"src": "px", "q": "3.0 μF and 6.0 μF in series, in parallel with 2.0 μF. C_eq =", "o": ["4 μF", "11 μF", "2 μF", "1.33 μF"], "a": 0, "s": [["", "2 + 2."]], "from": "اختبار سابق (ب)"}, {"src": "px", "q": "Cx = 4 μF in series with (Cy = 6 μF ∥ Cz = 2 μF). C_eq =", "o": ["2.67 μF", "12 μF", "6 μF", "1.5 μF"], "a": 0, "s": [["", "4 × 8 / 12."]], "from": "اختبار سابق (ح)"}];
+T["4-3"]=[{"src": "px", "q": "The energy stored in a 3 μF capacitor connected to a 12 V battery is:", "o": ["216 μJ", "534 J", "120 J", "320 J"], "a": 0, "s": [["", "½ × 3×10⁻⁶ × 144."]], "from": "اختبار سابق (ز)"}, {"src": "px", "q": "Two identical capacitors are connected together. If you want the largest stored energy (same battery), they should be connected:", "o": ["in series", "in parallel", "either way is possible"], "a": 1, "s": [["", "U = ½C_eqV² and parallel gives the larger C_eq."]], "from": "اختبار سابق 2026"}, {"src": "px", "q": "C_eq = 4 μF connected to ΔV = 10 V. The energy stored is:", "o": ["2 × 10⁻⁴ J", "4 × 10⁻⁵ J", "2 × 10⁻⁵ J", "4 × 10⁻⁴ J"], "a": 0, "s": [["", "½ × 4×10⁻⁶ × 100."]], "from": "اختبار سابق (ب)"}, {"src": "px", "q": "C_eq = 4 μF connected to ΔV = 10 V. The charge stored is:", "o": ["40 μC", "2.5 μC", "0.4 μC", "400 μC"], "a": 0, "s": [["", "Q = CV."]], "from": "اختبار سابق (ب)"}, {"src": "px", "q": "3 μF and 6 μF in series ∥ 2 μF on 8 V. The voltage across the 3 μF capacitor is:", "o": ["5.33 V", "2.67 V", "8 V", "4 V"], "a": 0, "s": [["", "Q = 16 μC; V = 16/3."]], "from": "اختبار سابق (ج)"}];
+T["5-1"]=[{"src": "px", "q": "The SI unit of current is the ampere (A), where", "o": ["1 A = 1 C/s", "1 A = 1 J/s", "1 A = 1 W/s", "1 A = 1 C/m"], "a": 0, "s": [["", "Charge per time."]], "from": "اختبار سابق (ز)"}, {"src": "nt", "q": "The conventional direction of current in a copper wire is:", "o": ["opposite to the motion of the electrons", "the same as the motion of the electrons", "perpendicular to the wire", "undefined"], "a": 0, "s": [["", "Slide 17."]]}, {"src": "nt", "q": "q = 4t³ + 5t + 6 (coulombs, t in s). The current at t = 1 s is:", "o": ["17 A", "15 A", "12 A", "5 A"], "a": 0, "s": [["", "I = 12t² + 5."]]}, {"src": "nt", "q": "Same current (17 A) through 2 cm². The current density is:", "o": ["8.5 × 10⁴ A/m²", "8.5 A/m²", "3.4 × 10⁻³ A/m²", "34 A/m²"], "a": 0, "s": [["", "J = I/A."]]}, {"src": "nt", "q": "A cathode-ray tube beam of 30.0 μA. How many electrons strike the screen in 40.0 s?", "o": ["7.5 × 10¹⁵", "7.5 × 10⁹", "1.2 × 10⁻³", "4.8 × 10¹⁴"], "a": 0, "s": [["", "N = IΔt / e."]]}];
+T["5-2"]=[{"src": "px", "q": "If the cross-sectional area of a wire is doubled while its length and material remain unchanged, the resistance will:", "o": ["be doubled", "be reduced to half", "stay the same", "become zero"], "a": 1, "s": [["", "R = ρl/A."]], "from": "اختبار سابق 2026"}, {"src": "px", "q": "A battery is connected to a resistor. Increasing the resistance of the resistor will:", "o": ["increase the current", "decrease the current", "not affect the current"], "a": 1, "s": [["", "I = V/R."]], "from": "اختبار سابق (ز)"}, {"src": "px", "q": "The applied potential difference across a 30 Ω lamp is 60 V. The current is:", "o": ["6 A", "3 A", "2 A", "4 A"], "a": 2, "s": [["", "I = V/R."]], "from": "اختبار سابق (ز)"}, {"src": "px", "q": "A copper wire: A = 2.5 × 10⁻⁶ m², L = 0.80 m, R = 4.0 Ω, V = 12 V. The current is:", "o": ["3 A", "48 A", "0.33 A", "15 A"], "a": 0, "s": [["", "12 / 4."]], "from": "اختبار سابق 2026"}, {"src": "px", "q": "Same wire: the resistivity is:", "o": ["1.25 × 10⁻⁵ Ω·m", "1.28 × 10⁶ Ω·m", "8 × 10⁻⁷ Ω·m", "5 Ω·m"], "a": 0, "s": [["", "ρ = RA/L."]], "from": "اختبار سابق 2026"}];
+T["5-3"]=[{"src": "px", "q": "A 9 V battery is connected to a 100 Ω resistor. The power delivered to the resistor is:", "o": ["0.81 W", "1.20 W", "1200 W", "200 W"], "a": 0, "s": [["", "V²/R."]], "from": "اختبار سابق (ز)"}, {"src": "px", "q": "A copper wire with R = 4.0 Ω on 12 V carries 3 A. The power delivered by the battery is:", "o": ["36 W", "4 W", "144 W", "48 W"], "a": 0, "s": [["", "P = IV."]], "from": "اختبار سابق 2026"}, {"src": "nt", "q": "An electric heater: 120 V across 8.00 Ω. The current and power are:", "o": ["15.0 A, 1.80 kW", "15.0 A, 960 W", "0.067 A, 8 W", "960 A, 115 kW"], "a": 0, "s": [["", "I = V/R; P = I²R."]]}, {"src": "nt", "q": "An oven at 20 A and 240 V runs for 4 h. The energy used is:", "o": ["19.2 kWh", "4.8 kWh", "1.2 kWh", "19 200 kWh"], "a": 0, "s": [["", "4.8 kW × 4 h."]]}, {"src": "nt", "q": "A toaster is rated at 600 W on 120 V. Its current and resistance are:", "o": ["5 A, 24 Ω", "5 A, 0.04 Ω", "72 000 A, 0.0017 Ω", "0.2 A, 600 Ω"], "a": 0, "s": [["", "I = P/V; R = V/I."]]}];
+for(var k in T){if(ZMD[k])ZMD[k].T=T[k];}})();
+
+})();</script><script>/* «زبدة» math problems (ZM): replaces a lesson's text with its problems, each solved step by step.
+   Data: window.ZMD['<chapter>-<lesson>'] = {P: problems, T: 5-question test, S: summary}. Progress goes to the page's own
+   state through window.__zmMark (read = every problem solved to its end, quiz = the test finished). */
+(function () {
+  'use strict';
+  var D = window.ZMD || {}, SRC = window.ZMSRC || {};
+  var K = function (tex, disp) {
+    try { return window.katex ? katex.renderToString(tex, { displayMode: !!disp, throwOnError: false, strict: 'ignore', output: 'html' }) : '<code>' + esc(tex) + '</code>'; }
+    catch (e) { return '<code>' + esc(tex) + '</code>'; }
+  };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // text with $$display$$ and $inline$ math; the rest is trusted HTML written with the data
+  function m(s) {
+    if (s == null) return '';
+    return String(s).replace(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g, function (_, d, i) { return d != null ? K(d, true) : K(i, false); });
+  }
+  var srcName = function (s) { return s && SRC[s] ? SRC[s] : ''; };
+  var isPast = function (s) { return !!(s && SRC[s] && !/^(nt|ex|bk|pr)$/.test(s)); };
+  function srcChip(s, from) {
+    if (isPast(s)) return '<span class="zm-src">اختبار سابق · ' + esc(from || srcName(s)) + '</span>';
+    return '<span class="zm-src gen">' + esc(from || (s === 'ex' || s === 'bk' ? 'مثال من الكتاب' : 'سؤال تدريبي')) + '</span>';
+  }
+  var AR_N = function (n) { return String(n); };
+
+  /* ---------- one problem ---------- */
+  function probHTML(key, P, j) {
+    var id = 'zm' + key.replace(/\W/g, '_') + '_' + j, h = '';
+    h += '<div class="zm-card zm-p" id="' + id + '" data-zp="' + j + '"' + (j ? ' hidden' : '') + '>';
+    // 1. original question
+    h += '<div class="zm-sec">' + srcChip(P.src, P.from) + '<div class="zm-h"><span class="n">1</span>Original Question</div><div class="zm-q" lang="en">' + String(P.q).split('\n').map(function (x) { return '<p>' + m(x) + '</p>'; }).join('') + '</div></div>';
+    // 2. understanding
+    h += '<div class="zm-sec"><div class="zm-h"><span class="n">2</span>فهم السؤال</div><p style="margin:0">' + m(P.ar) + '</p>';
+    h += '<div class="zm-gr"><div><b>Given · المعطيات</b><ul>' + (P.g || []).map(function (x) { return '<li>' + m(x) + '</li>'; }).join('') + '</ul></div>';
+    h += '<div><b>Required · المطلوب</b>' + m(P.r) + (P.todo ? '<p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)"><b style="display:inline;color:var(--ink)">وش تسوي:</b> ' + m(P.todo) + '</p>' : '') + '</div></div>';
+    if (P.t && P.t.length) h += '<ul class="zm-terms">' + P.t.map(function (t) { return '<li><span class="tt">' + m(t[0]) + '</span>: ' + m(t[1]) + '</li>'; }).join('') + '</ul>';
+    h += '</div>';
+    // 3. the law
+    var L = P.law || {};
+    h += '<div class="zm-sec"><div class="zm-h"><span class="n">3</span>القانون المناسب</div><div class="zm-law"><div class="f">' + m(L.f) + '</div><dl>'
+      + (L.why ? '<dt>ليش هذا القانون؟</dt><dd>' + m(L.why) + '</dd>' : '')
+      + (L.know ? '<dt>كيف عرفنا إنه المناسب؟</dt><dd>' + m(L.know) + '</dd>' : '')
+      + (L.when ? '<dt>متى تستخدمه في الاختبار؟</dt><dd>' + m(L.when) + '</dd>' : '') + '</dl></div></div>';
+    // 4. steps
+    var S = P.s || [], n = S.length;
+    h += '<div class="zm-sec zm-solve" data-n="' + n + '"><div class="zm-h"><span class="n">4</span>Step-by-Step Solution</div>';
+    h += '<div class="zm-bar"><span class="zm-prog" aria-live="polite">Step 1 / ' + n + '</span><span class="zm-dots">' + S.map(function (_, k) { return '<i' + (k ? '' : ' class="on"') + '></i>'; }).join('') + '</span></div>';
+    h += '<ol class="zm-steps">' + S.map(function (st, k) {
+      return '<li class="zm-step' + (k ? '' : ' cur') + '" data-k="' + k + '"' + (k ? ' hidden' : '') + '><div class="sh"><span>Step ' + (k + 1) + '</span>' + m(st.o) + '</div>'
+        + (st.e ? '<div class="eq">' + m(st.e.indexOf('$') < 0 ? '$$' + st.e + '$$' : st.e) + '</div>' : '')
+        + (st.x ? '<p class="ex">' + m(st.x) + '</p>' : '')
+        + (st.w ? '<p class="wy"><b>ليش؟</b> ' + m(st.w) + '</p>' : '')
+        + (st.n && k < n - 1 ? '<p class="nx"><b>للخطوة الجاية:</b> ' + m(st.n) + '</p>' : '') + '</li>';
+    }).join('') + '</ol>';
+    h += '<div class="zm-nav"><button type="button" class="btn ghost" data-zm="prev" disabled>الخطوة السابقة</button><button type="button" class="btn" data-zm="next">' + (n > 1 ? 'Next Step' : 'Final Answer') + '</button><button type="button" class="btn ghost" data-zm="full">View Full Solution</button></div>';
+    // 5. final answer
+    h += '<div class="zm-ans" hidden><div class="l">Final Answer · الإجابة النهائية</div><div class="v">' + m(P.ans.indexOf('$') < 0 ? '$$' + P.ans + '$$' : P.ans) + '</div>' + (P.chk ? '<p class="ck"><b>تحقق:</b> ' + m(P.chk) + '</p>' : '') + '</div></div>';
+    // 6. zubda
+    var Z = P.zb || {};
+    h += '<div class="zm-sec zm-after" hidden><div class="zm-h"><span class="n">5</span>الزبدة للاختبار</div><div class="zm-zb"><ul>'
+      + (Z.law ? '<li><b>القانون:</b> ' + m(Z.law) + '</li>' : '') + (Z.when ? '<li><b>متى:</b> ' + m(Z.when) + '</li>' : '')
+      + (Z.key ? '<li><b>أهم خطوة:</b> ' + m(Z.key) + '</li>' : '') + (Z.trap ? '<li><b>انتبه:</b> ' + m(Z.trap) + '</li>' : '')
+      + (Z.spot ? '<li><b>كيف تعرفه بالاختبار:</b> ' + m(Z.spot) + '</li>' : '') + '</ul></div></div>';
+    // 7. practice
+    if (P.pr) h += prHTML(P.pr, id);
+    h += '</div>';
+    return h;
+  }
+  function prHTML(R, id) {
+    var h = '<div class="zm-sec zm-after zm-pr" hidden data-pid="' + id + '"><div class="zm-h"><span class="n">6</span>جرّب بنفسك</div>'
+      + '<p style="margin:0 0 6px;font-size:14px;color:var(--muted)">نفس الفكرة بأرقام ثانية. اكتب كل قيمة في خانتها: إذا غلطت نقولك وين الغلط.</p>'
+      + '<div class="pq" lang="en">' + String(R.q).split('\n').map(function (x) { return '<p style="margin:0">' + m(x) + '</p>'; }).join('') + '</div><div class="zm-in">';
+    (R.in || []).forEach(function (f, k) {
+      var fid = id + '_in' + k;
+      h += '<label for="' + fid + '"><span class="k">' + m(f.k) + '</span>';
+      if (f.opts) h += '<select id="' + fid + '" data-zi="' + k + '"><option value="">اختر…</option>' + order(f.opts.length, fid).map(function (q) { return '<option value="' + q + '">' + esc(f.opts[q]) + '</option>'; }).join('') + '</select>';
+      else h += '<input id="' + fid + '" data-zi="' + k + '" inputmode="text" autocomplete="off" spellcheck="false" placeholder="' + esc(f.ph || 'مثلاً 3 أو 1/6 أو -2') + '">';
+      h += '</label>';
+    });
+    h += '</div><div class="zm-nav"><button type="button" class="btn" data-zm="check">تحقق</button><button type="button" class="btn ghost" data-zm="hint">تلميح</button><button type="button" class="btn ghost" data-zm="psol" hidden>اعرض الحل</button></div><div class="zm-msg" hidden aria-live="polite"></div>'
+      + '<div class="zm-sol" hidden><b>الحل:</b><ol>' + (R.s || []).map(function (x) { return '<li>' + (x[0] ? '<div style="direction:ltr;text-align:center">' + m('$$' + x[0] + '$$') + '</div>' : '') + (x[1] ? m(x[1]) : '') + '</li>'; }).join('') + '</ol>' + (R.ans ? '<p style="margin:8px 0 0"><b>الجواب:</b> ' + m(R.ans) + '</p>' : '') + '</div></div>';
+    return h;
+  }
+  // the choices of a practice box in a fixed shuffled order (the right one is not always first)
+  function order(n, seed) {
+    var h = 0, i, a = []; for (i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+    for (i = 0; i < n; i++) a.push(i);
+    for (i = n - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; var j = h % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  // a typed number: 3, -2, 1/6, 2/3, sqrt(3), 1/sqrt(3), pi/2, inf, -inf, e
+  function num(s) {
+    s = String(s).trim().replace(/(\d)\s*[x×X·*]\s*10\s*\^?/g, '$1*10^').replace(/⁻/g, '-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c); }).toLowerCase().replace(/[−–]/g, '-').replace(/(\d)e([+\-]?\d)/g, '$1*10^$2').replace(/\^-(\d+(?:\.\d+)?)/g, '^(-$1)').replace(/\s+/g, '').replace(/√/g, 'sqrt').replace(/π/g, 'pi').replace(/∞/g, 'inf');
+    if (!s) return NaN;
+    if (/^\+?inf(inity)?$/.test(s)) return Infinity;
+    if (/^-inf(inity)?$/.test(s)) return -Infinity;
+    if (!/^[0-9+\-*/^().a-z]+$/.test(s) || /[a-z]/.test(s.replace(/sqrt|pi|ln|log|sin|cos|tan|e/g, ''))) return NaN;
+    s = s.replace(/(\d)(?=[a-z(])/g, '$1*').replace(/\)(?=[0-9a-z(])/g, ')*');
+    var js = s.replace(/\^/g, '**').replace(/sqrt/g, 'Math.sqrt').replace(/ln/g, 'Math.log').replace(/log(?!\()/g, 'log').replace(/(^|[^.a-z])log\(/g, '$1Math.log10(').replace(/(^|[^.a-z])(sin|cos|tan)\(/g, '$1Math.$2(').replace(/pi/g, '(Math.PI)').replace(/(^|[^a-z.])e(?![a-z])/g, '$1(Math.E)');
+    try { var v = Function('"use strict";return (' + js + ')')(); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
+  }
+  function same(a, b, tol) {
+    if (b === 'inf') b = Infinity; if (b === '-inf') b = -Infinity;
+    if (!isFinite(b)) return a === b;
+    var m = Math.abs(b) > 0 && Math.abs(b) < 1e-2 ? Math.abs(b) : Math.max(1, Math.abs(b));
+    return Math.abs(a - b) <= (tol || 1e-3) * m;
+  }
+
+  /* ---------- the 5-question test ---------- */
+  function testHTML(key, T) {
+    var h = '<div class="zm-card zm-test" data-zt="' + key + '"><div class="zm-h"><span class="n">✓</span>اختبار الدرس: ' + T.length + ' أسئلة</div>'
+      + '<p style="margin:0 0 8px;font-size:14px;color:var(--muted)">أسئلة حسابية من الاختبارات السابقة أول، وإذا ما كفت نكمل بأسئلة تدريبية. بعد كل إجابة يطلع لك الحل خطوة بخطوة.</p>';
+    T.forEach(function (q, k) {
+      h += '<div class="zm-tq" data-k="' + k + '"' + (k ? ' hidden' : '') + '><div class="zm-bar"><span class="zm-prog">سؤال ' + (k + 1) + ' من ' + T.length + '</span></div>' + srcChip(q.src, q.from)
+        + '<div class="tq" lang="en">' + m(q.q) + '</div><div class="zm-opts">' + order(q.o.length, key + ':' + k).map(function (i) { return '<button type="button" class="zm-opt" data-zo="' + i + '">' + m(q.o[i]) + '</button>'; }).join('') + '</div>'
+        + '<div class="zm-msg" hidden></div><div class="zm-sol" hidden><b>الحل خطوة بخطوة:</b><ol>' + (q.s || []).map(function (x) { return '<li>' + (x[0] ? '<div style="direction:ltr;text-align:center">' + m('$$' + x[0] + '$$') + '</div>' : '') + (x[1] ? m(x[1]) : '') + '</li>'; }).join('') + '</ol></div>'
+        + '<div class="zm-nav" hidden><button type="button" class="btn" data-zm="tnext">' + (k < T.length - 1 ? 'السؤال التالي' : 'شوف نتيجتك') + '</button></div></div>';
+    });
+    h += '<div class="zm-tend" hidden><p class="zm-score"></p><div class="zm-nav"><button type="button" class="btn ghost" data-zm="tagain">أعد الاختبار</button></div></div></div>';
+    return h;
+  }
+  function sumHTML(S) {
+    return '<div class="zm-card"><div class="zm-h"><span class="n">≡</span>ملخص الدرس للمراجعة</div><div class="zm-sum">' + S.map(function (x) {
+      return '<div class="it"><h4>' + m(x.n) + '</h4><div class="f">' + m(x.f.indexOf('$') < 0 ? '$$' + x.f + '$$' : x.f) + '</div><dl>'
+        + (x.sym ? '<dt>الرموز</dt><dd>' + m(x.sym) + '</dd>' : '') + (x.when ? '<dt>متى؟</dt><dd>' + m(x.when) + '</dd>' : '')
+        + (x.ex ? '<dt>مثال</dt><dd>' + m(x.ex) + '</dd>' : '') + (x.note ? '<dt>للاختبار</dt><dd>' + m(x.note) + '</dd>' : '') + '</dl></div>';
+    }).join('') + '</div></div>';
+  }
+
+  /* ---------- lesson ---------- */
+  function lesson(ch, l, k) {
+    var c = ch.num, i = k + 1, key = c + '-' + i, d = D[key], last = i === ch.lessons.length, next = last ? 'lf' + c : 'l' + c + '-' + (i + 1);
+    var P = d.P || [];
+    var h = '<section class="lesson zml" id="l' + c + '-' + i + '" data-c="' + c + '" data-i="' + i + '" data-lx="1">'
+      + '<div class="lh"><span class="num">' + i + '</span><div><p class="eyebrow">' + l.slide + '</p><h2>' + l.title + '</h2></div><span class="badge"></span></div><div class="lbody"><div class="zm" data-key="' + key + '">';
+    h += '<p class="zm-intro">' + P.length + (P.length === 1 ? ' مسألة' : P.length <= 10 ? ' مسائل' : ' مسألة') + ' بترتيب الدرس. كل مسألة: السؤال، فهمه، القانون، الحل خطوة بخطوة، الزبدة، ثم مسألة تجربها بنفسك.' + (d.intro ? ' ' + m(d.intro) : '') + '</p>';
+    if (window.ZM_KEEP_THEORY && (l.idea || l.what)) h += '<div class="zm-card zm-theory"><div class="zm-h"><span class="n">ⓘ</span>التعاريف والشرح النظري</div>' + (l.idea ? '<p>' + l.idea + '</p>' : '') + (l.what || '') + '</div>';
+    h += '<div class="zm-tabs" role="tablist">' + P.map(function (p, j) { return '<button type="button" class="zm-tab' + (p.src && isPast(p.src) ? '' : ' t2') + '" data-zm="tab" data-j="' + j + '" aria-current="' + (j ? 'false' : 'true') + '">مسألة ' + (j + 1) + '</button>'; }).join('') + '</div>';
+    h += P.map(function (p, j) { return probHTML(key, p, j); }).join('');
+    h += '<div class="zm-foot"><button type="button" class="btn ghost" data-zm="pprev" disabled>المسألة السابقة</button><button type="button" class="btn" data-zm="pnext">' + (P.length > 1 ? 'المسألة التالية' : 'لاختبار الدرس') + '</button></div>';
+    if (d.T && d.T.length) h += '<div class="zm-sec" style="margin-top:18px">' + testHTML(key, d.T) + '</div>';
+    if (d.S && d.S.length) h += '<div class="zm-sec" style="margin-top:14px">' + sumHTML(d.S) + '</div>';
+    h += '</div>'
+      + '<div hidden><div class="box quiz" id="q' + c + '-' + i + '"></div><div class="box task" id="t' + c + '-' + i + '"></div></div>'
+      + '<div class="skipq"><span>الاختبار والتدريب اختياريين.</span><button type="button" class="linkbtn" data-go="' + next + '">' + (last ? 'روح لاختبار الشابتر' : 'روح للدرس التالي') + '</button></div>'
+      + '<div class="passed" id="p' + c + '-' + i + '" hidden><span>الدرس ' + i + ' مكتمل.</span><button type="button" class="btn" data-go="' + next + '">' + (last ? 'لاختبار الشابتر' : 'الدرس التالي') + '</button></div>'
+      + '</div></section>';
+    return h;
+  }
+
+  /* ---------- behaviour ---------- */
+  var seen = {};
+  function mark(key, kind) { try { window.__zmMark && window.__zmMark(key, kind); } catch (e) {} }
+  function setStep(sol, k, full) {
+    var steps = sol.querySelectorAll('.zm-step'), n = steps.length, card = sol.closest('.zm-p');
+    steps.forEach(function (s, q) { s.hidden = full ? false : q > k; s.classList.toggle('cur', !full && q === k); });
+    sol.dataset.k = k; sol.querySelector('.zm-prog').textContent = full ? 'Full Solution · ' + n + ' steps' : 'Step ' + (k + 1) + ' / ' + n;
+    sol.querySelectorAll('.zm-dots i').forEach(function (d, q) { d.classList.toggle('on', full || q <= k); });
+    var end = full || k >= n - 1, done = sol.dataset.done === '1' || (end && sol.dataset.shown === '1');
+    sol.querySelector('[data-zm="prev"]').disabled = full || k === 0;
+    var nb = sol.querySelector('[data-zm="next"]');
+    nb.textContent = full ? 'ارجع للحل التدريجي' : k < n - 2 ? 'Next Step' : k === n - 2 ? 'Next Step' : 'Final Answer';
+    nb.dataset.mode = full ? 'steps' : '';
+    sol.querySelector('[data-zm="full"]').hidden = !!full;
+    if (!full && steps[k]) { try { steps[k].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+    return done;
+  }
+  function reveal(sol) {
+    sol.dataset.done = '1'; sol.querySelector('.zm-ans').hidden = false;
+    var card = sol.closest('.zm-p'); card.querySelectorAll('.zm-after').forEach(function (a) { a.hidden = false; });
+    var z = sol.closest('.zm'), key = z.dataset.key, j = +card.dataset.zp;
+    (seen[key] = seen[key] || {})[j] = 1;
+    var tab = z.querySelector('.zm-tab[data-j="' + j + '"]'); if (tab) tab.classList.add('seen');
+    if (Object.keys(seen[key]).length >= z.querySelectorAll('.zm-p').length) mark(key, 'read');
+  }
+  function showProb(z, j) {
+    var ps = z.querySelectorAll('.zm-p'); if (j < 0 || j >= ps.length) return;
+    ps.forEach(function (p, q) { p.hidden = q !== j; });
+    z.querySelectorAll('.zm-tab').forEach(function (t, q) { t.setAttribute('aria-current', q === j ? 'true' : 'false'); });
+    z.dataset.j = j;
+    z.querySelector('[data-zm="pprev"]').disabled = j === 0;
+    var nx = z.querySelector('[data-zm="pnext"]'); nx.textContent = j < ps.length - 1 ? 'المسألة التالية' : 'لاختبار الدرس'; nx.dataset.end = j < ps.length - 1 ? '' : '1';
+    try { z.querySelector('.zm-tabs').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+  }
+  function check(pr, hintOnly) {
+    var card = pr.closest('.zm-p'), z = pr.closest('.zm'), key = z.dataset.key, P = D[key].P[+card.dataset.zp].pr, msg = pr.querySelector('.zm-msg');
+    var tries = (+pr.dataset.tries || 0);
+    if (hintOnly) {
+      var first = 0; for (var q = 0; q < P.in.length; q++) { var el = pr.querySelector('[data-zi="' + q + '"]'); if (!el.classList.contains('ok')) { first = q; break; } }
+      var f = P.in[first]; msg.hidden = false; msg.className = 'zm-msg'; msg.style.background = 'var(--amber-soft)'; msg.innerHTML = '<b>تلميح للخانة: ' + m(f.k) + '</b>' + m(f.h || P.hint || ''); return;
+    }
+    msg.style.background = '';
+    var bad = -1;
+    P.in.forEach(function (f, q) {
+      var el = pr.querySelector('[data-zi="' + q + '"]'), ok;
+      if (f.opts) ok = el.value !== '' && +el.value === f.v; else ok = same(num(el.value), f.v, f.tol);
+      el.classList.toggle('ok', ok); el.classList.toggle('bad', !ok && el.value !== '');
+      if (!ok && bad < 0) bad = q;
+    });
+    msg.hidden = false;
+    if (bad < 0) { msg.className = 'zm-msg ok'; msg.innerHTML = '<b>صح عليك!</b>' + (P.done ? m(P.done) : 'حليتها بنفسك بنفس الطريقة.'); pr.querySelector('[data-zm="psol"]').hidden = false; return; }
+    tries++; pr.dataset.tries = tries;
+    var f2 = P.in[bad], el2 = pr.querySelector('[data-zi="' + bad + '"]');
+    msg.className = 'zm-msg bad';
+    msg.innerHTML = el2.value === '' ? '<b>باقي خانة فاضية: ' + m(f2.k) + '</b>' + m(f2.h || '') :
+      '<b>الغلط في ' + (f2.st ? 'الخطوة: ' + m(f2.st) : 'الخانة: ' + m(f2.k)) + '</b>' + m(f2.w || 'راجع هذي الخطوة.') + (f2.h ? '<br><b style="display:inline">تلميح:</b> ' + m(f2.h) : '') + (tries >= 2 ? '<br>تقدر تشوف الحل كامل من زر «اعرض الحل».' : ' جرّب مرة ثانية.');
+    if (tries >= 2) pr.querySelector('[data-zm="psol"]').hidden = false;
+    try { el2.focus(); } catch (e) {}
+  }
+  function answer(tq, i) {
+    var t = tq.closest('.zm-test'), key = t.dataset.zt, k = +tq.dataset.k, Q = D[key].T[k], msg = tq.querySelector('.zm-msg');
+    if (tq.dataset.ans) return;
+    tq.dataset.ans = String(i);
+    tq.querySelectorAll('.zm-opt').forEach(function (b) { var q = +b.dataset.zo; b.disabled = true; if (q === Q.a) b.classList.add('ok'); if (q === i && i !== Q.a) b.classList.add('bad'); });
+    var ok = i === Q.a; t.dataset.score = (+t.dataset.score || 0) + (ok ? 1 : 0);
+    msg.hidden = false; msg.className = 'zm-msg ' + (ok ? 'ok' : 'bad');
+    msg.innerHTML = ok ? '<b>صح</b>' + (Q.why ? m(Q.why) : '') : '<b>غلط. الصحيح: ' + m(Q.o[Q.a]) + '</b>';
+    tq.querySelector('.zm-sol').hidden = false; tq.querySelector('.zm-nav').hidden = false;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-zm], .zm-opt'); if (!b || !b.closest('.zm')) return;
+    var z = b.closest('.zm'), act = b.dataset.zm;
+    if (b.classList.contains('zm-opt')) { answer(b.closest('.zm-tq'), +b.dataset.zo); return; }
+    if (act === 'tab') { showProb(z, +b.dataset.j); return; }
+    if (act === 'pprev') { showProb(z, (+z.dataset.j || 0) - 1); return; }
+    if (act === 'pnext') { if (b.dataset.end) { var t = z.querySelector('.zm-test'); if (t) try { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (er) {} } else showProb(z, (+z.dataset.j || 0) + 1); return; }
+    var sol = b.closest('.zm-solve');
+    if (sol) {
+      var n = +sol.dataset.n, k = +sol.dataset.k || 0;
+      if (act === 'full') { setStep(sol, k, true); reveal(sol); return; }
+      if (act === 'prev') { setStep(sol, Math.max(0, k - 1)); return; }
+      if (act === 'next') {
+        if (b.dataset.mode === 'steps') { setStep(sol, n - 1); return; }
+        if (k < n - 1) setStep(sol, k + 1); else { reveal(sol); try { sol.querySelector('.zm-ans').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (er) {} }
+        return;
+      }
+    }
+    var pr = b.closest('.zm-pr');
+    if (pr) { if (act === 'check') check(pr); else if (act === 'hint') check(pr, true); else if (act === 'psol') { pr.querySelector('.zm-sol').hidden = false; b.hidden = true; } return; }
+    var tq = b.closest('.zm-tq');
+    if (act === 'tnext' && tq) {
+      var t2 = tq.closest('.zm-test'), all = t2.querySelectorAll('.zm-tq'), k2 = +tq.dataset.k;
+      tq.hidden = true;
+      if (k2 < all.length - 1) { all[k2 + 1].hidden = false; }
+      else { var end = t2.querySelector('.zm-tend'), s = +t2.dataset.score || 0; end.hidden = false; end.querySelector('.zm-score').textContent = 'نتيجتك: ' + s + ' من ' + all.length + (s === all.length ? ' 👏' : s >= Math.ceil(all.length * 0.6) ? '' : ' · راجع المسائل وأعد المحاولة'); mark(t2.dataset.zt, 'quiz'); }
+      try { t2.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (er) {}
+      return;
+    }
+    if (act === 'tagain') {
+      var t3 = b.closest('.zm-test'); t3.dataset.score = 0; t3.querySelector('.zm-tend').hidden = true;
+      t3.querySelectorAll('.zm-tq').forEach(function (q, x) { q.hidden = x > 0; delete q.dataset.ans; q.querySelectorAll('.zm-opt').forEach(function (o) { o.disabled = false; o.classList.remove('ok', 'bad'); }); q.querySelector('.zm-msg').hidden = true; q.querySelector('.zm-sol').hidden = true; q.querySelector('.zm-nav').hidden = true; });
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.matches && e.target.matches('.zm-pr input')) { e.preventDefault(); check(e.target.closest('.zm-pr')); }
+  });
+  window.ZM = { has: function (c, i) { return !!D[c + '-' + i]; }, lesson: lesson, m: m, num: num };
+})();
+</script>
 <script>
 /* ===================== «زبدة» lesson design: structure added on top of every lesson =====================
    Nothing is removed: long lines are split at «·» into rows, arrow chains become small diagrams, code gets a window
@@ -492,7 +1339,7 @@
   });
 
   function enhance() {
-    if (window.__LANG === 'en') { document.querySelectorAll('.lesson').forEach(function (l) { map(l); }); document.querySelectorAll('.lbody pre').forEach(code); document.querySelectorAll('.lbody table').forEach(table); return; }
+    if (window.__LANG === 'en') { document.querySelectorAll('.lesson:not(.zml)').forEach(function (l) { map(l); }); document.querySelectorAll('.lbody pre').forEach(code); document.querySelectorAll('.lbody table').forEach(table); return; }
     document.querySelectorAll('.lesson:not([data-lx])').forEach(function (l) {
       l.setAttribute('data-lx', '1');
       var body = l.querySelector('.lbody'); if (!body) return;
@@ -513,7 +1360,7 @@
      switching the page to English undoes it. */
   var AR = /[؀-ۿ]/, LAT = /[A-Za-z]/;
   var DIR_SEL = 'li, p, td, th, dd, dt, h1, h2, h3, h4, h5, label, summary, figcaption, blockquote, .msg, .in, .qtext, .src, .course, .fmt span, .lx-node, .opt, .kwe, .kwcard li, .lx-row, .lx-lead, .note, .warn, .how, .what, .idea, .endef, .ans, .why, .exp, .hint';
-  var NOT_TEXT = 'pre, code, textarea, input, svg, script, style, .lx-code, .uml, .mono, .schema, .mat, .grid8, .arr, .bpt, .gsvg, .dstree, .code-in';
+  var NOT_TEXT = '.zm, .katex, pre, code, textarea, input, svg, script, style, .lx-code, .uml, .mono, .schema, .mat, .grid8, .arr, .bpt, .gsvg, .dstree, .code-in';
   var TAGS = '.src, .freq, .lx-tag, .badge, .num, .why, .exp, .hint';   // tags, and answer notes (they get their own direction)
   function ownText(e) {
     var w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var c = n.parentElement.closest(TAGS); return c && c !== e && e.contains(c) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), t = '', n;
@@ -3059,7 +3906,7 @@ const blank=()=>({quiz:{},code:{},test:{},ex:{},mid:{},seen:{},read:{},view:'c1'
 let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 if(state.mv!==2){state.mid={};Object.keys(state.ex).filter(x=>x[0]==='m').forEach(x=>delete state.ex[x]);state.mv=2;}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};window.__zmMark=(k,kind)=>{try{if(!state[kind][k]){state[kind][k]=1;save();refresh()}}catch(e){}};
 const CHAPTERS=[CH1,CH2,CH3,CH4,CH5];
 const CNAME=c=>{const ch=CHAPTERS.find(x=>String(x.num)===String(c));return ch&&ch.label?ch.label:A('الفصل ','Chapter ')+c};
 const lessonKey=(c,i)=>c+'-'+i;
@@ -3113,6 +3960,7 @@ const CALC={
  pwm:v=>[`analogWrite(9, ${v})`,`duty cycle = ${v} / 255 = ${(v/255*100).toFixed(1)} %`,`average voltage = ${(v/255*5).toFixed(2)} V  (of 5 V)`]};
 const CALCMAX={adc:1023,pwm:255};
 function initDemo(id,l){
+  {const sec=document.getElementById(id);if(sec&&sec.classList.contains('zml'))return}
   const d=l.demo;if(!d||typeof d==='string')return;
   if(d.type==='sim'){SIMUI.init(id,l);return}
   if(d.type==='calc'){const inp=document.getElementById(id+'-cin'),out=document.querySelector('#'+id+'-calc .calcout'),bar=document.querySelector('#'+id+'-calc .calcbar i');
@@ -3136,6 +3984,7 @@ function initDemo(id,l){
 
 /* ---------- lesson markup ---------- */
 function lessonHTML(ch,l,k){
+  if(window.ZM&&ZM.has(ch.num,k+1))return ZM.lesson(ch,l,k);
   const i=k+1,c=ch.num,id=`l${c}-${i}`,last=i===ch.lessons.length,next=last?`lf${c}`:`l${c}-${i+1}`;
   const errs=l.errs&&l.errs.length?`<ul class="errs">${l.errs.map(([a,b])=>`<li><span class="in">${esc(a)}</span><span class="msg">${esc(b)}</span></li>`).join('')}</ul>`:'';
   return `<section class="lesson" id="${id}" data-c="${c}" data-i="${i}">
@@ -4859,7 +5708,7 @@ const blank=()=>({quiz:{},code:{},test:{},ex:{},mid:{},seen:{},read:{},view:'c1'
 let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 if(state.mv!==2){state.mid={};Object.keys(state.ex).filter(x=>x[0]==='m').forEach(x=>delete state.ex[x]);state.mv=2;}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};window.__zmMark=(k,kind)=>{try{if(!state[kind][k]){state[kind][k]=1;save();refresh()}}catch(e){}};
 const CHAPTERS=[CH1,CH2,CH3,CH4,CH5];
 const CNAME=c=>{const ch=CHAPTERS.find(x=>String(x.num)===String(c));return ch&&ch.label?ch.label:'Chapter '+c};
 const lessonKey=(c,i)=>c+'-'+i;
@@ -4913,6 +5762,7 @@ const CALC={
  pwm:v=>[`analogWrite(9, ${v})`,`duty cycle = ${v} / 255 = ${(v/255*100).toFixed(1)} %`,`average voltage = ${(v/255*5).toFixed(2)} V  (of 5 V)`]};
 const CALCMAX={adc:1023,pwm:255};
 function initDemo(id,l){
+  {const sec=document.getElementById(id);if(sec&&sec.classList.contains('zml'))return}
   const d=l.demo;if(!d||typeof d==='string')return;
   if(d.type==='sim'){SIMUI.init(id,l);return}
   if(d.type==='calc'){const inp=document.getElementById(id+'-cin'),out=document.querySelector('#'+id+'-calc .calcout'),bar=document.querySelector('#'+id+'-calc .calcbar i');
@@ -4936,6 +5786,7 @@ function initDemo(id,l){
 
 /* ---------- lesson markup ---------- */
 function lessonHTML(ch,l,k){
+  if(window.ZM&&ZM.has(ch.num,k+1))return ZM.lesson(ch,l,k);
   const i=k+1,c=ch.num,id=`l${c}-${i}`,last=i===ch.lessons.length,next=last?`lf${c}`:`l${c}-${i+1}`;
   const errs=l.errs&&l.errs.length?`<ul class="errs">${l.errs.map(([a,b])=>`<li><span class="in">${esc(a)}</span><span class="msg">${esc(b)}</span></li>`).join('')}</ul>`:'';
   return `<section class="lesson" id="${id}" data-c="${c}" data-i="${i}">
