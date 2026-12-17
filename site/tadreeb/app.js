@@ -80,6 +80,20 @@ function signOut(quiet) {
   if (!quiet) toast('سجّلت خروجك'); everything();
 }
 
+async function startAs(name, major) {
+  keep(await idp('signUp', { returnSecureToken: true }));
+  const prof = { name: String(name).trim().slice(0, 40), at: Date.now() }; if (major && String(major).trim()) prof.major = String(major).trim().slice(0, 60);
+  await db(`coop/users/${S.uid}/profile`, 'PUT', prof); U.profile = prof;
+  if (!ST.form.name) ST.form.name = prof.name; if (prof.major && !ST.form.major) ST.form.major = prof.major; save();
+}
+/* a student already registered in «زبدة» on this device: the same name, no question */
+async function autoStart() {
+  if (S || !READY || ls.get('zbc-auto-v1', 0)) return;
+  const zb = ls.get('study-user-v1', null);
+  if (!zb || typeof zb.name !== 'string' || zb.name.trim().length < 2) return;
+  ls.set('zbc-auto-v1', 1);
+  try { await startAs(zb.name); everything(); toast(`أهلاً ${zb.name.trim().split(' ')[0]}! خطواتك تنحفظ لك تلقائياً`); } catch (e) {}
+}
 /* ---------- confetti, for the good moments ---------- */
 function confetti() {
   if (RM) return;
@@ -106,13 +120,13 @@ function hero() {
   }
   const I = { mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>', find: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>', key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M17 6l2 2M15 8l2 2"/></svg>', dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>' };
   $('#cta').innerHTML = !S
-    ? `<button type="button" class="btn glass" data-auth="signup">${I.key}ابدأ مجاناً</button><a class="btn ghost" href="#dir">${I.find}تصفّح الجهات</a><a class="btn ghost" href="#plans">الأسعار</a>`
+    ? `<button type="button" class="btn glass" data-auth="start">${I.key}ابدأ مجاناً</button><a class="btn ghost" href="#dir">${I.find}تصفّح الجهات</a><a class="btn ghost" href="#plans">الأسعار</a>`
     : `<a class="btn glass" href="#kit">${I.mail}جهّز إيميل التقديم</a><a class="btn ghost" href="#dir">${I.find}تصفّح الجهات</a>${active() ? `<a class="btn ghost" href="../coop/CV_Template.docx" download>${I.dl}قالب السيرة الذاتية</a>` : `<a class="btn glass" href="#plans">${I.key}فعّل اشتراكك</a>`}`;
 }
 function acct() {
   const b = $('#acct');
   if (!S) { b.className = 'acct out'; b.innerHTML = '<span>تسجيل الدخول</span>'; b.setAttribute('aria-label', 'تسجيل الدخول'); return; }
-  const n = (U.profile.name || ST.form.name || S.email || '؟').trim();
+  const n = (U.profile.name || ST.form.name || S.email || '؟').trim() || '؟';
   b.className = 'acct'; b.innerHTML = `<i aria-hidden="true">${esc(n.charAt(0))}</i><span>${esc(n.split(' ')[0])}</span><b class="dot${active() ? '' : ' off'}" aria-hidden="true"></b>`;
   b.setAttribute('aria-label', 'حسابي');
 }
@@ -367,31 +381,39 @@ async function openOrg(id) {
   if (pub.length && openId === id) { $('#sheet2').innerHTML = draw(pub); paintLogos($('#sheet2')); }
 }
 const notReady = `<p class="msgbox info">التسجيل يفتح قريباً. تقدر تتصفّح الدليل والخطوات الحين.</p>`;
+/* the account: the student writes the name once. That opens an account on this device right away (anonymous sign-in),
+   and it stays signed in. Adding an e-mail and a password keeps the same account and opens it on any other device. */
 function openAuth(mode, why) {
-  const sign = mode !== 'login';
-  sheet(head(sign ? 'أنشئ حسابك مجاناً' : 'تسجيل الدخول', why ? `<span class="hint">${esc(why)}</span>` : '')
-    + `<div class="bd auth"><div class="tabs" role="tablist"><button type="button" class="tab${sign ? ' on' : ''}" data-auth="signup">حساب جديد</button><button type="button" class="tab${sign ? '' : ' on'}" data-auth="login">عندي حساب</button></div>
-    ${READY ? '' : notReady}
-    ${sign ? `<ul class="why"><li>خطواتك وقائمتك تنحفظ في حسابك، على أي جهاز</li><li>التسجيل مجاني، والاشتراك تختاره بعدين</li></ul>` : ''}
-    <form id="${sign ? 'fSignup' : 'fLogin'}" novalidate>
-      ${sign ? `<label class="fld">اسمك<input name="name" required maxlength="40" autocomplete="name" value="${esc(ST.form.name || '')}"></label><label class="fld">تخصصك<input name="major" maxlength="60" value="${esc(ST.form.major || '')}" placeholder="مثال: تقنية المعلومات"></label>` : ''}
+  const login = mode === 'login';
+  sheet(head(login ? 'دخول بالإيميل' : 'أهلاً فيك 👋', why ? `<span class="hint">${esc(why)}</span>` : (login ? '<span class="hint">لحساب حفظته بإيميل من قبل</span>' : '<span class="hint">اكتب اسمك مرة وحدة، وخطواتك تنحفظ لك على طول</span>'))
+    + `<div class="bd auth">${READY ? '' : notReady}
+    ${login ? `<form id="fLogin" novalidate>
       <label class="fld">الإيميل<input name="email" type="email" required autocomplete="email" dir="ltr"></label>
-      <label class="fld">كلمة المرور<input name="pass" type="password" required minlength="8" autocomplete="${sign ? 'new-password' : 'current-password'}" dir="ltr"></label>
-      ${sign ? `<label class="row hint"><input type="checkbox" name="ok"> أوافق على <button type="button" class="linkb" data-legal="terms">الشروط</button> و<button type="button" class="linkb" data-legal="privacy">الخصوصية</button></label>` : ''}
-      <div class="err" aria-live="polite"></div>
-      <button class="btn pri"${READY ? '' : ' disabled'}>${sign ? 'أنشئ حسابي' : 'دخول'}</button>
-      ${sign ? '' : `<button type="button" class="linkb hint" data-reset>نسيت كلمة المرور؟</button>`}
-    </form></div>`, 'auth');
+      <label class="fld">كلمة المرور<input name="pass" type="password" required autocomplete="current-password" dir="ltr"></label>
+      <div class="err" aria-live="polite"></div><button class="btn pri"${READY ? '' : ' disabled'}>دخول</button>
+      <button type="button" class="linkb hint" data-reset>نسيت كلمة المرور؟</button>
+      <button type="button" class="linkb hint" data-auth="start">ما عندي حساب: أبدأ باسمي</button></form>`
+    : `<form id="fStart" novalidate>
+      <label class="fld">اسمك<input name="name" required maxlength="40" autocomplete="name" value="${esc(ST.form.name || '')}"></label>
+      <label class="fld">تخصصك<input name="major" maxlength="60" value="${esc(ST.form.major || '')}" placeholder="مثال: تقنية المعلومات"></label>
+      <label class="row hint"><input type="checkbox" name="ok" checked> أوافق على <button type="button" class="linkb" data-legal="terms">الشروط</button> و<button type="button" class="linkb" data-legal="privacy">الخصوصية</button></label>
+      <div class="err" aria-live="polite"></div><button class="btn pri"${READY ? '' : ' disabled'}>يلا نبدأ</button>
+      <ul class="why"><li>بدون إيميل ولا كلمة مرور، وتبقى مسجّل على هالجهاز</li><li>تبي حسابك على جهاز ثاني؟ احفظه بإيميلك من «حسابي» متى ما بغيت</li></ul>
+      <button type="button" class="linkb hint" data-auth="login">عندي حساب محفوظ بإيميل</button></form>`}</div>`, 'auth');
 }
-function openAccount() {
-  const p = U.profile;
-  sheet(head(esc(p.name || ST.form.name || 'حسابي'), `<span class="pill en">${esc(S.email)}</span>${active() ? `<span class="pill s">مشترك حتى ${fmtD(U.sub.until)}</span>` : '<span class="pill">بدون اشتراك</span>'}`, `<span class="av" aria-hidden="true">${esc((p.name || S.email).charAt(0))}</span>`)
-    + `<div class="bd auth"><form id="fProfile"><div class="fgrid"><label class="fld">اسمك<input name="name" required maxlength="40" value="${esc(p.name || ST.form.name || '')}"></label><label class="fld">تخصصك<input name="major" maxlength="60" value="${esc(p.major || ST.form.major || '')}"></label></div><div class="err"></div><button class="btn pri">احفظ</button></form>
-    <div class="row">${active() ? '' : '<button type="button" class="btn sm pri" data-go="plans">فعّل اشتراكك</button>'}<button type="button" class="btn sm" data-reset>غيّر كلمة المرور</button><button type="button" class="btn sm" data-contact>تواصل معنا</button><button type="button" class="btn sm" data-out>تسجيل الخروج</button></div></div>`, 'auth');
+const linkForm = why => `<form id="fLink" novalidate><p class="msgbox info">${why || 'حسابك محفوظ على هالجهاز بس. أضف إيميلك وكلمة مرور عشان تفتحه من أي جهاز، وما يضيع اشتراكك.'}</p>
+  <label class="fld">الإيميل<input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+  <label class="fld">كلمة المرور (8 أحرف أو أكثر)<input name="pass" type="password" required minlength="8" autocomplete="new-password" dir="ltr"></label>
+  <div class="err" aria-live="polite"></div><button class="btn pri">احفظ حسابي</button></form>`;
+function openAccount(why) {
+  const p = U.profile, n = p.name || ST.form.name || 'حسابي';
+  sheet(head(esc(n), `${S.email ? `<span class="pill en">${esc(S.email)}</span>` : '<span class="pill">محفوظ على هالجهاز</span>'}${active() ? `<span class="pill s">مشترك حتى ${fmtD(U.sub.until)}</span>` : '<span class="pill">بدون اشتراك</span>'}`, `<span class="av" aria-hidden="true">${esc(n.charAt(0))}</span>`)
+    + `<div class="bd auth">${S.email ? '' : linkForm(why)}<form id="fProfile"><div class="fgrid"><label class="fld">اسمك<input name="name" required maxlength="40" value="${esc(n === 'حسابي' ? '' : n)}"></label><label class="fld">تخصصك<input name="major" maxlength="60" value="${esc(p.major || ST.form.major || '')}"></label></div><div class="err"></div><button class="btn">احفظ الاسم والتخصص</button></form>
+    <div class="row">${active() ? '' : '<button type="button" class="btn sm pri" data-go="plans">فعّل اشتراكك</button>'}${S.email ? '<button type="button" class="btn sm" data-reset>غيّر كلمة المرور</button>' : ''}<button type="button" class="btn sm" data-contact>تواصل معنا</button><button type="button" class="btn sm" data-out>تسجيل الخروج</button></div></div>`, 'auth');
 }
 function openContact() {
   sheet(head('تواصل معنا', '<span class="hint">اقتراح، مشكلة، معلومة غلط عن جهة، أو طلب حذف حسابك.</span>')
-    + `<div class="bd auth">${S ? `<form id="fMsg"><label class="fld">الموضوع<select name="kind"><option>استفسار</option><option>مشكلة تقنية</option><option>معلومة غلط عن جهة</option><option>الاشتراك والدفع</option><option>طلب حذف الحساب</option></select></label><label class="fld">رسالتك<textarea name="text" required minlength="10" maxlength="1500"></textarea></label><div class="err"></div><button class="btn pri">أرسل</button><p class="hint">نرد عليك على ${esc(S.email)}.</p></form>`
+    + `<div class="bd auth">${S ? `<form id="fMsg"><label class="fld">الموضوع<select name="kind"><option>استفسار</option><option>مشكلة تقنية</option><option>معلومة غلط عن جهة</option><option>الاشتراك والدفع</option><option>طلب حذف الحساب</option></select></label><label class="fld">رسالتك<textarea name="text" required minlength="10" maxlength="1500"></textarea></label><div class="err"></div><button class="btn pri">أرسل</button><p class="hint">${S.email ? `نرد عليك على ${esc(S.email)}.` : 'احفظ حسابك بإيميلك من «حسابي» عشان نقدر نرد عليك.'}</p></form>`
       : `<p>سجّل دخولك عشان ترسل رسالة ونرد عليك، أو تواصل معنا في <a href="${CFG.telegram}" target="_blank" rel="noopener">قروب التيليجرام</a>.</p><button type="button" class="btn pri" data-auth="login">تسجيل الدخول</button>`}</div>`, 'auth');
 }
 const LEGAL = {
@@ -423,7 +445,8 @@ function plans() {
   </div>`;
 }
 function openOrder(pid) {
-  if (!S) return openAuth('signup', 'سجّل حسابك أول، وبعدها اطلب اشتراكك');
+  if (!S) return openAuth('start', 'اكتب اسمك أول، وبعدها اطلب اشتراكك');
+  if (!S.email) return openAccount('قبل الطلب: احفظ حسابك بإيميلك. عليه نرسل لك طريقة الدفع والكود، وما يضيع اشتراكك لو غيّرت جهازك.');
   const p = CFG.plans.find(x => x.id === pid) || CFG.plans[0];
   sheet(head(`طلب ${p.name}`, `<span class="pill s">${p.n} × ${p.price} ر.س = ${p.n * p.price} ر.س</span>`)
     + `<div class="bd auth"><form id="fOrder" data-plan="${p.id}">${p.n > 1 ? `<label class="fld">إيميلات أصحابك (${p.n - 1})<textarea name="members" dir="ltr" maxlength="600" placeholder="friend@example.com" required></textarea></label><p class="hint">كل واحد يوصله كود خاص فيه، ويفعّله من حسابه.</p>` : ''}<label class="fld">ملاحظة (اختياري)<input name="note" maxlength="200"></label><div class="err"></div><button class="btn pri">أرسل الطلب</button><p class="hint">نرسل طريقة الدفع على ${esc(S.email)}. الأسعار شاملة الضريبة.</p></form></div>`, 'auth');
@@ -450,15 +473,15 @@ const FAQ = [
 $('#faqs').innerHTML = FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 /* ---------- clicks ---------- */
-const need = (what) => { if (!S) { openAuth('signup', what + ': سجّل مجاناً وفعّل اشتراكك'); return false; } if (!active()) { closeSheet(); toast(what + ' للمشتركين'); $('#plans').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); return false; } return true; };
+const need = (what) => { if (!S) { openAuth('start', what + ' للمشتركين. ابدأ باسمك وفعّل اشتراكك'); return false; } if (!active()) { closeSheet(); toast(what + ' للمشتركين'); $('#plans').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); return false; } return true; };
 document.addEventListener('click', async e => {
   const el = e.target;
   const c = el.closest('[data-copy]'); if (c) return copy(c.dataset.copy);
-  if (el.closest('#acct')) return S ? openAccount() : openAuth('login');
+  if (el.closest('#acct')) return S ? openAccount() : openAuth('start');
   const au = el.closest('[data-auth]'); if (au) return openAuth(au.dataset.auth);
   const lg = el.closest('[data-legal]'); if (lg) return openLegal(lg.dataset.legal);
   if (el.closest('[data-contact]')) return openContact();
-  if (el.closest('[data-out]')) { closeSheet(); return signOut(); }
+  if (el.closest('[data-out]')) { if (S && !S.email && !confirm('حسابك ما فيه إيميل. لو طلعت ما تقدر ترجع له. متأكد؟')) return; closeSheet(); return signOut(); }
   const gp = el.closest('[data-go]'); if (gp) { closeSheet(); $('#' + gp.dataset.go).scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); return; }
   const pl = el.closest('[data-plan]'); if (pl) return openOrder(pl.dataset.plan);
   if (el.closest('[data-reset]')) {
@@ -513,21 +536,25 @@ document.addEventListener('submit', async e => {
   const busy = on => { const b = $('button:not([type="button"])', f); if (b) b.disabled = on; };
   const val = Object.fromEntries(new FormData(f));
   try {
-    if (f.id === 'fSignup') {
+    if (f.id === 'fStart') {
       if ((val.name || '').trim().length < 2) return err('اكتب اسمك.');
-      if ((val.pass || '').length < 8) return err('كلمة المرور لازم تكون 8 أحرف أو أكثر.');
       if (!val.ok) return err('لازم توافق على الشروط والخصوصية.');
-      busy(true); keep(await idp('signUp', { email: val.email.trim(), password: val.pass, returnSecureToken: true }));
-      const prof = { name: val.name.trim().slice(0, 40), major: (val.major || '').trim().slice(0, 60), email: S.email, at: Date.now() };
-      await db(`coop/users/${S.uid}/profile`, 'PUT', prof); U.profile = prof;
-      ST.form.name = ST.form.name || prof.name; if (prof.major && !ST.form.major) ST.form.major = prof.major; save();
+      busy(true); await startAs(val.name, val.major);
+      closeSheet(); toast(`أهلاً ${val.name.trim().split(' ')[0]}! خطواتك صارت تنحفظ لك 🎉`); confetti(); everything();
+    } else if (f.id === 'fLink') {
+      if ((val.pass || '').length < 8) return err('كلمة المرور لازم تكون 8 أحرف أو أكثر.');
+      busy(true); const t = await token();
+      keep(Object.assign(await idp('update', { idToken: t, email: val.email.trim(), password: val.pass, returnSecureToken: true }), { localId: S.uid }));
+      const p = Object.assign({}, U.profile, { email: S.email }); if (!p.name) p.name = ST.form.name || 'طالب';
+      await db(`coop/users/${S.uid}/profile`, 'PUT', p); U.profile = p;
       idp('sendOobCode', { requestType: 'VERIFY_EMAIL', idToken: S.idToken }).catch(() => {});
-      closeSheet(); toast('أهلاً فيك! حسابك جاهز 🎉'); confetti(); await loadUser(); everything();
+      openAccount(); toast('انحفظ حسابك ✓ تقدر تدخل من أي جهاز بإيميلك');
     } else if (f.id === 'fLogin') {
       busy(true); keep(await idp('signInWithPassword', { email: val.email.trim(), password: val.pass, returnSecureToken: true }));
       closeSheet(); await loadUser(); everything(); toast('أهلاً ' + ((U.profile.name || '').split(' ')[0] || ''));
     } else if (f.id === 'fCode') {
-      if (!S) return openAuth('signup', 'سجّل حسابك أول، وبعدها فعّل الكود');
+      if (!S) return openAuth('start', 'اكتب اسمك أول، وبعدها فعّل الكود');
+      if (!S.email) return openAccount('قبل التفعيل: احفظ حسابك بإيميلك، عشان ما يضيع اشتراكك لو غيّرت جهازك.');
       const code = (val.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
       if (code.length < 10) return err('الكود ناقص. تأكد منه.');
       busy(true);
@@ -583,5 +610,5 @@ $('#mode').addEventListener('click', () => {
 function fillForm() { F.forEach(k => { const el = $('#f-' + k); if (el && document.activeElement !== el && ST.form[k] != null) el.value = ST.form[k]; }); }
 function everything() { fillForm(); hero(); acct(); plans(); ready(); mail(); list(); }
 paintMode(); everything();
-if (S) loadUser().then(everything);
+if (S) loadUser().then(everything); else autoStart().then(() => { if (!S && READY && !ls.get('zbc-asked-v1', 0)) setTimeout(() => { if (!S && !$('#dlg').classList.contains('on')) { ls.set('zbc-asked-v1', 1); openAuth('start'); } }, 2500); });
 })();

@@ -52,3 +52,4 @@
 .rvform{display:grid;gap:10px;border-top:1px dashed var(--rule);padding-top:14px}
 @media (max-width:860px){.plans,.subcard{grid-template-columns:1fr}.acct span{display:none}.acct{padding:4px}.acct.out span{display:inline}.acct.out{padding:6px 12px}}
 .linkb{background:none;border:0;padding:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sheet2 .hd .hint{color:rgba(255,255,255,.88)}
