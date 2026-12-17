@@ -5,6 +5,8 @@ window.ZBC_CFG = {
   apiKey: 'AIzaSyDYsSBuBBTTM8njQl467Gv7u-CqZjQQSFc',
   db: 'https://train-fb0c3-default-rtdb.firebaseio.com',
   days: 120,
+  /* the universities a student can pick (written once, then fixed while subscribed) */
+  unis: ['جامعة الملك سعود بن عبدالعزيز', 'جامعة الأمير مساعد بن عبدالعزيز'],
   plans: [
     { id: 'one', n: 1, price: 39, name: 'الاشتراك الفردي', sub: 'كل الأدوات لطالب واحد' },
     { id: 'three', n: 3, price: 30, name: 'عرض الأصدقاء', sub: 'لك ولاثنين من أصحابك' },

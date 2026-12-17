@@ -17,7 +17,7 @@
 (function () { var t = 'light'; try { var p = JSON.parse(localStorage.getItem('study-prefs') || 'null'); if (p && ['light', 'warm', 'dark'].indexOf(p.theme) >= 0) t = p.theme; } catch (e) {} document.documentElement.dataset.theme = t; })();
 </script>
 <link rel="stylesheet" href="coop.css?v=ad09900f30">
-<link rel="stylesheet" href="app.css?v=1b1bc18c4b">
+<link rel="stylesheet" href="app.css?v=56b7e0f16b">
 <script src="icons.js?v=4ec842fcab"></script>
 </head>
 <body>
@@ -105,17 +105,18 @@
       <article class="card comp" id="composer">
         <div class="row" style="justify-content:space-between"><h3>إيميل التقديم</h3><div class="seg" role="group" aria-label="لغة الإيميل"><button type="button" data-lang="ar" class="on">عربي</button><button type="button" data-lang="en">English</button></div></div>
         <div class="fgrid">
-          <label class="fld">الاسم الكامل<input id="f-name" autocomplete="name" maxlength="60" placeholder="مثال: أحمد محمد القحطاني"></label>
+          <label class="fld">الاسم الكامل<input id="f-name" readonly></label>
           <label class="fld">الصيغة<select id="f-g"><option value="m">طالب</option><option value="f">طالبة</option></select></label>
-          <label class="fld">التخصص<input id="f-major" maxlength="60" placeholder="مثال: تقنية المعلومات"></label>
+          <label class="fld">التخصص<input id="f-major" readonly></label>
           <label class="fld">التخصص بالإنجليزي<input id="f-majorEn" maxlength="60" placeholder="Information Technology" dir="ltr"></label>
-          <label class="fld">الجامعة<input id="f-uni" maxlength="80" placeholder="اسم جامعتك"></label>
+          <label class="fld">الجامعة<input id="f-uni" readonly></label>
           <label class="fld">فترة التدريب<select id="f-term"><option value="sum">الفصل الصيفي</option><option value="t1">الفصل الدراسي الأول</option><option value="t2">الفصل الدراسي الثاني</option></select></label>
           <label class="fld">رقم التواصل (اختياري)<input id="f-phone" inputmode="tel" maxlength="20" placeholder="05xxxxxxxx" dir="ltr"></label>
           <label class="fld">مجالات تهمك<input id="f-skills" maxlength="140" placeholder="الشبكات، تطوير الويب، قواعد البيانات"></label>
         </div>
         <div class="to" id="to"></div>
         <div class="preview" id="preview" aria-live="polite"></div>
+        <p class="idnote" id="idnote"></p>
         <div class="row">
           <button type="button" class="btn pri" id="copy">انسخ الإيميل</button>
           <a class="btn" id="mailto" href="#">افتح في البريد</a>
@@ -167,8 +168,8 @@
 <div class="dlg" id="dlg" aria-hidden="true"><div class="sheet2" role="dialog" aria-modal="true" aria-labelledby="dlg-t" id="sheet2"></div></div>
 <div class="toast" id="toast" role="status"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
-<script src="config.js?v=72cfcb4488"></script>
+<script src="config.js?v=250b6334ff"></script>
 <script src="orgs.js?v=73b4dd4a44"></script>
-<script src="app.js?v=60ebdcfae5"></script>
+<script src="app.js?v=f9ad35da84"></script>
 </body>
 </html>

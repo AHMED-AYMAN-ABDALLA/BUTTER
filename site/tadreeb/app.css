@@ -53,3 +53,12 @@
 @media (max-width:860px){.plans,.subcard{grid-template-columns:1fr}.acct span{display:none}.acct{padding:4px}.acct.out span{display:inline}.acct.out{padding:6px 12px}}
 .linkb{background:none;border:0;padding:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .sheet2 .hd .hint{color:rgba(255,255,255,.88)}
+
+/* the e-mail: locked before the subscription, and always in the subscriber's own name */
+.comp{position:relative}
+.comp .fld input[readonly]{background:var(--surface2);color:var(--muted);cursor:not-allowed}
+.idnote{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 6px}
+.preview.locked{filter:blur(4px);user-select:none;pointer-events:none}
+.mlock{position:absolute;inset:auto 16px 16px;z-index:2;display:grid;gap:8px;justify-items:center;text-align:center;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 20px 40px -30px var(--shadow)}
+.mlock b{font-family:var(--font);font-size:16px}
+.mlock p{font-size:13.5px;color:var(--muted);margin:0}

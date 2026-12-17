@@ -80,9 +80,9 @@ function signOut(quiet) {
   if (!quiet) toast('سجّلت خروجك'); everything();
 }
 
-async function startAs(name, major) {
+async function startAs(name, major, uni) {
   keep(await idp('signUp', { returnSecureToken: true }));
-  const prof = { name: String(name).trim().slice(0, 40), at: Date.now() }; if (major && String(major).trim()) prof.major = String(major).trim().slice(0, 60);
+  const prof = { name: String(name).trim().slice(0, 40), at: Date.now() }; if (major && String(major).trim()) prof.major = String(major).trim().slice(0, 60); if (uni && CFG.unis.includes(uni)) prof.uni = uni;
   await db(`coop/users/${S.uid}/profile`, 'PUT', prof); U.profile = prof;
   if (!ST.form.name) ST.form.name = prof.name; if (prof.major && !ST.form.major) ST.form.major = prof.major; save();
 }
@@ -171,9 +171,14 @@ $('#stepper').addEventListener('click', e => { const b = e.target.closest('[data
 /* ---------- 3. the application e-mail ---------- */
 const TERM = { sum: ['الفصل الصيفي', 'the summer term'], t1: ['الفصل الدراسي الأول', 'the first semester'], t2: ['الفصل الدراسي الثاني', 'the second semester'] };
 let target = null, multi = false, lastItems = [];
-const F = ['name', 'g', 'major', 'majorEn', 'uni', 'term', 'phone', 'skills'];
+/* who the e-mail is from: the account's own name, major and university (written once; fixed while subscribed, so a
+   subscription is used only for its owner) */
+const ID = ['name', 'major', 'uni'];
+const F = ['g', 'majorEn', 'term', 'phone', 'skills'];
 F.forEach(k => { const el = $('#f-' + k); if (ST.form[k] != null && ST.form[k] !== '') el.value = ST.form[k]; el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => { ST.form[k] = el.value.slice(0, 160); save(); mail(); }); });
-const v = k => ($('#f-' + k).value || '').trim();
+const idv = k => String((U.profile || {})[k] || '').trim();
+const v = k => ID.includes(k) ? idv(k) : ($('#f-' + k).value || '').trim();
+const locked = () => active();   // while subscribed, the name, major and university stay as they are
 function mailText() {
   const ar = ST.lang !== 'en', name = v('name') || (ar ? '[اسمك]' : '[Your name]'), major = v('major') || (ar ? '[تخصصك]' : ''), term = TERM[v('term')] || TERM.sum, skills = v('skills'), phone = v('phone'), uni = v('uni'), f = v('g') === 'f';
   if (ar) return {
@@ -212,6 +217,13 @@ function bulkBar() {
     </ol></div>`;
 }
 function mail() {
+  ID.forEach(k => { $('#f-' + k).value = idv(k) || '—'; });
+  const on = active();
+  $('#idnote').innerHTML = !S ? '' : on ? '🔒 الإيميل باسمك وبياناتك المسجّلة في حسابك، وما تتغيّر طول الاشتراك.' : `<span>الاسم والتخصص والجامعة من حسابك.</span><button type="button" class="linkb" data-acct>عدّلها</button>`;
+  const comp = $('#composer'); let ml = $('.mlock', comp);
+  if (!on) { if (!ml) { ml = document.createElement('div'); ml.className = 'mlock'; comp.appendChild(ml); } ml.innerHTML = `<b>🔒 إيميل التقديم للمشتركين</b><p>بعد الاشتراك يتجهّز إيميلك باسمك وجامعتك وتخصصك، لجهة وحدة أو لعدة جهات مرة وحدة.</p><button type="button" class="btn pri" data-go="plans">${S ? 'فعّل اشتراكك' : 'ابدأ واشترك'}</button>`; }
+  else if (ml) ml.remove();
+  $('#preview').classList.toggle('locked', !on); $('#copy').classList.toggle('lock', !on); $('#mailto').classList.toggle('lock', !on);
   const m = mailText(), ar = ST.lang !== 'en', addr = target && mailOf(target);
   const p = $('#preview'); p.dir = ar ? 'rtl' : 'ltr';
   let body = esc(m.body);
@@ -221,7 +233,7 @@ function mail() {
     ? `<b>إلى:</b> <span class="who" style="--sc:${sc(target.sector)[0]};--sc2:${sc(target.sector)[1]}">${avatar(target)}${esc(target.name)}</span> ${addr ? `<span class="chipmail"><code>${esc(addr)}</code><button type="button" data-copy="${esc(addr)}">نسخ</button></span>` : `<span class="hint">${target.apply.some(x => x.t === 'web') ? 'التقديم من صفحة التقديم في موقع الجهة، وانسخ الإيميل لو احتجته' : via(target, true)}</span>`}<button type="button" class="btn sm" id="untarget">إلغاء الاختيار</button>`
     : `<span class="hint">اختر جهة من الدليل بزر «جهّز الإيميل» ويتعبّى اسمها وعنوانها تلقائيًا.</span>`;
   paintLogos($('#to'));
-  $('#mailto').href = `mailto:${addr || ''}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
+  $('#mailto').href = on ? `mailto:${addr || ''}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}` : '#plans';
   $('#mailto').style.display = '';
   if (multi && picked().length && active()) {
     const B = batches(), q = `subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`, all = B.flat();
@@ -234,7 +246,8 @@ function mail() {
   $$('.seg button').forEach(b => b.classList.toggle('on', b.dataset.lang === (ar ? 'ar' : 'en')));
 }
 $('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ST.lang = b.dataset.lang; save(); mail(); });
-$('#copy').addEventListener('click', () => { const m = mailText(); copy(m.subject + '\n\n' + m.body); });
+$('#copy').addEventListener('click', () => { if (!need('إيميل التقديم')) return; const m = mailText(); copy(m.subject + '\n\n' + m.body); });
+$('#mailto').addEventListener('click', e => { if (!active()) { e.preventDefault(); need('إيميل التقديم'); } });
 
 /* ---------- 4. the directory ---------- */
 const initials = n => {
@@ -380,6 +393,7 @@ async function openOrg(id) {
   const pub = Object.values(await loadPub()).filter(r => r.org === id);
   if (pub.length && openId === id) { $('#sheet2').innerHTML = draw(pub); paintLogos($('#sheet2')); }
 }
+const uniSel = (val, dis) => `<select name="uni"${dis ? ' disabled' : ''} required><option value="">اختر جامعتك</option>${CFG.unis.map(u => `<option${u === val ? ' selected' : ''}>${esc(u)}</option>`).join('')}</select>`;
 const notReady = `<p class="msgbox info">التسجيل يفتح قريباً. تقدر تتصفّح الدليل والخطوات الحين.</p>`;
 /* the account: the student writes the name once. That opens an account on this device right away (anonymous sign-in),
    and it stays signed in. Adding an e-mail and a password keeps the same account and opens it on any other device. */
@@ -396,6 +410,7 @@ function openAuth(mode, why) {
     : `<form id="fStart" novalidate>
       <label class="fld">اسمك<input name="name" required maxlength="40" autocomplete="name" value="${esc(ST.form.name || '')}"></label>
       <label class="fld">تخصصك<input name="major" maxlength="60" value="${esc(ST.form.major || '')}" placeholder="مثال: تقنية المعلومات"></label>
+      <label class="fld">جامعتك${uniSel(ST.form.uni)}</label>
       <label class="row hint"><input type="checkbox" name="ok" checked> أوافق على <button type="button" class="linkb" data-legal="terms">الشروط</button> و<button type="button" class="linkb" data-legal="privacy">الخصوصية</button></label>
       <div class="err" aria-live="polite"></div><button class="btn pri"${READY ? '' : ' disabled'}>يلا نبدأ</button>
       <ul class="why"><li>بدون إيميل ولا كلمة مرور، وتبقى مسجّل على هالجهاز</li><li>تبي حسابك على جهاز ثاني؟ احفظه بإيميلك من «حسابي» متى ما بغيت</li></ul>
@@ -408,7 +423,7 @@ const linkForm = why => `<form id="fLink" novalidate><p class="msgbox info">${wh
 function openAccount(why) {
   const p = U.profile, n = p.name || ST.form.name || 'حسابي';
   sheet(head(esc(n), `${S.email ? `<span class="pill en">${esc(S.email)}</span>` : '<span class="pill">محفوظ على هالجهاز</span>'}${active() ? `<span class="pill s">مشترك حتى ${fmtD(U.sub.until)}</span>` : '<span class="pill">بدون اشتراك</span>'}`, `<span class="av" aria-hidden="true">${esc(n.charAt(0))}</span>`)
-    + `<div class="bd auth">${S.email ? '' : linkForm(why)}<form id="fProfile"><div class="fgrid"><label class="fld">اسمك<input name="name" required maxlength="40" value="${esc(n === 'حسابي' ? '' : n)}"></label><label class="fld">تخصصك<input name="major" maxlength="60" value="${esc(p.major || ST.form.major || '')}"></label></div><div class="err"></div><button class="btn">احفظ الاسم والتخصص</button></form>
+    + `<div class="bd auth">${S.email ? '' : linkForm(why)}<form id="fProfile">${locked() ? '<p class="msgbox info">🔒 اسمك وتخصصك وجامعتك مقفلة طول الاشتراك، عشان الإيميلات تطلع باسمك أنت بس.</p>' : ''}<div class="fgrid"><label class="fld">اسمك الكامل<input name="name" required maxlength="40" value="${esc(n === 'حسابي' ? '' : n)}"${locked() ? ' disabled' : ''}></label><label class="fld">تخصصك<input name="major" maxlength="60" value="${esc(p.major || '')}"${locked() ? ' disabled' : ''}></label><label class="fld">جامعتك${uniSel(p.uni, locked())}</label></div><div class="err"></div>${locked() ? '' : '<button class="btn">احفظ بياناتي</button>'}</form>
     <div class="row">${active() ? '' : '<button type="button" class="btn sm pri" data-go="plans">فعّل اشتراكك</button>'}${S.email ? '<button type="button" class="btn sm" data-reset>غيّر كلمة المرور</button>' : ''}<button type="button" class="btn sm" data-contact>تواصل معنا</button><button type="button" class="btn sm" data-out>تسجيل الخروج</button></div></div>`, 'auth');
 }
 function openContact() {
@@ -481,6 +496,7 @@ document.addEventListener('click', async e => {
   const au = el.closest('[data-auth]'); if (au) return openAuth(au.dataset.auth);
   const lg = el.closest('[data-legal]'); if (lg) return openLegal(lg.dataset.legal);
   if (el.closest('[data-contact]')) return openContact();
+  if (el.closest('[data-acct]')) return S ? openAccount() : openAuth('start');
   if (el.closest('[data-out]')) { if (S && !S.email && !confirm('حسابك ما فيه إيميل. لو طلعت ما تقدر ترجع له. متأكد؟')) return; closeSheet(); return signOut(); }
   const gp = el.closest('[data-go]'); if (gp) { closeSheet(); $('#' + gp.dataset.go).scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); return; }
   const pl = el.closest('[data-plan]'); if (pl) return openOrder(pl.dataset.plan);
@@ -539,7 +555,8 @@ document.addEventListener('submit', async e => {
     if (f.id === 'fStart') {
       if ((val.name || '').trim().length < 2) return err('اكتب اسمك.');
       if (!val.ok) return err('لازم توافق على الشروط والخصوصية.');
-      busy(true); await startAs(val.name, val.major);
+      if (!val.uni) return err('اختر جامعتك.');
+      busy(true); await startAs(val.name, val.major, val.uni);
       closeSheet(); toast(`أهلاً ${val.name.trim().split(' ')[0]}! خطواتك صارت تنحفظ لك 🎉`); confetti(); everything();
     } else if (f.id === 'fLink') {
       if ((val.pass || '').length < 8) return err('كلمة المرور لازم تكون 8 أحرف أو أكثر.');
@@ -555,6 +572,8 @@ document.addEventListener('submit', async e => {
     } else if (f.id === 'fCode') {
       if (!S) return openAuth('start', 'اكتب اسمك أول، وبعدها فعّل الكود');
       if (!S.email) return openAccount('قبل التفعيل: احفظ حسابك بإيميلك، عشان ما يضيع اشتراكك لو غيّرت جهازك.');
+      if (!(idv('name').length >= 2 && idv('major') && CFG.unis.includes(idv('uni')))) return openAccount('قبل التفعيل: كمّل اسمك الكامل وتخصصك وجامعتك. الإيميلات تطلع بهالبيانات.');
+      if (!active() && !confirm(`بعد التفعيل تنقفل بياناتك طول الاشتراك، والإيميلات تطلع باسمك بس:\n${idv('name')} · ${idv('major')} · ${idv('uni')}\n\nبياناتك صحيحة؟`)) return;
       const code = (val.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
       if (code.length < 10) return err('الكود ناقص. تأكد منه.');
       busy(true);
@@ -578,9 +597,14 @@ document.addEventListener('submit', async e => {
       await db(`coop/reviews/pending/${rid()}`, 'PUT', { uid: S.uid, org: f.dataset.org, dept: (val.dept || '').slice(0, 60), rate: +val.rate || 5, text: val.text.trim().slice(0, 1200), major: (U.profile.major || ST.form.major || '').slice(0, 60), at: { '.sv': 'timestamp' } });
       f.reset(); busy(false); err('وصلتنا تجربتك، وبتنشر بعد المراجعة. شكراً لك 🌟', 'ok');
     } else if (f.id === 'fProfile') {
-      const p = Object.assign({}, U.profile, { name: (val.name || '').trim().slice(0, 40), major: (val.major || '').trim().slice(0, 60), email: S.email });
+      if (locked()) return err('بياناتك مقفلة طول الاشتراك.');
+      const p = Object.assign({}, U.profile, { name: (val.name || '').trim().slice(0, 40), major: (val.major || '').trim().slice(0, 60) });
+      if (S.email) p.email = S.email;
+      if (CFG.unis.includes(val.uni)) p.uni = val.uni;
       if (p.name.length < 2) return err('اكتب اسمك.');
-      await db(`coop/users/${S.uid}/profile`, 'PUT', p); U.profile = p; acct(); err('انحفظ ✓', 'ok');
+      if (!p.major) return err('اكتب تخصصك.');
+      if (!p.uni) return err('اختر جامعتك.');
+      await db(`coop/users/${S.uid}/profile`, 'PUT', p); U.profile = p; acct(); mail(); err('انحفظ ✓', 'ok');
     } else if (f.id === 'fMsg') {
       busy(true);
       await db(`coop/msgs/${rid()}`, 'PUT', { uid: S.uid, email: S.email, name: U.profile.name || '', kind: val.kind, text: val.text.trim().slice(0, 1500), at: { '.sv': 'timestamp' } });
