@@ -1,40 +1,32 @@
-/* زبدة للتدريب التعاوني
-   Pages are drawn from the address (#/dir, #/track …). Accounts: Firebase sign-in with e-mail and password (REST, no SDK).
-   Data lives in the Realtime Database under coop/ and the database rules decide who may read or write it:
-   - the public list of organisations (names, sectors, cities) ships in orgs.js;
-   - how to apply to each organisation (coop/dir) is readable only while a subscription is active;
-   - a subscription opens with an activation code that the admin issues (coop/codes), once per code. */
+/* زبدة للتدريب التعاوني: one page, the same look and flow as coop.html
+   1 readiness · 2 steps · 3 CV and e-mail · 4 directory · 5 subscription · 6 forms · 7 questions
+   Accounts: Firebase sign-in with e-mail and password (REST). The student's progress lives in the database
+   (coop/users/<uid>/state) and on the device. How to apply to each organisation (coop/dir) opens with a subscription,
+   and a subscription opens with an activation code from the admin (coop/codes). The database rules check all of it. */
 (function () {
 'use strict';
-const CFG = window.ZBC_CFG, ORGS = (window.ZBC_ORGS || []).map((r, i) => ({ id: 'o' + i, name: r[0], sector: r[1], city: r[2] || '', aka: r[3] || '', mail: !!r[4] }));
-const $ = (s, el) => (el || document).querySelector(s), $$ = (s, el) => [...(el || document).querySelectorAll(s)];
+const CFG = window.ZBC_CFG, DAY = 864e5;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const DAY = 864e5;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmtD = t => t ? new Date(t).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-const money = n => n + ' ر.س';
-const norm = s => String(s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[ًٌٍَُِّْـ]/g, '').replace(/\s+/g, ' ').trim();
-const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
-function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
 const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-document.getElementById('yr').textContent = new Date().getFullYear();
+const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
+const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); };
+const copy = t => { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('تم النسخ ✓'), () => { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); toast('تم النسخ ✓'); } catch (e) {} a.remove(); }); };
 
-/* ---------- account (Firebase Auth over REST) ---------- */
-const AUTH_KEY = 'zbc-auth';
-let S = store.get(AUTH_KEY, null);          // { uid, email, idToken, refreshToken, exp }
-const ready = !!CFG.apiKey;
-const AERR = {
-  EMAIL_EXISTS: 'هذا الإيميل مسجّل من قبل. سجّل دخولك أو استرجع كلمة المرور.',
-  EMAIL_NOT_FOUND: 'الإيميل أو كلمة المرور غير صحيحة.', INVALID_PASSWORD: 'الإيميل أو كلمة المرور غير صحيحة.', INVALID_LOGIN_CREDENTIALS: 'الإيميل أو كلمة المرور غير صحيحة.',
-  USER_DISABLED: 'هذا الحساب موقوف. تواصل معنا.', TOO_MANY_ATTEMPTS_TRY_LATER: 'محاولات كثيرة. انتظر شوي وجرّب مرة ثانية.',
-  INVALID_EMAIL: 'اكتب إيميل صحيح.', WEAK_PASSWORD: 'كلمة المرور لازم تكون 8 أحرف أو أكثر.', MISSING_PASSWORD: 'اكتب كلمة المرور.'
-};
+/* ---------- the account (Firebase Auth, REST) ---------- */
+const AK = 'zbc-auth';
+let S = ls.get(AK, null);
+const READY = !!CFG.apiKey;
+const AERR = { EMAIL_EXISTS: 'هذا الإيميل مسجّل من قبل. سجّل دخولك.', EMAIL_NOT_FOUND: 'الإيميل أو كلمة المرور غير صحيحة.', INVALID_PASSWORD: 'الإيميل أو كلمة المرور غير صحيحة.', INVALID_LOGIN_CREDENTIALS: 'الإيميل أو كلمة المرور غير صحيحة.', USER_DISABLED: 'هذا الحساب موقوف. تواصل معنا.', TOO_MANY_ATTEMPTS_TRY_LATER: 'محاولات كثيرة. انتظر شوي وجرّب مرة ثانية.', INVALID_EMAIL: 'اكتب إيميل صحيح.', WEAK_PASSWORD: 'كلمة المرور لازم تكون 8 أحرف أو أكثر.', MISSING_PASSWORD: 'اكتب كلمة المرور.' };
 async function idp(path, body) {
   const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:${path}?key=${CFG.apiKey}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) { const code = ((j.error && j.error.message) || '').split(' ')[0]; throw new Error(AERR[code] || 'ما قدرنا نكمل الطلب. تأكد من اتصالك وجرّب مرة ثانية.'); }
+  if (!r.ok) { const c = ((j.error && j.error.message) || '').split(' ')[0]; throw new Error(AERR[c] || 'ما قدرنا نكمل. تأكد من اتصالك وجرّب مرة ثانية.'); }
   return j;
 }
-function keep(j) { S = { uid: j.localId || j.user_id, email: j.email || (S && S.email), idToken: j.idToken || j.id_token, refreshToken: j.refreshToken || j.refresh_token, exp: Date.now() + (+(j.expiresIn || j.expires_in || 3600) - 120) * 1000 }; store.set(AUTH_KEY, S); }
+function keep(j) { S = { uid: j.localId || j.user_id, email: j.email || (S && S.email), idToken: j.idToken || j.id_token, refreshToken: j.refreshToken || j.refresh_token, exp: Date.now() + (+(j.expiresIn || j.expires_in || 3600) - 120) * 1000 }; ls.set(AK, S); }
 async function token() {
   if (!S) return null;
   if (Date.now() < S.exp) return S.idToken;
@@ -42,499 +34,554 @@ async function token() {
   if (!r.ok) { signOut(true); return null; }
   keep(await r.json()); return S.idToken;
 }
-function signOut(quiet) { S = null; U = blankUser(); store.del(AUTH_KEY); if (!quiet) toast('سجّلت خروجك'); go('#/'); paintNav(); }
-
-/* ---------- database (REST) ---------- */
 async function db(path, method, body) {
   const t = await token();
-  const r = await fetch(`${CFG.db}/${path}.json${t ? '?auth=' + t : ''}`, { method: method || 'GET', headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined });
+  const r = await fetch(`${CFG.db}/${path}.json${t ? '?auth=' + t : ''}`, { method: method || 'GET', headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined, body: body !== undefined ? JSON.stringify(body) : undefined });
   if (r.status === 401 || r.status === 403) { const e = new Error('denied'); e.denied = true; throw e; }
   if (!r.ok) throw new Error('net');
   return r.json();
 }
 
-/* ---------- the signed-in student ---------- */
-const blankUser = () => ({ loaded: false, profile: {}, sub: null, track: {}, admin: false });
-let U = blankUser(), DIR = null;
+/* ---------- the student: progress on the device, and in the account ---------- */
+const KEY = 'zbc-state-v1';
+let ST = { done: {}, saved: {}, status: {}, form: {}, lang: 'ar', multi: {}, t: 0 };
+Object.assign(ST, ls.get(KEY, {}));
+['done', 'saved', 'status', 'form', 'multi'].forEach(k => { if (!ST[k] || typeof ST[k] !== 'object') ST[k] = {}; });
+if (!ST.form.name) { const zb = ls.get('study-user-v1', null); if (zb && zb.name) ST.form.name = zb.name; }
+let U = { profile: {}, sub: null, lastOrder: null, blocked: false }, DIR = null;
 const active = () => !!(U.sub && U.sub.until > Date.now());
+let pushT = null;
+function save() {
+  ST.t = Date.now(); ls.set(KEY, ST);
+  if (!S) return;
+  clearTimeout(pushT);
+  pushT = setTimeout(() => { const keepST = Object.assign({}, ST, { multi: {} }); db(`coop/users/${S.uid}/state`, 'PUT', JSON.stringify(keepST).slice(0, 30000)).catch(() => {}); }, 1200);
+}
 async function loadUser() {
-  if (!S) { U = blankUser(); return; }
+  if (!S) return;
   try {
     const me = await db(`coop/users/${S.uid}`) || {};
-    U = { loaded: true, profile: me.profile || {}, sub: me.sub || null, track: me.track || {}, lastOrder: me.lastOrder || null, admin: false };
-    if (!U.profile.name) { const zb = store.get('study-user-v1', null); if (zb && zb.name) U.profile.name = zb.name; }
+    U = { profile: me.profile || {}, sub: me.sub || null, lastOrder: me.lastOrder || null, blocked: !!me.blocked };
+    let remote = null; try { remote = me.state ? JSON.parse(me.state) : null; } catch (e) {}
+    if (remote && (remote.t || 0) > (ST.t || 0)) { Object.assign(ST, remote, { multi: ST.multi }); ls.set(KEY, ST); }
+    else if (ST.t) save();
+    if (U.profile.name && !ST.form.name) ST.form.name = U.profile.name;
+    if (active()) await loadDir();
   } catch (e) { if (e.denied) signOut(true); }
 }
 async function loadDir() {
   if (DIR || !active()) return DIR;
-  try { DIR = await db('coop/dir') || {}; } catch (e) { DIR = null; }
+  try { DIR = await db('coop/dir') || {}; ORGS.forEach(o => { const d = DIR[o.id]; if (d) { o.apply = d.apply || []; o.xp = d.xp || null; } }); } catch (e) { DIR = null; }
   return DIR;
 }
-
-/* ---------- navigation ---------- */
-const PUBLIC_NAV = [['#/dir', 'دليل الجهات'], ['#/reviews', 'تجارب الطلاب'], ['#/pricing', 'الأسعار'], ['#/faq', 'الأسئلة']];
-const APP_NAV = [['#/me', 'لوحتي', '🏠'], ['#/track', 'طلباتي', '📋'], ['#/dir', 'دليل الجهات', '🏢'], ['#/mail', 'إيميل التقديم', '✉️'], ['#/steps', 'الخطوات والنماذج', '🧭'], ['#/review', 'شارك تجربتك', '⭐'], ['#/sub', 'الاشتراك', '💳'], ['#/account', 'حسابي', '⚙️']];
-function paintNav() {
-  const h = location.hash || '#/';
-  const links = PUBLIC_NAV.map(([k, t]) => `<a href="${k}"${h === k ? ' aria-current="page"' : ''}>${t}</a>`).join('');
-  $('#nav').innerHTML = links + (S ? `<a class="btn p sm" href="#/me">لوحتي</a>` : `<a href="#/login">تسجيل الدخول</a><a class="btn p sm" href="#/signup">ابدأ مجاناً</a>`);
-}
-$('#menuBtn').addEventListener('click', () => { const n = $('#nav'), o = n.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); });
-$('#nav').addEventListener('click', e => { if (e.target.closest('a')) { $('#nav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false'); } });
-function go(h) { if (location.hash === h) route(); else location.hash = h; }
-function shell(active, html) {
-  return `<div class="wrap app"><aside class="side" aria-label="أقسام حسابي">
-    <div class="who"><b>${esc(U.profile.name || 'طالب')}</b><small>${esc(S ? S.email : '')}</small><div style="margin-top:6px">${subBadge()}</div></div>
-    ${APP_NAV.map(([k, t, i]) => `<a href="${k}"${k === active ? ' aria-current="page"' : ''}><span aria-hidden="true">${i}</span>${t}</a>`).join('')}
-  </aside><section class="page">${html}</section></div>`;
-}
-const subBadge = () => active() ? `<span class="badge ok">مشترك حتى ${fmtD(U.sub.until)}</span>` : `<span class="badge warn">بدون اشتراك</span>`;
-const lockCard = what => `<div class="card"><div class="empty"><div class="ic" aria-hidden="true">🔒</div><h3>${what} للمشتركين</h3><p style="margin:6px 0 14px">اشتراك ترم واحد يفتح لك كل الأدوات: طريقة التقديم لكل جهة، متابعة الطلبات، وإيميل التقديم الجاهز.</p><div class="row" style="justify-content:center"><a class="btn p" href="#/sub">فعّل اشتراكك</a><a class="btn s" href="#/pricing">شوف الأسعار</a></div></div></div>`;
-
-/* ---------- status of an application ---------- */
-const ST = [['saved', 'محفوظة', ''], ['prep', 'أجهّز', 'acc'], ['sent', 'قدّمت', 'acc'], ['follow', 'أتابع', 'warn'], ['interview', 'مقابلة', 'warn'], ['accepted', 'قبول 🎉', 'ok'], ['declined', 'اعتذار', 'bad']];
-const stName = k => (ST.find(s => s[0] === k) || ST[0])[1], stCls = k => (ST.find(s => s[0] === k) || ST[0])[2];
-async function saveTrack(id, val) {
-  if (!S) return go('#/login');
-  if (val) U.track[id] = val; else delete U.track[id];
-  try { await db(`coop/users/${S.uid}/track/${id}`, val ? 'PUT' : 'DELETE', val || undefined); } catch (e) { toast('ما انحفظ التغيير، جرّب مرة ثانية'); }
+function signOut(quiet) {
+  S = null; ls.del(AK); U = { profile: {}, sub: null, lastOrder: null }; DIR = null;
+  ORGS.forEach(o => { o.apply = []; o.xp = null; });
+  if (!quiet) toast('سجّلت خروجك'); everything();
 }
 
-/* ---------- pages ---------- */
-const R = {};
-const sectors = (() => { const m = {}; ORGS.forEach(o => m[o.sector] = (m[o.sector] || 0) + 1); return Object.entries(m).sort((a, b) => b[1] - a[1]); })();
-const cities = (() => { const m = {}; ORGS.forEach(o => { if (o.city) m[o.city] = (m[o.city] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]).map(x => x[0]); })();
-
-R.home = () => `
-<section class="hero"><div class="wrap">
-  <div>
-    <span class="kick">منصة مستقلة للطلاب</span>
-    <h1>تدريبك التعاوني، <em>من البحث إلى القبول</em> في مكان واحد</h1>
-    <p class="lead">بدل ما تدوّر بين قوائم متفرقة وتضيع بين الإيميلات: لقِ الجهات المناسبة لتخصصك، اعرف طريقة التقديم لكل جهة، جهّز إيميلك بضغطة، وتابع كل طلب لين توصلك النتيجة.</p>
-    <div class="row"><a class="btn p" href="#/signup">ابدأ مجاناً</a><a class="btn s" href="#/dir">تصفّح الجهات</a></div>
-    <div class="stats"><div><b>${ORGS.length}</b><span>جهة في الدليل</span></div><div><b>${sectors.length}</b><span>مجال</span></div><div><b>${ORGS.filter(o => o.mail).length}</b><span>جهة تقدّم لها بالإيميل</span></div></div>
-  </div>
-  <div class="mock" aria-hidden="true"><h4>طلباتي</h4>
-    <div class="mi"><span class="av">ت</span><div><b>جهة تقنية</b><small>قدّمت · متابعة بعد 5 أيام</small></div><span class="badge acc" style="margin-inline-start:auto">قدّمت</span></div>
-    <div class="mi"><span class="av">ح</span><div><b>جهة حكومية</b><small>مقابلة الأحد 10:00 ص</small></div><span class="badge warn" style="margin-inline-start:auto">مقابلة</span></div>
-    <div class="mi"><span class="av">ب</span><div><b>بنك محلي</b><small>وصلك الرد</small></div><span class="badge ok" style="margin-inline-start:auto">قبول 🎉</span></div>
-  </div>
-</div></section>
-<section class="sec"><div class="wrap">
-  <span class="kick">وش تحصل</span><h2>كل أداة تخدم خطوة تمر فيها فعلاً</h2><p class="lead">ما فيه شي زايد. كل اللي هنا يشتغل اليوم، ومصمم لطالب يدوّر على تدريب.</p>
-  <div class="grid g3">
-    ${[['🏢', 'دليل الجهات', `${ORGS.length} جهة حكومية وخاصة، مرتبة بالمجال والمدينة، مع بحث سريع.`], ['📮', 'طريقة التقديم لكل جهة', 'الإيميل أو الموقع أو التقديم عن طريق الجامعة، مع ملاحظات الجهة.'], ['📋', 'متابعة طلباتك', 'كل جهة بحالتها: أجهّز، قدّمت، أتابع، مقابلة، قبول. مع موعد المتابعة.'], ['✉️', 'إيميل التقديم جاهز', 'إيميل احترافي بالعربي أو الإنجليزي بياناتك فيه، وترسله لجهة أو لعدة جهات مرة وحدة.'], ['⭐', 'تجارب الطلاب', 'تجارب كتبها طلاب تدربوا فعلاً، تنراجع قبل النشر وبدون اسم الكاتب.'], ['🧭', 'الخطوات والنماذج', 'خطوات التدريب من البداية للنهاية، وكل النماذج وقالب السيرة الذاتية.']].map(([i, t, p]) => `<div class="card ft"><div class="ic" aria-hidden="true">${i}</div><h3>${t}</h3><p>${p}</p></div>`).join('')}
-  </div>
-</div></section>
-<section class="sec"><div class="wrap steps">
-  <span class="kick">كيف تبدأ</span><h2>أربع خطوات وتكون جاهز</h2>
-  <div class="grid g4">
-    ${[['سجّل مجاناً', 'بإيميلك وتخصصك، وتصفّح الدليل والخطوات والنماذج.'], ['فعّل اشتراكك', 'اطلب اشتراكك، ويوصلك كود التفعيل على إيميلك.'], ['قدّم باحتراف', 'اختر الجهات، وأرسل إيميل التقديم من بريدك بضغطة.'], ['تابع لين القبول', 'سجّل كل خطوة، وشوف مواعيد المتابعة قدامك.']].map(([t, p], i) => `<div class="card"><div class="n">${i + 1}</div><h3>${t}</h3><p>${p}</p></div>`).join('')}
-  </div>
-</div></section>
-${pricingSec()}
-${faqSec(6)}
-<section class="sec"><div class="wrap"><div class="card" style="text-align:center;padding:34px 20px">
-  <h2>فرصتك تبدأ من استعدادك</h2><p class="lead" style="margin:8px auto 18px">سجّل الحين، وخل البحث والتنظيم علينا.</p>
-  <div class="row" style="justify-content:center"><a class="btn p" href="#/signup">ابدأ مجاناً</a><a class="btn s" href="#/pricing">الأسعار</a></div>
-</div></div></section>`;
-
-function pricingSec() {
-  return `<section class="sec" id="pricing"><div class="wrap">
-  <span class="kick">الاشتراك لترم واحد</span><h2>ابدأ استعدادك بأقل تكلفة</h2>
-  <p class="lead">اشترك لحالك أو مع أصحابك ووفّروا. الاشتراك ${CFG.days} يوم، تدفع مرة وحدة وبدون تجديد تلقائي. التسجيل نفسه مجاني.</p>
-  <div class="grid g3">${CFG.plans.map(p => `<div class="card plan${p.best ? ' best' : ''}">${p.best ? '<span class="tag">أفضل سعر</span>' : ''}
-    <h3>${p.name}</h3><p class="hint">${p.sub}</p>
-    <div class="price">${p.price} <small>ر.س لكل طالب</small></div>
-    ${p.n > 1 ? `<p class="hint">${p.n} طلاب · الإجمالي ${money(p.price * p.n)} · توفير ${money(CFG.plans[0].price - p.price)} لكل طالب</p>` : `<p class="hint">طالب واحد · دفعة وحدة</p>`}
-    <ul><li>طريقة التقديم لكل جهة</li><li>متابعة الطلبات والمواعيد</li><li>إيميل التقديم بالعربي والإنجليزي</li><li>كتابة تجربتك بعد التدريب</li></ul>
-    <a class="btn ${p.best ? 'p' : 's'}" href="#/sub?plan=${p.id}">اطلب ${p.n > 1 ? 'لمجموعتك' : 'اشتراكك'}</a></div>`).join('')}</div>
-  <p class="hint" style="margin-top:12px">الأسعار شاملة الضريبة. كل طالب في المجموعة يوصله كود تفعيل خاص فيه. تفاصيل الاسترداد في <a href="#/refund">سياسة الاشتراك والاسترداد</a>.</p>
-</div></section>`;
+/* ---------- confetti, for the good moments ---------- */
+function confetti() {
+  if (RM) return;
+  const c = $('#fx'), x = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight, cols = ['#4F46E5', '#3B6FE8', '#22A6C9', '#E9B44C', '#F6D27A', '#43E8B0'];
+  const P = Array.from({ length: 140 }, () => ({ x: W / 2 + (Math.random() - .5) * 120, y: H * .35, vx: (Math.random() - .5) * 12, vy: Math.random() * -12 - 4, s: Math.random() * 7 + 4, r: Math.random() * 6, c: cols[Math.random() * cols.length | 0], vr: (Math.random() - .5) * .3 }));
+  let t = 0;
+  (function f() { x.clearRect(0, 0, W, H); P.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }); if (++t < 110) requestAnimationFrame(f); else x.clearRect(0, 0, W, H); })();
 }
-const FAQ = [
-  ['هل المنصة تابعة لجامعة؟', 'لا. زبدة للتدريب التعاوني منصة مستقلة وغير رسمية، ما تتبع أي جامعة ولا تمثلها. نساعدك في البحث والتنظيم والاستعداد، والقرار في قبولك أو تسجيل المقرر للجهة وللجامعة.'],
-  ['هل تضمنون لي تدريب؟', 'لا نضمن القبول في أي جهة. نوفر لك دليل منظم، وأدوات لتجهيز طلباتك ومتابعتها، وتجارب طلاب سبقوك، عشان ترفع فرصك وتوفر وقتك.'],
-  ['كيف أفعّل اشتراكي؟', 'من صفحة الاشتراك اطلب الباقة اللي تناسبك. نتواصل معك على إيميلك بطريقة الدفع، وبعد الدفع يوصلك كود التفعيل. تكتبه في صفحة الاشتراك ويتفعّل على طول.'],
-  ['كيف يشتغل اشتراك الأصدقاء والقروب؟', 'تكتب إيميلات أصحابك في الطلب. كل واحد يدفع حصته، وكل واحد يوصله كود خاص فيه يفعّله من حسابه.'],
-  ['هل يتجدد الاشتراك تلقائياً؟', 'لا. ما نخصم أي مبلغ تلقائياً. تقدر تجدد يدوياً متى ما احتجت.'],
-  ['وش يصير لبياناتي بعد انتهاء الاشتراك؟', 'تبقى كلها: ملفك وطلباتك وملاحظاتك. يتوقف بس الوصول لطريقة التقديم والإيميل الجاهز لين تجدد.'],
-  ['هل تطلبون كلمة مرور الجامعة؟', 'أبداً. ما نحتاج أي بيانات دخول لأنظمة الجامعة. احذر من أي أحد يطلبها منك.'],
-  ['من وين معلومات الجهات؟', 'من قوائم التدريب المتداولة بين الطلاب ومواقع الجهات الرسمية، ونحدّثها باستمرار. لو لقيت معلومة غلط، بلغنا من صفحة التواصل.']
-];
-function faqSec(n) { return `<section class="sec faq" id="faq"><div class="wrap"><span class="kick">أسئلة تتكرر</span><h2>الأسئلة الشائعة</h2><p class="lead">ما لقيت إجابتك؟ <a href="#/contact">راسلنا</a>.</p>${FAQ.slice(0, n || FAQ.length).map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`; }
-R.pricing = () => pricingSec() + faqSec(5);
-R.faq = () => faqSec();
 
-/* directory */
-let F = { q: '', sec: '', city: '', mail: false, n: 30 };
-R.dir = () => `<section class="sec"><div class="wrap">
-  <span class="kick">الدليل</span><h2>دليل جهات التدريب</h2>
-  <p class="lead">${ORGS.length} جهة. ${active() ? 'اضغط على أي جهة تشوف طريقة التقديم لها.' : 'تصفّح الجهات مجاناً، وطريقة التقديم لكل جهة تنفتح مع الاشتراك.'}</p>
-  <div class="tools no-print">
-    <label class="sr" for="q">ابحث</label><input class="in" id="q" type="search" placeholder="ابحث باسم الجهة أو المجال" value="${esc(F.q)}" autocomplete="off">
-    <label class="sr" for="city">المدينة</label><select class="in" id="city"><option value="">كل المدن</option>${cities.map(c => `<option${F.city === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
-    <button class="chip" id="onlyMail" aria-pressed="${F.mail}">تقدّم بالإيميل</button>
-  </div>
-  <div class="chips" role="group" aria-label="المجال"><button class="chip" data-sec="" aria-pressed="${!F.sec}">الكل</button>${sectors.map(([s, n]) => `<button class="chip" data-sec="${esc(s)}" aria-pressed="${F.sec === s}">${esc(s)} · ${n}</button>`).join('')}</div>
-  <p class="hint" id="cnt" aria-live="polite"></p>
-  <div class="grid g2" id="orgList"></div>
-  <div class="more" id="more"></div>
-</div></section>`;
-function dirList() {
-  const q = norm(F.q);
-  const list = ORGS.filter(o => (!F.sec || o.sector === F.sec) && (!F.city || o.city === F.city) && (!F.mail || o.mail) && (!q || norm(o.name + ' ' + o.sector + ' ' + o.aka).includes(q)));
-  $('#cnt').textContent = `${list.length} جهة`;
-  $('#orgList').innerHTML = list.slice(0, F.n).map(orgCard).join('') || `<div class="card empty" style="grid-column:1/-1"><div class="ic">🔎</div><p>ما لقينا جهة بهذا البحث.</p></div>`;
-  $('#more').innerHTML = list.length > F.n ? `<button class="btn s" id="moreBtn">اعرض المزيد (${list.length - F.n})</button>` : '';
+/* ---------- organisations ---------- */
+const SC = { 'تقنية واتصالات': ['#4F46E5', '#6366F1'], 'أمن سيبراني': ['#0E7490', '#0891B2'], 'سياحة وترفيه': ['#C2410C', '#EA580C'], 'جهات حكومية': ['#0F8F86', '#14B8A6'], 'بنوك ومالية': ['#B7791F', '#D69E2E'], 'صحة': ['#BE3A63', '#DB5F7E'],
+  'جامعات وكليات': ['#6D3FD8', '#8B6CF0'], 'النقل': ['#1D4ED8', '#3B82F6'], 'صناعة': ['#A85A12', '#C9781F'], 'البتروكيماويات': ['#8A4A10', '#B06A1E'], 'محاسبة ومراجعة': ['#0F766E', '#0D9488'], 'دعاية وإعلان': ['#A21CAF', '#C026D3'], 'قطاع خاص': ['#334155', '#475569'] };
+const sc = s => SC[s] || ['#475569', '#64748B'];
+const ORGS = (window.ZBC_ORGS || []).map((r, i) => ({ id: 'o' + i, name: r.n, sector: r.s, city: r.c || '', aka: r.a || '', dom: r.d || '', wiki: r.w || '', note: r.t || '', pin: r.p || 0, loveN: r.x || 0, love: !!r.x, hasMail: !!r.m, direct: !!r.r, logo: r.l ? 'logos/' + r.l : '', logoWide: !!r.lw, apply: [], xp: null }));
+const loved = ORGS.filter(o => o.love).length;
+const mailOf = o => (o.apply.find(a => a.t === 'mail') || {}).v;
+
+/* hero */
+function hero() {
+  const STATS = [[ORGS.length, 'جهة في الدليل'], [ORGS.filter(o => o.hasMail).length, 'جهة تقدّم لها بالإيميل'], [loved, 'جهة عليها تقييم الطلاب'], [new Set(ORGS.map(o => o.sector)).size, 'مجال'], [12, 'نموذج وقالب']];
+  if (!$('#stats').children.length) {
+    $('#stats').innerHTML = STATS.map(([n, t]) => `<div class="stat"><b data-n="${n}">${RM ? n : 0}</b><span>${t}</span></div>`).join('');
+    if (!RM) { const t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / 1200), e = 1 - Math.pow(1 - k, 3); $$('.stat b').forEach(b => b.textContent = Math.round(+b.dataset.n * e)); if (k < 1) requestAnimationFrame(f); })(t0); }
+  }
+  const I = { mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>', find: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>', key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M17 6l2 2M15 8l2 2"/></svg>', dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>' };
+  $('#cta').innerHTML = !S
+    ? `<button type="button" class="btn glass" data-auth="signup">${I.key}ابدأ مجاناً</button><a class="btn ghost" href="#dir">${I.find}تصفّح الجهات</a><a class="btn ghost" href="#plans">الأسعار</a>`
+    : `<a class="btn glass" href="#kit">${I.mail}جهّز إيميل التقديم</a><a class="btn ghost" href="#dir">${I.find}تصفّح الجهات</a>${active() ? `<a class="btn ghost" href="../coop/CV_Template.docx" download>${I.dl}قالب السيرة الذاتية</a>` : `<a class="btn glass" href="#plans">${I.key}فعّل اشتراكك</a>`}`;
+}
+function acct() {
+  const b = $('#acct');
+  if (!S) { b.className = 'acct out'; b.innerHTML = '<span>تسجيل الدخول</span>'; b.setAttribute('aria-label', 'تسجيل الدخول'); return; }
+  const n = (U.profile.name || ST.form.name || S.email || '؟').trim();
+  b.className = 'acct'; b.innerHTML = `<i aria-hidden="true">${esc(n.charAt(0))}</i><span>${esc(n.split(' ')[0])}</span><b class="dot${active() ? '' : ' off'}" aria-hidden="true"></b>`;
+  b.setAttribute('aria-label', 'حسابي');
+}
+
+/* ---------- 1. readiness, and 2. the stepper that follows it ---------- */
+const CHECKS = [
+  ['elig', 'خلّصت المواد المطلوبة قبل التدريب', 'شرط التقديم في أغلب الجامعات: مقررات محددة قبل فصل التدريب.', 0],
+  ['cv', 'سيرتي الذاتية جاهزة PDF', 'من القالب تحت، صفحة وحدة وباسمك.', 0],
+  ['list', 'اخترت الجهات اللي أبيها', 'احفظها بالنجمة في دليل الجهات.', 0],
+  ['letter', 'طلّعت خطابات التدريب', 'من موقع التدريب في جامعتك، للجهات اللي تطلبه.', 0],
+  ['sent', 'أرسلت طلباتي للجهات', 'الإيميل الجاهز يختصر عليك الوقت.', 0],
+  ['accept', 'وصلني قبول', 'مبروك! جهّز نموذج المباشرة.', 0],
+  ['start', 'أرسلت نموذج المباشرة لوحدة التدريب', 'مختوم، قبل آخر موعد.', 1],
+  ['final', 'سلّمت التقارير والتقييم النهائي', 'الحضور، الأسبوعي، النهائي، وتقييم الجهة.', 2]];
+const PH = ['التقديم والقبول', 'المباشرة والتسجيل', 'المتابعة مع المشرف'];
+const MSG = ['يلا نبدأ 💪', 'بداية قوية', 'ماشي صح', 'نص الطريق!', 'أداء ممتاز', 'قربت', 'على وشك', 'الخطوة الأخيرة', 'جاهز 100% 🎉'];
+let phase = null;
+function ready() {
+  $('#checks').innerHTML = CHECKS.map(([k, t, s, p]) => `<li><label><input type="checkbox" data-k="${k}" ${ST.done[k] ? 'checked' : ''}><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span><b>${t}</b><small>${s}</small></span><span class="ph">${PH[p]}</span></label></li>`).join('');
+  paint();
+}
+const phaseDone = i => CHECKS.filter(c => c[3] === i).every(c => ST.done[c[0]]);
+function paint() {
+  const n = CHECKS.filter(c => ST.done[c[0]]).length, p = Math.round(100 * n / CHECKS.length);
+  $('#ringfg').style.strokeDashoffset = String(477.5 * (1 - n / CHECKS.length));
+  $('#pct').textContent = p + '%'; $('#pcount').textContent = `${n} من ${CHECKS.length}`; $('#pmsg').textContent = MSG[n];
+  if (phase === null) { phase = [0, 1, 2].find(i => !phaseDone(i)); if (phase === undefined) phase = 2; }
+  $('#stepper').innerHTML = PH.map((t, i) => `${i ? '<span class="bar" aria-hidden="true"></span>' : ''}<button type="button" role="tab" aria-selected="${i === phase}" class="${i === phase ? 'on' : ''}${phaseDone(i) ? ' done' : ''}" data-ph="${i}"><i>${phaseDone(i) ? '✓' : i + 1}</i><span>${t}</span></button>`).join('');
+  $$('.phase').forEach(a => a.classList.toggle('on', +a.dataset.ph === phase));
+}
+let nudged = false;
+const nudge = () => { if (!S && !nudged) { nudged = true; setTimeout(() => toast('سجّل مجاناً عشان تنحفظ خطواتك في حسابك'), 900); } };
+$('#checks').addEventListener('change', e => {
+  const k = e.target.dataset.k; if (!k) return;
+  if (e.target.checked) ST.done[k] = 1; else delete ST.done[k];
+  save(); phase = null; paint(); nudge();
+  if (e.target.checked && CHECKS.every(c => ST.done[c[0]])) { confetti(); toast('جاهز 100%! بالتوفيق 🎉'); }
+  else if (e.target.checked && k === 'accept') { confetti(); toast('مبروك القبول! 🎉'); }
+});
+$('#stepper').addEventListener('click', e => { const b = e.target.closest('[data-ph]'); if (!b) return; phase = +b.dataset.ph; paint(); });
+
+/* ---------- 3. the application e-mail ---------- */
+const TERM = { sum: ['الفصل الصيفي', 'the summer term'], t1: ['الفصل الدراسي الأول', 'the first semester'], t2: ['الفصل الدراسي الثاني', 'the second semester'] };
+let target = null, multi = false, lastItems = [];
+const F = ['name', 'g', 'major', 'majorEn', 'uni', 'term', 'phone', 'skills'];
+F.forEach(k => { const el = $('#f-' + k); if (ST.form[k] != null && ST.form[k] !== '') el.value = ST.form[k]; el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => { ST.form[k] = el.value.slice(0, 160); save(); mail(); }); });
+const v = k => ($('#f-' + k).value || '').trim();
+function mailText() {
+  const ar = ST.lang !== 'en', name = v('name') || (ar ? '[اسمك]' : '[Your name]'), major = v('major') || (ar ? '[تخصصك]' : ''), term = TERM[v('term')] || TERM.sum, skills = v('skills'), phone = v('phone'), uni = v('uni'), f = v('g') === 'f';
+  if (ar) return {
+    subject: `طلب تدريب تعاوني · ${major} · ${name}`,
+    body: `السلام عليكم ورحمة الله وبركاته،\n\nأنا ${name}، ${f ? 'طالبة' : 'طالب'} في تخصص ${major}${uni ? ` في ${uni}` : ''}، ويسعدني أن أتقدم بطلب التدريب التعاوني لدى ${target ? target.name : 'جهتكم الموقرة'} خلال ${term[0]}.\n\n${skills ? `أتطلع إلى التدريب في مجالات ${skills}، والمساهمة في أعمال الفريق واكتساب خبرة عملية تضيف لي ولكم.\n\n` : ''}أرفقت لكم سيرتي الذاتية وخطاب التدريب من الجامعة، ويسعدني تزويدكم بأي معلومات إضافية.\n\n${f ? 'شاكرة' : 'شاكر'} لكم وقتكم واهتمامكم،\n${name}${phone ? `\nجوال: ${phone}` : ''}`
+  };
+  const mj = v('majorEn') || 'Information Technology';
+  return {
+    subject: `Cooperative Training Request · ${mj} · ${name}`,
+    body: `Dear Hiring Team,\n\nMy name is ${name}, ${/^[AEIOU]/i.test(mj) ? 'an' : 'a'} ${mj} student${uni ? ` at ${uni}` : ''}. I would like to apply for a cooperative training position at ${target ? 'your organization' : 'your organization'} during ${term[1]}.\n\n${skills ? `I am keen to contribute in areas such as ${skills}, and to gain hands-on experience with your team.\n\n` : ''}Please find attached my CV and the university training letter. I would be glad to provide any further information.\n\nThank you for your time and consideration.\n\nBest regards,\n${name}${phone ? `\nMobile: ${phone}` : ''}`
+  };
+}
+const MAILABLE = () => ORGS.filter(o => o.hasMail);
+const picked = () => MAILABLE().filter(o => ST.multi[o.id]);
+const BATCH = 25;
+const BSEC = (() => { const m = {}; ORGS.filter(o => o.hasMail).forEach(o => (m[o.sector] = m[o.sector] || []).push(o));
+  const e = Object.entries(m).sort((a, b) => b[1].length - a[1].length), big = e.filter(x => x[1].length >= 4), rest = e.filter(x => x[1].length < 4).flatMap(x => x[1]);
+  return rest.length ? [...big, ['مجالات أخرى', rest]] : big; })();
+function batches() { const a = [...new Set(picked().map(mailOf).filter(Boolean))], out = []; for (let i = 0; i < a.length; i += BATCH) out.push(a.slice(i, i + BATCH)); return out; }
+function bulkBar() {
+  const n = picked().length, shownMail = lastItems.filter(o => o.hasMail).length, lock = !active();
+  const chip = (k, t) => `<button type="button" class="btn sm" data-bulk="${k}">${t}</button>`;
+  $('#bulk').innerHTML = `<div class="bulkin">
+    <div class="bhead"><div><h3>قدّم على أكثر من جهة بإيميل واحد</h3>
+      <p>اختر الجهات، ونجهّز لك إيميل واحد ينرسل لها كلها من بريدك. كل جهة توصلها نسخة مخفية، فما تشوف الجهات الثانية.</p></div>
+      <span class="bcount${n ? ' on' : ''}" aria-live="polite"><b>${n}</b>جهة مختارة</span></div>
+    <ol class="bsteps">
+      <li><span class="bn">1</span><div><b>اختر الجهات</b>
+        <div class="brow">${chip('all', `كل الجهات اللي لها إيميل (${MAILABLE().length})`)}${shownMail && shownMail < MAILABLE().length ? chip('shown', `الجهات المعروضة تحت (${shownMail})`) : ''}${Object.keys(ST.saved).length ? chip('mine', 'قائمتي ★') : ''}${n ? chip('none', 'امسح الاختيار') : ''}</div>
+        <div class="bsec" role="group" aria-label="اختر حسب المجال"><span class="hint">أو اختر مجال أو أكثر:</span>${BSEC.map(([s, os]) => { const k = os.filter(o => ST.multi[o.id]).length, on = k === os.length;
+          return `<button type="button" class="btn sm chipsec${on ? ' on' : k ? ' part' : ''}" data-bsec="${esc(s)}" aria-pressed="${on}" style="--sc:${sc(s)[0]}">${on ? '✓ ' : ''}${esc(s)} <small>${k && !on ? k + '/' : ''}${os.length}</small></button>`; }).join('')}</div></div></li>
+      <li><span class="bn">2</span><div><b>جهّز الإيميل</b>
+        <div class="brow"><button type="button" class="btn sm pri${lock ? ' lock' : ''}" data-bulk="go" ${n ? '' : 'disabled'}>${n ? `جهّز الإيميل لـ ${n} جهة` : 'اختر جهة أول'}</button></div></div></li>
+      <li><span class="bn">3</span><div><b>أرسل من بريدك</b>
+        <p class="hint">يفتح بريدك والإيميل جاهز، أرفق السيرة الذاتية وخطاب التدريب واضغط إرسال. إذا الجهات أكثر من ${BATCH} نقسمها دفعات.</p></div></li>
+    </ol></div>`;
+}
+function mail() {
+  const m = mailText(), ar = ST.lang !== 'en', addr = target && mailOf(target);
+  const p = $('#preview'); p.dir = ar ? 'rtl' : 'ltr';
+  let body = esc(m.body);
+  if (target) body = body.split(esc(target.name)).join(`<mark>${esc(target.name)}</mark>`);
+  p.innerHTML = `<span class="subj">${esc(m.subject)}</span>${body}`;
+  $('#to').innerHTML = target
+    ? `<b>إلى:</b> <span class="who" style="--sc:${sc(target.sector)[0]};--sc2:${sc(target.sector)[1]}">${avatar(target)}${esc(target.name)}</span> ${addr ? `<span class="chipmail"><code>${esc(addr)}</code><button type="button" data-copy="${esc(addr)}">نسخ</button></span>` : `<span class="hint">${target.apply.some(x => x.t === 'web') ? 'التقديم من صفحة التقديم في موقع الجهة، وانسخ الإيميل لو احتجته' : via(target, true)}</span>`}<button type="button" class="btn sm" id="untarget">إلغاء الاختيار</button>`
+    : `<span class="hint">اختر جهة من الدليل بزر «جهّز الإيميل» ويتعبّى اسمها وعنوانها تلقائيًا.</span>`;
+  paintLogos($('#to'));
+  $('#mailto').href = `mailto:${addr || ''}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
+  $('#mailto').style.display = '';
+  if (multi && picked().length && active()) {
+    const B = batches(), q = `subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`, all = B.flat();
+    $('#to').innerHTML = `<div class="multi"><div><b>إلى:</b> ${picked().length} جهة <span class="hint">· العناوين بنسخة مخفية (BCC)</span> <button type="button" class="btn sm" id="untarget">رجوع لجهة وحدة</button></div>
+      <div class="batches">${B.map((b, i) => `<span class="batch"><a class="btn sm pri" data-sent="${i}" href="mailto:?bcc=${b.map(encodeURIComponent).join(',')}&${q}">${B.length > 1 ? `افتح الدفعة ${i + 1}` : 'افتح في البريد'} (${b.length})</a><button type="button" class="btn sm" data-copy="${esc(b.join(', '))}">انسخ العناوين</button></span>`).join('')}</div>
+      ${B.length > 1 ? `<p class="hint">قسّمناها على ${B.length} دفعات كل وحدة ${BATCH} عنوان، لأن برامج البريد ما تفتح عدد أكبر مرة وحدة.</p>` : ''}
+      <button type="button" class="btn sm" style="align-self:flex-start" data-copy="${esc(all.join(', '))}">انسخ كل العناوين (${all.length})</button></div>`;
+    $('#mailto').style.display = 'none';
+  }
+  $$('.seg button').forEach(b => b.classList.toggle('on', b.dataset.lang === (ar ? 'ar' : 'en')));
+}
+$('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ST.lang = b.dataset.lang; save(); mail(); });
+$('#copy').addEventListener('click', () => { const m = mailText(); copy(m.subject + '\n\n' + m.body); });
+
+/* ---------- 4. the directory ---------- */
+const initials = n => {
+  const w = String(n).replace(/^(شركة|الشركة|مجموعة|هيئة|الهيئة|وزارة|جامعة|الجامعة|مستشفى|بنك|مصرف|مدينة|المؤسسة|مؤسسة|مركز|المركز|الكلية|كلية|جمعية|مكتب|مصنع|معهد|صندوق)\s+/, '').trim();
+  if (/^[A-Za-z0-9]/.test(w) || !/[؀-ۿ]/.test(w)) return w.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase() || '•';
+  return ((w.split(/\s+/).find(x => !/^(الملك|الأمير|الأميرة|الإمام|العامة|العام|و)$/.test(x)) || '').replace(/^(ال|لل)/, '')).charAt(0) || '•';
+};
+/* logos: the site owner's logo first, then the organisation's official logo (Wikidata), then a large site icon;
+   kept on this device, «none» looked up again after a week */
+const LKEY = 'coop-logos-v3';
+let LC = ls.get(LKEY, {}) || {};
+const lkey = o => o.dom || o.wiki || '';
+const avatar = o => {
+  if (o.logo) return `<span class="av logo${o.logoWide ? ' wide' : ''}"><img src="${o.logo}" alt="" decoding="async"></span>`;
+  const k = lkey(o);
+  if (!k || (LC[k] === '' && Date.now() - (LC['~' + k] || 0) < 7 * DAY)) return `<span class="av" aria-hidden="true">${esc(initials(o.name))}</span>`;
+  return LC[k] ? `<span class="av logo"><img src="${esc(LC[k])}" alt="" referrerpolicy="no-referrer" decoding="async"></span>` : `<span class="av logo wait" data-logo="${esc(o.id)}" aria-hidden="true"></span>`;
+};
+const tryImg = (url, min, st) => new Promise(res => { const im = new Image(); let done = false; const end = x => { if (!done) { done = true; res(x); } }; im.referrerPolicy = 'no-referrer'; im.onload = () => end(im.naturalWidth >= min ? url : null); im.onerror = () => end(null); im.src = url; setTimeout(() => { if (!done && st) st.slow = true; end(null); }, 12000); });
+let WDp = null;
+const wdLoad = () => WDp || (WDp = (async () => {
+  const c = ls.get('coop-wd-v2', null); if (c && c.t > Date.now() - 30 * DAY && c.m) return c.m;
+  const doms = [...new Set(ORGS.map(o => o.dom).filter(Boolean))], arts = [...new Set(ORGS.map(o => o.wiki).filter(Boolean))];
+  const urls = doms.flatMap(d => ['https://', 'http://'].flatMap(sch => ['', 'www.'].flatMap(w => [`<${sch}${w}${d}/>`, `<${sch}${w}${d}>`]))).join(' ');
+  const wiki = arts.map(t => `<https://en.wikipedia.org/wiki/${encodeURIComponent(t).replace(/%28/g, '(').replace(/%29/g, ')').replace(/%2C/g, ',')}>`).join(' ');
+  const q = `SELECT ?k ?logo WHERE { { VALUES ?k { ${urls} } ?item wdt:P856 ?k . } UNION { VALUES ?k { ${wiki} } ?k schema:about ?item . } ?item wdt:P154 ?logo . }`;
+  const m = {};
+  try {
+    const r = await fetch('https://query.wikidata.org/sparql', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/sparql-results+json' }, body: 'query=' + encodeURIComponent(q) });
+    if (r.ok) { (await r.json()).results.bindings.forEach(b => { const k = b.k.value, logo = b.logo.value.replace(/^http:/, 'https:') + '?width=256'; const key = /wikipedia\.org\/wiki\//.test(k) ? decodeURIComponent(k.split('/wiki/')[1]) : k.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); if (!m[key]) m[key] = logo; }); ls.set('coop-wd-v2', { t: Date.now(), m }); }
+  } catch (e) {}
+  return m;
+})());
+const PEND = {};
+function findLogo(o) {
+  const k = lkey(o); if (PEND[k]) return PEND[k];
+  const st = {};
+  return PEND[k] = (async () => {
+    const wd = await wdLoad();
+    for (const u of [o.dom && wd[o.dom], o.wiki && wd[o.wiki]]) if (u && await tryImg(u, 24, st)) return u;
+    if (o.dom) { const d = o.dom, g = h => `https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&url=https://${h}&size=256`;
+      for (const [u, min] of [[g(d), 64], [g('www.' + d), 64], [`https://${d}/apple-touch-icon.png`, 96], [`https://www.google.com/s2/favicons?domain=${d}&sz=128`, 32]]) if (await tryImg(u, min, st)) return u; }
+    return '';
+  })().then(u => { if (u || !st.slow) { LC[k] = u; if (u) delete LC['~' + k]; else LC['~' + k] = Date.now(); ls.set(LKEY, LC); } else delete PEND[k]; return u; });
+}
+function paintLogos(root) {
+  $$('.av.logo.wait', root).forEach(box => {
+    const o = ORGS.find(x => x.id === box.dataset.logo); if (!o) return box.remove();
+    findLogo(o).then(u => $$(`.av.logo.wait[data-logo="${o.id}"]`).forEach(b => { if (!u) { b.className = 'av'; b.removeAttribute('data-logo'); b.textContent = initials(o.name); return; } b.classList.remove('wait'); b.removeAttribute('data-logo'); b.innerHTML = `<img src="${esc(u)}" alt="" referrerpolicy="no-referrer">`; }));
+  });
+}
+const STATUS = [['', 'لم أقدّم بعد'], ['1', 'قدّمت'], ['2', 'مقابلة'], ['3', 'قبول ✓']];
+const SECTORS = (() => { const c = {}; ORGS.forEach(o => c[o.sector] = (c[o.sector] || 0) + 1); return Object.entries(c).sort((a, b) => b[1] - a[1]); })();
+const TOP = SECTORS.filter(s => s[1] >= 6).map(s => s[0]);
+let tab = 'all', filt = '', shown = 24;
+const norm = s => String(s).toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[ًٌٍَُِّْـ]/g, '');
+const site = o => /^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(o.dom || '') ? 'https://' + o.dom.toLowerCase() + '/' : '';
+function via(o, plain) {
+  if (!active()) return plain ? 'طريقة التقديم للمشتركين' : `<p class="lockline">🔒 طريقة التقديم لهذي الجهة للمشتركين <button type="button" class="btn sm" data-go="plans">الاشتراك</button></p>`;
+  if (o.apply.some(a => a.t === 'mail' || a.t === 'web')) return '';
+  const uni = o.apply.find(a => a.t === 'uni'), walk = o.apply.find(a => a.t === 'walk');
+  const t = uni ? 'التقديم عن طريق الجامعة بخطاب التدريب' : walk ? 'التقديم حضوريًا في مقر الجهة' : 'التقديم بخطاب من موقع التدريب في جامعتك';
+  return plain ? t : `<p class="via"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>${t}</p>`;
+}
+function actions(o, big) {
+  const saved = !!ST.saved[o.id], st = ST.status[o.id] || '', on = active(), m = on && o.apply.find(a => a.t === 'mail'), w = on && o.apply.find(a => a.t === 'web'), tel = on && o.apply.find(a => a.t === 'tel');
+  return `<div class="acts">
+      <button type="button" class="btn sm pri${on ? '' : ' lock'}" data-target="${o.id}">جهّز الإيميل</button>
+      ${w || site(o) ? `<a class="btn sm" href="${esc(w ? w.v : site(o))}" target="_blank" rel="noopener">${w ? 'صفحة التقديم ↗' : 'موقع الجهة ↗'}</a>` : ''}
+      ${tel ? `<a class="btn sm" href="tel:${esc(tel.v)}" dir="ltr">☎ ${esc(tel.v)}</a>` : ''}
+      ${o.hasMail ? `<button type="button" class="btn sm pick${ST.multi[o.id] ? ' on' : ''}" data-pick="${o.id}" aria-pressed="${!!ST.multi[o.id]}">${ST.multi[o.id] ? '✓ ضمن الإرسال الجماعي' : '+ للإرسال الجماعي'}</button>` : ''}
+      ${big ? `<button type="button" class="btn sm" data-star="${o.id}">${saved ? '★ في قائمتي' : '☆ احفظها في قائمتي'}</button>` : ''}
+      ${saved ? `<select class="status st${st}" data-status="${o.id}" aria-label="حالة الطلب">${STATUS.map(([k, t]) => `<option value="${k}" ${k === st ? 'selected' : ''}>${t}</option>`).join('')}</select>` : ''}
+    </div>`;
 }
 function orgCard(o) {
-  const t = U.track[o.id];
-  return `<button class="card org" data-org="${o.id}"><span class="av" aria-hidden="true">${esc(o.name.replace(/^(شركة|مؤسسة|مجموعة|هيئة|وزارة|مكتب|بنك|مصرف|مركز|الشركة|المؤسسة|الهيئة)\s+/, '').trim().charAt(0))}</span>
-    <span style="flex:1;min-width:0"><b>${esc(o.name)}</b><small>${esc(o.sector)}${o.city ? ' · ' + esc(o.city) : ''}</small>
-    <span class="row" style="gap:6px;margin-top:6px">${o.mail ? '<span class="badge acc">تقديم بالإيميل</span>' : '<span class="badge">طريقة تقديم أخرى</span>'}${t ? `<span class="badge ${stCls(t.st)}">${stName(t.st)}</span>` : ''}</span></span></button>`;
+  const saved = !!ST.saved[o.id], [c1, c2] = sc(o.sector);
+  return `<article class="card org has${saved ? ' saved' : ''}" style="--sc:${c1};--sc2:${c2}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(o.name)}: التفاصيل">
+    <button type="button" class="star" data-star="${o.id}" aria-pressed="${saved}" aria-label="${saved ? 'شيلها من قائمتي' : 'احفظها في قائمتي'}: ${esc(o.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+    <div class="oh">${avatar(o)}<div><h3>${esc(o.name)}</h3><div class="meta"><span class="pill s">${esc(o.sector)}</span>${o.city ? `<span class="pill">${esc(o.city)}</span>` : ''}</div></div></div>
+    ${o.love ? `<span class="love"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>تقييم الطلاب (${o.loveN}) <em>· اضغط لعرضه</em></span>` : ''}
+    ${o.note ? `<p class="note">${esc(o.note)}</p>` : ''}
+    ${via(o)}
+    ${actions(o)}
+  </article>`;
 }
-async function openOrg(id) {
-  const o = ORGS.find(x => x.id === id); if (!o) return;
-  const t = U.track[id];
-  let body = '';
-  if (!S) body = `<div class="msg info">سجّل مجاناً واشترك عشان تشوف طريقة التقديم لهذي الجهة وتتابع طلبك.</div><div class="row"><a class="btn p" href="#/signup">ابدأ مجاناً</a><a class="btn s" href="#/login">تسجيل الدخول</a></div>`;
-  else if (!active()) body = `<div class="msg warn">طريقة التقديم لهذي الجهة تنفتح مع الاشتراك.</div><div class="row"><a class="btn p" href="#/sub">فعّل اشتراكك</a>${trackBtn(id, t)}</div>`;
-  else {
-    body = '<p class="hint">نجيب طريقة التقديم…</p>';
-    showDlg(o, body);
-    const d = (await loadDir() || {})[id] || {};
-    body = applyHTML(o, d) + `<div class="row" style="margin-top:14px">${trackBtn(id, t)}${o.mail ? `<a class="btn s" href="#/mail?to=${id}">جهّز إيميل لها</a>` : ''}</div>` + await reviewsFor(id);
-  }
-  showDlg(o, body);
+function list() {
+  const qs = norm($('#q').value.trim()).split(/\s+/).filter(Boolean), savedN = Object.keys(ST.saved).length;
+  $('#n-mine').textContent = savedN;
+  const counts = [1, 2, 3].map(k => Object.keys(ST.saved).filter(id => ST.status[id] === String(k)).length);
+  $('#pipe').innerHTML = savedN ? `<span><i style="background:#F5B400"></i>محفوظة <b>${savedN}</b></span><span><i style="background:#2F8CFF"></i>قدّمت <b>${counts[0]}</b></span><span><i style="background:var(--amber)"></i>مقابلة <b>${counts[1]}</b></span><span><i style="background:var(--ok)"></i>قبول <b>${counts[2]}</b></span>` : '';
+  const items = ORGS.filter(o => (tab !== 'mine' || ST.saved[o.id])
+      && (!filt || (filt === '_love' ? o.love : filt === '_direct' ? o.direct : filt === '_other' ? !TOP.includes(o.sector) : o.sector === filt))
+      && (!qs.length || (h => qs.every(t => h.includes(t)))(norm([o.name, o.aka, o.sector, o.city, o.note, o.dom].join(' ')))))
+    .sort((a, b) => ((b.pin || 0) - (a.pin || 0)) || (b.love - a.love) || (b.direct - a.direct));
+  lastItems = items; bulkBar();
+  $('#list').innerHTML = items.slice(0, shown).map(orgCard).join('') || `<div class="empty">${tab === 'mine' ? 'قائمتك فاضية. احفظ الجهات اللي تعجبك بالنجمة ☆ وتطلع هنا.' : 'ما لقينا شي بهالبحث. جرّب كلمة ثانية.'}</div>`;
+  $('#more').hidden = items.length <= shown;
+  paintLogos($('#list'));
+  if (!RM) $$('#list .org').forEach((c, i) => { c.style.animation = `fadein .35s ${Math.min(i, 12) * 25}ms both`; });
 }
-const trackBtn = (id, t) => t ? `<a class="btn s" href="#/track">في طلباتي: ${stName(t.st)}</a>` : `<button class="btn s" data-save="${id}">＋ أضفها لطلباتي</button>`;
-function applyHTML(o, d) {
-  const A = d.apply || [];
-  const rows = A.map(a => {
-    if (a.t === 'mail') return `<div class="contact"><span>✉️ <code>${esc(a.v)}</code></span><span class="row" style="gap:6px"><button class="btn sm s" data-copy="${esc(a.v)}">نسخ</button></span></div>`;
-    if (a.t === 'web') return `<div class="contact"><span>🌐 صفحة التقديم</span><a class="btn sm s" href="${esc(/^https?:/.test(a.v) ? a.v : 'https://' + a.v)}" target="_blank" rel="noopener noreferrer">افتح</a></div>`;
-    if (a.t === 'tel') return `<div class="contact"><span>☎ <code>${esc(a.v)}</code></span><a class="btn sm s" href="tel:${esc(a.v.replace(/[^\d+]/g, ''))}">اتصال</a></div>`;
-    if (a.t === 'uni') return `<div class="contact"><span>🎓 التقديم عن طريق الجامعة (بخطاب من موقع التدريب)</span></div>`;
-    if (a.t === 'walk') return `<div class="contact"><span>🚶 التقديم حضورياً في مقر الجهة</span></div>`;
-    return '';
-  }).join('') || `<div class="contact"><span>📄 التقديم بخطاب من موقع التدريب في جامعتك</span></div>`;
-  const xp = d.xp ? `<div class="card" style="margin-top:12px;padding:14px"><b>من تجارب الطلاب هنا</b>${d.xp.n ? `<p class="hint">تدرب فيها ${d.xp.n} ${d.xp.n > 2 ? 'طلاب' : 'طالب'} على الأقل</p>` : ''}${(d.xp.depts || []).length ? `<p class="hint">الأقسام: ${esc(d.xp.depts.join('، '))}</p>` : ''}${(d.xp.how || []).length ? `<p class="hint">كيف قدّموا: ${esc(d.xp.how.join('، '))}</p>` : ''}${(d.xp.pos || []).slice(0, 2).map(p => `<p style="margin-top:6px">❝${esc(p)}❞</p>`).join('')}</div>` : '';
-  return `${d.note ? `<p class="msg info">${esc(d.note)}</p>` : ''}${rows}${d.dom ? `<p class="hint" style="margin-top:8px">موقع الجهة: <a href="https://${esc(d.dom)}" target="_blank" rel="noopener noreferrer" class="ltr">${esc(d.dom)}</a></p>` : ''}${xp}`;
-}
-function showDlg(o, body) {
-  const dlg = $('#dlg');
-  $('#dlgBody').innerHTML = `<button class="iconbtn x" data-close aria-label="إغلاق">✕</button><h3 id="dlgT">${esc(o.name)}</h3><p class="hint" style="margin-bottom:12px">${esc(o.sector)}${o.city ? ' · ' + esc(o.city) : ''}</p>${body}`;
-  if (!dlg.open) dlg.showModal();
-}
-$('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg' || e.target.closest('[data-close]') || e.target.closest('a[href^="#/"]')) $('#dlg').close(); });
+const chipList = [['', 'الكل', ORGS.length], ['_love', '★ عليها تقييم', loved, 'lovechip'], ['_direct', 'إيميل أو صفحة تقديم', ORGS.filter(o => o.direct).length]]
+  .concat(TOP.map(s => [s, s, SECTORS.find(x => x[0] === s)[1]]), [['_other', 'قطاعات أخرى', ORGS.filter(o => !TOP.includes(o.sector)).length]]);
+$('#chips').innerHTML = chipList.map(([k, t, n, cls]) => `<button type="button" class="chip${cls ? ' ' + cls : ''}${k === filt ? ' on' : ''}" data-f="${esc(k)}" ${SC[k] ? `style="--sc:linear-gradient(120deg,${SC[k][0]},${SC[k][1]})"` : ''}>${SC[k] || cls ? '<i></i>' : ''}${esc(t)} <small>${n}</small></button>`).join('');
+$('#n-all').textContent = ORGS.length;
+$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filt = b.dataset.f; shown = 24; $$('.chip').forEach(c => c.classList.toggle('on', c === b)); list(); });
+$$('.tab', $('#dir')).forEach(t => t.addEventListener('click', () => { tab = t.dataset.tab; shown = 24; $$('.tab', $('#dir')).forEach(x => { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', x === t); }); list(); }));
+$('#q').addEventListener('input', () => { shown = 24; list(); });
+$('#more').addEventListener('click', () => { shown += 24; list(); });
 
-/* reviews */
+/* ---------- the sheet: an organisation, the sign-in, the account, the policies ---------- */
+let lastFocus = null, openId = null;
+function sheet(html, cls, colors) {
+  const s = $('#sheet2'); s.className = 'sheet2' + (cls ? ' ' + cls : '');
+  s.style.setProperty('--sc', (colors || [])[0] || 'var(--c1)'); s.style.setProperty('--sc2', (colors || [])[1] || 'var(--c2)');
+  s.innerHTML = html;
+  const d = $('#dlg'); if (!d.classList.contains('on')) { lastFocus = document.activeElement; d.classList.add('on'); d.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
+  paintLogos(s); setTimeout(() => { const f = $('input, .x', s); if (f) f.focus(); }, 40);
+}
+function closeSheet() { const d = $('#dlg'); if (!d.classList.contains('on')) return; d.classList.remove('on'); d.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; openId = null; if (lastFocus) lastFocus.focus(); }
+const head = (t, sub, av) => `<div class="hd"><button type="button" class="x" data-close aria-label="إغلاق">×</button><div class="oh">${av || ''}<div><h3 id="dlg-t">${t}</h3>${sub ? `<div class="meta">${sub}</div>` : ''}</div></div></div>`;
 let PUB = null;
 async function loadPub() { if (PUB) return PUB; try { PUB = await db('coop/reviews/pub') || {}; } catch (e) { PUB = {}; } return PUB; }
-const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
-const rvCard = r => { const o = ORGS.find(x => x.id === r.org); return `<div class="card rv"><div class="row" style="justify-content:space-between"><b>${esc(o ? o.name : 'جهة')}</b><span class="stars" aria-label="${r.rate} من 5">${stars(r.rate || 0)}</span></div><q>${esc(r.text)}</q><span class="meta">${esc(r.major || 'طالب')}${r.dept ? ' · قسم ' + esc(r.dept) : ''}${r.at ? ' · ' + fmtD(r.at) : ''}</span></div>`; };
-async function reviewsFor(id) { const p = Object.values(await loadPub()).filter(r => r.org === id); return p.length ? `<h4 style="margin-top:16px">تجارب الطلاب</h4><div class="grid" style="margin-top:8px">${p.map(rvCard).join('')}</div>` : ''; }
-R.reviews = () => `<section class="sec"><div class="wrap"><span class="kick">من طلاب سبقوك</span><h2>تجارب الطلاب</h2><p class="lead">كل تجربة كتبها طالب تدرب فعلاً، ونراجعها قبل النشر. ما ننشر اسم الكاتب.</p><div class="grid g2" id="rvList"><p class="hint">نجيب التجارب…</p></div><p style="margin-top:16px"><a class="btn s" href="#/review">شارك تجربتك</a></p></div></section>`;
-async function afterReviews() { const p = Object.values(await loadPub()).sort((a, b) => (b.at || 0) - (a.at || 0)); $('#rvList').innerHTML = p.length ? p.map(rvCard).join('') : `<div class="card empty" style="grid-column:1/-1"><div class="ic">⭐</div><h3>كن أول من يشارك تجربته</h3><p>إذا خلصت تدريبك، اكتب تجربتك وساعد زملاءك يختارون.</p></div>`; }
-
-/* sign up / in / reset */
-const notReady = `<div class="msg warn">التسجيل يفتح قريباً. تقدر تتصفّح الدليل والخطوات الحين.</div>`;
-R.signup = () => `<section class="sec"><div class="wrap" style="max-width:480px"><div class="card">
-  <h2>أنشئ حسابك مجاناً</h2><p class="lead">التسجيل مجاني. الاشتراك تختاره بعدين.</p>${ready ? '' : notReady}
-  <form id="fSignup" novalidate>
-    <label class="f"><span>اسمك</span><input class="in" name="name" required maxlength="40" autocomplete="name" value="${esc((store.get('study-user-v1', {}) || {}).name || '')}"></label>
-    <label class="f"><span>تخصصك</span><input class="in" name="major" required maxlength="60" placeholder="مثلاً: تقنية المعلومات"></label>
-    <label class="f"><span>الإيميل</span><input class="in ltr" name="email" type="email" required autocomplete="email"></label>
-    <label class="f"><span>كلمة المرور</span><input class="in ltr" name="pass" type="password" required minlength="8" autocomplete="new-password"><small class="hint">8 أحرف أو أكثر</small></label>
-    <label class="row" style="margin-bottom:12px;font-size:14px"><input type="checkbox" name="ok" required> <span>أوافق على <a href="#/terms" target="_blank">الشروط</a> و<a href="#/privacy" target="_blank">سياسة الخصوصية</a></span></label>
-    <div id="err" aria-live="polite"></div>
-    <button class="btn p" style="width:100%"${ready ? '' : ' disabled'}>أنشئ حسابي</button>
-  </form><p class="hint" style="margin-top:12px">عندك حساب؟ <a href="#/login">سجّل دخولك</a></p></div></div></section>`;
-R.login = () => `<section class="sec"><div class="wrap" style="max-width:480px"><div class="card">
-  <h2>تسجيل الدخول</h2>${ready ? '' : notReady}
-  <form id="fLogin" novalidate>
-    <label class="f"><span>الإيميل</span><input class="in ltr" name="email" type="email" required autocomplete="email"></label>
-    <label class="f"><span>كلمة المرور</span><input class="in ltr" name="pass" type="password" required autocomplete="current-password"></label>
-    <div id="err" aria-live="polite"></div>
-    <button class="btn p" style="width:100%"${ready ? '' : ' disabled'}>دخول</button>
-  </form><p class="hint" style="margin-top:12px"><a href="#/reset">نسيت كلمة المرور؟</a> · ما عندك حساب؟ <a href="#/signup">سجّل مجاناً</a></p></div></div></section>`;
-R.reset = () => `<section class="sec"><div class="wrap" style="max-width:480px"><div class="card">
-  <h2>استرجاع كلمة المرور</h2><p class="lead">نرسل لك رابط تغيير كلمة المرور على إيميلك.</p>
-  <form id="fReset" novalidate><label class="f"><span>الإيميل</span><input class="in ltr" name="email" type="email" required autocomplete="email"></label><div id="err" aria-live="polite"></div><button class="btn p" style="width:100%"${ready ? '' : ' disabled'}>أرسل الرابط</button></form>
-  <p class="hint" style="margin-top:12px"><a href="#/login">رجوع لتسجيل الدخول</a></p></div></div></section>`;
-const err = (t, k) => { const e = $('#err'); if (e) e.innerHTML = t ? `<div class="msg ${k || 'bad'}">${esc(t)}</div>` : ''; };
-const busy = (f, on) => { const b = $('button:not([type="button"])', f); if (b) b.disabled = on; };
-
-/* the student's pages */
-R.me = async () => {
-  const tr = Object.entries(U.track), soon = tr.filter(([, t]) => t.fu && t.fu < Date.now() + 3 * DAY && !['accepted', 'declined'].includes(t.st)).sort((a, b) => a[1].fu - b[1].fu);
-  const cnt = k => tr.filter(([, t]) => t.st === k).length;
-  return shell('#/me', `<h2>أهلاً ${esc((U.profile.name || '').split(' ')[0])} 👋</h2><p class="lead">هذي خطواتك في التدريب التعاوني.</p>
-  <div class="card subbox${active() ? ' on' : ''}" style="margin-bottom:14px"><div><b>${active() ? 'اشتراكك فعّال' : 'ما عندك اشتراك فعّال'}</b><p class="hint">${active() ? `ينتهي ${fmtD(U.sub.until)} · باقي ${Math.ceil((U.sub.until - Date.now()) / DAY)} يوم` : 'فعّل اشتراكك عشان تشوف طريقة التقديم لكل جهة وتستخدم الإيميل الجاهز.'}</p></div>${active() ? '' : '<a class="btn p" href="#/sub">فعّل اشتراكك</a>'}</div>
-  <div class="grid k" style="margin-bottom:14px">${[['كل الطلبات', tr.length], ['قدّمت', cnt('sent') + cnt('follow')], ['مقابلات', cnt('interview')], ['قبول', cnt('accepted')]].map(([t, n]) => `<div class="card kpi"><b>${n}</b><span>${t}</span></div>`).join('')}</div>
-  <div class="card"><h3 style="font-size:17px;margin-bottom:8px">متابعات قريبة</h3>${soon.length ? soon.map(([id, t]) => { const o = ORGS.find(x => x.id === id) || { name: id }; return `<div class="contact"><span><b>${esc(o.name)}</b><br><small class="hint">${t.fu < Date.now() ? 'موعد المتابعة فات' : 'تابع ' + fmtD(t.fu)}</small></span><a class="btn sm s" href="#/track">افتح</a></div>`; }).join('') : `<p class="hint">ما عندك متابعة خلال الأيام الجاية. ${tr.length ? '' : '<a href="#/dir">ابدأ بإضافة جهات من الدليل</a>.'}</p>`}</div>`);
+async function openOrg(id) {
+  const o = ORGS.find(x => x.id === id); if (!o) return;
+  openId = id;
+  const x = o.xp, yrs = x && x.years && x.years.length ? (x.years.length > 1 ? `${x.years[0]}–${x.years[x.years.length - 1]}` : String(x.years[0])) : '';
+  const draw = (pub) => {
+    const quotes = [...((x && x.pos) || []), ...pub.map(r => r.text)];
+    const chans = active() ? o.apply.map(a => a.t === 'mail' ? `<span class="chipmail"><code>${esc(a.v)}</code><button type="button" data-copy="${esc(a.v)}">نسخ</button></span>` : a.t === 'tel' ? `<span class="chipmail">☎ <code>${esc(a.v)}</code></span>` : '').join('') : '';
+    return head(esc(o.name), `<span class="pill">${esc(o.sector)}</span>${o.city ? `<span class="pill">${esc(o.city)}</span>` : ''}${yrs ? `<span class="pill en">${yrs}</span>` : ''}`, avatar(o))
+      + `<div class="bd">
+        ${o.note ? `<p class="note">${esc(o.note)}</p>` : ''}
+        ${active() ? `<div><h4><i>➜</i>طريقة التقديم</h4>${chans ? `<div class="row">${chans}</div>` : ''}${via(o)}</div>` : via(o)}
+        ${quotes.length ? `<div><h4><i>★</i>تقييم الطلاب</h4><div class="quotes">${quotes.map((p, i) => `<p class="qt" style="animation-delay:${i * 70}ms">${esc(p)}</p>`).join('')}</div></div>` : o.love ? `<p class="lockline">★ عليها ${o.loveN} ${o.loveN > 2 ? 'تقييمات' : 'تقييم'} من الطلاب، تنفتح مع الاشتراك</p>` : ''}
+        ${x && x.depts && x.depts.length ? `<div><h4><i>✦</i>أقسام تدرّبوا فيها</h4><div class="tagz">${x.depts.slice(0, 8).map(d => `<span class="pill s">${esc(d)}</span>`).join('')}</div></div>` : ''}
+        ${x && x.how && x.how.length ? `<div><h4><i>➜</i>كيف قدّموا</h4><div class="tagz">${x.how.map(h => `<span class="pill">${esc(h)}</span>`).join('')}</div></div>` : ''}
+        ${actions(o, true)}
+        ${active() && ST.status[o.id] === '3' ? `<form class="rvform" id="fReview" data-org="${o.id}"><b>تدربت هنا؟ شارك تجربتك</b><label class="fld">تجربتك (كيف قدّمت، وش سويت، نصيحتك)<textarea name="text" minlength="40" maxlength="1200" required></textarea></label><div class="fgrid"><label class="fld">القسم<input name="dept" maxlength="60"></label><label class="fld">التقييم<select name="rate"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label></div><div class="err"></div><button class="btn pri">أرسل للمراجعة</button><p class="hint">نراجعها قبل النشر، وما ننشر اسمك. لا تكتب أسماء أشخاص.</p></form>` : ''}
+      </div>`;
+  };
+  sheet(draw([]), '', sc(o.sector));
+  const pub = Object.values(await loadPub()).filter(r => r.org === id);
+  if (pub.length && openId === id) { $('#sheet2').innerHTML = draw(pub); paintLogos($('#sheet2')); }
+}
+const notReady = `<p class="msgbox info">التسجيل يفتح قريباً. تقدر تتصفّح الدليل والخطوات الحين.</p>`;
+function openAuth(mode, why) {
+  const sign = mode !== 'login';
+  sheet(head(sign ? 'أنشئ حسابك مجاناً' : 'تسجيل الدخول', why ? `<span class="hint">${esc(why)}</span>` : '')
+    + `<div class="bd auth"><div class="tabs" role="tablist"><button type="button" class="tab${sign ? ' on' : ''}" data-auth="signup">حساب جديد</button><button type="button" class="tab${sign ? '' : ' on'}" data-auth="login">عندي حساب</button></div>
+    ${READY ? '' : notReady}
+    ${sign ? `<ul class="why"><li>خطواتك وقائمتك تنحفظ في حسابك، على أي جهاز</li><li>التسجيل مجاني، والاشتراك تختاره بعدين</li></ul>` : ''}
+    <form id="${sign ? 'fSignup' : 'fLogin'}" novalidate>
+      ${sign ? `<label class="fld">اسمك<input name="name" required maxlength="40" autocomplete="name" value="${esc(ST.form.name || '')}"></label><label class="fld">تخصصك<input name="major" maxlength="60" value="${esc(ST.form.major || '')}" placeholder="مثال: تقنية المعلومات"></label>` : ''}
+      <label class="fld">الإيميل<input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+      <label class="fld">كلمة المرور<input name="pass" type="password" required minlength="8" autocomplete="${sign ? 'new-password' : 'current-password'}" dir="ltr"></label>
+      ${sign ? `<label class="row hint"><input type="checkbox" name="ok"> أوافق على <button type="button" class="linkb" data-legal="terms">الشروط</button> و<button type="button" class="linkb" data-legal="privacy">الخصوصية</button></label>` : ''}
+      <div class="err" aria-live="polite"></div>
+      <button class="btn pri"${READY ? '' : ' disabled'}>${sign ? 'أنشئ حسابي' : 'دخول'}</button>
+      ${sign ? '' : `<button type="button" class="linkb hint" data-reset>نسيت كلمة المرور؟</button>`}
+    </form></div>`, 'auth');
+}
+function openAccount() {
+  const p = U.profile;
+  sheet(head(esc(p.name || ST.form.name || 'حسابي'), `<span class="pill en">${esc(S.email)}</span>${active() ? `<span class="pill s">مشترك حتى ${fmtD(U.sub.until)}</span>` : '<span class="pill">بدون اشتراك</span>'}`, `<span class="av" aria-hidden="true">${esc((p.name || S.email).charAt(0))}</span>`)
+    + `<div class="bd auth"><form id="fProfile"><div class="fgrid"><label class="fld">اسمك<input name="name" required maxlength="40" value="${esc(p.name || ST.form.name || '')}"></label><label class="fld">تخصصك<input name="major" maxlength="60" value="${esc(p.major || ST.form.major || '')}"></label></div><div class="err"></div><button class="btn pri">احفظ</button></form>
+    <div class="row">${active() ? '' : '<button type="button" class="btn sm pri" data-go="plans">فعّل اشتراكك</button>'}<button type="button" class="btn sm" data-reset>غيّر كلمة المرور</button><button type="button" class="btn sm" data-contact>تواصل معنا</button><button type="button" class="btn sm" data-out>تسجيل الخروج</button></div></div>`, 'auth');
+}
+function openContact() {
+  sheet(head('تواصل معنا', '<span class="hint">اقتراح، مشكلة، معلومة غلط عن جهة، أو طلب حذف حسابك.</span>')
+    + `<div class="bd auth">${S ? `<form id="fMsg"><label class="fld">الموضوع<select name="kind"><option>استفسار</option><option>مشكلة تقنية</option><option>معلومة غلط عن جهة</option><option>الاشتراك والدفع</option><option>طلب حذف الحساب</option></select></label><label class="fld">رسالتك<textarea name="text" required minlength="10" maxlength="1500"></textarea></label><div class="err"></div><button class="btn pri">أرسل</button><p class="hint">نرد عليك على ${esc(S.email)}.</p></form>`
+      : `<p>سجّل دخولك عشان ترسل رسالة ونرد عليك، أو تواصل معنا في <a href="${CFG.telegram}" target="_blank" rel="noopener">قروب التيليجرام</a>.</p><button type="button" class="btn pri" data-auth="login">تسجيل الدخول</button>`}</div>`, 'auth');
+}
+const LEGAL = {
+  terms: ['الشروط والأحكام', [['عن المنصة', 'زبدة للتدريب التعاوني منصة مستقلة وغير رسمية تساعد الطلاب في البحث عن جهات التدريب التعاوني والاستعداد للتقديم ومتابعته. ما تتبع أي جامعة أو جهة تدريب ولا تمثلها.'], ['حدود الخدمة', 'ما نضمن القبول أو المقابلة في أي جهة. معلومات الجهات من مصادر عامة ومن الطلاب ونحدّثها باستمرار، لكن تأكد دائماً من القناة الرسمية للجهة.'], ['حسابك', 'أنت مسؤول عن سرية كلمة مرورك. الحساب شخصي، وكود التفعيل لصاحبه ويُستخدم مرة وحدة.'], ['الاستخدام المقبول', 'ممنوع نسخ الدليل أو إعادة نشره أو بيعه، وممنوع إرسال رسائل مزعجة للجهات. نقدر نوقف أي حساب يخالف هذي الشروط.']]],
+  privacy: ['سياسة الخصوصية', [['وش نجمع', 'اسمك وإيميلك وتخصصك، وخطواتك وقائمتك اللي تحفظها. ما نطلب كلمة مرور الجامعة أبداً، وما نخزن بيانات بطاقات.'], ['من يشوفها', 'بياناتك ما يشوفها غيرك، إلا إدارة المنصة عند الحاجة لخدمتك. التجارب المنشورة تظهر بدون اسمك.'], ['الحذف', 'تقدر تطلب حذف حسابك وبياناتك في أي وقت من «تواصل معنا»، ونحذفها خلال 30 يوم.']]],
+  refund: ['الاشتراك والاسترداد', [['المدة', `الاشتراك ${CFG.days} يوم من يوم تفعيل الكود، بدون تجديد تلقائي.`], ['الاسترداد', 'إذا واجهتك مشكلة تقنية تمنعك من استخدام المزايا المدفوعة وما قدرنا نحلها، تقدر تطلب الاسترداد خلال 7 أيام من الدفع. والكود اللي ما انستخدم يُسترد كاملاً خلال 7 أيام.'], ['المجموعات', 'كل طالب في المجموعة يدفع حصته ويوصله كوده. إذا ما اكتملت المجموعة، يتحوّل اشتراك من دفع إلى فردي بدفع الفرق أو يسترد المبلغ.'], ['ما يشمله', 'عدم القبول في جهة، أو تأخر رد الجهات، أو تغيّر طريقة التقديم عندها، ما يعتبر مشكلة تقنية.']]]
 };
-let TF = '';
-R.track = () => {
-  if (!active() && !Object.keys(U.track).length) return shell('#/track', `<h2>طلباتي</h2><p class="lead">تابع كل جهة قدّمت لها لين توصلك النتيجة.</p>${lockCard('متابعة الطلبات')}`);
-  const all = Object.entries(U.track).sort((a, b) => (b[1].at || 0) - (a[1].at || 0)), list = all.filter(([, t]) => !TF || t.st === TF);
-  return shell('#/track', `<h2>طلباتي</h2><p class="lead">غيّر حالة كل جهة، وحدد موعد المتابعة عشان ما تفوتك.</p>
-  <div class="pipe" role="group" aria-label="فلترة بالحالة"><button class="chip" data-tf="" aria-pressed="${!TF}">الكل · ${all.length}</button>${ST.map(([k, t]) => `<button class="chip" data-tf="${k}" aria-pressed="${TF === k}">${t} · ${all.filter(([, x]) => x.st === k).length}</button>`).join('')}</div>
-  ${list.length ? `<div class="grid">${list.map(([id, t]) => { const o = ORGS.find(x => x.id === id) || { name: id, sector: '' }; return `<div class="card trk" data-tid="${id}"><div><b>${esc(o.name)}</b><div class="meta">${esc(o.sector)}${t.at ? ' · آخر تحديث ' + fmtD(t.at) : ''}${t.fu ? ' · المتابعة ' + fmtD(t.fu) : ''}</div>${t.note ? `<p style="margin-top:6px;font-size:14.5px">${esc(t.note)}</p>` : ''}
-    <div class="acts"><button class="btn sm s" data-open="${id}">طريقة التقديم</button><button class="btn sm s" data-edit="${id}">ملاحظة وموعد</button>${t.fu ? `<button class="btn sm s" data-ics="${id}">أضف للتقويم</button>` : ''}<button class="btn sm g" data-del="${id}">حذف</button></div></div>
-    <label class="sr" for="st-${id}">الحالة</label><select class="in" id="st-${id}" data-st="${id}">${ST.map(([k, n]) => `<option value="${k}"${t.st === k ? ' selected' : ''}>${n}</option>`).join('')}</select></div>`; }).join('')}</div>`
-    : `<div class="card empty"><div class="ic">📋</div><h3>${TF ? 'ما فيه جهات بهذي الحالة' : 'ما أضفت جهات للحين'}</h3><p>افتح الدليل واضغط «أضفها لطلباتي» على الجهات اللي تبيها.</p><a class="btn p" href="#/dir" style="margin-top:12px">افتح الدليل</a></div>`}`);
-};
-function editTrack(id) {
-  const o = ORGS.find(x => x.id === id), t = U.track[id] || {};
-  const d = t.fu ? new Date(t.fu).toISOString().slice(0, 10) : '';
-  $('#dlgBody').innerHTML = `<button class="iconbtn x" data-close aria-label="إغلاق">✕</button><h3 id="dlgT">${esc(o ? o.name : '')}</h3>
-  <form id="fTrack" data-id="${id}"><label class="f"><span>موعد المتابعة</span><input class="in" type="date" name="fu" value="${d}"></label>
-  <label class="f"><span>ملاحظات (من كلمته، وش قالوا…)</span><textarea class="in" name="note" maxlength="500">${esc(t.note || '')}</textarea></label>
-  <button class="btn p">احفظ</button></form>`;
-  if (!$('#dlg').open) $('#dlg').showModal();
+const openLegal = k => { const [t, L] = LEGAL[k]; sheet(head(t, '<span class="hint">آخر تحديث: ديسمبر 2026</span>') + `<div class="bd legal">${L.map(([h, p]) => `<div><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>`); };
+$('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg' || e.target.closest('[data-close]')) closeSheet(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSheet();
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.org.has')) { e.preventDefault(); openOrg(e.target.dataset.id); }
+  if (e.key === 'Tab' && $('#dlg').classList.contains('on')) { const f = $$('#sheet2 button, #sheet2 a, #sheet2 select, #sheet2 input, #sheet2 textarea'); if (!f.length) return; if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } }
+});
+
+/* ---------- 5. subscription ---------- */
+function plans() {
+  $('#plansLead').textContent = active() ? `اشتراكك فعّال لين ${fmtD(U.sub.until)}.` : `التسجيل مجاني. الاشتراك ترم واحد (${CFG.days} يوم) يفتح طريقة التقديم لكل جهة، والإيميل الجاهز لأي جهة، والإرسال الجماعي، وتجارب الطلاب. تدفع مرة وحدة وبدون تجديد تلقائي.`;
+  if (active()) {
+    const left = Math.ceil((U.sub.until - Date.now()) / DAY);
+    $('#planBox').innerHTML = `<div class="card subon"><span class="big">${left}</span><div><b>يوم باقي على اشتراكك</b><p class="hint">ينتهي ${fmtD(U.sub.until)}. عندك كود ثاني؟ يضيف أيامه على اشتراكك.</p></div><form id="fCode" class="row code" style="margin-inline-start:auto"><input class="btn" name="code" maxlength="20" placeholder="XXXX-XXXX-XXXX" aria-label="كود التفعيل" autocomplete="off"><button class="btn sm pri">فعّل</button><div class="err" style="flex-basis:100%"></div></form></div>`;
+    return;
+  }
+  const P = CFG.plans;
+  $('#planBox').innerHTML = `<div class="plans">${P.map(p => `<div class="card plan${p.best ? ' best' : ''}">${p.best ? '<span class="tagb">أفضل سعر</span>' : ''}<h3>${p.name}</h3><p class="hint">${p.sub}</p><div class="pr">${p.price} <small>ر.س لكل طالب</small></div><p class="hint">${p.n > 1 ? `${p.n} طلاب · الإجمالي ${p.price * p.n} ر.س · توفّر ${P[0].price - p.price} ر.س` : 'طالب واحد · دفعة وحدة'}</p><ul><li>طريقة التقديم لكل جهة</li><li>الإيميل الجاهز والإرسال الجماعي</li><li>تجارب الطلاب كاملة</li></ul><button type="button" class="btn ${p.best ? 'pri' : ''}" data-plan="${p.id}">${p.n > 1 ? 'اطلب لمجموعتك' : 'اطلب اشتراكك'}</button></div>`).join('')}</div>
+  <div class="subcard">
+    <div class="card"><h3 style="font-size:17px;margin-bottom:4px">عندك كود تفعيل؟</h3><p class="hint" style="margin-bottom:10px">اكتبه هنا ويتفعّل اشتراكك على طول. كل كود يُستخدم مرة وحدة.</p><form id="fCode" class="code" style="display:grid;gap:10px"><input class="btn" name="code" maxlength="20" placeholder="XXXX-XXXX-XXXX" aria-label="كود التفعيل" autocomplete="off"><div class="err"></div><button class="btn pri">فعّل اشتراكي</button></form></div>
+    <div class="card" id="orderCard"><h3 style="font-size:17px;margin-bottom:4px">كيف أشترك؟</h3><ol class="steps" style="margin-top:8px"><li><span class="n">1</span>اختر الباقة واطلبها من هنا.</li><li><span class="n">2</span>نرسل لك طريقة الدفع على إيميلك.</li><li><span class="n">3</span>بعد الدفع يوصلك كود لكل طالب، وتكتبه في المربع.</li></ol>${U.lastOrder ? `<p class="msgbox info">وصلنا طلبك، بنتواصل معك على إيميلك.</p>` : ''}</div>
+  </div>`;
 }
-function ics(id) {
-  const o = ORGS.find(x => x.id === id), t = U.track[id]; if (!t || !t.fu) return;
-  const d = new Date(t.fu), ds = d.toISOString().slice(0, 10).replace(/-/g, '');
-  const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//zobdah//coop//AR', 'BEGIN:VEVENT', 'UID:' + id + '-' + ds + '@zobdah', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART;VALUE=DATE:' + ds, 'SUMMARY:متابعة طلب التدريب: ' + (o ? o.name : ''), 'DESCRIPTION:' + (t.note || '').replace(/\n/g, '\\n'), 'BEGIN:VALARM', 'TRIGGER:-PT9H', 'ACTION:DISPLAY', 'DESCRIPTION:متابعة طلب التدريب', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); a.download = 'متابعة.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+function openOrder(pid) {
+  if (!S) return openAuth('signup', 'سجّل حسابك أول، وبعدها اطلب اشتراكك');
+  const p = CFG.plans.find(x => x.id === pid) || CFG.plans[0];
+  sheet(head(`طلب ${p.name}`, `<span class="pill s">${p.n} × ${p.price} ر.س = ${p.n * p.price} ر.س</span>`)
+    + `<div class="bd auth"><form id="fOrder" data-plan="${p.id}">${p.n > 1 ? `<label class="fld">إيميلات أصحابك (${p.n - 1})<textarea name="members" dir="ltr" maxlength="600" placeholder="friend@example.com" required></textarea></label><p class="hint">كل واحد يوصله كود خاص فيه، ويفعّله من حسابه.</p>` : ''}<label class="fld">ملاحظة (اختياري)<input name="note" maxlength="200"></label><div class="err"></div><button class="btn pri">أرسل الطلب</button><p class="hint">نرسل طريقة الدفع على ${esc(S.email)}. الأسعار شاملة الضريبة.</p></form></div>`, 'auth');
 }
 
-/* e-mail */
-let M = { lang: 'ar', to: [] };
-const TERMS = { sum: ['الفصل الصيفي', 'the summer term'], t1: ['الفصل الدراسي الأول', 'the first semester'], t2: ['الفصل الدراسي الثاني', 'the second semester'] };
-R.mail = (qs) => {
-  if (!active()) return shell('#/mail', `<h2>إيميل التقديم</h2><p class="lead">إيميل احترافي بياناتك فيه، وترسله لجهة أو لعدة جهات مرة وحدة.</p>${lockCard('إيميل التقديم')}`);
-  const pre = qs.get('to'); if (pre && !M.to.includes(pre)) M.to = [pre];
-  const p = U.profile, mine = Object.keys(U.track).filter(id => (ORGS.find(o => o.id === id) || {}).mail);
-  return shell('#/mail', `<h2>إيميل التقديم</h2><p class="lead">عبّ بياناتك مرة وحدة، واختر الجهات. لو اخترت أكثر من جهة، الإيميل ينرسل لها كلها كنسخ مخفية (BCC)، فما تشوف كل جهة الثانية.</p>
-  <div class="grid g2"><div class="card"><form id="fMail">
-    <label class="f"><span>اسمك</span><input class="in" name="name" value="${esc(p.name || '')}" maxlength="40"></label>
-    <div class="grid g2" style="gap:10px"><label class="f"><span>تخصصك (بالعربي)</span><input class="in" name="major" value="${esc(p.major || '')}" maxlength="60"></label><label class="f"><span>تخصصك (بالإنجليزي)</span><input class="in ltr" name="majorEn" value="${esc(p.majorEn || '')}" maxlength="60" placeholder="Information Technology"></label></div>
-    <div class="grid g2" style="gap:10px"><label class="f"><span>جامعتك</span><input class="in" name="uni" value="${esc(p.uni || '')}" maxlength="80"></label><label class="f"><span>جوالك</span><input class="in ltr" name="phone" value="${esc(p.phone || '')}" maxlength="20" inputmode="tel"></label></div>
-    <div class="grid g2" style="gap:10px"><label class="f"><span>الترم</span><select class="in" name="term">${Object.entries(TERMS).map(([k, v]) => `<option value="${k}"${p.term === k ? ' selected' : ''}>${v[0]}</option>`).join('')}</select></label><label class="f"><span>أنت</span><select class="in" name="g"><option value="m"${p.g !== 'f' ? ' selected' : ''}>طالب</option><option value="f"${p.g === 'f' ? ' selected' : ''}>طالبة</option></select></label></div>
-    <label class="f"><span>مهاراتك أو المجال اللي تبيه (اختياري)</span><input class="in" name="skills" value="${esc(p.skills || '')}" maxlength="120" placeholder="مثلاً: الشبكات، تطوير الويب"></label>
-    <label class="f"><span>الجهات (من طلباتي اللي تقدّم بالإيميل)</span><select class="in" name="to" multiple size="${Math.min(6, Math.max(3, mine.length))}">${mine.map(id => `<option value="${id}"${M.to.includes(id) ? ' selected' : ''}>${esc(ORGS.find(o => o.id === id).name)}</option>`).join('')}</select><small class="hint">${mine.length ? 'اضغط Ctrl (أو اضغط مطولاً في الجوال) لاختيار أكثر من جهة.' : 'أضف جهات من الدليل لطلباتي، وتطلع هنا.'}</small></label>
-  </form></div>
-  <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="seg" role="group" aria-label="لغة الإيميل"><button data-ml="ar" aria-pressed="${M.lang === 'ar'}">عربي</button><button data-ml="en" aria-pressed="${M.lang === 'en'}">English</button></div><span class="hint" id="mto"></span></div>
-    <p class="hint">الموضوع</p><div class="mailout${M.lang === 'en' ? ' en' : ''}" id="msubj" style="margin-bottom:10px"></div><p class="hint">النص</p><div class="mailout${M.lang === 'en' ? ' en' : ''}" id="mbody"></div>
-    <div class="row" style="margin-top:12px"><button class="btn p" id="msend" type="button">افتح في بريدك</button><button class="btn s" id="mcopy" type="button">نسخ النص</button></div>
-    <p class="hint" style="margin-top:8px">لا تنسى ترفق سيرتك الذاتية وخطاب التدريب من جامعتك قبل الإرسال.</p></div></div>`);
-};
-function mailVals() { const f = $('#fMail'); if (!f) return null; const v = Object.fromEntries(new FormData(f)); v.to = $$('select[name="to"] option:checked', f).map(o => o.value); return v; }
-function mailText(v) {
-  const many = v.to.length !== 1, one = !many && ORGS.find(o => o.id === v.to[0]);
-  const name = v.name || (M.lang === 'en' ? '[Your name]' : '[اسمك]'), term = TERMS[v.term] || TERMS.sum, f = v.g === 'f';
-  if (M.lang === 'ar') return { s: `طلب تدريب تعاوني · ${v.major || 'تخصصي'} · ${name}`, b: `السلام عليكم ورحمة الله وبركاته،\n\nأنا ${name}، ${f ? 'طالبة' : 'طالب'} في تخصص ${v.major || '[تخصصك]'}${v.uni ? ' في ' + v.uni : ''}، ويسعدني أن أتقدم بطلب التدريب التعاوني لدى ${one ? one.name : 'جهتكم الموقرة'} خلال ${term[0]}.\n\n${v.skills ? `أتطلع إلى التدريب في مجالات ${v.skills}، والمساهمة في أعمال الفريق واكتساب خبرة عملية.\n\n` : ''}أرفقت لكم سيرتي الذاتية وخطاب التدريب من الجامعة، ويسعدني تزويدكم بأي معلومات إضافية.\n\n${f ? 'شاكرة' : 'شاكر'} لكم وقتكم واهتمامكم،\n${name}${v.phone ? '\nجوال: ' + v.phone : ''}` };
-  const mj = v.majorEn || 'Information Technology';
-  return { s: `Cooperative Training Request · ${mj} · ${name}`, b: `Dear Hiring Team,\n\nMy name is ${name}, ${/^[AEIOU]/i.test(mj) ? 'an' : 'a'} ${mj} student${v.uni ? ' at ' + v.uni : ''}. I would like to apply for a cooperative training position at ${one ? 'your organization' : 'your organization'} during ${term[1]}.\n\n${v.skills ? `I am keen to contribute in areas such as ${v.skills}, and to gain hands-on experience with your team.\n\n` : ''}Please find attached my CV and the university training letter. I would be glad to provide any further information.\n\nThank you for your time and consideration.\n\nBest regards,\n${name}${v.phone ? '\nMobile: ' + v.phone : ''}` };
-}
-async function paintMail() {
-  const v = mailVals(); if (!v) return; M.to = v.to;
-  const t = mailText(v); $('#msubj').textContent = t.s; $('#mbody').textContent = t.b;
-  $('#mto').textContent = v.to.length ? `${v.to.length} جهة` : 'ما اخترت جهة';
-}
-async function sendMail() {
-  const v = mailVals(); if (!v.to.length) return toast('اختر جهة وحدة على الأقل');
-  const d = await loadDir() || {}, addr = [...new Set(v.to.map(id => ((d[id] || {}).apply || []).find(a => a.t === 'mail')).filter(Boolean).map(a => a.v))];
-  if (!addr.length) return toast('ما لقينا إيميل للجهات المختارة');
-  const t = mailText(v), q = s => encodeURIComponent(s);
-  const href = addr.length === 1 ? `mailto:${addr[0]}?subject=${q(t.s)}&body=${q(t.b)}` : `mailto:?bcc=${addr.slice(0, 40).join(',')}&subject=${q(t.s)}&body=${q(t.b)}`;
-  location.href = href;
-  v.to.forEach(id => { const tr = U.track[id]; if (tr && ['saved', 'prep'].includes(tr.st)) saveTrack(id, Object.assign({}, tr, { st: 'sent', at: Date.now(), fu: tr.fu || Date.now() + 5 * DAY })); });
-  if (addr.length > 40) toast('فتحنا أول 40 جهة. أرسلها وارجع للباقي.');
-  const p = Object.assign({}, U.profile, { name: v.name, major: v.major, majorEn: v.majorEn, uni: v.uni, phone: v.phone, term: v.term, g: v.g, skills: v.skills });
-  U.profile = p; db(`coop/users/${S.uid}/profile`, 'PUT', p).catch(() => {});
-}
-
-/* steps & forms */
+/* ---------- 6. forms, 7. questions ---------- */
 const FORMS = [
   ['قبل التدريب', [['guide.pdf', 'دليل التدريب العملي'], ['conditions.pdf', 'الشروط والخطوات'], ['entity-form.pdf', 'استمارة بيانات جهة التدريب'], ['timeline.pdf', 'الخطة الزمنية لالتزامات المتدرب']]],
-  ['البداية', [['start-form.pdf', 'نموذج مباشرة التدريب'], ['../CV_Template.docx', 'قالب السيرة الذاتية', 'doc']]],
+  ['البداية', [['start-form.pdf', 'نموذج مباشرة التدريب'], ['../CV_Template.docx', 'قالب السيرة الذاتية', 'w']]],
   ['أثناء التدريب', [['attendance.pdf', 'كشف حضور المتدرب'], ['weekly-report.pdf', 'تقرير المتابعة الأسبوعي']]],
-  ['الختام', [['final-report.pdf', 'نموذج التقرير النهائي'], ['final-evaluation.pdf', 'التقييم النهائي من جهة التدريب'], ['change-entity.pdf', 'طلب تغيير جهة التدريب'], ['withdrawal.pdf', 'طلب الانسحاب'], ['faq.pdf', 'الأسئلة المتكررة']]]];
-const ROAD = [
-  ['قبل التقديم', ['تأكد إن التدريب للترم الجاي فتح من موقع التدريب في جامعتك.', 'جهّز سيرتك الذاتية (فيه قالب جاهز تحت) وصدّرها PDF باسمك.', 'اختر جهات تناسب تخصصك من الدليل، وأضفها لطلباتي.', 'طلّع خطاب التدريب للجهات اللي تطلبه.']],
-  ['التقديم', ['أرسل إيميل التقديم مع السيرة والخطاب، لجهة أو لعدة جهات.', 'سجّل في «طلباتي» إنك قدّمت، وحدد موعد متابعة بعد 5 أيام تقريباً.', 'لو ما ردّوا، تابع بإيميل قصير أو اتصال.', 'جهّز نفسك للمقابلة: عرّف بنفسك، ومشاريعك، ولماذا هذي الجهة.']],
-  ['بعد القبول', ['عبّ نموذج المباشرة مع الجهة واطلب ختمه.', 'أرسله لوحدة التدريب في جامعتك قبل آخر موعد للمباشرة.', 'تابع إيميلك الجامعي لين يوصلك تأكيد القبول.']],
-  ['أثناء التدريب وبعده', ['أرسل التقرير الأسبوعي لمشرفك في الجامعة.', 'خلّ الجهة توقّع كشف الحضور وتختمه.', 'اكتب مهامك كل يوم بسطرين، تسهّل عليك التقرير النهائي.', 'بعد ما تخلص: التقرير النهائي، وتقييم الجهة، وشارك تجربتك هنا.']]];
-R.steps = () => (S ? shell : (a, h) => `<section class="sec"><div class="wrap">${h}</div></section>`)('#/steps', `<h2>الخطوات والنماذج</h2><p class="lead">رحلة التدريب من أول خطوة لآخر تقرير، وكل النماذج اللي تحتاجها.</p>
-  <div class="grid g2 steps" style="margin-bottom:18px">${ROAD.map(([h, l], i) => `<div class="card"><div class="n">${i + 1}</div><h3>${h}</h3><ul style="margin:6px 0 0;padding-inline-start:18px;color:var(--muted)">${l.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
-  <h3 style="margin:8px 0 10px">النماذج</h3><p class="hint" style="margin-bottom:10px">نماذج عامة للتدريب التعاوني. لو جامعتك عندها نماذج خاصة، استخدم نماذجها.</p>
-  <div class="grid g2">${FORMS.map(([h, fs]) => `<div class="card"><h3 style="font-size:16px;margin-bottom:8px">${h}</h3><div class="grid" style="gap:8px">${fs.map(([f, t, k]) => `<a class="file" href="../coop/${f.startsWith('../') ? f.slice(3) : 'forms/' + f}" ${k ? 'download' : 'target="_blank" rel="noopener"'}><span class="ic${k ? ' doc' : ''}">${k ? 'DOCX' : 'PDF'}</span><span><b>${t}</b><small>${k ? 'Word' : 'PDF'}</small></span></a>`).join('')}</div></div>`).join('')}</div>`);
+  ['الختام', [['final-report.pdf', 'نموذج التقرير النهائي'], ['final-evaluation.pdf', 'التقييم النهائي من جهة التدريب'], ['change-entity.pdf', 'طلب تغيير جهة التدريب'], ['faq.pdf', 'الأسئلة المتكررة']]]];
+$('#formsgrid').innerHTML = FORMS.map(([h, fs], i) => `<div class="card fcol" data-n="${i + 1}"><h3><i></i>${h}</h3>${fs.map(([f, t, k]) => `<a class="file" href="../coop/${f.startsWith('../') ? f.slice(3) : 'forms/' + f}" ${k ? 'download' : 'target="_blank" rel="noopener"'}><span class="ic${k ? ' w' : ''}">${k ? 'DOCX' : 'PDF'}</span><span>${t}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></a>`).join('')}</div>`).join('');
+const FAQ = [
+  ['هل المنصة تابعة لجامعة؟', 'لا. منصة مستقلة وغير رسمية، ما تتبع أي جامعة ولا تمثلها. نساعدك في البحث والتنظيم والاستعداد، والقرار في قبولك أو تسجيل المقرر للجهة وللجامعة.'],
+  ['هل تضمنون لي تدريب؟', 'لا نضمن القبول في أي جهة. نوفر لك دليل منظم، وأدوات لتجهيز طلباتك ومتابعتها، وتجارب طلاب سبقوك، عشان ترفع فرصك وتوفر وقتك.'],
+  ['وش المجاني ووش اللي بالاشتراك؟', 'مجاناً: الدليل بأسماء الجهات ومجالاتها، جاهزيتك وخطواتك، قائمتك وحالة طلباتك، قالب السيرة، الإيميل، والنماذج. بالاشتراك: طريقة التقديم لكل جهة (الإيميل والصفحة والهاتف)، الإيميل الجاهز لأي جهة، الإرسال الجماعي، وتجارب الطلاب كاملة.'],
+  ['كيف أفعّل اشتراكي؟', 'من قسم الاشتراك اطلب الباقة. نرسل لك طريقة الدفع على إيميلك، وبعد الدفع يوصلك كود التفعيل، تكتبه في قسم الاشتراك ويتفعّل على طول.'],
+  ['كيف يشتغل اشتراك الأصدقاء والقروب؟', 'تكتب إيميلات أصحابك في الطلب. كل واحد يدفع حصته، ويوصله كود خاص فيه يفعّله من حسابه.'],
+  ['هل يتجدد الاشتراك تلقائياً؟', 'لا. ما نخصم أي مبلغ تلقائياً، وبعد انتهائه تبقى خطواتك وقائمتك كلها.'],
+  ['هل تطلبون كلمة مرور الجامعة؟', 'أبداً. ما نحتاج أي بيانات دخول لأنظمة الجامعة. احذر من أي أحد يطلبها منك.'],
+  ['من وين معلومات الجهات؟', 'من قوائم التدريب المتداولة بين الطلاب ومواقع الجهات الرسمية، ونحدّثها باستمرار. لو لقيت معلومة غلط، بلّغنا من «تواصل معنا».'],
+  ['وين ألقى النماذج الرسمية؟', 'في موقع التدريب في جامعتك. والنماذج هنا نسخ عامة تساعدك تعرف وش المطلوب في كل مرحلة.'],
+  ['التقرير النهائي فردي؟', 'نعم، كل متدرب يكتب تقريره بنفسه عن تجربته ومهامه حتى لو كنتوا في نفس الجهة.']];
+$('#faqs').innerHTML = FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
-/* write a review */
-R.review = () => {
-  if (!S) return R.login();
-  if (!active()) return shell('#/review', `<h2>شارك تجربتك</h2>${lockCard('كتابة التجارب')}`);
-  const mine = Object.keys(U.track);
-  return shell('#/review', `<h2>شارك تجربتك</h2><p class="lead">تجربتك تساعد زملاءك يختارون. نراجعها قبل النشر، وما ننشر اسمك. لا تكتب أسماء أشخاص أو معلومات سرية عن الجهة.</p>
-  <div class="card"><form id="fReview">
-    <label class="f"><span>الجهة</span><select class="in" name="org" required><option value="">اختر الجهة</option>${(mine.length ? mine.map(id => ORGS.find(o => o.id === id)).filter(Boolean) : ORGS).map(o => `<option value="${o.id}">${esc(o.name)}</option>`).join('')}</select></label>
-    <div class="grid g2" style="gap:10px"><label class="f"><span>القسم اللي تدربت فيه</span><input class="in" name="dept" maxlength="60"></label><label class="f"><span>التقييم</span><select class="in" name="rate">${[5, 4, 3, 2, 1].map(n => `<option value="${n}">${stars(n)}</option>`).join('')}</select></label></div>
-    <label class="f"><span>تجربتك (كيف قدّمت، وش سويت، نصيحتك)</span><textarea class="in" name="text" required minlength="40" maxlength="1200"></textarea></label>
-    <div id="err" aria-live="polite"></div><button class="btn p">أرسل للمراجعة</button></form></div>`);
-};
-
-/* subscription: request a plan, or type the activation code */
-R.sub = (qs) => {
-  if (!S) return R.signup();
-  const plan = CFG.plans.find(p => p.id === qs.get('plan')) || CFG.plans[0];
-  return shell('#/sub', `<h2>الاشتراك</h2><p class="lead">${active() ? `اشتراكك فعّال حتى ${fmtD(U.sub.until)}.` : 'خطوتين: اطلب اشتراكك، وبعد الدفع يوصلك كود التفعيل على إيميلك.'}</p>
-  <div class="grid g2">
-  <div class="card"><h3 style="font-size:17px;margin-bottom:8px">عندك كود تفعيل؟</h3>
-    <form id="fCode"><label class="f"><span>كود التفعيل</span><input class="in ltr" name="code" required maxlength="20" autocomplete="off" placeholder="XXXX-XXXX-XXXX" style="text-transform:uppercase;letter-spacing:2px"></label><div id="err" aria-live="polite"></div><button class="btn p">فعّل</button></form>
-    <p class="hint" style="margin-top:8px">كل كود يُستخدم مرة وحدة، ويفتح ${CFG.days} يوم من يوم التفعيل.</p></div>
-  <div class="card"><h3 style="font-size:17px;margin-bottom:8px">اطلب اشتراكك</h3>
-    ${U.lastOrder ? `<div class="msg info">وصلنا طلبك. بنتواصل معك على <b class="ltr">${esc(S.email)}</b> بطريقة الدفع.</div>` : ''}
-    <form id="fOrder"><label class="f"><span>الباقة</span><select class="in" name="plan">${CFG.plans.map(p => `<option value="${p.id}"${p.id === plan.id ? ' selected' : ''}>${p.name}: ${p.n} × ${money(p.price)} = ${money(p.n * p.price)}</option>`).join('')}</select></label>
-    <label class="f" id="memWrap"${plan.n > 1 ? '' : ' hidden'}><span>إيميلات أصحابك (كل إيميل في سطر)</span><textarea class="in ltr" name="members" maxlength="600" placeholder="friend@example.com"></textarea><small class="hint">كل واحد يوصله كود خاص فيه.</small></label>
-    <label class="f"><span>ملاحظة (اختياري)</span><input class="in" name="note" maxlength="200"></label>
-    <div id="err2" aria-live="polite"></div><button class="btn s">أرسل الطلب</button></form></div></div>`);
-};
-
-R.account = () => {
-  const p = U.profile;
-  return shell('#/account', `<h2>حسابي</h2>
-  <div class="card" style="margin-bottom:14px"><form id="fProfile">
-    <div class="grid g2" style="gap:10px"><label class="f"><span>اسمك</span><input class="in" name="name" value="${esc(p.name || '')}" maxlength="40" required></label><label class="f"><span>تخصصك</span><input class="in" name="major" value="${esc(p.major || '')}" maxlength="60"></label>
-    <label class="f"><span>جامعتك</span><input class="in" name="uni" value="${esc(p.uni || '')}" maxlength="80"></label><label class="f"><span>مدينتك</span><input class="in" name="city" value="${esc(p.city || '')}" maxlength="30"></label></div>
-    <button class="btn p">احفظ</button></form></div>
-  <div class="card"><div class="row"><button class="btn s" id="pwReset" type="button">غيّر كلمة المرور</button><button class="btn s" id="out" type="button">تسجيل الخروج</button><a class="btn g" href="#/contact">طلب حذف الحساب</a></div><p class="hint" style="margin-top:8px">الإيميل: <span class="ltr">${esc(S.email)}</span></p></div>`);
-};
-R.contact = () => `<section class="sec"><div class="wrap" style="max-width:620px"><div class="card">
-  <h2>تواصل معنا</h2><p class="lead">اقتراح، مشكلة، معلومة غلط عن جهة، أو طلب حذف حساب. نرد على إيميلك.</p>
-  ${S ? `<form id="fMsg"><label class="f"><span>الموضوع</span><select class="in" name="kind"><option>استفسار</option><option>مشكلة تقنية</option><option>معلومة غلط عن جهة</option><option>الاشتراك والدفع</option><option>طلب حذف الحساب</option></select></label>
-    <label class="f"><span>رسالتك</span><textarea class="in" name="text" required minlength="10" maxlength="1500"></textarea></label><div id="err" aria-live="polite"></div><button class="btn p">أرسل</button></form>`
-  : `<p>سجّل دخولك عشان ترسل رسالة ونرد عليك، أو تواصل معنا في <a href="${CFG.telegram}" target="_blank" rel="noopener">قروب التيليجرام</a>.</p><div class="row" style="margin-top:12px"><a class="btn p" href="#/login">تسجيل الدخول</a></div>`}
-</div></div></section>`;
-
-/* policies */
-const legal = (t, body) => `<section class="sec legal"><div class="wrap" style="max-width:780px"><div class="card"><h2>${t}</h2><p class="hint">آخر تحديث: ديسمبر 2026</p>${body}</div></div></section>`;
-R.terms = () => legal('الشروط والأحكام', `<h3>عن المنصة</h3><p>زبدة للتدريب التعاوني منصة مستقلة وغير رسمية تساعد الطلاب في البحث عن جهات التدريب التعاوني والاستعداد للتقديم ومتابعته. ما تتبع أي جامعة أو جهة تدريب ولا تمثلها.</p>
-<h3>حدود الخدمة</h3><p>ما نضمن القبول أو المقابلة في أي جهة. معلومات الجهات من مصادر عامة ومن الطلاب، ونحدّثها باستمرار، لكن تأكد دائماً من القناة الرسمية للجهة قبل ما تقدّم.</p>
-<h3>حسابك</h3><p>أنت مسؤول عن سرية كلمة مرورك. الحساب شخصي، وكود التفعيل لصاحبه ويُستخدم مرة وحدة.</p>
-<h3>المحتوى</h3><p>التجارب اللي يكتبها الطلاب تنراجع قبل النشر. نحذف أي محتوى فيه إساءة أو أسماء أشخاص أو معلومات سرية.</p>
-<h3>الاستخدام المقبول</h3><p>ممنوع نسخ الدليل أو إعادة نشره أو بيعه، وممنوع إرسال رسائل مزعجة للجهات. نقدر نوقف أي حساب يخالف هذي الشروط.</p>`);
-R.privacy = () => legal('سياسة الخصوصية', `<h3>وش نجمع</h3><p>اسمك وإيميلك وتخصصك، والبيانات اللي تكتبها بنفسك (طلباتك وملاحظاتك وتجاربك). ما نطلب كلمة مرور الجامعة أبداً، وما نخزن بيانات بطاقات.</p>
-<h3>ليش نجمعها</h3><p>عشان نشغّل حسابك ونحفظ طلباتك ونتواصل معك بخصوص اشتراكك.</p>
-<h3>من يشوفها</h3><p>بياناتك ما يشوفها غيرك، إلا إدارة المنصة عند الحاجة لخدمتك. التجارب المنشورة تظهر بدون اسمك.</p>
-<h3>الحذف</h3><p>تقدر تطلب حذف حسابك وبياناتك في أي وقت من صفحة التواصل، ونحذفها خلال 30 يوم.</p>`);
-R.refund = () => legal('سياسة الاشتراك والاسترداد', `<h3>مدة الاشتراك</h3><p>الاشتراك ${CFG.days} يوم من يوم تفعيل الكود، بدون تجديد تلقائي.</p>
-<h3>الاسترداد</h3><p>إذا واجهتك مشكلة تقنية تمنعك من استخدام المزايا المدفوعة وما قدرنا نحلها، تقدر تطلب استرداد المبلغ خلال 7 أيام من الدفع. والكود اللي ما انستخدم يُسترد كاملاً خلال 7 أيام.</p>
-<h3>المجموعات</h3><p>كل طالب في المجموعة يدفع حصته ويوصله كوده. إذا ما اكتملت المجموعة، يتحوّل اشتراك من دفع إلى فردي بدفع الفرق، أو يسترد المبلغ.</p>
-<h3>وش ما يشمله الضمان</h3><p>عدم القبول في جهة، أو تأخر رد الجهات، أو تغيّر طريقة التقديم عندها.</p>`);
-R.notfound = () => `<section class="sec"><div class="wrap"><div class="card empty"><div class="ic">🧭</div><h3>الصفحة مو موجودة</h3><a class="btn p" href="#/" style="margin-top:12px">الرئيسية</a></div></div></section>`;
-
-/* ---------- router ---------- */
-const NEED = ['me', 'track', 'mail', 'review', 'sub', 'account'];
-async function route() {
-  const raw = (location.hash || '#/').slice(2), [p, q] = raw.split('?'), qs = new URLSearchParams(q || ''), name = p || 'home';
-  if (NEED.includes(name) && !S) { store.set('zbc-next', '#/' + raw); return go('#/login'); }
-  if (['login', 'signup'].includes(name) && S) return go('#/me');
-  if (S && !U.loaded) await loadUser();
-  const fn = R[name] || R.notfound;
-  $('#main').innerHTML = await fn(qs);
-  paintNav();
-  document.title = (({ home: '', dir: 'دليل الجهات · ', track: 'طلباتي · ', mail: 'إيميل التقديم · ', me: 'لوحتي · ', steps: 'الخطوات والنماذج · ', pricing: 'الأسعار · ', reviews: 'تجارب الطلاب · ' })[name] || '') + 'زبدة للتدريب التعاوني';
-  if (name === 'dir') dirList();
-  if (name === 'reviews') afterReviews();
-  if (name === 'mail' && active()) paintMail();
-  if (name === 'pricing' || name === 'faq') { const el = $('#' + name); if (el) el.scrollIntoView(); } else window.scrollTo(0, 0);
-  $('#main').focus({ preventScroll: true });
-}
-window.addEventListener('hashchange', route);
-
-/* ---------- events ---------- */
-document.addEventListener('input', e => {
-  if (e.target.id === 'q') { F.q = e.target.value; F.n = 30; dirList(); }
-  if (e.target.closest('#fMail')) paintMail();
-});
-document.addEventListener('change', async e => {
-  const t = e.target;
-  if (t.id === 'city') { F.city = t.value; F.n = 30; dirList(); }
-  if (t.closest('#fMail')) paintMail();
-  if (t.name === 'plan' && t.closest('#fOrder')) { const p = CFG.plans.find(x => x.id === t.value); $('#memWrap').hidden = !(p && p.n > 1); }
-  if (t.dataset.st) { const id = t.dataset.st, old = U.track[id] || {}; await saveTrack(id, Object.assign({}, old, { st: t.value, at: Date.now() })); if (t.value === 'accepted') toast('مبروك القبول! 🎉 لا تنسى تشارك تجربتك بعدين'); route(); }
-});
+/* ---------- clicks ---------- */
+const need = (what) => { if (!S) { openAuth('signup', what + ': سجّل مجاناً وفعّل اشتراكك'); return false; } if (!active()) { closeSheet(); toast(what + ' للمشتركين'); $('#plans').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); return false; } return true; };
 document.addEventListener('click', async e => {
-  const b = e.target.closest('button, a'); if (!b) return;
-  if (b.dataset.sec !== undefined && b.classList.contains('chip')) { F.sec = b.dataset.sec; F.n = 30; $$('[data-sec]').forEach(x => x.setAttribute('aria-pressed', x === b)); dirList(); }
-  else if (b.id === 'onlyMail') { F.mail = !F.mail; b.setAttribute('aria-pressed', F.mail); F.n = 30; dirList(); }
-  else if (b.id === 'moreBtn') { F.n += 30; dirList(); }
-  else if (b.dataset.org) openOrg(b.dataset.org);
-  else if (b.dataset.open) openOrg(b.dataset.open);
-  else if (b.dataset.save) { if (!S) return go('#/login'); await saveTrack(b.dataset.save, { st: 'saved', at: Date.now() }); toast('انضافت لطلباتي'); b.outerHTML = trackBtn(b.dataset.save, U.track[b.dataset.save]); if ($('#orgList')) dirList(); }
-  else if (b.dataset.copy) { try { await navigator.clipboard.writeText(b.dataset.copy); toast('انسخ'); } catch (x) { toast(b.dataset.copy); } }
-  else if (b.dataset.tf !== undefined) { TF = b.dataset.tf; route(); }
-  else if (b.dataset.edit) editTrack(b.dataset.edit);
-  else if (b.dataset.ics) ics(b.dataset.ics);
-  else if (b.dataset.del) { if (confirm('تحذف هذي الجهة من طلباتك؟')) { await saveTrack(b.dataset.del, null); route(); } }
-  else if (b.dataset.ml) { M.lang = b.dataset.ml; $$('[data-ml]').forEach(x => x.setAttribute('aria-pressed', x === b)); $$('.mailout').forEach(x => x.classList.toggle('en', M.lang === 'en')); paintMail(); }
-  else if (b.id === 'msend') sendMail();
-  else if (b.id === 'mcopy') { const v = mailVals(), t = mailText(v); try { await navigator.clipboard.writeText(t.s + '\n\n' + t.b); toast('انسخ الإيميل'); } catch (x) {} }
-  else if (b.id === 'out') signOut();
-  else if (b.id === 'pwReset') { try { await idp('sendOobCode', { requestType: 'PASSWORD_RESET', email: S.email }); toast('أرسلنا رابط تغيير كلمة المرور على إيميلك'); } catch (x) { toast(x.message); } }
+  const el = e.target;
+  const c = el.closest('[data-copy]'); if (c) return copy(c.dataset.copy);
+  if (el.closest('#acct')) return S ? openAccount() : openAuth('login');
+  const au = el.closest('[data-auth]'); if (au) return openAuth(au.dataset.auth);
+  const lg = el.closest('[data-legal]'); if (lg) return openLegal(lg.dataset.legal);
+  if (el.closest('[data-contact]')) return openContact();
+  if (el.closest('[data-out]')) { closeSheet(); return signOut(); }
+  const gp = el.closest('[data-go]'); if (gp) { closeSheet(); $('#' + gp.dataset.go).scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); return; }
+  const pl = el.closest('[data-plan]'); if (pl) return openOrder(pl.dataset.plan);
+  if (el.closest('[data-reset]')) {
+    const em = S ? S.email : ($('#sheet2 [name=email]') || {}).value;
+    if (!em) return toast('اكتب إيميلك أول');
+    try { await idp('sendOobCode', { requestType: 'PASSWORD_RESET', email: em.trim() }); } catch (x) {}
+    return toast('إذا الإيميل مسجّل، يوصلك رابط تغيير كلمة المرور');
+  }
+  const s = el.closest('[data-star]');
+  if (s) {
+    const id = s.dataset.star;
+    if (ST.saved[id]) { delete ST.saved[id]; delete ST.status[id]; toast('انشالت من قائمتك'); } else { ST.saved[id] = 1; toast('انحفظت في قائمتك ★'); nudge(); }
+    save(); list();
+    const ns = $(`#list .star[data-star="${id}"]`); if (ns && ST.saved[id]) ns.classList.add('pop');
+    if (openId === id) openOrg(id);
+    return;
+  }
+  const t = el.closest('[data-target]');
+  if (t) { if (!need('الإيميل الجاهز لأي جهة')) return; target = ORGS.find(o => o.id === t.dataset.target) || null; multi = false; closeSheet(); mail(); $('#composer').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); toast('جهزنا الإيميل لـ ' + (target ? target.name : '')); return; }
+  if (el.id === 'untarget') { target = null; multi = false; mail(); return; }
+  const pk = el.closest('[data-pick]');
+  if (pk) { const id = pk.dataset.pick; if (ST.multi[id]) delete ST.multi[id]; else ST.multi[id] = 1; save(); list(); if (multi) mail(); return; }
+  const bs = el.closest('[data-bsec]');
+  if (bs) { const os = (BSEC.find(x => x[0] === bs.dataset.bsec) || [0, []])[1], all = os.every(o => ST.multi[o.id]); os.forEach(o => { if (all) delete ST.multi[o.id]; else ST.multi[o.id] = 1; }); toast(all ? `انشال مجال ${bs.dataset.bsec}` : `انضاف مجال ${bs.dataset.bsec} (${os.length} جهة)`); save(); list(); if (multi) mail(); return; }
+  const bk = el.closest('[data-bulk]');
+  if (bk) {
+    const k = bk.dataset.bulk;
+    if (k === 'all') MAILABLE().forEach(o => ST.multi[o.id] = 1);
+    else if (k === 'shown') lastItems.filter(o => o.hasMail).forEach(o => ST.multi[o.id] = 1);
+    else if (k === 'mine') MAILABLE().filter(o => ST.saved[o.id]).forEach(o => ST.multi[o.id] = 1);
+    else if (k === 'none') { ST.multi = {}; multi = false; }
+    if (k === 'go') { if (!need('الإرسال الجماعي')) return; multi = true; target = null; mail(); $('#composer').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); toast(`جهزنا إيميل واحد لـ ${picked().length} جهة`); }
+    else if (k !== 'none') toast(`صار المختار ${picked().length} جهة`);
+    save(); list(); if (multi || k === 'none') mail(); return;
+  }
+  const sent = el.closest('[data-sent]');
+  if (sent) { picked().forEach(o => { if (ST.saved[o.id] && !ST.status[o.id]) ST.status[o.id] = '1'; }); save(); }
+  const card = el.closest('.org.has');
+  if (card && !el.closest('button, a, select')) openOrg(card.dataset.id);
 });
+document.addEventListener('change', e => {
+  const s = e.target.closest('[data-status]'); if (!s) return;
+  if (s.value) ST.status[s.dataset.status] = s.value; else delete ST.status[s.dataset.status];
+  save(); list(); if (openId === s.dataset.status) openOrg(openId);
+  if (s.value === '3') { confetti(); toast('مبروك القبول! 🎉'); if (!ST.done.accept) { ST.done.accept = 1; save(); ready(); } }
+});
+
+/* ---------- forms ---------- */
 document.addEventListener('submit', async e => {
   const f = e.target; e.preventDefault();
-  const v = Object.fromEntries(new FormData(f));
+  const err = (t, k) => { const x = $('.err', f); if (x) x.innerHTML = t ? `<p class="msgbox ${k || 'bad'}">${esc(t)}</p>` : ''; };
+  const busy = on => { const b = $('button:not([type="button"])', f); if (b) b.disabled = on; };
+  const val = Object.fromEntries(new FormData(f));
   try {
     if (f.id === 'fSignup') {
-      if (!v.ok) return err('لازم توافق على الشروط وسياسة الخصوصية.');
-      if ((v.name || '').trim().length < 2) return err('اكتب اسمك.');
-      if ((v.pass || '').length < 8) return err('كلمة المرور لازم تكون 8 أحرف أو أكثر.');
-      busy(f, true); keep(await idp('signUp', { email: v.email.trim(), password: v.pass, returnSecureToken: true }));
-      const prof = { name: v.name.trim().slice(0, 40), major: (v.major || '').trim().slice(0, 60), email: S.email, at: Date.now() };
-      await db(`coop/users/${S.uid}/profile`, 'PUT', prof);
+      if ((val.name || '').trim().length < 2) return err('اكتب اسمك.');
+      if ((val.pass || '').length < 8) return err('كلمة المرور لازم تكون 8 أحرف أو أكثر.');
+      if (!val.ok) return err('لازم توافق على الشروط والخصوصية.');
+      busy(true); keep(await idp('signUp', { email: val.email.trim(), password: val.pass, returnSecureToken: true }));
+      const prof = { name: val.name.trim().slice(0, 40), major: (val.major || '').trim().slice(0, 60), email: S.email, at: Date.now() };
+      await db(`coop/users/${S.uid}/profile`, 'PUT', prof); U.profile = prof;
+      ST.form.name = ST.form.name || prof.name; if (prof.major && !ST.form.major) ST.form.major = prof.major; save();
       idp('sendOobCode', { requestType: 'VERIFY_EMAIL', idToken: S.idToken }).catch(() => {});
-      U = blankUser(); await loadUser(); toast('أهلاً فيك! حسابك جاهز'); go(store.get('zbc-next', '#/me')); store.del('zbc-next');
+      closeSheet(); toast('أهلاً فيك! حسابك جاهز 🎉'); confetti(); await loadUser(); everything();
     } else if (f.id === 'fLogin') {
-      busy(f, true); keep(await idp('signInWithPassword', { email: v.email.trim(), password: v.pass, returnSecureToken: true }));
-      U = blankUser(); await loadUser(); go(store.get('zbc-next', '#/me')); store.del('zbc-next');
-    } else if (f.id === 'fReset') {
-      busy(f, true); await idp('sendOobCode', { requestType: 'PASSWORD_RESET', email: v.email.trim() }).catch(() => {});
-      err('إذا الإيميل مسجّل عندنا، يوصلك رابط تغيير كلمة المرور خلال دقائق.', 'ok');
-    } else if (f.id === 'fTrack') {
-      const id = f.dataset.id, old = U.track[id] || { st: 'saved' };
-      await saveTrack(id, Object.assign({}, old, { note: (v.note || '').slice(0, 500), fu: v.fu ? new Date(v.fu + 'T09:00:00').getTime() : null, at: Date.now() }));
-      $('#dlg').close(); toast('انحفظ'); route();
+      busy(true); keep(await idp('signInWithPassword', { email: val.email.trim(), password: val.pass, returnSecureToken: true }));
+      closeSheet(); await loadUser(); everything(); toast('أهلاً ' + ((U.profile.name || '').split(' ')[0] || ''));
     } else if (f.id === 'fCode') {
-      const code = (v.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!S) return openAuth('signup', 'سجّل حسابك أول، وبعدها فعّل الكود');
+      const code = (val.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
       if (code.length < 10) return err('الكود ناقص. تأكد منه.');
-      busy(f, true);
+      busy(true);
       let days = null; try { days = await db(`coop/codes/${code}/days`); } catch (x) {}
-      if (!days) { busy(f, false); return err('الكود غير صحيح. تأكد منه أو تواصل معنا.'); }
-      const until = (active() ? U.sub.until : Date.now()) + days * DAY;   /* a second code adds its days to a running subscription */
-      const up = {}; up[`coop/codes/${code}/usedBy`] = S.uid; up[`coop/codes/${code}/usedAt`] = { '.sv': 'timestamp' };
-      up[`coop/users/${S.uid}/sub`] = { code, until, at: { '.sv': 'timestamp' } };
-      try { await db('', 'PATCH', up); } catch (x) { busy(f, false); return err(x.denied ? 'هذا الكود مستخدم من قبل.' : 'ما قدرنا نفعّل الكود. جرّب مرة ثانية.'); }
-      DIR = null; await loadUser(); toast('تفعّل اشتراكك 🎉'); go('#/me');
+      if (!days) { busy(false); return err('الكود غير صحيح. تأكد منه أو تواصل معنا.'); }
+      const until = (active() ? U.sub.until : Date.now()) + days * DAY;
+      const up = {}; up[`coop/codes/${code}/usedBy`] = S.uid; up[`coop/codes/${code}/usedAt`] = { '.sv': 'timestamp' }; up[`coop/users/${S.uid}/sub`] = { code, until, at: { '.sv': 'timestamp' } };
+      try { await db('', 'PATCH', up); } catch (x) { busy(false); return err(x.denied ? 'هذا الكود مستخدم من قبل.' : 'ما قدرنا نفعّل الكود. جرّب مرة ثانية.'); }
+      DIR = null; await loadUser(); everything(); confetti(); toast('تفعّل اشتراكك 🎉 طريقة التقديم صارت مفتوحة');
     } else if (f.id === 'fOrder') {
-      const p = CFG.plans.find(x => x.id === v.plan) || CFG.plans[0];
-      const mem = (v.members || '').split(/[\s,;]+/).map(x => x.trim().toLowerCase()).filter(x => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)).slice(0, p.n - 1);
-      if (p.n > 1 && mem.length < p.n - 1) { const e2 = $('#err2'); e2.innerHTML = `<div class="msg bad">اكتب ${p.n - 1} إيميلات لأصحابك.</div>`; return; }
-      busy(f, true); const id = rid();
-      await db(`coop/orders/${id}`, 'PUT', { uid: S.uid, email: S.email, name: U.profile.name || '', plan: p.id, n: p.n, total: p.n * p.price, members: mem.join(','), note: (v.note || '').slice(0, 200), at: { '.sv': 'timestamp' }, st: 'new' });
+      const p = CFG.plans.find(x => x.id === f.dataset.plan) || CFG.plans[0];
+      const mem = (val.members || '').split(/[\s,;]+/).map(x => x.trim().toLowerCase()).filter(x => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)).slice(0, p.n - 1);
+      if (p.n > 1 && mem.length < p.n - 1) return err(`اكتب ${p.n - 1} إيميلات لأصحابك.`);
+      busy(true); const id = rid();
+      await db(`coop/orders/${id}`, 'PUT', { uid: S.uid, email: S.email, name: U.profile.name || ST.form.name || '', plan: p.id, n: p.n, total: p.n * p.price, members: mem.join(','), note: (val.note || '').slice(0, 200), at: { '.sv': 'timestamp' }, st: 'new' });
       await db(`coop/users/${S.uid}/lastOrder`, 'PUT', id); U.lastOrder = id;
-      toast('وصلنا طلبك. بنتواصل معك على إيميلك'); route();
+      closeSheet(); plans(); toast('وصلنا طلبك. بنتواصل معك على إيميلك');
     } else if (f.id === 'fReview') {
-      if ((v.text || '').trim().length < 40) return err('اكتب تجربتك بشكل أوضح (40 حرف على الأقل).');
-      busy(f, true);
-      await db(`coop/reviews/pending/${rid()}`, 'PUT', { uid: S.uid, org: v.org, dept: (v.dept || '').slice(0, 60), rate: +v.rate || 5, text: v.text.trim().slice(0, 1200), major: (U.profile.major || '').slice(0, 60), at: { '.sv': 'timestamp' } });
-      f.reset(); busy(f, false); err('وصلتنا تجربتك. بتنشر بعد المراجعة، شكراً لك 🌟', 'ok');
+      if ((val.text || '').trim().length < 40) return err('اكتب تجربتك بشكل أوضح (40 حرف على الأقل).');
+      busy(true);
+      await db(`coop/reviews/pending/${rid()}`, 'PUT', { uid: S.uid, org: f.dataset.org, dept: (val.dept || '').slice(0, 60), rate: +val.rate || 5, text: val.text.trim().slice(0, 1200), major: (U.profile.major || ST.form.major || '').slice(0, 60), at: { '.sv': 'timestamp' } });
+      f.reset(); busy(false); err('وصلتنا تجربتك، وبتنشر بعد المراجعة. شكراً لك 🌟', 'ok');
     } else if (f.id === 'fProfile') {
-      const p = Object.assign({}, U.profile, { name: (v.name || '').trim().slice(0, 40), major: (v.major || '').slice(0, 60), uni: (v.uni || '').slice(0, 80), city: (v.city || '').slice(0, 30), email: S.email });
-      await db(`coop/users/${S.uid}/profile`, 'PUT', p); U.profile = p; toast('انحفظت بياناتك'); route();
+      const p = Object.assign({}, U.profile, { name: (val.name || '').trim().slice(0, 40), major: (val.major || '').trim().slice(0, 60), email: S.email });
+      if (p.name.length < 2) return err('اكتب اسمك.');
+      await db(`coop/users/${S.uid}/profile`, 'PUT', p); U.profile = p; acct(); err('انحفظ ✓', 'ok');
     } else if (f.id === 'fMsg') {
-      busy(f, true);
-      await db(`coop/msgs/${rid()}`, 'PUT', { uid: S.uid, email: S.email, name: U.profile.name || '', kind: v.kind, text: v.text.trim().slice(0, 1500), at: { '.sv': 'timestamp' } });
-      f.reset(); busy(f, false); err('وصلتنا رسالتك، ونرد عليك على إيميلك.', 'ok');
+      busy(true);
+      await db(`coop/msgs/${rid()}`, 'PUT', { uid: S.uid, email: S.email, name: U.profile.name || '', kind: val.kind, text: val.text.trim().slice(0, 1500), at: { '.sv': 'timestamp' } });
+      f.reset(); busy(false); err('وصلتنا رسالتك، ونرد عليك على إيميلك.', 'ok');
     }
-  } catch (x) { busy(f, false); err(x.denied ? 'ما عندك صلاحية لهذا الطلب. سجّل دخولك مرة ثانية.' : x.message === 'net' ? 'مشكلة في الاتصال. جرّب مرة ثانية.' : x.message); }
+  } catch (x) { busy(false); err(x.denied ? 'ما عندك صلاحية لهذا الطلب. سجّل دخولك مرة ثانية.' : x.message === 'net' ? 'مشكلة في الاتصال. جرّب مرة ثانية.' : x.message); }
 });
 
-paintNav(); route();
+/* ---------- scroll: the section in view, the progress line, the reveal ---------- */
+const links = $$('.top nav a'), secs = links.map(a => $(a.getAttribute('href')));
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach(s => s && io.observe(s));
+  const rv = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rv.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.rv').forEach(el => rv.observe(el));
+} else $$('.rv').forEach(el => el.classList.add('in'));
+addEventListener('scroll', () => { const h = document.documentElement; $('#prog').style.transform = `scaleX(${Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - innerHeight))})`; }, { passive: true });
+
+/* day / night: the same setting as the platform */
+function paintMode() { const dark = document.documentElement.dataset.theme === 'dark'; $('#mode span').textContent = dark ? 'نهاري' : 'ليلي'; $('#mode').setAttribute('aria-label', dark ? 'الوضع النهاري' : 'الوضع الليلي'); }
+$('#mode').addEventListener('click', () => {
+  const h = document.documentElement, t = h.dataset.theme === 'dark' ? 'light' : 'dark';
+  h.classList.add('swap'); h.dataset.theme = t; setTimeout(() => h.classList.remove('swap'), 400);
+  const p = ls.get('study-prefs', {}) || {}; p.theme = t; ls.set('study-prefs', p); paintMode();
+});
+
+function fillForm() { F.forEach(k => { const el = $('#f-' + k); if (el && document.activeElement !== el && ST.form[k] != null) el.value = ST.form[k]; }); }
+function everything() { fillForm(); hero(); acct(); plans(); ready(); mail(); list(); }
+paintMode(); everything();
+if (S) loadUser().then(everything);
 })();
