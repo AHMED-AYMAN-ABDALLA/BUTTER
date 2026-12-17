@@ -36,9 +36,11 @@ docker build -t butter . && docker run --rm -p 8080:80 butter
 
 After editing `app.js` or `courses.js`, change the `?v=` number on its `<script>` tag in `index.html` (any new value) so every browser takes the new file at once.
 
-## زبدة للتدريب التعاوني (`site/tadreeb/`)
+## زبدة للتدريب التعاوني (`tadreeb/`)
 
-منصة التدريب التعاوني على نفس السيرفر: `https://zobdah.site/tadreeb/`.
+موقع منفصل بنطاق فرعي على نفس السيرفر: `https://tadreeb.zobdah.site/`. ملفاته في مجلد `tadreeb/` (مو داخل `site/`)، و Nginx يفرّق بينهم باسم النطاق. الرابط القديم `zobdah.site/tadreeb` يحوّل للنطاق الجديد.
+
+أول مرة: أضف سجل DNS للنطاق `tadreeb` يأشر على نفس السيرفر (مثل `zobdah.site`)، وخل البروكسي/النفق يوجّه `tadreeb.zobdah.site` لنفس المنفذ 8080.
 
 - `index.html` و `app.css` و `app.js`: الموقع كامل (الرئيسية، الدليل، طلباتي، إيميل التقديم، الخطوات والنماذج، التجارب، الاشتراك، الحساب، السياسات).
 - `config.js`: مفتاح Firebase (Web API key) والأسعار ومدة الاشتراك.

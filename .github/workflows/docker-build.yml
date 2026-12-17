@@ -24,10 +24,11 @@ jobs:
 
       - name: Make sure the admin page is not in the site
         run: |
-          if find site -name 'admin.html' -o -name 'database.rules.json' | grep -q .; then
+          if find site tadreeb -name 'admin*.html' -o -name 'database.rules.json' | grep -q .; then
             echo "admin.html or database.rules.json found in site/ - they must not be published"; exit 1
           fi
           test -f site/index.html
+          test -f tadreeb/index.html
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3

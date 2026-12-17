@@ -121,7 +121,7 @@ function hero() {
   const I = { mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>', find: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>', key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M17 6l2 2M15 8l2 2"/></svg>', dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>' };
   $('#cta').innerHTML = !S
     ? `<button type="button" class="btn glass" data-auth="start">${I.key}ابدأ مجاناً</button><a class="btn ghost" href="#dir">${I.find}تصفّح الجهات</a><a class="btn ghost" href="#plans">الأسعار</a>`
-    : `<a class="btn glass" href="#kit">${I.mail}جهّز إيميل التقديم</a><a class="btn ghost" href="#dir">${I.find}تصفّح الجهات</a>${active() ? `<a class="btn ghost" href="../coop/CV_Template.docx" download>${I.dl}قالب السيرة الذاتية</a>` : `<a class="btn glass" href="#plans">${I.key}فعّل اشتراكك</a>`}`;
+    : `<a class="btn glass" href="#kit">${I.mail}جهّز إيميل التقديم</a><a class="btn ghost" href="#dir">${I.find}تصفّح الجهات</a>${active() ? `<a class="btn ghost" href="files/CV_Template.docx" download>${I.dl}قالب السيرة الذاتية</a>` : `<a class="btn glass" href="#plans">${I.key}فعّل اشتراكك</a>`}`;
 }
 function acct() {
   const b = $('#acct');
@@ -470,10 +470,10 @@ function openOrder(pid) {
 /* ---------- 6. forms, 7. questions ---------- */
 const FORMS = [
   ['قبل التدريب', [['guide.pdf', 'دليل التدريب العملي'], ['conditions.pdf', 'الشروط والخطوات'], ['entity-form.pdf', 'استمارة بيانات جهة التدريب'], ['timeline.pdf', 'الخطة الزمنية لالتزامات المتدرب']]],
-  ['البداية', [['start-form.pdf', 'نموذج مباشرة التدريب'], ['../CV_Template.docx', 'قالب السيرة الذاتية', 'w']]],
+  ['البداية', [['start-form.pdf', 'نموذج مباشرة التدريب'], ['CV_Template.docx', 'قالب السيرة الذاتية', 'w']]],
   ['أثناء التدريب', [['attendance.pdf', 'كشف حضور المتدرب'], ['weekly-report.pdf', 'تقرير المتابعة الأسبوعي']]],
   ['الختام', [['final-report.pdf', 'نموذج التقرير النهائي'], ['final-evaluation.pdf', 'التقييم النهائي من جهة التدريب'], ['change-entity.pdf', 'طلب تغيير جهة التدريب'], ['faq.pdf', 'الأسئلة المتكررة']]]];
-$('#formsgrid').innerHTML = FORMS.map(([h, fs], i) => `<div class="card fcol" data-n="${i + 1}"><h3><i></i>${h}</h3>${fs.map(([f, t, k]) => `<a class="file" href="../coop/${f.startsWith('../') ? f.slice(3) : 'forms/' + f}" ${k ? 'download' : 'target="_blank" rel="noopener"'}><span class="ic${k ? ' w' : ''}">${k ? 'DOCX' : 'PDF'}</span><span>${t}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></a>`).join('')}</div>`).join('');
+$('#formsgrid').innerHTML = FORMS.map(([h, fs], i) => `<div class="card fcol" data-n="${i + 1}"><h3><i></i>${h}</h3>${fs.map(([f, t, k]) => `<a class="file" href="files/${f}" ${k ? 'download' : 'target="_blank" rel="noopener"'}><span class="ic${k ? ' w' : ''}">${k ? 'DOCX' : 'PDF'}</span><span>${t}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg></a>`).join('')}</div>`).join('');
 const FAQ = [
   ['هل المنصة تابعة لجامعة؟', 'لا. منصة مستقلة وغير رسمية، ما تتبع أي جامعة ولا تمثلها. نساعدك في البحث والتنظيم والاستعداد، والقرار في قبولك أو تسجيل المقرر للجهة وللجامعة.'],
   ['هل تضمنون لي تدريب؟', 'لا نضمن القبول في أي جهة. نوفر لك دليل منظم، وأدوات لتجهيز طلباتك ومتابعتها، وتجارب طلاب سبقوك، عشان ترفع فرصك وتوفر وقتك.'],
