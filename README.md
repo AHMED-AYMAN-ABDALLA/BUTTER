@@ -35,3 +35,15 @@ docker build -t butter . && docker run --rm -p 8080:80 butter
 - `site/ext/<course>.txt` – the page of each framed course (web, os, …). It is fetched only when that course is opened.
 
 After editing `app.js` or `courses.js`, change the `?v=` number on its `<script>` tag in `index.html` (any new value) so every browser takes the new file at once.
+
+## زبدة للتدريب التعاوني (`site/tadreeb/`)
+
+منصة التدريب التعاوني على نفس السيرفر: `https://zobdah.site/tadreeb/`.
+
+- `index.html` و `app.css` و `app.js`: الموقع كامل (الرئيسية، الدليل، طلباتي، إيميل التقديم، الخطوات والنماذج، التجارب، الاشتراك، الحساب، السياسات).
+- `config.js`: مفتاح Firebase (Web API key) والأسعار ومدة الاشتراك.
+- `orgs.js`: أسماء الجهات ومجالاتها ومدنها بس. طريقة التقديم لكل جهة في قاعدة البيانات (`coop/dir`) وما يقرأها إلا المشترك.
+- الحسابات بالإيميل وكلمة المرور (Firebase Authentication)، والاشتراك يتفعّل بكود يصدره المشرف.
+- صفحة الإدارة خاصة: ما تنحفظ هنا ولا تدخل الصورة.
+
+أول مرة: Firebase ← Authentication ← Sign-in method ← فعّل Email/Password، وانسخ Web API key إلى `config.js`، وانشر قواعد `coop` في Realtime Database، وأضف معرّف حسابك تحت `coop/admins` بالقيمة `true`.
