@@ -3748,5 +3748,60 @@ route();
 })();
 
 </script>
+<script>
+/* study time for the general courses: the same account and the same records as the platform's own courses
+   (people/<id>/c/<course>/sec/ch<N>), so the admin page and the study-hour badges count it. The course key is «g» plus the
+   course id (gfqh, gvol, …). Time counts only while a course is open, the tab is visible and the person did something in the
+   last 90 seconds; it is sent about every 15 seconds and when the page is left. */
+(() => {
+  const DB = 'https://footba-2993c-default-rtdb.firebaseio.com/study', NOW = { '.sv': 'timestamp' }, INC = { '.sv': { increment: 1 } };
+  let u = null; try { u = JSON.parse(localStorage.getItem('study-user-v1') || 'null'); } catch (e) {}
+  if (!u || !/^[A-Za-z0-9_-]{22}$/.test(u.id || '') || !u.name || u.banned) return;
+  const id = u.id, ACT = 90000;
+  let lastInput = Date.now(), cur = null, pend = {};
+  ['pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel', 'mousemove'].forEach(ev => addEventListener(ev, () => { lastInput = Date.now(); }, { passive: true }));
+  const send = up => fetch(`${DB}.json`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(up), keepalive: true, cache: 'no-store' }).then(r => r.ok).catch(() => false);
+  const hashP = () => { const o = {}; decodeURIComponent(location.hash.slice(1)).split('&').filter(Boolean).forEach(x => { const [k, v] = x.split('='); o[k] = v; }); return o; };
+  const key = c => 'g' + c;
+  /* the chapter being studied: the last chapter the person touched, or the chapter of the open chapter test; 0 = models and the course page */
+  let touched = 0;
+  document.addEventListener('click', e => { const ch = e.target.closest && e.target.closest('.chap'); if (ch) { const m = /^ch(\d{1,2})$/.exec(ch.id); if (m) touched = +m[1]; } }, true);
+  function where() {
+    const p = hashP(); if (!p.c || !/^[a-z][a-z0-9]{1,10}$/.test(p.c)) return null;
+    const n = p.t === 'test' ? (+p.ch || 0) : p.t === 'ex' ? 0 : touched;
+    return key(p.c) + ':ch' + Math.max(0, Math.min(99, n));
+  }
+  const entered = {};
+  function enter() {
+    const p = hashP(); if (!p.c || !/^[a-z][a-z0-9]{1,10}$/.test(p.c) || entered[p.c]) return;
+    entered[p.c] = 1; const k = key(p.c), f = 'gen-first-' + k;
+    try { if (sessionStorage.getItem('study-session-' + k)) return; sessionStorage.setItem('study-session-' + k, '1'); } catch (e) {}
+    const up = { [`people/${id}/c/${k}/last`]: NOW, [`people/${id}/c/${k}/visits`]: INC, [`people/${id}/last`]: NOW };
+    let firstDone = false; try { firstDone = !!localStorage.getItem(f); } catch (e) {}
+    if (!firstDone) up[`people/${id}/c/${k}/first`] = NOW;
+    send(up).then(ok => { if (ok && !firstDone) try { localStorage.setItem(f, '1'); } catch (e) {} });
+  }
+  addEventListener('hashchange', () => { touched = 0; enter(); });
+  enter();
+  function flush(now) {
+    const up = {}, back = {};
+    Object.keys(pend).forEach(k => {
+      const [cid, ch] = k.split(':'), n = Math.min(300, pend[k]);
+      if (n > 0) { up[`people/${id}/c/${cid}/sec/${ch}`] = { '.sv': { increment: n } }; up[`people/${id}/c/${cid}/last`] = NOW; up[`people/${id}/last`] = NOW; back[k] = n; }
+      delete pend[k];
+    });
+    if (!Object.keys(up).length) return;
+    const add = n => { try { localStorage.setItem('study-time-v1', String((+localStorage.getItem('study-time-v1') || 0) + n)); } catch (e) {} };
+    send(up).then(ok => { if (ok) add(Object.values(back).reduce((a, b) => a + b, 0)); else Object.keys(back).forEach(k => { pend[k] = (pend[k] || 0) + back[k]; }); });
+  }
+  setInterval(() => {
+    cur = where();
+    if (cur && document.visibilityState === 'visible' && Date.now() - lastInput < ACT) pend[cur] = (pend[cur] || 0) + 5;
+    if (Object.values(pend).reduce((a, b) => a + b, 0) >= 15) flush();
+  }, 5000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') flush(true); else lastInput = Date.now(); });
+  addEventListener('pagehide', () => flush(true));
+})();
+</script>
 </body>
 </html>
