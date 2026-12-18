@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>window.__LX_COURSE="phy";</script><link rel="stylesheet" href="/vendor/katex/katex.min.css"><script src="/vendor/katex/katex.min.js"></script><style>/* «زبدة» math problems: one problem at a time, its solution step by step */
+<script>window.__LX_COURSE="phy";</script><style>details.revl{border:1px solid var(--line,#e3e6ee);border-radius:12px;margin:8px 0;padding:0 14px}details.revl>summary{cursor:pointer;font-weight:700;padding:11px 0}details.revl[open]>summary{border-bottom:1px solid var(--line,#e3e6ee);margin-bottom:6px}details.revl .exam{margin:6px 0 12px}.revjump{gap:6px;flex-wrap:wrap}</style>
+<link rel="stylesheet" href="/vendor/katex/katex.min.css"><script src="/vendor/katex/katex.min.js"></script><style>/* «زبدة» math problems: one problem at a time, its solution step by step */
 .zm{--zm-eq:var(--accent-soft);font-size:15.5px;line-height:1.75}
 .zm .katex{font-size:1.08em;direction:ltr;unicode-bidi:isolate}
 .zm .katex-display{display:inline-block;max-width:100%;margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0;text-align:initial;vertical-align:middle}
@@ -4141,6 +4142,34 @@ app.innerHTML=`<nav class="tabs" aria-label="الفصول"><div class="tabin">${
  ${CHAPTERS.map(chapterHTML).join('')}
  ${EXAMSETS.map(st=>`<div class="view" id="v-${st.id}" hidden><header class="chead"><p class="course">PHYS 1103 · ${st.course}</p><h1>${st.title}</h1><p class="lead">${st.intro}</p></header>${MIDTERMS.map((m,k)=>m.set===st.id?midHTML(m,k+1):'').join('')}</div>`).join('')}`;
 
+/* ---------- final review (added): the whole course on one page ---------- */
+(function(){try{
+ const EN=window.__LANG==='en',T=(a,e)=>EN?e:a,E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const isPast=w=>!!(w&&w.src)&&(typeof GEN==='undefined'||!GEN[w.src]);
+ const fmt=x=>typeof exFmt==='function'?exFmt(x):x;
+ const nm=c=>typeof CNAME==='function'?CNAME(c):T('الفصل ','Chapter ')+c;
+ const cards=CHAPTERS.map(ch=>{const c=ch.num,traps=[];
+  ch.lessons.forEach(l=>(l.errs||[]).forEach(e=>{if(Array.isArray(e)&&e.length>=2&&String(e[0]).trim())traps.push(e)}));
+  const ws=((ch.test&&ch.test.written)||[]).filter(isPast),ls=ch.lessons.filter(l=>Array.isArray(l.exam)&&l.exam.length);
+  return `<section class="lesson ref rev" id="rv${c}"><div class="lh"><span class="num">${c}</span><div><p class="eyebrow">${E(nm(c))}</p><h2>${ch.title}</h2></div></div><div class="lbody">
+   ${ch.ref?`<h3 class="parth">${T('أهم النقاط','Key points')}</h3>${ch.ref}`:''}
+   ${traps.length?`<h3 class="parth">${T('النقاط الصعبة والفخاخ','Hard points and traps')}</h3><ul class="errs">${traps.slice(0,14).map(([a,b])=>`<li><span class="in">${E(a)}</span><span class="msg">${E(b)}</span></li>`).join('')}</ul>`:''}
+   ${ws.length?`<h3 class="parth">${T('أسئلة كتابة من الاختبارات السابقة: حلها بنفسك','Written questions from past exams: solve them yourself')}</h3><p class="note">${T('نفس الأسئلة اللي جت في الاختبارات القديمة. اكتب حلك، وبعدها صحّحه أو افتح الحل.','The written questions that came up in old exams. Write your answer, then check it or open the solution.')}</p>${ws.map((w,k)=>`<div class="box task" id="rw${c}-${k}"></div>`).join('')}`:''}
+   ${ch.test&&ch.test.mc&&ch.test.mc.length?`<div class="row"><button type="button" class="btn ghost" data-rvgo="c${c}" data-rvt="lf${c}">${T('حل اختبار الفصل: اختيار وصح وخطأ','Take the chapter test: MCQ and True/False')}</button></div>`:''}
+   ${ls.length?`<h3 class="parth">${T('كل نقاط الفصل، درس درس','Every lesson\u2019s key points')}</h3>${ls.map((l,i)=>`<details class="revl"><summary>${i+1}. ${l.title}</summary><div class="exam"><ol>${l.exam.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol></div></details>`).join('')}`:''}
+  </div></section>`}).join('');
+ const view=`<div class="view" id="v-rev" hidden><header class="chead"><p class="course">${T('مراجعة الفاينل','Final review')}</p><h1>${T('المراجعة','Final review')}</h1><p class="lead">${T('كل فصل في مكان واحد: أهم النقاط، والفخاخ، وأسئلة الكتابة من الاختبارات السابقة، ونقاط كل درس.','Every chapter in one place: key points, traps, written past-exam questions and every lesson\u2019s points.')}</p><div class="row revjump">${CHAPTERS.map(ch=>`<button type="button" class="btn ghost" data-rvjump="rv${ch.num}">${ch.num}</button>`).join('')}</div></header>${cards}</div>`;
+ const chv=[...app.querySelectorAll('.view')].filter(v=>/^v-c/.test(v.id)).pop();chv.insertAdjacentHTML('afterend',view);
+ const cht=[...app.querySelectorAll('.tab')].filter(t=>/^c/.test(t.dataset.view)).pop();
+ cht.insertAdjacentHTML('afterend',`<button type="button" class="tab extab" data-view="rev"><b>${T('المراجعة','Final review')}</b><small>${T('ليلة الفاينل','Night before the final')}</small></button>`);
+ let tasksOn=false;
+ const initTasks=()=>{if(tasksOn||typeof taskBox!=='function')return;tasksOn=true;
+  CHAPTERS.forEach(ch=>{const ws=((ch.test&&ch.test.written)||[]).filter(isPast);ws.forEach((t,k)=>{const el=document.getElementById(`rw${ch.num}-${k}`);
+   if(el)taskBox(el,t,`rwa${ch.num}-${k}`,()=>!!(state.ex&&state.ex['r'+ch.num+'-'+k]),()=>{state.ex=state.ex||{};state.ex['r'+ch.num+'-'+k]=1;save()},T('سؤال ','Question ')+(k+1)+T(' من ',' of ')+ws.length)})})};
+ window.__rvInit=initTasks;
+ document.getElementById('v-rev').addEventListener('click',e=>{const j=e.target.closest('[data-rvjump]');if(j){const t=document.getElementById(j.dataset.rvjump);if(t){if(t.classList.contains('shut')&&typeof openL==='function')openL(t,true);t.scrollIntoView({behavior:'smooth'})}return}
+  const g=e.target.closest('[data-rvgo]');if(g){show(g.dataset.rvgo);const t=document.getElementById(g.dataset.rvt);if(t){if(typeof openL==='function')openL(t,true);setTimeout(()=>t.scrollIntoView({behavior:'smooth'}),80)}}});
+}catch(err){console.error('final review',err)}})();
 function refresh(){
   let total=0,n=0;
   CHAPTERS.forEach(ch=>{const c=ch.num;
@@ -4150,6 +4179,7 @@ function refresh(){
     const cnt=ch.lessons.filter((_,k)=>done(c,k+1)).length,tb=document.querySelector(`.tab[data-view="c${c}"] small`);tb.textContent=`${ch.short} · ${cnt}/${ch.lessons.length}`});
   MIDTERMS.forEach((m,k)=>{const s=state.mid[k+1],b=document.querySelector(`#mid${k+1} .badge`);b.textContent=s!==undefined?`أفضل نتيجة ${s}/${m.mc.length+m.tf.length}`:''});
   const v=state.view||'c1',rs=document.getElementById('reset');
+  if(v==='rev'){if(window.__rvInit)window.__rvInit();document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent=(window.__LANG==='en'?'Final review: ':'المراجعة: ')+CHAPTERS.length+(window.__LANG==='en'?' chapters':' فصول');rs.textContent=window.__LANG==='en'?'Start from the beginning':'ابدأ من جديد';return}
   const XS=EXAMSETS.find(st=>st.id===v);
   if(XS){const ix=MIDTERMS.map((m,k)=>m.set===v?k+1:0).filter(Boolean),tried=ix.filter(n=>state.mid[n]!==undefined).length;
     document.getElementById('dots').innerHTML=ix.map((n,j)=>`<span class="dot ${state.mid[n]!==undefined?'on':''}" title="النموذج ${j+1}"></span>`).join('');
@@ -5945,6 +5975,34 @@ app.innerHTML=`<nav class="tabs" aria-label="Chapters"><div class="tabin">${tabs
  ${CHAPTERS.map(chapterHTML).join('')}
  ${EXAMSETS.map(st=>`<div class="view" id="v-${st.id}" hidden><header class="chead"><p class="course">PHYS 1103 · ${st.course}</p><h1>${st.title}</h1><p class="lead">${st.intro}</p></header>${MIDTERMS.map((m,k)=>m.set===st.id?midHTML(m,k+1):'').join('')}</div>`).join('')}`;
 
+/* ---------- final review (added): the whole course on one page ---------- */
+(function(){try{
+ const EN=window.__LANG==='en',T=(a,e)=>EN?e:a,E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const isPast=w=>!!(w&&w.src)&&(typeof GEN==='undefined'||!GEN[w.src]);
+ const fmt=x=>typeof exFmt==='function'?exFmt(x):x;
+ const nm=c=>typeof CNAME==='function'?CNAME(c):T('الفصل ','Chapter ')+c;
+ const cards=CHAPTERS.map(ch=>{const c=ch.num,traps=[];
+  ch.lessons.forEach(l=>(l.errs||[]).forEach(e=>{if(Array.isArray(e)&&e.length>=2&&String(e[0]).trim())traps.push(e)}));
+  const ws=((ch.test&&ch.test.written)||[]).filter(isPast),ls=ch.lessons.filter(l=>Array.isArray(l.exam)&&l.exam.length);
+  return `<section class="lesson ref rev" id="rv${c}"><div class="lh"><span class="num">${c}</span><div><p class="eyebrow">${E(nm(c))}</p><h2>${ch.title}</h2></div></div><div class="lbody">
+   ${ch.ref?`<h3 class="parth">${T('أهم النقاط','Key points')}</h3>${ch.ref}`:''}
+   ${traps.length?`<h3 class="parth">${T('النقاط الصعبة والفخاخ','Hard points and traps')}</h3><ul class="errs">${traps.slice(0,14).map(([a,b])=>`<li><span class="in">${E(a)}</span><span class="msg">${E(b)}</span></li>`).join('')}</ul>`:''}
+   ${ws.length?`<h3 class="parth">${T('أسئلة كتابة من الاختبارات السابقة: حلها بنفسك','Written questions from past exams: solve them yourself')}</h3><p class="note">${T('نفس الأسئلة اللي جت في الاختبارات القديمة. اكتب حلك، وبعدها صحّحه أو افتح الحل.','The written questions that came up in old exams. Write your answer, then check it or open the solution.')}</p>${ws.map((w,k)=>`<div class="box task" id="rw${c}-${k}"></div>`).join('')}`:''}
+   ${ch.test&&ch.test.mc&&ch.test.mc.length?`<div class="row"><button type="button" class="btn ghost" data-rvgo="c${c}" data-rvt="lf${c}">${T('حل اختبار الفصل: اختيار وصح وخطأ','Take the chapter test: MCQ and True/False')}</button></div>`:''}
+   ${ls.length?`<h3 class="parth">${T('كل نقاط الفصل، درس درس','Every lesson\u2019s key points')}</h3>${ls.map((l,i)=>`<details class="revl"><summary>${i+1}. ${l.title}</summary><div class="exam"><ol>${l.exam.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol></div></details>`).join('')}`:''}
+  </div></section>`}).join('');
+ const view=`<div class="view" id="v-rev" hidden><header class="chead"><p class="course">${T('مراجعة الفاينل','Final review')}</p><h1>${T('المراجعة','Final review')}</h1><p class="lead">${T('كل فصل في مكان واحد: أهم النقاط، والفخاخ، وأسئلة الكتابة من الاختبارات السابقة، ونقاط كل درس.','Every chapter in one place: key points, traps, written past-exam questions and every lesson\u2019s points.')}</p><div class="row revjump">${CHAPTERS.map(ch=>`<button type="button" class="btn ghost" data-rvjump="rv${ch.num}">${ch.num}</button>`).join('')}</div></header>${cards}</div>`;
+ const chv=[...app.querySelectorAll('.view')].filter(v=>/^v-c/.test(v.id)).pop();chv.insertAdjacentHTML('afterend',view);
+ const cht=[...app.querySelectorAll('.tab')].filter(t=>/^c/.test(t.dataset.view)).pop();
+ cht.insertAdjacentHTML('afterend',`<button type="button" class="tab extab" data-view="rev"><b>${T('المراجعة','Final review')}</b><small>${T('ليلة الفاينل','Night before the final')}</small></button>`);
+ let tasksOn=false;
+ const initTasks=()=>{if(tasksOn||typeof taskBox!=='function')return;tasksOn=true;
+  CHAPTERS.forEach(ch=>{const ws=((ch.test&&ch.test.written)||[]).filter(isPast);ws.forEach((t,k)=>{const el=document.getElementById(`rw${ch.num}-${k}`);
+   if(el)taskBox(el,t,`rwa${ch.num}-${k}`,()=>!!(state.ex&&state.ex['r'+ch.num+'-'+k]),()=>{state.ex=state.ex||{};state.ex['r'+ch.num+'-'+k]=1;save()},T('سؤال ','Question ')+(k+1)+T(' من ',' of ')+ws.length)})})};
+ window.__rvInit=initTasks;
+ document.getElementById('v-rev').addEventListener('click',e=>{const j=e.target.closest('[data-rvjump]');if(j){const t=document.getElementById(j.dataset.rvjump);if(t){if(t.classList.contains('shut')&&typeof openL==='function')openL(t,true);t.scrollIntoView({behavior:'smooth'})}return}
+  const g=e.target.closest('[data-rvgo]');if(g){show(g.dataset.rvgo);const t=document.getElementById(g.dataset.rvt);if(t){if(typeof openL==='function')openL(t,true);setTimeout(()=>t.scrollIntoView({behavior:'smooth'}),80)}}});
+}catch(err){console.error('final review',err)}})();
 function refresh(){
   let total=0,n=0;
   CHAPTERS.forEach(ch=>{const c=ch.num;
@@ -5954,6 +6012,7 @@ function refresh(){
     const cnt=ch.lessons.filter((_,k)=>done(c,k+1)).length,tb=document.querySelector(`.tab[data-view="c${c}"] small`);tb.textContent=`${ch.short} · ${cnt}/${ch.lessons.length}`});
   MIDTERMS.forEach((m,k)=>{const s=state.mid[k+1],b=document.querySelector(`#mid${k+1} .badge`);b.textContent=s!==undefined?`Best score ${s}/${m.mc.length+m.tf.length}`:''});
   const v=state.view||'c1',rs=document.getElementById('reset');
+  if(v==='rev'){if(window.__rvInit)window.__rvInit();document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent=(window.__LANG==='en'?'Final review: ':'المراجعة: ')+CHAPTERS.length+(window.__LANG==='en'?' chapters':' فصول');rs.textContent=window.__LANG==='en'?'Start from the beginning':'ابدأ من جديد';return}
   const XS=EXAMSETS.find(st=>st.id===v);
   if(XS){const ix=MIDTERMS.map((m,k)=>m.set===v?k+1:0).filter(Boolean),tried=ix.filter(n=>state.mid[n]!==undefined).length;
     document.getElementById('dots').innerHTML=ix.map((n,j)=>`<span class="dot ${state.mid[n]!==undefined?'on':''}" title="Model ${j+1}"></span>`).join('');
