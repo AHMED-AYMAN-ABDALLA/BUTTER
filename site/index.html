@@ -1106,6 +1106,21 @@ html.plmodal{overflow:hidden}
 @keyframes plbounce{50%{transform:scale(1.2) rotate(-8deg)}}
 @keyframes plfall{to{transform:translateY(130px) rotate(540deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.plcele,.plcbig,.plconf i{animation:none}.plconf{display:none}}
+#hrcele{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,12,20,.55);backdrop-filter:blur(3px);animation:hrfade .25s ease}
+#hrcele.out{opacity:0;transition:opacity .3s}
+.hrconf{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hrconf i{position:absolute;top:-14px;left:var(--x);width:9px;height:14px;border-radius:2px;background:hsl(calc(var(--i)*29),88%,60%);transform:rotate(var(--r));animation:hrfall 2.6s var(--d) cubic-bezier(.25,.6,.45,1) forwards}
+.hrconf i:nth-child(3n){width:8px;height:8px;border-radius:50%}
+.hrbox{position:relative;max-width:22rem;width:100%;text-align:center;padding:1.6rem 1.3rem 1.3rem;border-radius:24px;background:var(--surface);border:1px solid color-mix(in srgb,var(--bc) 55%,var(--line));box-shadow:0 24px 70px rgba(0,0,0,.45),0 0 0 6px color-mix(in srgb,var(--bc) 22%,transparent);animation:plpop .5s cubic-bezier(.2,1.4,.4,1)}
+.hrbig{display:inline-grid;place-items:center;width:96px;height:96px;border-radius:50%;color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--bc) 60%,#fff),var(--bc));box-shadow:0 0 0 6px color-mix(in srgb,var(--bc) 25%,transparent),0 10px 30px color-mix(in srgb,var(--bc) 50%,transparent);animation:hrspin 1.2s ease-out}
+.hrkick{margin:.9rem 0 .2rem;color:var(--muted);font-size:.9rem}
+.hrbox h2{margin:0;font-size:1.45rem}
+.hrpts{margin:.5rem auto 0;display:inline-block;padding:.25rem .8rem;border-radius:99px;font-weight:700;color:#7a5a00;background:#FCE9A8}
+.hrsub{margin:.7rem 0 1rem;color:var(--muted);font-size:.9rem}
+@keyframes hrfall{to{transform:translateY(110vh) rotate(calc(var(--r) + 720deg));opacity:.2}}
+@keyframes hrfade{from{opacity:0}}
+@keyframes hrspin{from{transform:scale(.3) rotate(-200deg)}70%{transform:scale(1.12) rotate(10deg)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.hrconf{display:none}.hrbox,.hrbig{animation:none}}
 /* ---------- exam dates step ---------- */
 .plexams2{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.7rem;margin:1rem 0}
 .plexc{--c:var(--accent);padding:.9rem;border-radius:18px;border:1.5px solid color-mix(in srgb,var(--c) 55%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--c) 10%,transparent),transparent 70%),var(--surface);display:grid;gap:.6rem}
@@ -2118,6 +2133,6 @@ window.__extLoad = cid => window.__EXT_SRC[cid] ? Promise.resolve(window.__EXT_S
 <script src="courses.js?v=4b1954c697"></script>
 
 <!-- ===================== 3. APP ===================== -->
-<script src="app.js?v=0d857f5b89"></script>
+<script src="app.js?v=713ae787ef"></script>
 </body>
 </html>

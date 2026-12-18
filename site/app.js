@@ -516,7 +516,7 @@ function landingHTML() {
 const badgeDef = id => BADGES.find(b => b.id === id) || BADGES[BADGES.length - 1];
 const badgeIcon = (b, size) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${badgeDef(b.t).icon}"/></svg>`;
 const BADGE_EN = { star: 'Outstanding', trophy: 'Top of the course', flame: 'Persistent', trend: 'Great progress', check: 'Finished the course', medal: 'Helps classmates', spark: 'Special badge' };
-const badgeName = b => b.t === 'spark' && b.n ? b.n : T(badgeDef(b.t).name, BADGE_EN[b.t] || badgeDef(b.t).name);
+const badgeName = b => b.t === 'spark' && b.n ? b.n : T(badgeDef(b.t).name, BADGE_EN[b.t] || (badgeDef(b.t).hours ? `${badgeDef(b.t).hours} study hours` : badgeDef(b.t).name));
 const courseAr = c => { const m = COURSE_META.find(x => x.id === c); return m ? T(m.ar, m.en) : ''; };
 const badgeStars = b => badgeDef(b.t).stars || 1;
 const totalStars = () => Stats.badges().reduce((a, b) => a + badgeStars(b), 0);
@@ -527,6 +527,7 @@ function starsHTML() {
 }
 function starsInline() { const n = totalStars(); return n ? ` ${starRow(n, 'stars sm')}` : ''; }
 function holders(b) {
+  if (b.auto) return '';
   const c = Stats.badgeCounts(); const n = b.t === 'spark' ? (c.spark || {})[b.n.replace(/[.#$\[\]\/]/g, '')] : c[b.t];
   if (!Number.isInteger(n) || n < 1) return '';
   if (UI_EN()) return n === 1 ? 'Only you have this badge' : `${n} people have it`;
@@ -546,7 +547,7 @@ function badgesHTML() {
       <span class="bico">${badgeIcon(b, 22)}</span>
       <div><b>${esc(badgeName(b))}</b>${starRow(badgeStars(b), 'stars sm')}
       <small>${[b.c ? esc(courseAr(b.c)) : '', holders(b)].filter(Boolean).join(' · ')}</small></div></div>`).join('')}</div>
-    <p class="bnote">${T('كل شارة لها نجوم ونقاط، وتتجمع لين نهاية الترم. كمّل!', 'Every badge adds stars and points until the end of the term. Keep going!')}</p></div></section>`;
+    <p class="bnote">${T('كل شارة لها نجوم ونقاط، وتتجمع لين نهاية الترم. وكل 5 ساعات مذاكرة تعطيك شارة جديدة و10 نقاط (لين 70 ساعة). كمّل!', 'Every badge adds stars and points until the end of the term. Every 5 study hours earn a new badge and 10 points (up to 70 hours). Keep going!')}</p></div></section>`;
 }
 
 function selectCourse(cid, fromHash, view) {
@@ -993,7 +994,7 @@ const NameCheck = (() => {
   return { check, setExtra, rudeText };
 })();
 
-const BADGES = [{"id": "star", "stars": 4, "name": "متميز", "desc": "أداء متميز في المذاكرة والاختبارات", "color": "#C9A227", "points": 30, "icon": "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"}, {"id": "trophy", "stars": 5, "name": "الأول على المادة", "desc": "أعلى إنجاز في المادة", "color": "#B07A12", "points": 50, "icon": "M7 4h10v3a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 12v4M8 20h8M10 16h4l1 4H9z"}, {"id": "flame", "stars": 3, "name": "مثابر", "desc": "ملتزم بالمذاكرة باستمرار", "color": "#D9622B", "points": 20, "icon": "M12 3c1.2 3.3 5 5 5 9.5a5 5 0 0 1-10 0c0-2.4 1.2-3.9 2.5-5 .1 1.8.9 2.9 2.2 3.4.6-2.6-.6-5.4.3-7.9z"}, {"id": "trend", "stars": 2, "name": "تقدم ملحوظ", "desc": "تحسن واضح في الأداء", "color": "#2E8B7A", "points": 15, "icon": "M3 17l6-6 4 4 8-8M15 7h6v6"}, {"id": "check", "stars": 3, "name": "أنهى المادة", "desc": "خلّص المادة كاملة", "color": "#3C8D40", "points": 25, "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.2l2.8 2.8L16.2 9.5"}, {"id": "medal", "stars": 3, "name": "يساعد زملاءه", "desc": "يشارك ويساعد غيره", "color": "#6B5BB5", "points": 20, "icon": "M8 3l4 6 4-6M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 13l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 15.3l2-.3z"}, {"id": "hrs5", "stars": 1, "name": "5 ساعات مذاكرة", "desc": "ذاكر 5 ساعات في زبدة", "color": "#2E8B9A", "points": 10, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 5}, {"id": "hrs10", "stars": 2, "name": "10 ساعات مذاكرة", "desc": "ذاكر 10 ساعات في زبدة", "color": "#2F7FC1", "points": 20, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 10}, {"id": "hrs25", "stars": 3, "name": "25 ساعة مذاكرة", "desc": "ذاكر 25 ساعة في زبدة", "color": "#5B4BC4", "points": 35, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 25}, {"id": "hrs50", "stars": 4, "name": "50 ساعة مذاكرة", "desc": "ذاكر 50 ساعة في زبدة", "color": "#9A3FB0", "points": 60, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 50}, {"id": "hrs100", "stars": 5, "name": "100 ساعة مذاكرة", "desc": "ذاكر 100 ساعة في زبدة", "color": "#B07A12", "points": 100, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 100}, {"id": "spark", "stars": 1, "name": "شارة خاصة", "desc": "تكتب اسمها بنفسك", "color": "#A0436B", "points": 10, "icon": "M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"}];
+const BADGES = [{"id": "star", "stars": 4, "name": "متميز", "desc": "أداء متميز في المذاكرة والاختبارات", "color": "#C9A227", "points": 30, "icon": "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"}, {"id": "trophy", "stars": 5, "name": "الأول على المادة", "desc": "أعلى إنجاز في المادة", "color": "#B07A12", "points": 50, "icon": "M7 4h10v3a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 12v4M8 20h8M10 16h4l1 4H9z"}, {"id": "flame", "stars": 3, "name": "مثابر", "desc": "ملتزم بالمذاكرة باستمرار", "color": "#D9622B", "points": 20, "icon": "M12 3c1.2 3.3 5 5 5 9.5a5 5 0 0 1-10 0c0-2.4 1.2-3.9 2.5-5 .1 1.8.9 2.9 2.2 3.4.6-2.6-.6-5.4.3-7.9z"}, {"id": "trend", "stars": 2, "name": "تقدم ملحوظ", "desc": "تحسن واضح في الأداء", "color": "#2E8B7A", "points": 15, "icon": "M3 17l6-6 4 4 8-8M15 7h6v6"}, {"id": "check", "stars": 3, "name": "أنهى المادة", "desc": "خلّص المادة كاملة", "color": "#3C8D40", "points": 25, "icon": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.2l2.8 2.8L16.2 9.5"}, {"id": "medal", "stars": 3, "name": "يساعد زملاءه", "desc": "يشارك ويساعد غيره", "color": "#6B5BB5", "points": 20, "icon": "M8 3l4 6 4-6M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 13l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 15.3l2-.3z"}, {"id": "hrs5", "stars": 1, "name": "5 ساعات مذاكرة", "desc": "ذاكر 5 ساعات في زبدة", "color": "#2E8B9A", "points": 10, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 5}, {"id": "hrs10", "stars": 1, "name": "10 ساعات مذاكرة", "desc": "ذاكر 10 ساعات في زبدة", "color": "#2F7FC1", "points": 10, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 10}, {"id": "hrs15", "stars": 1, "name": "15 ساعة مذاكرة", "desc": "ذاكر 15 ساعة في زبدة", "color": "#3D6FD0", "points": 10, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 15}, {"id": "hrs20", "stars": 1, "name": "20 ساعة مذاكرة", "desc": "ذاكر 20 ساعة في زبدة", "color": "#4B5FCF", "points": 10, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 20}, {"id": "hrs25", "stars": 1, "name": "25 ساعة مذاكرة", "desc": "ذاكر 25 ساعة في زبدة", "color": "#5B4BC4", "points": 10, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 25}, {"id": "hrs30", "stars": 1, "name": "30 ساعة مذاكرة", "desc": "ذاكر 30 ساعة في زبدة", "color": "#6E45BE", "points": 10, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 30}, {"id": "hrs35", "stars": 1, "name": "35 ساعة مذاكرة", "desc": "ذاكر 35 ساعة في زبدة", "color": "#8040B6", "points": 10, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 35}, {"id": "hrs40", "stars": 1, "name": "40 ساعة مذاكرة", "desc": "ذاكر 40 ساعة في زبدة", "color": "#9A3FB0", "points": 10, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 40}, {"id": "hrs45", "stars": 1, "name": "45 ساعة مذاكرة", "desc": "ذاكر 45 ساعة في زبدة", "color": "#AD3E92", "points": 10, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 45}, {"id": "hrs50", "stars": 1, "name": "50 ساعة مذاكرة", "desc": "ذاكر 50 ساعة في زبدة", "color": "#BE4371", "points": 10, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 50}, {"id": "hrs55", "stars": 1, "name": "55 ساعة مذاكرة", "desc": "ذاكر 55 ساعة في زبدة", "color": "#C9542F", "points": 10, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 55}, {"id": "hrs60", "stars": 1, "name": "60 ساعة مذاكرة", "desc": "ذاكر 60 ساعة في زبدة", "color": "#C9782A", "points": 10, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 60}, {"id": "hrs65", "stars": 1, "name": "65 ساعة مذاكرة", "desc": "ذاكر 65 ساعة في زبدة", "color": "#C9962A", "points": 10, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 65}, {"id": "hrs70", "stars": 1, "name": "70 ساعة مذاكرة", "desc": "ذاكر 70 ساعة في زبدة", "color": "#B07A12", "points": 10, "icon": "M7 3h10M7 21h10M8 3c0 4 4 5.5 4 9s-4 5-4 9M16 3c0 4-4 5.5-4 9s4 5 4 9M10 18h4", "hours": 70}, {"id": "spark", "stars": 1, "name": "شارة خاصة", "desc": "تكتب اسمها بنفسك", "color": "#A0436B", "points": 10, "icon": "M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"}];
 const TAGS = [{"name": "متميز", "color": "#B07A12"}, {"name": "مجتهد", "color": "#2E8B7A"}, {"name": "منتظم", "color": "#3C6E9E"}, {"name": "يحتاج متابعة", "color": "#D9622B"}, {"name": "متعثر", "color": "#B0372E"}];
 
 const Stats = (() => {
@@ -1192,7 +1193,7 @@ const Stats = (() => {
   }
   const SEEN_KEY = 'study-badges-seen';
   const seenBadges = () => { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); } catch (e) { return []; } };
-  function markBadgesSeen() { try { localStorage.setItem(SEEN_KEY, JSON.stringify(st.bd.map(b => b.k))); } catch (e) {} if (onChange) onChange(); }
+  function markBadgesSeen() { try { localStorage.setItem(SEEN_KEY, JSON.stringify(allBadges().map(b => b.k))); } catch (e) {} if (onChange) onChange(); }
 
   const once = key => { try { if (sessionStorage.getItem(key)) return false; sessionStorage.setItem(key, '1'); } catch (e) {} return true; };
 
@@ -1372,6 +1373,31 @@ const Stats = (() => {
     }
     return Math.max(local, serverSec || 0);
   }
+  /* study-hour badges: one every 5 hours up to 70, worked out from the person's own study time (server total or this
+     browser's, whichever is larger), so everyone who already studied gets the ones they reached. Hour badges the admin
+     gave by hand are left out so nobody counts twice. */
+  const HOUR_STEPS = BADGES.filter(b => b.hours).map(b => b.hours).sort((a, b) => a - b);
+  const hoursReached = sec => HOUR_STEPS.filter(h => sec >= h * 3600);
+  function hourBadges() {
+    const sec = studySec(() => { checkHours(); if (onChange) onChange(); });
+    return hoursReached(sec).reverse().map(h => { const d = BADGES.find(b => b.hours === h);
+      return { k: 'hrs-' + h, t: d.id, n: '', m: '', c: '', at: 0, p: d.points, auto: true }; });
+  }
+  const allBadges = () => st.bd.filter(b => !/^hrs\d/.test(b.t)).concat(hourBadges());
+  /* a celebration (and its sound) each time the total passes a new 5 hours */
+  const HRS_SEEN = 'study-hours-celebrated';
+  function checkHours() {
+    if (!st.name || st.banned) return;
+    const r = hoursReached(studySec(() => checkHours())), top = r.length ? r[r.length - 1] : 0;
+    let seen = null; try { const v = localStorage.getItem(HRS_SEEN); seen = v === null ? null : +v || 0; } catch (e) { return; }
+    if (seen !== null && top <= seen) return;
+    try { localStorage.setItem(HRS_SEEN, String(top)); } catch (e) {}
+    if (!top) return;
+    const d = BADGES.find(b => b.hours === top), more = seen === null ? r.length : r.filter(h => h > seen).length;
+    if (window.__hoursCelebrate) window.__hoursCelebrate(top, more * d.points);
+  }
+  setInterval(() => { if (document.visibilityState === 'visible') checkHours(); }, 30000);
+  setTimeout(checkHours, 4000);
   function setChapter(ch) { const key = COURSE && validCh(ch) ? COURSE + ':' + ch : null; if (key !== curCh) { flush(); curCh = key; } }
 
   async function setName(raw) {
@@ -1396,7 +1422,7 @@ const Stats = (() => {
   return { visit, enterCourse, mark, open, read: readTo, quiz, exam, review, setChapter, setName, studySec, ping: () => { lastInput = Date.now(); },
     uid: () => st.id, post: send,
     name: () => (st.f.n ? st.name : ''), draft: () => st.name,
-    badges: () => st.bd.slice(), newBadges: () => { const s0 = new Set(seenBadges()); return st.bd.filter(b => !s0.has(b.k)); }, markBadgesSeen, refreshBadges: loadBadges, badgeCounts: () => badgeCounts, banned: () => st.banned, onChange: fn => { onChange = fn; } };
+    badges: () => allBadges(), newBadges: () => { const s0 = new Set(seenBadges()); return allBadges().filter(b => !s0.has(b.k)); }, markBadgesSeen, refreshBadges: loadBadges, badgeCounts: () => badgeCounts, banned: () => st.banned, onChange: fn => { onChange = fn; } };
 })();
 
 /* ---------- 3.10 Events ---------- */
@@ -3475,6 +3501,42 @@ const Plan = (() => {
     _debug: { get P() { return P; }, get EV() { return EV; }, get TIMER() { return TIMER; }, get QUIZ() { return QUIZ; }, get PREVIEW() { return PREVIEW; } },
   };
 })();
+
+/* every 5 study hours: a celebration on the screen with a short cheerful sound (made in the browser, no files) */
+window.__hoursCelebrate = (h, pts) => {
+  const old = document.getElementById('hrcele'); if (old) old.remove();
+  const el = document.createElement('div'); el.id = 'hrcele'; el.setAttribute('dir', DIR());
+  const bits = Array.from({ length: 60 }, (_, i) => `<i style="--i:${i};--x:${(i * 41) % 100}%;--d:${(i % 7) * 90}ms;--r:${(i * 53) % 360}deg"></i>`).join('');
+  const d = BADGES.find(b => b.hours === h) || {}, next = BADGES.find(b => b.hours === h + 5);
+  el.innerHTML = `<div class="hrconf" aria-hidden="true">${bits}</div>
+    <div class="hrbox" role="dialog" aria-modal="true" aria-labelledby="hrttl" style="--bc:${d.color || '#C9A227'}">
+      <span class="hrbig" aria-hidden="true">${badgeIcon({ t: d.id }, 58)}</span>
+      <p class="hrkick">${T('مبروك! شارة جديدة', 'Congratulations! A new badge')}</p>
+      <h2 id="hrttl">${T(`وصلت ${h} ${h > 10 ? 'ساعة' : 'ساعات'} مذاكرة`, `You reached ${h} study hours`)}</h2>
+      <p class="hrpts">+${pts} ${T('نقطة', 'points')}</p>
+      <p class="hrsub">${next ? T(`الشارة الجاية عند ${next.hours} ساعة. كمّل!`, `Next badge at ${next.hours} hours. Keep going!`) : T('وصلت آخر شارة ساعات. أسطورة!', 'You reached the last hours badge. Legendary!')}</p>
+      <button type="button" class="btn pri" data-hrok>${T('يا سلام!', 'Awesome!')}</button></div>`;
+  const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 300); };
+  el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-hrok]')) close(); });
+  document.body.appendChild(el); const b = el.querySelector('[data-hrok]'); if (b) b.focus({ preventScroll: true });
+  setTimeout(() => { if (el.isConnected) close(); }, 12000);
+  try {
+    const PP = Plan._debug.P; if (PP && PP.settings && PP.settings.sound === false) return;
+    const ac = window.__zAC = window.__zAC || new (window.AudioContext || window.webkitAudioContext)(), t0 = ac.currentTime + 0.05;
+    if (ac.state === 'suspended') ac.resume();
+    const tone = (f, t, len, vol, type) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + len + 0.02); };
+    [523, 659, 784, 1047].forEach((f, i) => tone(f, t0 + i * 0.11, 0.35, 0.16));
+    [1047, 1319, 1568].forEach(f => tone(f, t0 + 0.5, 0.9, 0.09));
+    for (let i = 0; i < 10; i++) tone(2000 + ((i * 337) % 1800), t0 + 0.55 + i * 0.07, 0.12, 0.035, 'sine');   // sparkles
+    /* a little pop like a party popper: a short burst of noise */
+    const n = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.25), ac.sampleRate), dd = n.getChannelData(0);
+    for (let i = 0; i < dd.length; i++) dd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / dd.length, 4);
+    const src = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = n; hp.type = 'highpass'; hp.frequency.value = 1200; g.gain.value = 0.25;
+    src.connect(hp); hp.connect(g); g.connect(ac.destination); src.start(t0);
+  } catch (e) {}
+};
 
 /* frame pages report quiz results to the plan too */
 { const h0 = window.__extHook; window.__extHook = (t, d) => { h0(t, d); try { Plan.onExt(t, d); } catch (e) {} }; }
