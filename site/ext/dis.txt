@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>window.__LX_COURSE="dis";</script><link rel="stylesheet" href="/vendor/katex/katex.min.css"><script src="/vendor/katex/katex.min.js"></script><style>/* «زبدة» math problems: one problem at a time, its solution step by step */
+<script>window.__LX_COURSE="dis";</script><link rel="stylesheet" href="/vendor/katex/katex.min.css"><script src="/vendor/katex/katex.min.js"></script><style>.partlab{margin:26px 0 12px;padding:9px 14px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:15px;line-height:1.3}
+/* «زبدة» math problems: one problem at a time, its solution step by step */
 .zm{--zm-eq:var(--accent-soft);font-size:15.5px;line-height:1.75}
 .zm .katex{font-size:1.08em;direction:ltr;unicode-bidi:isolate}
 .zm .katex-display{display:inline-block;max-width:100%;margin:.35em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0;text-align:initial;vertical-align:middle}
@@ -1276,6 +1277,17 @@ for(var k in T){if(ZMD[k])ZMD[k].T=T[k];}})();
   }
 
   /* ---------- lesson ---------- */
+  function inner(ch, l, k) {
+    var c = ch.num, i = k + 1, key = c + '-' + i, d = D[key], P = d.P || [];
+    var h = '<div class="zm" data-key="' + key + '">';
+    h += '<p class="zm-intro">' + P.length + (P.length === 1 ? ' مسألة' : P.length <= 10 ? ' مسائل' : ' مسألة') + ' بترتيب الدرس. كل مسألة: السؤال، فهمه، القانون، الحل خطوة بخطوة، الزبدة، ثم مسألة تجربها بنفسك.' + (d.intro ? ' ' + m(d.intro) : '') + '</p>';
+    h += '<div class="zm-tabs" role="tablist">' + P.map(function (p, j) { return '<button type="button" class="zm-tab' + (p.src && isPast(p.src) ? '' : ' t2') + '" data-zm="tab" data-j="' + j + '" aria-current="' + (j ? 'false' : 'true') + '">مسألة ' + (j + 1) + '</button>'; }).join('') + '</div>';
+    h += P.map(function (p, j) { return probHTML(key, p, j); }).join('');
+    h += '<div class="zm-foot"><button type="button" class="btn ghost" data-zm="pprev" disabled>المسألة السابقة</button><button type="button" class="btn" data-zm="pnext">' + (P.length > 1 ? 'المسألة التالية' : 'لاختبار الدرس') + '</button></div>';
+    if (d.T && d.T.length) h += '<div class="zm-sec" style="margin-top:18px">' + testHTML(key, d.T) + '</div>';
+    if (d.S && d.S.length) h += '<div class="zm-sec" style="margin-top:14px">' + sumHTML(d.S) + '</div>';
+    return h + '</div>';
+  }
   function lesson(ch, l, k) {
     var c = ch.num, i = k + 1, key = c + '-' + i, d = D[key], last = i === ch.lessons.length, next = last ? 'lf' + c : 'l' + c + '-' + (i + 1);
     var P = d.P || [];
@@ -1402,7 +1414,7 @@ for(var k in T){if(ZMD[k])ZMD[k].T=T[k];}})();
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && e.target.matches && e.target.matches('.zm-pr input')) { e.preventDefault(); check(e.target.closest('.zm-pr')); }
   });
-  window.ZM = { has: function (c, i) { return !!D[c + '-' + i]; }, lesson: lesson, m: m, num: num };
+  window.ZM = { has: function (c, i) { return !!D[c + '-' + i]; }, lesson: lesson, inner: inner, m: m, num: num };
 })();
 </script>
 <script>
@@ -5083,18 +5095,20 @@ function initDemo(id,l){
 
 /* ---------- lesson markup ---------- */
 function lessonHTML(ch,l,k){
-  if(window.ZM&&ZM.has(ch.num,k+1))return ZM.lesson(ch,l,k);
+  const zmIn=(window.ZM&&ZM.has(ch.num,k+1))?ZM.inner(ch,l,k):'';
   const i=k+1,c=ch.num,id=`l${c}-${i}`,last=i===ch.lessons.length,next=last?`lf${c}`:`l${c}-${i+1}`;
   const errs=l.errs&&l.errs.length?`<ul class="errs">${l.errs.map(([a,b])=>`<li><span class="in">${esc(a)}</span><span class="msg">${esc(b)}</span></li>`).join('')}</ul>`:'';
   return `<section class="lesson" id="${id}" data-c="${c}" data-i="${i}">
   <div class="lh"><span class="num">${i}</span><div><p class="eyebrow">${l.slide}</p><h2>${l.title}</h2></div><span class="badge"></span></div>
   <div class="lbody">
+   ${zmIn?`<p class="partlab">الجزء النظري</p>`:''}
    <p class="idea">${l.idea}</p>
    <div class="step"><span class="sn">١</span><div class="sc"><h3>وش هو؟</h3>${l.what}${l.browsers?`<div class="brow"><p>في المتصفحات وقت كتابة الكتاب (2013):</p><ul>${l.browsers}</ul></div>`:''}${l.warn?`<div class="warn">${l.warn}</div>`:''}${l.how?`<div class="how">${l.how}</div>`:''}</div></div>
    <div class="step"><span class="sn">٢</span><div class="sc"><h3>كيف تكتبه أو تحلّه؟</h3><pre dir="ltr" data-lang="${l.lang||'html'}">${hlCode(l.code,l.lang)}</pre>${l.fmt&&l.fmt.length?`<div class="fmt">${l.fmt.map(([a,b])=>`<span><small>${a}</small>${esc(b)}</span>`).join('')}</div>`:''}${l.extra||''}</div></div>
    <div class="step"><span class="sn">٣</span><div class="sc"><h3>جرّبه بيدك</h3>${demoHTML(l,id)}</div></div>
    <div class="step"><span class="sn">٤</span><div class="sc"><h3>وش يصير لو غلطت؟</h3><p>${l.errIntro||''}</p>${errs}${l.errOutro||''}</div></div>
    <div class="step"><span class="sn">٥</span><div class="sc"><h3>احفظ للاختبار</h3><div class="exam"><ol>${l.exam.map(x=>`<li>${exFmt(x)}</li>`).join('')}</ol></div></div></div>
+   ${zmIn?`<p class="partlab">الجزء العملي</p><div class="step"><span class="sn">٦</span><div class="sc"><h3>العملي: مسائل محلولة خطوة بخطوة</h3>${zmIn}</div></div>`:''}
    <div class="skipq"><span>الاختبار والتطبيق اختياريين.</span><button type="button" class="linkbtn" data-skip="t${c}-${i}">تخطَّ الاختبار</button><button type="button" class="linkbtn" data-go="${next}">${last?'روح لاختبار الشابتر':'روح للدرس التالي'}</button></div>
    <div class="box quiz" id="q${c}-${i}" dir="ltr" lang="en" style="margin-top:10px"></div>
    <div class="box task" id="t${c}-${i}"></div>
@@ -7269,18 +7283,20 @@ function initDemo(id,l){
 
 /* ---------- lesson markup ---------- */
 function lessonHTML(ch,l,k){
-  if(window.ZM&&ZM.has(ch.num,k+1))return ZM.lesson(ch,l,k);
+  const zmIn=(window.ZM&&ZM.has(ch.num,k+1))?ZM.inner(ch,l,k):'';
   const i=k+1,c=ch.num,id=`l${c}-${i}`,last=i===ch.lessons.length,next=last?`lf${c}`:`l${c}-${i+1}`;
   const errs=l.errs&&l.errs.length?`<ul class="errs">${l.errs.map(([a,b])=>`<li><span class="in">${esc(a)}</span><span class="msg">${esc(b)}</span></li>`).join('')}</ul>`:'';
   return `<section class="lesson" id="${id}" data-c="${c}" data-i="${i}">
   <div class="lh"><span class="num">${i}</span><div><p class="eyebrow">${l.slide}</p><h2>${l.title}</h2></div><span class="badge"></span></div>
   <div class="lbody">
+   ${zmIn?`<p class="partlab">The theory part</p>`:''}
    <p class="idea">${l.idea}</p>
    <div class="step"><span class="sn">1</span><div class="sc"><h3>What is it?</h3>${l.what}${l.browsers?`<div class="brow"><p>Browser support when the book was written (2013):</p><ul>${l.browsers}</ul></div>`:''}${l.warn?`<div class="warn">${l.warn}</div>`:''}${l.how?`<div class="how">${l.how}</div>`:''}</div></div>
    <div class="step"><span class="sn">2</span><div class="sc"><h3>How do you write or solve it?</h3><pre dir="ltr" data-lang="${l.lang||'html'}">${hlCode(l.code,l.lang)}</pre>${l.fmt&&l.fmt.length?`<div class="fmt">${l.fmt.map(([a,b])=>`<span><small>${a}</small>${esc(b)}</span>`).join('')}</div>`:''}${l.extra||''}</div></div>
    <div class="step"><span class="sn">3</span><div class="sc"><h3>Try it yourself</h3>${demoHTML(l,id)}</div></div>
    <div class="step"><span class="sn">4</span><div class="sc"><h3>What happens if you get it wrong?</h3><p>${l.errIntro||''}</p>${errs}${l.errOutro||''}</div></div>
    <div class="step"><span class="sn">5</span><div class="sc"><h3>Memorize for the exam</h3><div class="exam"><ol>${l.exam.map(x=>`<li>${exFmt(x)}</li>`).join('')}</ol></div></div></div>
+   ${zmIn?`<p class="partlab">The practice part</p><div class="step"><span class="sn">6</span><div class="sc"><h3>Practice: solved problems, step by step</h3>${zmIn}</div></div>`:''}
    <div class="skipq"><span>The quiz and the practice are optional.</span><button type="button" class="linkbtn" data-skip="t${c}-${i}">Skip the quiz</button><button type="button" class="linkbtn" data-go="${next}">${last?'Go to the chapter test':'Go to the next lesson'}</button></div>
    <div class="box quiz" id="q${c}-${i}" dir="ltr" lang="en" style="margin-top:10px"></div>
    <div class="box task" id="t${c}-${i}"></div>
