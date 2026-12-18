@@ -1106,6 +1106,14 @@ html.plmodal{overflow:hidden}
 @keyframes plbounce{50%{transform:scale(1.2) rotate(-8deg)}}
 @keyframes plfall{to{transform:translateY(130px) rotate(540deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.plcele,.plcbig,.plconf i{animation:none}.plconf{display:none}}
+.newc{position:relative;display:flex;gap:.8rem;align-items:flex-start;margin:0 0 1rem;padding:.9rem 1rem;border-radius:18px;background:color-mix(in srgb,#E0A91B 12%,var(--surface));border:1px solid color-mix(in srgb,#E0A91B 45%,var(--line));animation:plpop .45s cubic-bezier(.2,1.4,.4,1)}
+.newci{font-size:1.6rem;line-height:1}
+.newcb{flex:1;min-width:0}.newcb b{display:block;margin-bottom:.45rem}
+.newcl{display:flex;flex-wrap:wrap;gap:.4rem}
+.newcc{font:inherit;font-size:.85rem;font-weight:600;padding:.35rem .75rem;border-radius:99px;border:1px solid color-mix(in srgb,#E0A91B 55%,var(--line));background:var(--surface);color:var(--text);cursor:pointer}
+.newcc:hover{background:color-mix(in srgb,#E0A91B 18%,var(--surface))}
+.newcx{position:absolute;top:.4rem;inset-inline-end:.5rem;font-size:1rem;color:var(--muted)}
+.cnew{display:inline-block;margin-inline-start:.35rem;padding:.05rem .45rem;border-radius:99px;font-style:normal;font-size:.7rem;font-weight:700;color:#7a5a00;background:#FCE9A8;vertical-align:middle}
 #hrcele{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,12,20,.55);backdrop-filter:blur(3px);animation:hrfade .25s ease}
 #hrcele.out{opacity:0;transition:opacity .3s}
 .hrconf{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -2130,9 +2138,9 @@ window.__extLoad = cid => window.__EXT_SRC[cid] ? Promise.resolve(window.__EXT_S
 <div class="wrap" id="app"></div>
 
 <!-- ===================== 2. DATA ===================== -->
-<script src="courses.js?v=4b1954c697"></script>
+<script src="courses.js?v=37e606fb34"></script>
 
 <!-- ===================== 3. APP ===================== -->
-<script src="app.js?v=713ae787ef"></script>
+<script src="app.js?v=ab91cf3a5f"></script>
 </body>
 </html>
