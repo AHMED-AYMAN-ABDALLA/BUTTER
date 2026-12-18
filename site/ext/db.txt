@@ -13919,21 +13919,24 @@ function qStem(raw) {
     return `<div class="qtext">${blockEn(str)}</div>`;
   }
   // SQL written on one line
-  const m = str.match(/\b(create\s+(or\s+replace\s+)?(function|procedure|trigger|table|view)\b|select\b|with\s+(recursive\s+)?\w+\s*(\(|as)|insert\s+into\b|update\s+\w+\s+set\b|delete\s+from\b)/i);
+  const m = str.match(/\b(create\s+(or\s+replace\s+)?(function|procedure|trigger|table|view)\b|select\s+(distinct\s+|\*|[\w.()*]+\s*(,|from\b|as\b|\())|with\s+(recursive\s+)?\w+\s*(\(|as)|insert\s+into\b|update\s+\w+\s+set\b|delete\s+from\b)/i);
   if (!m) return `<div class="qtext">${blockEn(str)}</div>`;
   const i = m.index;
+  if ((str.slice(0, i).match(/"/g) || []).length % 2) return `<div class="qtext">${blockEn(str)}</div>`;   // SQL inside a quoted string stays as text
   let j = str.length;
   const endm = [...str.slice(i).matchAll(/\bend\b\s*;?/gi)].pop();
   if (endm && /\bbegin\b/i.test(str.slice(i))) j = i + endm.index + endm[0].length;
-  else { const t = str.slice(i).search(/\s{2,}|\s—\s|\s(returns|is|are|displays|gives|outputs)\s*(\.\.\.|:)|\.\.\.$/i); if (t > 0) j = i + t; }
+  else { const t = str.slice(i).search(/\s{2,}|\s—\s|,?\s(returns|is|are|displays|gives|outputs|sets|works|uses|inserts|shows|deletes|keeps|with|when)\s(?!\w+\s+as\b)/i); if (t > 0) j = i + t; }
   const code = str.slice(i, j).trim();
-  if (code.length < 70 && !/;\s*\S/.test(code)) return `<div class="qtext">${blockEn(str)}</div>`;
+  const lead = str.slice(0, i).trim(), hasBlock = /\bbegin\b/i.test(code) && /\bend\b/i.test(code);
+  // a box only when the code stands on its own: a begin … end block, code the question introduces («…:» / «…?»), or code first then a separate note
+  if (!(hasBlock || /[:?]$/.test(lead) || (!lead && j < str.length)) || code.length < 40) return `<div class="qtext">${blockEn(str)}</div>`;
   const K = /\s+(?=(begin|declare|select|from|where|group\s+by|having|order\s+by|returns?|end\b|insert\s+into|values|update|set|delete\s+from|union(\s+all)?|for\s+each|referencing|after|before|when|then|else|language|as\s+\$)\b)/gi;
   let lines = code.replace(/;\s+/g, ';\n').replace(K, '\n').split('\n').map(x => x.trim()).filter(Boolean), dep = 0;
   // a function or procedure head stays together: «create function f(...) returns integer»
   const out = [];
   lines.forEach(l => { if (/^end\b/i.test(l)) dep = Math.max(0, dep - 1); out.push('  '.repeat(dep) + l); if (/^begin\b/i.test(l)) dep++; });
-  return box(str.slice(0, i).trim(), out.join('\n'), str.slice(j).trim(), 'sql');
+  return box(str.slice(0, i).trim(), out.join('\n'), str.slice(j).trim().replace(/^,\s*/, ''), 'sql');
 }
 function blockEn(s) {
   let html = '', list = false, tab = null;
