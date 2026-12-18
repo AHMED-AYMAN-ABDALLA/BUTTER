@@ -1383,7 +1383,7 @@ span.lx-flow{display:inline-flex;margin:.25rem .1rem}
  var LK='it1390-lang',TK='it1390-theme',L=null,T=null;
  try{L=localStorage.getItem(LK);T=localStorage.getItem(TK)}catch(e){}
  try{var w=JSON.parse(window.name||'{}');if(!L&&w.lang)L=w.lang;if(!T&&w.theme)T=w.theme}catch(e){}
- L=L==='en'?'en':'mix';T=(T==='light'||T==='dark')?T:'auto';
+ L=L==='en'?'en':'mix';T=(T==='light'||T==='dark'||T==='auto')?T:'light';
  window.__LANG=L;
  var root=document.getElementById('root'),de=document.documentElement;
  if(L==='en'){root.dir='ltr';root.lang='en';document.title='IT1390 Study';}
@@ -2883,6 +2883,7 @@ const ADD={
  8:A(['<b>algorithm</b> = الأفعال وترتيبها · <b>pseudocode</b> لغة غير رسمية مو لغة برمجة · البرمجة المهيكلة: sequence و selection و repetition'],['An <b>algorithm</b> = the actions and their order · <b>pseudocode</b> is informal, not a programming language · structured programming: sequence, selection, repetition']),
  9:A(['<b>for</b>: <code>for ( initialization; condition; increment )</code> · الأجزاء اختيارية بس الـ ; إجبارية · <code>&lt;</code> بدل <code>&lt;=</code> = off-by-one · شرط false من البداية = الجسم ما يتنفذ','<code>switch</code> مع <b>list-style-type</b> (أمثلة الكتاب) · scope = وين تقدر تستخدم المتغير'],['<b>for</b>: <code>for ( initialization; condition; increment )</code> · the parts are optional but the ; are required · <code>&lt;</code> instead of <code>&lt;=</code> = off-by-one · a condition false at the start = the body never runs','<code>switch</code> with <b>list-style-type</b> (the book\'s examples) · scope = where a variable can be used'])};
 REVIEW.cards.forEach(c=>{if(ADD[c.num])c.points=c.points.concat(ADD[c.num])});
+REVIEW.intro='';
 REVIEW.cards.forEach(c=>{const h=HARD[c.num];c.traps=(c.traps||[]).concat(h||[]);c.code=CODE[c.num]||[]});
 
 return {CH1,CH2,CH8,CH9,CH11,REVIEW};
@@ -5902,7 +5903,7 @@ function taskBox(box,t,taId,isDone,onDone,title){
 
 /* ---------- final review (after the last chapter) ---------- */
 function revHTML(){
-  return `<div class="view" id="v-rev" hidden><header class="chead"><p class="course">IT1390 · Final review</p><h1>المراجعة</h1><p class="lead">${REVIEW.intro}</p><div class="row revjump"><span class="pgl">روح لفصل:</span>${REVIEW.cards.map(c=>`<button type="button" class="btn ghost" onclick="document.getElementById('rv${c.num}').scrollIntoView({behavior:'smooth'})">${c.num}</button>`).join('')}</div></header>
+  return `<div class="view" id="v-rev" hidden><header class="chead"><p class="course">IT1390 · Final review</p><h1>المراجعة</h1>${REVIEW.intro?`<p class="lead">${REVIEW.intro}</p>`:''}<div class="row revjump"><span class="pgl">روح لفصل:</span>${REVIEW.cards.map(c=>`<button type="button" class="btn ghost" onclick="document.getElementById('rv${c.num}').scrollIntoView({behavior:'smooth'})">${c.num}</button>`).join('')}</div></header>
   ${REVIEW.cards.map(c=>`<section class="lesson ref rev" id="rv${c.num}"><div class="lh"><span class="num">${c.num}</span><div><p class="eyebrow">الفصل ${c.num}</p><h2>${c.title}</h2></div></div>
    <div class="lbody"><p class="note"><b>في الاختبارات السابقة:</b> ${c.past}</p>
     <h3 class="parth">أهم النقاط</h3><div class="exam"><ol>${c.points.map(x=>`<li>${x}</li>`).join('')}</ol></div>
@@ -8578,7 +8579,7 @@ function taskBox(box,t,taId,isDone,onDone,title){
 
 /* ---------- final review (after the last chapter) ---------- */
 function revHTML(){
-  return `<div class="view" id="v-rev" hidden><header class="chead"><p class="course">IT1390 · Final review</p><h1>Final review</h1><p class="lead">${REVIEW.intro}</p><div class="row revjump"><span class="pgl">Jump to chapter:</span>${REVIEW.cards.map(c=>`<button type="button" class="btn ghost" onclick="document.getElementById('rv${c.num}').scrollIntoView({behavior:'smooth'})">${c.num}</button>`).join('')}</div></header>
+  return `<div class="view" id="v-rev" hidden><header class="chead"><p class="course">IT1390 · Final review</p><h1>Final review</h1>${REVIEW.intro?`<p class="lead">${REVIEW.intro}</p>`:''}<div class="row revjump"><span class="pgl">Jump to chapter:</span>${REVIEW.cards.map(c=>`<button type="button" class="btn ghost" onclick="document.getElementById('rv${c.num}').scrollIntoView({behavior:'smooth'})">${c.num}</button>`).join('')}</div></header>
   ${REVIEW.cards.map(c=>`<section class="lesson ref rev" id="rv${c.num}"><div class="lh"><span class="num">${c.num}</span><div><p class="eyebrow">Chapter ${c.num}</p><h2>${c.title}</h2></div></div>
    <div class="lbody"><p class="note"><b>In past exams:</b> ${c.past}</p>
     <h3 class="parth">Most important points</h3><div class="exam"><ol>${c.points.map(x=>`<li>${x}</li>`).join('')}</ol></div>
