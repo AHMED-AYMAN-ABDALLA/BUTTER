@@ -12405,8 +12405,8 @@ ZB.examSets = [
     "n": 9,
     "label": "Model 4 · Final 2022",
     "past": true,
-    "note": "The complete Final 2022 around the On the Spot system. It had no MCQ section, so the Quiz 2 (2020) questions are used verbatim as MCQ. Matching items repeated from Model 1 are replaced with statements for the unused terms of the same list, and the UI principles question (repeated in Model 3) is replaced with the Trivago question from Final 2020.",
-    "noteAr": "فاينل 2022 كامل حول نظام On the Spot. ما فيه سؤال اختيار، فحطيت أسئلة كويز 2 (2020) بنصها كاختيار. بنود المطابقة اللي تكررت من نموذج 1 بدلتها بعبارات للمصطلحات الزيادة في نفس القائمة، وسؤال مبادئ الواجهة (مكرر في نموذج 3) بدلته بسؤال Trivago من فاينل 2020.",
+    "note": "The complete Final 2022 around the On the Spot system, with all its questions as in the paper. It had no MCQ section, so the Quiz 2 (2020) questions are used verbatim as MCQ.",
+    "noteAr": "فاينل 2022 كامل حول نظام On the Spot بكل أسئلته مثل الورقة. ما فيه سؤال اختيار، فحطيت أسئلة كويز 2 (2020) بنصها كاختيار.",
     "sections": [
      {
       "type": "mcq",
@@ -12544,27 +12544,27 @@ ZB.examSets = [
      {
       "type": "prob",
       "title": "Written questions",
-      "marks": 37,
+      "marks": 40,
       "items": [
        {
         "kind": "output",
         "marks": 10,
         "ch": "",
         "title": "Matching",
-        "prompt": "Q1 Fill in each bracket with the appropriate number from the 2nd column. Only ONE number is correct for each statement. (1 Exclusive or write lock · 2 System of Record · 3 Electronic Report · 4 Data Administrator · 5 Horizontal Partition · 6 Executive Stakeholder · 7 Vertical Partition · 8 Transaction logging · 9 Database Administrator · 10 Homogeneous distributed DB · 11 Core Process 3 · 12 Heterogeneous distributed DB · 13 DBMS · 14 Summary Report · 15 Information System · 16 Core Process 1 · 17 System Development Process/Methodology). Write 10 numbers in order:\n1 Unified process (UP), Extreme programming (XP), Scrum, Agile Method, Iterative Development.\n2 System Vision Document is a deliverable of ___.\n3 System Software, DB implementation, DB(es) management and control, uniform and consistent access, simultaneous accesses by many users and applications.\n4 DB is stored at multiple locations with different DBMSs.\n5 Discover and understand the details of the problem or need.\n6 Person who doesn’t directly interact with the system, but he/she uses the information or has financial interest.\n7 Multiple locations, all using the same DBMS, coordinated with a global schema.\n8 The system that is responsible to maintain the data.\n9 Reports that summarize detail or recap periodic activity.\n10 A set of interrelated components that collects, processes, stores, and provides as output the information needed to complete business tasks.",
-        "sol": "17\n16\n13\n12\n11\n6\n10\n2\n14\n15",
+        "prompt": "Q1 Fill in each bracket with the appropriate number from the 2nd column. Only ONE number is correct for each statement. (1 Exclusive or write lock · 2 System of Record · 3 Electronic Report · 4 Data Administrator · 5 Horizontal Partition · 6 Executive Stakeholder · 7 Vertical Partition · 8 Transaction logging · 9 Database Administrator · 10 Homogeneous distributed DB · 11 Core Process 3 · 12 Heterogeneous distributed DB · 13 DBMS · 14 Summary Report · 15 Information System · 16 Core Process 1 · 17 System Development Process/Methodology). Write 10 numbers in order:\n1 Unified process (UP), Extreme programming (XP), Scrum, Agile Method, Iterative Development.\n2 System Vision Document is a deliverable of ___.\n3 System Software, DB implementation, DB(es) management and control, uniform and consistent access, simultaneous accesses by many users and applications.\n4 DB is stored at multiple locations with different DBMSs.\n5 Records all updates including change, date, time, and user; to prevent fraud and to help in recovery after failure.\n6 Person who doesn’t directly interact with the system, but he/she uses the information or has financial interest.\n7 Different rows are stored at different locations.\n8 In charge of defining standards, ownership, and quality.\n9 Reports used to drill down and view additional details related to an item.\n10 Only one transaction (user) may access the locked portion of the DB.",
+        "sol": "17\n16\n13\n12\n8\n6\n5\n4\n3\n1",
         "src": "Final · 2022",
         "lines": [
          "17",
          "16",
          "13",
          "12",
-         "11",
+         "8",
          "6",
-         "10",
-         "2",
-         "14",
-         "15"
+         "5",
+         "4",
+         "3",
+         "1"
         ],
         "strict": true,
         "part": "Matching"
@@ -12575,7 +12575,7 @@ ZB.examSets = [
         "ch": "",
         "title": "On the Spot questions",
         "prompt": "Q2 Based on the given description, answer the questions. Bill, the owner of ‘On the Spot’ Courier Services, has finally decided to propose a new system to allow regular customers to use the Web to request pickups and enter information about their packages for delivery. Stereotypically, whenever a web customer requests a package pickup, this necessarily means that he/she already has entered the package info. The system should provide the ability for the customer to track the movement of packages from the states of: picking-up, through the warehouse, and on to delivery. The system should support real time communication and synchronization with the delivery trucks. This means that the system should update the route, and add any additional recent picking up and deliveries in real-time. The pickup/delivery schedule can be updated—even during a run. So, the system should be reliable and the information it provides should be updated and accurate. Each driver should have a portable digital device with a touch screen so the customer can sign. The interface used by the driver should be simple and user-friendly. The driver should be able to view his or her scheduled pickups and deliveries for that run.\n2.A.1 Give ONE technique to gather the requirements (from Bill, the customers, and/or the competitors). [1]\n2.A.2 Write down ONE system functional requirement, ONLY which provide a capability for a user (an actor). [1.5]\n2.A.3 a) What is the name of the use case included in ‘request a package pickup’? [1] b) Which frame type models this included/optional use case in the sequence diagram? \n2.A.4 Give ONE system Event. Which kind of event is it? [1.5]\n2.A.5 Write down ONE non-functional requirement. [1]\n2.A.6 Give at least TWO states for the ‘Movement’ object. [1]",
-        "sol": "2.A.1 Interview Bill; questionnaire for customers; research vendor solutions for\n      competitors.\n2.A.2 The web customer can request a package pickup / the driver can view scheduled\n      pickups and deliveries.\n2.A.3 a) Enter package information  b) Opt frame\n2.A.4 Customer requests a pickup → External event (driver completes a pickup → external).\n2.A.5 Reliability: information updated and accurate; performance: real-time route\n      updates; usability: simple, user-friendly driver interface.\n2.A.6 Picking-up, through the warehouse, on to delivery.",
+        "sol": "2.A.1 Interview Bill; questionnaire for customers; research vendor solutions for\n      competitors.\n2.A.2 The web customer can request a package pickup / the driver can view scheduled\n      pickups and deliveries.\n2.A.3 a) Enter package information  b) Opt frame\n      ملاحظة: بعض الحلول المتداولة تكتب alt أو opt، والأدق opt لأن الإجراء اختياري،\n      و alt للاختيار بين مسارين.\n2.A.4 Customer requests a pickup → External event (driver completes a pickup → external).\n2.A.5 Reliability: information updated and accurate; performance: real-time route\n      updates; usability: simple, user-friendly driver interface.\n2.A.6 Picking-up, through the warehouse, on to delivery (delivering).",
         "src": "Final · 2022",
         "part": "System analysis"
        },
@@ -12585,7 +12585,7 @@ ZB.examSets = [
         "ch": "",
         "title": "Class relationship",
         "prompt": "2.A.7 In the fragment below (IndividualCustomer; BusinessCustomer with contactPerson, contactPhone; Customer with name, address, phone), one of the relationships you learned when modelling UML Class diagram can be applied. a) What this relationship is called? b) By drawing only, complete the missing diagram to show how this relationship can be modelled.",
-        "sol": "a) Generalization/specialization (inheritance).\nb) IndividualCustomer and BusinessCustomer point to Customer with a hollow triangle.",
+        "sol": "a) Generalization/specialization (inheritance).\nb) IndividualCustomer and BusinessCustomer point to Customer with a hollow triangle (the arrow head at Customer).\nملاحظة: أحد الحلول المتداولة يقول aggregation، والأدق generalization (inheritance) لأن IndividualCustomer و BusinessCustomer\nأنواع من Customer (is-a) مو أجزاء منه (has-a)، والمثلث يكون عند Customer.",
         "src": "Final · 2022",
         "part": "Generalization"
        },
@@ -12594,44 +12594,44 @@ ZB.examSets = [
         "marks": 2,
         "ch": "",
         "title": "CRUD matrix",
-        "prompt": "2.A.8 Fill in the following CRUD matrix. For each use case (the rows), which CRUD transactions (C: Create, R: Read, U: Update, or/and D: Delete) can be made with each object/class (the column)? Hint: Suppose that the customer has already an account. Write 4 lines: Enter Package Pickup → Package; → Customer; Update Package → Package; → Customer.",
-        "sol": "C\nR\nRU\nR",
+        "prompt": "2.A.8 Fill in the following CRUD matrix. For each use case (the rows), which CRUD transactions (C: Create, R: Read, U: Update, or/and D: Delete) can be made with each object/class (the column)? Hint: Suppose that the customer has already an account. Write 4 lines, letters separated by commas (e.g. R,U): Enter Package Pickup → Package; → Customer; Update Package → Package; → Customer.",
+        "sol": "C,U\nR,U\nR,U,D\nR,U",
         "src": "Final · 2022",
         "lines": [
-         "C",
-         "R",
-         "RU",
-         "R"
+         "C,U",
+         "R,U",
+         "R,U,D",
+         "R,U"
         ],
         "strict": true,
         "part": "CRUD"
        },
        {
         "kind": "output",
-        "marks": 3,
+        "marks": 6,
         "ch": "",
-        "title": "UI principles (Trivago)",
-        "prompt": "(Replaces the On the Spot UI question, repeated in Model 3 — from Final 2020) Trivago.com is a hotel price comparison and reservation portal website. Type the corresponding number of the UI principle beside each scenario (1 Usability and Efficiency · 2 Readability · 3 Consistency · 4 Breadcrumbs Navigation · 5 Closure on Dialogues · 6 Discoverability). Write 6 numbers in order:\n1) When Sara has her mouse hovered over certain price, a pop-up appears with more details.\n2) If Sara has successfully finished all the series of actions and made a reservation on the website, a confirmation feedback will appear and an e-mail will be sent to her.\n3) Good font type, size, and colour are used in Trivago website.\n4) The errors message used in Trivago is meaningful.\n5) When Sara use the Mobile Application version of Trivago, she felt it is a familiar user interface for her and similar of Trivago website.\n6) If Sarah was in the process to placing a reservation order on the website, she can move backward in anytime to edit and adjust.",
-        "sol": "6\n5\n2\n1\n3\n4",
-        "src": "Final · Sem 1 2020",
+        "title": "UI principles",
+        "prompt": "3.A Consider the following user interface for ‘On the Spot’ Courier Services System (Figure 1: the web-customer page with Services, Pickup and About buttons, a confirmation box “Please print or record this information for your records”, a PRINT button shaped like a printer, Request Another Service and Log Out; Figure 2: the driver’s handheld device showing a map with a pop-up of the next location). For each scenario, type the suitable number (1 Usability and Efficiency · 2 Readability · 3 Direct Manipulation Metaphor · 4 A way-out, reverse/breadcrumbs navigation · 5 Closure on Dialogues · 6 Discoverability). Write 6 numbers in order:\n1) In the portable device interface, the system displays a pop-up message to allow the driver discover the details of the next pickup/delivery location, figure 2.\n2) After the web-customer has entered all of his/her package information, the system will display a confirmation message, and a summary information about his/her next pick-up is displayed; where he/she can print it for his/her record, figure 1.\n3) The web customer might be stuck somewhere in the website, as there is no ‘home’ button or a way to go back or escape, figure 1.\n4) The printer button used in the web interface looks like the actual physical object in the real-world, figure 1.\n5) The font colour and the background used for the banner, on the top of the web interface page, is not really clear! The font size is not appropriate as well, figure 1.\n6) The errors messages used in the system are meaningful.",
+        "sol": "6\n5\n4\n3\n2\n1",
         "lines": [
          "6",
          "5",
-         "2",
-         "1",
+         "4",
          "3",
-         "4"
+         "2",
+         "1"
         ],
         "strict": true,
-        "part": "UI principles"
+        "part": "UI principles",
+        "src": "Final · 2022"
        },
        {
         "kind": "self",
         "marks": 3,
         "ch": "",
         "title": "Smartphone hardware",
-        "prompt": "3.B ‘On the Spot’ Courier Services company doesn’t have the ability to develop and deploy a customized hardware (HW) portable device for its drivers like UPS and FedEx. So, it decided to deploy similar functionality by having the drivers install an app on their smartphones.\n3.B.1 What are the built-in smartphones’ capabilities or technologies that make this decision possible? a) To provide location information. b) To allow the customer to sign for their package. [bonus]\n3.B.2 Mention ALL the HW devices needed to use the system, for BOTH of the web-customer and the driver. Hint: The drivers also need to print the receipts/bills or postage labels when reach the customer. [1.5]",
-        "sol": "3.B.1 a) GPS  b) Touch screen.\n3.B.2 Web customer: computer/laptop (or phone) with a browser and Internet access,\n      printer for labels. Driver: smartphone (touch screen, GPS, mobile data) and a\n      portable (Bluetooth) printer.",
+        "prompt": "3.B ‘On the Spot’ Courier Services company doesn’t have the ability to develop and deploy a customized hardware (HW) portable device for its drivers like UPS and FedEx. So, it decided to deploy similar functionality by having the drivers install an app on their smartphones.\n3.B.1 What are the built-in smartphones’ capabilities or technologies that make this decision possible? a) To provide location information. b) To allow the customer to sign for their package. [optional: 1 bonus mark]\n3.B.2 Mention ALL the HW devices needed to use the system, for BOTH of the web-customer and the driver. Hint: The drivers also need to print the receipts/bills or postage labels when reach the customer. [1.5]\n3.B.3 Mention THREE general challenges the designers might face when designing for small mobile devices. [1.5]",
+        "sol": "3.B.1 a) GPS (location services)  b) Touch screen (digital signature).\n3.B.2 Web customer: computer/laptop or smart device (tablet, phone) with a browser and Internet access,\n      and a printer for labels. Driver: smartphone (touch screen, GPS, mobile data) and a\n      portable (Bluetooth) printer.\n3.B.3 Limited screen size; small keyboard and touch targets (fat finger, wrong press);\n      limited processing power and battery life; limited network capacity.",
         "src": "Final · 2022",
         "part": "Design"
        },
@@ -12641,7 +12641,7 @@ ZB.examSets = [
         "ch": "",
         "title": "SSD and storyboard",
         "prompt": "3.C Use the SSD below, for ‘Request a Package Pick up’ use-case in the ‘On the Spot’, to help you fill-in the missing design elements in the storyboard design (the circled blanks next to Request Pickup).",
-        "sol": "The SSD messages ViewLabel() and PrintLabel() need buttons on the screens:\nadd a “View Label” button and a “Print Label” button (print is optional → opt).",
+        "sol": "Follow the SSD messages:\nScreen 1: ViewLabel() → a label field/“View Label” button, and the optional PrintLabel() (opt) → a “Print Label” button\nnext to Request Pickup.\nScreen 2: processPayment() returns confirmation → a “Confirm” button in the pop-up.",
         "src": "Final · 2022",
         "part": "SSD and storyboard"
        },
@@ -12651,7 +12651,7 @@ ZB.examSets = [
         "ch": "",
         "title": "Normalization",
         "prompt": "3.D As shown in the previous storyboards, based on the predefined values of the weights and sizes that the web-customer chooses from, the system will calculate the cost automatically. Weight and size are non-key attributes. Package(PckgID, DlvrToNm, ToAddrss, Weight, Size, Cost, DTDelivered). a) The schema table is non-normalised. Which normal form is violated? b) How can you solve this problem?",
-        "sol": "a) 3NF: Cost depends on non-key attributes (Weight, Size → Cost).\nb) Remove Cost (derived), or move Weight, Size → Cost into a separate rate table.",
+        "sol": "a) 3NF: Cost depends on non-key attributes (Weight, Size → Cost), a transitive dependency.\nb) Remove Cost (it is calculated), or move Weight, Size → Cost into a separate rate table.\nملاحظة: أحد الحلول المتداولة يقول 2NF، والأدق 3NF لأن المفتاح PckgID عمود واحد فما فيه partial dependency،\nوالمشكلة إن Cost يعتمد على Weight و Size وهم مو مفاتيح.",
         "src": "Final · 2022",
         "part": "Normalization"
        },
@@ -12685,15 +12685,15 @@ ZB.examSets = [
     ],
     "year": 20220,
     "src": "Model 4 · Final 2022",
-    "total": 47
+    "total": 50
    },
    {
     "id": "its-fin-10",
     "n": 10,
     "label": "Model 5 · Final 2020",
     "past": true,
-    "note": "Final 2020 (without the drawings) with the assignment diagram (On the Spot). Items repeated word for word in earlier models (monthly statements, changing a phone number, the database matching) are replaced with new items in the same style.",
-    "noteAr": "فاينل 2020 (بدون الرسمات) مع رسمة الواجب (On the Spot). البنود اللي تكررت حرفياً في نماذج قبل (مثل monthly statements وتغيير رقم الجوال وماتش قاعدة البيانات) بدلتها ببنود جديدة بنفس الأسلوب.",
+    "note": "Final 2020 (without the drawings) as in the paper, with the assignment diagram (On the Spot). Its CRUD matrix question is in Model 5 · Midterm.",
+    "noteAr": "فاينل 2020 (بدون الرسمات) مثل الورقة، مع رسمة الواجب (On the Spot). سؤال CRUD matrix حقه موجود في نموذج 5 · ميد.",
     "sections": [
      {
       "type": "mcq",
@@ -12798,21 +12798,21 @@ ZB.examSets = [
      {
       "type": "prob",
       "title": "Written questions",
-      "marks": 20,
+      "marks": 23,
       "items": [
        {
         "kind": "output",
         "marks": 4,
         "ch": "",
         "title": "Report types",
-        "prompt": "1.B Fill in between the square brackets the corresponding number of the relevant Report Type (1 Executive reports · 2 Summary reports · 3 Exception reports · 4 Detailed reports · 5 Electronic reports · 6 Multimedia reports). Write 4 numbers in order:\n1 Reports that provide details or summary information about transactions or results that fall outside a predefined normal range of values.\n2 Reports that contain specific information on business transactions.\n3 Reports that summarize detail or recap periodic activity.\n4 Reports that present data as charts, graphs and other multimedia.",
-        "sol": "3\n4\n2\n6",
+        "prompt": "1.B Fill in between the square brackets the corresponding number of the relevant Report Type (1 Executive reports · 2 Summary reports · 3 Exception reports · 4 Detailed reports · 5 Electronic reports · 6 Multimedia reports). Write 4 numbers in order:\n1 Reports that provide details or summary information about transactions or results that fall outside a predefined normal range of values.\n2 Reports that contain specific information on business transactions.\n3 Reports that summarize detail or recap periodic activity.\n4 Reports used by high level managers to assess overall organizational health and performance.",
+        "sol": "3\n4\n2\n1",
         "src": "Final · Sem 1 2020",
         "lines": [
          "3",
          "4",
          "2",
-         "6"
+         "1"
         ],
         "strict": true,
         "part": "Report types"
@@ -12822,8 +12822,8 @@ ZB.examSets = [
         "marks": 5,
         "ch": "",
         "title": "Requirements and events",
-        "prompt": "2.A.1 Consider the sequence of actions taken by a customer at a bank: Ahmad gets cash from his grandmother for his graduation; Ahmad wants a car; Ahmad decides to save his money; Ahmad goes to the bank; Ahmad waits in line; Ahmad makes a deposit to his saving-account; Ahmad grabs the deposit receipt (confirmation of the transaction); Ahmad asks for a broacher on auto loans. Match each item with the relevant category for the online Personal-Banking system (1 External Event · 2 Temporal Event · 3 Not applicable · 4 Non-Functional Requirement · 5 Functional Requirement). Write 5 numbers in order:\n1 The client shall be able to receive/view a confirmation/report for an accomplished transaction.\n2 An online-transaction should be entirely completed in one session to ensure security.\n3 The client shall be able to make an online money deposit to his/her account (*deposit = adding cash money to a current account).\n4 Time to send reminders for overdue loan payments.\n5 Ahmad asks for a brochure on auto loans.",
-        "sol": "5\n4\n3\n2\n1",
+        "prompt": "2.A.1 Consider the sequence of actions taken by a customer at a bank: Ahmad gets cash from his grandmother for his graduation; Ahmad wants a car; Ahmad decides to save his money; Ahmad goes to the bank; Ahmad waits in line; Ahmad makes a deposit to his saving-account; Ahmad grabs the deposit receipt (confirmation of the transaction); Ahmad asks for a broacher on auto loans. Match each item with the relevant category for the online Personal-Banking system (1 External Event · 2 Temporal Event · 3 Not applicable · 4 Non-Functional Requirement · 5 Functional Requirement). Write 5 numbers in order:\n1 The client shall be able to receive/view a confirmation/report for an accomplished transaction.\n2 An online-transaction should be entirely completed in one session to ensure security.\n3 The client shall be able to make an online money deposit to his/her account (*deposit = adding cash money to a current account).\n4 Time to produce the clients’ monthly statements.\n5 Ahmad changes his/her phone number.",
+        "sol": "5\n4\n3\n2\n1\nملاحظة: الحل المكتوب باليد في الورقة يحط الإيداع 5، والأدق 3 (Not applicable) لأن السؤال يعرّف الـ deposit\nإنه إضافة كاش للحساب، والكاش ما ينحط أونلاين. وأول بند (عرض التأكيد) Functional requirement = 5.",
         "src": "Final · Sem 1 2020",
         "lines": [
          "5",
@@ -12834,6 +12834,25 @@ ZB.examSets = [
         ],
         "strict": true,
         "part": "Requirements and events"
+       },
+       {
+        "kind": "output",
+        "marks": 3,
+        "ch": "",
+        "title": "UI principles (Trivago)",
+        "prompt": "3.A.1 Trivago.com is a hotel price comparison and reservation portal website. Type the corresponding number of the UI principle beside each scenario (1 Usability and Efficiency · 2 Readability · 3 Consistency · 4 Breadcrumbs Navigation · 5 Closure on Dialogues · 6 Discoverability). Write 6 numbers in order:\n1) When Sara has her mouse hovered over certain price, a pop-up appears with more details.\n2) If Sara has successfully finished all the series of actions and made a reservation on the website, a confirmation feedback will appear and an e-mail will be sent to her.\n3) Good font type, size, and colour are used in Trivago website.\n4) The errors message used in Trivago is meaningful.\n5) When Sara use the Mobile Application version of Trivago, she felt it is a familiar user interface for her and similar of Trivago website.\n6) If Sarah was in the process to placing a reservation order on the website, she can move backward in anytime to edit and adjust.",
+        "sol": "6\n5\n2\n1\n3\n4",
+        "src": "Final · Sem 1 2020",
+        "lines": [
+         "6",
+         "5",
+         "2",
+         "1",
+         "3",
+         "4"
+        ],
+        "strict": true,
+        "part": "UI principles"
        },
        {
         "kind": "self",
@@ -12850,14 +12869,18 @@ ZB.examSets = [
         "marks": 4,
         "ch": "",
         "title": "Database terminology",
-        "prompt": "3.B.1 Type the corresponding number from the terminology (1 Exclusive or write lock · 2 Schema · 3 Data Administrator · 4 Horizontal Partition · 5 Vertical Partition · 6 Transaction logging · 7 DB design · 8 Database Administrator · 9 Homogeneous distributed DB · 10 Heterogeneous distributed DB · 11 DBMS). Write 4 numbers in order:\n1 Environment, Security/protection, Performance, Recovery\n2 Metadata, Tables, Associations, Content controls, List of users allowed to read and update data\n3 Different columns are stored at different locations.\n4 Create a table for each class, choose keys, add foreign keys, and evaluate schema quality.",
-        "sol": "8\n2\n5\n7",
+        "prompt": "3.B.1 Type the corresponding number from the terminology (1 Exclusive or write lock · 2 Schema · 3 Data Administrator · 4 Horizontal Partition · 5 Vertical Partition · 6 Transaction logging · 7 DB design · 8 Database Administrator · 9 Homogeneous distributed DB · 10 Heterogeneous distributed DB · 11 DBMS). Write 8 numbers in order:\n1 Standards, Ownership, Quality\n2 Records all updates including change, date, time, user; to prevent fraud & to help in recovery after failure.\n3 Environment, Security/protection, Performance, Recovery\n4 System Software, DB implementation, DB(es) management and control\n5 Only one transaction (user) may access the locked portion of the DB.\n6 Metadata, Tables, Associations, Content controls, List of users allowed to read and update data\n7 Different rows are stored at different locations.\n8 DB is stored at multiple locations with different DBMSs.",
+        "sol": "3\n6\n8\n11\n1\n2\n4\n10\nملاحظة: الحل المكتوب باليد يعكس آخر بندين (10 ثم 4)، والأدق: الصفوف في أماكن مختلفة = 4 Horizontal Partition،\nو DBMSs مختلفة = 10 Heterogeneous distributed DB.",
         "src": "Final · Sem 1 2020",
         "lines": [
+         "3",
+         "6",
          "8",
+         "11",
+         "1",
          "2",
-         "5",
-         "7"
+         "4",
+         "10"
         ],
         "strict": true,
         "part": "DB terminology"
@@ -12895,7 +12918,7 @@ ZB.examSets = [
     ],
     "year": 20200,
     "src": "Model 5 · Final 2020",
-    "total": 27
+    "total": 30
    }
   ],
   "lead": "The final covers **the whole course (1 to 9)**. Five models from the newest and most repeated: Final S2 2026, Final S1 2026, Final 2024, Final 2022 and Final 2020. Each model keeps its paper’s questions; any question repeated word for word from an earlier model is replaced with one in the same style (noted in the model).",
