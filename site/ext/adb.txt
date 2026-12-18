@@ -11275,16 +11275,16 @@ ZB.examSets = [
 </script>
 <script>
 /* ===== IT321 · final-exam season (added 2026-12-18) =====
-   1) Until 31 December 2026 (Riyadh time) chapter 2 shows only the final-exam part, slides 24 to 68,
+   1) Until the end of 28 December 2026 (Riyadh time) chapter 2 shows only the final-exam part, slides 24 to 68,
       without the OLAP lesson.
-      From 1 January 2027 the chapter returns to normal by itself. Each kept slide carries its original
+      From 29 December 2026, after the exam, the chapter returns to normal by itself. Each kept slide carries its original
       number (u.k), so saved progress and statistics stay on the same lesson.
    2) Past final questions from the uploaded final papers that were missing from the site:
       added to their slides and as one more final paper. */
 (function () {
   const ch = n => ZB.chapters.find(c => String(c.num) === String(n));
   ZB.chapters.forEach(c => c.units.forEach((u, i) => { if (u.k == null) u.k = i; }));
-  const FIN_ONLY = Date.now() < Date.parse('2027-01-01T00:00:00+03:00');
+  const FIN_ONLY = Date.now() < Date.parse('2026-12-29T00:00:00+03:00');
   const c2 = ch(2);
   if (FIN_ONLY && c2) {
     c2.units = c2.units.filter(u => u.k >= 1 && u.k <= 3);   /* OLAP and everything after it is not in this final */
