@@ -552,7 +552,7 @@
   var IS_ATOM = /^(SUP|SUB|B|I|EM|STRONG|SPAN|CODE|VAR|KBD|SMALL|U|S|MARK|BDI|ABBR|A)$/;
   var ATOM = '', BRK = '';
   var STRONG = 'A-Za-z0-9Ͱ-Ͽ²³¹⁰-₟ℂℕℚℝℤ∞∅°¼-¾⅐-⅟';
-  var NEUT = '    .,:;()\\[\\]{}|/\\\\^_*+\\-−±×÷·⋅=≠≈≡<>≤≥√∛∫∑∏∂∇∪∩⊂⊆∈∉!%&~…′″\'"→⇒↔∧∨¬∀∃#$@?';
+  var NEUT = '    .,:;()\\[\\]{}|/\\\\^_*+\\-−±×÷·⋅=≠≈≡<>≤≥√∛∫∑∏∂∇∪∩⊂⊆∈∉!%&~…′″\'"’‘→⇒↔∧∨¬∀∃#$@?';
   var RUN = new RegExp('[\\-−+±(\\[{|√∛∫∑∂∇]*[' + STRONG + '][' + STRONG + NEUT + ']*', 'g');
   var TRIM_END = /[\s   .,:;=\-−×·…!?→⇒$@&*~/<>≤≥≠≈'"]+$/;
   // a run cut into pieces at brackets that open or close outside it («1) D = 101010، G = 1101 2)», «8.4 (y′ بس)»),
@@ -5096,6 +5096,45 @@ show(/^#(c[1-6]|mid|fin)$/.test(location.hash)?location.hash.slice(1):state.view
 
 
 window.__PHY={CHAPTERS,EXAMSETS,MIDTERMS,PNUM};
+})();
+</script>
+<style>.errs li{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 22px}.errs .in::before{content:"✗";color:var(--bad,#c0392b);font-weight:700;margin-inline-end:8px;font-family:inherit}.errs .msg::before{content:"✓";color:#2E8A55;font-weight:700;margin-inline-end:8px}.errs .in{opacity:.85}.errs .msg{color:#2E8A55!important}.lx-code pre[data-lang="text"]{white-space:pre-wrap!important;overflow-wrap:anywhere}.lx-code pre[data-lang="text"] .lx-ln{padding-inline-start:0!important;display:block}.lx-code pre[data-lang="text"] .lx-ln::before{content:none!important;display:none!important}.lx-code pre[data-lang="text"] .lx-ln+.lx-ln{border-top:1px dashed rgba(255,255,255,.08);padding-top:2px}.kwcard{display:none!important}</style>
+<script>
+/* English courses: final tidy-up of mixed Arabic/English lines (runs after the other fixers, on every change) */
+(function(){
+ var AR=/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/, LAT=/[A-Za-z]/;
+ var ROWS='.lx-row,.lx-lead,.errs .in,.errs .msg,td,th,li,p,dd,dt,figcaption';
+ function unwrap(e){var p=e.parentNode;if(!p)return;while(e.firstChild)p.insertBefore(e.firstChild,e);p.removeChild(e)}
+ function tidy(){
+  var root=document.getElementById('root')||document.body;
+  root.querySelectorAll('.errs li>bdi.lx, .errs li>span.lx-ltr').forEach(unwrap);
+  root.querySelectorAll(ROWS).forEach(function(b){
+   if(b.matches('.errs li')||b.closest('pre,code,textarea,.lx-code,.kwcard,button,label,.opt')||b.querySelector('ul,ol,table,div,p,li,input,textarea'))return;
+   var t=b.textContent;if(!LAT.test(t)||AR.test(t))return;
+   if(b.children.length===1&&b.firstElementChild.matches('span.lx-ltr[data-en]'))return;
+   b.querySelectorAll('bdi.lx,span.lx-ltr').forEach(unwrap);
+   var w=document.createElement('span');w.className='lx-ltr';w.dir='ltr';w.setAttribute('data-en','1');
+   while(b.firstChild)w.appendChild(b.firstChild);b.appendChild(w);
+  });
+  root.querySelectorAll('.lx-code').forEach(function(c){var pr=c.querySelector('pre[data-lang="text"]'),l=c.querySelector('.lx-lang');if(pr&&l&&/^\s*TEXT\s*$/.test(l.textContent)){l.textContent=window.__LANG==='en'?'Summary':'ملخص';l.style.letterSpacing='0';l.style.fontFamily='inherit'}});
+  // lines split by <br>: an English-only line reads left-to-right on its own
+  root.querySelectorAll('br').forEach(function(br){var p=br.parentNode;if(!p||p.getAttribute('data-brl')||p.closest('pre,code,textarea,.lx-code'))return;p.setAttribute('data-brl','1');
+   var groups=[[]];[].slice.call(p.childNodes).forEach(function(n){if(n.nodeName==='BR')groups.push([]);else groups[groups.length-1].push(n)});
+   groups.forEach(function(g){var t=g.map(function(n){return n.textContent}).join('');if(!LAT.test(t)||AR.test(t)||g.some(function(n){return n.nodeType===1&&/^(DIV|P|UL|OL|TABLE|SMALL)$/.test(n.nodeName)}))return;
+    if(g.length===1&&g[0].nodeType===1&&g[0].matches('span.lx-ltr'))return;
+    var w=document.createElement('span');w.className='lx-ltr';w.dir='ltr';w.setAttribute('data-en','1');p.insertBefore(w,g[0]);g.forEach(function(n){w.appendChild(n)});
+    w.querySelectorAll('bdi.lx,span.lx-ltr:not([data-en])').forEach(unwrap)})});
+  root.querySelectorAll('bdi.lx,span.lx-ltr').forEach(function(e){
+   if(!e.isConnected)return;var n=e.nextSibling;
+   while(n&&((n.nodeType===1&&n.matches('bdi.lx,span.lx-ltr'))||(n.nodeType===3&&n.nodeValue&&/^[’'A-Za-z0-9]+$/.test(n.nodeValue)))){
+    var nx=n.nextSibling;if(n.nodeType===1){while(n.firstChild)e.appendChild(n.firstChild);n.parentNode.removeChild(n)}else e.appendChild(n);n=nx}
+  });
+ }
+ var tm=0,busy=false;
+ function soon(){clearTimeout(tm);tm=setTimeout(function(){if(busy)return;busy=true;try{tidy()}catch(e){}finally{busy=false;mo.takeRecords()}},120)}
+ var mo=new MutationObserver(function(){if(!busy)soon()});
+ function start(){soon();mo.observe(document.getElementById('root')||document.body,{childList:true,subtree:true,characterData:true})}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
 </body>
