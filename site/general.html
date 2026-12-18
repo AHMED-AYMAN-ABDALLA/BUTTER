@@ -3610,6 +3610,7 @@ function lesson(c,ci,li,lb){
   if(l.demo)S.push(step(++n,'جرّب بنفسك',`<div class="lab" data-w="demo"></div>`));
   if(l.errs&&l.errs.length)S.push(step(++n,'أخطاء شائعة',`<ul class="errs">${l.errs.map(([w,r])=>`<li><span class="w">${w}</span><span class="r">${r}</span></li>`).join('')}</ul>`));
   if(l.exam&&l.exam.length)S.push(step(++n,'للاختبار',`<div class="exam"><ol>${l.exam.map(x=>`<li>${x}</li>`).join('')}</ol></div>`));
+  window.__genRec&&__genRec('open',lessonKey(c,ci,li));
   lb.innerHTML=S.join('')+`<div class="box" data-quiz><div class="boxh"><h4>اختبار قصير (${l.quiz.length} أسئلة)</h4><span data-sc></span></div><ol class="qs"></ol></div>`+
     (l.task?`<div class="box"><div class="boxh"><h4>طبّق</h4><span>${esc(l.task.title||'')}</span></div><div class="lab" data-w="task"></div><div class="row"><button class="btn" data-done>${ST.done[lessonKey(c,ci,li)]?'✓ الدرس مكتمل':'علّم الدرس كمكتمل'}</button></div></div>`:
     `<div class="row" style="margin-top:14px"><button class="btn" data-done>${ST.done[lessonKey(c,ci,li)]?'✓ الدرس مكتمل':'علّم الدرس كمكتمل'}</button></div>`);
@@ -3617,7 +3618,7 @@ function lesson(c,ci,li,lb){
   if(l.task)widget(l.task,$('[data-w=task]',lb),lessonKey(c,ci,li)+'t');
   quizInstant(l.quiz,$('[data-quiz]',lb),lessonKey(c,ci,li),ci+1);
   bidiNums(lb);
-  $('[data-done]',lb).onclick=e=>{const k=lessonKey(c,ci,li);ST.done[k]=!ST.done[k];save();e.target.textContent=ST.done[k]?'✓ الدرس مكتمل':'علّم الدرس كمكتمل';
+  $('[data-done]',lb).onclick=e=>{const k=lessonKey(c,ci,li);ST.done[k]=!ST.done[k];save();window.__genRec&&__genRec('done',k,ST.done[k]?1:0);e.target.textContent=ST.done[k]?'✓ الدرس مكتمل':'علّم الدرس كمكتمل';
     const L=lb.closest('.lesson');L.classList.toggle('done',!!ST.done[k]);$('.tick',L).textContent=ST.done[k]?'✓ تمّ':'لم يكتمل';
     const A=lb.closest('.chap');A.classList.toggle('done',c.chapters[ci].ls.every((x,j)=>ST.done[lessonKey(c,ci,j)]))};
 }
@@ -3637,7 +3638,7 @@ function quizInstant(qs,box,key,ch){
   const sc=$('[data-sc]',box);const upd=()=>{sc.innerHTML=ans?`<span class="score">${got}/${qs.length}</span>`:''};upd();
   $$('.q',ol).forEach(li=>{const q=qs[+li.dataset.i];$$('.opt',li).forEach(b=>b.onclick=()=>{
     const k=+b.dataset.k,r=correctIdx(q);$$('.opt',li).forEach(x=>{x.disabled=true;const kk=+x.dataset.k;if(kk===r)x.classList.add('right');else if(kk===k)x.classList.add('wrong')});
-    li.classList.add('shown');ans++;if(k===r)got++;upd();if(ans===qs.length){ST.best[key]=Math.max(ST.best[key]||0,got);save()}})});
+    li.classList.add('shown');ans++;if(k===r)got++;upd();if(ans===qs.length){ST.best[key]=Math.max(ST.best[key]||0,got);save();window.__genRec&&__genRec('quiz',key,got,qs.length)}})});
 }
 function gradedList(items,ol,seed){ // items: [{q,ch,src}]
   ol.innerHTML=items.map((x,i)=>qHtml(x.q,i,x.ch,x.src)).join('');
@@ -3659,7 +3660,7 @@ function chapterTests(c,body,chSel){
    <ol class="qs" id="tq"></ol>${wr.length?`<div class="sec"><p class="sech">أسئلة مقالية <span>قيّم نفسك بالإجابة النموذجية</span></p>${wrHtml(wr,0)}</div>`:''}
    <div class="row"><button class="btn" id="grade">صحّح الاختبار</button><button class="btn ghost" id="again" hidden>أعد الاختبار</button><span id="res"></span></div></div>`;
   const grade=gradedList(items,$('#tq'));bindWr($('#tbox'));
-  $('#grade').onclick=()=>{const g=grade();ST.best[key]=Math.max(ST.best[key]||0,g);save();$('#res').innerHTML=`<span class="score">${g}/${items.length}</span> ${g/items.length>=.8?'ممتاز':g/items.length>=.6?'جيد، راجع الأخطاء':'ارجع للشرح وأعد'}`;$('#grade').disabled=true;$('#again').hidden=false};
+  $('#grade').onclick=()=>{const g=grade();ST.best[key]=Math.max(ST.best[key]||0,g);save();window.__genRec&&__genRec('test',key,g,items.length);$('#res').innerHTML=`<span class="score">${g}/${items.length}</span> ${g/items.length>=.8?'ممتاز':g/items.length>=.6?'جيد، راجع الأخطاء':'ارجع للشرح وأعد'}`;$('#grade').disabled=true;$('#again').hidden=false};
   $('#again').onclick=()=>chapterTests(c,body,sel);
 }
 function wrHtml(wr,start){return `<ol class="qs">${wr.map((x,i)=>`<li class="q"><div class="qch">${x.ch?`<span>${chLabel(x.ch)}</span>`:''}${x.src?`<span class="src">${x.src}</span>`:''}</div><p class="qt"><span class="n">${start+i+1}.</span>${x.w.w}</p><textarea placeholder="اكتب إجابتك هنا…"></textarea><div class="row"><button class="btn ghost" data-m>اعرض الإجابة النموذجية</button></div><div class="model" hidden>${x.w.m}</div></li>`).join('')}</ol>`}
@@ -3695,7 +3696,7 @@ function model(c,m,el,n){
   const gs=[];if(mc.length)gs.push(gradedList(mc,$('[data-p=mc]',el)));if(tf.length)gs.push(gradedList(tf,$('[data-p=tf]',el)));
   bindWr(el);bidiNums(el);
   const g=$('[data-g]',el);if(g)g.onclick=()=>{const got=gs.reduce((s,f)=>s+f(),0),tot=mc.length+tf.length;$('[data-r]',el).innerHTML=`<span class="score">${got}/${tot}</span>`;g.disabled=true;
-    const key=`${c.id}:ex:${m.title}`;ST.best[key]=Math.max(ST.best[key]||0,got);save()};
+    const key=`${c.id}:ex:${m.title}`;ST.best[key]=Math.max(ST.best[key]||0,got);save();window.__genRec&&__genRec('ex',key,got,tot)};
 }
 
 /* ---------- widgets: demo + task ---------- */
@@ -3781,6 +3782,58 @@ route();
     if (!firstDone) up[`people/${id}/c/${k}/first`] = NOW;
     send(up).then(ok => { if (ok && !firstDone) try { localStorage.setItem(f, '1'); } catch (e) {} });
   }
+  /* lessons, quizzes and tests: the same records the platform's own courses write, so the admin page sees what was opened.
+     Lesson = slide: chapter ci → ch<ci+1>, lesson li → s<li+1>; models → ex/ch<90+n>. */
+  const C = id => ((window.__GEN && window.__GEN.COURSES) || []).find(x => x.id === id);
+  const SAVED = () => { try { const o = JSON.parse(localStorage.getItem('gen-study-v1') || 'null'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } };
+  const parse = k => { const m = /^([a-z][a-z0-9]{1,10}):(\d{1,2}):(\d{1,2})$/.exec(k); return m && { c: m[1], ch: 'ch' + (+m[2] + 1), s: +m[3] + 1 }; };
+  const sl = (x, f) => `people/${id}/c/${key(x.c)}/sl/${x.ch}/s${x.s}/${f}`;
+  const five = (g, t) => Math.max(0, Math.min(5, Math.round(g * 5 / Math.max(1, t))));
+  function modelCh(cid, title) { const c = C(cid); if (!c) return null; const all = (c.exams || []).concat(c.practice || []); const i = all.findIndex(m => m.title === title); return i < 0 || i > 9 ? null : 'ch' + (90 + i); }
+  window.__genRec = (kind, k, a, b) => {
+    try {
+      const up = {};
+      if (kind === 'open' || kind === 'done' || kind === 'quiz') {
+        const x = parse(k); if (!x) return;
+        up[sl(x, 'o')] = true;
+        if (kind === 'open') up[`people/${id}/c/${key(x.c)}/at`] = { ch: x.ch, s: x.s, t: NOW };
+        if (kind === 'done' && a) up[sl(x, 'r')] = 1;
+        if (kind === 'quiz') { up[sl(x, 'b')] = five(Math.max(a, (SAVED().best || {})[k] || 0), b); up[sl(x, 'n')] = INC; up[sl(x, 't')] = NOW; }
+        up[`people/${id}/c/${key(x.c)}/last`] = NOW;
+      } else if (kind === 'test' || kind === 'ex') {
+        const m = kind === 'test' ? /^([a-z][a-z0-9]{1,10}):test:(\d{1,2})$/.exec(k) : /^([a-z][a-z0-9]{1,10}):ex:(.+)$/.exec(k); if (!m) return;
+        const ch = kind === 'test' ? 'ch' + (+m[2]) : modelCh(m[1], m[2]); if (!ch) return;
+        const base = `people/${id}/c/${key(m[1])}/ex/${ch}/`, best = Math.max(a, (SAVED().best || {})[k] || 0);
+        up[base + 'b'] = Math.min(best, Math.max(1, b)); up[base + 'n'] = INC; up[base + 'of'] = Math.max(1, Math.min(500, b)); up[base + 't'] = NOW;
+        up[`people/${id}/c/${key(m[1])}/last`] = NOW;
+      } else return;
+      up[`people/${id}/last`] = NOW;
+      send(up);
+    } catch (e) {}
+  };
+  /* once per device: send what this browser already saved before the general courses were recorded (completed lessons,
+     quiz and test scores), so people who studied only the general courses show up with what they opened */
+  (function backfill() {
+    const F = 'gen-backfill-v1:' + id; try { if (localStorage.getItem(F)) return; } catch (e) { return; }
+    const ST = SAVED(), up = {}, seen = {};
+    Object.keys(ST.done || {}).forEach(k => { if (!ST.done[k]) return; const x = parse(k); if (!x) return; up[sl(x, 'o')] = true; up[sl(x, 'r')] = 1; seen[x.c] = 1; });
+    Object.keys(ST.best || {}).forEach(k => {
+      const v = ST.best[k]; if (!Number.isInteger(v) || v < 0) return;
+      const x = parse(k);
+      if (x) { const c = C(x.c), l = c && c.chapters[+x.ch.slice(2) - 1] && c.chapters[+x.ch.slice(2) - 1].ls[x.s - 1]; if (!l) return;
+        up[sl(x, 'o')] = true; up[sl(x, 'b')] = five(v, (l.quiz || []).length); up[sl(x, 'n')] = 1; seen[x.c] = 1; return; }
+      let m = /^([a-z][a-z0-9]{1,10}):test:(\d{1,2})$/.exec(k);
+      if (m) { up[`people/${id}/c/${key(m[1])}/ex/ch${+m[2]}/b`] = v; up[`people/${id}/c/${key(m[1])}/ex/ch${+m[2]}/n`] = 1; seen[m[1]] = 1; return; }
+      m = /^([a-z][a-z0-9]{1,10}):ex:(.+)$/.exec(k);
+      if (m) { const ch = modelCh(m[1], m[2]); if (ch) { up[`people/${id}/c/${key(m[1])}/ex/${ch}/b`] = v; up[`people/${id}/c/${key(m[1])}/ex/${ch}/n`] = 1; seen[m[1]] = 1; } }
+    });
+    const cs = Object.keys(seen); if (!cs.length) { try { localStorage.setItem(F, '1'); } catch (e) {} return; }
+    cs.forEach(c => { const k = key(c); let fd = false; try { fd = !!localStorage.getItem('gen-first-' + k); } catch (e) {}
+      if (!fd) { up[`people/${id}/c/${k}/first`] = NOW; try { localStorage.setItem('gen-first-' + k, '1'); } catch (e) {} }
+      up[`people/${id}/c/${k}/last`] = NOW; });
+    up[`people/${id}/last`] = NOW;
+    send(up).then(ok => { if (ok) try { localStorage.setItem(F, '1'); } catch (e) {} });
+  })();
   addEventListener('hashchange', () => { touched = 0; enter(); });
   enter();
   function flush(now) {
