@@ -118,7 +118,7 @@ function render(keep) {
   if (Stats.banned() || !Stats.name()) closeExt();
   if (Stats.banned()) { app.innerHTML = bannedHTML(); return; }
   if (!Stats.name() || S.nameEdit) { app.innerHTML = gateHTML(); const i = $('#nm'); if (i && !keep) setTimeout(() => i.focus(), 60); return; }
-  app.innerHTML = S.screen === 'dates' ? Dates.pageHTML() : S.screen === 'profile' ? Profile.html() : S.screen === 'plan' ? Plan.html() : S.screen === 'landing' || S.screen === 'ext' || !COURSE ? landingHTML() : S.screen === 'chapters' ? chaptersHTML() : S.screen === 'home' ? homeHTML() : S.screen === 'summary' ? slideHTML() : specialHTML();
+  app.innerHTML = S.screen === 'dates' ? Dates.pageHTML() : S.screen === 'profile' ? Profile.html() : S.screen === 'plan' ? Plan.html() : S.screen === 'landing' || S.screen === 'ext' || !COURSE ? landingHTML() : S.screen === 'chapters' ? chaptersHTML() : S.screen === 'review' ? reviewHTML() : S.screen === 'home' ? homeHTML() : S.screen === 'summary' ? slideHTML() : specialHTML();
   { const b = app.querySelector('.bar'); if (b && Plan.has()) b.insertAdjacentHTML('afterend', Plan.strip()); }
   Plan.paintOverlays();
   if (S.screen === 'summary' && finishedReading()) { if (SLIDES[S.slide].explore) buildExplore(); if (!S.runs[S.slide]) S.runs[S.slide] = newRun(SLIDES[S.slide].qs); renderQuiz(); }
@@ -142,7 +142,27 @@ function chaptersHTML() {
     <p class="lead">${T('اختر شابتر. اقرأ كل سلايد على أجزاء، استكشفه، وبعدها اختبر فهمك.', 'Choose a chapter. Read each slide in small parts, explore it, then check your understanding.')}</p>
     ${helloHTML()}
     <h2 class="sec">${T('الشباترات', 'Chapters')}</h2>
-    <ul class="slides">${rows}${extChildRowsHTML()}</ul>`;
+    <ul class="slides">${rows}${extChildRowsHTML()}<li><button class="revrow" data-act="review"><span class="n">★</span>
+      <span><span class="t">${T('مراجعة الفاينل', 'Final review')}</span><span class="m">${T('كل نقاط المادة في صفحة وحدة، فصل فصل', 'Every key point of the course on one page, chapter by chapter')}</span></span>
+      <span class="s"></span><span class="go" aria-hidden="true">&rsaquo;</span></button></li></ul>`;
+}
+
+/* Final review: every chapter and slide on one page; the points marked important first in each slide */
+function reviewHTML() {
+  const pt = it => `<li class="${it.hot ? 'hot' : ''}">${it.h ? `<b>${bold(it.h)}</b>${it.ar || it.en ? ': ' : ''}` : ''}${showAr() && it.ar ? `<span dir="rtl" lang="ar">${bold(it.ar)}</span>` : ''}${(!it.ar || !showAr()) && it.en ? ` <span class="en" dir="ltr" lang="en">${bold(it.en)}</span>` : ''}</li>`;
+  const chs = CHAPTERS.map(c => `<section class="rvch" id="rvc-${c.id}"><h2 class="sec">${c.label ? esc(c.label) + ' · ' : `${T('الفصل', 'Chapter')} ${c.num} · `}${esc(c.title)}</h2>
+    ${c.slides.map((sl, i) => { const its = (sl.items || []).filter(it => (it.ar || it.en || it.h)).sort((a, b) => (b.hot ? 1 : 0) - (a.hot ? 1 : 0));
+      return `<details class="rvsl"${i === 0 ? ' open' : ''}><summary><span class="n">${i + 1}</span>${esc(sl.title)}</summary>
+      ${sl.tl ? `<div class="take">${showEn() || !sl.tl.ar ? `<div>${esc(sl.tl.en || '')}</div>` : ''}${showAr() && sl.tl.ar ? arabic(sl.tl.ar) : ''}</div>` : ''}
+      <ul class="rvpts" dir="${DIR()}">${its.map(pt).join('')}</ul>
+      <button class="text" data-chap="${c.id}">${T('افتح الفصل', 'Open the chapter')} &rsaquo;</button></details>`; }).join('')}</section>`).join('');
+  const m = COURSE_META.find(x => x.id === COURSE);
+  return `${barHTML(`<button class="text" data-act="chapters">&larr; ${T('كل الشباترات', 'All chapters')}</button>`)}
+    <div class="kick">${esc(m.en)} · ${T('مراجعة الفاينل', 'Final review')}</div>
+    <h1>${T('مراجعة الفاينل', 'Final review')}</h1>
+    <p class="lead">${T('كل سلايدات المادة في صفحة وحدة. النقاط المهمة (★) أول كل سلايد.', 'Every slide of the course on one page. The important points (★) come first in each slide.')}</p>
+    <div class="rvjump">${CHAPTERS.map(c => `<button class="btn" data-rvj="rvc-${c.id}">${c.label ? esc(c.label) : c.num}</button>`).join('')}</div>
+    ${chs}`;
 }
 
 function helloHTML() {
@@ -758,7 +778,7 @@ function resultHTML(run) {
 function go(screen, extra) {
   Object.assign(S, { screen, fresh: -1, menu: false }, extra || {});
   if (screen === 'summary') { P.last = S.slide; S.view[S.slide] = 1; save(); Stats.open(CH.id, S.slide + 1); }
-  Stats.setChapter(screen === 'chapters' || screen === 'landing' || !CH ? null : CH.id);
+  Stats.setChapter(screen === 'chapters' || screen === 'review' || screen === 'landing' || !CH ? null : CH.id);
   render(); enter(); window.scrollTo({ top: 0, behavior: 'instant' });
 }
 function revealMore(all) {
@@ -1388,6 +1408,7 @@ document.addEventListener('click', e => {
   const d = t.dataset;
   if (d.set) { const [k, v] = d.set.split(':'); return applySetting(k, v); }
   if (d.course) return selectCourse(d.course);
+  if (d.rvj) { const el = document.getElementById(d.rvj); if (el) el.scrollIntoView({ behavior: 'smooth' }); return; }
   if (d.chap) { loadChapter(d.chap); return go('home'); }
   if (d.open !== undefined) return go('summary', { slide: +d.open });
   if (d.go !== undefined) return go('summary', { slide: +d.go });
@@ -1400,6 +1421,7 @@ document.addEventListener('click', e => {
   switch (d.act) {
     case 'home': return go('home');
     case 'chapters': return go('chapters');
+    case 'review': return go('review');
     case 'landing': return toLanding();
     case 'badgesseen': return Stats.markBadgesSeen();
     case 'level': return setLevel(d.lv);
