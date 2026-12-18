@@ -11274,6 +11274,154 @@ ZB.examSets = [
 
 </script>
 <script>
+/* ===== IT321 · final-exam season (added 2026-12-18) =====
+   1) Until 31 December 2026 (Riyadh time) chapter 2 shows only the final-exam part, slides 24 to 68,
+      without the OLAP lesson.
+      From 1 January 2027 the chapter returns to normal by itself. Each kept slide carries its original
+      number (u.k), so saved progress and statistics stay on the same lesson.
+   2) Past final questions from the uploaded final papers that were missing from the site:
+      added to their slides and as one more final paper. */
+(function () {
+  const ch = n => ZB.chapters.find(c => String(c.num) === String(n));
+  ZB.chapters.forEach(c => c.units.forEach((u, i) => { if (u.k == null) u.k = i; }));
+  const FIN_ONLY = Date.now() < Date.parse('2027-01-01T00:00:00+03:00');
+  const c2 = ch(2);
+  if (FIN_ONLY && c2) {
+    c2.units = c2.units.filter(u => u.k >= 1 && u.k <= 3);   /* OLAP and everything after it is not in this final */
+    c2.intro = 'الفاينل: السلايدات 24 إلى 68 بس · functions و procedures، triggers، recursion، ranking و windowing (درس OLAP مو مطلوب)';
+    c2.introEn = 'Final: slides 24 to 68 only · functions and procedures, triggers, recursion, ranking and windowing (the OLAP lesson is not included)';
+    c2.id = 'c2f';   /* its own saved slide state while the chapter is shorter */
+  }
+  const TF = ['True', 'False'];
+  const F = (t, q, o, a, j, e) => ({ t, q, o, a, e: e || 'Final.', src: 'Final', j, p: 0 });
+  const NEW = [
+    [4, 2, F('mcq', 'Search algorithms that use an index are referred to as:', ['Index scans', 'Primary scans', 'Search scans', 'Equality scans'], 0, 'خوارزميات البحث اللي تستخدم فهرس اسمها index scans.')],
+    [3, 3, F('mcq', 'An array of bits is called a:', ['Bit-Array', 'Bytemap', 'Bitmap', 'Index-bit'], 2, 'مصفوفة البتات اسمها bitmap.')],
+    [3, 3, F('mcq', 'Airports: RUH 100K B · AUH 200K C · CDG 800K B · FRA 450K A · LHR 900K A · SIN 500K A · IST 400K C (code, passengers, review). The bitmap of all airports with review "A" and passengers between 300K and 600K is:', ['0001010', '0001100', '0001110'], 0, 'review = A ← 0001110، والركاب بين 300K و 600K ← 0001011 (FRA و SIN و IST). نسوي AND: 0001010.', 'Final (electronic), Q16.')],
+    [7, 0, F('mcq', 'Two-phase locking does not ensure freedom from:', ['Obtain locks', 'New locks', 'Release locks', 'Deadlocks'], 3, 'الـ 2PL يضمن الـ serializability بس ما يمنع الـ deadlock.')],
+    [7, 0, F('mcq', 'The data item may be locked by:', ['2 modes', '4 modes', '3 modes', '5 modes'], 0, 'وضعين: shared (S) و exclusive (X).')],
+    [7, 0, F('mcq', 'The point in the schedule where the transaction obtains its final lock is called:', ['Shrinking point', 'Lock point', 'Growing point', 'Phase point'], 1, 'آخر lock تاخذه المعاملة (نهاية الـ growing phase) اسمه lock point.')],
+    [7, 0, F('mcq', 'Two modes of locking a data item are termed "shared" and:', ['Composite', 'Compatible', 'Exclusive', 'Linear'], 2, 'الوضعين: shared و exclusive.', 'Final (electronic).')],
+    [7, 0, F('mcq', '______ is a mechanism to control concurrent access to a data item in the database.', ['Evaluation plan', 'Lock', 'Deadlocks', 'Starvation'], 1, 'الـ lock آلية تتحكم في الوصول المتزامن لعنصر البيانات.', 'Final (electronic).')],
+    [7, 1, F('tf', 'In wait-die scheme the older transaction wounds (forces rollback) of the younger transaction instead of waiting for it.', TF, 1, 'خطأ: هذا وصف wound-wait. في wait-die الأكبر ينتظر، والأصغر يموت (rollback).')],
+    [6, 0, F('mcq', 'A collection of operations that performs a single logical function in a database application is known as:', ['Transportation', 'Transaction', 'Communication', 'Concatenation'], 1, 'مجموعة عمليات تسوي وظيفة منطقية وحدة = transaction.')],
+    [6, 0, F('mcq', 'After the transaction has been rolled back and the database restored to its state prior to the start of the transaction, what options does the system have once it has been aborted?', ['Restart the transaction', 'Kill the transaction', 'Both of them', 'Not mentioned'], 2, 'بعد الـ abort النظام يا يعيد تشغيل المعاملة (restart) أو يلغيها (kill)، فالجواب الاثنين.', 'Final (electronic).')],
+    [6, 0, F('mcq', 'If the state of the database no longer reflects a real state of the world that the database is supposed to capture, then such a state is called:', ['Consistent state', 'Parallel state', 'Durable state', 'Inconsistent state'], 3, 'لما القاعدة ما تعكس الواقع اللي المفروض تمثله، حالتها inconsistent.', 'Final (electronic).')],
+    [6, 1, F('mcq', 'Controlling the interaction among the concurrent transactions is the responsibility of the:', ['Concurrency monitor manager', 'Concurrency control manager', 'Concurrency manipulate manager', 'Concurrency auditor manager'], 1, 'التحكم بالتداخل بين المعاملات المتزامنة مسؤولية الـ concurrency-control manager.')],
+    [6, 1, F('mcq', 'A ______ of the transactions can be obtained by finding a linear order consistent with the partial order of the precedence graph.', ['Serializability order', 'Direction graph', 'Precedence graph', 'Scheduling scheme'], 0, 'الترتيب الخطي المتوافق مع الـ precedence graph (topological sort) يعطيك الـ serializability order.', 'Final (electronic).')],
+    [4, 0, F('mcq', 'Query ______ is the activity performed in extracting data from the database.', ['Result', 'System', 'Inhibition', 'Processing'], 3, 'استخراج البيانات من القاعدة = query processing.')],
+    [4, 3, F('mcq', 'r has 10 blocks and 200 tuples; s has 30 blocks and 600 tuples. Using a block nested-loop join with enough memory for both relations, the number of block transfers and seeks is:', ['40 block transfers + 5 seeks', '40 block transfers + 2 seeks', '310 block transfers + 200 seeks'], 1, 'لما الاثنين يكفون في الذاكرة نقرا كل جدول مرة: 10 + 30 = 40 block transfers، و seek لكل جدول = 2.', 'Final (electronic), Q12.')],
+    [1, 2, F('mcq', 'What is the main limitation of hierarchical databases?', ['Limited capacity (unable to hold much data)', 'Limited flexibility in accessing data', 'Overhead associated with maintaining indexes', 'The performance of the database is poor'], 1, 'النموذج الهرمي شجرة أب وأبناء، فالوصول للبيانات محدود بالمسار: limited flexibility.', 'Final (electronic).')],
+    [2, 3, F('tf', 'Dense rank leaves gaps between sorted results.', TF, 1, 'خطأ: rank هو اللي يترك فجوات، و dense_rank ما يترك.')]
+  ];
+  const added = [];
+  NEW.forEach(([n, ui, q]) => {
+    const c = ch(n); if (!c) return;
+    const u = c.units.find(x => x.k === ui) || c.units[ui]; if (!u) return;
+    if ([...u.qs, ...(u.more || [])].some(x => x.q === q.q)) return;
+    const j = u.qs.findIndex(x => !x.src);
+    if (j >= 0) { (u.more = u.more || []).unshift(u.qs[j]); u.qs.splice(j, 1); u.qs.unshift(q); }
+    else (u.more = u.more || []).unshift(q);
+    added.push(q);
+  });
+  const fin = (ZB.examSets || []).find(s => s.id === 'fin');
+  if (fin && !fin.papers.some(p => p.id === 'adb-fin-13')) {
+    const mc = NEW.map(x => x[2]).map(q => { const o = Object.assign({}, q); delete o.p; return o; });
+    mc.splice(0, 0,
+      { t: 'tf', q: 'An interesting sort order is a particular sort order of tuples that could be useful for a later operation.', o: TF, a: 0, e: 'Final.', src: 'Final', j: 'صح: ترتيب يفيد عملية بعدها مثل merge join أو group by.' },
+      { t: 'tf', q: 'Considering R(A,B), S(A,B,C), T(B,D,E): Q1 = σA=1,B>2((R ⋈ S) ⋈ T) and Q2 = (σA=1,B>2(R ⋈ S)) ⋈ T are equivalent.', o: TF, a: 0, e: 'Final.', src: 'Final', j: 'صح: A و B موجودين في R ⋈ S، فنقدر ننزل الـ selection قبل الربط مع T.' });
+    fin.papers.push({
+      id: 'adb-fin-13', n: 13, label: 'Final · more past questions', past: true, src: 'Final', year: 0, total: 0,
+      note: 'Questions from final papers (written and electronic) that were not on the site yet. The year is not written on these papers.',
+      noteAr: 'أسئلة من أوراق فاينل (ورقي وإلكتروني) ما كانت في الموقع. السنة مو مكتوبة على هالأوراق.',
+      sections: [
+        { type: 'mcq', title: 'Question 1 · Multiple choice and true or false', marks: mc.length, qs: mc },
+        { type: 'prob', title: 'Written questions', marks: 15, items: [
+          { kind: 'output', marks: 4, ch: '', part: 'Q2-a', src: 'Final', title: 'B+ tree (n = 4): insert 14',
+            prompt: 'B+ tree with n = 4 (at most 3 keys per node). Root [4 12 19]; leaves 2 3 | 4 7 | 12 17 18 | 19 23. Insert 14. Write 3 lines: the root, the internal nodes separated by |, the leaves separated by |.',
+            sol: 'Leaf [12 17 18] + 14 = 4 keys → split [12 14] | [17 18], 17 goes up.\nRoot [4 12 17 19] = 4 keys → split: [4 12] | [19], 17 goes up to a new root.\nRoot 17 · internals [4 12] [19] · leaves 2 3 | 4 7 | 12 14 | 17 18 | 19 23',
+            lines: ['17', '4 12 | 19', '2 3 | 4 7 | 12 14 | 17 18 | 19 23'], strict: true },
+          { kind: 'output', marks: 2, ch: '', part: 'Q2-b', src: 'Final', title: 'B+ tree (n = 4): delete 15',
+            prompt: 'Root [15 35]; leaves 2 6 12 | 15 16 29 | 35 44. Delete 15. Write 2 lines: the root, then the leaves separated by |.',
+            sol: 'The leaf [16 29] still has 2 keys (the minimum for n = 4), so nothing merges.\nThe separator 15 in the root is replaced by the new smallest key of that leaf, 16.\nRoot 16 35 · leaves 2 6 12 | 16 29 | 35 44',
+            lines: ['16 35', '2 6 12 | 16 29 | 35 44'], strict: true },
+          { kind: 'output', marks: 4, ch: '', part: 'Q3', src: 'Final', title: 'Match the concept',
+            prompt: 'Final (electronic). Match each statement with A Data integrity · B Primary key · C Evaluation plan · D Hierarchical · E External schema · F Multilevel insertion and deletion · G Query optimization · H Heuristic optimization. Write 8 letters, one line, separated by spaces: (1) annotated expression specifying a detailed evaluation strategy (2) cost is estimated using statistical information from the database catalog (3) algorithms that are simple extensions of the single-level algorithms (4) transforms the query tree using a set of rules that typically improve execution performance (5) the traditional storage of data organized by customer in separate folders in filing cabinets (6) the schema that defines a view or views of the database for particular users (7) a table can be logically connected to another table by defining a … (8) the correctness and completeness of the data in a database.',
+            sol: 'C G F H D E B A\n(2) cost from catalog statistics = cost-based query optimization · (4) rules on the tree = heuristic optimization · (5) folders per customer = hierarchical · (7) tables linked through keys (a primary key referenced by a foreign key).',
+            lines: ['C G F H D E B A'], strict: true },
+          { kind: 'self', marks: 5, ch: '', part: 'Q4', src: 'Final', title: 'Add lock and unlock (2PL)',
+            prompt: 'T1: write(A); read(B); write(B).  T2: read(B); read(A); write(A).\nAdd lock and unlock instructions to T1 and T2 so that they observe the two-phase locking protocol.',
+            sol: 'T1: lock-X(A); write(A); lock-X(B); read(B); write(B); unlock(A); unlock(B)\nT2: lock-S(B); read(B); lock-X(A); read(A); write(A); unlock(B); unlock(A)\nRule: every lock comes before the first unlock (growing phase, then shrinking phase). T1 takes X on B because it writes B; T2 takes X on A because it writes A.' }
+        ] }
+      ]
+    });
+    const p = fin.papers[fin.papers.length - 1];
+    p.total = p.sections.reduce((t, s) => t + (s.marks || 0), 0);
+  }
+})();
+</script>
+<script>
+/* ===== IT321 · Final 2026, term 1 (added 2026-12-18) =====
+   The paper that was on the site as «Midterm 2026» is the final of term 1, 2026: it now sits with the finals
+   under that name, with every question of the exam (Q1 to Q6). It keeps paper number 1, so saved best scores
+   and statistics stay with it. Questions from it inside the slides carry the new label. */
+(function () {
+  const T1 = 'Final 2026 · Term 1', TF = ['True', 'False'];
+  const mid = (ZB.examSets || []).find(s => s.id === 'mid'), fin = (ZB.examSets || []).find(s => s.id === 'fin');
+  if (!mid || !fin || fin.papers.some(p => p.id === 'adb-fin-2026-1')) return;
+  const old = mid.papers.find(p => p.n === 1 && p.label === 'Midterm 2026'); if (!old) return;
+  const oldMc = old.sections[0].qs.filter(q => q.t === 'mcq');
+  const pick = re => { const q = oldMc.find(x => re.test(x.q)); return q ? Object.assign({}, q, { src: T1, e: T1 + '.' }) : null; };
+  const mc = [/dense index/i, /multilevel/i, /B\+-tree index/i, /good hash/i, /^Static hashing/i, /major deficiency/i, /Bucket overflow/i, /Overflow chaining/i, /global depth/i, /generally best/i].map(pick).filter(Boolean);
+  const tf = (q, a, j) => ({ t: 'tf', q, o: TF, a, e: T1 + '.', src: T1, j });
+  const tfs = [
+    tf('In JDBC, we can turn off the automatic commit behavior by using the setAutoCommit(true) method.', 1, 'خطأ: setAutoCommit(false) هو اللي يطفي الـ commit التلقائي، و true يشغله.'),
+    tf('Recursive views in SQL (using WITH RECURSIVE) enable the computation of transitive closure, such as finding all indirect prerequisites of a course.', 0, 'صح: WITH RECURSIVE يحسب الـ transitive closure، مثل كل المتطلبات غير المباشرة لمقرر.'),
+    tf('Procedures can be invoked from embedded SQL using the call statement.', 0, 'صح: الـ procedure تنستدعى بـ call من SQL أو من embedded SQL.'),
+    tf('SQL functions and procedures can only be written in SQL itself; external languages like C or Java are not supported by the SQL standard.', 1, 'خطأ: المعيار يسمح بكتابتها بلغات خارجية مثل C و Java (external language routines).'),
+    tf('In window functions, the PARTITION BY clause divides the result set into independent partitions, allowing aggregate or ranking functions to be computed per partition.', 0, 'صح: PARTITION BY يقسم الصفوف لمجموعات، والدالة تنحسب لكل مجموعة لحالها.'),
+    tf('A trigger in SQL can be manually invoked or executed by a user or application, similar to a stored procedure.', 1, 'خطأ: الـ trigger يشتغل تلقائياً مع الحدث (insert أو update أو delete)، ما ينستدعى يدوياً.'),
+    tf('A FOR EACH STATEMENT trigger executes once for each row modified by the triggering SQL command.', 1, 'خطأ: FOR EACH STATEMENT يشتغل مرة وحدة للأمر كله، و FOR EACH ROW هو اللي يشتغل لكل صف.'),
+    Object.assign(tf('The ROLLUP operation generates the union of GROUP BYs on every subset of the specified attributes.', 1, 'خطأ: هذا تعريف CUBE. الـ ROLLUP يجمع على البادئات بس: (a,b,c)، (a,b)، (a)، ().'),
+      { e: T1 + '. ملاحظة: ورقة الحل المجمّعة تقول True، والأدق False لأن «كل المجموعات الجزئية» هو تعريف CUBE.' }),
+    tf('The CUBE operation is more powerful than the ROLLUP operation.', 0, 'صح: CUBE يطلع كل التجميعات (2^n)، و ROLLUP جزء منها (n + 1).'),
+    tf('In OLAP, the Drill down operation is the process of moving from a more detailed view to a summarized view of the data.', 1, 'خطأ: هذا roll up. الـ drill down عكسه: من الملخص للتفاصيل.')
+  ];
+  const n10 = fin.papers.find(p => p.n === 10), w10 = n10 ? (n10.sections.find(s => s.type === 'prob') || {}).items || [] : [];
+  const reuse = (re, part, title) => { const w = w10.find(x => re.test(x.part || '') ); return w ? Object.assign({}, w, { src: T1, part, title }) : null; };
+  const q3 = reuse(/2026 Q3/, 'Q3', 'Relational algebra');
+  if (q3) q3.sol += '\nملاحظة: ورقة الحل المجمّعة تكتب 3 صفوف بس وتنسى خالد (30 < 34)، والأدق 4 صفوف، والأعمار 45 و 35 و 44.';
+  const written = [q3,
+    { kind: 'num', marks: 3, ch: '', part: 'Q4 Part 1', src: T1, title: 'Block nested-loop join',
+      prompt: 'Relation R contains 5,000 tuples (10 tuples per block); relation S contains 2,000 tuples (5 tuples per block). a) Give the number of blocks of R and of S. b) Block nested-loop join, worst case, R as the outer relation: give the number of block transfers and seeks.',
+      sol: 'bR = 5000 / 10 = 500 · bS = 2000 / 5 = 400\nworst case: transfers = bR × bS + bR = 500 × 400 + 500 = 200,500 · seeks = 2 × bR = 1,000',
+      nums: [['blocks of R', 500], ['blocks of S', 400], ['block transfers', 200500], ['seeks', 1000]], tol: 0.01 },
+    { kind: 'num', marks: 3, ch: '', part: 'Q4 Part 2', src: T1, title: 'External merge sort',
+      prompt: 'A table has 10,000 pages (blocks). A computer can sort 5 pages at a time (6 buffer pages). Give: a) the number of initial runs, b) the number of merge passes, c) the total I/O cost.',
+      sol: 'runs = ⌈10000 / 5⌉ = 2000\npasses = ⌈log₅ 2000⌉ = ⌈4.72⌉ = 5 (merge 5 runs at a time: 6 buffers − 1 for output)\ncost = 2 × 10000 × (1 + 5) = 120,000 I/Os',
+      nums: [['initial runs', 2000], ['merge passes', 5], ['total I/O', 120000]], tol: 0.01 },
+    reuse(/2026 Q5/, 'Q5', 'Conflict serializability and the precedence graph'),
+    reuse(/2026 Q6/, 'Q6', 'Concurrency control and deadlocks')
+  ].filter(Boolean);
+  const qs = mc.concat(tfs);
+  const paper = { id: 'adb-fin-2026-1', n: 1, label: T1, past: true, src: T1, year: 2026, total: 0,
+    note: 'The final exam of term 1, 2026, with all six questions. Two answers on the compiled answer sheet are corrected (each one says so).',
+    noteAr: 'فاينل الترم الأول 2026 بأسئلته الست. فيه جوابين في ورقة الحل المجمّعة متصححين، ومكتوب عند كل واحد.',
+    sections: [{ type: 'mcq', title: 'Q1 multiple choice and Q2 true or false', marks: qs.length, qs },
+               { type: 'prob', title: 'Written questions (Q3 to Q6)', marks: written.reduce((t, w) => t + (w.marks || 0), 0), items: written }] };
+  paper.total = paper.sections.reduce((t, s) => t + s.marks, 0);
+  mid.papers = mid.papers.filter(p => p !== old);
+  fin.papers.unshift(paper);
+  /* the same questions inside the slides and in the other papers take the new label */
+  const RE = [/dense index/i, /multilevel index is used/i, /B\+-tree index:/i, /good hash function/i, /^Static hashing/i, /major deficiency of static hashing/i, /Bucket overflow can occur/i, /Overflow chaining is used/i, /global depth/i, /Hashing is generally best/i,
+    /setAutoCommit\(true\)/, /WITH RECURSIVE/, /Procedures can be invoked/, /can be written only in SQL|can only be written in SQL/, /PARTITION BY/, /manually invoked/, /FOR EACH STATEMENT/, /10,000 pages/, /ROLLUP computes the union/, /CUBE is more powerful/, /Drill down moves/];
+  const relabel = q => { if (q && q.src === 'Midterm 2026' && RE.some(r => r.test(q.q || ''))) { q.src = T1; if (q.e) q.e = q.e.replace(/Midterm 2026/g, T1); } };
+  ZB.chapters.forEach(c => c.units.forEach(u => [...u.qs, ...(u.more || [])].forEach(relabel)));
+  (ZB.examSets || []).forEach(s => s.papers.forEach(p => p.sections.forEach(se => (se.qs || []).forEach(relabel))));
+  w10.forEach(w => { if (/2026 Q[356]/.test(w.part || '') && w.src === 'Midterm 2026') { w.src = T1; w.title = (w.title || '').replace(/Midterm 2026/g, T1); } });
+})();
+</script>
+<script>
 /* platform keys: LK='adb-lang',TK='adb-theme' */
 /* ===== IT321 interactive lab (plugin for the rooms engine) =====
    The simulators of the previous Advanced Database page, kept as they were (B+ tree, hashing, bitmap, sort cost,
@@ -11633,7 +11781,8 @@ window.ZBPlatform = (function () {
   }
   ['quiz', 'code', 'test', 'ex', 'mid', 'seen', 'read'].forEach(function (k) { if (!ST[k] || typeof ST[k] !== 'object') ST[k] = {}; });
   var save = function () { var v = JSON.stringify(ST); try { localStorage.setItem(PKEY, v); } catch (e) {} send('state', v); };
-  var key = function (ch, u) { return ch.num + '-' + (u + 1); };
+  var uk = function (ch, u) { var x = ch && ch.units && ch.units[u]; return (x && x.k != null ? x.k : u) + 1; };
+  var key = function (ch, u) { return ch.num + '-' + uk(ch, u); };
   var paperNo = function (setId, k) { var n = 0; for (var i = 0; i < EXAMS.length; i++) { var x = EXAMS[i]; if (x.id === setId) return n + k + 1; n += x.papers.length; } return k + 1; };
   var viewOf = function (screen) {
     if ((screen === 'home' || screen === 'summary' || screen === 'special' || screen === 'written') && CH) return 'c' + CH.num;
@@ -11646,7 +11795,7 @@ window.ZBPlatform = (function () {
     /* a returning student: lessons read on the previous page show as read here (only when this page has no record yet) */
     if (!CFG.reset) { try { CHAPTERS.forEach(function (c) {
       var k = COURSE.store + '-' + c.id; if (localStorage.getItem(k)) return;
-      var rev = {}; c.units.forEach(function (u, i) { if (ST.read[c.num + '-' + (i + 1)]) rev[i] = u.points.length; });
+      var rev = {}; c.units.forEach(function (u, i) { if (ST.read[c.num + '-' + uk(c, i)]) rev[i] = u.points.length; });
       if (Object.keys(rev).length) localStorage.setItem(k, JSON.stringify({ best: {}, wrong: {}, reveal: rev }));
     }); } catch (e) {} }
     /* shared reading preferences */
@@ -11670,10 +11819,10 @@ window.ZBPlatform = (function () {
     }
     if (type === 'open') { var k = key(d.ch, d.u); ST.view = 'c' + d.ch.num; if (!ST.seen[k]) { ST.seen[k] = 1; } save(); return; }
     if (type === 'read') { var k2 = key(d.ch, d.u); if (!ST.read[k2]) { ST.read[k2] = 1; save(); } return; }
-    if (type === 'answer') { send('answer', { kind: 'lesson', c: String(d.ch.num), i: d.u + 1, n: d.n, total: d.total, ok: !!d.ok }); return; }
+    if (type === 'answer') { send('answer', { kind: 'lesson', c: String(d.ch.num), i: uk(d.ch, d.u), n: d.n, total: d.total, ok: !!d.ok }); return; }
     if (type === 'end' && d.kind === 'lesson') {
       var k3 = key(d.ch, d.u); ST.quiz[k3] = Math.max(ST.quiz[k3] || 0, d.right); save();
-      send('end', { kind: 'lesson', c: String(d.ch.num), i: d.u + 1, right: d.right, total: d.total }); return;
+      send('end', { kind: 'lesson', c: String(d.ch.num), i: uk(d.ch, d.u), right: d.right, total: d.total }); return;
     }
     if (type === 'end' && d.kind === 'test') {
       var c4 = String(d.ch.num); ST.test[c4] = Math.max(ST.test[c4] || 0, d.right); save();
