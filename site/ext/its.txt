@@ -7919,13 +7919,13 @@ ZB.chapters.push({
     {
      "h": "User-interface design principles",
      "hAr": "مبادئ تصميم الواجهة",
-     "en": "1. **Human-interface objects**: **affordance** = the appearance suggests its function · **visible with feedback** = visible on the display and responds to a user action (radio buttons and check boxes are good examples).\n2. **Consistency**: across platforms, within a suite of applications, within an application. **Continuity**: consistency **across releases** (Windows 7 → 8).\n3. **Discoverability**: helps users discover “hidden” features: **active discovery** (mouse hovers, pop-ups, tool tips) and **visual diagrams** showing how to do something.\n4. **Closure**: the **end** of a series of actions (closure on dialogues): protect the user’s work at the end of a task and partial work; provide **undo**.\n5. **Readability and navigation**: readable text (type, size, color), clear navigation, **reverse navigation** = a way out (**breadcrumbs**).\n6. **Usability and efficiency**: **shortcut keys** for experienced users, **meaningful error messages**, simplicity **KISS**.",
-     "ar": "1. **Human-interface objects**: **Affordance** = شكل العنصر يدل على وظيفته · **Visible with feedback** = ظاهر ويرد على فعل المستخدم (radio buttons و check boxes أمثلة جيدة).\n2. **Consistency**: عبر المنصات، داخل مجموعة تطبيقات، وداخل التطبيق نفسه. **Continuity**: الثبات **عبر الإصدارات** (Windows 7 → 8).\n3. **Discoverability**: يساعد المستخدم يكتشف الميزات \"المخفية\": **active discovery** (mouse hover, pop-ups, tool tips) و**visual diagrams** توضح كيف تسوي الشي.\n4. **Closure**: **نهاية** لسلسلة الأفعال (closure on dialogues): احمِ عمل المستخدم بنهاية المهمة والعمل الناقص، ووفّر **undo**.\n5. **Readability and Navigation**: نص مقروء (النوع، الحجم، اللون)، تنقل واضح، و**reverse navigation** = طريق للرجوع (**breadcrumbs**).\n6. **Usability and Efficiency**: **shortcut keys** للخبراء، **رسائل خطأ مفهومة (meaningful)**، والبساطة **KISS**.",
+     "en": "1. **Human-interface objects**: **affordance** = the appearance suggests its function · **visible with feedback** = visible on the display and responds to a user action (radio buttons and check boxes are good examples).\n2. **Consistency**: across platforms, within a suite of applications, within an application. **Continuity**: consistency **across releases** (Windows 7 → 8).\n3. **Discoverability**: helps users discover “hidden” features: **active discovery** (mouse hovers, pop-ups, tool tips) and **visual diagrams** showing how to do something.\n4. **Closure**: the **end** of a series of actions (closure on dialogues): protect the user’s work at the end of a task and partial work; provide **undo**.\n5. **Readability and navigation**: readable text (type, size, color), clear navigation, **reverse navigation** = a way out (**breadcrumbs**).\n6. **Usability and efficiency**: **shortcut keys** for experienced users, **meaningful error messages**, simplicity **Keep It Simple**.",
+     "ar": "1. **Human-interface objects**: **Affordance** = شكل العنصر يدل على وظيفته · **Visible with feedback** = ظاهر ويرد على فعل المستخدم (radio buttons و check boxes أمثلة جيدة).\n2. **Consistency**: عبر المنصات، داخل مجموعة تطبيقات، وداخل التطبيق نفسه. **Continuity**: الثبات **عبر الإصدارات** (Windows 7 → 8).\n3. **Discoverability**: يساعد المستخدم يكتشف الميزات \"المخفية\": **active discovery** (mouse hover, pop-ups, tool tips) و**visual diagrams** توضح كيف تسوي الشي.\n4. **Closure**: **نهاية** لسلسلة الأفعال (closure on dialogues): احمِ عمل المستخدم بنهاية المهمة والعمل الناقص، ووفّر **undo**.\n5. **Readability and Navigation**: نص مقروء (النوع، الحجم، اللون)، تنقل واضح، و**reverse navigation** = طريق للرجوع (**breadcrumbs**).\n6. **Usability and Efficiency**: **shortcut keys** للخبراء، **رسائل خطأ مفهومة (meaningful)**، والبساطة **Keep It Simple**.",
      "ex": "تطبيق سكر: أيقونة تحميل وكلمة «آخر مزامنة قبل دقيقتين» (feedback)، رسالة تأكيد بعد الطلب (closure)، ونفس الأيقونة في كل الشاشات (consistency).",
      "z": [
       {
        "t": "UI design principles",
-       "d": "**Affordance** and **visible with feedback**, **consistency** (continuity across releases), **discoverability** (pop-ups, tool tips, visual diagrams), **closure** (end of a dialog, undo), readability and navigation (breadcrumbs), efficiency (shortcuts, KISS).",
+       "d": "**Affordance** and **visible with feedback**, **consistency** (continuity across releases), **discoverability** (pop-ups, tool tips, visual diagrams), **closure** (end of a dialog, undo), readability and navigation (breadcrumbs), efficiency (shortcuts, Keep It Simple).",
        "ar": "مبادئ تصميم الواجهة.",
        "k": [
         "feedback",
@@ -7939,7 +7939,7 @@ ZB.chapters.push({
     }
    ],
    "sum": {
-    "rel": "ست مجموعات مبادئ: **Human-interface objects** (affordance، visible with feedback) · **Consistency** (و continuity) · **Discoverability** · **Closure** (على الحوارات، و undo) · **Readability and Navigation** (و breadcrumbs) · **Usability and Efficiency** (shortcuts، رسائل خطأ مفهومة، KISS).",
+    "rel": "ست مجموعات مبادئ: **Human-interface objects** (affordance، visible with feedback) · **Consistency** (و continuity) · **Discoverability** · **Closure** (على الحوارات، و undo) · **Readability and Navigation** (و breadcrumbs) · **Usability and Efficiency** (shortcuts، رسائل خطأ مفهومة، Keep It Simple).",
     "diff": [
      "✗ رسالة التأكيد = feedback ← ✓ بعد سلسلة أفعال = Closure on dialogues",
      "✗ Continuity = Consistency داخل التطبيق ← ✓ Continuity = عبر الإصدارات"
@@ -7950,7 +7950,7 @@ ZB.chapters.push({
      "Discoverability: hover و pop-ups و tool tips و رسوم توضيحية تكشف التفاصيل",
      "Closure: رسالة نهاية بعد سلسلة أفعال، وحماية الشغل، و undo",
      "Readability و navigation: breadcrumbs ونص واضح",
-     "Usability و efficiency: اختصارات، ورسائل أخطاء واضحة، و KISS"
+     "Usability و efficiency: اختصارات، ورسائل أخطاء واضحة، و Keep It Simple"
     ]
    },
    "qs": [
@@ -8148,7 +8148,7 @@ ZB.chapters.push({
     }
    ],
    "lang": "text",
-   "code": "1 Human-interface objects : affordance (looks like its function) · visible with feedback\n2 Consistency              : platforms, suite, application · continuity across releases\n3 Discoverability          : hover, pop-ups, tool tips, visual diagrams\n4 Closure                  : end of a dialog, protect work, undo\n5 Readability & navigation : readable text · reverse navigation (way out, breadcrumbs)\n6 Usability & efficiency   : shortcut keys · meaningful error messages · KISS",
+   "code": "1 Human-interface objects : affordance (looks like its function) · visible with feedback\n2 Consistency              : platforms, suite, application · continuity across releases\n3 Discoverability          : hover, pop-ups, tool tips, visual diagrams\n4 Closure                  : end of a dialog, protect work, undo\n5 Readability & navigation : readable text · reverse navigation (way out, breadcrumbs)\n6 Usability & efficiency   : shortcut keys · meaningful error messages · Keep It Simple",
    "tool": {
     "kind": "sort",
     "tip": "Scenarios from the finals: which principle?",
@@ -13431,6 +13431,8 @@ const arabic = t => `<div class="ar" dir="rtl" lang="ar">${blockAr(t)}</div>`;
 const explain = t => !t ? '' : /[\u0600-\u06FF]/.test(t) ? arabic(t) : `<div class="txt">${blockEn(t)}</div>`;
 
 const prep = q => ({ ...q, opts: q.tf ? q.o.map((t, i) => ({ t, i })) : shuffle(q.o.map((t, i) => ({ t, i }))) });
+/* five questions after each slide: past-exam questions first, then the rest at random */
+const pick5 = qs => { const mix = a => a.sort(() => Math.random() - .5); return mix(qs.filter(q => q.src)).concat(mix(qs.filter(q => !q.src))).slice(0, 5); };
 const newRun = qs => ({ qs: qs.map(prep), i: 0, picked: null, score: 0, log: [], done: false });
 const wrongCount = () => Object.keys(P.wrong).length;
 /* the full chapter exam: every slide check, the extra past questions of each slide (more) and the chapter test (testMc) */
@@ -13479,7 +13481,7 @@ function render(keep) {
   if (S.wctx) wSync();
   const app = $('#app'), y = window.scrollY;
   app.innerHTML = S.screen === 'chapters' ? chaptersHTML() : S.screen === 'home' ? homeHTML() : S.screen === 'summary' ? slideHTML() : S.screen === 'set' ? setHTML() : S.screen === 'written' ? writtenHTML() : S.screen === 'review' ? reviewHTML() : S.screen === 'model' ? modelHTML() : specialHTML();
-  if (S.screen === 'summary' && finishedReading()) { buildExplore(); toolInit(SLIDES[S.slide]); if (!S.runs[S.slide]) S.runs[S.slide] = newRun(SLIDES[S.slide].qs); renderQuiz(); }
+  if (S.screen === 'summary' && finishedReading()) { buildExplore(); toolInit(SLIDES[S.slide]); if (!S.runs[S.slide]) S.runs[S.slide] = newRun(pick5(SLIDES[S.slide].qs)); renderQuiz(); }
   if (S.screen === 'special' || S.screen === 'model') renderQuiz();
   if (keep) window.scrollTo({ top: y, behavior: 'instant' });
 }
@@ -13973,7 +13975,7 @@ function next() {
 function restart() {
   if (S.screen === 'model') return openModel(S.set.id, S.model.k);
   if (S.screen === 'special') return startSpecial(S.special.kind);
-  S.runs[S.slide] = newRun(SLIDES[S.slide].qs); renderQuiz(); smoothTo($('#check'), 40);
+  S.runs[S.slide] = newRun(pick5(SLIDES[S.slide].qs)); renderQuiz(); smoothTo($('#check'), 40);
 }
 function resetProgress() {
   if (!S.resetArm) { S.resetArm = true; render(true); setTimeout(() => { if (S.resetArm) { S.resetArm = false; if (S.screen === 'home') render(true); } }, 3500); return; }

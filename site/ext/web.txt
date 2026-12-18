@@ -5823,7 +5823,7 @@ function chapterHTML(ch){
 /* ---------- quiz engine (one question at a time) ---------- */
 const isCode=x=>/[-@#:\/\d(<{$;]/.test(x)&&(x.match(/ /g)||[]).length<=3&&!/[^\x00-\x7F]/.test(x);
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const PASTQ=q=>Array.isArray(q)&&typeof q[4]==='string'&&/^([mfq][A-Za-z0-9]{1,6}|e[A-H])$/.test(q[4])&&!/^(nt|sl|bk|ex|pr)$/.test(q[4]);
+const PASTQ=q=>Array.isArray(q)&&!!q[4]&&(typeof GEN!=='undefined'?!GEN[q[4]]:/^([mfq][A-Za-z0-9]{1,6}|e[A-H])$/.test(q[4]));
 const LQ=qs=>{const mix=a=>a.sort(()=>Math.random()-.5),p=mix(qs.filter(PASTQ)),r=mix(qs.filter(q=>!PASTQ(q)));return p.concat(r).slice(0,5)};
 function quiz(box,qs,title,onPass,already){
  let idx=0,right=0,order;
@@ -8501,7 +8501,7 @@ function chapterHTML(ch){
 /* ---------- quiz engine (one question at a time) ---------- */
 const isCode=x=>/[-@#:\/\d(<{$;]/.test(x)&&(x.match(/ /g)||[]).length<=3&&!/[^\x00-\x7F]/.test(x);
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const PASTQ=q=>Array.isArray(q)&&typeof q[4]==='string'&&/^([mfq][A-Za-z0-9]{1,6}|e[A-H])$/.test(q[4])&&!/^(nt|sl|bk|ex|pr)$/.test(q[4]);
+const PASTQ=q=>Array.isArray(q)&&!!q[4]&&(typeof GEN!=='undefined'?!GEN[q[4]]:/^([mfq][A-Za-z0-9]{1,6}|e[A-H])$/.test(q[4]));
 const LQ=qs=>{const mix=a=>a.sort(()=>Math.random()-.5),p=mix(qs.filter(PASTQ)),r=mix(qs.filter(q=>!PASTQ(q)));return p.concat(r).slice(0,5)};
 function quiz(box,qs,title,onPass,already){
  let idx=0,right=0,order;

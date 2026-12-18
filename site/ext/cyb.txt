@@ -12823,6 +12823,8 @@ const arabic = t => `<div class="ar" dir="rtl" lang="ar">${blockAr(t)}</div>`;
 const explain = t => !t ? '' : /[\u0600-\u06FF]/.test(t) ? arabic(t) : `<div class="txt">${blockEn(t)}</div>`;
 
 const prep = q => ({ ...q, opts: q.tf ? q.o.map((t, i) => ({ t, i })) : shuffle(q.o.map((t, i) => ({ t, i }))) });
+/* five questions after each slide: past-exam questions first, then the rest at random */
+const pick5 = qs => { const mix = a => a.sort(() => Math.random() - .5); return mix(qs.filter(q => q.src)).concat(mix(qs.filter(q => !q.src))).slice(0, 5); };
 const newRun = qs => ({ qs: qs.map(prep), i: 0, picked: null, score: 0, log: [], done: false });
 const wrongCount = () => Object.keys(P.wrong).length;
 /* the full chapter exam: every slide check, the extra past questions of each slide (more) and the chapter test (testMc) */
@@ -12871,7 +12873,7 @@ function render(keep) {
   if (S.wctx) wSync();
   const app = $('#app'), y = window.scrollY;
   app.innerHTML = S.screen === 'chapters' ? chaptersHTML() : S.screen === 'home' ? homeHTML() : S.screen === 'summary' ? slideHTML() : S.screen === 'set' ? setHTML() : S.screen === 'written' ? writtenHTML() : S.screen === 'review' ? reviewHTML() : S.screen === 'model' ? modelHTML() : specialHTML();
-  if (S.screen === 'summary' && finishedReading()) { buildExplore(); toolInit(SLIDES[S.slide]); if (!S.runs[S.slide]) S.runs[S.slide] = newRun(SLIDES[S.slide].qs); renderQuiz(); }
+  if (S.screen === 'summary' && finishedReading()) { buildExplore(); toolInit(SLIDES[S.slide]); if (!S.runs[S.slide]) S.runs[S.slide] = newRun(pick5(SLIDES[S.slide].qs)); renderQuiz(); }
   if (S.screen === 'special' || S.screen === 'model') renderQuiz();
   if (keep) window.scrollTo({ top: y, behavior: 'instant' });
 }
@@ -13365,7 +13367,7 @@ function next() {
 function restart() {
   if (S.screen === 'model') return openModel(S.set.id, S.model.k);
   if (S.screen === 'special') return startSpecial(S.special.kind);
-  S.runs[S.slide] = newRun(SLIDES[S.slide].qs); renderQuiz(); smoothTo($('#check'), 40);
+  S.runs[S.slide] = newRun(pick5(SLIDES[S.slide].qs)); renderQuiz(); smoothTo($('#check'), 40);
 }
 function resetProgress() {
   if (!S.resetArm) { S.resetArm = true; render(true); setTimeout(() => { if (S.resetArm) { S.resetArm = false; if (S.screen === 'home') render(true); } }, 3500); return; }

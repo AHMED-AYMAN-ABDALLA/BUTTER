@@ -7130,6 +7130,8 @@ function chapterHTML(ch){
 /* ---------- quiz engine (one question at a time) ---------- */
 const isCode=x=>/[@#\/(<{$;=]|^\d+$/.test(x)&&(x.match(/ /g)||[]).length<=3&&!/[^\x00-\x7F]/.test(x);
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const LQP=q=>Array.isArray(q)&&!!q[4]&&(typeof GEN!=='undefined'?!GEN[q[4]]:/^([mfq][A-Za-z0-9]{1,6}|e[A-H])$/.test(q[4]));
+const LQ=qs=>{const mix=a=>a.sort(()=>Math.random()-.5),p=mix(qs.filter(LQP)),r=mix(qs.filter(q=>!LQP(q)));return p.concat(r).slice(0,5)};
 function quiz(box,qs,title,onPass,already){
  let idx=0,right=0,order;
  const fixed=q=>!!q[4]||q[1]===TF;
@@ -7292,7 +7294,7 @@ function wireLesson(sec){
 function init(){
   CHAPTERS.forEach(ch=>{const c=ch.num;
     ch.lessons.forEach((l,k)=>{const i=k+1,key=lessonKey(c,i);
-      quiz(document.getElementById(`q${c}-${i}`),l.quiz,'Quiz (optional): '+l.quiz.length+' questions',()=>{state.quiz[key]=1;save();refresh()},!!state.quiz[key]);
+      quiz(document.getElementById(`q${c}-${i}`),(l.lq=l.lq||LQ(l.quiz)),'Quiz (optional): '+l.lq.length+' questions',()=>{state.quiz[key]=1;save();refresh()},!!state.quiz[key]);
       taskBox(document.getElementById(`t${c}-${i}`),l.task,`ta${c}-${i}`,()=>!!state.code[key],()=>{state.code[key]=1;save();refresh()},'طبّق بيدك (اختياري)')});
     if(ch.test.mc.length)quiz(document.getElementById('qf'+c),ch.test.mc,'Exam-style test: multiple choice and True/False',()=>{state.test[c]=1;save();refresh()},!!state.test[c]);
     if(ch.test.written.length){const host=document.getElementById('ew'+c);host.innerHTML=ch.test.written.map((_,k)=>`<div class="box task" id="ew${c}-${k}"></div>`).join('');
@@ -12796,6 +12798,8 @@ function chapterHTML(ch){
 /* ---------- quiz engine (one question at a time) ---------- */
 const isCode=x=>/[@#\/(<{$;=]|^\d+$/.test(x)&&(x.match(/ /g)||[]).length<=3&&!/[^\x00-\x7F]/.test(x);
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const LQP=q=>Array.isArray(q)&&!!q[4]&&(typeof GEN!=='undefined'?!GEN[q[4]]:/^([mfq][A-Za-z0-9]{1,6}|e[A-H])$/.test(q[4]));
+const LQ=qs=>{const mix=a=>a.sort(()=>Math.random()-.5),p=mix(qs.filter(LQP)),r=mix(qs.filter(q=>!LQP(q)));return p.concat(r).slice(0,5)};
 function quiz(box,qs,title,onPass,already){
  let idx=0,right=0,order;
  const fixed=q=>!!q[4]||q[1]===TF;
@@ -12958,7 +12962,7 @@ function wireLesson(sec){
 function init(){
   CHAPTERS.forEach(ch=>{const c=ch.num;
     ch.lessons.forEach((l,k)=>{const i=k+1,key=lessonKey(c,i);
-      quiz(document.getElementById(`q${c}-${i}`),l.quiz,'Quiz (optional): '+l.quiz.length+' questions',()=>{state.quiz[key]=1;save();refresh()},!!state.quiz[key]);
+      quiz(document.getElementById(`q${c}-${i}`),(l.lq=l.lq||LQ(l.quiz)),'Quiz (optional): '+l.lq.length+' questions',()=>{state.quiz[key]=1;save();refresh()},!!state.quiz[key]);
       taskBox(document.getElementById(`t${c}-${i}`),l.task,`ta${c}-${i}`,()=>!!state.code[key],()=>{state.code[key]=1;save();refresh()},'Practice (optional)')});
     if(ch.test.mc.length)quiz(document.getElementById('qf'+c),ch.test.mc,'Exam-style test: multiple choice and True/False',()=>{state.test[c]=1;save();refresh()},!!state.test[c]);
     if(ch.test.written.length){const host=document.getElementById('ew'+c);host.innerHTML=ch.test.written.map((_,k)=>`<div class="box task" id="ew${c}-${k}"></div>`).join('');
