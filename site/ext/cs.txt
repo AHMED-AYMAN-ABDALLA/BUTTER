@@ -455,7 +455,7 @@ ol{padding-left:1.4rem}
 .slist{grid-template-columns:minmax(0,1fr)}
 .slist>*{min-width:0;overflow-wrap:anywhere}
 
-</style>
+.qtext .qcode{margin:.7rem 0;padding:.9rem 1rem;border-radius:12px;background:#0d121a;border:1px solid #1d2839;color:#dbe5f2;font-family:var(--mono,ui-monospace,monospace);font-size:.88rem;line-height:1.75;white-space:pre;overflow-x:auto;text-align:left;max-width:100%}.qtext .qcode .k{color:#7cc4ff}.qtext .qcode .s{color:#ffd08a}.qtext .qcode .n{color:#b9f18c}.qtext .qcode .c{color:#7c8aa0}</style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -17696,6 +17696,35 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 // English: **bold**, "• " bullets, "$ " formula lines, "|" table rows
 const inEn = s => esc(s).replace(/`([^`]+)`/g, '<code class="ic">$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+/* question stems that carry code: the words stay as text, the code is set out line by line in a code box */
+function qStem(raw) {
+  const str = String(raw == null ? '' : raw);
+  const box = (lead, code, tail, lang) => `<div class="qtext">${lead ? blockEn(lead) : ''}<pre class="code qcode" dir="ltr"><code>${hlCode(code, lang)}</code></pre>${tail ? blockEn(tail) : ''}</div>`;
+  // code already on its own lines (C, shell…): words first, then the code lines
+  if (/\n/.test(str)) {
+    const ls = str.split('\n'), isCode = l => /[;{}]\s*$|^\s*(#include|int |void |for\s*\(|while\s*\(|if\s*\(|else\b|fork\(|printf|return\b|\}|[a-z_]\w*\s*=\s*\S)/.test(l);
+    const i = ls.findIndex(isCode);
+    if (i >= 0 && ls.slice(i).filter(isCode).length >= 2) { let j = ls.length; while (j > i + 1 && !isCode(ls[j - 1]) && /[?:]\s*$|^[A-Z]/.test(ls[j - 1].trim())) j--;
+      return box(ls.slice(0, i).join('\n'), ls.slice(i, j).join('\n'), ls.slice(j).join('\n'), HL_KW.c ? 'c' : HL_KW.java ? 'java' : 'text'); }
+    return `<div class="qtext">${blockEn(str)}</div>`;
+  }
+  // SQL written on one line
+  const m = str.match(/\b(create\s+(or\s+replace\s+)?(function|procedure|trigger|table|view)\b|select\b|with\s+(recursive\s+)?\w+\s*(\(|as)|insert\s+into\b|update\s+\w+\s+set\b|delete\s+from\b)/i);
+  if (!m) return `<div class="qtext">${blockEn(str)}</div>`;
+  const i = m.index;
+  let j = str.length;
+  const endm = [...str.slice(i).matchAll(/\bend\b\s*;?/gi)].pop();
+  if (endm && /\bbegin\b/i.test(str.slice(i))) j = i + endm.index + endm[0].length;
+  else { const t = str.slice(i).search(/\s{2,}|\s—\s|\s(returns|is|are|displays|gives|outputs)\s*(\.\.\.|:)|\.\.\.$/i); if (t > 0) j = i + t; }
+  const code = str.slice(i, j).trim();
+  if (code.length < 70 && !/;\s*\S/.test(code)) return `<div class="qtext">${blockEn(str)}</div>`;
+  const K = /\s+(?=(begin|declare|select|from|where|group\s+by|having|order\s+by|returns?|end\b|insert\s+into|values|update|set|delete\s+from|union(\s+all)?|for\s+each|referencing|after|before|when|then|else|language|as\s+\$)\b)/gi;
+  let lines = code.replace(/;\s+/g, ';\n').replace(K, '\n').split('\n').map(x => x.trim()).filter(Boolean), dep = 0;
+  // a function or procedure head stays together: «create function f(...) returns integer»
+  const out = [];
+  lines.forEach(l => { if (/^end\b/i.test(l)) dep = Math.max(0, dep - 1); out.push('  '.repeat(dep) + l); if (/^begin\b/i.test(l)) dep++; });
+  return box(str.slice(0, i).trim(), out.join('\n'), str.slice(j).trim(), 'sql');
+}
 function blockEn(s) {
   let html = '', list = false, tab = null;
   const closeL = () => { if (list) { html += `</${list}>`; list = false; } };
@@ -18202,7 +18231,7 @@ function questionHTML(run) {
   const src = q.src ? `<span class="tag src past">Past exam · ${esc(q.src)}</span>` : S.screen === 'model' ? `<span class="tag src">${esc(S.model.paper.label)}</span>` : q.src ? `<span class="tag src past">Past exam · ${esc(q.src)}</span>` : '<span class="tag src">Practice question</span>';
   return `<div class="qmeta"><span>Question ${run.i + 1} of ${n}${S.screen === 'special' && q.slide >= 0 && q.slide < SLIDES.length ? ` · Slide ${q.slide + 1}` : S.screen === 'model' && q.chNum ? ` · Chapter ${q.chNum}` : ''}</span><span class="tags">${src}${q.f >= 2 ? `<span class="tag rep">Repeated ×${q.f}</span>` : ''}<span class="tag ty">${TYPES[q.t] || TYPES.mcq}</span></span></div>
     <div class="track" aria-hidden="true"><i id="qfill" style="width:${pct}%"></i></div>
-    <div class="qtext">${blockEn(q.q)}</div>${q.img ? `<div class="qimg">${q.img}</div>` : ''}
+    ${qStem(q.q)}${q.img ? `<div class="qimg">${q.img}</div>` : ''}
     <div class="opts" role="group" aria-label="Answer options">${opts}</div>
     <div id="fb">${answered ? feedbackHTML(run) : ''}</div>`;
 }
