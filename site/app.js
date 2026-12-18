@@ -388,14 +388,16 @@ const Join = (() => {
   return { open, close, cardHTML };
 })();
 
+window.__zteamOpen = () => { try { if (!sessionStorage.getItem('zteam-seen')) { sessionStorage.setItem('zteam-seen', '1'); Stats.mark('team'); } } catch (e) { Stats.mark('team'); } };
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.zcard[data-tm]'); if (a) Stats.mark(a.dataset.tm); }, true);
 function teamHTML() {
-  const card = m => `<a class="zcard" href="${m.url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(T(m.ar, m.en))}، ${esc(T(m.tar, m.ten))}: ${T('الملف في LinkedIn', 'LinkedIn profile')}">
+  const card = m => `<a class="zcard" data-tm="tm${m.ini.toLowerCase()}" href="${m.url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(T(m.ar, m.en))}، ${esc(T(m.tar, m.ten))}: ${T('الملف في LinkedIn', 'LinkedIn profile')}">
       <span class="zcover" aria-hidden="true"></span>${m.f ? `<span class="zbadge">${T('المؤسس', 'Founder')}</span>` : ''}
       <span class="zav" aria-hidden="true">${m.img ? `<img src="${m.img}" alt="">` : m.ini}</span>
       <span class="zname">${esc(T(m.ar, m.en))}</span>
       <span class="zrole" dir="ltr" lang="en">${esc(m.ten)}</span>
       <span class="zli"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>${T('الملف في LinkedIn', 'LinkedIn profile')}</span></a>`;
-  return `<details class="zteam" dir="${DIR()}" lang="${UI_EN() ? 'en' : 'ar'}"${window.ZTEAM_OPEN ? ' open' : ''} ontoggle="window.ZTEAM_OPEN=this.open">
+  return `<details class="zteam" dir="${DIR()}" lang="${UI_EN() ? 'en' : 'ar'}"${window.ZTEAM_OPEN ? ' open' : ''} ontoggle="window.ZTEAM_OPEN=this.open;if(this.open)window.__zteamOpen&&window.__zteamOpen()">
     <summary class="zth"><span class="zsum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2a4.8 4.8 0 0 1 4.5 4.8"/></svg>${T('فريق زبدة', 'The Zubda team')}<i class="zchev" aria-hidden="true"></i></span>
       <span class="zsub">${T('الفريق اللي يبني المنصة ويطورها', 'The people who build and run the platform')}</span></summary>
     <div class="zgrid">${TEAM.map(card).join('')}${Join.cardHTML()}</div></details>`;
@@ -1220,6 +1222,21 @@ const Stats = (() => {
       await send({ [mk('last')]: NOW, [mk('visits')]: INC });
     });
   }
+  // «فريق زبدة»: who opened the team cards and whose LinkedIn they opened (team · tmaa · tmsb …), counted like a course visit
+  function mark(key) {
+    if (st.banned || !/^(team|tm[a-z]{2})$/.test(key)) return;
+    const mk = k => `people/${st.id}/c/${key}/${k}`;
+    queue(async () => {
+      const k = 'v:' + key;
+      if (!st.f[k]) {
+        const r = await send({ [mk('first')]: NOW, [mk('last')]: NOW, [mk('visits')]: INC });
+        if (r === 'ok') { st.f[k] = 1; persist(); return; }
+        if (r !== 'denied') return;
+        st.f[k] = 1; persist();
+      }
+      await send({ [mk('last')]: NOW, [mk('visits')]: INC });
+    });
+  }
   function open(ch, s) {
     if (!COURSE || !validCh(ch) || !validSlide(s)) return;
     const u = { [mc('at')]: { ch, s, t: NOW }, [mc('last')]: NOW, [me('last')]: NOW, [mc(`sl/${ch}/s${s}/o`)]: true };
@@ -1356,7 +1373,7 @@ const Stats = (() => {
     persist();
     return c;
   }
-  return { visit, enterCourse, open, read: readTo, quiz, exam, review, setChapter, setName, studySec, ping: () => { lastInput = Date.now(); },
+  return { visit, enterCourse, mark, open, read: readTo, quiz, exam, review, setChapter, setName, studySec, ping: () => { lastInput = Date.now(); },
     uid: () => st.id, post: send,
     name: () => (st.f.n ? st.name : ''), draft: () => st.name,
     badges: () => st.bd.slice(), newBadges: () => { const s0 = new Set(seenBadges()); return st.bd.filter(b => !s0.has(b.k)); }, markBadgesSeen, refreshBadges: loadBadges, badgeCounts: () => badgeCounts, banned: () => st.banned, onChange: fn => { onChange = fn; } };
