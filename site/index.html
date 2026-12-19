@@ -1570,6 +1570,25 @@ html[data-ui="ar"] .bartools .menu{right:auto!important;left:0!important}
 .mjmaj i{font-style:normal;font-weight:500;font-size:.7rem;color:var(--muted)}
 .mjmaj:hover:not(:disabled){border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
 .mjmaj.on{border-color:var(--accent);background:var(--accent);color:#fff}
+.mjgate{max-width:34rem;margin:0 auto 2rem;text-align:start}
+.mjgcols{grid-template-columns:1fr 1fr;gap:.7rem}
+.mjgcol{align-items:center;text-align:center;padding:1rem .7rem;gap:.35rem}
+.mjgcol b{font-size:1.05rem}
+.mjgcol small{line-height:1.5}
+.mjgi{display:inline-grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent);flex:0 0 auto}
+.mjgi svg{width:1.4rem;height:1.4rem}
+.mjgcol.on .mjgi{background:var(--accent);color:#fff}
+.mjgmajs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.mjgmajs .mjmaj{align-items:center;text-align:center;justify-content:center;padding:.7rem .6rem;line-height:1.45}
+.mjgate .gatehint{text-align:center}
+.mjnow{display:flex;align-items:center;gap:.7rem;max-width:42rem;margin:0 auto 1rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.mjnow>span:nth-child(2){display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.4}
+.mjnow small{color:var(--muted);font-size:.72rem}
+.mjnow b{font-size:.95rem}
+.mjnow i{font-style:normal;color:var(--muted);font-size:.75rem}
+.mjnow .mjgi{width:2.2rem;height:2.2rem}
+.mjnow .mjchg{padding:.35rem .8rem;font-size:.82rem}
+@media (max-width:420px){.mjgmajs{grid-template-columns:1fr}}
 .mjmaj.on i{color:rgba(255,255,255,.85)}
 .mjmaj.have{opacity:.55;cursor:default}
 .mjms{margin-top:.2rem}
@@ -2141,6 +2160,6 @@ window.__extLoad = cid => window.__EXT_SRC[cid] ? Promise.resolve(window.__EXT_S
 <script src="courses.js?v=228c1cacd2"></script>
 
 <!-- ===================== 3. APP ===================== -->
-<script src="app.js?v=4b23c05d14"></script>
+<script src="app.js?v=c90c3bd022"></script>
 </body>
 </html>
