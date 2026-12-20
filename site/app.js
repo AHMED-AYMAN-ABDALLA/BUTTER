@@ -482,7 +482,16 @@ function teamHTML() {
 const NewCourses = (() => {
   const KEY = 'study-known-courses-v1', DAYS = 14;
   const fresh = m => !!m.added && Date.now() - Date.parse(m.added + 'T00:00:00+03:00') < DAYS * 864e5;
-  const shown = () => COURSE_META.filter(m => !m.parent && !m.soon);
+  // each college hears only about its own courses: a business student about the courses of their major's plan and the
+  // shared general courses, a computing student about everything except the business courses
+  function forMe(m) {
+    if (!getMajor()) return false;
+    const P = curMajor();
+    if (P.col.id !== 'bus') return !m.id.startsWith('b-');
+    const ids = new Set([...P.levels.flatMap(L => L.plan.map(x => x.id)), ...P.tracks.flatMap(t => t.courses.map(x => x.id)), ...GENERAL.map(x => x.id)]);
+    return ids.has(m.id);
+  }
+  const shown = () => COURSE_META.filter(m => !m.parent && !m.soon && forMe(m));
   const save = a => { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} };
   function known() {
     let k = null; try { k = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
@@ -499,7 +508,7 @@ const NewCourses = (() => {
       <div class="newcl">${l.slice(0, 6).map(m => `<button type="button" class="newcc" data-course="${m.id}">${esc(T(m.ar, m.en))} ←</button>`).join('')}</div></div>
       <button type="button" class="text newcx" data-act="newseen" aria-label="${T('إغلاق التنبيه', 'Close the alert')}">✕</button></section>`;
   }
-  return { html, seen, isNew: m => fresh(m) || list().some(x => x.id === m.id) };
+  return { html, seen, isNew: m => forMe(m) && (fresh(m) || list().some(x => x.id === m.id)) };
 })();
 function landingHTML() {
   if (!getMajor() || MJ.open) return majorGateHTML();
