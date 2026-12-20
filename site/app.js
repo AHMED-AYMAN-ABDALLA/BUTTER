@@ -1175,7 +1175,10 @@ const Stats = (() => {
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} saveCookie(st.id); };
   persist();
   const me = k => `people/${st.id}/${k}`;
-  const mc = k => `people/${st.id}/c/${COURSE}/${k}`;
+  /* the database only takes course keys of letters and digits, so a business course id loses its hyphen there
+     (b-fin1100 is saved as bfin1100), the same way general courses are saved as g<id> */
+  const dbc = c => String(c).replace(/^b-/, 'b');
+  const mc = k => `people/${st.id}/c/${dbc(COURSE)}/${k}`;
   let onChange = null;
 
   let chain = Promise.resolve();
@@ -1329,7 +1332,7 @@ const Stats = (() => {
   // called when the person opens a course (once per course per browser session)
   function enterCourse() {
     if (!COURSE || st.banned || !once('study-session-' + COURSE)) return;
-    const cid = COURSE, mk = k => `people/${st.id}/c/${cid}/${k}`;
+    const cid = COURSE, mk = k => `people/${st.id}/c/${dbc(cid)}/${k}`;
     queue(async () => {
       const k = 'v:' + cid;
       if (!st.f[k] && st.rs) { st.f[k] = 1; persist(); }   // restored account: keep its real first-visit dates
@@ -1419,8 +1422,8 @@ const Stats = (() => {
   function flush(now) {
     const u = {}, back = {};
     Object.keys(pend).forEach(key => {
-      const [cid, ch] = key.split(':'), n = Math.min(300, pend[key]);
-      if (n > 0 && /^[a-z][a-z0-9-]{1,11}$/.test(cid) && validCh(ch)) {   // business course ids have a hyphen (b-fin1100)
+      const [cid0, ch] = key.split(':'), cid = dbc(cid0), n = Math.min(300, pend[key]);
+      if (n > 0 && /^[a-z][a-z0-9]{1,11}$/.test(cid) && validCh(ch)) {   // b-fin1100 is saved as bfin1100
         u[`people/${st.id}/c/${cid}/sec/${ch}`] = { '.sv': { increment: n } };
         u[`people/${st.id}/c/${cid}/last`] = NOW; u[me('last')] = NOW;   // studying counts as activity, so "last seen" stays live
         back[key] = n; addLocalSec(n);
@@ -4152,6 +4155,7 @@ const Inbox = (() => {
       ? ['📚 طلب مادة · منصة زبدة', `المادة: ${rec.code ? codeAr(rec.code) + ' · ' : ''}${rec.cname}`, `متى أحتاجها: ${WHEN_AR[rec.when]}`, rec.msg ? `ملاحظة: ${rec.msg}` : '']
       : ['رسالة · منصة زبدة', `النوع: ${TOPIC_AR[rec.topic]}`, rec.course ? `المادة: ${(COURSE_META.find(x => x.id === rec.course) || {}).ar || rec.course}` : '', '', rec.msg, ''];
     const text = [...lines, rec.n ? `الاسم: ${rec.n}` : '', rec.contact ? `للتواصل: ${rec.contact}` : ''].filter((x, i, a) => x || (i && a[i - 1])).join('\n').trim();
+    if (rec.course) rec.course = rec.course.replace(/^b-/, 'b');   // the database takes course keys without a hyphen
     S2.text = text; S2.busy = true; paint();
     let res = 'error'; try { res = await Stats.post({ [`inbox/${Stats.uid()}/${mid()}`]: rec, [`inboxLast/${Stats.uid()}`]: NOW }); } catch (e) {}
     if (res !== 'ok') { S2.busy = false; return fail(res === 'denied' ? T('أرسلت قبل شوي، انتظر نص دقيقة وجرّب مرة ثانية.', 'You just sent one; wait half a minute and try again.') : T('ما قدرنا نرسل الحين، تأكد من الإنترنت وجرّب مرة ثانية.', 'Could not send right now; check your connection and try again.')); }
