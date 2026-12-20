@@ -243,19 +243,17 @@ const COLLEGES = [
 const MJ_KEY = 'study-major-v1';
 const MJ_ALL = COLLEGES.flatMap(c => c.majors.map(m => ({ ...m, col: c })));
 const majorOf = id => MJ_ALL.find(m => m.id === id) || null;
-// people who used the platform before majors were added studied IT: they keep IT and are not asked (they can change it on the home page)
-const MJ_OLD = (() => { try { return localStorage.getItem(MJ_KEY) === null && (localStorage.getItem('study-known-courses-v1') !== null || localStorage.getItem(LV_KEY) !== null); } catch (e) { return false; } })();
-// the chosen major stays on this device: localStorage, a long cookie (survives a cleared storage) and the saved profile are all checked
+// every student picks their major once (old visitors too); nothing is chosen for them
+// the chosen major stays on this device: localStorage, and a long cookie that survives a cleared storage
 const MJ_CK = 'zb_mj';
 const mjCookie = () => { try { const m = /(?:^|;\s*)zb_mj=([a-z]{2,4})(?:;|$)/.exec(document.cookie || ''); return m ? m[1] : ''; } catch (e) { return ''; } };
 const mjSaveCookie = id => { try { document.cookie = `${MJ_CK}=${id}; Max-Age=63072000; Path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`; } catch (e) {} };
 function getMajor() {
   let v = null; try { v = localStorage.getItem(MJ_KEY); } catch (e) {}
   if (majorOf(v)) { if (mjCookie() !== v) mjSaveCookie(v); return v; }
-  let u = null; try { u = JSON.parse(localStorage.getItem('study-user-v1') || 'null'); } catch (e) {}
-  const back = [mjCookie(), u && typeof u.mj === 'string' ? u.mj : ''].find(x => majorOf(x));
-  if (back) { try { localStorage.setItem(MJ_KEY, back); } catch (e) {} mjSaveCookie(back); return back; }
-  return MJ_OLD ? 'it' : null;
+  const back = mjCookie();
+  if (majorOf(back)) { try { localStorage.setItem(MJ_KEY, back); } catch (e) {} return back; }
+  return null;
 }
 const curMajor = () => majorOf(getMajor()) || MJ_ALL[0];
 const MJ = { open: false, col: null };   // the chooser: open again from «تغيير», col = the college picked in step 1
