@@ -240,13 +240,13 @@ const COLLEGES = [
     majors: [{ id: 'it', ar: 'تقنية المعلومات', en: 'Information Technology', levels: LEVELS, tracks: TRACKS }] },
   { id: 'bus', ar: 'إدارة أعمال', en: 'Business', full: ['كلية الأعمال', 'College of Business'], ic: 'chart', majors: BIZ_MAJORS }
 ];
-const MJ_KEY = 'study-major-v1';
+const MJ_KEY = 'study-major-v2';   // v2: everyone (old visitors included) picks their major once again on 2026-12-20
 const MJ_ALL = COLLEGES.flatMap(c => c.majors.map(m => ({ ...m, col: c })));
 const majorOf = id => MJ_ALL.find(m => m.id === id) || null;
 // every student picks their major once (old visitors too); nothing is chosen for them
 // the chosen major stays on this device: localStorage, and a long cookie that survives a cleared storage
-const MJ_CK = 'zb_mj';
-const mjCookie = () => { try { const m = /(?:^|;\s*)zb_mj=([a-z]{2,4})(?:;|$)/.exec(document.cookie || ''); return m ? m[1] : ''; } catch (e) { return ''; } };
+const MJ_CK = 'zb_mj2';
+const mjCookie = () => { try { const m = /(?:^|;\s*)zb_mj2=([a-z]{2,4})(?:;|$)/.exec(document.cookie || ''); return m ? m[1] : ''; } catch (e) { return ''; } };
 const mjSaveCookie = id => { try { document.cookie = `${MJ_CK}=${id}; Max-Age=63072000; Path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`; } catch (e) {} };
 function getMajor() {
   let v = null; try { v = localStorage.getItem(MJ_KEY); } catch (e) {}
@@ -599,7 +599,7 @@ function landingHTML() {
     ${NewCourses.html()}${Replies.cardHTML()}${badgesHTML()}
     ${Dates.toggleHTML()}${Dates.cardHTML()}
     ${planCardHTML()}${Majors.cardHTML()}${CSearch.html()}
-    <div class="mjnow" dir="${DIR()}"><span class="mjgi">${MJ_IC[P.col.ic]}</span><span><small>${T('تخصصك', 'Your major')}</small><b>${esc(T(P.ar, P.en))}</b><i>${esc(T(P.col.full[0], P.col.full[1]))}</i></span><button type="button" class="btn mjchg" data-act="mjchange">${T('تغيير', 'Change')}</button></div>
+    <div class="mjnow" dir="${DIR()}"><span class="mjgi">${MJ_IC[P.col.ic]}</span><span><small>${T('تخصصك', 'Your major')}</small><b>${esc(T(P.ar, P.en))}</b><i>${esc(T(P.col.full[0], P.col.full[1]))}</i></span><button type="button" class="btn pri mjchg" data-act="mjchange">${T('تغيير التخصص', 'Change major')}</button></div>
     <div class="levels" dir="${DIR()}" lang="${UI_EN() ? 'en' : 'ar'}">${chips}${body}</div>${teamHTML()}`;
 }
 /* achievements the admin gave: a congratulation card for new ones, then the full collection */
