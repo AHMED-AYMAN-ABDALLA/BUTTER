@@ -1411,7 +1411,7 @@ const Stats = (() => {
     const u = {}, back = {};
     Object.keys(pend).forEach(key => {
       const [cid, ch] = key.split(':'), n = Math.min(300, pend[key]);
-      if (n > 0 && /^[a-z][a-z0-9]{1,11}$/.test(cid) && validCh(ch)) {
+      if (n > 0 && /^[a-z][a-z0-9-]{1,11}$/.test(cid) && validCh(ch)) {   // business course ids have a hyphen (b-fin1100)
         u[`people/${st.id}/c/${cid}/sec/${ch}`] = { '.sv': { increment: n } };
         u[`people/${st.id}/c/${cid}/last`] = NOW; u[me('last')] = NOW;   // studying counts as activity, so "last seen" stays live
         back[key] = n; addLocalSec(n);
