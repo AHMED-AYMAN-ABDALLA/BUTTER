@@ -590,6 +590,9 @@ const Finals = (() => {
 const CourseUpdates = (() => {
   const KEY = 'study-course-updates-seen-v1', DAYS = 30;
   const LIST = [
+    { id: 'g-uni-2026-12-21', course: 'g-uni', date: '2026-12-21',
+      ar: 'صارت المادة 13 درساً كاملة حسب ملفات المقرر، من مدخل الدراسة الجامعية إلى إدارة الاختبار، مع 171 سؤالاً و3 نماذج تدريبية.',
+      en: 'The course now has all 13 lessons from the course files, from starting university to managing exams, with 171 questions and 3 practice models.' },
     { id: 'web-2026-12-21b', course: 'web', date: '2026-12-21',
       ar: 'انضاف فاينل 2025، وفاينل وميد من ملف الاختبارات السابقة، في «نماذج الميد». وأسئلتها انضافت لأسئلة الدروس واختبارات الفصول ونماذج الفاينل، ونقاطها المهمة لمراجعة ليلة الفاينل.',
       en: 'Final 2025, plus a final and a midterm from the past exams file, are now in the mock exams. Their questions were added to the lesson quizzes, chapter tests and mock finals, and their key points to the final review.' }
