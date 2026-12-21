@@ -1106,24 +1106,30 @@ html.plmodal{overflow:hidden}
 @keyframes plbounce{50%{transform:scale(1.2) rotate(-8deg)}}
 @keyframes plfall{to{transform:translateY(130px) rotate(540deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.plcele,.plcbig,.plconf i{animation:none}.plconf{display:none}}
-.fxp{margin:0 0 1rem;padding:.85rem 1rem;border-radius:16px;background:color-mix(in srgb,#3B82F6 9%,var(--surface,#fff));border:1px solid color-mix(in srgb,#3B82F6 35%,var(--line,#ddd));color:var(--ink,inherit);font-size:.95rem}
-#extwrap .fxp{margin:.5rem .75rem;flex:none;max-height:45vh;overflow:auto}
-.fxp.mini{display:flex;gap:.5rem;align-items:center;padding:.45rem .9rem}
+.fxp{margin:0 0 .7rem;padding:.5rem .8rem;border-radius:12px;background:color-mix(in srgb,#3B82F6 8%,var(--surface,#fff));border:1px solid color-mix(in srgb,#3B82F6 30%,var(--line,#ddd));color:var(--ink,inherit);font-size:.82rem;line-height:1.5}
+#extwrap .fxp{margin:.35rem .6rem;flex:none}
+.fxp.mini{display:flex;gap:.45rem;align-items:center;padding:.3rem .8rem}
 .fxp.mini .text{margin-inline-start:auto}
-.fxh{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
-.fxleft{font-size:.8rem;padding:.1rem .55rem;border-radius:99px;background:color-mix(in srgb,#3B82F6 18%,transparent)}
+.fxp .text{font-size:.78rem}
+.fxh{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.fxh b{font-size:.88rem}
+.fxleft{font-size:.72rem;padding:0 .45rem;border-radius:99px;background:color-mix(in srgb,#3B82F6 16%,transparent)}
 .fxhide{margin-inline-start:auto}
-.fxsegs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0 0}
-.fxs{border:1px solid var(--line,#ccc);background:var(--surface,#fff);color:inherit;border-radius:99px;padding:.3rem .85rem;font:inherit;font-size:.88rem;cursor:pointer}
+.fxctl{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;margin:.35rem 0 0}
+.fxsegs{display:flex;gap:.3rem;flex-wrap:wrap}
+.fxs{border:1px solid var(--line,#ccc);background:var(--surface,#fff);color:inherit;border-radius:99px;padding:.12rem .6rem;font:inherit;font-size:.78rem;cursor:pointer}
 .fxs.on{background:#3B82F6;border-color:#3B82F6;color:#fff}
-.fxdoc{display:flex;flex-direction:column;gap:.25rem;margin:.7rem 0 0;font-size:.85rem}
-.fxdoc select{font:inherit;font-size:.92rem;padding:.45rem .6rem;border-radius:10px;border:1px solid var(--line,#ccc);background:var(--surface,#fff);color:inherit;max-width:100%}
-.fxrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem;margin:.7rem 0 0}
-.fxrow div{background:var(--surface,#fff);border-radius:12px;padding:.5rem .7rem;border:1px solid var(--line,#e5e5e5)}
-.fxrow small{display:block;font-size:.75rem;opacity:.7}
-.fxgen{margin:.6rem 0 0}
-.fxhint{margin:.5rem 0 0;font-size:.85rem;opacity:.8}
-.fxsrc{margin:.6rem 0 0;font-size:.72rem;opacity:.65}
+.fxdoc{flex:1 1 200px;display:flex;min-width:0}
+.fxsr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fxdoc select{flex:1;min-width:0;font:inherit;font-size:.8rem;padding:.2rem .45rem;border-radius:8px;border:1px solid var(--line,#ccc);background:var(--surface,#fff);color:inherit}
+.fxrow{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:.35rem 0 0}
+.fxrow div{display:flex;gap:.3rem;align-items:baseline}
+.fxrow small{font-size:.72rem;opacity:.65}
+.fxrow small::after{content:":"}
+.fxrow b[dir=ltr]{unicode-bidi:isolate;direction:ltr}
+.fxgen{margin:.35rem 0 0}
+.fxhint{margin:.25rem 0 0;font-size:.75rem;opacity:.75}
+.fxsrc{margin:.3rem 0 0;font-size:.66rem;opacity:.6}
 .newc{position:relative;display:flex;gap:.8rem;align-items:flex-start;margin:0 0 1rem;padding:.9rem 1rem;border-radius:18px;background:color-mix(in srgb,#E0A91B 12%,var(--surface));border:1px solid color-mix(in srgb,#E0A91B 45%,var(--line));animation:plpop .45s cubic-bezier(.2,1.4,.4,1)}
 .updc .updt{margin:.25rem 0 .5rem;font-size:.92rem;line-height:1.7;color:var(--ink-2,inherit)}
 .newci{font-size:1.6rem;line-height:1}
@@ -2180,6 +2186,6 @@ window.__extLoad = cid => window.__EXT_SRC[cid] ? Promise.resolve(window.__EXT_S
 <script src="courses.js?v=e62a75f563"></script>
 
 <!-- ===================== 3. APP ===================== -->
-<script src="app.js?v=7bfb090742"></script>
+<script src="app.js?v=93e824f22d"></script>
 </body>
 </html>

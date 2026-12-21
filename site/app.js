@@ -550,21 +550,21 @@ const Finals = (() => {
     docs.sort((a, b) => a.replace(/^(أ\.د\.|د\.|أ\.)/, '').localeCompare(b.replace(/^(أ\.د\.|د\.|أ\.)/, ''), 'ar'));
     const secsOf = d => pool.filter(r => r.doc === d).flatMap(r => r.sec).sort();
     const detail = r => `<div class="fxrow"><div><small>${T('اليوم', 'Day')}</small><b>${esc(when(r))}</b></div><div><small>${T('الوقت', 'Time')}</small><b dir="${DIR()}">${clock(r)}</b></div>${r.room ? `<div><small>${T('القاعة', 'Room')}</small><b dir="ltr">${esc(r.room)}</b></div>` : ''}<div><small>${T('الشعبة', 'Section')}</small><b>${esc(r.sec.slice().sort().join('، '))}</b></div></div>`;
-    let body = '';
+    let body = '', ctl = '';
     if (!g) body = `<p class="fxhint">${T('اختر طالب أو طالبة عشان يطلع لك موعدك.', 'Choose students or female students to see your exam.')}</p>`;
     else if (!code) body = `<p class="fxhint">${T('هالمادة لها أكثر من رمز في الجدول. اختر رمز مادتك.', 'This course has more than one code in the table. Pick yours.')}</p>`;
     else {
-      body = `<label class="fxdoc"><span>${T('دكتور المادة', 'Your instructor')}</span><select data-fxdoc="${cid}"><option value="">${T('اختر دكتورك', 'Choose your instructor')}</option>${docs.map(d => `<option value="${esc(d)}"${d === p.doc ? ' selected' : ''}>${esc(d)} · ${T('شعبة', 'section')} ${esc(secsOf(d).join('، '))}</option>`).join('')}</select></label>`;
+      ctl = `<label class="fxdoc"><span class="fxsr">${T('دكتور المادة', 'Your instructor')}</span><select data-fxdoc="${cid}"><option value="">${T('اختر دكتورك', 'Choose your instructor')}</option>${docs.map(d => `<option value="${esc(d)}"${d === p.doc ? ' selected' : ''}>${esc(d)} · ${T('شعبة', 'section')} ${esc(secsOf(d).join('، '))}</option>`).join('')}</select></label>`;
       const one = mine.length > 1 && mine.every(r => r.date === mine[0].date && r.time === mine[0].time);
       const both = r => `<div class="fxrow"><div><small>${T('اليوم', 'Day')}</small><b>${esc(when(r))}</b></div><div><small>${T('الوقت', 'Time')}</small><b dir="${DIR()}">${clock(r)}</b></div></div>`;
       const rooms = `<div class="fxrow">${mine.map(r => `<div><small>${T('القاعة', 'Room')} · ${T('شعبة', 'section')} ${esc(r.sec.slice().sort().join('، '))}</small><b dir="ltr">${esc(r.room)}</b></div>`).join('')}</div>`;
-      body += one ? both(mine[0]) + rooms : mine.length ? mine.map(detail).join('') : same ? `<p class="fxgen"><b>${esc(when(first))}</b> · <span dir="${DIR()}">${clock(first)}</span></p><p class="fxhint">${T('اختر دكتورك عشان تطلع لك القاعة.', 'Choose your instructor to see your room.')}</p>` : `<p class="fxhint">${T('الموعد يختلف حسب الشعبة. اختر دكتورك.', 'The time depends on the section. Choose your instructor.')}</p>`;
+      body = one ? both(mine[0]) + rooms : mine.length ? mine.map(detail).join('') : same ? `<p class="fxgen"><b>${esc(when(first))}</b> · <span dir="${DIR()}">${clock(first)}</span></p><p class="fxhint">${T('اختر دكتورك عشان تطلع لك القاعة.', 'Choose your instructor to see your room.')}</p>` : `<p class="fxhint">${T('الموعد يختلف حسب الشعبة. اختر دكتورك.', 'The time depends on the section. Choose your instructor.')}</p>`;
     }
     const star = mine.some(r => /\*/.test(r.room));
     return `<section class="fxp" id="fxp" dir="${DIR()}">
       <div class="fxh"><span class="fxi" aria-hidden="true">📅</span><b>${T('موعد الفاينل', 'Final exam')}</b>${head ? `<span class="fxleft">${left(head)}</span>` : ''}<button type="button" class="text fxhide" data-fx="hide">${T('أخفِ', 'Hide')} ▴</button></div>
-      <div class="fxsegs">${seg('g', 'm', T('طلاب', 'Students'), g === 'm')}${seg('g', 'f', T('طالبات', 'Female students'), g === 'f')}</div>
-      ${D.codes.length > 1 ? `<div class="fxsegs">${D.codes.map(c => seg('code', c.code, `${esc(c.code)} · ${esc(c.name)}`, c.code === code)).join('')}</div>` : ''}
+      <div class="fxctl"><div class="fxsegs">${seg('g', 'm', T('طلاب', 'Students'), g === 'm')}${seg('g', 'f', T('طالبات', 'Female students'), g === 'f')}</div>
+      ${D.codes.length > 1 ? `<div class="fxsegs">${D.codes.map(c => seg('code', c.code, `${esc(c.code)} · ${esc(c.name)}`, c.code === code)).join('')}</div>` : ''}${ctl}</div>
       ${body}
       <p class="fxsrc">${T('من جدول الاختبارات النهائية للكلية', 'From the college final exams table')} · ${esc(T(window.FINALS.term, 'Term 1, 1448'))}${star ? T(' · النجمة (*) جنب القاعة مكتوبة كذا في الجدول', ' · the star (*) next to the room is as written in the table') : ''}. ${T('تأكد دايم من الجدول الرسمي.', 'Always check the official table.')}</p>
     </section>`;
