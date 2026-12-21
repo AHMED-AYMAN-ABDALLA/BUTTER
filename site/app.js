@@ -137,7 +137,7 @@ function chaptersHTML() {
   }).join('');
   const m = COURSE_META.find(x => x.id === COURSE);
   return `${barHTML(`<button class="text" data-act="landing">&larr; ${T('الرئيسية', 'Home')}</button>`)}
-    <div class="kick">${esc(m.en)}</div>
+    ${Finals.html(COURSE)}<div class="kick">${esc(m.en)}</div>
     <h1>${esc(T(m.ar, m.title))}</h1>
     <p class="lead">${T('اختر شابتر. اقرأ كل سلايد على أجزاء، استكشفه، وبعدها اختبر فهمك.', 'Choose a chapter. Read each slide in small parts, explore it, then check your understanding.')}</p>
     ${helloHTML()}
@@ -509,6 +509,82 @@ const NewCourses = (() => {
       <button type="button" class="text newcx" data-act="newseen" aria-label="${T('إغلاق التنبيه', 'Close the alert')}">✕</button></section>`;
   }
   return { html, seen, isNew: m => forMe(m) && (fresh(m) || list().some(x => x.id === m.id)) };
+})();
+/* the final exam of the open course: date, time and room from the college table, by student or female student
+   and by the chosen instructor; shown at the top of the course, can be folded */
+const Finals = (() => {
+  const KEY = 'study-finals-v1';
+  const MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  const MON_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const HMON = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
+  const DAY_EN = { 'الأحد': 'Sunday', 'الاثنين': 'Monday', 'الإثنين': 'Monday', 'الثلاثاء': 'Tuesday', 'الأربعاء': 'Wednesday', 'الخميس': 'Thursday' };
+  const st = () => { let s = null; try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} return s && typeof s === 'object' ? Object.assign({ pick: {} }, s) : { pick: {} }; };
+  const put = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+  const data = cid => { const F = window.FINALS && window.FINALS.courses; if (!F || !cid) return null; const p = EXT[cid] && EXT[cid].parent; return F[cid] || (p && F[p]) || null; };
+  const end = r => Date.parse(r.date + 'T' + r.time.split('-')[1] + ':00+03:00');
+  const dayStart = d => Date.parse(d + 'T00:00:00+03:00');
+  function when(r) {
+    const [y, m, d] = r.date.split('-').map(Number), [hy, hm, hd] = r.h.split('-').map(Number);
+    return UI_EN() ? `${DAY_EN[r.day] || r.day} ${d} ${MON_EN[m - 1]} ${y}` : `${r.day} ${d} ${MON[m - 1]} ${y} · ${hd} ${HMON[hm - 1]} ${hy}`;
+  }
+  const hm = t => { const [h, m] = t.split(':').map(Number), h12 = h % 12 || 12; return `${h12}:${String(m).padStart(2, '0')} ${h < 12 ? T('ص', 'am') : T('م', 'pm')}`; };
+  const clock = r => { const [a, b] = r.time.split('-'); return T(`من ${hm(a)} إلى ${hm(b)}`, `${hm(a)} to ${hm(b)}`); };
+  function left(r) {
+    const now = new Date(), today = Date.parse(now.toLocaleDateString('en-CA', { timeZone: 'Asia/Riyadh' }) + 'T00:00:00+03:00');
+    const n = Math.round((dayStart(r.date) - today) / 864e5);
+    return n <= 0 ? T('اليوم', 'today') : n === 1 ? T('بكرة', 'tomorrow') : n === 2 ? T('بعد يومين', 'in 2 days') : T(n <= 10 ? `بعد ${n} أيام` : `بعد ${n} يوم`, `in ${n} days`);
+  }
+  function html(cid) {
+    const D = data(cid); if (!D) return '';
+    const live = D.rows.filter(r => end(r) > Date.now()); if (!live.length) return '';
+    const s = st(), p = s.pick[cid] || {}, g = s.g || '';
+    const code = D.codes.length === 1 ? D.codes[0].code : p.code || '';
+    const pool = live.filter(r => (!g || r.g === g) && (!code || r.code === code));
+    const first = pool.slice().sort((a, b) => end(a) - end(b))[0] || live[0];
+    const same = pool.length && pool.every(r => r.date === first.date && r.time === first.time);
+    const mine = g && code && p.doc ? pool.filter(r => r.doc === p.doc) : [];
+    const head = mine.length ? mine[0] : same ? first : null;
+    if (s.hide) return `<section class="fxp mini" id="fxp" dir="${DIR()}"><span aria-hidden="true">📅</span><span>${T('الفاينل', 'Final')}${head ? `: ${esc(when(head).split(' · ')[0])} · ${left(head)}` : ''}</span><button type="button" class="text" data-fx="show">${T('اعرض', 'Show')} ▾</button></section>`;
+    const seg = (k, v, label, on) => `<button type="button" class="fxs${on ? ' on' : ''}" data-fx="${k}" data-v="${esc(v)}" aria-pressed="${on}">${label}</button>`;
+    const docs = []; pool.forEach(r => { if (!docs.includes(r.doc)) docs.push(r.doc); });
+    docs.sort((a, b) => a.replace(/^(أ\.د\.|د\.|أ\.)/, '').localeCompare(b.replace(/^(أ\.د\.|د\.|أ\.)/, ''), 'ar'));
+    const secsOf = d => pool.filter(r => r.doc === d).flatMap(r => r.sec).sort();
+    const detail = r => `<div class="fxrow"><div><small>${T('اليوم', 'Day')}</small><b>${esc(when(r))}</b></div><div><small>${T('الوقت', 'Time')}</small><b dir="${DIR()}">${clock(r)}</b></div>${r.room ? `<div><small>${T('القاعة', 'Room')}</small><b dir="ltr">${esc(r.room)}</b></div>` : ''}<div><small>${T('الشعبة', 'Section')}</small><b>${esc(r.sec.slice().sort().join('، '))}</b></div></div>`;
+    let body = '';
+    if (!g) body = `<p class="fxhint">${T('اختر طالب أو طالبة عشان يطلع لك موعدك.', 'Choose students or female students to see your exam.')}</p>`;
+    else if (!code) body = `<p class="fxhint">${T('هالمادة لها أكثر من رمز في الجدول. اختر رمز مادتك.', 'This course has more than one code in the table. Pick yours.')}</p>`;
+    else {
+      body = `<label class="fxdoc"><span>${T('دكتور المادة', 'Your instructor')}</span><select data-fxdoc="${cid}"><option value="">${T('اختر دكتورك', 'Choose your instructor')}</option>${docs.map(d => `<option value="${esc(d)}"${d === p.doc ? ' selected' : ''}>${esc(d)} · ${T('شعبة', 'section')} ${esc(secsOf(d).join('، '))}</option>`).join('')}</select></label>`;
+      const one = mine.length > 1 && mine.every(r => r.date === mine[0].date && r.time === mine[0].time);
+      const both = r => `<div class="fxrow"><div><small>${T('اليوم', 'Day')}</small><b>${esc(when(r))}</b></div><div><small>${T('الوقت', 'Time')}</small><b dir="${DIR()}">${clock(r)}</b></div></div>`;
+      const rooms = `<div class="fxrow">${mine.map(r => `<div><small>${T('القاعة', 'Room')} · ${T('شعبة', 'section')} ${esc(r.sec.slice().sort().join('، '))}</small><b dir="ltr">${esc(r.room)}</b></div>`).join('')}</div>`;
+      body += one ? both(mine[0]) + rooms : mine.length ? mine.map(detail).join('') : same ? `<p class="fxgen"><b>${esc(when(first))}</b> · <span dir="${DIR()}">${clock(first)}</span></p><p class="fxhint">${T('اختر دكتورك عشان تطلع لك القاعة.', 'Choose your instructor to see your room.')}</p>` : `<p class="fxhint">${T('الموعد يختلف حسب الشعبة. اختر دكتورك.', 'The time depends on the section. Choose your instructor.')}</p>`;
+    }
+    const star = mine.some(r => /\*/.test(r.room));
+    return `<section class="fxp" id="fxp" dir="${DIR()}">
+      <div class="fxh"><span class="fxi" aria-hidden="true">📅</span><b>${T('موعد الفاينل', 'Final exam')}</b>${head ? `<span class="fxleft">${left(head)}</span>` : ''}<button type="button" class="text fxhide" data-fx="hide">${T('أخفِ', 'Hide')} ▴</button></div>
+      <div class="fxsegs">${seg('g', 'm', T('طلاب', 'Students'), g === 'm')}${seg('g', 'f', T('طالبات', 'Female students'), g === 'f')}</div>
+      ${D.codes.length > 1 ? `<div class="fxsegs">${D.codes.map(c => seg('code', c.code, `${esc(c.code)} · ${esc(c.name)}`, c.code === code)).join('')}</div>` : ''}
+      ${body}
+      <p class="fxsrc">${T('من جدول الاختبارات النهائية للكلية', 'From the college final exams table')} · ${esc(T(window.FINALS.term, 'Term 1, 1448'))}${star ? T(' · النجمة (*) جنب القاعة مكتوبة كذا في الجدول', ' · the star (*) next to the room is as written in the table') : ''}. ${T('تأكد دايم من الجدول الرسمي.', 'Always check the official table.')}</p>
+    </section>`;
+  }
+  function paint() {
+    const el = document.getElementById('fxp'), w = document.createElement('div');
+    w.innerHTML = html(COURSE);
+    if (el) { if (w.firstElementChild) el.replaceWith(w.firstElementChild); else el.remove(); return; }
+    const wrap = document.getElementById('extwrap'), f = document.getElementById('extframe');
+    if (wrap && f && w.firstElementChild) wrap.insertBefore(w.firstElementChild, f);
+  }
+  function act(k, v) {
+    const s = st(), p = s.pick[COURSE] = s.pick[COURSE] || {};
+    if (k === 'hide') s.hide = true; else if (k === 'show') s.hide = false;
+    else if (k === 'g') { s.g = v; p.doc = ''; } else if (k === 'code') { p.code = v; p.doc = ''; } else if (k === 'doc') p.doc = v;
+    put(s); paint();
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-fx]'); if (b) act(b.dataset.fx, b.dataset.v); });
+  document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.fxdoc !== undefined) act('doc', e.target.value); });
+  return { html, paint };
 })();
 /* course updates: a short notice, only for students who have the course in "my courses", shown until they close it */
 const CourseUpdates = (() => {
@@ -1698,7 +1774,7 @@ function openExt(view) {
     const par = EXT[COURSE].parent, pm = par && COURSE_META.find(x => x.id === par);
     w.innerHTML = `<div class="extbar"><button class="text" type="button" data-extback>&larr; ${pm ? esc(T(pm.ar, pm.en)) : T('الرئيسية', 'Home')}</button><span class="extname">${esc(T(m.ar, m.en))} · <span dir="ltr">${esc(m.title)}</span></span><span id="extplan"></span><span class="extuser">${esc(Stats.name())}</span></div>`;
     const f = document.createElement('iframe'); f.id = 'extframe'; f.title = m.en;
-    w.appendChild(f); document.body.appendChild(w);
+    w.appendChild(f); document.body.appendChild(w); Finals.paint();
     f.addEventListener('load', () => { extMatchTheme(f, w); try { ['mousemove', 'pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel'].forEach(ev => f.contentWindow.addEventListener(ev, () => Stats.ping(), { passive: true, capture: true })); } catch (e) {} });
     const cid0 = COURSE, ld = document.createElement('div');   // the course page is fetched when it is opened, not shipped inside index.html
     ld.textContent = T('جاري تحميل المادة…', 'Loading the course…');
@@ -1713,6 +1789,7 @@ function openExt(view) {
   document.documentElement.classList.add('extopen');
   extReset();
   Stats.setChapter(extCh(extLast && extLast.view) || EXT[COURSE].first);
+  Finals.paint();
 }
 /* the bar above the frame takes the colours of the page inside it, light or dark */
 function extMatchTheme(f, w) {

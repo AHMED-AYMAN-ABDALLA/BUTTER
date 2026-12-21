@@ -1106,6 +1106,24 @@ html.plmodal{overflow:hidden}
 @keyframes plbounce{50%{transform:scale(1.2) rotate(-8deg)}}
 @keyframes plfall{to{transform:translateY(130px) rotate(540deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.plcele,.plcbig,.plconf i{animation:none}.plconf{display:none}}
+.fxp{margin:0 0 1rem;padding:.85rem 1rem;border-radius:16px;background:color-mix(in srgb,#3B82F6 9%,var(--surface,#fff));border:1px solid color-mix(in srgb,#3B82F6 35%,var(--line,#ddd));color:var(--ink,inherit);font-size:.95rem}
+#extwrap .fxp{margin:.5rem .75rem;flex:none;max-height:45vh;overflow:auto}
+.fxp.mini{display:flex;gap:.5rem;align-items:center;padding:.45rem .9rem}
+.fxp.mini .text{margin-inline-start:auto}
+.fxh{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.fxleft{font-size:.8rem;padding:.1rem .55rem;border-radius:99px;background:color-mix(in srgb,#3B82F6 18%,transparent)}
+.fxhide{margin-inline-start:auto}
+.fxsegs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0 0}
+.fxs{border:1px solid var(--line,#ccc);background:var(--surface,#fff);color:inherit;border-radius:99px;padding:.3rem .85rem;font:inherit;font-size:.88rem;cursor:pointer}
+.fxs.on{background:#3B82F6;border-color:#3B82F6;color:#fff}
+.fxdoc{display:flex;flex-direction:column;gap:.25rem;margin:.7rem 0 0;font-size:.85rem}
+.fxdoc select{font:inherit;font-size:.92rem;padding:.45rem .6rem;border-radius:10px;border:1px solid var(--line,#ccc);background:var(--surface,#fff);color:inherit;max-width:100%}
+.fxrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem;margin:.7rem 0 0}
+.fxrow div{background:var(--surface,#fff);border-radius:12px;padding:.5rem .7rem;border:1px solid var(--line,#e5e5e5)}
+.fxrow small{display:block;font-size:.75rem;opacity:.7}
+.fxgen{margin:.6rem 0 0}
+.fxhint{margin:.5rem 0 0;font-size:.85rem;opacity:.8}
+.fxsrc{margin:.6rem 0 0;font-size:.72rem;opacity:.65}
 .newc{position:relative;display:flex;gap:.8rem;align-items:flex-start;margin:0 0 1rem;padding:.9rem 1rem;border-radius:18px;background:color-mix(in srgb,#E0A91B 12%,var(--surface));border:1px solid color-mix(in srgb,#E0A91B 45%,var(--line));animation:plpop .45s cubic-bezier(.2,1.4,.4,1)}
 .updc .updt{margin:.25rem 0 .5rem;font-size:.92rem;line-height:1.7;color:var(--ink-2,inherit)}
 .newci{font-size:1.6rem;line-height:1}
@@ -2158,9 +2176,10 @@ window.__extLoad = cid => window.__EXT_SRC[cid] ? Promise.resolve(window.__EXT_S
 <div class="wrap" id="app"></div>
 
 <!-- ===================== 2. DATA ===================== -->
+<script src="finals.js?v=9309988643"></script>
 <script src="courses.js?v=e62a75f563"></script>
 
 <!-- ===================== 3. APP ===================== -->
-<script src="app.js?v=28224e76a3"></script>
+<script src="app.js?v=7187ada14a"></script>
 </body>
 </html>
