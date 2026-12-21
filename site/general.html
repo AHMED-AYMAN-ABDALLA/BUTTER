@@ -34,6 +34,7 @@ button{font:inherit;color:inherit}
 .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .brand{font-family:var(--f-display);font-weight:700;font-size:14px;color:var(--accent);letter-spacing:.02em}
 .bar .sp{flex:1}
+.ibtn.back{text-decoration:none;color:var(--ink);font-weight:600;white-space:nowrap}
 .ibtn{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 14px;font-size:13.5px;cursor:pointer;color:var(--muted)}
 .ibtn:hover{color:var(--accent);border-color:var(--accent)}
 .crumb{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -4656,7 +4657,7 @@ window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 
 function bar(){
   const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);
-  return `<div class="bar"><span class="brand">زبدة · المواد العامة</span><span class="sp"></span><button class="ibtn" id="theme" aria-label="تبديل المظهر">${dark?'☀ فاتح':'☾ داكن'}</button></div>`;
+  return `<div class="bar"><a class="ibtn back" href="index.html" target="_top" aria-label="رجوع للمنصة">→ رجوع للمنصة</a><span class="brand">زبدة · المواد العامة</span><span class="sp"></span><button class="ibtn" id="theme" aria-label="تبديل المظهر">${dark?'☀ فاتح':'☾ داكن'}</button></div>`;
 }
 function bindBar(){
   $('#theme').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);
