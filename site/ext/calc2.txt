@@ -2353,7 +2353,7 @@ S: [ { n: 'التدرج والمشتقة الاتجاهية', f: R`D_{\mathbf u}
   var KIND = { qz: ['الكويزات', 'Quizzes'], pre: ['الميد الأول السابق', 'Past Midterm 1'], mid: ['الميد', 'Midterm'], fin: ['الفاينل', 'Final'], lab: ['اللاب', 'Lab'], q2c6: ['كويز 2', 'Quiz 2'], q2c7: ['كويز 2', 'Quiz 2'] };
 
   // ---- a source tag, cut down to «اختبار سابق · ميد 2024» ----
-  var GEN = /نموذج (?:[ء-ي]+ )?تدريبي|practice (?:model|exam|paper)|course slides|exam-?style|written for this site|generated|general review|مراجعة عامة|مولّد|مولد/i;
+  var GEN = /نموذج (?:[ء-ي]+ )?تدريبي|من السلايدات|من الكتاب المقرر|سلايدات|كتاب المقرر|ملزمة|ملفات المقرر|سؤال تدريب|مكتوب لهذا الموقع|practice (?:model|exam|paper)|course slides|exam-?style|written for this site|generated|general review|مراجعة عامة|مولّد|مولد/i;
   var NOTES = /lecture notes|summar|practice sheet|assignment|واجب|المذكرات/i;
   function srcInfo(t) {
     t = String(t || '').replace(/\s+/g, ' ').trim();
