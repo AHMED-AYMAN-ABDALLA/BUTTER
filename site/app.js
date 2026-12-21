@@ -590,9 +590,9 @@ const Finals = (() => {
 const CourseUpdates = (() => {
   const KEY = 'study-course-updates-seen-v1', DAYS = 30;
   const LIST = [
-    { id: 'web-2026-12-21', course: 'web', date: '2026-12-21',
-      ar: 'انضاف فاينل 2025، وفاينل وميد من ملف الاختبارات السابقة، في «نماذج الميد». وانضاف 50 سؤال من هالاختبارات لأسئلة الدروس.',
-      en: 'Final 2025, plus a final and a midterm from the past exams file, are now in the mock exams. 50 of their questions were added to the lesson quizzes.' }
+    { id: 'web-2026-12-21b', course: 'web', date: '2026-12-21',
+      ar: 'انضاف فاينل 2025، وفاينل وميد من ملف الاختبارات السابقة، في «نماذج الميد». وأسئلتها انضافت لأسئلة الدروس واختبارات الفصول ونماذج الفاينل، ونقاطها المهمة لمراجعة ليلة الفاينل.',
+      en: 'Final 2025, plus a final and a midterm from the past exams file, are now in the mock exams. Their questions were added to the lesson quizzes, chapter tests and mock finals, and their key points to the final review.' }
   ];
   const seenSet = () => { let a = []; try { a = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {} return new Set(Array.isArray(a) ? a : []); };
   const recent = u => Date.now() - Date.parse(u.date + 'T00:00:00+03:00') < DAYS * 864e5;

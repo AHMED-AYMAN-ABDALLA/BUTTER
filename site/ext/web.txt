@@ -2900,6 +2900,38 @@ const ADD={
 REVIEW.cards.forEach(c=>{c.more=ADD[c.num]||[]});
 REVIEW.intro='';
 REVIEW.cards.forEach(c=>{const h=HARD[c.num];c.traps=(c.traps||[]).concat(h||[]);c.code=CODE[c.num]||[]});
+/* ---------- review: Final 2025, and a final and a midterm from the past exams file ---------- */
+{const NEWP={
+ 1:A(['مصطلحات من فاينل 2025 · <b>Client</b> هو اللي يطلب في علاقة client/server · <b>Domain</b> تصنيف يجمع المواقع حسب المكان أو الغرض · <b>HTTP</b> قواعد تبادل الملفات على الويب (صح) · <b>FTP</b> مو مرتبط بنظام معين (صح)'],
+   ['Terms from Final 2025 · the <b>client</b> is the requesting system in client/server · a <b>domain</b> groups sites by place or purpose · <b>HTTP</b> is the set of rules for exchanging files on the web (True) · <b>FTP</b> is not platform-specific (True)']),
+ 2:A(['فاينل 2025 والميد · التعليق <code>&lt;!-- … --&gt;</code> · <b>rowspan="2"</b> الخلية تنزل على صفين (ناتج جدول Name و Phone) · <b>action</b> في form = رابط السكربت اللي يعالج البيانات · <code>&lt;head&gt;</code> فيه title و meta · <code>&lt;a&gt;</code> للرابط · <b>alt</b> النص البديل · <code>&lt;button&gt;</code> زر',
+      'الفورم والجداول (ميد سابق، صح وخطأ) · الفورم <b>يقلل</b> الأخطاء (صح) · radio: زر واحد بس في المجموعة · <b>value</b> لازم في radio و checkbox · <b>legend</b> اختياري · inline style يعدل padding لخلية وحدة (صح) · بدون padding و spacing الخلية بأقل حجم · صيغة external و embedded <b>متشابهة</b>'],
+     ['Final 2025 and the midterm · comment <code>&lt;!-- … --&gt;</code> · <b>rowspan="2"</b> spans two rows (the Name/Phone table output) · <b>action</b> in a form = the URL of the script that processes the data · <code>&lt;head&gt;</code> holds title and meta · <code>&lt;a&gt;</code> makes a link · <b>alt</b> is the alternative text · <code>&lt;button&gt;</code> makes a button',
+      'Forms and tables (past midterm, True/False) · a form <b>reduces</b> errors (True) · radio: only one in a group · <b>value</b> is needed for radio and checkbox · <b>legend</b> is optional · an inline style can set padding for one cell (True) · without padding and spacing a cell takes the minimum size · external and embedded formats are <b>similar</b>']),
+ 3:A(['ميد سابق · <b>article</b> محتوى مستقل ينفع ينشر لحاله · <b>aside</b> محتوى جانبي · <b>header</b> رأس الصفحة أو القسم (مو خلية جدول) · <b>summary</b> سهم يمين (فاينل 2025)'],
+     ['Past midterm · <b>article</b> is standalone content · <b>aside</b> is loosely related side content · <b>header</b> is the top of a page or section (not a table cell) · <b>summary</b> shows a right-pointing arrow (Final 2025)']),
+ 4:A(['فاينل 2025 · <code>background-image: url("file")</code> (مو url=) · الوراثة: تنسيق العنصر ينتقل لأبنائه (صح) · <b>float</b> يحرك العنصر لجهة · <b>:hover</b> لما الماوس فوق العنصر · padding المسافة بين المحتوى والحافة (صح)',
+      'فاينل سابق والميد · <b>link</b> مكانه في head (مو body) · <b>margin: auto</b> للتوسيط (مو center) · <b>font-family</b> (مو font-name) · <b>color</b> للون النص · position الافتراضي <b>static</b> · margin برا الحد و padding داخله · <code>font-weight: bold</code>',
+      'كتابة CSS من فاينل سابق · <code>h2, h4, h6 { font-family: monospace; background-color: white; }</code> · <code>h1, h3, h5 { font-family: sans-serif; background-color: cyan; }</code> · <code>&lt;link rel="stylesheet" type="text/css" href="mystyle.css"&gt;</code> · <code>margin-right: 5px; margin-bottom: 5px;</code>'],
+     ['Final 2025 · <code>background-image: url("file")</code> (not url=) · inheritance: an element\'s styles pass to its children (True) · <b>float</b> moves an element to one side · <b>:hover</b> applies when the mouse is over it · padding is the space between content and edge (True)',
+      'Past final and midterm · <b>link</b> goes in the head (not the body) · <b>margin: auto</b> centers (not center) · <b>font-family</b> (not font-name) · <b>color</b> for text colour · position defaults to <b>static</b> · margin is outside the border, padding inside · <code>font-weight: bold</code>',
+      'CSS writing from a past final · <code>h2, h4, h6 { font-family: monospace; background-color: white; }</code> · <code>h1, h3, h5 { font-family: sans-serif; background-color: cyan; }</code> · <code>&lt;link rel="stylesheet" type="text/css" href="mystyle.css"&gt;</code> · <code>margin-right: 5px; margin-bottom: 5px;</code>']),
+ 5:A(['فاينل 2025 · <code>column-count: 3; column-rule: 3px solid black;</code> = الفقرة 3 أعمدة بينها خط أسود · <b>border-radius</b> للزوايا الدائرية (ميد سابق)'],
+     ['Final 2025 · <code>column-count: 3; column-rule: 3px solid black;</code> = the paragraph in 3 columns with a black line between · <b>border-radius</b> makes rounded corners (past midterm)']),
+ 6:A(['فاينل 2025 · <b>$Age</b> اسم متغير صح · <b>reset</b> يرجع المؤشر لأول عنصر · المتصفح <b>ما يفهم</b> PHP (خطأ) · <b>preg_match</b> يبحث بـ regex (صح) · loosely typed: النوع ياخذه من القيمة · gettype يرجع النوع · settype يحوّل',
+      'مصفوفة Friends (فاينل 2025، 4 درجات) · <code>$Friends = array( "Amal" => 20, "Nada" => 22, "Reem" => 24 );</code> · <code>foreach ( $Friends as $name => $value ) print( "$name: $value &lt;br /&gt;" );</code>',
+      'فاينل سابق · PHP = <b>Hypertext Preprocessor</b> · server side · <code>echo "Hello World";</code> (و print بعد) · <b>$_SERVER</b> فيه headers والمسارات'],
+     ['Final 2025 · <b>$Age</b> is a valid variable · <b>reset</b> moves the pointer to the first element · the browser does <b>not</b> understand PHP (False) · <b>preg_match</b> searches with a regex (True) · loosely typed: the type comes from the value · gettype returns the type · settype converts',
+      'The Friends array (Final 2025, 4 marks) · <code>$Friends = array( "Amal" => 20, "Nada" => 22, "Reem" => 24 );</code> · <code>foreach ( $Friends as $name => $value ) print( "$name: $value &lt;br /&gt;" );</code>',
+      'Past final · PHP = <b>Hypertext Preprocessor</b> · server side · <code>echo "Hello World";</code> (print works too) · <b>$_SERVER</b> holds headers and paths']),
+ 7:A(['فاينل 2025 وفاينل سابق · JavaScript <b>client-side</b> و <b>object-based</b> · الدمج بـ <b>+</b> (في PHP بالنقطة) · <code>var carName;</code> · <b>=</b> للإسناد · <code>if (i != 5)</code> · <code>&lt;script src="xxx.js"&gt;</code> · write ما ينزل سطر و writeln ينزل (كتابة في فاينل 2025)'],
+     ['Final 2025 and a past final · JavaScript is <b>client-side</b> and <b>object-based</b> · join strings with <b>+</b> (a dot in PHP) · <code>var carName;</code> · <b>=</b> assigns · <code>if (i != 5)</code> · <code>&lt;script src="xxx.js"&gt;</code> · write stays on the line, writeln adds a new line (written in Final 2025)']),
+ 8:A(['فاينل سابق · <code>c = 3; c += 2;</code> → 5 · <code>d = 4; d -= 1;</code> → 3 · write بدون سطر جديد: «The value of c is: 5The value of d is: 3» · <code>c++</code> يطبع القديم بعدين يزيد: <b>2 2 3</b>'],
+     ['Past final · <code>c = 3; c += 2;</code> → 5 · <code>d = 4; d -= 1;</code> → 3 · write adds no new line: "The value of c is: 5The value of d is: 3" · <code>c++</code> prints the old value, then adds 1: <b>2 2 3</b>']),
+ 9:A(['فاينل 2025 وفاينل سابق · continue عند 6 (count ≤ 4): <b>2 4 8</b> ثم b = 8 · break عند i === 3: يبني 0 1 2 ويوقف · do…while مرة وحدة على الأقل (<b>مو مرتين</b>) · <code>if i = 5 then</code> غلط'],
+     ['Final 2025 and a past final · continue at 6 (count ≤ 4): <b>2 4 8</b>, then b = 8 · break at i === 3: builds 0 1 2 and stops · do…while runs at least once (<b>not twice</b>) · <code>if i = 5 then</code> is wrong'])};
+ if(!REVIEW.cards.some(c=>c.num===1))REVIEW.cards.unshift(R(1,'Web Technology Terms and Internet Applications',[],A('فاينل 2025: سؤالين اختيار وسؤالين صح وخطأ.','Final 2025: two multiple-choice and two True/False questions.'),[]));
+ REVIEW.cards.forEach(c=>{if(NEWP[c.num])c.points=(c.points||[]).concat(NEWP[c.num]);if(c.num!==1&&NEWP[c.num]&&typeof c.past==='string')c.past+=A(' وفي فاينل 2025 والفاينل والميد من ملف الاختبارات السابقة بعد.',' Also in Final 2025 and the final and midterm from the past exams file.')});}
 
 return {CH1,CH2,CH8,CH9,CH11,REVIEW};
 };
@@ -3340,8 +3372,7 @@ L.push(
   ['In the book example, the nav contains:',['A heading and a ul of li links','A table of books','A search form'],0,'Recent Publications followed by an unordered list of links.'],
   ['In the book example, how many li elements are in the nav?',['5','7','9'],1,'Seven links, one for each book.'],
   ['Which element holds the logo and main heading at the top of the page?',['footer','aside','header'],2,'header creates a header for the page.'],
-  ['Which markup correctly identifies a date?',['<time>2012-01-17</time>','<date>2012-01-17</date>','<datetime>2012-01-17</datetime>'],0,'time is the element; date and datetime are input types, not elements.'],
-  ["What is the purpose of the <header> tag in HTML5?",["Define a header cell in table","Represent a header for a document or a section","Specifies a horizontal line in the document","Indicate a highlighted text"],1,"header رأس الصفحة أو القسم. خلية رأس الجدول هي th.","mx"]],
+  ['Which markup correctly identifies a date?',['<time>2012-01-17</time>','<date>2012-01-17</date>','<datetime>2012-01-17</datetime>'],0,'time is the element; date and datetime are input types, not elements.']],
  task:{sel:'header',prompt:'اكتب header فيه h1 مكتوب فيه Welcome، وعنصر time فيه 2012-01-17',
   rules:[[el=>!!el,'فيه header'],[el=>/welcome/i.test(txt(el,'h1')),'داخله h1 فيه Welcome'],[el=>txt(el,'time')==='2012-01-17','داخله time فيه 2012-01-17']],
   sol:'<header>\n  <h1>Welcome</h1>\n  <time>2012-01-17</time>\n</header>'}},
@@ -3386,8 +3417,7 @@ L.push(
   ['Can article elements be nested?',['Yes','No','Only inside nav'],0,'You can nest article elements.'],
   ['What is the book\'s example of nested articles?',['Links inside a nav','Reader comments inside a magazine article','A logo inside a header'],1,'Comments nested as articles within the magazine article.'],
   ['In the book example, the article begins with:',['A footer','A meter','A header containing an h5'],2,'<header><h5>From ...</h5></header>'],
-  ['Which markup correctly shows an image with a caption?',['<figure><img /><figcaption>...</figcaption></figure>','<img><caption>...</caption></img>','<figcaption><figure>...</figure></figcaption>'],0,'img and figcaption go inside figure.'],
-  ["What does the HTML5 <article> tag represent?",["Defines an article in a newspaper","Specifies an important text","Represents a standalone piece of content that can be distributed and reused independently","Indicates an article title"],2,"article محتوى مستقل ينفع ينشر لحاله، مثل تدوينة أو خبر.","mx"]],
+  ['Which markup correctly shows an image with a caption?',['<figure><img /><figcaption>...</figcaption></figure>','<img><caption>...</caption></img>','<figcaption><figure>...</figure></figcaption>'],0,'img and figcaption go inside figure.']],
  task:{sel:'figure',prompt:'اكتب figure فيه صورة src="cover.jpg"، و figcaption مكتوب فيه Book cover',
   rules:[[el=>!!el,'فيه figure'],[el=>!!el&&!!el.querySelector('img[src="cover.jpg"]'),'داخله img بـ src="cover.jpg"'],[el=>/book cover/i.test(txt(el,'figcaption')),'داخله figcaption فيه Book cover']],
   sol:'<figure>\n  <img src="cover.jpg" alt="Book" />\n  <figcaption>Book cover</figcaption>\n</figure>'}},
@@ -3439,9 +3469,7 @@ L.push(
   ['In the book example, the document is broken into how many sections?',['2','3','5'],1,'The first one is Recent Publications.'],
   ['What does the aside element describe?',['Content related to the surrounding content but somewhat separate from the flow of the text','The main content of the page','The page footer'],0,'Related, but outside the main flow.'],
   ['What is the book\'s example of an aside?',['A site logo','A copyright notice','Background history in a news story'],2,'Background history next to a news story.'],
-  ['How do browsers format the aside element by default?',['They float it to the right','They do not apply any special formatting','They show it in a gray box'],1,'The aside element is not formatted by the browsers.'],
-  ["______ displays a right-pointing arrow next to a summary or caption when the document is rendered in a browser.",["Summary element","Meter element","Aside element","Section element"],0,"summary داخل details يطلع جنبه سهم يفتح ويسكّر التفاصيل.","f25"],
-  ["What is the purpose of the HTML5 <aside> tag?",["Defines an aside or a tangentially related content","Represents an emphasized text","Specifies a secondary heading","Indicates an important text"],0,"aside محتوى جانبي له علاقة بسيطة بالمحتوى الرئيسي.","mx"]],
+  ['How do browsers format the aside element by default?',['They float it to the right','They do not apply any special formatting','They show it in a gray box'],1,'The aside element is not formatted by the browsers.']],
  task:{sel:'details',prompt:'اكتب details عنوانه (summary) More info، وتحته فقرة p فيها أي نص.',
   rules:[[el=>!!el,'فيه details'],[el=>/more info/i.test(txt(el,'summary')),'داخله summary فيه More info'],[el=>!!el&&!!el.querySelector('p'),'داخله فقرة p']],
   sol:'<details>\n  <summary>More info</summary>\n  <p>Hidden text</p>\n</details>'}},
@@ -3615,7 +3643,8 @@ const QB=[
  ['In the book example, the nav element contains a heading and an unordered list of links.',TF,0,'Recent Publications and a ul.'],
  ['In the book example, the nav contains ______ li elements.',['5','6','7','9'],2,'Seven links, one per book.'],
  ['Which element holds the logo and main heading at the top of the page?',['footer','header','aside','section'],1,'header'],
- ['Which markup correctly identifies a date?',['<time>2012-01-17</time>','<date>2012-01-17</date>','<datetime>2012-01-17</datetime>','<input time="2012-01-17">'],0,'time is the element.']
+ ['Which markup correctly identifies a date?',['<time>2012-01-17</time>','<date>2012-01-17</date>','<datetime>2012-01-17</datetime>','<input time="2012-01-17">'],0,'time is the element.'],
+ ["What is the purpose of the <header> tag in HTML5?",["Define a header cell in table","Represent a header for a document or a section","Specifies a horizontal line in the document","Indicate a highlighted text"],1,"header رأس الصفحة أو القسم. خلية رأس الجدول هي th.","mx"]
 ],[ // 10 figure / figcaption / article
  ['The ______ element describes a figure such as an image, chart or table.',['img','figure','picture','canvas'],1,'figure'],
  ['A figure could be moved to the side of the page or to another page.',TF,0,'That is why it is marked as a figure.'],
@@ -3626,7 +3655,8 @@ const QB=[
  ['article elements can be nested, such as reader comments inside a magazine article.',TF,0,'Nesting is allowed.'],
  ['In the book example, the article begins with ______.',['a footer with the copyright','a header containing an h5','a meter showing the rating','a nav with the main links'],1,'<header><h5>...</h5></header>'],
  ['Which markup shows an image with a caption correctly?',['<figure><img /><figcaption>...</figcaption></figure>','<img><caption>...</caption></img>','<figcaption><figure>...</figure></figcaption>','<caption><img /></caption>'],0,'img and figcaption inside figure.'],
- ['The caption element and the figcaption element do the same job.',TF,1,'caption is a table\'s title; figcaption is a figure\'s caption.']
+ ['The caption element and the figcaption element do the same job.',TF,1,'caption is a table\'s title; figcaption is a figure\'s caption.'],
+ ["What does the HTML5 <article> tag represent?",["Defines an article in a newspaper","Specifies an important text","Represents a standalone piece of content that can be distributed and reused independently","Indicates an article title"],2,"article محتوى مستقل ينفع ينشر لحاله، مثل تدوينة أو خبر.","mx"]
 ],[ // 11 details / summary / section / aside
  ['______ displays a right-pointing arrow next to a summary or caption when the document is rendered in a browser.',['Meter element','Summary element','Aside element','Section element'],1,'The summary element.','m22'],
  ['When the summary arrow is clicked, it points downward and the content of details is revealed.',TF,0,'The hidden content appears.'],
@@ -3637,7 +3667,9 @@ const QB=[
  ['The ______ element describes content related to the surrounding content but somewhat separate from the flow of the text.',['aside','nav','footer','summary'],0,'aside'],
  ['An example of an aside is ______.',['the site logo at the top of the page','background history in a news story','a copyright notice in the footer','the main navigation bar of the site'],1,'Background history next to a news story.'],
  ['Browsers apply special formatting to the aside element by default.',TF,1,'The aside element is not formatted by the browsers.'],
- ['Which element reveals hidden content when its summary is clicked?',['section','details','meter','aside'],1,'details']
+ ['Which element reveals hidden content when its summary is clicked?',['section','details','meter','aside'],1,'details'],
+ ["______ displays a right-pointing arrow next to a summary or caption when the document is rendered in a browser.",["Summary element","Meter element","Aside element","Section element"],0,"summary داخل details يطلع جنبه سهم يفتح ويسكّر التفاصيل.","f25"],
+ ["What is the purpose of the HTML5 <aside> tag?",["Defines an aside or a tangentially related content","Represents an emphasized text","Specifies a secondary heading","Indicates an important text"],0,"aside محتوى جانبي له علاقة بسيطة بالمحتوى الرئيسي.","mx"]
 ],[ // 12 meter / footer / address / mark / wbr
  ['The wbr element highlights the text that\'s enclosed in the element.',TF,1,'That is the mark element. wbr marks where a word may break.','m17'],
  ['The ______ element renders a visual representation of a measure within a range.',['range','meter','progress','mark'],1,'meter (range is an input type).'],
@@ -5790,6 +5822,11 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 if(!state.fn41){const mv=n=>n>=11&&n<=40?n+30:n,mm={},ee={};Object.keys(state.mid||{}).forEach(k=>{mm[mv(+k)]=state.mid[k]});Object.keys(state.ex||{}).forEach(k=>{const r=/^m(\d+)-/.exec(k);ee[r?'m'+mv(+r[1])+k.slice(r[0].length-1):k]=state.ex[k]});state.mid=mm;state.ex=ee;state.fn41=1;save()}
 const __N=window.__WEBNEW({TF:TF,runJS:runJS,en:false}),CH1=__N.CH1,CH2=__N.CH2,CH8=__N.CH8,CH9=__N.CH9,CH11=__N.CH11,REVIEW=__N.REVIEW;
 const CHAPTERS=[CH1,CH2,CH3,CH4,CH5,CH6,CH7,CH8,CH9,CH11];
+/* past papers added later (Final 2025, and a final and a midterm from the past exams file) join the chapter tests */
+{const NEW=/^(f25|fx|mx)$/,k=q=>String(q[0]).slice(0,60);
+ CHAPTERS.forEach(ch=>{if(!ch.test)return;ch.test.mc=ch.test.mc||[];ch.test.written=ch.test.written||[];const have=new Set(ch.test.mc.map(k));(ch.lessons||[]).forEach(l=>(l.quiz||[]).forEach(q=>{if(NEW.test(q[4])&&!have.has(k(q))){have.add(k(q));ch.test.mc.push(q)}}))});
+ const W={'Q3 A1. The action attribute':2,'Q3 A2. Move an element to one side':4,'Q3 A3. Mouse over pseudo-class':4,'Q3 A4. write vs writeln':7,'Q3 B1. Table output':2,'Q3 B2. Multicolumn output':5,'Q3 B3. continue output':9,'Q4 A1. Loosely typed':6,'Q4 A2. Current type':6,'Q4 A3. settype':6,'Q4 B. Friends array':6,'Q2.2 A. Headings style':4,'Q2.2 B. Link mystyle.css':4,'Q2.2 C. photoImage margins':4,'Q3 A. break output':9,'Q3 A. continue output':9,'Q3 A. c and d':8,'Q3 A. c++':8,'Q3 B. JavaScript statements':8};
+ MIDTERMS.filter(m=>m.title==='Final 2025'||m.title==='Final · past exams file').forEach(m=>m.written.forEach(w=>{const ch=CHAPTERS.find(c=>c.num===W[w.title]);if(ch&&ch.test&&!ch.test.written.includes(w))ch.test.written.push(w)}))}
 const FIN=window.__WEBFIN({TF:TF,runJS:runJS,en:false,chapters:CHAPTERS}),FINALS=FIN.models,FN=41;
 const lessonKey=(c,i)=>c+'-'+i;
 const done=(c,i)=>{const k=lessonKey(c,i);return !!(state.code[k]||state.quiz[k]||state.read[k])};
@@ -6456,8 +6493,7 @@ L.push(
   ['In the book example, the nav contains:',['A heading and a ul of li links','A table of books','A search form'],0,'Recent Publications followed by an unordered list of links.'],
   ['In the book example, how many li elements are in the nav?',['5','7','9'],1,'Seven links, one for each book.'],
   ['Which element holds the logo and main heading at the top of the page?',['footer','aside','header'],2,'header creates a header for the page.'],
-  ['Which markup correctly identifies a date?',['<time>2012-01-17</time>','<date>2012-01-17</date>','<datetime>2012-01-17</datetime>'],0,'time is the element; date and datetime are input types, not elements.'],
-  ["What is the purpose of the <header> tag in HTML5?",["Define a header cell in table","Represent a header for a document or a section","Specifies a horizontal line in the document","Indicate a highlighted text"],1,"header is the top of a page or section. A table header cell is th.","mx"]],
+  ['Which markup correctly identifies a date?',['<time>2012-01-17</time>','<date>2012-01-17</date>','<datetime>2012-01-17</datetime>'],0,'time is the element; date and datetime are input types, not elements.']],
  task:{sel:'header',prompt:'Write a header with an h1 that says Welcome, and a time element containing 2012-01-17',
   rules:[[el=>!!el,'Has a header'],[el=>/welcome/i.test(txt(el,'h1')),'Contains an h1 with Welcome'],[el=>txt(el,'time')==='2012-01-17','Contains a time element with 2012-01-17']],
   sol:'<header>\n  <h1>Welcome</h1>\n  <time>2012-01-17</time>\n</header>'}},
@@ -6493,8 +6529,7 @@ L.push(
   ['Can article elements be nested?',['Yes','No','Only inside nav'],0,'You can nest article elements.'],
   ['What is the book\'s example of nested articles?',['Links inside a nav','Reader comments inside a magazine article','A logo inside a header'],1,'Comments nested as articles within the magazine article.'],
   ['In the book example, the article begins with:',['A footer','A meter','A header containing an h5'],2,'<header><h5>From ...</h5></header>'],
-  ['Which markup correctly shows an image with a caption?',['<figure><img /><figcaption>...</figcaption></figure>','<img><caption>...</caption></img>','<figcaption><figure>...</figure></figcaption>'],0,'img and figcaption go inside figure.'],
-  ["What does the HTML5 <article> tag represent?",["Defines an article in a newspaper","Specifies an important text","Represents a standalone piece of content that can be distributed and reused independently","Indicates an article title"],2,"article is self-contained content that can stand alone, like a blog post or news item.","mx"]],
+  ['Which markup correctly shows an image with a caption?',['<figure><img /><figcaption>...</figcaption></figure>','<img><caption>...</caption></img>','<figcaption><figure>...</figure></figcaption>'],0,'img and figcaption go inside figure.']],
  task:{sel:'figure',prompt:'Write a figure with an image src=\"cover.jpg\" and a figcaption that says Book cover',
   rules:[[el=>!!el,'Has a figure'],[el=>!!el&&!!el.querySelector('img[src="cover.jpg"]'),'Contains an img with src=\"cover.jpg\"'],[el=>/book cover/i.test(txt(el,'figcaption')),'Contains a figcaption with Book cover']],
   sol:'<figure>\n  <img src="cover.jpg" alt="Book" />\n  <figcaption>Book cover</figcaption>\n</figure>'}},
@@ -6534,9 +6569,7 @@ L.push(
   ['In the book example, the document is broken into how many sections?',['2','3','5'],1,'The first one is Recent Publications.'],
   ['What does the aside element describe?',['Content related to the surrounding content but somewhat separate from the flow of the text','The main content of the page','The page footer'],0,'Related, but outside the main flow.'],
   ['What is the book\'s example of an aside?',['A site logo','A copyright notice','Background history in a news story'],2,'Background history next to a news story.'],
-  ['How do browsers format the aside element by default?',['They float it to the right','They do not apply any special formatting','They show it in a gray box'],1,'The aside element is not formatted by the browsers.'],
-  ["______ displays a right-pointing arrow next to a summary or caption when the document is rendered in a browser.",["Summary element","Meter element","Aside element","Section element"],0,"summary inside details shows an arrow that opens and closes the details.","f25"],
-  ["What is the purpose of the HTML5 <aside> tag?",["Defines an aside or a tangentially related content","Represents an emphasized text","Specifies a secondary heading","Indicates an important text"],0,"aside is side content loosely related to the main content.","mx"]],
+  ['How do browsers format the aside element by default?',['They float it to the right','They do not apply any special formatting','They show it in a gray box'],1,'The aside element is not formatted by the browsers.']],
  task:{sel:'details',prompt:'Write a details element whose summary is More info, with a p paragraph under it containing any text.',
   rules:[[el=>!!el,'Has details'],[el=>/more info/i.test(txt(el,'summary')),'Contains a summary with More info'],[el=>!!el&&!!el.querySelector('p'),'Contains a p paragraph']],
   sol:'<details>\n  <summary>More info</summary>\n  <p>Hidden text</p>\n</details>'}},
@@ -6700,7 +6733,8 @@ const QB=[
  ['In the book example, the nav element contains a heading and an unordered list of links.',TF,0,'Recent Publications and a ul.'],
  ['In the book example, the nav contains ______ li elements.',['5','6','7','9'],2,'Seven links, one per book.'],
  ['Which element holds the logo and main heading at the top of the page?',['footer','header','aside','section'],1,'header'],
- ['Which markup correctly identifies a date?',['<time>2012-01-17</time>','<date>2012-01-17</date>','<datetime>2012-01-17</datetime>','<input time="2012-01-17">'],0,'time is the element.']
+ ['Which markup correctly identifies a date?',['<time>2012-01-17</time>','<date>2012-01-17</date>','<datetime>2012-01-17</datetime>','<input time="2012-01-17">'],0,'time is the element.'],
+ ["What is the purpose of the <header> tag in HTML5?",["Define a header cell in table","Represent a header for a document or a section","Specifies a horizontal line in the document","Indicate a highlighted text"],1,"header is the top of a page or section. A table header cell is th.","mx"]
 ],[ // 10 figure / figcaption / article
  ['The ______ element describes a figure such as an image, chart or table.',['img','figure','picture','canvas'],1,'figure'],
  ['A figure could be moved to the side of the page or to another page.',TF,0,'That is why it is marked as a figure.'],
@@ -6711,7 +6745,8 @@ const QB=[
  ['article elements can be nested, such as reader comments inside a magazine article.',TF,0,'Nesting is allowed.'],
  ['In the book example, the article begins with ______.',['a footer with the copyright','a header containing an h5','a meter showing the rating','a nav with the main links'],1,'<header><h5>...</h5></header>'],
  ['Which markup shows an image with a caption correctly?',['<figure><img /><figcaption>...</figcaption></figure>','<img><caption>...</caption></img>','<figcaption><figure>...</figure></figcaption>','<caption><img /></caption>'],0,'img and figcaption inside figure.'],
- ['The caption element and the figcaption element do the same job.',TF,1,'caption is a table\'s title; figcaption is a figure\'s caption.']
+ ['The caption element and the figcaption element do the same job.',TF,1,'caption is a table\'s title; figcaption is a figure\'s caption.'],
+ ["What does the HTML5 <article> tag represent?",["Defines an article in a newspaper","Specifies an important text","Represents a standalone piece of content that can be distributed and reused independently","Indicates an article title"],2,"article is self-contained content that can stand alone, like a blog post or news item.","mx"]
 ],[ // 11 details / summary / section / aside
  ['______ displays a right-pointing arrow next to a summary or caption when the document is rendered in a browser.',['Meter element','Summary element','Aside element','Section element'],1,'The summary element.','m22'],
  ['When the summary arrow is clicked, it points downward and the content of details is revealed.',TF,0,'The hidden content appears.'],
@@ -6722,7 +6757,9 @@ const QB=[
  ['The ______ element describes content related to the surrounding content but somewhat separate from the flow of the text.',['aside','nav','footer','summary'],0,'aside'],
  ['An example of an aside is ______.',['the site logo at the top of the page','background history in a news story','a copyright notice in the footer','the main navigation bar of the site'],1,'Background history next to a news story.'],
  ['Browsers apply special formatting to the aside element by default.',TF,1,'The aside element is not formatted by the browsers.'],
- ['Which element reveals hidden content when its summary is clicked?',['section','details','meter','aside'],1,'details']
+ ['Which element reveals hidden content when its summary is clicked?',['section','details','meter','aside'],1,'details'],
+ ["______ displays a right-pointing arrow next to a summary or caption when the document is rendered in a browser.",["Summary element","Meter element","Aside element","Section element"],0,"summary inside details shows an arrow that opens and closes the details.","f25"],
+ ["What is the purpose of the HTML5 <aside> tag?",["Defines an aside or a tangentially related content","Represents an emphasized text","Specifies a secondary heading","Indicates an important text"],0,"aside is side content loosely related to the main content.","mx"]
 ],[ // 12 meter / footer / address / mark / wbr
  ['The wbr element highlights the text that\'s enclosed in the element.',TF,1,'That is the mark element. wbr marks where a word may break.','m17'],
  ['The ______ element renders a visual representation of a measure within a range.',['range','meter','progress','mark'],1,'meter (range is an input type).'],
@@ -8525,6 +8562,11 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 if(!state.fn41){const mv=n=>n>=11&&n<=40?n+30:n,mm={},ee={};Object.keys(state.mid||{}).forEach(k=>{mm[mv(+k)]=state.mid[k]});Object.keys(state.ex||{}).forEach(k=>{const r=/^m(\d+)-/.exec(k);ee[r?'m'+mv(+r[1])+k.slice(r[0].length-1):k]=state.ex[k]});state.mid=mm;state.ex=ee;state.fn41=1;save()}
 const __N=window.__WEBNEW({TF:TF,runJS:runJS,en:true}),CH1=__N.CH1,CH2=__N.CH2,CH8=__N.CH8,CH9=__N.CH9,CH11=__N.CH11,REVIEW=__N.REVIEW;
 const CHAPTERS=[CH1,CH2,CH3,CH4,CH5,CH6,CH7,CH8,CH9,CH11];
+/* past papers added later (Final 2025, and a final and a midterm from the past exams file) join the chapter tests */
+{const NEW=/^(f25|fx|mx)$/,k=q=>String(q[0]).slice(0,60);
+ CHAPTERS.forEach(ch=>{if(!ch.test)return;ch.test.mc=ch.test.mc||[];ch.test.written=ch.test.written||[];const have=new Set(ch.test.mc.map(k));(ch.lessons||[]).forEach(l=>(l.quiz||[]).forEach(q=>{if(NEW.test(q[4])&&!have.has(k(q))){have.add(k(q));ch.test.mc.push(q)}}))});
+ const W={'Q3 A1. The action attribute':2,'Q3 A2. Move an element to one side':4,'Q3 A3. Mouse over pseudo-class':4,'Q3 A4. write vs writeln':7,'Q3 B1. Table output':2,'Q3 B2. Multicolumn output':5,'Q3 B3. continue output':9,'Q4 A1. Loosely typed':6,'Q4 A2. Current type':6,'Q4 A3. settype':6,'Q4 B. Friends array':6,'Q2.2 A. Headings style':4,'Q2.2 B. Link mystyle.css':4,'Q2.2 C. photoImage margins':4,'Q3 A. break output':9,'Q3 A. continue output':9,'Q3 A. c and d':8,'Q3 A. c++':8,'Q3 B. JavaScript statements':8};
+ MIDTERMS.filter(m=>m.title==='Final 2025'||m.title==='Final · past exams file').forEach(m=>m.written.forEach(w=>{const ch=CHAPTERS.find(c=>c.num===W[w.title]);if(ch&&ch.test&&!ch.test.written.includes(w))ch.test.written.push(w)}))}
 const FIN=window.__WEBFIN({TF:TF,runJS:runJS,en:true,chapters:CHAPTERS}),FINALS=FIN.models,FN=41;
 const lessonKey=(c,i)=>c+'-'+i;
 const done=(c,i)=>{const k=lessonKey(c,i);return !!(state.code[k]||state.quiz[k]||state.read[k])};
