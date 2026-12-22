@@ -1024,6 +1024,7 @@ pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;
 .box.dim{border-style:dashed;opacity:.6}
 .boxh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .boxh h3{font-size:18px;color:var(--accent)}
+.cxrep{display:inline-block;background:#c2410c;color:#fff;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;margin-inline-end:6px;vertical-align:middle}
 .boxh span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .qbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .qbar i{display:block;height:100%;background:var(--accent);transition:width .25s}
@@ -6143,6 +6144,23 @@ function initQ2(m,n,d){
 /* ---------- page assembly ---------- */
 
 /* ---------- code practice tab: every code question in one place, plus the old ready-made codes ---------- */
+/* repeated past-exam codes show once: a question whose answer (or prompt) is inside another one, or that is the same
+   with the same numbers, is merged into it; labs = the exams it came in, reps = how many (its own «تكرر» tag gives way to this one) */
+const CXMERGE=(G,SRCL,isFin)=>{
+ const nrm=s=>String(s||'').toLowerCase().replace(/<!doctype[^>]*>|<\/?(html|head|body)>|<title>[\s\S]*?<\/title>|<script[^>]*>|<\/script>/g,'').replace(/^\s*\/\/.*$/gm,'').replace(/^\s*[a-z0-9][.)]\s+/gm,'').replace(/\s+/g,'');
+ const nums=s=>[...new Set(String(s||'').match(/\d+(\.\d+)?/g)||[])].sort().join(',');
+ const bg=s=>{const m=new Map();for(let i=0;i<s.length-1;i++){const k=s.substr(i,2);m.set(k,(m.get(k)||0)+1)}return m};
+ const dice=(a,b)=>{if(!a||!b)return 0;const A=bg(a),B=bg(b);let x=0;A.forEach((v,k)=>{x+=Math.min(v,B.get(k)||0)});return 2*x/Math.max(1,a.length+b.length-2)};
+ Object.keys(G).forEach(g=>{
+  const L=G[g].map((it,k)=>({...it,k0:k,s:nrm(it.w.sol),c:nrm(it.w.code),p:nrm(it.w.prompt),n:nums(it.w.sol),from:[{src:it.w.src,lab:SRCL(it)}]}));
+  const same=(a,b)=>{if(a.s.length>12&&b.s.includes(a.s))return true;if(a.p.length>30&&b.p.includes(a.p)&&(!a.c||b.c.includes(a.c)))return true;
+    if(a.n===b.n&&dice(a.p,b.p)>=0.9&&dice(a.s,b.s)>=0.8)return true;
+    return a.n===b.n&&dice(a.s,b.s)>=0.9&&(!a.c||!b.c||dice(a.c,b.c)>=0.9)};
+  const keep=[];
+  L.slice().sort((a,b)=>b.s.length-a.s.length).forEach(it=>{const h=keep.find(x=>same(it,x));if(h)h.from.push(...it.from);else keep.push(it)});
+  G[g]=keep.sort((a,b)=>a.k0-b.k0).map(it=>{const labs=[...new Set(it.from.map(f=>f.lab))];
+    return {w:labs.length>1?{...it.w,freq:undefined}:it.w,from:it.from[0].lab,k0:it.k0,labs,reps:labs.length,fin:it.from.some(f=>isFin(f.src))}});
+ });return G};
 const CODEX=(()=>{const seen=new Set(),G={html:[],css:[],js:[],php:[]},F=[];
  const langOf=w=>{const k=w.kind,s=(w.code||'')+'\n'+(w.sol||'');
   if(k==='css')return 'css';if(k==='js')return 'js';if(k==='php')return 'php';
@@ -6154,13 +6172,14 @@ const CODEX=(()=>{const seen=new Set(),G={html:[],css:[],js:[],php:[]},F=[];
  CHAPTERS.forEach(ch=>ch.test.written.filter(w=>w.src).forEach(w=>add(w,'الفصل '+ch.num)));
  MIDTERMS.forEach(m=>(m.written||[]).filter(w=>w.src).forEach(w=>add(w,m.title)));
  FINALS.forEach(m=>m.written.forEach((w,k)=>{if(w.src)add(w,m.title);else F.push({w,from:m.title})}));
+ CXMERGE(G,it=>SRC[it.w.src]||it.from,s=>/^f/.test(s||''));
  const L=[['html','HTML'],['css','CSS'],['js','JavaScript'],['php','PHP']].filter(([g])=>G[g].length);
  const old=REVIEW.cards.filter(c=>c.code&&c.code.length);
  return {G,F,L,old,n:L.reduce((a,[g])=>a+G[g].length,0)+F.length}})();
 /* «تجميعات الأكواد»: every code question that came in past exams. On each visit the student picks
    «شامل» (midterms, quizzes and finals) or «الفاينلات فقط»; only the past-exam codes are shown. */
 const CXEN=window.__LANG==='en',CXT=(a,e)=>CXEN?e:a,isFinSrc=s=>/^f/.test(s||'');
-const CXN={all:CODEX.L.reduce((a,[g])=>a+CODEX.G[g].length,0),fin:CODEX.L.reduce((a,[g])=>a+CODEX.G[g].filter(it=>isFinSrc(it.w.src)).length,0)};
+const CXN={all:CODEX.L.reduce((a,[g])=>a+CODEX.G[g].length,0),fin:CODEX.L.reduce((a,[g])=>a+CODEX.G[g].filter(it=>it.fin).length,0)};
 let CXMODE=null;
 function cxApply(){const v=document.getElementById('v-code');if(!v)return;
   let ask=document.getElementById('cxask');
@@ -6174,7 +6193,7 @@ function cxApply(){const v=document.getElementById('v-code');if(!v)return;
   const now=ask.querySelector('.cxnow');now.hidden=!CXMODE;
   if(CXMODE)now.innerHTML=`${CXT('تعرض','Showing')}: <b>${CXMODE==='fin'?CXT('الفاينلات فقط','finals only'):CXT('شامل','everything')}</b> · ${CXN[CXMODE]} ${CXT('سؤال','questions')} <button type="button" class="btn ghost sm" data-cxre>${CXT('غيّر','Change')}</button>`;
   CODEX.L.forEach(([g,n])=>{const sec=document.getElementById('cx-'+g);if(!sec)return;let c=0;
-    CODEX.G[g].forEach((it,k)=>{const b=document.getElementById(`cxb-${g}-${k}`);const on=!!CXMODE&&(CXMODE==='all'||isFinSrc(it.w.src));if(b)b.style.display=on?'':'none';if(on)c++});
+    CODEX.G[g].forEach(it=>{const b=document.getElementById(`cxb-${g}-${it.k0}`);const on=!!CXMODE&&(CXMODE==='all'||it.fin);if(b)b.style.display=on?'':'none';if(on)c++});
     sec.style.display=c?'':'none';const h=sec.querySelector('h2');if(h)h.textContent=`${n} · ${c} ${CXT('سؤال','questions')}`;
     const jb=jump&&jump.querySelector(`[onclick*="cx-${g}'"]`);if(jb)jb.style.display=c?'':'none';});
   [...(jump?jump.querySelectorAll('button'):[])].forEach(b=>{if(/cx-(fin|old)/.test(b.getAttribute('onclick')||''))b.style.display='none'});}
@@ -6189,7 +6208,7 @@ app.innerHTML=`<nav class="tabs" aria-label="الفصول"><div class="tabin">${
  <div class="view" id="v-code" hidden><header class="chead"><p class="course">IT1390 · Code practice</p><h1>تجميعات الأكواد</h1><p class="lead">أكواد الاختبارات السابقة مقسمة حسب اللغة. اكتب حلك، وبعدها صحّحه أو افتح الحل وتوضيحه.</p>
   <div class="row revjump"><span class="pgl">روح لـ:</span>${CODEX.L.map(([g,n])=>`<button type="button" class="btn ghost" onclick="document.getElementById('cx-${g}').scrollIntoView({behavior:'smooth'})">${n}</button>`).join('')}${CODEX.F.length?`<button type="button" class="btn ghost" onclick="document.getElementById('cx-fin').scrollIntoView({behavior:'smooth'})">نماذج الفاينل</button>`:''}<button type="button" class="btn ghost" onclick="document.getElementById('cx-old').scrollIntoView({behavior:'smooth'})">الأكواد القديمة</button></div></header>
   ${CODEX.L.map(([g,n],i)=>`<section class="lesson ref rev" id="cx-${g}"><div class="lh"><span class="num">${i+1}</span><div><p class="eyebrow">من الاختبارات السابقة</p><h2>${n} · ${CODEX.G[g].length} سؤال</h2></div><span class="badge"></span></div>
-   <div class="lbody">${CODEX.G[g].map((_,k)=>`<div class="box task" id="cxb-${g}-${k}"></div>`).join('')}</div></section>`).join('')}
+   <div class="lbody">${CODEX.G[g].map(it=>`<div class="box task" id="cxb-${g}-${it.k0}"></div>`).join('')}</div></section>`).join('')}
   <section class="lesson ref rev" id="cx-fin"${CODEX.F.length?'':' style="display:none"'}><div class="lh"><span class="num">${CODEX.L.length+1}</span><div><p class="eyebrow">نماذج تدريبية</p><h2>أكواد نماذج الفاينل · ${CODEX.F.length} سؤال</h2></div><span class="badge"></span></div>
    <div class="lbody">${CODEX.F.map((_,k)=>`<div class="box task" id="cxb-f-${k}"></div>`).join('')}</div></section>
   <section class="lesson ref rev" id="cx-old"><div class="lh"><span class="num">${CODEX.L.length+2}</span><div><p class="eyebrow">الأكواد القديمة</p><h2>أكواد لازم تعرف تكتبها</h2></div></div>
@@ -6215,7 +6234,7 @@ function refresh(){
     document.getElementById('ptext').textContent=QA(`كويز 2 · الفصل ${c}: ${tried} من ${L.length} نماذج`,`Quiz 2 · chapter ${c}: ${tried} of ${L.length} models`);rs.textContent=QA('ابدأ الكويز من جديد','Start the quiz again');}
   else if(v==='fin'){const tried=FINALS.filter((_,k)=>state.mid[FN+k]!==undefined).length;document.getElementById('dots').innerHTML=FINALS.map((_,k)=>`<span class="dot ${state.mid[FN+k]!==undefined?'on':''}"></span>`).join('');document.getElementById('ptext').textContent=`${tried} من ${FINALS.length} نماذج فاينل`;rs.textContent='ابدأ نماذج الفاينل من جديد';}
   else if(v==='code'){const tot=CODEX.n,dn=Object.keys(state.ex).filter(x=>/^cx/.test(x)).length;document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent=`تجميعات الأكواد: ${dn} من ${tot}`;rs.textContent='ابدأ التدريبات من جديد';
-    CODEX.L.forEach(([g])=>{const b=document.querySelector(`#cx-${g} .badge`),d=CODEX.G[g].filter((_,k)=>state.ex['cx'+g+'-'+k]).length;if(b)b.textContent=d?`${d}/${CODEX.G[g].length}`:''});
+    CODEX.L.forEach(([g])=>{const b=document.querySelector(`#cx-${g} .badge`),d=CODEX.G[g].filter(it=>state.ex['cx'+g+'-'+it.k0]).length;if(b)b.textContent=d?`${d}/${CODEX.G[g].length}`:''});
     const fb=document.querySelector('#cx-fin .badge'),fd=CODEX.F.filter((_,k)=>state.ex['cxf-'+k]).length;if(fb)fb.textContent=fd?`${fd}/${CODEX.F.length}`:'';}
   else if(v==='rev'){document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent='المراجعة: '+REVIEW.cards.length+' فصول';rs.textContent='ابدأ من جديد';}
   else if(v==='mid'){const tried=MIDTERMS.filter((_,k)=>state.mid[k+1]!==undefined).length;
@@ -6259,7 +6278,7 @@ function init(){
   CHAPTERS.forEach(ch=>{const ws=ch.test.written.filter(w=>w.src);ws.forEach((t,k)=>{const el=document.getElementById(`rw${ch.num}-${k}`);if(el)taskBox(el,t,`rwa${ch.num}-${k}`,()=>!!state.ex['r'+ch.num+'-'+k],()=>{state.ex['r'+ch.num+'-'+k]=1;save()},`سؤال ${k+1} من ${ws.length}`)})});
   MIDTERMS.forEach((m,k)=>{if(!GENMID.includes(k))initMid(m,k+1)});
   FINALS.forEach((m,k)=>initMid(m,FN+k));
-  CODEX.L.forEach(([g])=>CODEX.G[g].forEach((it,k)=>taskBox(document.getElementById(`cxb-${g}-${k}`),it.w,`cxa-${g}-${k}`,()=>!!state.ex['cx'+g+'-'+k],()=>{state.ex['cx'+g+'-'+k]=1;save();refresh()},`${esc(SRC[it.w.src]||it.from)}`)));
+  CODEX.L.forEach(([g])=>CODEX.G[g].forEach(it=>{const k=it.k0;taskBox(document.getElementById(`cxb-${g}-${k}`),it.w,`cxa-${g}-${k}`,()=>!!state.ex['cx'+g+'-'+k],()=>{state.ex['cx'+g+'-'+k]=1;save();refresh()},(it.reps>1?`<span class="cxrep">تكرر ×${it.reps}</span> `:'')+it.labs.map(l=>`<bdi>${esc(l)}</bdi>`).join(' · '))}));
   CODEX.F.forEach((it,k)=>taskBox(document.getElementById(`cxb-f-${k}`),it.w,`cxa-f-${k}`,()=>!!state.ex['cxf-'+k],()=>{state.ex['cxf-'+k]=1;save();refresh()},`${it.from} · ${it.w.part}`));
   [6,7].forEach(c=>QUIZ2[c].forEach((m,k)=>initQ2(m,Q2N(c,k),k+1)));
   refresh();
@@ -8939,6 +8958,23 @@ function initQ2(m,n,d){
 /* ---------- page assembly ---------- */
 
 /* ---------- code practice tab: every code question in one place, plus the old ready-made codes ---------- */
+/* repeated past-exam codes show once: a question whose answer (or prompt) is inside another one, or that is the same
+   with the same numbers, is merged into it; labs = the exams it came in, reps = how many (its own «تكرر» tag gives way to this one) */
+const CXMERGE=(G,SRCL,isFin)=>{
+ const nrm=s=>String(s||'').toLowerCase().replace(/<!doctype[^>]*>|<\/?(html|head|body)>|<title>[\s\S]*?<\/title>|<script[^>]*>|<\/script>/g,'').replace(/^\s*\/\/.*$/gm,'').replace(/^\s*[a-z0-9][.)]\s+/gm,'').replace(/\s+/g,'');
+ const nums=s=>[...new Set(String(s||'').match(/\d+(\.\d+)?/g)||[])].sort().join(',');
+ const bg=s=>{const m=new Map();for(let i=0;i<s.length-1;i++){const k=s.substr(i,2);m.set(k,(m.get(k)||0)+1)}return m};
+ const dice=(a,b)=>{if(!a||!b)return 0;const A=bg(a),B=bg(b);let x=0;A.forEach((v,k)=>{x+=Math.min(v,B.get(k)||0)});return 2*x/Math.max(1,a.length+b.length-2)};
+ Object.keys(G).forEach(g=>{
+  const L=G[g].map((it,k)=>({...it,k0:k,s:nrm(it.w.sol),c:nrm(it.w.code),p:nrm(it.w.prompt),n:nums(it.w.sol),from:[{src:it.w.src,lab:SRCL(it)}]}));
+  const same=(a,b)=>{if(a.s.length>12&&b.s.includes(a.s))return true;if(a.p.length>30&&b.p.includes(a.p)&&(!a.c||b.c.includes(a.c)))return true;
+    if(a.n===b.n&&dice(a.p,b.p)>=0.9&&dice(a.s,b.s)>=0.8)return true;
+    return a.n===b.n&&dice(a.s,b.s)>=0.9&&(!a.c||!b.c||dice(a.c,b.c)>=0.9)};
+  const keep=[];
+  L.slice().sort((a,b)=>b.s.length-a.s.length).forEach(it=>{const h=keep.find(x=>same(it,x));if(h)h.from.push(...it.from);else keep.push(it)});
+  G[g]=keep.sort((a,b)=>a.k0-b.k0).map(it=>{const labs=[...new Set(it.from.map(f=>f.lab))];
+    return {w:labs.length>1?{...it.w,freq:undefined}:it.w,from:it.from[0].lab,k0:it.k0,labs,reps:labs.length,fin:it.from.some(f=>isFin(f.src))}});
+ });return G};
 const CODEX=(()=>{const seen=new Set(),G={html:[],css:[],js:[],php:[]},F=[];
  const langOf=w=>{const k=w.kind,s=(w.code||'')+'\n'+(w.sol||'');
   if(k==='css')return 'css';if(k==='js')return 'js';if(k==='php')return 'php';
@@ -8950,13 +8986,14 @@ const CODEX=(()=>{const seen=new Set(),G={html:[],css:[],js:[],php:[]},F=[];
  CHAPTERS.forEach(ch=>ch.test.written.filter(w=>w.src).forEach(w=>add(w,'Chapter '+ch.num)));
  MIDTERMS.forEach(m=>(m.written||[]).filter(w=>w.src).forEach(w=>add(w,m.title)));
  FINALS.forEach(m=>m.written.forEach((w,k)=>{if(w.src)add(w,m.title);else F.push({w,from:m.title})}));
+ CXMERGE(G,it=>SRC[it.w.src]||it.from,s=>/^f/.test(s||''));
  const L=[['html','HTML'],['css','CSS'],['js','JavaScript'],['php','PHP']].filter(([g])=>G[g].length);
  const old=REVIEW.cards.filter(c=>c.code&&c.code.length);
  return {G,F,L,old,n:L.reduce((a,[g])=>a+G[g].length,0)+F.length}})();
 /* «تجميعات الأكواد»: every code question that came in past exams. On each visit the student picks
    «شامل» (midterms, quizzes and finals) or «الفاينلات فقط»; only the past-exam codes are shown. */
 const CXEN=window.__LANG==='en',CXT=(a,e)=>CXEN?e:a,isFinSrc=s=>/^f/.test(s||'');
-const CXN={all:CODEX.L.reduce((a,[g])=>a+CODEX.G[g].length,0),fin:CODEX.L.reduce((a,[g])=>a+CODEX.G[g].filter(it=>isFinSrc(it.w.src)).length,0)};
+const CXN={all:CODEX.L.reduce((a,[g])=>a+CODEX.G[g].length,0),fin:CODEX.L.reduce((a,[g])=>a+CODEX.G[g].filter(it=>it.fin).length,0)};
 let CXMODE=null;
 function cxApply(){const v=document.getElementById('v-code');if(!v)return;
   let ask=document.getElementById('cxask');
@@ -8970,7 +9007,7 @@ function cxApply(){const v=document.getElementById('v-code');if(!v)return;
   const now=ask.querySelector('.cxnow');now.hidden=!CXMODE;
   if(CXMODE)now.innerHTML=`${CXT('تعرض','Showing')}: <b>${CXMODE==='fin'?CXT('الفاينلات فقط','finals only'):CXT('شامل','everything')}</b> · ${CXN[CXMODE]} ${CXT('سؤال','questions')} <button type="button" class="btn ghost sm" data-cxre>${CXT('غيّر','Change')}</button>`;
   CODEX.L.forEach(([g,n])=>{const sec=document.getElementById('cx-'+g);if(!sec)return;let c=0;
-    CODEX.G[g].forEach((it,k)=>{const b=document.getElementById(`cxb-${g}-${k}`);const on=!!CXMODE&&(CXMODE==='all'||isFinSrc(it.w.src));if(b)b.style.display=on?'':'none';if(on)c++});
+    CODEX.G[g].forEach(it=>{const b=document.getElementById(`cxb-${g}-${it.k0}`);const on=!!CXMODE&&(CXMODE==='all'||it.fin);if(b)b.style.display=on?'':'none';if(on)c++});
     sec.style.display=c?'':'none';const h=sec.querySelector('h2');if(h)h.textContent=`${n} · ${c} ${CXT('سؤال','questions')}`;
     const jb=jump&&jump.querySelector(`[onclick*="cx-${g}'"]`);if(jb)jb.style.display=c?'':'none';});
   [...(jump?jump.querySelectorAll('button'):[])].forEach(b=>{if(/cx-(fin|old)/.test(b.getAttribute('onclick')||''))b.style.display='none'});}
@@ -8985,7 +9022,7 @@ app.innerHTML=`<nav class="tabs" aria-label="Chapters"><div class="tabin">${tabs
  <div class="view" id="v-code" hidden><header class="chead"><p class="course">IT1390 · Code practice</p><h1>Code collection</h1><p class="lead">Past-exam code questions grouped by language. Write your answer, then check it or open the solution and its explanation.</p>
   <div class="row revjump"><span class="pgl">Go to:</span>${CODEX.L.map(([g,n])=>`<button type="button" class="btn ghost" onclick="document.getElementById('cx-${g}').scrollIntoView({behavior:'smooth'})">${n}</button>`).join('')}<button type="button" class="btn ghost" onclick="document.getElementById('cx-fin').scrollIntoView({behavior:'smooth'})">Mock finals</button><button type="button" class="btn ghost" onclick="document.getElementById('cx-old').scrollIntoView({behavior:'smooth'})">Old codes</button></div></header>
   ${CODEX.L.map(([g,n],i)=>`<section class="lesson ref rev" id="cx-${g}"><div class="lh"><span class="num">${i+1}</span><div><p class="eyebrow">From past exams</p><h2>${n} · ${CODEX.G[g].length} questions</h2></div><span class="badge"></span></div>
-   <div class="lbody">${CODEX.G[g].map((_,k)=>`<div class="box task" id="cxb-${g}-${k}"></div>`).join('')}</div></section>`).join('')}
+   <div class="lbody">${CODEX.G[g].map(it=>`<div class="box task" id="cxb-${g}-${it.k0}"></div>`).join('')}</div></section>`).join('')}
   <section class="lesson ref rev" id="cx-fin"${CODEX.F.length?'':' style="display:none"'}><div class="lh"><span class="num">${CODEX.L.length+1}</span><div><p class="eyebrow">Practice models</p><h2>Mock final code questions · ${CODEX.F.length} questions</h2></div><span class="badge"></span></div>
    <div class="lbody">${CODEX.F.map((_,k)=>`<div class="box task" id="cxb-f-${k}"></div>`).join('')}</div></section>
   <section class="lesson ref rev" id="cx-old"><div class="lh"><span class="num">${CODEX.L.length+2}</span><div><p class="eyebrow">Old codes</p><h2>Code you must be able to write</h2></div></div>
@@ -9011,7 +9048,7 @@ function refresh(){
     document.getElementById('ptext').textContent=QA(`كويز 2 · الفصل ${c}: ${tried} من ${L.length} نماذج`,`Quiz 2 · chapter ${c}: ${tried} of ${L.length} models`);rs.textContent=QA('ابدأ الكويز من جديد','Start the quiz again');}
   else if(v==='fin'){const tried=FINALS.filter((_,k)=>state.mid[FN+k]!==undefined).length;document.getElementById('dots').innerHTML=FINALS.map((_,k)=>`<span class="dot ${state.mid[FN+k]!==undefined?'on':''}"></span>`).join('');document.getElementById('ptext').textContent=`${tried} of ${FINALS.length} final models`;rs.textContent='Start the final models again';}
   else if(v==='code'){const tot=CODEX.n,dn=Object.keys(state.ex).filter(x=>/^cx/.test(x)).length;document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent=`Code collection: ${dn} of ${tot}`;rs.textContent='Start the practice again';
-    CODEX.L.forEach(([g])=>{const b=document.querySelector(`#cx-${g} .badge`),d=CODEX.G[g].filter((_,k)=>state.ex['cx'+g+'-'+k]).length;if(b)b.textContent=d?`${d}/${CODEX.G[g].length}`:''});
+    CODEX.L.forEach(([g])=>{const b=document.querySelector(`#cx-${g} .badge`),d=CODEX.G[g].filter(it=>state.ex['cx'+g+'-'+it.k0]).length;if(b)b.textContent=d?`${d}/${CODEX.G[g].length}`:''});
     const fb=document.querySelector('#cx-fin .badge'),fd=CODEX.F.filter((_,k)=>state.ex['cxf-'+k]).length;if(fb)fb.textContent=fd?`${fd}/${CODEX.F.length}`:'';}
   else if(v==='rev'){document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent='Final review: '+REVIEW.cards.length+' chapters';rs.textContent='Start from the beginning';}
   else if(v==='mid'){const tried=MIDTERMS.filter((_,k)=>state.mid[k+1]!==undefined).length;
@@ -9055,7 +9092,7 @@ function init(){
   CHAPTERS.forEach(ch=>{const ws=ch.test.written.filter(w=>w.src);ws.forEach((t,k)=>{const el=document.getElementById(`rw${ch.num}-${k}`);if(el)taskBox(el,t,`rwa${ch.num}-${k}`,()=>!!state.ex['r'+ch.num+'-'+k],()=>{state.ex['r'+ch.num+'-'+k]=1;save()},`Question ${k+1} of ${ws.length}`)})});
   MIDTERMS.forEach((m,k)=>{if(!GENMID.includes(k))initMid(m,k+1)});
   FINALS.forEach((m,k)=>initMid(m,FN+k));
-  CODEX.L.forEach(([g])=>CODEX.G[g].forEach((it,k)=>taskBox(document.getElementById(`cxb-${g}-${k}`),it.w,`cxa-${g}-${k}`,()=>!!state.ex['cx'+g+'-'+k],()=>{state.ex['cx'+g+'-'+k]=1;save();refresh()},`${esc(SRC[it.w.src]||it.from)}`)));
+  CODEX.L.forEach(([g])=>CODEX.G[g].forEach(it=>{const k=it.k0;taskBox(document.getElementById(`cxb-${g}-${k}`),it.w,`cxa-${g}-${k}`,()=>!!state.ex['cx'+g+'-'+k],()=>{state.ex['cx'+g+'-'+k]=1;save();refresh()},(it.reps>1?`<span class="cxrep">Repeated ×${it.reps}</span> `:'')+it.labs.map(l=>`<bdi>${esc(l)}</bdi>`).join(' · '))}));
   CODEX.F.forEach((it,k)=>taskBox(document.getElementById(`cxb-f-${k}`),it.w,`cxa-f-${k}`,()=>!!state.ex['cxf-'+k],()=>{state.ex['cxf-'+k]=1;save();refresh()},`${it.from} · ${it.w.part}`));
   [6,7].forEach(c=>QUIZ2[c].forEach((m,k)=>initQ2(m,Q2N(c,k),k+1)));
   refresh();
