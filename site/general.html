@@ -291,7 +291,8 @@ html:not([data-theme="light"])[data-c="rd"] .hero,html:not([data-theme="light"])
   const all = () => { walk(document.body); document.querySelectorAll('[title],[aria-label],[placeholder]').forEach(strip); };
   if (document.body) all(); document.addEventListener('DOMContentLoaded', all);
 })();
-</script></head>
+</script>
+<script src="scope.js?v=fc77bc02a2"></script></head>
 <body>
 <div class="wrap" id="app"></div>
 <script>
@@ -5964,6 +5965,21 @@ function bindBar(){
     r.dataset.theme=dark?'light':'dark';try{localStorage.setItem(TKEY,r.dataset.theme)}catch(e){}$('#theme').textContent=dark?'☾ داكن':'☀ فاتح'};
 }
 const lessonKey=(c,ci,li)=>`${c.id}:${ci}:${li}`;
+/* «تحديد الاختبار» (exam scope, scope.js): saved under the platform course id (g-…), same store as every other course */
+const ZS=()=>window.ZScope||null;
+const zcid=c=>'g-'+c.id;
+const zch=(c,ci)=>`${c.id}:ch${ci}`;
+const lsOn=(c,ci,li)=>{const z=ZS();return !z||z.on(zcid(c),lessonKey(c,ci,li),zch(c,ci))};
+const tsOn=(c,ci)=>{const z=ZS();return !z||z.on(zcid(c),`T|${zch(c,ci)}`,zch(c,ci))};
+const chOn=(c,ci)=>c.chapters[ci].ls.some((_,li)=>lsOn(c,ci,li))||tsOn(c,ci);
+const mOn=(c,id)=>{const z=ZS();return !z||z.on(zcid(c),`M|${c.id}|${id}`)};
+function zTree(c){return {cid:zcid(c),chapters:c.chapters.map((ch,ci)=>({id:zch(c,ci),label:chLabel(ci+1),title:ch.t,lessons:ch.ls.map((l,li)=>({id:lessonKey(c,ci,li),title:l.t})),tests:[{id:`T|${zch(c,ci)}`,title:`اختبار ${chLabel(ci+1)}`}]})),
+  models:[{group:'نماذج الاختبارات',items:[...(c.exams||[]).map((e,i)=>({id:`M|${c.id}|r${i}`,title:e.title})),...(c.practice||[]).map((p,i)=>({id:`M|${c.id}|p${i}`,title:p.title}))]}]}}
+function zBar(c){const z=ZS();if(!z)return '';z.style(document);const t=zTree(c);
+  if(!z.active(zcid(c)))return `<div class="zs-wrap"><button type="button" class="zs-btn" data-zscope>🎯 تحديد الاختبار</button></div>`;
+  const n=z.count(t);return `<div class="zs-ban"><span>🎯 يظهر لك نطاق اختبارك فقط: ${n.chOn} من ${n.ch} شابتر · ${n.lsOn} من ${n.ls} درس</span><button type="button" data-zscope>تعديل</button></div>`}
+function zOpen(c,btn){const z=ZS();if(!z)return;z.open({cid:zcid(c),name:c.name,tree:zTree(c),focus:btn,onSaved:()=>route()})}
+window.addEventListener('zscope',()=>{if(document.documentElement.dataset.c)route()});
 function courseProgress(c){let n=0,d=0;c.chapters.forEach((ch,ci)=>ch.ls.forEach((l,li)=>{n++;if(ST.done[lessonKey(c,ci,li)])d++}));return n?d/n:0}
 
 const cStats=c=>{let ls=0,q=0;c.chapters.forEach(ch=>{ls+=ch.ls.length;q+=ch.bank.length+(ch.wr||[]).length;ch.ls.forEach(l=>q+=l.quiz.length)});return {ch:c.chapters.length,ls,q,ex:(c.exams||[]).length+(c.practice||[]).length}};
@@ -5984,11 +6000,12 @@ function course(c,tab,chSel){
   $('#app').innerHTML=bar()+`<nav class="crumb"><a data-home>المواد العامة</a><span>›</span><span>${esc(c.name)}</span></nav>
   <header class="hero"><div class="hrow"><span class="ic big">${esc(c.ic)}</span><div>${c.code?`<p class="kick"><bdi>${esc(c.code)}</bdi></p>`:''}<h1>${esc(c.name)}</h1></div></div>
   <div class="stats"><span><b>${st.ch}</b>شابتر</span><span><b>${st.ls}</b>درس</span><span><b>${st.q}</b>سؤال</span><span><b>${st.ex}</b>نموذج</span></div>
-  <div class="hprog"><span class="pbar"><i style="width:${pr}%"></i></span><span>مكتمل <bdi dir="ltr">${pr}%</bdi></span></div></header>
+  <div class="hprog"><span class="pbar"><i style="width:${pr}%"></i></span><span>مكتمل <bdi dir="ltr">${pr}%</bdi></span></div>${zBar(c)}</header>
   <div class="tabs" role="tablist">${tabs.map(([k,t])=>`<button class="tab${k===tab?' on':''}" role="tab" aria-selected="${k===tab}" data-t="${k}">${t}</button>`).join('')}</div>
   <section id="body" class="sec"></section>`;
   bindBar();
   $('[data-home]').onclick=()=>go('');
+  $$('[data-zscope]').forEach(b=>b.onclick=()=>zOpen(c,b));
   $$('.tab').forEach(b=>b.onclick=()=>go(`c=${c.id}&t=${b.dataset.t}`));
   const body=$('#body');
   if(tab==='ch')chapters(c,body,chSel);else if(tab==='test')chapterTests(c,body,chSel);else exams(c,body);
@@ -5996,10 +6013,10 @@ function course(c,tab,chSel){
 
 /* ---------- chapters + lessons ---------- */
 function chapters(c,body,chSel){
-  body.innerHTML=c.chapters.map((ch,ci)=>{const all=ch.ls.every((l,li)=>ST.done[lessonKey(c,ci,li)]);
-    return `<article class="chap${all?' done':''}${chSel===ci+1?' open':''}" id="ch${ci+1}"><div class="ch-h" tabindex="0" role="button" aria-expanded="${chSel===ci+1}"><span class="num">${ci+1}</span><div class="grow"><p class="eyebrow">${chLabel(ci+1)}${ch.ls.length>1?` · ${ch.ls.length} دروس`:''}</p><h2>${esc(ch.t)}</h2></div><span class="chev">▾</span></div>
-    <div class="ch-b">${ch.ls.map((l,li)=>`<div class="lesson${ST.done[lessonKey(c,ci,li)]?' done':''}${ch.ls.length===1?' open':''}" data-ci="${ci}" data-li="${li}"><div class="lh" tabindex="0" role="button"><h3>${esc(l.t)}</h3><span class="tick">${ST.done[lessonKey(c,ci,li)]?'✓ تمّ':'لم يكتمل'}</span><span class="chev">▾</span></div><div class="lb"></div></div>`).join('')}
-    <div class="row"><button class="btn ghost" data-test="${ci+1}">اختبار ${chLabel(ci+1)} ←</button></div></div></article>`}).join('');
+  body.innerHTML=c.chapters.map((ch,ci)=>{if(!chOn(c,ci))return '';const all=ch.ls.every((l,li)=>ST.done[lessonKey(c,ci,li)]);
+    return `<article class="chap${all?' done':''}${chSel===ci+1?' open':''}" id="ch${ci+1}"><div class="ch-h" tabindex="0" role="button" aria-expanded="${chSel===ci+1}"><span class="num">${ci+1}</span><div class="grow"><p class="eyebrow">${chLabel(ci+1)}${(n=>n>1?` · ${n} دروس`:'')(ch.ls.filter((_,li)=>lsOn(c,ci,li)).length)}</p><h2>${esc(ch.t)}</h2></div><span class="chev">▾</span></div>
+    <div class="ch-b">${ch.ls.map((l,li)=>!lsOn(c,ci,li)?'':`<div class="lesson${ST.done[lessonKey(c,ci,li)]?' done':''}${ch.ls.length===1?' open':''}" data-ci="${ci}" data-li="${li}"><div class="lh" tabindex="0" role="button"><h3>${esc(l.t)}</h3><span class="tick">${ST.done[lessonKey(c,ci,li)]?'✓ تمّ':'لم يكتمل'}</span><span class="chev">▾</span></div><div class="lb"></div></div>`).join('')}
+    ${tsOn(c,ci)?`<div class="row"><button class="btn ghost" data-test="${ci+1}">اختبار ${chLabel(ci+1)} ←</button></div>`:''}</div></article>`}).join('');
   const toggle=(el,open)=>{el.classList.toggle('open',open);const h=el.querySelector(':scope>.ch-h,:scope>.lh');if(h)h.setAttribute('aria-expanded',open);if(open)fillLessons(el)};
   const fillLessons=el=>$$('.lesson.open',el).concat(el.classList.contains('lesson')&&el.classList.contains('open')?[el]:[]).forEach(L=>{const lb=$('.lb',L);if(!lb.dataset.f){lb.dataset.f=1;lesson(c,+L.dataset.ci,+L.dataset.li,lb)}});
   $$('.chap',body).forEach(a=>{const h=$('.ch-h',a);const f=()=>{toggle(a,!a.classList.contains('open'))};h.onclick=f;h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}};if(a.classList.contains('open'))fillLessons(a)});
@@ -6057,8 +6074,10 @@ function gradedList(items,ol,seed){ // items: [{q,ch,src}]
 
 /* ---------- chapter tests ---------- */
 function chapterTests(c,body,chSel){
-  const sel=chSel||1;
-  body.innerHTML=`<label class="row"><span>اختر الشابتر:</span><select id="chsel" style="width:auto;flex:1;min-width:200px">${c.chapters.map((ch,i)=>`<option value="${i+1}"${i+1===sel?' selected':''}>${chLabel(i+1)} · ${esc(ch.t)}</option>`).join('')}</select></label><div id="tbox"></div>`;
+  const okT=c.chapters.map((_,i)=>i+1).filter(n=>tsOn(c,n-1));
+  if(!okT.length){body.innerHTML='<p class="empty">ما فيه اختبارات شابترات داخل تحديد اختبارك. عدّل «تحديد الاختبار» من فوق.</p>';return}
+  const sel=okT.includes(chSel)?chSel:okT[0];
+  body.innerHTML=`<label class="row"><span>اختر الشابتر:</span><select id="chsel" style="width:auto;flex:1;min-width:200px">${c.chapters.map((ch,i)=>!okT.includes(i+1)?'':`<option value="${i+1}"${i+1===sel?' selected':''}>${chLabel(i+1)} · ${esc(ch.t)}</option>`).join('')}</select></label><div id="tbox"></div>`;
   $('#chsel').onchange=e=>go(`c=${c.id}&t=test&ch=${e.target.value}`);
   const ch=c.chapters[sel-1];
   const items=shuffle(ch.bank.map(q=>({q,ch:sel})),c.id+sel);
@@ -6086,8 +6105,12 @@ function buildPractice(c,p){
   return {mc:pick(mcPool,p.mc||15,p.seed+'m'),tf:pick(tfPool,p.tf||10,p.seed+'t'),wr:pick(wPool,p.wr||2,p.seed+'w')};
 }
 function exams(c,body){
-  const models=[...(c.exams||[]).map(e=>({...e,kind:'real'})),...(c.practice||[]).map(p=>({...p,kind:'pr',...buildPractice(c,p)}))];
-  if(!models.length){body.innerHTML='<p class="empty">لا توجد نماذج بعد.</p>';return}
+  const inCh=x=>!x||!x.ch||chOn(c,x.ch-1);
+  const scoped=!!(ZS()&&ZS().active(zcid(c)));
+  const models=[...(c.exams||[]).map((e,i)=>mOn(c,'r'+i)?({...e,kind:'real',mc:(e.mc||[]).filter(inCh),tf:(e.tf||[]).filter(inCh),wr:(e.wr||[]).filter(inCh)}):null),
+    ...(c.practice||[]).map((p,i)=>{if(!mOn(c,'p'+i))return null;const chs=(p.chs||c.chapters.map((_,k)=>k+1)).filter(n=>chOn(c,n-1));if(!chs.length)return null;const q={...p,chs};return {...q,kind:'pr',...buildPractice(c,q)}})]
+    .filter(m=>m&&((m.mc||[]).length+(m.tf||[]).length+(m.wr||[]).length));
+  if(!models.length){body.innerHTML=scoped?'<p class="empty">ما فيه نماذج داخل تحديد اختبارك. عدّل «تحديد الاختبار» من فوق.</p>':'<p class="empty">لا توجد نماذج بعد.</p>';return}
   body.innerHTML=``+models.map((m,n)=>`<article class="chap model-card" id="m${n}"><div class="ch-h" tabindex="0" role="button"><span class="num">${n+1}</span><div class="grow"><p class="eyebrow"><span class="mtag ${m.kind==='real'?'real':'pr'}">${m.kind==='real'?esc(m.tag||'اختبار سابق'):'نموذج تدريبي'}</span>${m.freq?` · ${esc(m.freq)}`:''}</p><h2>${esc(m.title)}</h2></div><span class="chev">▾</span></div><div class="ch-b"></div></article>`).join('');
   $$('.model-card',body).forEach((a,n)=>{const h=$('.ch-h',a);const f=()=>{a.classList.toggle('open');if(a.classList.contains('open')&&!a.dataset.f){a.dataset.f=1;model(c,models[n],$('.ch-b',a),n)}};h.onclick=f;h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
 }

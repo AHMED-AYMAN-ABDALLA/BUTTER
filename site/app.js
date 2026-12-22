@@ -50,7 +50,31 @@ const arabic = t => `<div class="ar" dir="rtl" lang="ar">${esc(t)}</div>`;
 const prep = q => ({ ...q, opts: q.tf ? q.o.map((t, i) => ({ t, i })) : shuffle(q.o.map((t, i) => ({ t, i }))) });
 const newRun = qs => ({ qs: qs.map(prep), i: 0, picked: null, score: 0, log: [], done: false, showExp: false });
 const wrongCount = () => Object.keys(P.wrong).length;
-const allQuestions = () => { const a = []; SLIDES.forEach(s => s.qs.forEach(q => a.push(q))); return a; };
+const allQuestions = () => { const a = []; SLIDES.forEach((s, i) => { if (engOn(i)) s.qs.forEach(q => a.push(q)); }); return a; };
+/* «تحديد الاختبار» (exam scope, scope.js): the same ids as the study plan: lesson = course:chapter:slide, chapter = course:chapter */
+const ZS = () => window.ZScope || null;
+const engOn = (i, c, cid) => { const z = ZS(); c = c || CH; cid = cid || COURSE; return !z || !c || z.on(cid, `${cid}:${c.id}:${i}`, `${cid}:${c.id}`); };
+const engChOn = (c, cid) => { cid = cid || COURSE; return c.slides.some((_, i) => engOn(i, c, cid)); };
+const extChOn = (kid, num, lessons) => { const z = ZS(); if (!z) return true; for (let i = 1; i <= lessons; i++) if (z.on(kid, `${kid}:${num}:${i}`, `${kid}:c${num}`)) return true; return false; };
+function engScopeTree(cid) {
+  const chs = ALL_COURSES[cid] || [], PE = window.__PLAN_EXT || {};
+  const out = chs.map(c => ({ id: `${cid}:${c.id}`, course: cid, label: c.label || T(`الفصل ${c.num}`, `Chapter ${c.num}`), title: c.title, lessons: c.slides.map((sl, i) => ({ id: `${cid}:${c.id}:${i}`, title: sl.title })), tests: [] }));
+  COURSE_META.filter(m => m.ext && EXT[m.id] && EXT[m.id].parent === cid && PE[m.id]).forEach(m => PE[m.id].chapters.forEach(c => out.push({
+    id: `${m.id}:c${c.num}`, course: m.id, label: c.label || T(`الفصل ${c.num}`, `Chapter ${c.num}`), title: c.title, lessons: c.lessons.map((l, i) => ({ id: `${m.id}:${c.num}:${i + 1}`, title: l.title })), tests: [] })));
+  return { cid, chapters: out, models: [] };
+}
+function scopeBarHTML(tree) {
+  const z = ZS(); if (!z) return '';
+  z.style(document);
+  if (!z.anyActive(tree)) return `<div class="zs-wrap"><button type="button" class="zs-btn" data-act="scope">🎯 ${T('تحديد الاختبار', 'Exam scope')}</button></div>`;
+  const n = z.count(tree);
+  return `<div class="zs-ban" dir="${DIR()}"><span>🎯 ${T(`يظهر لك نطاق اختبارك فقط: ${n.chOn} من ${n.ch} شابتر · ${n.lsOn} من ${n.ls} درس`, `Showing your exam scope only: ${n.chOn} of ${n.ch} chapters · ${n.lsOn} of ${n.ls} lessons`)}</span><button type="button" data-act="scope">${T('تعديل', 'Edit')}</button></div>`;
+}
+function openEngineScope() {
+  const z = ZS(); if (!z) return;
+  const m = COURSE_META.find(x => x.id === COURSE) || {};
+  z.open({ cid: COURSE, name: T(m.ar || '', m.en || ''), en: UI_EN(), tree: engScopeTree(COURSE), onSaved: () => { Plan.scopeSaved && Plan.scopeSaved(COURSE); render(true); } });
+}
 
 /* the chapter's full exam: 10 questions, different each time; mistakes first, then the hardest, spread over the slides */
 const EXAM_N = 10;
@@ -129,7 +153,7 @@ function enter() { const a = $('#app'); a.classList.remove('enter'); void a.offs
 
 /* Chapter picker */
 function chaptersHTML() {
-  const rows = CHAPTERS.map(c => {
+  const rows = CHAPTERS.filter(c => engChOn(c)).map(c => {
     const p = readP(c.store), m = Object.values(p.best).filter(v => v >= 4).length, n = c.slides.length;
     return `<li><button class="${m === n ? 'done' : ''}" data-chap="${c.id}"><span class="n${c.label ? ' lbl' : ''}">${c.label ? esc(c.label) : c.num}</span>
       <span><span class="t">${esc(c.title)}</span><span class="m">${T(`${n} سلايد · ${n * PER_SLIDE} سؤال`, `${n} slides, ${n * PER_SLIDE} questions`)}</span></span>
@@ -140,6 +164,7 @@ function chaptersHTML() {
     ${Finals.html(COURSE)}<div class="kick">${esc(m.en)}</div>
     <h1>${esc(T(m.ar, m.title))}</h1>
     <p class="lead">${T('اختر شابتر. اقرأ كل سلايد على أجزاء، استكشفه، وبعدها اختبر فهمك.', 'Choose a chapter. Read each slide in small parts, explore it, then check your understanding.')}</p>
+    ${scopeBarHTML(engScopeTree(COURSE))}
     ${helloHTML()}
     <h2 class="sec">${T('الشباترات', 'Chapters')}</h2>
     <ul class="slides">${rows}${extChildRowsHTML()}<li><button class="revrow" data-act="review"><span class="n">★</span>
@@ -150,8 +175,8 @@ function chaptersHTML() {
 /* Final review: every chapter and slide on one page; the points marked important first in each slide */
 function reviewHTML() {
   const pt = it => `<li class="${it.hot ? 'hot' : ''}">${it.h ? `<b>${bold(it.h)}</b>${it.ar || it.en ? ': ' : ''}` : ''}${showAr() && it.ar ? `<span dir="rtl" lang="ar">${bold(it.ar)}</span>` : ''}${(!it.ar || !showAr()) && it.en ? ` <span class="en" dir="ltr" lang="en">${bold(it.en)}</span>` : ''}</li>`;
-  const chs = CHAPTERS.map(c => `<section class="rvch" id="rvc-${c.id}"><h2 class="sec">${c.label ? esc(c.label) + ' · ' : `${T('الفصل', 'Chapter')} ${c.num} · `}${esc(c.title)}</h2>
-    ${c.slides.map((sl, i) => { const its = (sl.items || []).filter(it => (it.ar || it.en || it.h)).sort((a, b) => (b.hot ? 1 : 0) - (a.hot ? 1 : 0));
+  const chs = CHAPTERS.filter(c => engChOn(c)).map(c => `<section class="rvch" id="rvc-${c.id}"><h2 class="sec">${c.label ? esc(c.label) + ' · ' : `${T('الفصل', 'Chapter')} ${c.num} · `}${esc(c.title)}</h2>
+    ${c.slides.map((sl, i) => { if (!engOn(i, c)) return ''; const its = (sl.items || []).filter(it => (it.ar || it.en || it.h)).sort((a, b) => (b.hot ? 1 : 0) - (a.hot ? 1 : 0));
       return `<details class="rvsl"${i === 0 ? ' open' : ''}><summary><span class="n">${i + 1}</span>${esc(sl.title)}</summary>
       ${sl.tl ? `<div class="take">${showEn() || !sl.tl.ar ? `<div>${esc(sl.tl.en || '')}</div>` : ''}${showAr() && sl.tl.ar ? arabic(sl.tl.ar) : ''}</div>` : ''}
       <ul class="rvpts" dir="${DIR()}">${its.map(pt).join('')}</ul>
@@ -161,7 +186,7 @@ function reviewHTML() {
     <div class="kick">${esc(m.en)} · ${T('مراجعة الفاينل', 'Final review')}</div>
     <h1>${T('مراجعة الفاينل', 'Final review')}</h1>
     <p class="lead">${T('كل سلايدات المادة في صفحة وحدة. النقاط المهمة (★) أول كل سلايد.', 'Every slide of the course on one page. The important points (★) come first in each slide.')}</p>
-    <div class="rvjump">${CHAPTERS.map(c => `<button class="btn" data-rvj="rvc-${c.id}">${c.label ? esc(c.label) : c.num}</button>`).join('')}</div>
+    <div class="rvjump">${CHAPTERS.filter(c => engChOn(c)).map(c => `<button class="btn" data-rvj="rvc-${c.id}">${c.label ? esc(c.label) : c.num}</button>`).join('')}</div>
     ${chs}`;
 }
 
@@ -791,12 +816,13 @@ function homeHTML() {
   const mastered = Object.values(P.best).filter(v => v >= 4).length;
   const wc = wrongCount(), last = P.last;
   const rows = SLIDES.map((s, i) => {
+    if (!engOn(i)) return '';
     const st = statusOf(i), tot = partsOf(i);
     return `${s.sec ? `<li class="secrow">${esc(s.sec)}</li>` : ''}<li><button class="${st.done ? 'done' : ''}" data-open="${i}"><span class="n">${i + 1}</span>
       <span><span class="t">${esc(s.title)}</span><span class="m">${T(`${tot} أجزاء · ${PER_SLIDE} أسئلة`, `${tot} parts, ${PER_SLIDE} questions`)}</span></span>
       <span class="s">${esc(st.txt)}</span><span class="go" aria-hidden="true">&rsaquo;</span></button></li>`;
   }).join('');
-  const resume = last !== undefined && SLIDES[last] ? `<button class="resume" data-open="${last}"><span>${T('كمّل:', 'Resume:')} ${esc(SLIDES[last].title)}<small>${T(`سلايد ${last + 1}، الجزء ${revealedOf(last)} من ${partsOf(last)}`, `Slide ${last + 1}, part ${revealedOf(last)} of ${partsOf(last)}`)}</small></span><span aria-hidden="true">&rarr;</span></button>` : '';
+  const resume = last !== undefined && SLIDES[last] && engOn(last) ? `<button class="resume" data-open="${last}"><span>${T('كمّل:', 'Resume:')} ${esc(SLIDES[last].title)}<small>${T(`سلايد ${last + 1}، الجزء ${revealedOf(last)} من ${partsOf(last)}`, `Slide ${last + 1}, part ${revealedOf(last)} of ${partsOf(last)}`)}</small></span><span aria-hidden="true">&rarr;</span></button>` : '';
   return `${barHTML(`<button class="text" data-act="chapters">&larr; ${T('كل الشباترات', 'All chapters')}</button>`)}
     <div class="kick">${CH.label ? esc(CH.label) : T('شابتر', 'Chapter') + ' ' + CH.num}</div>
     <h1>${esc(CH.title)}</h1>
@@ -1680,6 +1706,7 @@ document.addEventListener('click', e => {
     case 'all': return revealMore(true);
     case 'step': return stepMode();
     case 'final': return startSpecial('full');
+    case 'scope': return openEngineScope();
     case 'review': return startSpecial('review');
     case 'menu': S.menu = !S.menu; S.lmenu = false; return render(true);
     case 'reset': return resetProgress();
@@ -1778,9 +1805,11 @@ function openExt(view) {
     w = document.createElement('div'); w.id = 'extwrap';
     const m = COURSE_META.find(x => x.id === COURSE);
     const par = EXT[COURSE].parent, pm = par && COURSE_META.find(x => x.id === par);
-    w.innerHTML = `<div class="extbar"><button class="text" type="button" data-extback>&larr; ${pm ? esc(T(pm.ar, pm.en)) : T('الرئيسية', 'Home')}</button><span class="extname">${esc(T(m.ar, m.en))} · <span dir="ltr">${esc(m.title)}</span></span><span id="extplan"></span><span class="extuser">${esc(Stats.name())}</span></div>`;
+    w.innerHTML = `<div class="extbar"><button class="text" type="button" data-extback>&larr; ${pm ? esc(T(pm.ar, pm.en)) : T('الرئيسية', 'Home')}</button><span class="extname">${esc(T(m.ar, m.en))} · <span dir="ltr">${esc(m.title)}</span></span><button type="button" class="zs-btn" id="extscope">🎯 <span>${T('تحديد الاختبار', 'Exam scope')}</span></button><span id="extplan"></span><span class="extuser">${esc(Stats.name())}</span></div>`;
     const f = document.createElement('iframe'); f.id = 'extframe'; f.title = m.en;
     w.appendChild(f); document.body.appendChild(w); Finals.paint();
+    f.addEventListener('load', () => XS.attach(COURSE, f));
+    w.querySelector('#extscope').addEventListener('click', () => XS.open(COURSE));
     f.addEventListener('load', () => { extMatchTheme(f, w); try { ['mousemove', 'pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel'].forEach(ev => f.contentWindow.addEventListener(ev, () => Stats.ping(), { passive: true, capture: true })); } catch (e) {} });
     const cid0 = COURSE, ld = document.createElement('div');   // the course page is fetched when it is opened, not shipped inside index.html
     ld.textContent = T('جاري تحميل المادة…', 'Loading the course…');
@@ -1797,6 +1826,136 @@ function openExt(view) {
   Stats.setChapter(extCh(extLast && extLast.view) || EXT[COURSE].first);
   Finals.paint();
 }
+/* «تحديد الاختبار» inside the framed course pages. The frame is same-origin (srcdoc), so the page is read and
+   filtered from here: no course file changes, progress keys untouched (items are hidden, never removed).
+   Two page engines: lesson pages (tabs c<N>, sections l<N>-<i>, lf<N>, mid*) and slide rooms (window.ZB: CHAPTERS/EXAMS). */
+const XS = (() => {
+  const txt = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+  const ev = (w, code) => { try { return w.eval(code); } catch (e) { return undefined; } };
+  const zb = w => ev(w, 'typeof CHAPTERS!=="undefined"&&CHAPTERS&&CHAPTERS[0]&&CHAPTERS[0].units?CHAPTERS:null');
+  const frame = () => document.getElementById('extframe');
+  const tog = (el, off) => { if (el && el.classList.contains('zs-off') !== !!off) el.classList.toggle('zs-off', !!off); };
+  const chLabel = num => T(`الفصل ${num}`, `Chapter ${num}`);
+  function tree(cid, f) {
+    let d, w; try { d = f.contentDocument; w = f.contentWindow; } catch (e) { return null; }
+    if (!d || !w) return null;
+    const C = zb(w);
+    if (C) {
+      const X = ev(w, 'typeof EXAMS!=="undefined"?EXAMS:[]') || [];
+      return { cid, kind: 'zb', chapters: C.map(c => ({ id: `${cid}:c${c.num}`, key: c.id, num: String(c.num), label: c.label || chLabel(c.num), title: c.title || '',
+          lessons: c.units.map((u, i) => ({ id: `${cid}:${c.num}:${i + 1}`, title: u.title || `${i + 1}` })), tests: [] })),
+        models: X.map(x => ({ group: x.title || '', items: (x.papers || []).map(p => ({ id: `M|${cid}|${p.id}`, title: p.label || p.id })) })) };
+    }
+    if (!d.getElementById('app')) return null;
+    const chapters = [...d.querySelectorAll('#app .tab[data-view]')].map(t => {
+      const m = /^c(\w+)$/.exec(t.dataset.view || ''); if (!m) return null;
+      const num = m[1], v = d.getElementById('v-c' + num); if (!v) return null;
+      const re = new RegExp('^l' + num + '-(\\d+)$');
+      const lessons = [...v.querySelectorAll('section.lesson')].filter(s => re.test(s.id)).map(s => ({ id: `${cid}:${num}:${re.exec(s.id)[1]}`, title: txt(s.querySelector('.lh h2')) }));
+      const lf = d.getElementById('lf' + num);
+      return { id: `${cid}:c${num}`, num, label: txt(t.querySelector('b')) || chLabel(num), title: txt(v.querySelector('.chead h1')), lessons,
+        tests: lf ? [{ id: `T|${cid}:c${num}`, title: txt(lf.querySelector('.lh h2')) || T('اختبار الفصل', 'Chapter test') }] : [] };
+    }).filter(c => c && c.lessons.length);
+    const models = [...d.querySelectorAll('#app .view')].filter(v => !/^v-c/.test(v.id) && v.querySelector('section.mid')).map(v => {
+      const t = d.querySelector(`#app .tab[data-view="${v.id.slice(2)}"]`);
+      return { group: txt(t && t.querySelector('b')) || txt(v.querySelector('.chead h1')),
+        items: [...v.querySelectorAll('section.mid')].map(s => { const e = txt(s.querySelector('.eyebrow')), h = txt(s.querySelector('.lh h2')); return { id: `M|${cid}|${s.id}`, title: e && h && e !== h ? `${h} · ${e}` : (h || e || s.id) }; }) };
+    });
+    return { cid, kind: 'page', chapters, models };
+  }
+  function applyPage(cid, d) {
+    const z = window.ZScope, on = (id, ch) => !z || z.on(cid, id, ch);
+    d.querySelectorAll('#app .tab[data-view]').forEach(t => {
+      const m = /^c(\w+)$/.exec(t.dataset.view || ''); if (!m) return;
+      const num = m[1], ch = `${cid}:c${num}`, v = d.getElementById('v-c' + num); if (!v) return;
+      const re = new RegExp('^l' + num + '-(\\d+)$'), titles = {};
+      let any = false;
+      v.querySelectorAll('section.lesson').forEach(s => { const x = re.exec(s.id); if (!x) return; const o = on(`${cid}:${num}:${x[1]}`, ch); tog(s, !o); titles[txt(s.querySelector('.lh h2'))] = o; if (o) any = true; });
+      const lf = d.getElementById('lf' + num), tOn = !!lf && on(`T|${cid}:c${num}`, ch);
+      tog(lf, !tOn); if (tOn) any = true;
+      tog(t, !any); tog(v, !any); tog(d.getElementById('ref' + num), !any);
+      const rv = d.getElementById('rv' + num);
+      if (rv) { tog(rv, !any); rv.querySelectorAll('details.revl').forEach(x => { const k = txt(x.querySelector('summary')).replace(/^\d+\.\s*/, ''); if (k in titles) tog(x, !titles[k]); }); }
+      d.querySelectorAll(`[data-rvjump="rv${num}"]`).forEach(b => tog(b, !any));
+      d.querySelectorAll(`[data-rvt="lf${num}"]`).forEach(b => tog(b.closest('.row') || b, !tOn));
+    });
+    d.querySelectorAll('#app .view').forEach(v => {
+      if (/^v-c/.test(v.id)) return;
+      const ms = [...v.querySelectorAll('section.mid')]; if (!ms.length) return;
+      let any = false; ms.forEach(s => { const o = on(`M|${cid}|${s.id}`); tog(s, !o); if (o) any = true; });
+      tog(v, !any); d.querySelectorAll(`#app .tab[data-view="${v.id.slice(2)}"]`).forEach(t => tog(t, !any));
+    });
+    const cur = [...d.querySelectorAll('#app .view')].find(v => !v.hidden);
+    if (cur && cur.classList.contains('zs-off')) { const t = d.querySelector('#app .tab:not(.zs-off)'); if (t) t.click(); }
+  }
+  function applyZb(cid, d, w, C) {
+    const z = window.ZScope, on = (id, ch) => !z || z.on(cid, id, ch);
+    const lOn = (c, i) => on(`${cid}:${c.num}:${i + 1}`, `${cid}:c${c.num}`);
+    const cOn = c => c.units.some((_, i) => lOn(c, i));
+    const byId = id => C.find(x => x.id === id);
+    d.querySelectorAll('#app [data-chap]').forEach(b => { const c = byId(b.dataset.chap); if (c) tog(b.closest('li') || b, !cOn(c)); });
+    d.querySelectorAll('#app [data-revch]').forEach(b => { const c = C[+b.dataset.revch]; tog(b, !c || !cOn(c)); });
+    d.querySelectorAll('#app [data-gochap]').forEach(b => { const p = b.dataset.gochap.split(':'), c = byId(p[0]); if (c) tog(b.closest('article') || b, !lOn(c, +p[1])); });
+    const S = ev(w, 'S') || {}, CH = ev(w, 'CH');
+    if (CH) {
+      d.querySelectorAll('#app [data-open]').forEach(b => tog(b.classList.contains('resume') ? b : (b.closest('li') || b), !lOn(CH, +b.dataset.open)));
+      d.querySelectorAll('#app [data-go]').forEach(b => tog(b, !lOn(CH, +b.dataset.go)));
+    }
+    const X = ev(w, 'typeof EXAMS!=="undefined"?EXAMS:[]') || [];
+    const pOn = p => on(`M|${cid}|${p.id}`);
+    d.querySelectorAll('#app [data-set0]').forEach(b => { const x = X.find(y => y.id === b.dataset.set0); if (x) tog(b, !x.papers.some(pOn)); });
+    if (S.set && S.set.papers) d.querySelectorAll('#app [data-model]').forEach(b => { const p = S.set.papers[+b.dataset.model]; if (p) tog(b.closest('li') || b, !pOn(p)); });
+    // never leave the student on a part outside the exam
+    if ((S.screen === 'home' || S.screen === 'summary') && CH && !cOn(CH)) return ev(w, "go('chapters')");
+    if (S.screen === 'summary' && CH && !lOn(CH, S.slide)) return ev(w, "go('home')");
+    if (S.screen === 'set' && S.set && S.set.papers && !S.set.papers.some(pOn)) return ev(w, "go('chapters')");
+    if (S.screen === 'model' && S.model && S.model.id && !pOn(S.model)) return ev(w, "go('chapters')");
+    if (S.screen === 'review') { const RV = ev(w, 'RV'); const c = RV && C[RV.ch]; if (c && !cOn(c)) { const b = d.querySelector('#app [data-revch]:not(.zs-off)'); if (b) b.click(); } }
+  }
+  function banner(cid, d, tr) {
+    const z = window.ZScope, app = d.getElementById('app'); if (!z || !app) return;
+    let b = d.getElementById('zs-ban');
+    if (!tr || !z.active(cid)) { if (b) b.remove(); return; }
+    const n = z.count(tr);
+    const html = `<span>🎯 ${T(`يظهر لك نطاق اختبارك فقط: ${n.chOn} من ${n.ch} شابتر · ${n.lsOn} من ${n.ls} درس`, `Showing your exam scope only: ${n.chOn} of ${n.ch} chapters · ${n.lsOn} of ${n.ls} lessons`)}</span><button type="button">${T('تعديل', 'Edit')}</button>`;
+    if (!b) { b = d.createElement('div'); b.id = 'zs-ban'; b.className = 'zs-ban'; b.dir = UI_EN() ? 'ltr' : 'rtl'; b.style.cssText = 'max-width:980px;margin:.6rem auto;box-sizing:border-box;width:calc(100% - 1.4rem)'; app.parentNode.insertBefore(b, app); b.addEventListener('click', e => { if (e.target.closest('button')) open(cid); }); }
+    if (b.dataset.h !== html) { b.dataset.h = html; b.innerHTML = html; }
+  }
+  function button(cid) {
+    const b = document.getElementById('extscope'), z = window.ZScope; if (!b) return;
+    if (!z) { b.hidden = true; return; }
+    const act = z.active(cid);
+    b.classList.toggle('set', act);
+    b.querySelector('span').textContent = act ? T('اختبارك محدد', 'Scope set') : T('تحديد الاختبار', 'Exam scope');
+  }
+  const applying = new WeakMap();
+  function apply(cid, f) {
+    f = f || frame(); if (!f) return;
+    let d, w; try { d = f.contentDocument; w = f.contentWindow; } catch (e) { return; }
+    if (!d || !w || !d.getElementById('app')) return;
+    if (window.ZScope) window.ZScope.style(d);
+    if (!d.getElementById('zs-hide')) { const s = d.createElement('style'); s.id = 'zs-hide'; s.textContent = '.zs-off{display:none!important}'; (d.head || d.documentElement).appendChild(s); }
+    try { const C = zb(w); if (C) applyZb(cid, d, w, C); else applyPage(cid, d); } catch (e) {}
+    banner(cid, d, tree(cid, f)); button(cid);
+  }
+  function attach(cid, f) {
+    let d; try { d = f.contentDocument; } catch (e) { return; }
+    if (!d) return;
+    const go = () => { if (applying.get(f)) return; applying.set(f, 1); setTimeout(() => { applying.delete(f); if (document.getElementById('extframe') === f) apply(cid, f); }, 60); };
+    const app = d.getElementById('app');
+    if (app) try { new f.contentWindow.MutationObserver(go).observe(app, { childList: true, subtree: true }); } catch (e) {}
+    apply(cid, f); setTimeout(() => apply(cid, f), 400);
+  }
+  function open(cid) {
+    const z = window.ZScope, f = frame(); if (!z || !f) return;
+    const m = COURSE_META.find(x => x.id === cid) || {};
+    z.open({ cid, name: T(m.ar || '', m.en || ''), en: UI_EN(), tree: tree(cid, f), focus: document.getElementById('extscope'),
+      onSaved: () => { apply(cid, f); if (Plan.scopeSaved) Plan.scopeSaved(cid); } });
+  }
+  addEventListener('zscope', () => { const f = frame(); if (f && COURSE && EXT[COURSE]) apply(COURSE, f); else if (COURSE && ALL_COURSES[COURSE] && ['chapters', 'home', 'review'].includes(S.screen)) render(true); });
+  return { tree, apply, attach, open };
+})();
+
 /* the bar above the frame takes the colours of the page inside it, light or dark */
 function extMatchTheme(f, w) {
   let d; try { d = f.contentDocument; } catch (e) { return; }
@@ -1841,7 +2000,7 @@ function extChildRowsHTML() {
   return kids.map(m => {
     const x = EXT[m.id]; let st = null;
     try { st = JSON.parse(localStorage.getItem(x.key) || 'null'); } catch (e) {}
-    return x.list.map(c => {
+    return x.list.filter(c => extChOn(m.id, c.num, c.lessons)).map(c => {
       let d = 0; for (let i = 1; i <= c.lessons; i++) { const k = c.num + '-' + i; if (st && ((st.code && st.code[k]) || (st.quiz && st.quiz[k]) || (st.read && st.read[k]))) d++; }
       return `<li><button class="${d === c.lessons ? 'done' : ''}" data-extopen="${m.id}" data-view="c${c.num}"><span class="n">${c.num}</span>
         <span><span class="t">${esc(c.title)}</span><span class="m">${T(`${c.lessons} دروس · ${c.questions} سؤال`, `${c.lessons} lessons, ${c.questions} questions`)}</span></span>
@@ -2236,7 +2395,7 @@ const Plan = (() => {
   async function backup() {
     const id = uid(); if (!P || !/^[A-Za-z0-9_-]{22}$/.test(id) || (typeof Stats !== 'undefined' && Stats.banned())) return;
     try {
-      const body = JSON.stringify({ d: JSON.stringify({ plan: P, ev: EV }), t: { '.sv': 'timestamp' } });
+      const body = JSON.stringify({ d: JSON.stringify({ plan: P, ev: EV, scope: window.ZScope ? window.ZScope.all() : {} }), t: { '.sv': 'timestamp' } });
       if (body.length > 290000) { backupState = 'big'; return; }
       const r = await fetch(`${STATS_DB}/plans/${id}.json`, { method: 'PUT', body });
       backupState = r.ok ? 'ok' : 'off';
@@ -2259,6 +2418,16 @@ const Plan = (() => {
     offline: T('ما فيه اتصال. خطتك محفوظة في جهازك وبنرفع النسخة لما يرجع الاتصال.', 'Offline. Your plan is saved on this device and will be backed up when you are back online.'),
     big: T('الخطة كبيرة على النسخة الاحتياطية، محفوظة في جهازك.', 'The plan is too large to back up; it is saved on this device.'), idle: T('خطتك محفوظة في جهازك.', 'Your plan is saved on this device.') }[backupState]);
   addEventListener('online', () => { if (P) backup(); });
+  // the exam scope is saved inside this same backup while a plan exists (scope.js asks through this hook)
+  if (window.ZScope) window.ZScope.hook = () => { if (!P) return false; clearTimeout(backupTimer); backupTimer = setTimeout(backup, 800); return true; };
+  // after «تحديد الاختبار» is saved in a course: the plan's chapters follow it
+  function scopeSaved(cid) {
+    const root = (COURSE_META.find(m => m.id === cid) || {}).parent || cid;
+    if (!P || !P.courses[root]) return;
+    const keys = examChapters(root); if (!keys.length) return;
+    const cur = P.courses[root].scope || [], both = cur.filter(k => keys.includes(k));
+    P.courses[root].scope = both.length ? both : keys; save();
+  }
 
   /* ---------- per course facts ---------- */
   function studiedSet(cid) {
@@ -2267,8 +2436,9 @@ const Plan = (() => {
     if (P) P.tasks.forEach(t => { if (t.cid === cid && t.kind === 'learn' && t.status === 'done' && t.unit && (!t.part || t.partLast)) s.add(t.unit); });
     return s;
   }
+  const examOn = u => !window.ZScope || window.ZScope.on(u.course, u.id, u.course + ':' + u.ch);
   function scopeSet(cid) {
-    const c = P && P.courses[cid], all = units(cid);
+    const c = P && P.courses[cid], all = units(cid).filter(examOn);
     if (!c || !Array.isArray(c.scope) || !c.scope.length) return new Set(all.map(u => u.id));
     const chs = new Set(c.scope); return new Set(all.filter(u => chs.has(u.course + ':' + u.ch)).map(u => u.id));
   }
@@ -2744,7 +2914,8 @@ const Plan = (() => {
   /* midterm chapters announced for a course: [first, last]; the date when it is known (the student can change both) */
   const MID_SCOPE = { eng2: [1, 3], rs: [1, 3], dl: [1, 2], dis: [1, 3], java: [1, 5], oop: [1, 4], sta: [1, 4], sem: [1, 6], adb: [2, 4], bda: [3, 6], cyb: [1, 7], hci: [1, 5], net: [1, 3], calc: [1, 2], calc2: [2, 3], mad: [1, 3], isa: [1, 5], mat: [1, 3], cloud: [2, 6], ts: [1, 4], eng: [4, 6] };
   const MID_DATE = { adb: '2026-11-09' };
-  const defaultScope = cid => chapters(cid).filter(c => !MID_SCOPE[cid] || (Number(c.num) >= MID_SCOPE[cid][0] && Number(c.num) <= MID_SCOPE[cid][1])).map(c => c.key);
+  const examChapters = cid => chapters(cid).filter(c => c.units.some(examOn)).map(c => c.key);
+  const defaultScope = cid => (window.ZScope && units(cid).some(u => !examOn(u)) && examChapters(cid).length) ? examChapters(cid) : chapters(cid).filter(c => !MID_SCOPE[cid] || (Number(c.num) >= MID_SCOPE[cid][0] && Number(c.num) <= MID_SCOPE[cid][1])).map(c => c.key);
   function scopeHTML(cid, w) {
     const chs = chapters(cid), on = chs.filter(c => w.scope.has(c.key)), us = on.flatMap(c => c.units);
     const short = t => { t = String(t || ''); return t.length > 30 ? t.slice(0, 29) + '…' : t; };
@@ -2810,6 +2981,10 @@ const Plan = (() => {
   }
   function wizardSave() {
     const d = W.preview.draft;
+    // a chapter picked here that the exam scope had taken out comes back into the exam scope
+    if (window.ZScope) Object.keys(d.courses || {}).forEach(cid => (d.courses[cid].scope || []).forEach(key => {
+      const ch = chapters(cid).find(c => c.key === key); if (ch && !ch.units.some(examOn)) window.ZScope.revive(ch.course, key, ch.units.map(u => u.id));
+    }));
     P = normalize(d); propose(W.edit ? 'edit' : 'create'); accept();
     if (!W.edit) { P.created = P.created || now(); toast(T('جاهزة! هذي خطتك.', 'Ready! Here is your plan.'), 'ok'); }
     else toast(T('اعتمدنا التعديل. المهام المكتملة باقية.', 'Changes applied. Finished tasks were kept.'), 'ok');
@@ -3719,7 +3894,7 @@ const Plan = (() => {
   if (TIMER) setTimeout(paintClock, 50);
 
   return {
-    html, strip: stripHTML, paintStrip, paintOverlays, onExt, goPlan,
+    html, strip: stripHTML, paintStrip, paintOverlays, onExt, goPlan, scopeSaved,
     has: () => !!P, totals, metrics, units, schedule: C.plan, core: C,
     _debug: { get P() { return P; }, get EV() { return EV; }, get TIMER() { return TIMER; }, get QUIZ() { return QUIZ; }, get PREVIEW() { return PREVIEW; } },
   };
