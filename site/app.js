@@ -572,7 +572,7 @@ const Finals = (() => {
     const same = pool.length && pool.every(r => r.date === first.date && r.time === first.time);
     const mine = g && code && p.doc ? pool.filter(r => r.doc === p.doc) : [];
     const head = mine.length ? mine[0] : same ? first : null;
-    if (s.hide) return `<section class="fxp mini" id="fxp" dir="${DIR()}"><span aria-hidden="true">📅</span><span>${T('الفاينل', 'Final')}${head ? `: ${esc(when(head).split(' · ')[0])} · ${left(head)}` : ''}</span><button type="button" class="text" data-fx="show">${T('اعرض', 'Show')} ▾</button></section>`;
+    if (s.hide) return `<section class="fxp mini" id="fxp" dir="${DIR()}"><span aria-hidden="true">📅</span><span>${T('الفاينل', 'Final')}${head ? `: ${esc(when(head).split(' · ')[0])}${s.nocd ? '' : ` · ${left(head)}`}` : ''}</span>${head && !s.nocd ? `<button type="button" class="text fxcdx" data-fx="nocd" title="${T('أخفِ كم باقي', 'Hide the countdown')}" aria-label="${T('أخفِ كم باقي', 'Hide the countdown')}">✕</button>` : ''}<button type="button" class="text" data-fx="show">${T('اعرض', 'Show')} ▾</button></section>`;
     const seg = (k, v, label, on) => `<button type="button" class="fxs${on ? ' on' : ''}" data-fx="${k}" data-v="${esc(v)}" aria-pressed="${on}">${label}</button>`;
     const docs = []; pool.forEach(r => { if (!docs.includes(r.doc)) docs.push(r.doc); });
     docs.sort((a, b) => a.replace(/^(أ\.د\.|د\.|أ\.)/, '').localeCompare(b.replace(/^(أ\.د\.|د\.|أ\.)/, ''), 'ar'));
@@ -590,7 +590,7 @@ const Finals = (() => {
     }
     const star = mine.some(r => /\*/.test(r.room));
     return `<section class="fxp" id="fxp" dir="${DIR()}">
-      <div class="fxh"><span class="fxi" aria-hidden="true">📅</span><b>${T('موعد الفاينل', 'Final exam')}</b>${head ? `<span class="fxleft">${left(head)}</span>` : ''}<button type="button" class="text fxhide" data-fx="hide">${T('أخفِ', 'Hide')} ▴</button></div>
+      <div class="fxh"><span class="fxi" aria-hidden="true">📅</span><b>${T('موعد الفاينل', 'Final exam')}</b>${head ? (s.nocd ? `<button type="button" class="text fxcd" data-fx="cd">${T('اعرض كم باقي', 'Show the countdown')}</button>` : `<span class="fxleft">${left(head)}</span><button type="button" class="text fxcdx" data-fx="nocd" title="${T('أخفِ كم باقي', 'Hide the countdown')}" aria-label="${T('أخفِ كم باقي', 'Hide the countdown')}">✕</button>`) : ''}<button type="button" class="text fxhide" data-fx="hide">${T('أخفِ', 'Hide')} ▴</button></div>
       <div class="fxctl"><div class="fxsegs">${seg('g', 'm', T('طلاب', 'Students'), g === 'm')}${seg('g', 'f', T('طالبات', 'Female students'), g === 'f')}</div>
       ${D.codes.length > 1 ? `<div class="fxsegs">${D.codes.map(c => seg('code', c.code, `${esc(c.code)} · ${esc(c.name)}`, c.code === code)).join('')}</div>` : ''}${ctl}</div>
       ${body}
@@ -606,7 +606,7 @@ const Finals = (() => {
   }
   function act(k, v) {
     const s = st(), p = s.pick[COURSE] = s.pick[COURSE] || {};
-    if (k === 'hide') s.hide = true; else if (k === 'show') s.hide = false;
+    if (k === 'hide') s.hide = true; else if (k === 'show') s.hide = false; else if (k === 'nocd') s.nocd = true; else if (k === 'cd') s.nocd = false;
     else if (k === 'g') { s.g = v; p.doc = ''; } else if (k === 'code') { p.code = v; p.doc = ''; } else if (k === 'doc') p.doc = v;
     put(s); paint();
   }
@@ -621,6 +621,9 @@ const CourseUpdates = (() => {
     { id: 'g-uni-2026-12-21', course: 'g-uni', date: '2026-12-21',
       ar: 'صارت المادة 13 درساً كاملة حسب ملفات المقرر، من مدخل الدراسة الجامعية إلى إدارة الاختبار، مع 171 سؤالاً و3 نماذج تدريبية.',
       en: 'The course now has all 13 lessons from the course files, from starting university to managing exams, with 171 questions and 3 practice models.' },
+    { id: 'web-2026-12-22', course: 'web', date: '2026-12-22',
+      ar: 'نماذج الفاينل صار فيها سؤال HTML و CSS (ناتج + كتابة CSS) مثل فاينل 2025. وفيه خانة جديدة «تدريبات الأكواد» تجمع كل أكواد الاختبارات السابقة ونماذج الفاينل، ومعها الأكواد القديمة اللي لازم تعرف تكتبها.',
+      en: 'The mock finals now include an HTML and CSS question (result + CSS writing) like Final 2025. A new "Code practice" tab collects every code question from the past exams and the mock finals, plus the old codes you must be able to write.' },
     { id: 'web-2026-12-21b', course: 'web', date: '2026-12-21',
       ar: 'انضاف فاينل 2025، وفاينل وميد من ملف الاختبارات السابقة، في «نماذج الميد». وأسئلتها انضافت لأسئلة الدروس واختبارات الفصول ونماذج الفاينل، ونقاطها المهمة لمراجعة ليلة الفاينل.',
       en: 'Final 2025, plus a final and a midterm from the past exams file, are now in the mock exams. Their questions were added to the lesson quizzes, chapter tests and mock finals, and their key points to the final review.' }

@@ -3000,17 +3000,42 @@ const PS=[
   prompt:'1. Create $s1 = "Web" and $s2 = "Systems". Use strcmp to print which one is less than the other.\n2. Use preg_match to check whether "Web Systems" begins with "Web" and print "found".',
   sol:'<?php\n$s1 = "Web";\n$s2 = "Systems";\nif ( strcmp( $s1, $s2 ) < 0 )\n   print( "<p>$s1 is less than $s2</p>" );\nelseif ( strcmp( $s1, $s2 ) > 0 )\n   print( "<p>$s1 is greater than $s2</p>" );\nelse\n   print( "<p>$s1 is equal to $s2</p>" );\n\nif ( preg_match( "/^Web/", "Web Systems" ) )\n   print( "<p>found</p>" );\n?>',
   solNote:A('S قبل W أبجدياً، فـ Web is greater than Systems.','S comes before W, so Web is greater than Systems.')}];
+/* Final 2025 style: an HTML/CSS result question and a CSS writing question in every model */
+const HC=[
+ {code:'<table border="1">\n <tr>\n  <th colspan="2">Courses</th> </tr>\n <tr>\n  <td>IT1390</td>\n  <td>Web Systems</td> </tr>\n <tr>\n  <td>IT1322</td>\n  <td>Big Data</td> </tr>\n</table>',
+  sol:A('جدول بحدود:\n|      Courses       |\n| IT1390 | Web Systems |\n| IT1322 | Big Data    |\nخلية Courses تمتد على عمودين (colspan="2")، فتطلع وحدها في الصف الأول فوق العمودين.','A bordered table:\n|      Courses       |\n| IT1390 | Web Systems |\n| IT1322 | Big Data    |\nThe Courses cell spans two columns (colspan="2"), so it sits alone in the first row above both columns.')},
+ {code:'<style>\n ol { list-style-type: upper-roman; }\n</style>\n<ol>\n  <li>HTML</li>\n  <li>CSS</li>\n  <li>PHP</li>\n</ol>',
+  sol:A('قائمة مرقمة بالأرقام الرومانية الكبيرة:\nI. HTML\nII. CSS\nIII. PHP','A list numbered with upper-case Roman numerals:\nI. HTML\nII. CSS\nIII. PHP')},
+ {code:'<style>\np {\n  column-count: 2;\n  column-rule: 2px dashed blue;\n}\n</style>\n<p>\nThe web is a client/server system. The browser sends a request and the server sends back the page.\n</p>',
+  sol:A('الفقرة تنقسم عمودين، وبينهم خط أزرق متقطع (dashed) عرضه 2px. النص يبدأ في العمود الأول ويكمل في الثاني.','The paragraph splits into 2 columns with a 2px blue dashed line between them. The text starts in the first column and continues in the second.')},
+ {code:'<style>\nh1 { text-shadow: -4px 4px 3px gray; }\n</style>\n<h1>Web Systems</h1>',
+  sol:A('عنوان Web Systems وتحته ظل رمادي: الظل يطلع على اليسار (horizontal سالب = يسار) وتحت بـ 4px، وحوافه ناعمة لأن blur = 3px.','The heading Web Systems with a gray shadow: the shadow is to the left (negative horizontal = left) and 4px down, with soft edges because blur = 3px.')},
+ {code:'<table border="1">\n <tr>\n  <th rowspan="3">Days</th>\n  <td>Sunday</td> </tr>\n <tr> <td>Monday</td> </tr>\n <tr> <td>Tuesday</td> </tr>\n</table>',
+  sol:A('جدول بحدود:\n| Days | Sunday  |\n|      | Monday  |\n|      | Tuesday |\nخلية Days تمتد على 3 صفوف (rowspan="3")، والأيام الثلاثة جنبها فوق بعض.','A bordered table:\n| Days | Sunday  |\n|      | Monday  |\n|      | Tuesday |\nThe Days cell spans 3 rows (rowspan="3"), and the three days sit next to it, one under the other.')}];
+const CW=[
+ {prompt:'A) Write a CSS rule for the class "note" that gives the element:\n   • A 2px solid navy border\n   • 10px padding\n   • A lightyellow background colour\nB) Write the HTML for a link to an external CSS style sheet called "site.css".',
+  sol:'.note { border: 2px solid navy;\n        padding: 10px;\n        background-color: lightyellow; }\n\n<link rel="stylesheet" type="text/css" href="site.css">'},
+ {prompt:'A) Write a CSS rule so that every hyperlink, when the mouse cursor is over it, becomes green and has no underline.\nB) Write a CSS rule that makes all h1 and h2 headings use the arial font (with sans-serif as the generic family).',
+  sol:'a:hover { color: green;\n          text-decoration: none; }\n\nh1, h2 { font-family: arial, sans-serif; }'},
+ {prompt:'A) Write a CSS rule for the class "photo" that moves the image to the right side of the page and leaves a 10px margin on its left.\nB) Write a CSS rule for the id "footer" that sets its width to 80% and centres its text.',
+  sol:'.photo  { float: right;\n          margin-left: 10px; }\n\n#footer { width: 80%;\n          text-align: center; }'},
+ {prompt:'A) Write a CSS rule for the class "card" that gives the element rounded corners with a radius of 10px and a gray box shadow (5px horizontal, 5px vertical, 10px blur).\nB) Write a CSS rule that gives the body a background image "bg.png" that does not repeat.',
+  sol:'.card { border-radius: 10px;\n        box-shadow: 5px 5px 10px gray; }\n\nbody  { background-image: url(bg.png);\n        background-repeat: no-repeat; }'},
+ {prompt:'A) Define the headings style for h1, h3 and h5: the font is serif and the text colour is maroon.\nB) Set the right and bottom margins of the element with the id "logo" to 5 pixels each.',
+  sol:'h1, h3, h5 { font-family: serif;\n             color: maroon; }\n\n#logo { margin-right: 5px;\n        margin-bottom: 5px; }'}];
 const models=[0,1,2,3,4].map(k=>{
   const jcode=JOUT[k],jans=outOf(jcode);
   return {tag:A('نموذج فاينل '+(k+1),'Final model '+(k+1)),title:'Mock Final '+(k+1),
-   note:A('نفس شكل فاينل 2022 و 2023: 10 اختيار، 10 صح وخطأ، سؤال JavaScript (ناتج + كتابة)، وسؤال PHP (ناتج + سكربت). أسئلة الاختيار والصح والخطأ من كل الفصول، وأغلبها من PHP و JavaScript. الأسئلة اللي عليها وسم طلعت في اختبار سابق.','Same layout as Final 2022 and 2023: 10 multiple choice, 10 true/false, a JavaScript question (output + write) and a PHP question (output + script). MC and T/F come from every chapter, mostly PHP and JavaScript. Tagged questions appeared in a past exam.'),
+   note:A('نفس شكل فاينل 2022 و 2023 و 2025: 10 اختيار، 10 صح وخطأ، سؤال JavaScript (ناتج + كتابة)، وسؤال PHP (ناتج + سكربت)، وسؤال HTML و CSS (ناتج + كتابة CSS) مثل فاينل 2025. أسئلة الاختيار والصح والخطأ من كل الفصول، وأغلبها من PHP و JavaScript. الأسئلة اللي عليها وسم طلعت في اختبار سابق.','Same layout as Final 2022, 2023 and 2025: 10 multiple choice, 10 true/false, a JavaScript question (output + write), a PHP question (output + script), and an HTML and CSS question (result + CSS writing) like Final 2025. MC and T/F come from every chapter, mostly PHP and JavaScript. Tagged questions appeared in a past exam.'),
    mc:pick(false,k),tf:pick(true,k),
    written:[
     {kind:'output',part:'JavaScript',marks:3,lang:'js',title:'A. Find the final result (output)',head:'Question 3: JavaScript · A. Find the final result (output)',prompt:A('اكتب الناتج سطر بسطر.','Write the output line by line.'),code:jcode,answer:jans,sol:jans,solNote:JNOTE[k]},
     Object.assign({kind:'js',part:'JavaScript',marks:2,head:'B. Write a JavaScript statement or a set of statements'},JW[k]),
     {kind:'output',part:'PHP',marks:3,lang:'php',title:'A. What is the output of the following code',head:'Question 4: PHP · A. What is the output of the following code',prompt:'Output:',code:PHP[k].code,answer:PHP[k].answer,sol:PHP[k].answer,solNote:PNOTE[k]},
-    {kind:'self',part:'PHP',marks:3,lang:'php',title:A('B. اكتب سكربت PHP','B. Write a PHP script'),head:PS[k].head,prompt:PS[k].prompt,sol:PS[k].sol,solNote:PS[k].solNote}]}});
-return {models,intro:A('5 نماذج فاينل بنفس شكل فاينل 2022 و 2023 (اختيار، صح وخطأ، JavaScript كتابي، PHP كتابي)، تغطي كل الفصول من 3 إلى 11. الفاينلات الحقيقية (2022 و 2023) موجودة في «نماذج الميد» (النموذج 8 و 9).','5 final models in the same layout as Final 2022 and 2023 (MC, T/F, written JavaScript, written PHP), covering chapters 3 to 11. The real finals (2022 and 2023) are in "Mock midterms" (models 8 and 9).')};
+    {kind:'self',part:'PHP',marks:3,lang:'php',title:A('B. اكتب سكربت PHP','B. Write a PHP script'),head:PS[k].head,prompt:PS[k].prompt,sol:PS[k].sol,solNote:PS[k].solNote},
+    {kind:'self',part:'HTML & CSS',marks:2,lang:'html',title:A('A. اكتب ناتج الكود (Result)','A. Write the result of the code'),head:'Question: HTML & CSS · A. What is the result of the following code',prompt:'Result:',code:HC[k].code,sol:HC[k].sol},
+    {kind:'self',part:'CSS',marks:2,lang:'css',title:A('B. اكتب كود CSS','B. Write CSS code'),head:'B. Write CSS code to do the following',prompt:CW[k].prompt,sol:CW[k].sol}]}});
+return {models,intro:A('5 نماذج فاينل بنفس شكل فاينل 2022 و 2023 و 2025 (اختيار، صح وخطأ، JavaScript كتابي، PHP كتابي، وناتج HTML و CSS مع كتابة CSS)، تغطي كل الفصول من 3 إلى 11. الفاينلات الحقيقية موجودة في «نماذج الميد». وكل أكواد النماذج والاختبارات السابقة مجموعة في خانة «تدريبات الأكواد».','5 final models in the same layout as Final 2022, 2023 and 2025 (MC, T/F, written JavaScript, written PHP, and an HTML/CSS result with CSS writing), covering chapters 3 to 11. The real finals are in "Mock midterms". All the code questions from these models and the past exams are collected in the "Code practice" tab.')};
 };
 
 </script>
@@ -6094,11 +6119,36 @@ function initQ2(m,n,d){
 }
 
 /* ---------- page assembly ---------- */
+
+/* ---------- code practice tab: every code question in one place, plus the old ready-made codes ---------- */
+const CODEX=(()=>{const seen=new Set(),G={html:[],css:[],js:[],php:[]},F=[];
+ const langOf=w=>{const k=w.kind,s=(w.code||'')+'\n'+(w.sol||'');
+  if(k==='css')return 'css';if(k==='js')return 'js';if(k==='php')return 'php';
+  if(w.lang==='php'||/<\?php|\$_(POST|GET|COOKIE)/.test(s))return 'php';
+  if(w.lang==='js'||/\x3cscript|document\.write|Math\.pow|\bvar\s|\+\+|%=/.test(s))return 'js';
+  if(w.lang==='css'||(/[\w.#:\s,-]+\{[^}]*:[^}]*\}/.test(w.sol||'')&&!/</.test(w.sol||'')))return 'css';
+  if(!k||k==='html'||w.lang==='html'||/<[a-z!]/i.test(s))return 'html';return null};
+ const add=(w,from)=>{const lg=langOf(w);if(!lg)return;const key=String(w.prompt||'')+'|'+String(w.code||'')+'|'+String(w.sol||'');if(seen.has(key))return;seen.add(key);G[lg].push({w,from})};
+ CHAPTERS.forEach(ch=>ch.test.written.filter(w=>w.src).forEach(w=>add(w,'الفصل '+ch.num)));
+ MIDTERMS.forEach(m=>(m.written||[]).filter(w=>w.src).forEach(w=>add(w,m.title)));
+ FINALS.forEach(m=>m.written.forEach((w,k)=>F.push({w,from:m.title})));
+ const L=[['html','HTML'],['css','CSS'],['js','JavaScript'],['php','PHP']].filter(([g])=>G[g].length);
+ const old=REVIEW.cards.filter(c=>c.code&&c.code.length);
+ return {G,F,L,old,n:L.reduce((a,[g])=>a+G[g].length,0)+F.length}})();
 const app=document.getElementById('app');
-const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`الفصل ${ch.num}`,sub:ch.short})),{id:'rev',label:'المراجعة',sub:'ليلة الفاينل'},{id:'fin',label:'نماذج الفاينل',sub:`${FINALS.length} نماذج`},{id:'mid',label:'نماذج الميد',sub:`${MIDTERMS.length} نماذج`}];
+const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`الفصل ${ch.num}`,sub:ch.short})),{id:'rev',label:'المراجعة',sub:'ليلة الفاينل'},{id:'code',label:'تدريبات الأكواد',sub:`${CODEX.n} تدريب`},{id:'fin',label:'نماذج الفاينل',sub:`${FINALS.length} نماذج`},{id:'mid',label:'نماذج الميد',sub:`${MIDTERMS.length} نماذج`}];
 app.innerHTML=`<nav class="tabs" aria-label="الفصول"><div class="tabin">${tabs.map(t=>`<button type="button" class="tab" data-view="${t.id}"><b>${t.label}</b><small>${t.sub}</small></button>`).join('')}</div></nav>
  ${CHAPTERS.map(chapterHTML).join('')}
  ${revHTML()}
+ <div class="view" id="v-code" hidden><header class="chead"><p class="course">IT1390 · Code practice</p><h1>تدريبات الأكواد</h1><p class="lead">كل أسئلة الأكواد في مكان واحد: أكواد الاختبارات السابقة مقسمة حسب اللغة، وأكواد نماذج الفاينل التدريبية، وتحتها الأكواد القديمة اللي لازم تعرف تكتبها. اكتب حلك، وبعدها صحّحه أو افتح الحل.</p>
+  <div class="row revjump"><span class="pgl">روح لـ:</span>${CODEX.L.map(([g,n])=>`<button type="button" class="btn ghost" onclick="document.getElementById('cx-${g}').scrollIntoView({behavior:'smooth'})">${n}</button>`).join('')}<button type="button" class="btn ghost" onclick="document.getElementById('cx-fin').scrollIntoView({behavior:'smooth'})">نماذج الفاينل</button><button type="button" class="btn ghost" onclick="document.getElementById('cx-old').scrollIntoView({behavior:'smooth'})">الأكواد القديمة</button></div></header>
+  ${CODEX.L.map(([g,n],i)=>`<section class="lesson ref rev" id="cx-${g}"><div class="lh"><span class="num">${i+1}</span><div><p class="eyebrow">من الاختبارات السابقة</p><h2>${n} · ${CODEX.G[g].length} سؤال</h2></div><span class="badge"></span></div>
+   <div class="lbody">${CODEX.G[g].map((_,k)=>`<div class="box task" id="cxb-${g}-${k}"></div>`).join('')}</div></section>`).join('')}
+  <section class="lesson ref rev" id="cx-fin"><div class="lh"><span class="num">${CODEX.L.length+1}</span><div><p class="eyebrow">نماذج تدريبية</p><h2>أكواد نماذج الفاينل · ${CODEX.F.length} سؤال</h2></div><span class="badge"></span></div>
+   <div class="lbody">${CODEX.F.map((_,k)=>`<div class="box task" id="cxb-f-${k}"></div>`).join('')}</div></section>
+  <section class="lesson ref rev" id="cx-old"><div class="lh"><span class="num">${CODEX.L.length+2}</span><div><p class="eyebrow">الأكواد القديمة</p><h2>أكواد لازم تعرف تكتبها</h2></div></div>
+   <div class="lbody">${CODEX.old.map(c=>`<h3 class="parth">الفصل ${c.num} · ${c.title}</h3>${c.code.map(([t,lang,src])=>`<p class="note"><b>${t}</b></p><pre dir="ltr" data-lang="${lang}">${hlCode(src,lang)}</pre>`).join('')}`).join('')}</div></section>
+ </div>
  <div class="view" id="v-fin" hidden><header class="chead"><p class="course">IT1390 · Mock finals</p><h1>نماذج الفاينل</h1><p class="lead">${FIN.intro}</p></header>${FINALS.map((m,k)=>midHTML(m,FN+k)).join('')}</div>
  <div class="view" id="v-mid" hidden><header class="chead"><p class="course">IT1390 · Mock midterms</p><h1>نماذج الميد</h1><p class="lead">${MIDTERMS_INTRO}</p></header>${MIDTERMS.map((m,k)=>midHTML(m,k+1)).join('')}</div>
  ${[6,7].map(c=>`<div class="view" id="v-q2c${c}" hidden><header class="chead"><p class="course">IT1390 · Quiz 2</p><h1>${QA('كويز 2 · الفصل '+c,'Quiz 2 · Chapter '+c)} (${c===6?'PHP':'JavaScript'})</h1><p class="lead">${QA('التحديد: الفصل '+c+' بس. 3 نماذج، كل نموذج 10 اختيار و5 صح وخطأ وسؤالين كتابة. جاوب وبعدين صحّح، والكتابي يتصحح كل سؤال لحاله.','Scope: chapter '+c+' only. 3 models, each with 10 multiple choice, 5 true/false and 2 written questions. Answer, then grade; each written question is checked on its own.')}</p></header>${QUIZ2[c].map((m,k)=>q2HTML(m,Q2N(c,k),k+1)).join('')}</div>`).join('')}`;
@@ -6118,6 +6168,9 @@ function refresh(){
     document.getElementById('dots').innerHTML=L.map((_,k)=>`<span class="dot ${state.q2[Q2N(c,k)]!==undefined?'on':''}" title="${k+1}"></span>`).join('');
     document.getElementById('ptext').textContent=QA(`كويز 2 · الفصل ${c}: ${tried} من ${L.length} نماذج`,`Quiz 2 · chapter ${c}: ${tried} of ${L.length} models`);rs.textContent=QA('ابدأ الكويز من جديد','Start the quiz again');}
   else if(v==='fin'){const tried=FINALS.filter((_,k)=>state.mid[FN+k]!==undefined).length;document.getElementById('dots').innerHTML=FINALS.map((_,k)=>`<span class="dot ${state.mid[FN+k]!==undefined?'on':''}"></span>`).join('');document.getElementById('ptext').textContent=`${tried} من ${FINALS.length} نماذج فاينل`;rs.textContent='ابدأ نماذج الفاينل من جديد';}
+  else if(v==='code'){const tot=CODEX.n,dn=Object.keys(state.ex).filter(x=>/^cx/.test(x)).length;document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent=`تدريبات الأكواد: ${dn} من ${tot}`;rs.textContent='ابدأ التدريبات من جديد';
+    CODEX.L.forEach(([g])=>{const b=document.querySelector(`#cx-${g} .badge`),d=CODEX.G[g].filter((_,k)=>state.ex['cx'+g+'-'+k]).length;if(b)b.textContent=d?`${d}/${CODEX.G[g].length}`:''});
+    const fb=document.querySelector('#cx-fin .badge'),fd=CODEX.F.filter((_,k)=>state.ex['cxf-'+k]).length;if(fb)fb.textContent=fd?`${fd}/${CODEX.F.length}`:'';}
   else if(v==='rev'){document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent='المراجعة: '+REVIEW.cards.length+' فصول';rs.textContent='ابدأ من جديد';}
   else if(v==='mid'){const tried=MIDTERMS.filter((_,k)=>state.mid[k+1]!==undefined).length;
     document.getElementById('dots').innerHTML=MIDTERMS.map((_,k)=>`<span class="dot ${state.mid[k+1]!==undefined?'on':''}" title="النموذج ${k+1}"></span>`).join('');
@@ -6159,6 +6212,8 @@ function init(){
   CHAPTERS.forEach(ch=>{const ws=ch.test.written.filter(w=>w.src);ws.forEach((t,k)=>{const el=document.getElementById(`rw${ch.num}-${k}`);if(el)taskBox(el,t,`rwa${ch.num}-${k}`,()=>!!state.ex['r'+ch.num+'-'+k],()=>{state.ex['r'+ch.num+'-'+k]=1;save()},`سؤال ${k+1} من ${ws.length}`)})});
   MIDTERMS.forEach((m,k)=>initMid(m,k+1));
   FINALS.forEach((m,k)=>initMid(m,FN+k));
+  CODEX.L.forEach(([g])=>CODEX.G[g].forEach((it,k)=>taskBox(document.getElementById(`cxb-${g}-${k}`),it.w,`cxa-${g}-${k}`,()=>!!state.ex['cx'+g+'-'+k],()=>{state.ex['cx'+g+'-'+k]=1;save();refresh()},`${it.from} · سؤال ${k+1} من ${CODEX.G[g].length}`)));
+  CODEX.F.forEach((it,k)=>taskBox(document.getElementById(`cxb-f-${k}`),it.w,`cxa-f-${k}`,()=>!!state.ex['cxf-'+k],()=>{state.ex['cxf-'+k]=1;save();refresh()},`${it.from} · ${it.w.part}`));
   [6,7].forEach(c=>QUIZ2[c].forEach((m,k)=>initQ2(m,Q2N(c,k),k+1)));
   refresh();
 }
@@ -6188,12 +6243,13 @@ document.querySelectorAll('form.demo').forEach(f=>{
 });
 document.getElementById('reset').onclick=()=>{const v=state.view;if(v==='rev'){scrollTo(0,0);return}
   if(/^q2c[67]$/.test(v)){const c=v.slice(3);Object.keys(state.q2).filter(k=>k.startsWith('q'+c+'-')).forEach(k=>delete state.q2[k]);Object.keys(state.ex).filter(k=>k.startsWith('q2q'+c+'-')).forEach(k=>delete state.ex[k]);}
+  else if(v==='code'){Object.keys(state.ex).filter(x=>/^cx/.test(x)).forEach(x=>delete state.ex[x]);}
   else if(v==='fin'){FINALS.forEach((_,k)=>{delete state.mid[FN+k];Object.keys(state.ex).filter(x=>x.indexOf('m'+(FN+k)+'-')===0).forEach(x=>delete state.ex[x])});}
   else if(v==='mid'){Object.keys(state.mid).filter(x=>+x<FN).forEach(x=>delete state.mid[x]);Object.keys(state.ex).filter(k=>/^m\d+-/.test(k)&&parseInt(k.slice(1))<FN).forEach(k=>delete state.ex[k]);}
   else{const c=v.slice(1);['quiz','code','seen','read'].forEach(g=>Object.keys(state[g]).filter(k=>k.split('-')[0]===c).forEach(k=>delete state[g][k]));delete state.test[c];Object.keys(state.ex).filter(k=>k.split('-')[0]===c).forEach(k=>delete state.ex[k]);}
   save();init();scrollTo(0,0)};
 init();
-show(/^#(c(?:[1-9]|11)|rev|fin|mid)$/.test(location.hash)?location.hash.slice(1):(/^q2c/.test(state.view)?'c3':(state.view||'c1')));
+show(/^#(c(?:[1-9]|11)|rev|code|fin|mid)$/.test(location.hash)?location.hash.slice(1):(/^q2c/.test(state.view)?'c3':(state.view||'c1')));
 
 })();
 </script>
@@ -8834,11 +8890,36 @@ function initQ2(m,n,d){
 }
 
 /* ---------- page assembly ---------- */
+
+/* ---------- code practice tab: every code question in one place, plus the old ready-made codes ---------- */
+const CODEX=(()=>{const seen=new Set(),G={html:[],css:[],js:[],php:[]},F=[];
+ const langOf=w=>{const k=w.kind,s=(w.code||'')+'\n'+(w.sol||'');
+  if(k==='css')return 'css';if(k==='js')return 'js';if(k==='php')return 'php';
+  if(w.lang==='php'||/<\?php|\$_(POST|GET|COOKIE)/.test(s))return 'php';
+  if(w.lang==='js'||/\x3cscript|document\.write|Math\.pow|\bvar\s|\+\+|%=/.test(s))return 'js';
+  if(w.lang==='css'||(/[\w.#:\s,-]+\{[^}]*:[^}]*\}/.test(w.sol||'')&&!/</.test(w.sol||'')))return 'css';
+  if(!k||k==='html'||w.lang==='html'||/<[a-z!]/i.test(s))return 'html';return null};
+ const add=(w,from)=>{const lg=langOf(w);if(!lg)return;const key=String(w.prompt||'')+'|'+String(w.code||'')+'|'+String(w.sol||'');if(seen.has(key))return;seen.add(key);G[lg].push({w,from})};
+ CHAPTERS.forEach(ch=>ch.test.written.filter(w=>w.src).forEach(w=>add(w,'Chapter '+ch.num)));
+ MIDTERMS.forEach(m=>(m.written||[]).filter(w=>w.src).forEach(w=>add(w,m.title)));
+ FINALS.forEach(m=>m.written.forEach((w,k)=>F.push({w,from:m.title})));
+ const L=[['html','HTML'],['css','CSS'],['js','JavaScript'],['php','PHP']].filter(([g])=>G[g].length);
+ const old=REVIEW.cards.filter(c=>c.code&&c.code.length);
+ return {G,F,L,old,n:L.reduce((a,[g])=>a+G[g].length,0)+F.length}})();
 const app=document.getElementById('app');
-const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`Chapter ${ch.num}`,sub:ch.short})),{id:'rev',label:'Final review',sub:'Night before the final'},{id:'fin',label:'Mock finals',sub:`${FINALS.length} models`},{id:'mid',label:'Mock midterms',sub:`${MIDTERMS.length} models`}];
+const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`Chapter ${ch.num}`,sub:ch.short})),{id:'rev',label:'Final review',sub:'Night before the final'},{id:'code',label:'Code practice',sub:`${CODEX.n} exercises`},{id:'fin',label:'Mock finals',sub:`${FINALS.length} models`},{id:'mid',label:'Mock midterms',sub:`${MIDTERMS.length} models`}];
 app.innerHTML=`<nav class="tabs" aria-label="Chapters"><div class="tabin">${tabs.map(t=>`<button type="button" class="tab" data-view="${t.id}"><b>${t.label}</b><small>${t.sub}</small></button>`).join('')}</div></nav>
  ${CHAPTERS.map(chapterHTML).join('')}
  ${revHTML()}
+ <div class="view" id="v-code" hidden><header class="chead"><p class="course">IT1390 · Code practice</p><h1>Code practice</h1><p class="lead">Every code question in one place: past-exam code questions grouped by language, the code questions from the mock finals, and below them the old codes you must be able to write. Write your answer, then check it or open the solution.</p>
+  <div class="row revjump"><span class="pgl">Go to:</span>${CODEX.L.map(([g,n])=>`<button type="button" class="btn ghost" onclick="document.getElementById('cx-${g}').scrollIntoView({behavior:'smooth'})">${n}</button>`).join('')}<button type="button" class="btn ghost" onclick="document.getElementById('cx-fin').scrollIntoView({behavior:'smooth'})">Mock finals</button><button type="button" class="btn ghost" onclick="document.getElementById('cx-old').scrollIntoView({behavior:'smooth'})">Old codes</button></div></header>
+  ${CODEX.L.map(([g,n],i)=>`<section class="lesson ref rev" id="cx-${g}"><div class="lh"><span class="num">${i+1}</span><div><p class="eyebrow">From past exams</p><h2>${n} · ${CODEX.G[g].length} questions</h2></div><span class="badge"></span></div>
+   <div class="lbody">${CODEX.G[g].map((_,k)=>`<div class="box task" id="cxb-${g}-${k}"></div>`).join('')}</div></section>`).join('')}
+  <section class="lesson ref rev" id="cx-fin"><div class="lh"><span class="num">${CODEX.L.length+1}</span><div><p class="eyebrow">Practice models</p><h2>Mock final code questions · ${CODEX.F.length} questions</h2></div><span class="badge"></span></div>
+   <div class="lbody">${CODEX.F.map((_,k)=>`<div class="box task" id="cxb-f-${k}"></div>`).join('')}</div></section>
+  <section class="lesson ref rev" id="cx-old"><div class="lh"><span class="num">${CODEX.L.length+2}</span><div><p class="eyebrow">Old codes</p><h2>Code you must be able to write</h2></div></div>
+   <div class="lbody">${CODEX.old.map(c=>`<h3 class="parth">Chapter ${c.num} · ${c.title}</h3>${c.code.map(([t,lang,src])=>`<p class="note"><b>${t}</b></p><pre dir="ltr" data-lang="${lang}">${hlCode(src,lang)}</pre>`).join('')}`).join('')}</div></section>
+ </div>
  <div class="view" id="v-fin" hidden><header class="chead"><p class="course">IT1390 · Mock finals</p><h1>Mock finals</h1><p class="lead">${FIN.intro}</p></header>${FINALS.map((m,k)=>midHTML(m,FN+k)).join('')}</div>
  <div class="view" id="v-mid" hidden><header class="chead"><p class="course">IT1390 · Mock midterms</p><h1>Mock midterms</h1><p class="lead">${MIDTERMS_INTRO}</p></header>${MIDTERMS.map((m,k)=>midHTML(m,k+1)).join('')}</div>
  ${[6,7].map(c=>`<div class="view" id="v-q2c${c}" hidden><header class="chead"><p class="course">IT1390 · Quiz 2</p><h1>${QA('كويز 2 · الفصل '+c,'Quiz 2 · Chapter '+c)} (${c===6?'PHP':'JavaScript'})</h1><p class="lead">${QA('التحديد: الفصل '+c+' بس. 3 نماذج، كل نموذج 10 اختيار و5 صح وخطأ وسؤالين كتابة. جاوب وبعدين صحّح، والكتابي يتصحح كل سؤال لحاله.','Scope: chapter '+c+' only. 3 models, each with 10 multiple choice, 5 true/false and 2 written questions. Answer, then grade; each written question is checked on its own.')}</p></header>${QUIZ2[c].map((m,k)=>q2HTML(m,Q2N(c,k),k+1)).join('')}</div>`).join('')}`;
@@ -8858,6 +8939,9 @@ function refresh(){
     document.getElementById('dots').innerHTML=L.map((_,k)=>`<span class="dot ${state.q2[Q2N(c,k)]!==undefined?'on':''}" title="${k+1}"></span>`).join('');
     document.getElementById('ptext').textContent=QA(`كويز 2 · الفصل ${c}: ${tried} من ${L.length} نماذج`,`Quiz 2 · chapter ${c}: ${tried} of ${L.length} models`);rs.textContent=QA('ابدأ الكويز من جديد','Start the quiz again');}
   else if(v==='fin'){const tried=FINALS.filter((_,k)=>state.mid[FN+k]!==undefined).length;document.getElementById('dots').innerHTML=FINALS.map((_,k)=>`<span class="dot ${state.mid[FN+k]!==undefined?'on':''}"></span>`).join('');document.getElementById('ptext').textContent=`${tried} of ${FINALS.length} final models`;rs.textContent='Start the final models again';}
+  else if(v==='code'){const tot=CODEX.n,dn=Object.keys(state.ex).filter(x=>/^cx/.test(x)).length;document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent=`Code practice: ${dn} of ${tot}`;rs.textContent='Start the practice again';
+    CODEX.L.forEach(([g])=>{const b=document.querySelector(`#cx-${g} .badge`),d=CODEX.G[g].filter((_,k)=>state.ex['cx'+g+'-'+k]).length;if(b)b.textContent=d?`${d}/${CODEX.G[g].length}`:''});
+    const fb=document.querySelector('#cx-fin .badge'),fd=CODEX.F.filter((_,k)=>state.ex['cxf-'+k]).length;if(fb)fb.textContent=fd?`${fd}/${CODEX.F.length}`:'';}
   else if(v==='rev'){document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent='Final review: '+REVIEW.cards.length+' chapters';rs.textContent='Start from the beginning';}
   else if(v==='mid'){const tried=MIDTERMS.filter((_,k)=>state.mid[k+1]!==undefined).length;
     document.getElementById('dots').innerHTML=MIDTERMS.map((_,k)=>`<span class="dot ${state.mid[k+1]!==undefined?'on':''}" title="Model ${k+1}"></span>`).join('');
@@ -8899,6 +8983,8 @@ function init(){
   CHAPTERS.forEach(ch=>{const ws=ch.test.written.filter(w=>w.src);ws.forEach((t,k)=>{const el=document.getElementById(`rw${ch.num}-${k}`);if(el)taskBox(el,t,`rwa${ch.num}-${k}`,()=>!!state.ex['r'+ch.num+'-'+k],()=>{state.ex['r'+ch.num+'-'+k]=1;save()},`Question ${k+1} of ${ws.length}`)})});
   MIDTERMS.forEach((m,k)=>initMid(m,k+1));
   FINALS.forEach((m,k)=>initMid(m,FN+k));
+  CODEX.L.forEach(([g])=>CODEX.G[g].forEach((it,k)=>taskBox(document.getElementById(`cxb-${g}-${k}`),it.w,`cxa-${g}-${k}`,()=>!!state.ex['cx'+g+'-'+k],()=>{state.ex['cx'+g+'-'+k]=1;save();refresh()},`${it.from} · Question ${k+1} of ${CODEX.G[g].length}`)));
+  CODEX.F.forEach((it,k)=>taskBox(document.getElementById(`cxb-f-${k}`),it.w,`cxa-f-${k}`,()=>!!state.ex['cxf-'+k],()=>{state.ex['cxf-'+k]=1;save();refresh()},`${it.from} · ${it.w.part}`));
   [6,7].forEach(c=>QUIZ2[c].forEach((m,k)=>initQ2(m,Q2N(c,k),k+1)));
   refresh();
 }
@@ -8928,12 +9014,13 @@ document.querySelectorAll('form.demo').forEach(f=>{
 });
 document.getElementById('reset').onclick=()=>{const v=state.view;if(v==='rev'){scrollTo(0,0);return}
   if(/^q2c[67]$/.test(v)){const c=v.slice(3);Object.keys(state.q2).filter(k=>k.startsWith('q'+c+'-')).forEach(k=>delete state.q2[k]);Object.keys(state.ex).filter(k=>k.startsWith('q2q'+c+'-')).forEach(k=>delete state.ex[k]);}
+  else if(v==='code'){Object.keys(state.ex).filter(x=>/^cx/.test(x)).forEach(x=>delete state.ex[x]);}
   else if(v==='fin'){FINALS.forEach((_,k)=>{delete state.mid[FN+k];Object.keys(state.ex).filter(x=>x.indexOf('m'+(FN+k)+'-')===0).forEach(x=>delete state.ex[x])});}
   else if(v==='mid'){Object.keys(state.mid).filter(x=>+x<FN).forEach(x=>delete state.mid[x]);Object.keys(state.ex).filter(k=>/^m\d+-/.test(k)&&parseInt(k.slice(1))<FN).forEach(k=>delete state.ex[k]);}
   else{const c=v.slice(1);['quiz','code','seen','read'].forEach(g=>Object.keys(state[g]).filter(k=>k.split('-')[0]===c).forEach(k=>delete state[g][k]));delete state.test[c];Object.keys(state.ex).filter(k=>k.split('-')[0]===c).forEach(k=>delete state.ex[k]);}
   save();init();scrollTo(0,0)};
 init();
-show(/^#(c(?:[1-9]|11)|rev|fin|mid)$/.test(location.hash)?location.hash.slice(1):(/^q2c/.test(state.view)?'c3':(state.view||'c1')));
+show(/^#(c(?:[1-9]|11)|rev|code|fin|mid)$/.test(location.hash)?location.hash.slice(1):(/^q2c/.test(state.view)?'c3':(state.view||'c1')));
 
 })();
 </script>
