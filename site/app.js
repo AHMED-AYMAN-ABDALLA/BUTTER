@@ -1885,10 +1885,13 @@ const XS = (() => {
       d.querySelectorAll(`[data-rvjump="rv${num}"]`).forEach(b => tog(b, !any));
       d.querySelectorAll(`[data-rvt="lf${num}"]`).forEach(b => tog(b.closest('.row') || b, !tOn));
     });
+    const HP = !!(z && z.hidePast && z.hidePast());
+    const isPast = s => { const t = txt(s.querySelector('.lh h2')) + ' ' + (s.getAttribute('data-lxtitle') || ''); return /اختبار سابق|Past exam|تجميع|Past questions|^\s*(Final|Midterm|Quiz)\b.*\b(20\d\d|file)/i.test(t); };
+    d.querySelectorAll('#app .tab[data-view="code"], #v-code').forEach(e => tog(e, HP));
     d.querySelectorAll('#app .view').forEach(v => {
       if (/^v-c/.test(v.id)) return;
       const ms = [...v.querySelectorAll('section.mid')]; if (!ms.length) return;
-      let any = false; ms.forEach(s => { const o = on(`M|${cid}|${s.id}`); tog(s, !o); if (o) any = true; });
+      let any = false; ms.forEach(s => { const o = on(`M|${cid}|${s.id}`) && !(HP && isPast(s)); tog(s, !o); if (o) any = true; });
       tog(v, !any); d.querySelectorAll(`#app .tab[data-view="${v.id.slice(2)}"]`).forEach(t => tog(t, !any));
     });
     const cur = [...d.querySelectorAll('#app .view')].find(v => !v.hidden);
@@ -1908,7 +1911,8 @@ const XS = (() => {
       d.querySelectorAll('#app [data-go]').forEach(b => tog(b, !lOn(CH, +b.dataset.go)));
     }
     const X = ev(w, 'typeof EXAMS!=="undefined"?EXAMS:[]') || [];
-    const pOn = p => on(`M|${cid}|${p.id}`);
+    const HP = !!(z && z.hidePast && z.hidePast());
+    const pOn = p => on(`M|${cid}|${p.id}`) && !(HP && p.past);
     d.querySelectorAll('#app [data-set0]').forEach(b => { const x = X.find(y => y.id === b.dataset.set0); if (x) tog(b, !x.papers.some(pOn)); });
     if (S.set && S.set.papers) d.querySelectorAll('#app [data-model]').forEach(b => { const p = S.set.papers[+b.dataset.model]; if (p) tog(b.closest('li') || b, !pOn(p)); });
     // never leave the student on a part outside the exam
@@ -1958,6 +1962,7 @@ const XS = (() => {
     z.open({ cid, name: T(m.ar || '', m.en || ''), en: UI_EN(), tree: tree(cid, f), focus: document.getElementById('extscope'),
       onSaved: () => { apply(cid, f); if (Plan.scopeSaved) Plan.scopeSaved(cid); } });
   }
+  addEventListener('zflags', () => { const f = frame(); if (f && COURSE && EXT[COURSE]) apply(COURSE, f); });
   addEventListener('zscope', () => { const f = frame(); if (f && COURSE && EXT[COURSE]) apply(COURSE, f); else if (COURSE && ALL_COURSES[COURSE] && ['chapters', 'home', 'review'].includes(S.screen)) render(true); });
   return { tree, apply, attach, open };
 })();

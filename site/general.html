@@ -292,7 +292,7 @@ html:not([data-theme="light"])[data-c="rd"] .hero,html:not([data-theme="light"])
   if (document.body) all(); document.addEventListener('DOMContentLoaded', all);
 })();
 </script>
-<script src="scope.js?v=fc77bc02a2"></script></head>
+<script src="scope.js?v=b83cc4c5c9"></script></head>
 <body>
 <div class="wrap" id="app"></div>
 <script>
@@ -5980,6 +5980,7 @@ function zBar(c){const z=ZS();if(!z)return '';z.style(document);const t=zTree(c)
   const n=z.count(t);return `<div class="zs-ban"><span>🎯 يظهر لك نطاق اختبارك فقط: ${n.chOn} من ${n.ch} شابتر · ${n.lsOn} من ${n.ls} درس</span><button type="button" data-zscope>تعديل</button></div>`}
 function zOpen(c,btn){const z=ZS();if(!z)return;z.open({cid:zcid(c),name:c.name,tree:zTree(c),focus:btn,onSaved:()=>route()})}
 window.addEventListener('zscope',()=>{if(document.documentElement.dataset.c)route()});
+window.addEventListener('zflags',()=>{if(document.documentElement.dataset.c)route()});
 function courseProgress(c){let n=0,d=0;c.chapters.forEach((ch,ci)=>ch.ls.forEach((l,li)=>{n++;if(ST.done[lessonKey(c,ci,li)])d++}));return n?d/n:0}
 
 const cStats=c=>{let ls=0,q=0;c.chapters.forEach(ch=>{ls+=ch.ls.length;q+=ch.bank.length+(ch.wr||[]).length;ch.ls.forEach(l=>q+=l.quiz.length)});return {ch:c.chapters.length,ls,q,ex:(c.exams||[]).length+(c.practice||[]).length}};
@@ -6107,7 +6108,8 @@ function buildPractice(c,p){
 function exams(c,body){
   const inCh=x=>!x||!x.ch||chOn(c,x.ch-1);
   const scoped=!!(ZS()&&ZS().active(zcid(c)));
-  const models=[...(c.exams||[]).map((e,i)=>mOn(c,'r'+i)?({...e,kind:'real',mc:(e.mc||[]).filter(inCh),tf:(e.tf||[]).filter(inCh),wr:(e.wr||[]).filter(inCh)}):null),
+  const HP=!!(ZS()&&ZS().hidePast&&ZS().hidePast());
+  const models=[...(c.exams||[]).map((e,i)=>!HP&&mOn(c,'r'+i)?({...e,kind:'real',mc:(e.mc||[]).filter(inCh),tf:(e.tf||[]).filter(inCh),wr:(e.wr||[]).filter(inCh)}):null),
     ...(c.practice||[]).map((p,i)=>{if(!mOn(c,'p'+i))return null;const chs=(p.chs||c.chapters.map((_,k)=>k+1)).filter(n=>chOn(c,n-1));if(!chs.length)return null;const q={...p,chs};return {...q,kind:'pr',...buildPractice(c,q)}})]
     .filter(m=>m&&((m.mc||[]).length+(m.tf||[]).length+(m.wr||[]).length));
   if(!models.length){body.innerHTML=scoped?'<p class="empty">ما فيه نماذج داخل تحديد اختبارك. عدّل «تحديد الاختبار» من فوق.</p>':'<p class="empty">لا توجد نماذج بعد.</p>';return}

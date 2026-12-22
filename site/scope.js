@@ -259,7 +259,20 @@
     setTimeout(() => { const f = $('.zs-save'); if (f) f.focus({ preventScroll: true }); }, 30);
   }
 
-  const ZScope = { KEY, active, on, put, clear, revive, all: () => D, count, anyActive, open, toast, style, backup, restore, hook: null };
+  /* ---------- site switches from the admin page (study/siteFlags, read-only for everyone) ---------- */
+  const FK = 'zb-flags-v1';
+  let FL = (() => { const o = load(FK); return { hidePast: !!(o && o.hidePast === true) }; })();
+  async function flagsLoad() {
+    try {
+      const r = await fetch(`${DB}/siteFlags.json`, { cache: 'no-store' }); if (!r.ok) return;
+      const o = await r.json(), n = { hidePast: !!(o && o.hidePast === true) };
+      if (n.hidePast !== FL.hidePast) { FL = n; try { localStorage.setItem(FK, JSON.stringify(FL)); } catch (e) {} try { window.dispatchEvent(new CustomEvent('zflags')); } catch (e) {} }
+    } catch (e) {}
+  }
+  const hidePast = () => FL.hidePast;
+
+  const ZScope = { KEY, hidePast, active, on, put, clear, revive, all: () => D, count, anyActive, open, toast, style, backup, restore, hook: null };
   window.ZScope = ZScope;
   setTimeout(restore, 1500);
+  flagsLoad();
 })();
