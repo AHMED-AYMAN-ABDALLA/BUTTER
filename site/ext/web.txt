@@ -762,7 +762,7 @@ window.__whyFill=function(w,ok,none,q,fb){var t=window.__WHY[String(q).trim()],e
     if (h && !sec.hasAttribute('data-lxtitle')) sec.setAttribute('data-lxtitle', h.textContent);
     var t = sec.getAttribute('data-lxtitle') || '';
     // a practice model («نموذج تدريبي») with no exam name or year is generated, even with a few past questions in it
-    if (/نموذج (?:[ء-ي]+ )?تدريبي|practice (?:model|exam|paper)/i.test(t) && !/\b(?:20|14)\d\d\b/.test(t)) return { n: items.length, past: 0, gen: n, ex: 0, names: [], freq: 0 };
+    if (/نموذج (?:[ء-ي]+ )?تدريبي|practice (?:model|exam|paper)/i.test(t) && !/\b(?:20|14)\d\d\b/.test(t)) return { n: items.length, past: 0, gen: n, ex: 0, names: [], freq: 0, practice: true, hasPast: past > 0 };
     // past questions tagged only «اختبار سابق»: the paper's name and year come from the model's title
     if (names.past && Object.keys(names).length === 1) { var ti = srcInfo(t), nk = ti && ti.kind === 'past' ? (ti.type + ' ' + ti.year).trim() : ''; if (nk) { names[nk] = names.past; delete names.past; } }
     if (!sec.querySelector('.src[data-lxsrc]')) {
@@ -795,7 +795,8 @@ window.__whyFill=function(w,ok,none,q,fb){var t=window.__WHY[String(q).trim()],e
     var byFreq = multi.slice().sort(function (a, b) { return info[b].freq - info[a].freq || a - b; });
     info.forEach(function (x, k) {
       var label;
-      if (!x.past && !x.ex) label = T('مولّد', 'Generated');
+      if (x.practice) label = T('نموذج تدريبي', 'Practice model') + (x.hasPast ? T(' · أسئلة الأكواد من اختبارات سابقة', ' · code questions from past exams') : '');
+      else if (!x.past && !x.ex) label = T('مولّد', 'Generated');
       else if (!x.past) label = T('تمرين', 'Exercises');
       else {
         if (multi.indexOf(k) >= 0) {
@@ -3046,7 +3047,7 @@ const PART={jo:'JavaScript',jw:'JavaScript',po:'PHP',pw:'PHP',ho:'HTML & CSS',cw
 const pastPick=(g,k,off)=>{const a=PAST&&PAST[g];if(!a||!a.length)return null;const w=a[(k+(off||0))%a.length];return Object.assign({},w,{head:w.head||w.title,part:w.part||PART[g],marks:w.marks||2})};
 const models=[0,1,2,3,4].map(k=>{
   const jcode=JOUT[k],jans=outOf(jcode);
-  return {tag:A('نموذج فاينل '+(k+1),'Final model '+(k+1)),title:'Mock Final '+(k+1),
+  return {tag:A('نموذج تدريبي · فاينل '+(k+1),'Practice model · final '+(k+1)),title:A('نموذج تدريبي · فاينل '+(k+1),'Practice model · Final '+(k+1)),
    note:A('نفس شكل فاينل 2022 و 2023 و 2025: 10 اختيار، 10 صح وخطأ، سؤال JavaScript (ناتج + كتابة)، وسؤال PHP (ناتج + سكربت)، وسؤال HTML و CSS (ناتج + كتابة CSS) مثل فاينل 2025. أسئلة الاختيار والصح والخطأ من كل الفصول، وأغلبها من PHP و JavaScript. الأسئلة اللي عليها وسم طلعت في اختبار سابق، وكل أسئلة الأكواد في النموذج من اختبارات سابقة (فاينل 2022 و 2023 و 2025 وملف الفاينلات).','Same layout as Final 2022, 2023 and 2025: 10 multiple choice, 10 true/false, a JavaScript question (output + write), a PHP question (output + script), and an HTML and CSS question (result + CSS writing) like Final 2025. MC and T/F come from every chapter, mostly PHP and JavaScript. Tagged questions appeared in a past exam, and every code question in the model comes from a past exam (Final 2022, 2023, 2025 and the finals file).'),
    mc:pick(false,k),tf:pick(true,k),
    written:PAST?[pastPick('jo',k),pastPick('jo',k,5),pastPick('jw',k),pastPick('po',k),pastPick('pw',k),pastPick('ho',k),pastPick('cw',k)].filter(Boolean):[
@@ -6171,7 +6172,7 @@ app.innerHTML=`<nav class="tabs" aria-label="الفصول"><div class="tabin">${
   <section class="lesson ref rev" id="cx-old"><div class="lh"><span class="num">${CODEX.L.length+2}</span><div><p class="eyebrow">الأكواد القديمة</p><h2>أكواد لازم تعرف تكتبها</h2></div></div>
    <div class="lbody">${CODEX.old.map(c=>`<h3 class="parth">الفصل ${c.num} · ${c.title}</h3>${c.code.map(([t,lang,src])=>`<p class="note"><b>${t}</b></p><pre dir="ltr" data-lang="${lang}">${hlCode(src,lang)}</pre>`).join('')}`).join('')}</div></section>
  </div>
- <div class="view" id="v-fin" hidden><header class="chead"><p class="course">IT1390 · Mock finals</p><h1>نماذج الفاينل</h1><p class="lead">${FIN.intro}</p></header>${PASTFIN.length?`<h2 class="parth">${QA('الفاينلات السابقة (اختبارات حقيقية)','Past finals (real exams)')}</h2>${PASTFIN.map(k=>midHTML(MIDTERMS[k],k+1)).join('')}<h2 class="parth">${QA('نماذج فاينل تدريبية: أكوادها من اختبارات سابقة','Practice final models: their code comes from past exams')}</h2>`:''}${FINALS.map((m,k)=>midHTML(m,FN+k)).join('')}</div>
+ <div class="view" id="v-fin" hidden><header class="chead"><p class="course">IT1390 · Mock finals</p><h1>نماذج الفاينل</h1></header>${PASTFIN.map(k=>midHTML(MIDTERMS[k],k+1)).join('')}${FINALS.map((m,k)=>midHTML(m,FN+k)).join('')}</div>
  <div class="view" id="v-mid" hidden><header class="chead"><p class="course">IT1390 · Mock midterms</p><h1>نماذج الميد</h1><p class="lead">${MIDTERMS_INTRO}</p></header>${MIDTERMS.map((m,k)=>PASTFIN.includes(k)?'':midHTML(m,k+1)).join('')}</div>
  ${[6,7].map(c=>`<div class="view" id="v-q2c${c}" hidden><header class="chead"><p class="course">IT1390 · Quiz 2</p><h1>${QA('كويز 2 · الفصل '+c,'Quiz 2 · Chapter '+c)} (${c===6?'PHP':'JavaScript'})</h1><p class="lead">${QA('التحديد: الفصل '+c+' بس. 3 نماذج، كل نموذج 10 اختيار و5 صح وخطأ وسؤالين كتابة. جاوب وبعدين صحّح، والكتابي يتصحح كل سؤال لحاله.','Scope: chapter '+c+' only. 3 models, each with 10 multiple choice, 5 true/false and 2 written questions. Answer, then grade; each written question is checked on its own.')}</p></header>${QUIZ2[c].map((m,k)=>q2HTML(m,Q2N(c,k),k+1)).join('')}</div>`).join('')}`;
 
@@ -8943,7 +8944,7 @@ app.innerHTML=`<nav class="tabs" aria-label="Chapters"><div class="tabin">${tabs
   <section class="lesson ref rev" id="cx-old"><div class="lh"><span class="num">${CODEX.L.length+2}</span><div><p class="eyebrow">Old codes</p><h2>Code you must be able to write</h2></div></div>
    <div class="lbody">${CODEX.old.map(c=>`<h3 class="parth">Chapter ${c.num} · ${c.title}</h3>${c.code.map(([t,lang,src])=>`<p class="note"><b>${t}</b></p><pre dir="ltr" data-lang="${lang}">${hlCode(src,lang)}</pre>`).join('')}`).join('')}</div></section>
  </div>
- <div class="view" id="v-fin" hidden><header class="chead"><p class="course">IT1390 · Mock finals</p><h1>Mock finals</h1><p class="lead">${FIN.intro}</p></header>${PASTFIN.length?`<h2 class="parth">${QA('الفاينلات السابقة (اختبارات حقيقية)','Past finals (real exams)')}</h2>${PASTFIN.map(k=>midHTML(MIDTERMS[k],k+1)).join('')}<h2 class="parth">${QA('نماذج فاينل تدريبية: أكوادها من اختبارات سابقة','Practice final models: their code comes from past exams')}</h2>`:''}${FINALS.map((m,k)=>midHTML(m,FN+k)).join('')}</div>
+ <div class="view" id="v-fin" hidden><header class="chead"><p class="course">IT1390 · Mock finals</p><h1>Mock finals</h1></header>${PASTFIN.map(k=>midHTML(MIDTERMS[k],k+1)).join('')}${FINALS.map((m,k)=>midHTML(m,FN+k)).join('')}</div>
  <div class="view" id="v-mid" hidden><header class="chead"><p class="course">IT1390 · Mock midterms</p><h1>Mock midterms</h1><p class="lead">${MIDTERMS_INTRO}</p></header>${MIDTERMS.map((m,k)=>PASTFIN.includes(k)?'':midHTML(m,k+1)).join('')}</div>
  ${[6,7].map(c=>`<div class="view" id="v-q2c${c}" hidden><header class="chead"><p class="course">IT1390 · Quiz 2</p><h1>${QA('كويز 2 · الفصل '+c,'Quiz 2 · Chapter '+c)} (${c===6?'PHP':'JavaScript'})</h1><p class="lead">${QA('التحديد: الفصل '+c+' بس. 3 نماذج، كل نموذج 10 اختيار و5 صح وخطأ وسؤالين كتابة. جاوب وبعدين صحّح، والكتابي يتصحح كل سؤال لحاله.','Scope: chapter '+c+' only. 3 models, each with 10 multiple choice, 5 true/false and 2 written questions. Answer, then grade; each written question is checked on its own.')}</p></header>${QUIZ2[c].map((m,k)=>q2HTML(m,Q2N(c,k),k+1)).join('')}</div>`).join('')}`;
 
