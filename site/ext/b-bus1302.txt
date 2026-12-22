@@ -1993,7 +1993,7 @@ const SYM=rows=>A(`<h4>الرموز في هالدرس</h4><div class="tblwrap"><
  `<h4>Symbols in this lesson</h4><div class="tblwrap"><table class="symt"><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="m">${SYMS(r[0])}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`);
 
 
-/* ---------- BUS 1302 helpers (إدارة الموارد البشرية: Arabic chapters + English Dessler chapters) ---------- */
+/* ---------- BUS 1302 helpers (إدارة الموارد البشرية: Arabic chapters + English chapters) ---------- */
 const K=(ar,en)=>`<span class="kwb"><b class="kw" dir="ltr" lang="en">${en}</b><span class="kwar">${ar}</span></span>`;
 const UL=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const OL=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
@@ -2010,7 +2010,7 @@ const L=[
 {slide:'الفصل 1 · تعريف إدارة الموارد البشرية',title:'تعريف إدارة الموارد البشرية، وتعريفات برنوطي وديسلر و De Nisi & Griffin و Aswathappa',lang:'text',
  idea:'المنظمة تحتاج موارد <b>بشرية ومادية ومالية وتقنية ومعلوماتية</b>، وأهمها <b>الموارد البشرية</b> لأن باقي الموارد ما تشتغل بدونها. و<b>إدارة الموارد البشرية</b> تتولى استقطاب الكفاءات واختيارها وتوظيفها وتدريبها وتحفيزها ومتابعة أدائها.',
  what:`<h4>ليش ظهرت الحاجة لها؟</h4>${UL(['المنظمة تحتاج موارد بشرية ومادية ومالية وتقنية ومعلوماتية لتحقق رسالتها وأهدافها.','الموارد البشرية <b>أهم</b> هذه الموارد، لأن الموارد الأخرى <b>لا تعمل</b> بدون تدخل الموارد البشرية من إدارة وعاملين.','ظهور <b>العولمة</b> وإزالة الحواجز بين الدول وتطور الاتصال وتكنولوجيا المعلومات زاد الحاجة لموارد بشرية <b>كفؤة ومؤهلة</b>.','فظهرت إدارة الموارد البشرية لتتولى: <b>الاستقطاب والاختيار والتوظيف</b>، والإشراف على <b>التدريب والتحفيز</b> و<b>متابعة الأداء</b>.'])}
- <h4>أربع تعريفات لازم تفرق بينها</h4>${TB(['صاحب التعريف','إدارة الموارد البشرية هي'],[['برنوطي','عملية الاهتمام بكل ما يتعلق بالموارد البشرية التي تحتاجها أي منظمة لتحقيق أهدافها، ويشمل: <b>اقتناء</b> هذه الموارد و<b>الإشراف</b> على استخدامها و<b>صيانتها</b> و<b>الحفاظ</b> عليها و<b>توجيهها</b> لتحقيق أهداف المنظمة وتطويرها'],['ديسلر (Dessler)','مجموعة من <b>الممارسات والسياسات</b> المطلوبة لتنفيذ مختلف الأنشطة المتعلقة بالنواحي البشرية التي تحتاجها الإدارة لممارسة وظائفها على أكمل وجه'],['De Nisi &amp; Griffin','مجموعة <b>الأنشطة الإدارية والمهام</b> المتعلقة بتطوير القوى العاملة والحفاظ على قدرتها وتأهيلها بطرق تساهم في <b>فعالية المنظمة</b>'],['Aswathappa','<b>وظيفة إدارية</b> تساعد المدراء على استقطاب واختيار وتدريب وتطوير الأعضاء في المنظمة، وتهتم بـ <b>البعد الإنساني</b> في المنظمات']])}`,
+ <h4>أربع تعريفات لازم تفرق بينها</h4>${TB(['صاحب التعريف','إدارة الموارد البشرية هي'],[['برنوطي','عملية الاهتمام بكل ما يتعلق بالموارد البشرية التي تحتاجها أي منظمة لتحقيق أهدافها، ويشمل: <b>اقتناء</b> هذه الموارد و<b>الإشراف</b> على استخدامها و<b>صيانتها</b> و<b>الحفاظ</b> عليها و<b>توجيهها</b> لتحقيق أهداف المنظمة وتطويرها'],['ديسلر','مجموعة من <b>الممارسات والسياسات</b> المطلوبة لتنفيذ مختلف الأنشطة المتعلقة بالنواحي البشرية التي تحتاجها الإدارة لممارسة وظائفها على أكمل وجه'],['De Nisi &amp; Griffin','مجموعة <b>الأنشطة الإدارية والمهام</b> المتعلقة بتطوير القوى العاملة والحفاظ على قدرتها وتأهيلها بطرق تساهم في <b>فعالية المنظمة</b>'],['Aswathappa','<b>وظيفة إدارية</b> تساعد المدراء على استقطاب واختيار وتدريب وتطوير الأعضاء في المنظمة، وتهتم بـ <b>البعد الإنساني</b> في المنظمات']])}`,
  how:TRAP('«ممارسات وسياسات» = تعريف <b>ديسلر</b>، و«وظيفة إدارية تهتم بالبعد الإنساني» = <b>Aswathappa</b>.')+TRAP('«اقتناء وإشراف وصيانة وحفاظ وتوجيه» = <b>برنوطي</b>. و«أنشطة ومهام تساهم في فعالية المنظمة» = <b>De Nisi &amp; Griffin</b>.'),
  fmt:[['أهم موارد المنظمة','الموارد البشرية'],['ديسلر','ممارسات وسياسات'],['Aswathappa','وظيفة إدارية + البعد الإنساني'],['برنوطي','اقتناء، إشراف، صيانة، حفاظ، توجيه']],
  demoTip:'طابق كل تعريف بصاحبه:',
@@ -2171,7 +2171,7 @@ return {num:'1',label:'الفصل 1',short:'مفهوم إدارة الموارد
  lessons:L,test:TEST,testNote:'أسئلة من سلايدات المقرر.',ref:'سلايدات المقرر: الفصل الأول'};
 })();
 
-/* ---------- الفصل 2: Strategic Human Resource Management (English slides, Dessler) ---------- */
+/* ---------- الفصل 2: Strategic Human Resource Management (English slides) ---------- */
 const C2=(()=>{
 const L=[
 {slide:'Chapter 2 · Strategic planning',title:'Strategy, strategic management, and the seven steps of the strategic management process',lang:'text',
@@ -2235,10 +2235,10 @@ const TEST={mc:[
   ['Top managers have no role in executing the plans.',TF,1,'They execute the plans.']],
  written:[{kind:'self',head:'Essay question',marks:4,src:'nt',freq:0,prompt:'Define strategic management, then name the stages that the seven steps belong to.',sol:'Strategic management: the process of identifying and executing the organization’s strategic plan by matching the company’s capabilities with the demands of its environment.\nSteps 1–5: strategic planning; step 6: strategic execution; step 7: strategic evaluation.',solNote:''}]};
 return {num:'2',label:'الفصل 2',short:'Strategic HRM',title:'Human Resource Management Strategy and Analysis',sub:'Strategy, the strategic management process, top managers’ roles, and strategic HRM',
- lessons:L,test:TEST,testNote:'أسئلة من سلايدات المقرر.',ref:'سلايدات المقرر (Dessler): Strategy and Analysis'};
+ lessons:L,test:TEST,testNote:'أسئلة من سلايدات المقرر.',ref:'سلايدات المقرر: Strategy and Analysis'};
 })();
 
-/* ---------- الفصل 3: Job Analysis (English slides, Dessler) ---------- */
+/* ---------- الفصل 3: Job Analysis (English slides) ---------- */
 const C3=(()=>{
 const L=[
 {slide:'Chapter 3 · Basics of job analysis',title:'Job analysis, job description, job specifications, information collected, and uses',lang:'text',
@@ -2376,7 +2376,7 @@ const TEST={mc:[
   ['Observation is very useful for jobs with a high level of mental activity.',TF,1,'It is of little use for such jobs.']],
  written:[{kind:'self',head:'Essay question',marks:4,src:'nt',freq:0,prompt:'State one advantage and one disadvantage of each: questionnaires and participant diaries/logs.',sol:'Questionnaires: advantage — quick and efficient way to gather information from large numbers of employees; disadvantage — expense and time consumed in preparing and testing the questionnaire.\nDiaries/logs: advantage — produces a more complete picture of the job (employee participation); disadvantage — distortion of information / depends on employees accurately recalling their activities.',solNote:''}]};
 return {num:'3',label:'الفصل 3',short:'Job Analysis',title:'Job Analysis',sub:'Job description and specifications, steps, collection methods, writing job descriptions, O*NET, and job design',
- lessons:L,test:TEST,testNote:'أسئلة من سلايدات المقرر.',ref:'سلايدات المقرر (Dessler): Chapter 3 Job Analysis'};
+ lessons:L,test:TEST,testNote:'أسئلة من سلايدات المقرر.',ref:'سلايدات المقرر: Chapter 3 Job Analysis'};
 })();
 
 /* ---------- الفصل 4: التوظيف (الاستقطاب، الاختيار، التعيين) ---------- */
@@ -2771,7 +2771,7 @@ return {num:'5',label:'الفصل 5',short:'التعويضات',title:'التع�
  lessons:L,test:TEST,testNote:'أسئلة من سلايدات المقرر.',ref:'سلايدات المقرر: التعويضات'};
 })();
 
-/* ---------- الفصل 6: Training and Developing Employees (English slides, Dessler ch8) ---------- */
+/* ---------- الفصل 6: Training and Developing Employees (English slides) ---------- */
 const C6=(()=>{
 const L=[
 {slide:'Chapter 6 · Orientation',title:'Orienting employees: definition, orientation content, and what a successful orientation accomplishes',lang:'text',
@@ -2879,10 +2879,10 @@ const TEST={mc:[
   ['Simulated training increases training costs and hazards.',TF,1,'It is used so training costs and hazards can be reduced.']],
  written:[{kind:'self',head:'Essay question',marks:4,src:'nt',freq:0,prompt:'List the four on-the-job training methods and four off-the-job training methods.',sol:'On-the-job: apprenticeship training, job instruction training (JIT), job rotation, coaching/understudy.\nOff-the-job (any four): case study, management game, seminars, lectures, audiovisual-based training, simulated training, role playing.',solNote:''}]};
 return {num:'6',label:'الفصل 6',short:'Training',title:'Training and Developing Employees',sub:'Orientation, the training process, on-the-job and off-the-job methods, and evaluating training',
- lessons:L,test:TEST,testNote:'أسئلة من سلايدات المقرر.',ref:'سلايدات المقرر (Dessler): Training and Developing Employees'};
+ lessons:L,test:TEST,testNote:'أسئلة من سلايدات المقرر.',ref:'سلايدات المقرر: Training and Developing Employees'};
 })();
 
-/* ---------- الفصل 7: Performance Management and Appraisal (English slides, Dessler ch9) ---------- */
+/* ---------- الفصل 7: Performance Management and Appraisal (English slides) ---------- */
 const C7=(()=>{
 const L=[
 {slide:'Chapter 7 · Appraisal and performance management',title:'Performance appraisal vs. performance management, why it matters, realistic (soft) appraisals, and SMART goals',lang:'text',
@@ -2997,7 +2997,7 @@ const TEST={mc:[
   ['Forced distribution is similar to grading on a curve.',TF,0,'']],
  written:[{kind:'self',head:'Essay question',marks:4,src:'nt',freq:0,prompt:'List the six performance appraisal methods and define any two of them.',sol:'Graphic rating scale, alternation ranking, paired comparison, forced distribution, BARS, MBO.\nAny two definitions, e.g. forced distribution: similar to grading on a curve, predetermined percentages of ratees in performance categories; MBO: setting specific measurable goals with each employee and periodically reviewing progress.',solNote:''}]};
 return {num:'7',label:'الفصل 7',short:'Appraisal',title:'Performance Management and Appraisal',sub:'Appraisal vs management, SMART goals, roles and steps, the six appraisal methods, rating problems, and who appraises',
- lessons:L,test:TEST,testNote:'أسئلة من سلايدات المقرر.',ref:'سلايدات المقرر (Dessler): Performance Management and Appraisal'};
+ lessons:L,test:TEST,testNote:'أسئلة من سلايدات المقرر.',ref:'سلايدات المقرر: Performance Management and Appraisal'};
 })();
 
 /* ---------- practice models (no past exams of this course were provided: every model here is «نموذج تدريبي») ---------- */

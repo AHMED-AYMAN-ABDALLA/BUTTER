@@ -2824,7 +2824,7 @@ return {num:'5',label:'الفصل 5',short:'جماعات العمل',title:'جم
  lessons:L,test:TEST,testNote:'أسئلة من سلايدات المقرر.',ref:'سلايدات المقرر: جماعات العمل'};
 })();
 
-/* ---------- الفصل 6: Organizational Conflict (English slides, Robbins & Judge) ---------- */
+/* ---------- الفصل 6: Organizational Conflict (English slides) ---------- */
 const C6=(()=>{
 const L=[
 {slide:'Chapter 6 · Conflict defined',title:'Conflict defined, transitions in conflict thought, and forms and types of interactionist conflict',lang:'text',
@@ -2937,7 +2937,7 @@ const TEST={mc:[
   ['Stage I source “reward systems (win-lose)” belongs to:',['Structure','Communication','Personal variables','Outcomes'],0,'']],
  written:[{kind:'self',head:'Essay question',marks:4,src:'nt',freq:0,prompt:'List the five stages of the conflict process and the five conflict-handling intentions with their dimensions.',sol:'Stages: potential opposition or incompatibility, cognition and personalization, intentions, behavior, outcomes.\nCompeting (assertive, uncooperative), collaborating (assertive, cooperative), avoiding (unassertive, uncooperative), accommodating (unassertive, cooperative), compromising (middle).',solNote:''}]};
 return {num:'6',label:'الفصل 6',short:'Organizational Conflict',title:'Organizational Conflict',sub:'Conflict defined, views of conflict, types, the five-stage conflict process, intentions, resolution techniques, and outcomes',
- lessons:L,test:TEST,testNote:'Questions from the course slides.',ref:'سلايدات المقرر: Organizational Conflict (Robbins & Judge)'};
+ lessons:L,test:TEST,testNote:'Questions from the course slides.',ref:'سلايدات المقرر: Organizational Conflict'};
 })();
 
 /* ---------- الفصل 7: القيادة الإدارية ---------- */
