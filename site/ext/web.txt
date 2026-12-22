@@ -1053,7 +1053,7 @@ textarea{width:100%;min-height:84px;resize:vertical;font-family:var(--f-mono);fo
 .parth{font-size:17px;margin:26px 0 0}
 .ew{display:flex;flex-direction:column}
 .ew .box{margin-top:14px}
-.solv pre{margin:8px 0}.solv pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.solv pre{margin:8px 0}.solv pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}.cxask{margin:14px 0 4px}.cxq{font-weight:700;margin:0 0 8px}.cxopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cxopts .btn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px;text-align:start;height:auto;white-space:normal}.cxopts .btn b{font-size:1.05rem}.cxopts .btn small{font-weight:400;opacity:.8;line-height:1.5}.cxnow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0}@media(max-width:520px){.cxopts{grid-template-columns:1fr}}
 .gate{margin-top:16px;font-size:14.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px}
 .gate .y,.gate .n{font-weight:600}
 .passed{background:var(--ok-soft);color:var(--ok);border-radius:10px;padding:12px 14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
@@ -6157,14 +6157,36 @@ const CODEX=(()=>{const seen=new Set(),G={html:[],css:[],js:[],php:[]},F=[];
  const L=[['html','HTML'],['css','CSS'],['js','JavaScript'],['php','PHP']].filter(([g])=>G[g].length);
  const old=REVIEW.cards.filter(c=>c.code&&c.code.length);
  return {G,F,L,old,n:L.reduce((a,[g])=>a+G[g].length,0)+F.length}})();
+/* «تجميعات الأكواد»: every code question that came in past exams. On each visit the student picks
+   «شامل» (midterms, quizzes and finals) or «الفاينلات فقط»; only the past-exam codes are shown. */
+const CXEN=window.__LANG==='en',CXT=(a,e)=>CXEN?e:a,isFinSrc=s=>/^f/.test(s||'');
+const CXN={all:CODEX.L.reduce((a,[g])=>a+CODEX.G[g].length,0),fin:CODEX.L.reduce((a,[g])=>a+CODEX.G[g].filter(it=>isFinSrc(it.w.src)).length,0)};
+let CXMODE=null;
+function cxApply(){const v=document.getElementById('v-code');if(!v)return;
+  let ask=document.getElementById('cxask');
+  if(!ask){ask=document.createElement('div');ask.id='cxask';ask.className='cxask';
+    ask.innerHTML=`<p class="cxq">${CXT('وش تبي تشوف؟','What do you want to see?')}</p><div class="cxopts"><button type="button" class="btn" data-cx="all"><b>${CXT('شامل','Everything')}</b><small>${CXT('كل الأكواد اللي جت: ميد وكويز وفاينل','All past codes: midterms, quizzes and finals')} · ${CXN.all}</small></button><button type="button" class="btn" data-cx="fin"><b>${CXT('الفاينلات فقط','Finals only')}</b><small>${CXT('الأكواد اللي جت في الفاينلات','Codes that came in the finals')} · ${CXN.fin}</small></button></div><p class="cxnow" hidden></p>`;
+    v.querySelector('.chead').appendChild(ask);
+    ask.addEventListener('click',e=>{const b=e.target.closest('[data-cx]');if(b){CXMODE=b.dataset.cx;cxApply();}else if(e.target.closest('[data-cxre]')){CXMODE=null;cxApply();}});}
+  ['cx-fin','cx-old'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});
+  const jump=v.querySelector('.revjump');if(jump)jump.style.display=CXMODE?'':'none';
+  ask.querySelector('.cxopts').style.display=CXMODE?'none':'';ask.querySelector('.cxq').style.display=CXMODE?'none':'';
+  const now=ask.querySelector('.cxnow');now.hidden=!CXMODE;
+  if(CXMODE)now.innerHTML=`${CXT('تعرض','Showing')}: <b>${CXMODE==='fin'?CXT('الفاينلات فقط','finals only'):CXT('شامل','everything')}</b> · ${CXN[CXMODE]} ${CXT('سؤال','questions')} <button type="button" class="btn ghost sm" data-cxre>${CXT('غيّر','Change')}</button>`;
+  CODEX.L.forEach(([g,n])=>{const sec=document.getElementById('cx-'+g);if(!sec)return;let c=0;
+    CODEX.G[g].forEach((it,k)=>{const b=document.getElementById(`cxb-${g}-${k}`);const on=!!CXMODE&&(CXMODE==='all'||isFinSrc(it.w.src));if(b)b.style.display=on?'':'none';if(on)c++});
+    sec.style.display=c?'':'none';const h=sec.querySelector('h2');if(h)h.textContent=`${n} · ${c} ${CXT('سؤال','questions')}`;
+    const jb=jump&&jump.querySelector(`[onclick*="cx-${g}'"]`);if(jb)jb.style.display=c?'':'none';});
+  [...(jump?jump.querySelectorAll('button'):[])].forEach(b=>{if(/cx-(fin|old)/.test(b.getAttribute('onclick')||''))b.style.display='none'});}
+
 const app=document.getElementById('app');
 const PASTFIN=MIDTERMS.map((m,k)=>/^Final/.test(m.title)?k:-1).filter(k=>k>=0);
 const GENMID=MIDTERMS.map((m,k)=>/^Mock Midterm [34]$/.test(m.title)?k:-1).filter(k=>k>=0);
-const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`الفصل ${ch.num}`,sub:ch.short})),{id:'rev',label:'المراجعة',sub:'ليلة الفاينل'},{id:'fin',label:'نماذج الفاينل',sub:`${FINALS.length+PASTFIN.length} نماذج`},{id:'mid',label:'نماذج الميد',sub:`${MIDTERMS.length-PASTFIN.length-GENMID.length} نماذج`},{id:'code',label:'تدريبات الأكواد',sub:`${CODEX.n} تدريب`}];
+const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`الفصل ${ch.num}`,sub:ch.short})),{id:'rev',label:'المراجعة',sub:'ليلة الفاينل'},{id:'fin',label:'نماذج الفاينل',sub:`${FINALS.length+PASTFIN.length} نماذج`},{id:'mid',label:'نماذج الميد',sub:`${MIDTERMS.length-PASTFIN.length-GENMID.length} نماذج`},{id:'code',label:'تجميعات الأكواد',sub:`${CXN.all} سؤال`}];
 app.innerHTML=`<nav class="tabs" aria-label="الفصول"><div class="tabin">${tabs.map(t=>`<button type="button" class="tab" data-view="${t.id}"><b>${t.label}</b><small>${t.sub}</small></button>`).join('')}</div></nav>
  ${CHAPTERS.map(chapterHTML).join('')}
  ${revHTML()}
- <div class="view" id="v-code" hidden><header class="chead"><p class="course">IT1390 · Code practice</p><h1>تدريبات الأكواد</h1><p class="lead">كل أسئلة الأكواد في مكان واحد: أكواد الاختبارات السابقة مقسمة حسب اللغة، وأكواد نماذج الفاينل التدريبية، وتحتها الأكواد القديمة اللي لازم تعرف تكتبها. اكتب حلك، وبعدها صحّحه أو افتح الحل.</p>
+ <div class="view" id="v-code" hidden><header class="chead"><p class="course">IT1390 · Code practice</p><h1>تجميعات الأكواد</h1><p class="lead">أكواد الاختبارات السابقة مقسمة حسب اللغة. اكتب حلك، وبعدها صحّحه أو افتح الحل وتوضيحه.</p>
   <div class="row revjump"><span class="pgl">روح لـ:</span>${CODEX.L.map(([g,n])=>`<button type="button" class="btn ghost" onclick="document.getElementById('cx-${g}').scrollIntoView({behavior:'smooth'})">${n}</button>`).join('')}${CODEX.F.length?`<button type="button" class="btn ghost" onclick="document.getElementById('cx-fin').scrollIntoView({behavior:'smooth'})">نماذج الفاينل</button>`:''}<button type="button" class="btn ghost" onclick="document.getElementById('cx-old').scrollIntoView({behavior:'smooth'})">الأكواد القديمة</button></div></header>
   ${CODEX.L.map(([g,n],i)=>`<section class="lesson ref rev" id="cx-${g}"><div class="lh"><span class="num">${i+1}</span><div><p class="eyebrow">من الاختبارات السابقة</p><h2>${n} · ${CODEX.G[g].length} سؤال</h2></div><span class="badge"></span></div>
    <div class="lbody">${CODEX.G[g].map((_,k)=>`<div class="box task" id="cxb-${g}-${k}"></div>`).join('')}</div></section>`).join('')}
@@ -6192,7 +6214,7 @@ function refresh(){
     document.getElementById('dots').innerHTML=L.map((_,k)=>`<span class="dot ${state.q2[Q2N(c,k)]!==undefined?'on':''}" title="${k+1}"></span>`).join('');
     document.getElementById('ptext').textContent=QA(`كويز 2 · الفصل ${c}: ${tried} من ${L.length} نماذج`,`Quiz 2 · chapter ${c}: ${tried} of ${L.length} models`);rs.textContent=QA('ابدأ الكويز من جديد','Start the quiz again');}
   else if(v==='fin'){const tried=FINALS.filter((_,k)=>state.mid[FN+k]!==undefined).length;document.getElementById('dots').innerHTML=FINALS.map((_,k)=>`<span class="dot ${state.mid[FN+k]!==undefined?'on':''}"></span>`).join('');document.getElementById('ptext').textContent=`${tried} من ${FINALS.length} نماذج فاينل`;rs.textContent='ابدأ نماذج الفاينل من جديد';}
-  else if(v==='code'){const tot=CODEX.n,dn=Object.keys(state.ex).filter(x=>/^cx/.test(x)).length;document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent=`تدريبات الأكواد: ${dn} من ${tot}`;rs.textContent='ابدأ التدريبات من جديد';
+  else if(v==='code'){const tot=CODEX.n,dn=Object.keys(state.ex).filter(x=>/^cx/.test(x)).length;document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent=`تجميعات الأكواد: ${dn} من ${tot}`;rs.textContent='ابدأ التدريبات من جديد';
     CODEX.L.forEach(([g])=>{const b=document.querySelector(`#cx-${g} .badge`),d=CODEX.G[g].filter((_,k)=>state.ex['cx'+g+'-'+k]).length;if(b)b.textContent=d?`${d}/${CODEX.G[g].length}`:''});
     const fb=document.querySelector('#cx-fin .badge'),fd=CODEX.F.filter((_,k)=>state.ex['cxf-'+k]).length;if(fb)fb.textContent=fd?`${fd}/${CODEX.F.length}`:'';}
   else if(v==='rev'){document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent='المراجعة: '+REVIEW.cards.length+' فصول';rs.textContent='ابدأ من جديد';}
@@ -6205,6 +6227,7 @@ function refresh(){
 }
 function show(view){
   if(!document.getElementById('v-'+view))view='c1';
+  if(view==='code'){if(state.view!=='code')CXMODE=null;cxApply();}
   state.view=view;save();
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',t.dataset.view===view?'page':'false'));
@@ -6236,7 +6259,7 @@ function init(){
   CHAPTERS.forEach(ch=>{const ws=ch.test.written.filter(w=>w.src);ws.forEach((t,k)=>{const el=document.getElementById(`rw${ch.num}-${k}`);if(el)taskBox(el,t,`rwa${ch.num}-${k}`,()=>!!state.ex['r'+ch.num+'-'+k],()=>{state.ex['r'+ch.num+'-'+k]=1;save()},`سؤال ${k+1} من ${ws.length}`)})});
   MIDTERMS.forEach((m,k)=>{if(!GENMID.includes(k))initMid(m,k+1)});
   FINALS.forEach((m,k)=>initMid(m,FN+k));
-  CODEX.L.forEach(([g])=>CODEX.G[g].forEach((it,k)=>taskBox(document.getElementById(`cxb-${g}-${k}`),it.w,`cxa-${g}-${k}`,()=>!!state.ex['cx'+g+'-'+k],()=>{state.ex['cx'+g+'-'+k]=1;save();refresh()},`${it.from} · سؤال ${k+1} من ${CODEX.G[g].length}`)));
+  CODEX.L.forEach(([g])=>CODEX.G[g].forEach((it,k)=>taskBox(document.getElementById(`cxb-${g}-${k}`),it.w,`cxa-${g}-${k}`,()=>!!state.ex['cx'+g+'-'+k],()=>{state.ex['cx'+g+'-'+k]=1;save();refresh()},`${esc(SRC[it.w.src]||it.from)}`)));
   CODEX.F.forEach((it,k)=>taskBox(document.getElementById(`cxb-f-${k}`),it.w,`cxa-f-${k}`,()=>!!state.ex['cxf-'+k],()=>{state.ex['cxf-'+k]=1;save();refresh()},`${it.from} · ${it.w.part}`));
   [6,7].forEach(c=>QUIZ2[c].forEach((m,k)=>initQ2(m,Q2N(c,k),k+1)));
   refresh();
@@ -8930,14 +8953,36 @@ const CODEX=(()=>{const seen=new Set(),G={html:[],css:[],js:[],php:[]},F=[];
  const L=[['html','HTML'],['css','CSS'],['js','JavaScript'],['php','PHP']].filter(([g])=>G[g].length);
  const old=REVIEW.cards.filter(c=>c.code&&c.code.length);
  return {G,F,L,old,n:L.reduce((a,[g])=>a+G[g].length,0)+F.length}})();
+/* «تجميعات الأكواد»: every code question that came in past exams. On each visit the student picks
+   «شامل» (midterms, quizzes and finals) or «الفاينلات فقط»; only the past-exam codes are shown. */
+const CXEN=window.__LANG==='en',CXT=(a,e)=>CXEN?e:a,isFinSrc=s=>/^f/.test(s||'');
+const CXN={all:CODEX.L.reduce((a,[g])=>a+CODEX.G[g].length,0),fin:CODEX.L.reduce((a,[g])=>a+CODEX.G[g].filter(it=>isFinSrc(it.w.src)).length,0)};
+let CXMODE=null;
+function cxApply(){const v=document.getElementById('v-code');if(!v)return;
+  let ask=document.getElementById('cxask');
+  if(!ask){ask=document.createElement('div');ask.id='cxask';ask.className='cxask';
+    ask.innerHTML=`<p class="cxq">${CXT('وش تبي تشوف؟','What do you want to see?')}</p><div class="cxopts"><button type="button" class="btn" data-cx="all"><b>${CXT('شامل','Everything')}</b><small>${CXT('كل الأكواد اللي جت: ميد وكويز وفاينل','All past codes: midterms, quizzes and finals')} · ${CXN.all}</small></button><button type="button" class="btn" data-cx="fin"><b>${CXT('الفاينلات فقط','Finals only')}</b><small>${CXT('الأكواد اللي جت في الفاينلات','Codes that came in the finals')} · ${CXN.fin}</small></button></div><p class="cxnow" hidden></p>`;
+    v.querySelector('.chead').appendChild(ask);
+    ask.addEventListener('click',e=>{const b=e.target.closest('[data-cx]');if(b){CXMODE=b.dataset.cx;cxApply();}else if(e.target.closest('[data-cxre]')){CXMODE=null;cxApply();}});}
+  ['cx-fin','cx-old'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display='none'});
+  const jump=v.querySelector('.revjump');if(jump)jump.style.display=CXMODE?'':'none';
+  ask.querySelector('.cxopts').style.display=CXMODE?'none':'';ask.querySelector('.cxq').style.display=CXMODE?'none':'';
+  const now=ask.querySelector('.cxnow');now.hidden=!CXMODE;
+  if(CXMODE)now.innerHTML=`${CXT('تعرض','Showing')}: <b>${CXMODE==='fin'?CXT('الفاينلات فقط','finals only'):CXT('شامل','everything')}</b> · ${CXN[CXMODE]} ${CXT('سؤال','questions')} <button type="button" class="btn ghost sm" data-cxre>${CXT('غيّر','Change')}</button>`;
+  CODEX.L.forEach(([g,n])=>{const sec=document.getElementById('cx-'+g);if(!sec)return;let c=0;
+    CODEX.G[g].forEach((it,k)=>{const b=document.getElementById(`cxb-${g}-${k}`);const on=!!CXMODE&&(CXMODE==='all'||isFinSrc(it.w.src));if(b)b.style.display=on?'':'none';if(on)c++});
+    sec.style.display=c?'':'none';const h=sec.querySelector('h2');if(h)h.textContent=`${n} · ${c} ${CXT('سؤال','questions')}`;
+    const jb=jump&&jump.querySelector(`[onclick*="cx-${g}'"]`);if(jb)jb.style.display=c?'':'none';});
+  [...(jump?jump.querySelectorAll('button'):[])].forEach(b=>{if(/cx-(fin|old)/.test(b.getAttribute('onclick')||''))b.style.display='none'});}
+
 const app=document.getElementById('app');
 const PASTFIN=MIDTERMS.map((m,k)=>/^Final/.test(m.title)?k:-1).filter(k=>k>=0);
 const GENMID=MIDTERMS.map((m,k)=>/^Mock Midterm [34]$/.test(m.title)?k:-1).filter(k=>k>=0);
-const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`Chapter ${ch.num}`,sub:ch.short})),{id:'rev',label:'Final review',sub:'Night before the final'},{id:'fin',label:'Mock finals',sub:`${FINALS.length+PASTFIN.length} models`},{id:'mid',label:'Mock midterms',sub:`${MIDTERMS.length-PASTFIN.length-GENMID.length} models`},{id:'code',label:'Code practice',sub:`${CODEX.n} exercises`}];
+const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`Chapter ${ch.num}`,sub:ch.short})),{id:'rev',label:'Final review',sub:'Night before the final'},{id:'fin',label:'Mock finals',sub:`${FINALS.length+PASTFIN.length} models`},{id:'mid',label:'Mock midterms',sub:`${MIDTERMS.length-PASTFIN.length-GENMID.length} models`},{id:'code',label:'Code collection',sub:`${CXN.all} questions`}];
 app.innerHTML=`<nav class="tabs" aria-label="Chapters"><div class="tabin">${tabs.map(t=>`<button type="button" class="tab" data-view="${t.id}"><b>${t.label}</b><small>${t.sub}</small></button>`).join('')}</div></nav>
  ${CHAPTERS.map(chapterHTML).join('')}
  ${revHTML()}
- <div class="view" id="v-code" hidden><header class="chead"><p class="course">IT1390 · Code practice</p><h1>Code practice</h1><p class="lead">Every code question in one place: past-exam code questions grouped by language, the code questions from the mock finals, and below them the old codes you must be able to write. Write your answer, then check it or open the solution.</p>
+ <div class="view" id="v-code" hidden><header class="chead"><p class="course">IT1390 · Code practice</p><h1>Code collection</h1><p class="lead">Past-exam code questions grouped by language. Write your answer, then check it or open the solution and its explanation.</p>
   <div class="row revjump"><span class="pgl">Go to:</span>${CODEX.L.map(([g,n])=>`<button type="button" class="btn ghost" onclick="document.getElementById('cx-${g}').scrollIntoView({behavior:'smooth'})">${n}</button>`).join('')}<button type="button" class="btn ghost" onclick="document.getElementById('cx-fin').scrollIntoView({behavior:'smooth'})">Mock finals</button><button type="button" class="btn ghost" onclick="document.getElementById('cx-old').scrollIntoView({behavior:'smooth'})">Old codes</button></div></header>
   ${CODEX.L.map(([g,n],i)=>`<section class="lesson ref rev" id="cx-${g}"><div class="lh"><span class="num">${i+1}</span><div><p class="eyebrow">From past exams</p><h2>${n} · ${CODEX.G[g].length} questions</h2></div><span class="badge"></span></div>
    <div class="lbody">${CODEX.G[g].map((_,k)=>`<div class="box task" id="cxb-${g}-${k}"></div>`).join('')}</div></section>`).join('')}
@@ -8965,7 +9010,7 @@ function refresh(){
     document.getElementById('dots').innerHTML=L.map((_,k)=>`<span class="dot ${state.q2[Q2N(c,k)]!==undefined?'on':''}" title="${k+1}"></span>`).join('');
     document.getElementById('ptext').textContent=QA(`كويز 2 · الفصل ${c}: ${tried} من ${L.length} نماذج`,`Quiz 2 · chapter ${c}: ${tried} of ${L.length} models`);rs.textContent=QA('ابدأ الكويز من جديد','Start the quiz again');}
   else if(v==='fin'){const tried=FINALS.filter((_,k)=>state.mid[FN+k]!==undefined).length;document.getElementById('dots').innerHTML=FINALS.map((_,k)=>`<span class="dot ${state.mid[FN+k]!==undefined?'on':''}"></span>`).join('');document.getElementById('ptext').textContent=`${tried} of ${FINALS.length} final models`;rs.textContent='Start the final models again';}
-  else if(v==='code'){const tot=CODEX.n,dn=Object.keys(state.ex).filter(x=>/^cx/.test(x)).length;document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent=`Code practice: ${dn} of ${tot}`;rs.textContent='Start the practice again';
+  else if(v==='code'){const tot=CODEX.n,dn=Object.keys(state.ex).filter(x=>/^cx/.test(x)).length;document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent=`Code collection: ${dn} of ${tot}`;rs.textContent='Start the practice again';
     CODEX.L.forEach(([g])=>{const b=document.querySelector(`#cx-${g} .badge`),d=CODEX.G[g].filter((_,k)=>state.ex['cx'+g+'-'+k]).length;if(b)b.textContent=d?`${d}/${CODEX.G[g].length}`:''});
     const fb=document.querySelector('#cx-fin .badge'),fd=CODEX.F.filter((_,k)=>state.ex['cxf-'+k]).length;if(fb)fb.textContent=fd?`${fd}/${CODEX.F.length}`:'';}
   else if(v==='rev'){document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent='Final review: '+REVIEW.cards.length+' chapters';rs.textContent='Start from the beginning';}
@@ -8978,6 +9023,7 @@ function refresh(){
 }
 function show(view){
   if(!document.getElementById('v-'+view))view='c1';
+  if(view==='code'){if(state.view!=='code')CXMODE=null;cxApply();}
   state.view=view;save();
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',t.dataset.view===view?'page':'false'));
@@ -9009,7 +9055,7 @@ function init(){
   CHAPTERS.forEach(ch=>{const ws=ch.test.written.filter(w=>w.src);ws.forEach((t,k)=>{const el=document.getElementById(`rw${ch.num}-${k}`);if(el)taskBox(el,t,`rwa${ch.num}-${k}`,()=>!!state.ex['r'+ch.num+'-'+k],()=>{state.ex['r'+ch.num+'-'+k]=1;save()},`Question ${k+1} of ${ws.length}`)})});
   MIDTERMS.forEach((m,k)=>{if(!GENMID.includes(k))initMid(m,k+1)});
   FINALS.forEach((m,k)=>initMid(m,FN+k));
-  CODEX.L.forEach(([g])=>CODEX.G[g].forEach((it,k)=>taskBox(document.getElementById(`cxb-${g}-${k}`),it.w,`cxa-${g}-${k}`,()=>!!state.ex['cx'+g+'-'+k],()=>{state.ex['cx'+g+'-'+k]=1;save();refresh()},`${it.from} · Question ${k+1} of ${CODEX.G[g].length}`)));
+  CODEX.L.forEach(([g])=>CODEX.G[g].forEach((it,k)=>taskBox(document.getElementById(`cxb-${g}-${k}`),it.w,`cxa-${g}-${k}`,()=>!!state.ex['cx'+g+'-'+k],()=>{state.ex['cx'+g+'-'+k]=1;save();refresh()},`${esc(SRC[it.w.src]||it.from)}`)));
   CODEX.F.forEach((it,k)=>taskBox(document.getElementById(`cxb-f-${k}`),it.w,`cxa-f-${k}`,()=>!!state.ex['cxf-'+k],()=>{state.ex['cxf-'+k]=1;save();refresh()},`${it.from} · ${it.w.part}`));
   [6,7].forEach(c=>QUIZ2[c].forEach((m,k)=>initQ2(m,Q2N(c,k),k+1)));
   refresh();
