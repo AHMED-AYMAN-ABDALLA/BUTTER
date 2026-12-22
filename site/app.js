@@ -524,7 +524,7 @@ const NewCourses = (() => {
     if (!getMajor()) return false;
     const P = curMajor(), fr = FREE.find(x => x.id === m.id);
     if (fr && fr.col) return fr.col === P.col.id;   // a free course tied to one college
-    if (P.id === 'it') return !m.id.startsWith('b-');
+    if (P.id === 'it') return !/^[bs]-/.test(m.id);
     const ids = new Set([...P.levels.flatMap(L => L.plan.map(x => x.id)), ...P.tracks.flatMap(t => t.courses.map(x => x.id)), ...GENERAL.map(x => x.id)]);
     return ids.has(m.id);
   }
@@ -670,7 +670,7 @@ function landingHTML() {
   const genItems = GENERAL.filter(x => byId[x.id]);
   const freeItems = FREE.filter(x => byId[x.id]), freeSoon = FREE.filter(x => x.soon && !colOnly.has(x.id));
   const placed = new Set([...levels.flatMap(L => L.items.map(x => x.id)), ...elItems.map(x => x.id), ...genItems.map(x => x.id), ...freeItems.map(x => x.id)]);
-  const others = P.col.id === 'cs' ? metas.filter(m => !placed.has(m.id) && !m.id.startsWith('b-')) : [];   // computing majors also see the other computing courses; business does not
+  const others = P.col.id === 'cs' ? metas.filter(m => !placed.has(m.id) && !/^[bs]-/.test(m.id)) : [];   // computing majors also see the other computing courses; business does not
   const planOf = Object.fromEntries([...levels.flatMap(L => L.items), ...elItems, ...genItems, ...freeItems].map(x => [x.id, x]));
   const order = [...levels.flatMap(L => L.items.map(x => x.id)), ...elItems.map(x => x.id), ...genItems.map(x => x.id), ...freeItems.map(x => x.id), ...others.map(m => m.id)];
   const my = getMy().sort((a, b) => order.indexOf(a) - order.indexOf(b));
@@ -683,7 +683,7 @@ function landingHTML() {
   if (cur === 'free' && !freeItems.length && !freeSoon.length) cur = 'all';
   const lvName = L => T(`المستوى ${L.ord}`, `${LV_EN[L.n - 1]} level`);
   const chip = (v, label, has) => `<button type="button" class="lvchip${cur === v ? ' on' : ''}${has ? '' : ' empty'}" data-act="level" data-lv="${v}" aria-pressed="${cur === v}">${label}</button>`;
-  window.__CSRCH = metas.filter(m => P.col.id !== 'cs' || !m.id.startsWith('b-')).map(m => ({ id: m.id, ar: m.ar, en: m.en, code: (planOf[m.id] || {}).code || '' }));
+  window.__CSRCH = metas.filter(m => P.col.id !== 'cs' || !/^[bs]-/.test(m.id)).map(m => ({ id: m.id, ar: m.ar, en: m.en, code: (planOf[m.id] || {}).code || '' }));
   const chips = `<nav class="lvnav" aria-label="${T('المستويات', 'Levels')}">${chip('my', T('★ موادي', '★ My courses'), my.length)}${chip('all', T('كل المستويات', 'All levels'), 1)}${levels.map(L => chip(String(L.n), T(`المستوى ${L.n}`, `Level ${L.n}`), L.items.length || !isIT)).join('')}${tracks.length ? chip('el', T(P.elAr || 'المواد الاختيارية', P.elEn || 'Electives'), elItems.length || !isIT) : ''}${genItems.length ? chip('gen', T('المواد العامة', 'General courses'), genItems.length) : ''}${freeItems.length + freeSoon.length ? chip('free', T('المقررات الحرة', 'Free courses'), freeItems.length + freeSoon.length) : ''}${others.length ? chip('other', T('مواد أخرى', 'Other courses'), 1) : ''}</nav>`;
   const head = (n, title, sub) => `<div class="lvhead"><span class="lvnum">${n}</span><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div></div>`;
   const count = k => UI_EN() ? (k === 1 ? '1 course' : `${k} courses`) : (k === 1 ? 'مادة وحدة' : k === 2 ? 'مادتين' : `${k} مواد`);
@@ -1326,8 +1326,8 @@ const Stats = (() => {
   persist();
   const me = k => `people/${st.id}/${k}`;
   /* the database only takes course keys of letters and digits, so a business course id loses its hyphen there
-     (b-fin1100 is saved as bfin1100), the same way general courses are saved as g<id> */
-  const dbc = c => String(c).replace(/^b-/, 'b');
+     (b-fin1100 is saved as bfin1100, s-soc1213 as ssoc1213), the same way general courses are saved as g<id> */
+  const dbc = c => String(c).replace(/^([bs])-/, '$1');
   const mc = k => `people/${st.id}/c/${dbc(COURSE)}/${k}`;
   let onChange = null;
 
@@ -4461,7 +4461,7 @@ const Inbox = (() => {
       ? ['📚 طلب مادة · منصة زبدة', `المادة: ${rec.code ? codeAr(rec.code) + ' · ' : ''}${rec.cname}`, `متى أحتاجها: ${WHEN_AR[rec.when]}`, rec.msg ? `ملاحظة: ${rec.msg}` : '']
       : ['رسالة · منصة زبدة', `النوع: ${TOPIC_AR[rec.topic]}`, rec.course ? `المادة: ${(COURSE_META.find(x => x.id === rec.course) || {}).ar || rec.course}` : '', '', rec.msg, ''];
     const text = [...lines, rec.n ? `الاسم: ${rec.n}` : '', rec.contact ? `للتواصل: ${rec.contact}` : ''].filter((x, i, a) => x || (i && a[i - 1])).join('\n').trim();
-    if (rec.course) rec.course = rec.course.replace(/^b-/, 'b');   // the database takes course keys without a hyphen
+    if (rec.course) rec.course = rec.course.replace(/^([bs])-/, '$1');   // the database takes course keys without a hyphen
     S2.text = text; S2.busy = true; paint();
     let res = 'error'; try { res = await Stats.post({ [`inbox/${Stats.uid()}/${mid()}`]: rec, [`inboxLast/${Stats.uid()}`]: NOW }); } catch (e) {}
     if (res !== 'ok') { S2.busy = false; return fail(res === 'denied' ? T('أرسلت قبل شوي، انتظر نص دقيقة وجرّب مرة ثانية.', 'You just sent one; wait half a minute and try again.') : T('ما قدرنا نرسل الحين، تأكد من الإنترنت وجرّب مرة ثانية.', 'Could not send right now; check your connection and try again.')); }
