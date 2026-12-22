@@ -261,17 +261,17 @@
 
   /* ---------- site switches from the admin page (study/siteFlags, read-only for everyone) ---------- */
   const FK = 'zb-flags-v1';
-  let FL = (() => { const o = load(FK); return { hidePast: !!(o && o.hidePast === true) }; })();
+  /* Fail closed: collections stay hidden unless the admin page has explicitly set hidePast to false and the flag is readable. */
+  let FL = (() => { const o = load(FK); return { hidePast: !(o && o.hidePast === false) }; })();
   async function flagsLoad() {
     try {
-      const r = await fetch(`${DB}/siteFlags.json`, { cache: 'no-store' }); if (!r.ok) return;
-      const o = await r.json(), n = { hidePast: !!(o && o.hidePast === true) };
+      const r = await fetch(`${DB}/siteFlags.json`, { cache: 'no-store' });
+      const o = r.ok ? await r.json() : null, n = { hidePast: !(o && o.hidePast === false) };
       if (n.hidePast !== FL.hidePast) { FL = n; try { localStorage.setItem(FK, JSON.stringify(FL)); } catch (e) {} try { window.dispatchEvent(new CustomEvent('zflags')); } catch (e) {} }
     } catch (e) {}
   }
-  /* Owner's request: collections and past exams hidden for everyone, set in code (no database read needed). Set to false to bring them back. */
-  const HIDE_PAST_ALWAYS = true;
-  const hidePast = () => HIDE_PAST_ALWAYS || FL.hidePast;
+  /* Controlled only from the private admin page (it alone can write study/siteFlags). */
+  const hidePast = () => FL.hidePast;
 
   const ZScope = { KEY, hidePast, active, on, put, clear, revive, all: () => D, count, anyActive, open, toast, style, backup, restore, hook: null };
   window.ZScope = ZScope;
