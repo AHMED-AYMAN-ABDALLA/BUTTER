@@ -269,7 +269,9 @@
       if (n.hidePast !== FL.hidePast) { FL = n; try { localStorage.setItem(FK, JSON.stringify(FL)); } catch (e) {} try { window.dispatchEvent(new CustomEvent('zflags')); } catch (e) {} }
     } catch (e) {}
   }
-  const hidePast = () => FL.hidePast;
+  /* Owner's request: collections and past exams hidden for everyone, set in code (no database read needed). Set to false to bring them back. */
+  const HIDE_PAST_ALWAYS = true;
+  const hidePast = () => HIDE_PAST_ALWAYS || FL.hidePast;
 
   const ZScope = { KEY, hidePast, active, on, put, clear, revive, all: () => D, count, anyActive, open, toast, style, backup, restore, hook: null };
   window.ZScope = ZScope;
