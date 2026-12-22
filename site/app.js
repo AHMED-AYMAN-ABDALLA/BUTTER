@@ -572,7 +572,9 @@ const Finals = (() => {
     const same = pool.length && pool.every(r => r.date === first.date && r.time === first.time);
     const mine = g && code && p.doc ? pool.filter(r => r.doc === p.doc) : [];
     const head = mine.length ? mine[0] : same ? first : null;
-    if (s.hide) return `<section class="fxp mini" id="fxp" dir="${DIR()}"><span aria-hidden="true">📅</span><span>${T('الفاينل', 'Final')}${head ? `: ${esc(when(head).split(' · ')[0])}${s.nocd ? '' : ` · ${left(head)}`}` : ''}</span>${head && !s.nocd ? `<button type="button" class="text fxcdx" data-fx="nocd" title="${T('أخفِ كم باقي', 'Hide the countdown')}" aria-label="${T('أخفِ كم باقي', 'Hide the countdown')}">✕</button>` : ''}<button type="button" class="text" data-fx="show">${T('اعرض', 'Show')} ▾</button></section>`;
+    if (s.off && s.off[cid]) return '';   // the student removed the notice for this course
+    const offBtn = `<button type="button" class="text fxoff" data-fx="off" title="${T('إزالة الإشعار', 'Remove this notice')}" aria-label="${T('إزالة الإشعار', 'Remove this notice')}">${T('إزالة', 'Remove')} ✕</button>`;
+    if (s.hide) return `<section class="fxp mini" id="fxp" dir="${DIR()}"><span aria-hidden="true">📅</span><span>${T('الفاينل', 'Final')}${head ? `: ${esc(when(head).split(' · ')[0])}${s.nocd ? '' : ` · ${left(head)}`}` : ''}</span>${head && !s.nocd ? `<button type="button" class="text fxcdx" data-fx="nocd" title="${T('أخفِ كم باقي', 'Hide the countdown')}" aria-label="${T('أخفِ كم باقي', 'Hide the countdown')}">✕</button>` : ''}<button type="button" class="text" data-fx="show">${T('اعرض', 'Show')} ▾</button>${offBtn}</section>`;
     const seg = (k, v, label, on) => `<button type="button" class="fxs${on ? ' on' : ''}" data-fx="${k}" data-v="${esc(v)}" aria-pressed="${on}">${label}</button>`;
     const docs = []; pool.forEach(r => { if (!docs.includes(r.doc)) docs.push(r.doc); });
     docs.sort((a, b) => a.replace(/^(أ\.د\.|د\.|أ\.)/, '').localeCompare(b.replace(/^(أ\.د\.|د\.|أ\.)/, ''), 'ar'));
@@ -590,7 +592,7 @@ const Finals = (() => {
     }
     const star = mine.some(r => /\*/.test(r.room));
     return `<section class="fxp" id="fxp" dir="${DIR()}">
-      <div class="fxh"><span class="fxi" aria-hidden="true">📅</span><b>${T('موعد الفاينل', 'Final exam')}</b>${head ? (s.nocd ? `<button type="button" class="text fxcd" data-fx="cd">${T('اعرض كم باقي', 'Show the countdown')}</button>` : `<span class="fxleft">${left(head)}</span><button type="button" class="text fxcdx" data-fx="nocd" title="${T('أخفِ كم باقي', 'Hide the countdown')}" aria-label="${T('أخفِ كم باقي', 'Hide the countdown')}">✕</button>`) : ''}<button type="button" class="text fxhide" data-fx="hide">${T('أخفِ', 'Hide')} ▴</button></div>
+      <div class="fxh"><span class="fxi" aria-hidden="true">📅</span><b>${T('موعد الفاينل', 'Final exam')}</b>${head ? (s.nocd ? `<button type="button" class="text fxcd" data-fx="cd">${T('اعرض كم باقي', 'Show the countdown')}</button>` : `<span class="fxleft">${left(head)}</span><button type="button" class="text fxcdx" data-fx="nocd" title="${T('أخفِ كم باقي', 'Hide the countdown')}" aria-label="${T('أخفِ كم باقي', 'Hide the countdown')}">✕</button>`) : ''}<button type="button" class="text fxhide" data-fx="hide">${T('أخفِ', 'Hide')} ▴</button>${offBtn}</div>
       <div class="fxctl"><div class="fxsegs">${seg('g', 'm', T('طلاب', 'Students'), g === 'm')}${seg('g', 'f', T('طالبات', 'Female students'), g === 'f')}</div>
       ${D.codes.length > 1 ? `<div class="fxsegs">${D.codes.map(c => seg('code', c.code, `${esc(c.code)} · ${esc(c.name)}`, c.code === code)).join('')}</div>` : ''}${ctl}</div>
       ${body}
@@ -606,6 +608,7 @@ const Finals = (() => {
   }
   function act(k, v) {
     const s = st(), p = s.pick[COURSE] = s.pick[COURSE] || {};
+    if (k === 'off') { s.off = Object.assign({}, s.off, { [COURSE]: 1 }); put(s); return paint(); }
     if (k === 'hide') s.hide = true; else if (k === 'show') s.hide = false; else if (k === 'nocd') s.nocd = true; else if (k === 'cd') s.nocd = false;
     else if (k === 'g') { s.g = v; p.doc = ''; } else if (k === 'code') { p.code = v; p.doc = ''; } else if (k === 'doc') p.doc = v;
     put(s); paint();
