@@ -463,7 +463,10 @@ const Join = (() => {
 
 window.__zteamOpen = () => { try { if (!sessionStorage.getItem('zteam-seen')) { sessionStorage.setItem('zteam-seen', '1'); Stats.mark('team'); } } catch (e) { Stats.mark('team'); } };
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.zcard[data-tm]'); if (a) Stats.mark(a.dataset.tm); }, true);
+/* «فريق زبدة» hidden by the owner's request (22 Dec 2026); set TEAM_HIDDEN=false to show it again — cards, data and the join form are kept */
+const TEAM_HIDDEN = true;
 function teamHTML() {
+  if (TEAM_HIDDEN) return '';
   const card = m => `<a class="zcard" data-tm="tm${m.ini.toLowerCase()}" href="${m.url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(T(m.ar, m.en))}، ${esc(T(m.tar, m.ten))}: ${T('الملف في LinkedIn', 'LinkedIn profile')}">
       <span class="zcover" aria-hidden="true"></span>${m.f ? `<span class="zbadge">${T('المؤسس', 'Founder')}</span>` : ''}
       <span class="zav" aria-hidden="true">${m.img ? `<img src="${m.img}" alt="">` : m.ini}</span>
