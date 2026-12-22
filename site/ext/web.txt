@@ -6159,7 +6159,8 @@ const CODEX=(()=>{const seen=new Set(),G={html:[],css:[],js:[],php:[]},F=[];
  return {G,F,L,old,n:L.reduce((a,[g])=>a+G[g].length,0)+F.length}})();
 const app=document.getElementById('app');
 const PASTFIN=MIDTERMS.map((m,k)=>/^Final/.test(m.title)?k:-1).filter(k=>k>=0);
-const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`الفصل ${ch.num}`,sub:ch.short})),{id:'rev',label:'المراجعة',sub:'ليلة الفاينل'},{id:'fin',label:'نماذج الفاينل',sub:`${FINALS.length+PASTFIN.length} نماذج`},{id:'mid',label:'نماذج الميد',sub:`${MIDTERMS.length-PASTFIN.length} نماذج`},{id:'code',label:'تدريبات الأكواد',sub:`${CODEX.n} تدريب`}];
+const GENMID=MIDTERMS.map((m,k)=>/^Mock Midterm [34]$/.test(m.title)?k:-1).filter(k=>k>=0);
+const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`الفصل ${ch.num}`,sub:ch.short})),{id:'rev',label:'المراجعة',sub:'ليلة الفاينل'},{id:'fin',label:'نماذج الفاينل',sub:`${FINALS.length+PASTFIN.length} نماذج`},{id:'mid',label:'نماذج الميد',sub:`${MIDTERMS.length-PASTFIN.length-GENMID.length} نماذج`},{id:'code',label:'تدريبات الأكواد',sub:`${CODEX.n} تدريب`}];
 app.innerHTML=`<nav class="tabs" aria-label="الفصول"><div class="tabin">${tabs.map(t=>`<button type="button" class="tab" data-view="${t.id}"><b>${t.label}</b><small>${t.sub}</small></button>`).join('')}</div></nav>
  ${CHAPTERS.map(chapterHTML).join('')}
  ${revHTML()}
@@ -6173,7 +6174,7 @@ app.innerHTML=`<nav class="tabs" aria-label="الفصول"><div class="tabin">${
    <div class="lbody">${CODEX.old.map(c=>`<h3 class="parth">الفصل ${c.num} · ${c.title}</h3>${c.code.map(([t,lang,src])=>`<p class="note"><b>${t}</b></p><pre dir="ltr" data-lang="${lang}">${hlCode(src,lang)}</pre>`).join('')}`).join('')}</div></section>
  </div>
  <div class="view" id="v-fin" hidden><header class="chead"><p class="course">IT1390 · Mock finals</p><h1>نماذج الفاينل</h1></header>${PASTFIN.map(k=>midHTML(MIDTERMS[k],k+1)).join('')}${FINALS.map((m,k)=>midHTML(m,FN+k)).join('')}</div>
- <div class="view" id="v-mid" hidden><header class="chead"><p class="course">IT1390 · Mock midterms</p><h1>نماذج الميد</h1><p class="lead">${MIDTERMS_INTRO}</p></header>${MIDTERMS.map((m,k)=>PASTFIN.includes(k)?'':midHTML(m,k+1)).join('')}</div>
+ <div class="view" id="v-mid" hidden><header class="chead"><p class="course">IT1390 · Mock midterms</p><h1>نماذج الميد</h1><p class="lead">${MIDTERMS_INTRO}</p></header>${MIDTERMS.map((m,k)=>PASTFIN.includes(k)||GENMID.includes(k)?'':midHTML(m,k+1)).join('')}</div>
  ${[6,7].map(c=>`<div class="view" id="v-q2c${c}" hidden><header class="chead"><p class="course">IT1390 · Quiz 2</p><h1>${QA('كويز 2 · الفصل '+c,'Quiz 2 · Chapter '+c)} (${c===6?'PHP':'JavaScript'})</h1><p class="lead">${QA('التحديد: الفصل '+c+' بس. 3 نماذج، كل نموذج 10 اختيار و5 صح وخطأ وسؤالين كتابة. جاوب وبعدين صحّح، والكتابي يتصحح كل سؤال لحاله.','Scope: chapter '+c+' only. 3 models, each with 10 multiple choice, 5 true/false and 2 written questions. Answer, then grade; each written question is checked on its own.')}</p></header>${QUIZ2[c].map((m,k)=>q2HTML(m,Q2N(c,k),k+1)).join('')}</div>`).join('')}`;
 
 function refresh(){
@@ -6183,7 +6184,7 @@ function refresh(){
       const s=document.getElementById(`l${c}-${i}`);s.classList.toggle('done',d);s.querySelector('.badge').textContent=d?'✓ مكتمل':'';document.getElementById(`p${c}-${i}`).hidden=!d});
     const f=document.getElementById('lf'+c),fd=!!state.test[c];f.classList.toggle('done',fd);f.querySelector('.badge').textContent=fd?'مكتمل':'';
     const cnt=ch.lessons.filter((_,k)=>done(c,k+1)).length,tb=document.querySelector(`.tab[data-view="c${c}"] small`);tb.textContent=`${ch.short} · ${cnt}/${ch.lessons.length}`});
-  MIDTERMS.forEach((m,k)=>{const s=state.mid[k+1],b=document.querySelector(`#mid${k+1} .badge`);b.textContent=s!==undefined?`أفضل نتيجة ${s}/${m.mc.length+m.tf.length}`:''});
+  MIDTERMS.forEach((m,k)=>{const s=state.mid[k+1],b=document.querySelector(`#mid${k+1} .badge`);if(b)b.textContent=s!==undefined?`أفضل نتيجة ${s}/${m.mc.length+m.tf.length}`:''});
   FINALS.forEach((m,k)=>{const s=state.mid[FN+k],b=document.querySelector(`#mid${FN+k} .badge`);if(b)b.textContent=s!==undefined?`أفضل نتيجة ${s}/${m.mc.length+m.tf.length}`:''});
   const v=state.view||'c1',rs=document.getElementById('reset');
   [6,7].forEach(c=>QUIZ2[c].forEach((m,k)=>{const s=state.q2[Q2N(c,k)],b=document.querySelector(`#mid${Q2N(c,k)} .badge`);if(b)b.textContent=s!==undefined?QA(`أفضل نتيجة ${s}/${m.mc.length+m.tf.length}`,`Best score ${s}/${m.mc.length+m.tf.length}`):''}));
@@ -6196,7 +6197,7 @@ function refresh(){
     const fb=document.querySelector('#cx-fin .badge'),fd=CODEX.F.filter((_,k)=>state.ex['cxf-'+k]).length;if(fb)fb.textContent=fd?`${fd}/${CODEX.F.length}`:'';}
   else if(v==='rev'){document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent='المراجعة: '+REVIEW.cards.length+' فصول';rs.textContent='ابدأ من جديد';}
   else if(v==='mid'){const tried=MIDTERMS.filter((_,k)=>state.mid[k+1]!==undefined).length;
-    document.getElementById('dots').innerHTML=MIDTERMS.map((_,k)=>`<span class="dot ${state.mid[k+1]!==undefined?'on':''}" title="النموذج ${k+1}"></span>`).join('');
+    document.getElementById('dots').innerHTML=MIDTERMS.map((_,k)=>GENMID.includes(k)?'':`<span class="dot ${state.mid[k+1]!==undefined?'on':''}" title="النموذج ${k+1}"></span>`).join('');
     document.getElementById('ptext').textContent=`${tried} من ${MIDTERMS.length} نماذج`;rs.textContent='ابدأ النماذج من جديد';}
   else{const ch=CHAPTERS.find(x=>'c'+x.num===v)||CHAPTERS[0],c=ch.num,cnt=ch.lessons.filter((_,k)=>done(c,k+1)).length;
     document.getElementById('dots').innerHTML=ch.lessons.map((_,k)=>`<span class="dot ${done(c,k+1)?'on':''}" title="الدرس ${k+1}"></span>`).join('');
@@ -6233,7 +6234,7 @@ function init(){
       ch.test.written.forEach((t,k)=>taskBox(document.getElementById(`ew${c}-${k}`),t,`eta${c}-${k}`,()=>!!state.ex[c+'-'+k],()=>{state.ex[c+'-'+k]=1;save()},`سؤال كتابي ${k+1} من ${ch.test.written.length}`))}
   });
   CHAPTERS.forEach(ch=>{const ws=ch.test.written.filter(w=>w.src);ws.forEach((t,k)=>{const el=document.getElementById(`rw${ch.num}-${k}`);if(el)taskBox(el,t,`rwa${ch.num}-${k}`,()=>!!state.ex['r'+ch.num+'-'+k],()=>{state.ex['r'+ch.num+'-'+k]=1;save()},`سؤال ${k+1} من ${ws.length}`)})});
-  MIDTERMS.forEach((m,k)=>initMid(m,k+1));
+  MIDTERMS.forEach((m,k)=>{if(!GENMID.includes(k))initMid(m,k+1)});
   FINALS.forEach((m,k)=>initMid(m,FN+k));
   CODEX.L.forEach(([g])=>CODEX.G[g].forEach((it,k)=>taskBox(document.getElementById(`cxb-${g}-${k}`),it.w,`cxa-${g}-${k}`,()=>!!state.ex['cx'+g+'-'+k],()=>{state.ex['cx'+g+'-'+k]=1;save();refresh()},`${it.from} · سؤال ${k+1} من ${CODEX.G[g].length}`)));
   CODEX.F.forEach((it,k)=>taskBox(document.getElementById(`cxb-f-${k}`),it.w,`cxa-f-${k}`,()=>!!state.ex['cxf-'+k],()=>{state.ex['cxf-'+k]=1;save();refresh()},`${it.from} · ${it.w.part}`));
@@ -8931,7 +8932,8 @@ const CODEX=(()=>{const seen=new Set(),G={html:[],css:[],js:[],php:[]},F=[];
  return {G,F,L,old,n:L.reduce((a,[g])=>a+G[g].length,0)+F.length}})();
 const app=document.getElementById('app');
 const PASTFIN=MIDTERMS.map((m,k)=>/^Final/.test(m.title)?k:-1).filter(k=>k>=0);
-const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`Chapter ${ch.num}`,sub:ch.short})),{id:'rev',label:'Final review',sub:'Night before the final'},{id:'fin',label:'Mock finals',sub:`${FINALS.length+PASTFIN.length} models`},{id:'mid',label:'Mock midterms',sub:`${MIDTERMS.length-PASTFIN.length} models`},{id:'code',label:'Code practice',sub:`${CODEX.n} exercises`}];
+const GENMID=MIDTERMS.map((m,k)=>/^Mock Midterm [34]$/.test(m.title)?k:-1).filter(k=>k>=0);
+const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`Chapter ${ch.num}`,sub:ch.short})),{id:'rev',label:'Final review',sub:'Night before the final'},{id:'fin',label:'Mock finals',sub:`${FINALS.length+PASTFIN.length} models`},{id:'mid',label:'Mock midterms',sub:`${MIDTERMS.length-PASTFIN.length-GENMID.length} models`},{id:'code',label:'Code practice',sub:`${CODEX.n} exercises`}];
 app.innerHTML=`<nav class="tabs" aria-label="Chapters"><div class="tabin">${tabs.map(t=>`<button type="button" class="tab" data-view="${t.id}"><b>${t.label}</b><small>${t.sub}</small></button>`).join('')}</div></nav>
  ${CHAPTERS.map(chapterHTML).join('')}
  ${revHTML()}
@@ -8945,7 +8947,7 @@ app.innerHTML=`<nav class="tabs" aria-label="Chapters"><div class="tabin">${tabs
    <div class="lbody">${CODEX.old.map(c=>`<h3 class="parth">Chapter ${c.num} · ${c.title}</h3>${c.code.map(([t,lang,src])=>`<p class="note"><b>${t}</b></p><pre dir="ltr" data-lang="${lang}">${hlCode(src,lang)}</pre>`).join('')}`).join('')}</div></section>
  </div>
  <div class="view" id="v-fin" hidden><header class="chead"><p class="course">IT1390 · Mock finals</p><h1>Mock finals</h1></header>${PASTFIN.map(k=>midHTML(MIDTERMS[k],k+1)).join('')}${FINALS.map((m,k)=>midHTML(m,FN+k)).join('')}</div>
- <div class="view" id="v-mid" hidden><header class="chead"><p class="course">IT1390 · Mock midterms</p><h1>Mock midterms</h1><p class="lead">${MIDTERMS_INTRO}</p></header>${MIDTERMS.map((m,k)=>PASTFIN.includes(k)?'':midHTML(m,k+1)).join('')}</div>
+ <div class="view" id="v-mid" hidden><header class="chead"><p class="course">IT1390 · Mock midterms</p><h1>Mock midterms</h1><p class="lead">${MIDTERMS_INTRO}</p></header>${MIDTERMS.map((m,k)=>PASTFIN.includes(k)||GENMID.includes(k)?'':midHTML(m,k+1)).join('')}</div>
  ${[6,7].map(c=>`<div class="view" id="v-q2c${c}" hidden><header class="chead"><p class="course">IT1390 · Quiz 2</p><h1>${QA('كويز 2 · الفصل '+c,'Quiz 2 · Chapter '+c)} (${c===6?'PHP':'JavaScript'})</h1><p class="lead">${QA('التحديد: الفصل '+c+' بس. 3 نماذج، كل نموذج 10 اختيار و5 صح وخطأ وسؤالين كتابة. جاوب وبعدين صحّح، والكتابي يتصحح كل سؤال لحاله.','Scope: chapter '+c+' only. 3 models, each with 10 multiple choice, 5 true/false and 2 written questions. Answer, then grade; each written question is checked on its own.')}</p></header>${QUIZ2[c].map((m,k)=>q2HTML(m,Q2N(c,k),k+1)).join('')}</div>`).join('')}`;
 
 function refresh(){
@@ -8955,7 +8957,7 @@ function refresh(){
       const s=document.getElementById(`l${c}-${i}`);s.classList.toggle('done',d);s.querySelector('.badge').textContent=d?'✓ Complete':'';document.getElementById(`p${c}-${i}`).hidden=!d});
     const f=document.getElementById('lf'+c),fd=!!state.test[c];f.classList.toggle('done',fd);f.querySelector('.badge').textContent=fd?'Complete':'';
     const cnt=ch.lessons.filter((_,k)=>done(c,k+1)).length,tb=document.querySelector(`.tab[data-view="c${c}"] small`);tb.textContent=`${ch.short} · ${cnt}/${ch.lessons.length}`});
-  MIDTERMS.forEach((m,k)=>{const s=state.mid[k+1],b=document.querySelector(`#mid${k+1} .badge`);b.textContent=s!==undefined?`Best score ${s}/${m.mc.length+m.tf.length}`:''});
+  MIDTERMS.forEach((m,k)=>{const s=state.mid[k+1],b=document.querySelector(`#mid${k+1} .badge`);if(b)b.textContent=s!==undefined?`Best score ${s}/${m.mc.length+m.tf.length}`:''});
   FINALS.forEach((m,k)=>{const s=state.mid[FN+k],b=document.querySelector(`#mid${FN+k} .badge`);if(b)b.textContent=s!==undefined?`Best score ${s}/${m.mc.length+m.tf.length}`:''});
   const v=state.view||'c1',rs=document.getElementById('reset');
   [6,7].forEach(c=>QUIZ2[c].forEach((m,k)=>{const s=state.q2[Q2N(c,k)],b=document.querySelector(`#mid${Q2N(c,k)} .badge`);if(b)b.textContent=s!==undefined?QA(`أفضل نتيجة ${s}/${m.mc.length+m.tf.length}`,`Best score ${s}/${m.mc.length+m.tf.length}`):''}));
@@ -8968,7 +8970,7 @@ function refresh(){
     const fb=document.querySelector('#cx-fin .badge'),fd=CODEX.F.filter((_,k)=>state.ex['cxf-'+k]).length;if(fb)fb.textContent=fd?`${fd}/${CODEX.F.length}`:'';}
   else if(v==='rev'){document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent='Final review: '+REVIEW.cards.length+' chapters';rs.textContent='Start from the beginning';}
   else if(v==='mid'){const tried=MIDTERMS.filter((_,k)=>state.mid[k+1]!==undefined).length;
-    document.getElementById('dots').innerHTML=MIDTERMS.map((_,k)=>`<span class="dot ${state.mid[k+1]!==undefined?'on':''}" title="Model ${k+1}"></span>`).join('');
+    document.getElementById('dots').innerHTML=MIDTERMS.map((_,k)=>GENMID.includes(k)?'':`<span class="dot ${state.mid[k+1]!==undefined?'on':''}" title="Model ${k+1}"></span>`).join('');
     document.getElementById('ptext').textContent=`${tried} of ${MIDTERMS.length} models`;rs.textContent='Restart the models';}
   else{const ch=CHAPTERS.find(x=>'c'+x.num===v)||CHAPTERS[0],c=ch.num,cnt=ch.lessons.filter((_,k)=>done(c,k+1)).length;
     document.getElementById('dots').innerHTML=ch.lessons.map((_,k)=>`<span class="dot ${done(c,k+1)?'on':''}" title="Lesson ${k+1}"></span>`).join('');
@@ -9005,7 +9007,7 @@ function init(){
       ch.test.written.forEach((t,k)=>taskBox(document.getElementById(`ew${c}-${k}`),t,`eta${c}-${k}`,()=>!!state.ex[c+'-'+k],()=>{state.ex[c+'-'+k]=1;save()},`Written question ${k+1} of ${ch.test.written.length}`))}
   });
   CHAPTERS.forEach(ch=>{const ws=ch.test.written.filter(w=>w.src);ws.forEach((t,k)=>{const el=document.getElementById(`rw${ch.num}-${k}`);if(el)taskBox(el,t,`rwa${ch.num}-${k}`,()=>!!state.ex['r'+ch.num+'-'+k],()=>{state.ex['r'+ch.num+'-'+k]=1;save()},`Question ${k+1} of ${ws.length}`)})});
-  MIDTERMS.forEach((m,k)=>initMid(m,k+1));
+  MIDTERMS.forEach((m,k)=>{if(!GENMID.includes(k))initMid(m,k+1)});
   FINALS.forEach((m,k)=>initMid(m,FN+k));
   CODEX.L.forEach(([g])=>CODEX.G[g].forEach((it,k)=>taskBox(document.getElementById(`cxb-${g}-${k}`),it.w,`cxa-${g}-${k}`,()=>!!state.ex['cx'+g+'-'+k],()=>{state.ex['cx'+g+'-'+k]=1;save();refresh()},`${it.from} · Question ${k+1} of ${CODEX.G[g].length}`)));
   CODEX.F.forEach((it,k)=>taskBox(document.getElementById(`cxb-f-${k}`),it.w,`cxa-f-${k}`,()=>!!state.ex['cxf-'+k],()=>{state.ex['cxf-'+k]=1;save();refresh()},`${it.from} · ${it.w.part}`));
