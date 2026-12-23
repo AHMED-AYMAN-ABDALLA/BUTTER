@@ -7087,8 +7087,8 @@ ZB.chapters.push({
      "h": "Locks",
      "hAr": "الأقفال",
      "en": "• **X** (lock-X): the item can be read and written. **S** (lock-S): read only.\n• X-lock is requested with the **lock-X** instruction, S-lock with **lock-S**.\n• Lock requests are made **by the programmer** to the **concurrency-control manager**; the transaction proceeds only once the request is granted.\n\n||S|X|\n|**S**|true|false|\n|**X**|false|false|\n\n• **Any number** of transactions can hold S on an item; if one holds X no other may hold any lock on it.\n• If a lock cannot be granted, the requester **waits** until all incompatible locks are released.\n• Example T2: lock-S(A) read(A) unlock(A) lock-S(B) read(B) unlock(B) display(A + B) → locking alone is **not sufficient** for serializability (if A and B are updated in between, the sum is wrong). A **locking protocol** is a set of rules for requesting and releasing locks that restricts the possible schedules.",
-     "ar": "الـ **lock** طريقة نمنع فيها التعارض: الـ transaction تقفل العنصر قبل ما تستخدمه:\n- **X (exclusive، lock-X)**: تقدر **تقرأ وتكتب** العنصر.\n- **S (shared، lock-S)**: تقدر **تقرأ بس**.\n- الطلبات تروح لـ **concurrency-control manager**، والـ transaction ما تكمل إلا بعد ما ينعطى القفل.\n\n**جدول التوافق (هل ينعطى القفل الجديد؟):**\n\n||S|X|\n|**S**|true|false|\n|**X**|false|false|\n\n- **أي عدد** من الـ transactions يقدرون يمسكون S على نفس العنصر بنفس الوقت (قراءة مع قراءة ما تضر).\n- لو وحدة ماسكة **X**، ما أحد ثاني يقدر ياخذ أي قفل على العنصر.\n- لو القفل ما ينعطى، الطالب **ينتظر** لين تنفك كل الأقفال المتعارضة.\n- مثال T2: lock-S(A) read(A) unlock(A) lock-S(B) read(B) unlock(B) display(A + B). الأقفال **لحالها ما تكفي**: لو أحد عدّل A و B بين ما T2 فك قفل A وقفل B، بيطلع المجموع غلط. عشان كذا نحتاج **locking protocol**: قواعد لطلب الأقفال وفكها تحدد الـ schedules المسموحة.",
-     "ex": "قاعة مكتبة: أي عدد طلاب يقرون نفس الكتاب المرجعي بنفس الوقت (S). لكن لو أحد بيعدّل الكتاب (X)، ما أحد ثاني يمسكه لين يخلص.",
+     "ar": "**ليش نحتاج الأقفال؟** لما أكثر من transaction تشتغل بنفس الوقت على نفس البيانات، ممكن وحدة تخرّب شغل الثانية. الحل: قبل ما الـ transaction تلمس أي عنصر (مثل A)، **تقفله** أول.\n\n**فيه نوعين من الأقفال:**\n\n|القفل|الأمر|وش يسمح|\n|**S** (shared)|`lock-S(A)`|**قراءة بس**|\n|**X** (exclusive)|`lock-X(A)`|**قراءة وكتابة**|\n\n**مين يعطي الأقفال؟** المبرمج يحط أوامر القفل في الكود، والطلب يروح لـ **concurrency-control manager**. والـ transaction ما تكمل إلا لما ينعطى لها القفل.\n\n**متى ينعطى القفل؟ (جدول التوافق)**\n\n|المطلوب \\ الموجود|S|X|\n|**S**|✓ ينعطى|✗ ينتظر|\n|**X**|✗ ينتظر|✗ ينتظر|\n\n- **S مع S:** مسموح. أي عدد يقرون نفس العنصر بنفس الوقت، لأن القراءة ما تضر.\n- **أي شي مع X:** ممنوع. لو وحدة ماسكة X، ما أحد ثاني ياخذ أي قفل على نفس العنصر.\n- **لو القفل ما ينعطى:** اللي طلبه **ينتظر** لين تنفك الأقفال المتعارضة، وبعدها ينعطى له.\n\n**هل الأقفال لحالها تكفي؟ لا.** مثال T2:\n1. `lock-S(A)` ثم `read(A)` ثم `unlock(A)`\n2. `lock-S(B)` ثم `read(B)` ثم `unlock(B)`\n3. `display(A + B)`\n\nبين ما T2 فكت A وقفلت B، ممكن transaction ثانية تعدّل A و B، فيطلع المجموع غلط. عشان كذا نحتاج **locking protocol**: قواعد ثابتة لطلب الأقفال وفكها، يمشي عليها الكل.",
+     "ex": "مثل كتاب في المكتبة: أي عدد طلاب يقدرون **يقرونه** بنفس الوقت (S). لكن لو موظف بيعدّل فيه (X)، يمسكه لحاله وما أحد ثاني يقرب منه لين يخلص.",
      "z": [
       {
        "t": "Shared and exclusive locks",
@@ -7106,8 +7106,8 @@ ZB.chapters.push({
      "h": "Two-phase locking (2PL)",
      "hAr": "Two-phase locking (2PL)",
      "en": "• **Growing**: may obtain locks, may not release. **Shrinking**: may release, may not obtain.\n• Ensures conflict-serializable schedules; the order is that of the **lock points** (where each acquired its final lock).\n• **Lock conversions**: first phase: lock-S, lock-X, and **upgrade** S → X. Second phase: release S and X, and **downgrade** X → S. Still relies on the programmer to insert the instructions.",
-     "ar": "**Two-phase locking (2PL)** بروتوكول يضمن إن الـ schedule **conflict serializable**. كل transaction تمر بمرحلتين:\n- **Growing phase (مرحلة النمو)**: تاخذ أقفال، وما تفك أي قفل.\n- **Shrinking phase (مرحلة الانكماش)**: تفك أقفال، وما تاخذ أي قفل جديد.\n- بمجرد ما تفك أول قفل، ما تقدر تاخذ قفل جديد.\n- الترتيب التسلسلي المكافئ هو ترتيب **lock points** (اللحظة اللي أخذت فيها كل transaction آخر قفل).\n- **تحويل الأقفال (lock conversions)**: في المرحلة الأولى نقدر **نرفع** S إلى X (**upgrade**). وفي المرحلة الثانية نقدر **ننزّل** X إلى S (**downgrade**).\n- لكن لسا يعتمد على المبرمج يحط أوامر القفل في أماكنها.",
-     "ex": "مثل تجهيز سفرة: تجيب كل الأغراض اللي تحتاجها أول (growing)، وبعد ما تبدأ ترجّع الأغراض ما تجيب شي جديد (shrinking).",
+     "ar": "**Two-phase locking (2PL)** هو أشهر locking protocol، وفكرته إن حياة كل transaction تنقسم **لمرحلتين بالترتيب**:\n\n|المرحلة|تاخذ أقفال؟|تفك أقفال؟|\n|1. **Growing**: النمو|✓ نعم|✗ لا|\n|2. **Shrinking**: الانكماش|✗ لا|✓ نعم|\n\n**القاعدة اللي تحفظها:** أول ما تفك **أي** قفل، تدخل مرحلة الـ shrinking، وبعدها **ممنوع** تاخذ قفل جديد.\n\n**كيف أعرف إن transaction ماشية على 2PL؟**\n1. لف على أوامرها من فوق لتحت.\n2. دوّر على أول `unlock`.\n3. لو لقيت بعده أي `lock` ← **مو 2PL**. لو ما لقيت ← **2PL**.\n\n**وش يضمن؟** الـ schedule يكون **conflict serializable**. والترتيب التسلسلي المكافئ هو ترتيب **lock points**، يعني اللحظة اللي أخذت فيها كل transaction آخر قفل لها.\n\n**تحويل الأقفال (lock conversions):**\n\n|التحويل|التغيير|في أي مرحلة؟|\n|**Upgrade**|من S إلى X|في **Growing**، لأنه زي ما ياخذ قفل أقوى|\n|**Downgrade**|من X إلى S|في **Shrinking**، لأنه زي ما يفك جزء من القفل|\n\n**انتبه:** الـ 2PL **ما يمنع الـ deadlock**، ولسا يعتمد على المبرمج يحط أوامر القفل في أماكنها.",
+     "ex": "مثل الطبخ: أول تجيب كل الأغراض اللي تحتاجها من الثلاجة (growing). وأول ما ترجّع أول غرض للثلاجة، ما يصير ترجع تطلّع شي جديد (shrinking).",
      "z": [
       {
        "t": "Two-phase locking (2PL)",
@@ -7127,8 +7127,8 @@ ZB.chapters.push({
      "h": "Starvation",
      "hAr": "Starvation",
      "en": "• When the concurrency-control manager is badly designed: a transaction waits for X while a sequence of others are granted S on the same item, or **the same transaction is repeatedly rolled back** due to deadlocks.\n• Reasons: an unfair waiting scheme (priority queue), the same victim chosen repeatedly, a resource leak, a denial-of-service attack.",
-     "ar": "الـ **starvation** يعني transaction تنتظر **للأبد** وما تاخذ دورها، ويصير لما الـ concurrency-control manager مصمم بشكل سيئ:\n- مثال: transaction تبي X على عنصر، وكل شوي تجي transactions ثانية تاخذ S عليه، فما يفضى العنصر لها أبدًا.\n- أو **نفس الـ transaction ترجع (rollback) كل مرة** بسبب الـ deadlocks.\n- أسبابه: طريقة انتظار غير عادلة (priority queue)، اختيار نفس الضحية كل مرة، تسرّب الموارد (resource leak)، أو هجوم denial-of-service.",
-     "ex": "شخص واقف في طابور، وكل شوي يجي أحد له أولوية ويتقدم عليه، فما يوصل دوره أبدًا.",
+     "ar": "**Starvation** يعني التجويع: transaction **تنتظر وتنتظر وما يجي دورها أبدًا**، وممكن ما تخلص نهائيًا.\n\n**متى يصير؟** لما الـ concurrency-control manager مصمم بشكل سيئ. مثالين من السلايد:\n1. **ينتظر X وغيره ياخذ S:** T1 تبي `lock-X(A)`، بس A عليها S. وكل شوي تجي transaction جديدة تطلب S، فتنعطى لها لأن S مع S مسموح. وهكذا A ما تفضى أبدًا لـ T1.\n2. **نفس الـ transaction ترجع كل مرة:** كل ما يصير deadlock يختارونها هي الضحية وترجع (rollback).\n\n**أسبابه (4):**\n- طريقة انتظار **غير عادلة**، مثل priority queue.\n- اختيار **نفس الضحية** (victim) كل مرة.\n- تسرّب الموارد (**resource leak**).\n- هجوم **denial-of-service**.\n\n**الفرق عن الـ deadlock:** في الـ deadlock **محد** يتحرك أبدًا. في الـ starvation الباقين يشتغلون عادي، بس **وحدة** بالذات ما يجي دورها.",
+     "ex": "شخص واقف في طابور مخبز، وكل شوي يجي واحد \"له أولوية\" ويتقدم عليه. المخبز شغال والناس تاخذ خبزها، بس هو بالذات ما يوصل دوره أبدًا.",
      "z": [
       {
        "t": "Starvation",
@@ -7145,8 +7145,8 @@ ZB.chapters.push({
      "h": "The lock manager and lock table",
      "hAr": "الـ lock manager والـ lock table",
      "en": "• A **separate process** receiving lock/unlock requests and replying with a grant (or asking for a rollback on deadlock); the requester waits for the reply.\n• The **lock table**: an in-memory hash table indexed on the item name, recording granted locks, pending requests and the lock type.\n• A new request is added to **the end of the queue** and granted if compatible with all earlier locks. An unlock deletes the request and checks the later ones.\n• If a transaction **aborts**, all its waiting and granted requests are deleted; the manager **may keep a list of locks held by each transaction** to do this efficiently.",
-     "ar": "الـ **lock manager** هو المسؤول عن الأقفال:\n- **process منفصل** يستقبل طلبات القفل والفك، ويرد بالموافقة (أو يطلب rollback لو فيه deadlock). والطالب ينتظر الرد.\n- **Lock table**: جدول hash في الذاكرة، مفهرس باسم العنصر، يسجل الأقفال الممنوحة والطلبات المنتظرة ونوع كل قفل.\n- أي طلب جديد يروح **آخر الطابور**، وينعطى لو يتوافق مع كل الأقفال اللي قبله.\n- لما ينفك قفل، ينحذف الطلب ونشيّك على الطلبات اللي بعده.\n- لو transaction **انلغت (abort)**، تنحذف كل طلباتها (المنتظرة والممنوحة). وعشان يسويها بسرعة، ممكن يحتفظ **بقائمة الأقفال لكل transaction**.",
-     "ex": "مثل موظف استقبال عنده دفتر الغرف: يسجل مين ماسك كل غرفة ومين ينتظرها، ولما تفضى غرفة يعطيها لأول واحد في الطابور.",
+     "ar": "**Lock manager:** هو \"الموظف\" المسؤول عن الأقفال:\n- **process منفصل**، والـ transactions ترسل له طلبات القفل والفك.\n- يرد بـ **موافقة** (lock grant)، أو يطلب من الـ transaction ترجع (**rollback**) لو فيه deadlock.\n- اللي طلب القفل **ينتظر** لين يجيه الرد.\n\n**Lock table:** \"الدفتر\" اللي يسجل فيه:\n- جدول **hash في الذاكرة**، مفهرس باسم العنصر (A, B, …).\n- لكل عنصر: مين **أخذ** قفل عليه، ومين **ينتظر**، ونوع كل قفل (S أو X).\n\n**كيف يشتغل؟ خطوة بخطوة:**\n1. **طلب جديد** ← ينضاف **آخر الطابور** حق العنصر، وينعطى لو يتوافق مع كل الأقفال اللي قبله.\n2. **فك قفل (unlock)** ← ينحذف الطلب، ونشيّك على الطلبات اللي بعده: هل تقدر تنعطى الحين؟\n3. **transaction انلغت (abort)** ← تنحذف **كل** طلباتها، المنتظرة والممنوحة. وعشان يسويها بسرعة، الـ lock manager ممكن يحتفظ **بقائمة الأقفال لكل transaction**.",
+     "ex": "مثل موظف الاستقبال في فندق ومعه دفتر الغرف: يكتب مين ساكن كل غرفة ومين ينتظرها. لما تفضى غرفة يعطيها لأول واحد في الطابور، ولو نزيل ألغى حجزه يشطب كل حجوزاته من الدفتر.",
      "z": [
       {
        "t": "Lock manager / lock table",
@@ -7496,8 +7496,8 @@ ZB.chapters.push({
      "h": "The example",
      "hAr": "المثال",
      "en": "T3 holds X(B) and T4 holds S(A); T4 requests lock-S(B) and waits for T3, and T3 requests lock-X(A) and waits for T4 → neither can proceed = **deadlock**; one must be rolled back and its locks released. 2PL does **not** ensure freedom from deadlocks.",
-     "ar": "الـ **deadlock** يصير لما كل transaction تنتظر الثانية، فما أحد يقدر يكمل:\n- T3 ماسكة **X(B)**، و T4 ماسكة **S(A)**.\n- T4 تطلب lock-S(B) فتنتظر T3 تفك B.\n- T3 تطلب lock-X(A) فتنتظر T4 تفك A.\n- الاثنين ينتظرون بعض للأبد = **deadlock**. الحل: نرجّع وحدة منهم (rollback) ونفك أقفالها.\n- **انتبه:** الـ 2PL **ما يمنع** الـ deadlock.",
-     "ex": "سيارتين في شارع ضيق كل وحدة من جهة: كل وحدة تنتظر الثانية ترجع، ولو ما رجعت وحدة منهم ما أحد يمشي.",
+     "ar": "**Deadlock (الجمود):** مجموعة transactions، **كل وحدة تنتظر وحدة ثانية من نفس المجموعة**، فمحد يقدر يكمل أبدًا.\n\n**مثال السلايد خطوة بخطوة:**\n\n|الخطوة|T3|T4|وش يصير|\n|1|`lock-X(B)`| |T3 تمسك B|\n|2| |`lock-S(A)`|T4 تمسك A|\n|3| |`lock-S(B)`|T4 **تنتظر** T3 تفك B|\n|4|`lock-X(A)`| |T3 **تنتظر** T4 تفك A|\n\nالحين T3 تنتظر T4، و T4 تنتظر T3. **محد يتحرك = deadlock.**\n\n**الحل:** نختار وحدة منهم **ونرجّعها (rollback)** ونفك أقفالها، فالثانية تكمل.\n\n**انتبه:** حتى لو الـ transactions ماشية على **2PL**، ممكن يصير deadlock. الـ 2PL **ما يمنعه**.",
+     "ex": "سيارتين في شارع ضيق، كل وحدة جاية من جهة ووقفت قدام الثانية. كل وحدة تنتظر الثانية ترجع، فلو محد رجع، ما أحد يمشي أبدًا. الحل إن وحدة منهم ترجع لورا.",
      "z": [
       {
        "t": "Deadlock",
@@ -7514,8 +7514,8 @@ ZB.chapters.push({
      "h": "Detection: the wait-for graph",
      "hAr": "الكشف: wait-for graph",
      "en": "• G = (V, E): vertices are all transactions, and **Ti → Tj** means Ti waits for Tj to release an item.\n• The edge is inserted when Ti requests an item held by Tj and removed when Tj no longer holds an item Ti needs.\n• **Deadlock if and only if there is a cycle**; the detection algorithm runs **periodically**. (Not the precedence graph!)",
-     "ar": "نكتشف الـ deadlock بالـ **wait-for graph**:\n- نرسم كل الـ transactions، والسهم **Ti → Tj** يعني Ti **تنتظر** Tj تفك عنصر.\n- السهم ينضاف لما Ti تطلب عنصر ماسكته Tj، وينشال لما Tj تفك العنصر.\n- **فيه deadlock إذا وفقط إذا فيه دائرة** في الرسمة. والنظام يشغّل خوارزمية الكشف **كل فترة**.\n- **لا تخلطه** مع الـ precedence graph: الـ precedence graph للـ serializability، والـ wait-for graph للـ deadlock.",
-     "ex": "T1 تنتظر T2، و T2 تنتظر T3، و T3 تنتظر T1: الأسهم تسوي دائرة، فهذا deadlock.",
+     "ar": "**كيف نكتشف الـ deadlock؟ بالـ wait-for graph.**\n\n**طريقة الرسم:**\n1. كل transaction نرسمها **دائرة** (عقدة).\n2. لو **Ti تنتظر Tj** (Ti طلبت عنصر ماسكته Tj) نرسم سهم: **Ti → Tj**.\n3. السهم **يطلع من اللي ينتظر** و**يروح للي ماسك القفل**.\n4. السهم ينشال لما Tj تفك العنصر اللي Ti تبيه.\n\n**القاعدة:** فيه deadlock **إذا وفقط إذا** فيه **دائرة** (cycle) في الرسمة.\n\n**مثال الفاينل:** الأسهم T1 → T2، و T2 → T3، و T3 → T1، و T4 → T1.\n- T1 → T2 → T3 → T1 تسوي **دائرة** ← **فيه deadlock**.\n- T4 تنتظر T1 بس **مو داخل الدائرة**، يعني T4 متأثرة بس مو سبب الـ deadlock.\n\n**متى نفحص؟** النظام يشغّل خوارزمية كشف الدوائر **كل فترة** (periodically).\n\n**لا تخلط:**\n\n|الرسمة|السهم يعني|نستخدمها لـ|\n|**Wait-for graph**|Ti **تنتظر** Tj|كشف الـ **deadlock**|\n|**Precedence graph**|Ti **قبل** Tj في عملية متعارضة|فحص الـ **serializability**|",
+     "ex": "T1 تنتظر T2، و T2 تنتظر T3، و T3 تنتظر T1: لو مشيت مع الأسهم ترجع لنفس المكان، فهذي دائرة = deadlock. زي ثلاث أشخاص كل واحد ماسك مفتاح الثاني.",
      "z": [
       {
        "t": "Wait-for graph",
@@ -7533,8 +7533,8 @@ ZB.chapters.push({
      "h": "Prevention",
      "hAr": "المنع (prevention)",
      "en": "• **Pre-declaration**: each transaction locks **all** its items before it begins.\n• **Partial ordering**: items may be locked only in the specified order.\n• Allocating resources so that a deadlock never occurs.\n\n|Ti requests a lock held by Tj|Wait-die (non-preemptive)|Wound-wait (preemptive)|\n|Ti **older** (smaller TS)|Ti **waits**|Ti **wounds** Tj (Tj rolled back)|\n|Ti **younger** (larger TS)|Ti **dies** (rolled back)|Ti **waits**|\n\n|Difference|Wait-die|Wound-wait|\n|Technique|**non-preemptive**|**preemptive**|\n|Older transaction|**must wait** for the younger one to release its items|**never waits** for a younger one|\n|Aborts and rollbacks|**more** (higher)|**fewer** (lesser)|\n\n• Wound-wait gives **more preference to older** transactions; the wounded younger one restarts after a short delay.\n• A rolled-back transaction restarts after a random delay **with its original timestamp** → older ones have precedence → **no starvation**.",
-     "ar": "طرق **منع** الـ deadlock قبل ما يصير:\n- **Pre-declaration**: كل transaction تقفل **كل** العناصر اللي تحتاجها **قبل** ما تبدأ.\n- **Partial ordering**: تقفل العناصر بترتيب محدد للكل (مثل أبجديًا)، فما يصير انتظار دائري.\n- توزيع الموارد بطريقة ما يصير فيها deadlock.\n\nوفيه طريقتين تعتمد على **timestamp (TS)**، والأقدم TS حقه أصغر:\n\n|Ti تطلب قفل ماسكته Tj|Wait-die (non-preemptive)|Wound-wait (preemptive)|\n|Ti **أقدم** (TS أصغر)|Ti **تنتظر**|Ti **تجرح** Tj (ترجّعها)|\n|Ti **أحدث** (TS أكبر)|Ti **تموت** (ترجع)|Ti **تنتظر**|\n\n**الفرق بينهم (سلايد 7.20):**\n\n|الفرق|Wait-die|Wound-wait|\n|نوع الطريقة|**non-preemptive** (ما ينتزع القفل)|**preemptive** (ينتزع القفل)|\n|الأقدم|**لازم ينتظر** الأحدث لين يفك|**ما ينتظر أبدًا** الأحدث|\n|عدد الـ aborts والـ rollbacks|**أكثر**|**أقل**|\n\n- **طريقة الحفظ:** في الاثنين، **الأحدث هو اللي يرجع دايمًا**، والأقدم ما يرجع.\n- اللي يرجع يبدأ من جديد بعد وقت عشوائي **بنفس الـ timestamp الأصلي**، فيصير أقدم مع الوقت وياخذ أولوية، فما يصير **starvation**.",
-     "ex": "Wait-die: الكبير ينتظر الصغير، والصغير ينسحب لو لقى الكبير ماسك شي. Wound-wait: الكبير يزيح الصغير، والصغير ينتظر الكبير.",
+     "ar": "**منع (prevention) الـ deadlock** يعني نخلي النظام **ما يدخل** في deadlock أصلًا. فيه 3 طرق عامة:\n1. **Pre-declaration:** كل transaction تقفل **كل** العناصر اللي تحتاجها **قبل** ما تبدأ.\n2. **Partial ordering:** نرتب العناصر (مثل A ثم B ثم C)، والكل يقفل **بنفس الترتيب**، فما يصير انتظار دائري.\n3. توزيع الموارد بطريقة ما يصير فيها deadlock.\n\n**وطريقتين بالـ timestamp (TS):** كل transaction تاخذ رقم وقت لما تبدأ. **الأقدم = TS أصغر.**\n\n**السؤال دايمًا:** Ti **تطلب** قفل، و Tj **ماسكته**. وش يصير لـ Ti؟\n\n|الحالة|Wait-die|Wound-wait|\n|Ti **أقدم**، يعني TS أصغر|Ti **تنتظر**|Ti **تجرح** Tj، يعني Tj ترجع|\n|Ti **أحدث**، يعني TS أكبر|Ti **تموت**، يعني Ti ترجع|Ti **تنتظر**|\n\n**طريقة الحفظ:** في الطريقتين **الأحدث هو اللي يرجع دايمًا**، والأقدم ما يرجع أبدًا. الفرق بس في مين يطلب:\n- **Wait-die:** الأقدم يطلب ← **ينتظر**. الأحدث يطلب ← **يموت**.\n- **Wound-wait:** الأقدم يطلب ← **يجرح** الأحدث. الأحدث يطلب ← **ينتظر**.\n\n**مثال:** TS(T1) = 5 و TS(T2) = 10، يعني T1 أقدم.\n- T1 تطلب قفل ماسكته T2: في wait-die **T1 تنتظر**، وفي wound-wait **T2 ترجع**.\n- T2 تطلب قفل ماسكته T1: في wait-die **T2 ترجع**، وفي wound-wait **T2 تنتظر**.\n\n**الفرق بينهم (سلايد 7.20):**\n\n|الفرق|Wait-die|Wound-wait|\n|نوع الطريقة|**non-preemptive**: ما ياخذ القفل من أحد|**preemptive**: ياخذ القفل من الأحدث|\n|الأقدم|**ممكن ينتظر** الأحدث|**ما ينتظر أبدًا** الأحدث|\n|عدد الـ aborts والـ rollbacks|**أكثر**|**أقل**|\n\n**ليش ما يصير starvation؟** اللي يرجع يبدأ من جديد **بنفس الـ timestamp القديم**، فمع الوقت يصير هو الأقدم وياخذ الأولوية.",
+     "ex": "Wait-die: الكبير بالعمر ينتظر الصغير يخلص، والصغير لو لقى الكبير ماسك شي ينسحب ويرجع بعدين. Wound-wait: الكبير يزيح الصغير ويكمل، والصغير ينتظر الكبير بأدب. وفي الحالتين الصغير هو اللي يطلع.",
      "z": [
       {
        "t": "Wait-die vs wound-wait",
@@ -7554,8 +7554,8 @@ ZB.chapters.push({
      "h": "Timeout",
      "hAr": "Timeout",
      "en": "• A transaction waits for a lock only **a specified time**; if not granted → rollback and restart → **deadlocks are not possible**.\n• Simple, but **starvation is possible**, and a good timeout value is hard to choose.",
-     "ar": "**Timeout**: الـ transaction تنتظر القفل **مدة محددة بس**:\n- لو ما انعطت القفل خلال المدة، ترجع (rollback) وتبدأ من جديد، فما يمكن يصير deadlock دائم.\n- **مميزاتها**: بسيطة.\n- **عيوبها**: ممكن يصير **starvation**، وصعب نختار المدة المناسبة (لو قصيرة ترجع معاملات ما كان فيها deadlock، ولو طويلة ننتظر كثير).",
-     "ex": "مثل لو اتصلت على أحد وما رد خلال 30 ثانية تقفل وتعيد الاتصال بعدين، بدل ما تنتظر على الخط للأبد.",
+     "ar": "**Timeout-based scheme:** الـ transaction تنتظر القفل **مدة محددة بس**.\n\n**كيف يشتغل؟**\n1. الـ transaction تطلب قفل وتنتظر.\n2. لو انعطى القفل خلال المدة ← تكمل عادي.\n3. لو ما انعطى خلال المدة ← **ترجع (rollback) وتبدأ من جديد**.\n\n**النتيجة:** ما يمكن يصير deadlock دائم، لأن محد ينتظر للأبد.\n\n|المميزات|العيوب|\n|**بسيطة** وسهلة التطبيق|ممكن يصير **starvation** (نفس الـ transaction ترجع كل مرة)|\n| |**صعب نختار المدة**: لو قصيرة ترجع transactions ما كان فيها deadlock، ولو طويلة ننتظر كثير|\n\n**انتبه:** الـ timeout يمنع **الـ deadlock**، بس **ما يمنع الـ starvation**.",
+     "ex": "مثل لو اتصلت على أحد وما رد خلال 30 ثانية: تقفل وتعيد الاتصال بعدين، بدل ما تنتظر على الخط للأبد. بس لو كل مرة تقفل بدري، ممكن ما تكلمه أبدًا (starvation).",
      "z": [
       {
        "t": "Timeout-based scheme",
@@ -7573,8 +7573,8 @@ ZB.chapters.push({
      "h": "Recovery",
      "hAr": "الاسترداد (recovery)",
      "en": "• Choose a **victim** with minimum cost and roll it back.\n• **Total rollback** (abort and restart) or roll back **only as far as needed** to break the deadlock (more effective).\n• **Starvation** if the same victim is always chosen → include **the number of rollbacks** in the cost.",
-     "ar": "**التعافي (recovery)** بعد ما نكتشف deadlock:\n- نختار **ضحية (victim)**: الـ transaction اللي تكلفة إرجاعها أقل، ونرجّعها.\n- الإرجاع يا يكون **كامل (total rollback)**: نلغيها ونبدأها من جديد. يا **جزئي**: نرجعها بس للنقطة اللي تفك الـ deadlock، وهذا أكفأ.\n- لو نختار نفس الضحية كل مرة يصير **starvation**، فالحل نحسب **عدد مرات الإرجاع** ضمن التكلفة.",
-     "ex": "في زحمة شارع ضيق، نرجّع السيارة اللي مشت أقل مسافة لأن رجوعها أسهل. ولو رجعناها كم مرة، المرة الجاية نعطيها أولوية.",
+     "ar": "**Recovery (التعافي):** وش نسوي **بعد** ما نكتشف deadlock؟ نكسر الدائرة بثلاث خطوات:\n\n**1. نختار ضحية (victim):** الـ transaction اللي **تكلفة إرجاعها أقل**، مثل اللي شغلت أقل وقت أو عندها أقفال أقل.\n\n**2. نقرر كم نرجعها (rollback):**\n\n|النوع|وش يصير|\n|**Total rollback**|نلغي الـ transaction كاملة ونبدأها من جديد|\n|**Partial rollback**|نرجعها **بس للنقطة اللي تكسر الـ deadlock**، وهذا **أكفأ**|\n\n**3. ننتبه من الـ starvation:** لو نختار **نفس الضحية** كل مرة، ما راح تخلص أبدًا. **الحل:** نحسب **عدد مرات الإرجاع** ضمن التكلفة، فاللي رجعناها كثير ما نختارها مرة ثانية.",
+     "ex": "في زحمة الشارع الضيق، نرجّع السيارة اللي مشت أقل مسافة، لأن رجوعها أسهل. ولو رجعنا نفس السيارة كم مرة، المرة الجاية نعطيها الأولوية عشان توصل.",
      "z": [
       {
        "t": "Deadlock recovery",
@@ -7591,10 +7591,10 @@ ZB.chapters.push({
     }
    ],
    "sum": {
-    "rel": "**Deadlock** = مجموعة transactions كل وحدة **تنتظر وحدة ثانية من نفس المجموعة**. نكشفه بالـ **wait-for graph** (Ti → Tj = Ti ينتظر Tj): **deadlock ⇔ دائرة**. نمنعه بالـ pre-declaration أو ترتيب العناصر أو الـ timestamps: **wait-die** (الأقدم ينتظر، الأصغر يموت) و**wound-wait** (الأقدم يجرح الأصغر، الأصغر ينتظر).",
+    "rel": "**Deadlock** = مجموعة transactions كل وحدة **تنتظر وحدة ثانية من نفس المجموعة**. نكشفه بالـ **wait-for graph** (Ti → Tj = Ti ينتظر Tj): **deadlock ⇔ دائرة**. نمنعه بالـ pre-declaration أو ترتيب العناصر أو الـ timestamps: **wait-die** (الأقدم ينتظر، والأحدث يموت) و**wound-wait** (الأقدم يجرح الأحدث، والأحدث ينتظر).",
     "diff": [
      "✗ الـ deadlock بالـ precedence graph ← ✓ بالـ wait-for graph",
-     "✗ wait-die: الأصغر ينتظر ← ✓ الأصغر يموت",
+     "✗ wait-die: الأحدث ينتظر ← ✓ الأحدث يموت",
      "✗ اللي يرجع ياخذ timestamp جديد ← ✓ نفس الـ timestamp",
      "✗ timeout يمنع الـ starvation ← ✓ يمنع الـ deadlock بس، الـ starvation ممكن",
      "✗ سهم الـ wait-for من الماسك للطالب ← ✓ من الطالب للماسك"
@@ -7603,8 +7603,8 @@ ZB.chapters.push({
      "Deadlock: مجموعة transactions كل وحدة تنتظر ثانية منهم",
      "Wait-for graph: سهم `Ti → Tj` يعني Ti ينتظر Tj، وفيه deadlock إذا وبس إذا فيه دائرة",
      "نكشف الـ deadlock بالـ wait-for graph، مو بالـ precedence graph",
-     "Wait-die: الأقدم ينتظر، والأصغر يموت (يتراجع)",
-     "Wound-wait: الأقدم يجرح الأصغر (يرجّعه)، والأصغر ينتظر",
+     "Wait-die: الأقدم ينتظر، والأحدث يموت (يتراجع)",
+     "Wound-wait: الأقدم يجرح الأحدث (يرجّعه)، والأحدث ينتظر",
      "الـ transaction اللي ترجع تبدأ بنفس الـ timestamp القديم، عشان ما يصير starvation",
      "طرق المنع: إعلان كل الأقفال مسبقًا، أو ترتيب العناصر، أو timestamps، أو timeout",
      "الـ recovery: نختار ضحية (victim) ونرجّعها، كاملة أو جزئيًا"
@@ -12135,7 +12135,9 @@ function inAr1(s) {
     const seg = m[0];
     if (!/[A-Za-z0-9ΣβεσμαΔθφλω√∞⌈⌊]/.test(seg)) continue;
     let L = 0, R = seg.length;
-    const trim = () => { while (L < R && (EDGE.test(seg[L]) || (seg[L] === '\u0001' && L + 1 < R && EDGE.test(seg[L + 1]) && false))) L++; while (R > L && EDGE.test(seg[R - 1])) R--; };
+    const trim = () => { let ch = true; while (ch) { ch = false;
+      while (L < R && (EDGE.test(seg[L]) || seg[L] === '\u0001')) { L++; ch = true; }
+      while (R > L && (EDGE.test(seg[R - 1]) || seg[R - 1] === '\u0001' || /[(\[{]/.test(seg[R - 1]))) { R--; ch = true; } } };
     trim();
     let core = seg.slice(L, R);
     while (/[)\]}]$/.test(core) && opens(core) < closes(core)) { R--; core = seg.slice(L, R); }
