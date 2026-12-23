@@ -11498,17 +11498,7 @@ ZB.examSets = [
   ZB.chapters.forEach(c => c.units.forEach(u => [...u.qs, ...(u.more || [])].forEach(relabel)));
   (ZB.examSets || []).forEach(s => s.papers.forEach(p => p.sections.forEach(se => (se.qs || []).forEach(relabel))));
   w10.forEach(w => { if (/2026 Q[356]/.test(w.part || '') && w.src === 'Midterm 2026') { w.src = T1; w.title = (w.title || '').replace(/Midterm 2026/g, T1); } });
-  /* older final papers that repeat questions of this exam move to their own set «اختبارات سابقة» (Past exams);
-     they stay in the final set's list behind the scenes, so saved scores and paper numbers do not change */
-  const KEYS = [/dense index/i, /setAutoCommit/, /10,000 pages/, /R\.SID\s*<\s*S\.SID/, /2026 Q[356]/, /T1 → T2, T2 → T3, T3 → T1/];
-  const hits = pp => pp.sections.some(se => (se.qs || []).concat(se.items || []).some(q => KEYS.some(r => r.test([q.q, q.prompt, q.part].join(' ')))));
-  const moved = fin.papers.filter(pp => pp !== paper && hits(pp));
-  if (moved.length && !ZB.examSets.some(x => x.id === 'past')) {
-    moved.forEach(pp => { pp.movedTo = 'past'; });
-    ZB.examSets.push({ id: 'past', label: 'Past exams', title: 'Past exams · اختبارات سابقة', scope: 'Older final papers with questions repeated in Final 2026', chs: [1, 2, 3, 4, 5, 6, 7], papers: moved,
-      lead: 'Older compiled final papers whose questions also came in the Final 2026 paper. The clean Final 2026 paper is in the Final exam section.',
-      srcnote: 'Each paper shows only the exam type and year.' });
-  }
+  /* older final papers that repeat questions of this exam stay in the Final exam set as past papers (no separate «Past exams» card) */
 })();
 </script>
 <script>
