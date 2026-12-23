@@ -145,6 +145,7 @@ function render(keep) {
   app.innerHTML = S.screen === 'dates' ? Dates.pageHTML() : S.screen === 'profile' ? Profile.html() : S.screen === 'plan' ? Plan.html() : S.screen === 'landing' || S.screen === 'ext' || !COURSE ? landingHTML() : S.screen === 'chapters' ? chaptersHTML() : S.screen === 'review' ? reviewHTML() : S.screen === 'home' ? homeHTML() : S.screen === 'summary' ? slideHTML() : specialHTML();
   { const b = app.querySelector('.bar'); if (b && Plan.has()) b.insertAdjacentHTML('afterend', Plan.strip()); }
   Plan.paintOverlays();
+  if (window.__RV) { window.__RV.paint(app); window.__RV.show(); }
   if (S.screen === 'summary' && finishedReading()) { if (SLIDES[S.slide].explore) buildExplore(); if (!S.runs[S.slide]) S.runs[S.slide] = newRun(SLIDES[S.slide].qs); renderQuiz(); }
   if (S.screen === 'special') renderQuiz();
   if (keep) window.scrollTo({ top: y, behavior: 'instant' });
@@ -4763,6 +4764,106 @@ Stats.onChange(() => render());
 setTimeout(() => Replies.load(), 400);
 Stats.visit();
 render();
+/* ===================== آراء الطلاب وتجربتهم =====================
+   1) every student rates the platform once (1 to 5 stars required, comment optional), asked as soon as they are in
+      (after the name step). The rating goes to study/reviews/{uid}; the device remembers it was sent.
+   2) the home page shows a moving strip of the reviews the admin approved: study/reviewsPub (public, built by the
+      admin page only, already without the hidden names or comments, in the admin's order). */
+const Reviews = (() => {
+  const KEY = 'zb-review-v1', SKIP = 'zb-review-skip', MAXC = 300;
+  let open = false, pub = null, loading = false, stars = 0, busy = false, err = '';
+  const BADMSG = () => T('لا يمكنك كتابة هذا التعليق', 'You cannot write this comment');
+  const rude = v => { v = String(v || '').trim(); if (!v) return false; if (/[<>{}\[\]\\]/.test(v)) return true; try { return NameCheck.rudeText(v); } catch (e) { return false; } };
+  const done = () => { try { return !!localStorage.getItem(KEY); } catch (e) { return false; } };
+  const skipped = () => { try { return sessionStorage.getItem(SKIP) === '1'; } catch (e) { return false; } };
+  const css = `.rvov{position:fixed;inset:0;z-index:9999;background:rgba(15,15,25,.55);display:flex;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(3px)}
+.rvbox{background:var(--surface,#fff);color:var(--ink,#222);border-radius:18px;max-width:420px;width:100%;padding:1.4rem 1.3rem 1.2rem;box-shadow:0 20px 60px rgba(0,0,0,.25);text-align:center}
+.rvbox h2{margin:.1rem 0 .3rem;font-size:1.25rem}.rvbox p{margin:.2rem 0 .8rem;color:var(--muted,#666);line-height:1.6;font-size:.95rem}
+.rvstars{display:flex;justify-content:center;gap:.35rem;direction:ltr;margin:.6rem 0 .2rem}.rvstars button{font-size:2.1rem;line-height:1;background:none;border:0;cursor:pointer;color:var(--line,#ccc);padding:.1rem;transition:transform .1s,color .1s}
+.rvstars button.on{color:#f5b301}.rvstars button:hover{transform:scale(1.12)}.rvlbl{min-height:1.3em;font-weight:700;color:var(--accent,#c2410c);margin-bottom:.6rem}
+.rvbox textarea{width:100%;box-sizing:border-box;min-height:84px;border:1px solid var(--line,#ddd);border-radius:10px;padding:.6rem .7rem;font:inherit;background:var(--bg,#fafafa);color:inherit;resize:vertical}
+.rvbox textarea.bad{border-color:var(--bad,#b91c1c);background:var(--bad-soft,#fef2f2)}.rvbad{font-weight:700}
+.rvcnt{font-size:.78rem;color:var(--muted,#888);text-align:left;margin:.2rem 0 .6rem}.rverr{color:var(--bad,#b91c1c);font-size:.88rem;margin:.3rem 0}
+.rvsend{width:100%;padding:.75rem;border:0;border-radius:12px;background:var(--accent,#c2410c);color:var(--on-accent,#fff);font:inherit;font-weight:700;font-size:1rem;cursor:pointer}.rvsend[disabled]{opacity:.45;cursor:not-allowed}
+.rvlater{background:none;border:0;color:var(--muted,#888);font:inherit;font-size:.85rem;margin-top:.6rem;cursor:pointer;text-decoration:underline}
+.rvstrip{margin:.4rem 0 1.1rem;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rvhead{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;margin:.2rem 0 .5rem}.rvhead h2{font-size:1.05rem;margin:0}.rvhead small{color:var(--muted,#888)}
+.rvtrack{display:flex;gap:.8rem;width:max-content;animation:rvmove var(--rvdur,40s) linear infinite}.rvstrip:hover .rvtrack{animation-play-state:paused}
+@keyframes rvmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.rvcard{flex:0 0 auto;width:250px;direction:rtl;text-align:right;background:var(--surface,#fff);border:1px solid var(--line,#e5e5e5);border-radius:14px;padding:.7rem .85rem;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.rvcard .st{color:#f5b301;letter-spacing:1px;font-size:.95rem;direction:ltr;unicode-bidi:isolate;text-align:right}.rvcard q{display:block;margin:.35rem 0;line-height:1.55;font-size:.9rem;quotes:none;color:var(--ink,#222)}
+.rvcard b{font-size:.82rem;color:var(--accent,#c2410c)}
+@media (prefers-reduced-motion:reduce){.rvtrack{animation:none}.rvstrip{overflow-x:auto}}`;
+  function style() { if (document.getElementById('rvcss')) return; const s = document.createElement('style'); s.id = 'rvcss'; s.textContent = css; document.head.appendChild(s); }
+  const LBL = () => [T('اختر عدد النجوم', 'Pick the stars'), T('سيئة', 'Poor'), T('مقبولة', 'Fair'), T('جيدة', 'Good'), T('ممتازة', 'Very good'), T('رهيبة!', 'Excellent!')];
+  function boxHTML() {
+    const txt = (document.getElementById('rvtxt') || {}).value || '';
+    return `<div class="rvbox" role="dialog" aria-modal="true" aria-labelledby="rvt" dir="${DIR()}">
+      <h2 id="rvt">${T('قيّم تجربتك مع زُبدة', 'Rate your Zobdah experience')}</h2>
+      <p>${T('رأيك يهمنا ويساعدنا نطوّر المنصة. اختر عدد النجوم، والتعليق اختياري.', 'Your opinion helps us improve. Pick the stars; the comment is optional.')}</p>
+      <div class="rvstars" role="radiogroup" aria-label="${T('عدد النجوم', 'Stars')}">${[1, 2, 3, 4, 5].map(n => `<button type="button" role="radio" aria-checked="${stars === n}" aria-label="${n}" data-rvs="${n}" class="${n <= stars ? 'on' : ''}">★</button>`).join('')}</div>
+      <div class="rvlbl">${LBL()[stars]}</div>
+      <textarea id="rvtxt" maxlength="${MAXC}" placeholder="${T('اكتب رأيك أو تجربتك (اختياري)', 'Your opinion or experience (optional)')}">${esc(txt)}</textarea>
+      <p class="rverr rvbad" role="alert" ${rude(txt) ? '' : 'hidden'}>⛔ ${BADMSG()}</p>
+      <div class="rvcnt"><span id="rvn">${txt.length}</span> / ${MAXC}</div>
+      ${err ? `<p class="rverr" role="alert">${err}</p>` : ''}
+      <button type="button" class="rvsend" data-rvsend="1" ${stars && !busy && !rude(txt) ? '' : 'disabled'}>${busy ? T('جاري الإرسال…', 'Sending…') : T('أرسل التقييم', 'Send')}</button>
+      ${err ? `<button type="button" class="rvlater" data-rvlater="1">${T('أكمل الحين، واطلبه مني لاحقًا', 'Continue now, ask me later')}</button>` : ''}
+    </div>`;
+  }
+  function paintBox() { const ov = document.getElementById('rvov'); if (ov) ov.innerHTML = boxHTML(); }
+  function show() {
+    if (open || done() || skipped() || !Stats.name() || Stats.banned()) return;
+    style(); open = true;
+    const ov = document.createElement('div'); ov.id = 'rvov'; ov.className = 'rvov'; document.body.appendChild(ov); paintBox();
+    ov.addEventListener('click', onClick); ov.addEventListener('input', e => { if (e.target.id !== 'rvtxt') return; const n = document.getElementById('rvn'); if (n) n.textContent = e.target.value.length;
+      const bad = rude(e.target.value), b = ov.querySelector('[data-rvsend]'), m = ov.querySelector('.rvbad');
+      e.target.classList.toggle('bad', bad); if (m) m.hidden = !bad; if (b) b.disabled = bad || !stars || busy; });
+    ov.addEventListener('keydown', e => { if (e.key === 'Escape') e.preventDefault(); });
+    setTimeout(() => { const b = ov.querySelector('[data-rvs]'); if (b) b.focus(); }, 50);
+  }
+  function close() { const ov = document.getElementById('rvov'); if (ov) ov.remove(); open = false; }
+  async function onClick(e) {
+    const s = e.target.closest('[data-rvs]'); if (s) { stars = +s.dataset.rvs; err = ''; paintBox(); const b = document.querySelector(`[data-rvs="${stars}"]`); if (b) b.focus(); return; }
+    if (e.target.closest('[data-rvlater]')) { try { sessionStorage.setItem(SKIP, '1'); } catch (x) {} return close(); }
+    if (!e.target.closest('[data-rvsend]') || !stars || busy) return;
+    const c = ((document.getElementById('rvtxt') || {}).value || '').replace(/\s+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, MAXC);
+    if (rude(c)) { paintBox(); return; }
+    busy = true; paintBox();
+    const rec = { s: stars, n: String(Stats.name() || '').slice(0, 30), t: { '.sv': 'timestamp' } }; if (c) rec.c = c;
+    let r = 'error'; try { r = await Stats.post({ [`reviews/${Stats.uid()}`]: rec }); } catch (x) {}
+    busy = false;
+    if (r === 'ok') { try { localStorage.setItem(KEY, JSON.stringify({ s: stars, t: Date.now() })); } catch (x) {} close(); toast(T('شكرًا! وصل تقييمك 💛', 'Thank you! Your rating was sent.')); return; }
+    if (r === 'denied') { try { sessionStorage.setItem(SKIP, '1'); } catch (x) {} close(); toast(T('شكرًا لك 💛', 'Thank you!')); return; }
+    err = r === 'denied' ? T('ما قدرنا نستقبل التقييم الحين.', 'We could not take the rating right now.') : T('ما قدرنا نرسل، تأكد من الاتصال وجرّب مرة ثانية.', 'Could not send. Check your connection and try again.');
+    paintBox();
+  }
+  function toast(m) { const t = document.createElement('div'); t.textContent = m; t.setAttribute('role', 'status');
+    t.style.cssText = 'position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);background:var(--ink,#222);color:var(--surface,#fff);padding:.6rem 1rem;border-radius:12px;z-index:9999;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.2)';
+    document.body.appendChild(t); setTimeout(() => t.remove(), 3500); }
+  /* the moving strip on the home page */
+  async function load() {
+    if (pub || loading) return; loading = true;
+    try { const r = await fetch(`${STATS_DB}/reviewsPub.json`, { cache: 'no-store' }); const o = r.ok ? await r.json() : null;
+      pub = Object.values(o && typeof o === 'object' ? o : {}).filter(x => x && x.s >= 1 && x.s <= 5).sort((a, b) => (a.o || 0) - (b.o || 0)); } catch (e) { pub = []; }
+    loading = false; if (pub.length) paint();
+  }
+  const card = x => `<div class="rvcard"><div class="st" aria-label="${x.s} / 5">${'★'.repeat(x.s)}${'☆'.repeat(5 - x.s)}</div>${x.c ? `<q dir="auto">${esc(String(x.c).slice(0, 300))}</q>` : ''}<b>${x.n ? esc(String(x.n).slice(0, 30)) : T('طالب في زُبدة', 'A Zobdah student')}</b></div>`;
+  function paint(root) {
+    root = root || document.getElementById('app'); if (!root) return;
+    const nav = root.querySelector('.lvnav'); if (!nav || root.querySelector('.rvstrip')) return;
+    if (!pub) return load();
+    if (!pub.length) return;
+    style();
+    const avg = pub.reduce((a, x) => a + x.s, 0) / pub.length, list = pub.length < 4 ? [...pub, ...pub, ...pub] : pub;
+    nav.insertAdjacentHTML('beforebegin', `<section class="rvwrap" aria-label="${T('آراء الطلاب وتجربتهم', 'What students say')}"><div class="rvhead"><h2>${T('آراء الطلاب وتجربتهم', 'What students say')}</h2><small dir="ltr">★ ${avg.toFixed(1)} · ${pub.length}</small></div>
+      <div class="rvstrip" dir="ltr"><div class="rvtrack" style="--rvdur:${Math.max(25, list.length * 7)}s">${list.map(card).join('')}${list.map(card).join('')}</div></div></section>`);
+  }
+  setInterval(show, 4000); setTimeout(show, 1200);
+  return { paint, show };
+})();
+window.__RV = Reviews;
+
 fromHash();
 enter();
 if ((location.hash || '') === '#plan') Plan.goPlan();
