@@ -663,9 +663,9 @@ const CourseUpdates = (() => {
 const CareerNews = (() => {
   const KEY = 'study-career-news-seen-v1', DAYS = 30;
   const LIST = [
-    { id: 'bus-2026-12-24', col: 'bus', date: '2026-12-24', page: 'career-bus.html',
-      ar: 'صار لكلية إدارة الأعمال «مساري المهني» خاص فيها: خريطة لكل تخصص من التخصصات السبعة (إدارة الأعمال، الاقتصاد، التسويق، التأمين، المحاسبة، المصرفية، التمويل والاستثمار)، و35 شهادة مهنية بأسعارها ودعم «هدف»، واختبار يساعدك تعرف أقرب تخصص لك.',
-      en: 'The Business college now has its own «My career path»: a map for each of the seven majors, 35 professional certificates with prices and HRDF support, and a quiz that finds the major closest to you.' }
+    { id: 'bus-2026-12-24b', col: 'bus', date: '2026-12-24', page: 'career-bus.html',
+      ar: 'صار «مساري المهني» سبعة عوالم، لكل تخصص هوية خاصة. فيه خريطة وظائف ومهارات وشهادات ودعم «هدف»، واختبار ومحاكاة عملية، ومنشئ سيرة ذاتية وتدريب على المقابلات، وملف مهني يحسب استعدادك من نشاطك.',
+      en: 'My career path is now seven worlds, one per major: job maps, skills, certificates with HRDF support, a quiz and a hands-on simulation, a CV builder, interview practice, and a career profile that scores your readiness from what you do.' }
   ];
   const seenSet = () => { let a = []; try { a = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {} return new Set(Array.isArray(a) ? a : []); };
   const recent = u => Date.now() - Date.parse(u.date + 'T00:00:00+03:00') < DAYS * 864e5;
