@@ -56,7 +56,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 strong{font-weight:600;color:var(--accent-ink)}
 .ar{direction:rtl;text-align:right;font-family:var(--font-ar)}
 bdi.en{font-family:var(--font);color:var(--en-ink);font-weight:500}
-.ar strong bdi.en{color:var(--accent-ink);font-weight:600}
+.ar strong bdi.en,.ar bdi.en strong{color:var(--accent-ink);font-weight:600}
+.ar .dtab th,.ar .dtab td{text-align:right}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 #app.enter{animation:rise .38s ease both}
@@ -154,7 +155,8 @@ h2{font-size:1.5rem;font-weight:600;line-height:1.35;margin-bottom:.15rem}
 .b-en .txt b{color:var(--en-ink)}
 .formula{display:block;font-family:var(--mono);font-size:.86rem;background:var(--blue-soft);color:var(--en-ink);border-radius:8px;padding:.35rem .7rem;margin:.35rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .dtab{overflow-x:auto;margin:.4rem 0}
-.dtab table{border-collapse:collapse;font-size:.84rem;min-width:max-content}
+.dtab table{border-collapse:collapse;font-size:.84rem;width:100%}
+.dtab th,.dtab td{vertical-align:top;line-height:1.5}
 .dtab th,.dtab td{border:1px solid var(--line);padding:.2rem .55rem;text-align:left}
 .dtab th{background:var(--blue-soft);color:var(--en-ink);font-weight:600}
 .b-ar .lab{color:var(--accent-ink);justify-content:flex-end}
@@ -7486,7 +7488,7 @@ ZB.chapters.push({
    }
   },
   {
-   "slides": "8",
+   "slides": "8–22",
    "title": "Deadlock: the wait-for graph, prevention (pre-declaration, ordering, wait-die, wound-wait), timeout, and recovery",
    "titleAr": "الـ deadlock: الـ wait-for graph، الـ prevention (pre-declaration، الترتيب، wait-die، wound-wait)، الـ timeout، والـ recovery",
    "points": [
@@ -12086,7 +12088,40 @@ function latin(raw) {
   }
   return out + esc(raw.slice(last));
 }
-const inAr1 = s => String(s).split(/(\*\*[^*]+\*\*)/).map(p => p.startsWith('**') && p.endsWith('**') ? `<strong>${latin(p.slice(2, -2))}</strong>` : latin(p)).join('');
+/* Arabic with English and symbols: every run of English, numbers and math between Arabic words is one left-to-right
+   island, even across **bold** marks, so «T1 → T2», «2³ = 8» and «⌈n/2⌉» never get scrambled; the symbols at the
+   edges (= → : ,) stay outside the island, between it and the Arabic words */
+const RUN_AR = /[^\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF،؛؟\n]+/g, EDGE = /[\s.,:;!?…·←→⇐⇒⇔✓✗=+×÷\/\-–—|]/;
+function inAr1(s) {
+  const t = String(s).replace(/\*\*/g, '\u0001');
+  let out = '', bold = false, last = 0, m;
+  const plain = x => { let r = ''; for (const ch of x) { if (ch === '\u0001') { bold = !bold; r += bold ? '<strong>' : '</strong>'; } else r += esc(ch); } return r; };
+  RUN_AR.lastIndex = 0;
+  while ((m = RUN_AR.exec(t))) {
+    const seg = m[0];
+    if (!/[A-Za-z0-9ΣβεσμαΔθφλω√∞⌈⌊]/.test(seg)) continue;
+    let L = 0, R = seg.length;
+    const trim = () => { while (L < R && (EDGE.test(seg[L]) || (seg[L] === '\u0001' && L + 1 < R && EDGE.test(seg[L + 1]) && false))) L++; while (R > L && EDGE.test(seg[R - 1])) R--; };
+    trim();
+    let core = seg.slice(L, R);
+    while (/[)\]}]$/.test(core) && opens(core) < closes(core)) { R--; core = seg.slice(L, R); }
+    while (/^[(\[{]/.test(core) && opens(core) > closes(core)) { L++; core = seg.slice(L, R); }
+    trim(); core = seg.slice(L, R);
+    if (!/[A-Za-z0-9ΣβεσμαΔθφλω√∞⌈⌊]/.test(core)) continue;
+    out += plain(t.slice(last, m.index + L));
+    let inner = bold ? '<strong>' : '', b = bold;
+    if (bold) out += '</strong>';
+    for (const ch of core) { if (ch === '\u0001') { b = !b; inner += b ? '<strong>' : '</strong>'; } else inner += esc(ch); }
+    if (b) inner += '</strong>';
+    bold = b;
+    const vis = core.replace(/\u0001/g, '');
+    out += `<bdi class="en${vis.length <= 24 ? ' nw' : ''}" dir="ltr">${inner}</bdi>` + (bold ? '<strong>' : '');
+    last = m.index + R;
+  }
+  out += plain(t.slice(last));
+  if (bold) out += '</strong>';
+  return out;
+}
 const inAr = s => String(s).split(/(`[^`]+`)/).map(p => p.length > 1 && p[0] === '`' && p.endsWith('`') ? `<code class="ic" dir="ltr">${esc(p.slice(1, -1))}</code>` : inAr1(p)).join('');
 function blockAr(s) {
   let html = '', list = null, tab = null;
