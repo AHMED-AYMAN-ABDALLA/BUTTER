@@ -3456,7 +3456,7 @@ function taskBox(box,t,taId,isDone,onDone,title){
 const CHL=s=>{s=String(s);const sec=/\d\.\d/.test(s),pl=/[–,-]/.test(s);return `<bdi dir="rtl">${pl?'الفصول ':'الفصل '}${s}</bdi>`};
 function midHTML(m,n){
   const q=(x,k,sec)=>{const lt=x[1]!==TF;return `<li class="mq" data-sec="${sec}" data-k="${k}"><div class="mqh">${x[6]?`<span class="chp">${CHL(x[6])}</span>`:''}${freqTag(x[5])}${x[4]?`<span class="src">${esc(SRC[x[4]]||x[4])}</span>`:''}</div>${stemHTML(x[0])}
-    <div class="opts">${x[1].map((o,j)=>`<button type="button" class="opt${isCode(o)?' code':''}" data-j="${j}">${lt?'أبجد'[j]+') ':''}${esc(o)}</button>`).join('')}</div><p class="why" hidden></p></li>`};
+    <div class="opts">${((x[1]===TF||(typeof LQP==='function'&&LQP(x)))?x[1].map((_,j)=>j):shuffle(x[1].map((_,j)=>j))).map((j,n)=>`<button type="button" class="opt${isCode(x[1][j])?' code':''}" data-j="${j}">${lt?'أبجد'[n]+') ':''}${esc(x[1][j])}</button>`).join('')}</div><p class="why" hidden></p></li>`};
   return `<section class="lesson mid" id="mid${n}">
    <div class="lh"><span class="num">${m.no||n}</span><div><p class="eyebrow">${m.tag}</p><h2>${m.title}</h2></div><span class="badge"></span></div>
    <div class="lbody" dir="rtl" lang="ar">
