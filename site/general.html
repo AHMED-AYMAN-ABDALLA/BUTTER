@@ -159,6 +159,7 @@ textarea{width:100%;min-height:110px;line-height:1.7;resize:vertical}
 .expl{font-size:14px;color:var(--muted);display:none;padding:6px 10px;border-radius:8px;background:var(--bg)}
 .q.shown .expl{display:block}
 .score{font-family:var(--f-display);font-weight:700;color:var(--accent)}
+.pct{font-size:.85rem;font-weight:700;color:var(--ok,#15803d);background:var(--ok-soft,#ecfdf5);border-radius:99px;padding:.1rem .55rem;margin-inline-start:.3rem;white-space:nowrap}
 .sec{display:flex;flex-direction:column;gap:12px}
 .sech{font-family:var(--f-display);font-size:15.5px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:2px solid var(--accent);padding-bottom:4px}
 .sech span{color:var(--muted);font-size:13px}
@@ -7883,7 +7884,11 @@ function lesson(c,ci,li,lb){
 const LET=['أ','ب','ج','د','هـ','و'];
 function optsHtml(q,qid){
   if(q.o==='TF')return `<div class="opts tf">${['صح','خطأ'].map((t,k)=>`<button class="opt" data-k="${k}"><span class="k">${k?'✗':'✓'}</span><span>${t}</span></button>`).join('')}</div>`;
-  return `<div class="opts">${q.o.map((t,k)=>`<button class="opt" data-k="${k}"><span class="k">${LET[k]}</span><span>${t}</span></button>`).join('')}</div>`;
+  // the options come in a new random order every time, so the right answer is not always «أ»; «جميع ما سبق» and similar stay last
+  const PIN=/(^|\s)(ما|مما)\s+سبق|^\s*(كل|جميع)\s+(ما|الإجابات|الخيارات)|^\s*لا\s+شي|^\s*(all|none)\s+of\b/i;
+  const idx=q.o.map((_,k)=>k),free=idx.filter(k=>!PIN.test(String(q.o[k]).replace(/<[^>]+>/g,''))),pin=idx.filter(k=>!free.includes(k));
+  for(let i=free.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[free[i],free[j]]=[free[j],free[i]]}
+  return `<div class="opts">${free.concat(pin).map((k,pos)=>`<button class="opt" data-k="${k}"><span class="k">${LET[pos]}</span><span>${q.o[k]}</span></button>`).join('')}</div>`;
 }
 const correctIdx=q=>q.o==='TF'?(q.a?0:1):q.a;
 function qHtml(q,i,ch,src){
@@ -7891,16 +7896,17 @@ function qHtml(q,i,ch,src){
 }
 function quizInstant(qs,box,key,ch){
   const ol=$('.qs',box);ol.innerHTML=qs.map((q,i)=>qHtml(q,i,ch)).join('');let got=0,ans=0;
-  const sc=$('[data-sc]',box);const upd=()=>{sc.innerHTML=ans?`<span class="score">${got}/${qs.length}</span>`:''};upd();
+  const sc=$('[data-sc]',box);const upd=()=>{sc.innerHTML=ans?`<span class="score">${got}/${qs.length}</span> <span class="pct">نسبة الصح ${Math.round(got/ans*100)}%</span>`:''};upd();
   $$('.q',ol).forEach(li=>{const q=qs[+li.dataset.i];$$('.opt',li).forEach(b=>b.onclick=()=>{
     const k=+b.dataset.k,r=correctIdx(q);$$('.opt',li).forEach(x=>{x.disabled=true;const kk=+x.dataset.k;if(kk===r)x.classList.add('right');else if(kk===k)x.classList.add('wrong')});
-    li.classList.add('shown');ans++;if(k===r)got++;upd();if(ans===qs.length){ST.best[key]=Math.max(ST.best[key]||0,got);save();window.__genRec&&__genRec('quiz',key,got,qs.length)}})});
+    li.classList.add('shown');ans++;if(k===r)got++;upd();window.__genAns&&__genAns([{q,ok:k===r}]);if(ans===qs.length){ST.best[key]=Math.max(ST.best[key]||0,got);save();window.__genRec&&__genRec('quiz',key,got,qs.length)}})});
 }
 function gradedList(items,ol,seed){ // items: [{q,ch,src}]
   ol.innerHTML=items.map((x,i)=>qHtml(x.q,i,x.ch,x.src)).join('');
   $$('.q',ol).forEach(li=>$$('.opt',li).forEach(b=>b.onclick=()=>{if(li.dataset.g)return;$$('.opt',li).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');li.dataset.sel=b.dataset.k}));
-  return ()=>{let got=0;$$('.q',ol).forEach(li=>{const x=items[+li.dataset.i],r=correctIdx(x.q),k=li.dataset.sel===undefined?-1:+li.dataset.sel;li.dataset.g=1;
-    $$('.opt',li).forEach(o=>{o.disabled=true;const kk=+o.dataset.k;if(kk===r)o.classList.add('right');else if(kk===k)o.classList.add('wrong')});li.classList.add('shown');if(k===r)got++});return got};
+  return ()=>{let got=0;const rec=[];$$('.q',ol).forEach(li=>{const x=items[+li.dataset.i],r=correctIdx(x.q),k=li.dataset.sel===undefined?-1:+li.dataset.sel;li.dataset.g=1;
+    $$('.opt',li).forEach(o=>{o.disabled=true;const kk=+o.dataset.k;if(kk===r)o.classList.add('right');else if(kk===k)o.classList.add('wrong')});li.classList.add('shown');if(k===r)got++;if(k>=0)rec.push({q:x.q,ok:k===r})});
+    window.__genAns&&__genAns(rec);return got};
 }
 
 /* ---------- chapter tests ---------- */
@@ -7918,7 +7924,7 @@ function chapterTests(c,body,chSel){
    <ol class="qs" id="tq"></ol>${wr.length?`<div class="sec"><p class="sech">أسئلة مقالية <span>قيّم نفسك بالإجابة النموذجية</span></p>${wrHtml(wr,0)}</div>`:''}
    <div class="row"><button class="btn" id="grade">صحّح الاختبار</button><button class="btn ghost" id="again" hidden>أعد الاختبار</button><span id="res"></span></div></div>`;
   const grade=gradedList(items,$('#tq'));bindWr($('#tbox'));
-  $('#grade').onclick=()=>{const g=grade();ST.best[key]=Math.max(ST.best[key]||0,g);save();window.__genRec&&__genRec('test',key,g,items.length);$('#res').innerHTML=`<span class="score">${g}/${items.length}</span> ${g/items.length>=.8?'ممتاز':g/items.length>=.6?'جيد، راجع الأخطاء':'ارجع للشرح وأعد'}`;$('#grade').disabled=true;$('#again').hidden=false};
+  $('#grade').onclick=()=>{const g=grade();ST.best[key]=Math.max(ST.best[key]||0,g);save();window.__genRec&&__genRec('test',key,g,items.length);$('#res').innerHTML=`<span class="score">${g}/${items.length}</span> <span class="pct">نسبة الصح ${Math.round(g/Math.max(1,items.length)*100)}%</span> ${g/items.length>=.8?'ممتاز':g/items.length>=.6?'جيد، راجع الأخطاء':'ارجع للشرح وأعد'}`;$('#grade').disabled=true;$('#again').hidden=false};
   $('#again').onclick=()=>chapterTests(c,body,sel);
 }
 function wrHtml(wr,start){return `<ol class="qs">${wr.map((x,i)=>`<li class="q"><div class="qch">${x.ch?`<span>${chLabel(x.ch)}</span>`:''}${x.src?`<span class="src">${x.src}</span>`:''}</div><p class="qt"><span class="n">${start+i+1}.</span>${x.w.w}</p><textarea placeholder="اكتب إجابتك هنا…"></textarea><div class="row"><button class="btn ghost" data-m>اعرض الإجابة النموذجية</button></div><div class="model" hidden>${x.w.m}</div></li>`).join('')}</ol>`}
@@ -7958,7 +7964,7 @@ function model(c,m,el,n){
   el.innerHTML=parts.join('');
   const gs=[];if(mc.length)gs.push(gradedList(mc,$('[data-p=mc]',el)));if(tf.length)gs.push(gradedList(tf,$('[data-p=tf]',el)));
   bindWr(el);bidiNums(el);
-  const g=$('[data-g]',el);if(g)g.onclick=()=>{const got=gs.reduce((s,f)=>s+f(),0),tot=mc.length+tf.length;$('[data-r]',el).innerHTML=`<span class="score">${got}/${tot}</span>`;g.disabled=true;
+  const g=$('[data-g]',el);if(g)g.onclick=()=>{const got=gs.reduce((s,f)=>s+f(),0),tot=mc.length+tf.length;$('[data-r]',el).innerHTML=`<span class="score">${got}/${tot}</span> <span class="pct">نسبة الصح ${Math.round(got/Math.max(1,tot)*100)}%</span>`;g.disabled=true;
     const key=`${c.id}:ex:${m.title}`;ST.best[key]=Math.max(ST.best[key]||0,got);save();window.__genRec&&__genRec('ex',key,got,tot)};
 }
 
@@ -8053,6 +8059,31 @@ route();
   const sl = (x, f) => `people/${id}/c/${key(x.c)}/sl/${x.ch}/s${x.s}/${f}`;
   const five = (g, t) => Math.max(0, Math.min(5, Math.round(g * 5 / Math.max(1, t))));
   function modelCh(cid, title) { const c = C(cid); if (!c) return null; const all = (c.exams || []).concat(c.practice || []); const i = all.findIndex(m => m.title === title); return i < 0 || i > 9 ? null : 'ch' + (90 + i); }
+  /* every answered choice / true-false question: people/{id}/c/{course}/q/{qid} {a: answers, c: right}, the same record the
+     platform's own courses write, so the admin page shows «نسبة الصح» for the general courses too.
+     qid: lesson quiz ch{n}s{lesson}q{i}; chapter bank ch{n}s0q{i}; a real exam's questions ch1s{90+exam}q{i} */
+  let QIX = null;
+  function qIndex() {
+    if (QIX) return QIX; QIX = new Map();
+    ((window.__GEN && window.__GEN.COURSES) || []).forEach(c => {
+      (c.chapters || []).forEach((ch, ci) => {
+        (ch.ls || []).forEach((l, li) => (l.quiz || []).forEach((q, i) => QIX.set(q, [c.id, `ch${ci + 1}s${li + 1}q${i + 1}`])));
+        (ch.bank || []).forEach((q, i) => QIX.has(q) || QIX.set(q, [c.id, `ch${ci + 1}s0q${i + 1}`]));
+      });
+      (c.exams || []).slice(0, 9).forEach((e, ei) => (e.mc || []).concat(e.tf || []).forEach((x, i) => x && x.q && !QIX.has(x.q) && QIX.set(x.q, [c.id, `ch1s${90 + ei}q${i + 1}`])));
+    });
+    return QIX;
+  }
+  window.__genAns = list => {
+    try {
+      const up = {}, M = qIndex(); let cid = '';
+      (list || []).forEach(x => { const m = M.get(x.q); if (!m || m[1].length > 12) return; cid = m[0];
+        const b = `people/${id}/c/${key(m[0])}/q/${m[1]}/`; if (up[b + 'a']) return; up[b + 'a'] = INC; if (x.ok) up[b + 'c'] = INC; });
+      if (!cid) return;
+      up[`people/${id}/c/${key(cid)}/last`] = NOW; up[`people/${id}/last`] = NOW;
+      send(up);
+    } catch (e) {}
+  };
   window.__genRec = (kind, k, a, b) => {
     try {
       const up = {};
