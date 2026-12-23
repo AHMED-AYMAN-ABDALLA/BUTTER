@@ -7084,7 +7084,7 @@ ZB.chapters.push({
     {
      "h": "Locks",
      "hAr": "الأقفال",
-     "en": "• **X** (lock-X): the item can be read and written. **S** (lock-S): read only.\n• Requests go to the **concurrency-control manager**; the transaction proceeds only once the request is granted.\n\n||S|X|\n|**S**|true|false|\n|**X**|false|false|\n\n• **Any number** of transactions can hold S on an item; if one holds X no other may hold any lock on it.\n• If a lock cannot be granted, the requester **waits** until all incompatible locks are released.\n• Example T2: lock-S(A) read(A) unlock(A) lock-S(B) read(B) unlock(B) display(A + B) → locking alone is **not sufficient** for serializability (if A and B are updated in between, the sum is wrong). A **locking protocol** is a set of rules for requesting and releasing locks that restricts the possible schedules.",
+     "en": "• **X** (lock-X): the item can be read and written. **S** (lock-S): read only.\n• X-lock is requested with the **lock-X** instruction, S-lock with **lock-S**.\n• Lock requests are made **by the programmer** to the **concurrency-control manager**; the transaction proceeds only once the request is granted.\n\n||S|X|\n|**S**|true|false|\n|**X**|false|false|\n\n• **Any number** of transactions can hold S on an item; if one holds X no other may hold any lock on it.\n• If a lock cannot be granted, the requester **waits** until all incompatible locks are released.\n• Example T2: lock-S(A) read(A) unlock(A) lock-S(B) read(B) unlock(B) display(A + B) → locking alone is **not sufficient** for serializability (if A and B are updated in between, the sum is wrong). A **locking protocol** is a set of rules for requesting and releasing locks that restricts the possible schedules.",
      "ar": "الـ **lock** طريقة نمنع فيها التعارض: الـ transaction تقفل العنصر قبل ما تستخدمه:\n- **X (exclusive، lock-X)**: تقدر **تقرأ وتكتب** العنصر.\n- **S (shared، lock-S)**: تقدر **تقرأ بس**.\n- الطلبات تروح لـ **concurrency-control manager**، والـ transaction ما تكمل إلا بعد ما ينعطى القفل.\n\n**جدول التوافق (هل ينعطى القفل الجديد؟):**\n\n||S|X|\n|**S**|true|false|\n|**X**|false|false|\n\n- **أي عدد** من الـ transactions يقدرون يمسكون S على نفس العنصر بنفس الوقت (قراءة مع قراءة ما تضر).\n- لو وحدة ماسكة **X**، ما أحد ثاني يقدر ياخذ أي قفل على العنصر.\n- لو القفل ما ينعطى، الطالب **ينتظر** لين تنفك كل الأقفال المتعارضة.\n- مثال T2: lock-S(A) read(A) unlock(A) lock-S(B) read(B) unlock(B) display(A + B). الأقفال **لحالها ما تكفي**: لو أحد عدّل A و B بين ما T2 فك قفل A وقفل B، بيطلع المجموع غلط. عشان كذا نحتاج **locking protocol**: قواعد لطلب الأقفال وفكها تحدد الـ schedules المسموحة.",
      "ex": "قاعة مكتبة: أي عدد طلاب يقرون نفس الكتاب المرجعي بنفس الوقت (S). لكن لو أحد بيعدّل الكتاب (X)، ما أحد ثاني يمسكه لين يخلص.",
      "z": [
@@ -7397,6 +7397,19 @@ ZB.chapters.push({
      "p": 0,
      "src": "Exams 2020",
      "e": "\u0001الأونلاين 2020. ملاحظة: من خارج السلايدات.\u0002Online exam 2020. Note: beyond the slides.\u0003"
+    },
+    {
+     "t": "mcq",
+     "q": "Lock requests are made to the concurrency-control manager by:",
+     "o": [
+      "the programmer",
+      "the lock table",
+      "the wait-for graph",
+      "the recovery manager"
+     ],
+     "a": 0,
+     "p": 0,
+     "e": "Slide 7.3."
     }
    ],
    "lang": "text",
@@ -7517,8 +7530,8 @@ ZB.chapters.push({
     {
      "h": "Prevention",
      "hAr": "المنع (prevention)",
-     "en": "• **Pre-declaration**: each transaction locks **all** its items before it begins.\n• **Partial ordering**: items may be locked only in the specified order.\n• Allocating resources so that a deadlock never occurs.\n\n|Ti requests a lock held by Tj|Wait-die (non-preemptive)|Wound-wait (preemptive)|\n|Ti **older** (smaller TS)|Ti **waits**|Ti **wounds** Tj (Tj rolled back)|\n|Ti **younger** (larger TS)|Ti **dies** (rolled back)|Ti **waits**|\n\n• A rolled-back transaction restarts after a random delay **with its original timestamp** → older ones have precedence → **no starvation**.",
-     "ar": "طرق **منع** الـ deadlock قبل ما يصير:\n- **Pre-declaration**: كل transaction تقفل **كل** العناصر اللي تحتاجها **قبل** ما تبدأ.\n- **Partial ordering**: تقفل العناصر بترتيب محدد للكل (مثل أبجديًا)، فما يصير انتظار دائري.\n- توزيع الموارد بطريقة ما يصير فيها deadlock.\n\nوفيه طريقتين تعتمد على **timestamp (TS)**، والأقدم TS حقه أصغر:\n\n|Ti تطلب قفل ماسكته Tj|Wait-die (non-preemptive)|Wound-wait (preemptive)|\n|Ti **أقدم** (TS أصغر)|Ti **تنتظر**|Ti **تجرح** Tj (ترجّعها)|\n|Ti **أحدث** (TS أكبر)|Ti **تموت** (ترجع)|Ti **تنتظر**|\n\n- **طريقة الحفظ:** في الاثنين، **الأحدث هو اللي يرجع دايمًا**، والأقدم ما يرجع.\n- اللي يرجع يبدأ من جديد بعد وقت عشوائي **بنفس الـ timestamp الأصلي**، فيصير أقدم مع الوقت وياخذ أولوية، فما يصير **starvation**.",
+     "en": "• **Pre-declaration**: each transaction locks **all** its items before it begins.\n• **Partial ordering**: items may be locked only in the specified order.\n• Allocating resources so that a deadlock never occurs.\n\n|Ti requests a lock held by Tj|Wait-die (non-preemptive)|Wound-wait (preemptive)|\n|Ti **older** (smaller TS)|Ti **waits**|Ti **wounds** Tj (Tj rolled back)|\n|Ti **younger** (larger TS)|Ti **dies** (rolled back)|Ti **waits**|\n\n|Difference|Wait-die|Wound-wait|\n|Technique|**non-preemptive**|**preemptive**|\n|Older transaction|**must wait** for the younger one to release its items|**never waits** for a younger one|\n|Aborts and rollbacks|**more** (higher)|**fewer** (lesser)|\n\n• Wound-wait gives **more preference to older** transactions; the wounded younger one restarts after a short delay.\n• A rolled-back transaction restarts after a random delay **with its original timestamp** → older ones have precedence → **no starvation**.",
+     "ar": "طرق **منع** الـ deadlock قبل ما يصير:\n- **Pre-declaration**: كل transaction تقفل **كل** العناصر اللي تحتاجها **قبل** ما تبدأ.\n- **Partial ordering**: تقفل العناصر بترتيب محدد للكل (مثل أبجديًا)، فما يصير انتظار دائري.\n- توزيع الموارد بطريقة ما يصير فيها deadlock.\n\nوفيه طريقتين تعتمد على **timestamp (TS)**، والأقدم TS حقه أصغر:\n\n|Ti تطلب قفل ماسكته Tj|Wait-die (non-preemptive)|Wound-wait (preemptive)|\n|Ti **أقدم** (TS أصغر)|Ti **تنتظر**|Ti **تجرح** Tj (ترجّعها)|\n|Ti **أحدث** (TS أكبر)|Ti **تموت** (ترجع)|Ti **تنتظر**|\n\n**الفرق بينهم (سلايد 7.20):**\n\n|الفرق|Wait-die|Wound-wait|\n|نوع الطريقة|**non-preemptive** (ما ينتزع القفل)|**preemptive** (ينتزع القفل)|\n|الأقدم|**لازم ينتظر** الأحدث لين يفك|**ما ينتظر أبدًا** الأحدث|\n|عدد الـ aborts والـ rollbacks|**أكثر**|**أقل**|\n\n- **طريقة الحفظ:** في الاثنين، **الأحدث هو اللي يرجع دايمًا**، والأقدم ما يرجع.\n- اللي يرجع يبدأ من جديد بعد وقت عشوائي **بنفس الـ timestamp الأصلي**، فيصير أقدم مع الوقت وياخذ أولوية، فما يصير **starvation**.",
      "ex": "Wait-die: الكبير ينتظر الصغير، والصغير ينسحب لو لقى الكبير ماسك شي. Wound-wait: الكبير يزيح الصغير، والصغير ينتظر الكبير.",
      "z": [
       {
@@ -7779,6 +7792,43 @@ ZB.chapters.push({
      "a": 1,
      "p": 4,
      "e": "Slides."
+    },
+    {
+     "t": "mcq",
+     "q": "In which scheme are the numbers of aborts and rollbacks higher?",
+     "o": [
+      "wait-die",
+      "wound-wait",
+      "timeout-based",
+      "two-phase locking"
+     ],
+     "a": 0,
+     "p": 0,
+     "e": "Slide 7.20: wait-die has more aborts and rollbacks; wound-wait has fewer."
+    },
+    {
+     "t": "mcq",
+     "q": "In which scheme do older transactions never wait for younger transactions?",
+     "o": [
+      "wound-wait",
+      "wait-die",
+      "timeout-based",
+      "lock conversion"
+     ],
+     "a": 0,
+     "p": 0,
+     "e": "Slide 7.20: in wound-wait the older one wounds the younger instead of waiting."
+    },
+    {
+     "t": "tf",
+     "q": "Wait-die is based on a preemptive technique.",
+     "o": [
+      "True",
+      "False"
+     ],
+     "a": 1,
+     "p": 0,
+     "e": "Wait-die is non-preemptive; wound-wait is preemptive."
     }
    ],
    "lang": "text",
