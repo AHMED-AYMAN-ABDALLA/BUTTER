@@ -437,7 +437,7 @@ ol{padding-left:1.4rem}
 .wq textarea:not(:disabled){background:var(--surface)}
 .wp .qparts{list-style:none;padding:0;margin:.6rem 0}.wp .qparts li{display:block;line-height:1.6;padding:.5rem .7rem;margin:.4rem 0;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}.wp .qparts .qk{color:var(--accent)}.wp .qparts .qk{margin-right:.3rem}.wp .qparts .mk{display:inline-block;margin-left:.4rem;font-size:.78rem;color:var(--muted);white-space:nowrap;border:1px solid var(--line);border-radius:10px;padding:0 .45rem}
 .wp p{margin:.4rem 0;line-height:1.65}.wp .qlbl{margin-top:.6rem}.wp .dtab{margin:.4rem 0 .7rem}.qhow{margin:.7rem 0 .2rem;padding:.6rem .8rem;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:6px;font-size:.92rem}.qhow b{display:inline-block;margin-right:.5rem}.qhow .qhowar{color:var(--muted);font-size:.85rem}.qhow p{margin:.3rem 0 0}
-.wq .alab{display:block;margin:.9rem 0 -.5rem;font-size:.85rem;font-weight:600;color:var(--muted)}.wq textarea{min-height:7.5rem;overflow:hidden}.wp .qparth{margin:.9rem 0 .3rem;font-weight:700;color:var(--accent)}.wp .qterms li{padding:.35rem .7rem;margin:.25rem 0}.wp .qmatch td{vertical-align:top;line-height:1.5}.wp .qmatch td b{color:var(--accent);margin-right:.25rem}.wp .qcol{margin:.6rem 0 .1rem;font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}.wp .qmhint{font-size:.85rem;color:var(--muted);margin:.2rem 0 .6rem}.qfig{margin:.7rem 0 .4rem}.qfig .figcap{font-size:.8rem;font-weight:700;color:var(--muted);margin:.5rem 0 .2rem;text-transform:uppercase;letter-spacing:.03em}.qfig .dtab table{width:auto;min-width:60%}.qfig .dtab td,.qfig .dtab th{text-align:center;padding:.3rem .6rem}.qfig svg{display:block;max-width:100%;height:auto;margin:.2rem auto}.qfig .sched td{font-family:var(--mono,monospace);font-size:.8rem;text-align:left}.qfig .sched td.t{color:var(--muted);text-align:center}.qfig .sched td:empty{background:color-mix(in srgb,var(--line) 25%,transparent)}.pqfrom{margin:1.6rem 0 .4rem;font-size:1rem;color:var(--accent)}
+.wq .alab{display:block;margin:.9rem 0 -.5rem;font-size:.85rem;font-weight:600;color:var(--muted)}.wq textarea{min-height:7.5rem;overflow:hidden}.wrap:has(.wq){max-width:60rem}.wq{overflow-wrap:break-word;min-width:0}.wq pre,.wq .qcode{white-space:pre-wrap;word-break:break-word;max-width:100%}.wq .dtab{max-width:100%;overflow-x:auto}.wp .qrows table{width:auto;min-width:50%}.wp .qrows td,.wp .qrows th{text-align:center;padding:.3rem .7rem;font-family:var(--mono,monospace);font-size:.85rem}.wp .qbul{margin:.3rem 0 .6rem;padding-left:1.2rem}.wp .qbul li{margin:.2rem 0;line-height:1.55}.wp .qparth{margin:.9rem 0 .3rem;font-weight:700;color:var(--accent)}.wp .qterms li{padding:.35rem .7rem;margin:.25rem 0}.wp .qmatch td{vertical-align:top;line-height:1.5}.wp .qmatch td b{color:var(--accent);margin-right:.25rem}.wp .qcol{margin:.6rem 0 .1rem;font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}.wp .qmhint{font-size:.85rem;color:var(--muted);margin:.2rem 0 .6rem}.qfig{margin:.7rem 0 .4rem}.qfig .figcap{font-size:.8rem;font-weight:700;color:var(--muted);margin:.5rem 0 .2rem;text-transform:uppercase;letter-spacing:.03em}.qfig .dtab table{width:auto;min-width:60%}.qfig .dtab td,.qfig .dtab th{text-align:center;padding:.3rem .6rem}.qfig svg{display:block;max-width:100%;height:auto;margin:.2rem auto}.qfig .sched td{font-family:var(--mono,monospace);font-size:.8rem;text-align:left}.qfig .sched td.t{color:var(--muted);text-align:center}.qfig .sched td:empty{background:color-mix(in srgb,var(--line) 25%,transparent)}.pqfrom{margin:1.6rem 0 .4rem;font-size:1rem;color:var(--accent)}
 
 .numin small{color:var(--muted);font-weight:400}
 
@@ -12438,6 +12438,7 @@ function fmtQ(raw) {
   String(raw || '').split('\n').map(x => x.trim()).forEach(l => {
     const pm = l.match(/^(Part\s+\w+(?:\s*[—–-]\s*[^:()]*)?(?:\s*\(\d+(?:\.\d+)?\))?)\s*:\s*(.*)$/i);
     if (pm) { L.push('##' + pm[1]); l = pm[2]; if (!l) return; }
+    l = l.replace(/\.\s+(?=[A-Z]\w*\s?\([^()]*,[^()]*\)\s*:)/g, '.\n'); if (l.includes('\n')) { l.split('\n').forEach(x => L.push(x)); return; }
     const sp = l.split(/\s+(?=(?:[a-h]|[IVX]{1,4})\)\s)/);
     if (sp.length >= 2 && sp.slice(1).every(x => /^([a-h]|[IVX]{1,4})\)\s/.test(x))) sp.forEach(x => L.push(x)); else L.push(l);
   });
@@ -12456,7 +12457,8 @@ function fmtQ(raw) {
       const h = segs[0].match(/^([^:·]{1,40}):\s+(.*)$/); if (h && lab(h[2])) { lhead = h[1]; segs[0] = h[2]; }
       const t = segs[segs.length - 1].match(/^(.*?\S)\.\s+([A-Z].*)$/); if (t && lab(t[1])) { segs[segs.length - 1] = t[1]; ltail = t[2]; }
     }
-    const labs = segs.length >= 3 ? segs.map(lab) : null;
+    const tkn = segs.map(x => x.replace(/\.\s*$/, '').trim().split(/\s+/).length), rowsLike = segs.length >= 3 && tkn.every(n => n === tkn[0] && n >= 3);
+    const labs = segs.length >= 3 && !rowsLike ? segs.map(lab) : null;
     if (labs && labs.every(Boolean) && lhead) { flushP(); flushT(); out.push(`<p class="qlbl"><b>${inEn(lhead)}</b></p>`); }
     if (labs && labs.every(Boolean) && ltail) L.splice(i + 1, 0, ltail);
     if (labs && labs.every(Boolean) && labs.every(x => /^\d/.test(x[0]) === /^\d/.test(labs[0][0]))) {
@@ -12483,7 +12485,23 @@ function fmtQ(raw) {
     if (/^(select\b.+\bfrom\b|insert\s+into\b|update\s+\w+\s+set\b|delete\s+from\b|create\s+(table|view|index|unique|or\s+replace|function|trigger|procedure)\b|with\s+\w+\s+as\b)/i.test(l)) { flushP(); flushT(); out.push(`<pre class="code qcode" dir="ltr"><code>${hlCode(l, 'sql')}</code></pre>`); continue; }
     const HOW = /^(write|type|enter|give your answer|answer with)\b.*\b(lines?|separated|per line|e\.g\.|order|format|spaces?)\b/i;
     flushP();
-    if ((l.match(/\s·\s/g) || []).length >= 2 && !/^\|/.test(l)) { l.split(/\s+·\s+/).forEach(x => txt.push('• ' + x)); continue; }
+    if ((l.match(/\s·\s/g) || []).length >= 2 && !/^\|/.test(l)) {
+      /* «Label: a b c · d e f · …»: rows with the same number of short words become a table, the rest a list */
+      let head = '', rs = l.split(/\s+·\s+/);
+      const hm = rs[0].match(/^(.{3,140}?):\s+(.+)$/); if (hm) { head = hm[1]; rs[0] = hm[2]; }
+      let pre = ''; const hd = head.match(/^(.*[.?])\s+([^.]+)$/); if (hd) { pre = hd[1]; head = hd[2]; }
+      const tl = rs[rs.length - 1].match(/^(.*?\S)\.\s+([A-Z(].*)$/); if (tl) { rs[rs.length - 1] = tl[1]; L.splice(i + 1, 0, tl[2]); }
+      rs[rs.length - 1] = rs[rs.length - 1].replace(/\.\s*$/, '');
+      const tk = rs.map(x => x.trim().split(/\s+/)), nc = tk[0].length;
+      flushP(); flushT();
+      if (pre) out.push(`<p>${inEn(pre)}</p>`);
+      if (head) out.push(`<p class="qlbl"><b>${inEn(head)}:</b></p>`);
+      if (nc >= 2 && nc <= 6 && tk.every(t => t.length === nc && t.every(c => c.length <= 16))) {
+        const lockRows = nc === 3 && tk.every(t => /^t\d+$/i.test(t[0]) && /^T\d+$/.test(t[1]) && /^[SX]\(/.test(t[2]));
+        out.push('<div class="dtab qrows"><table>' + (lockRows ? '<tr><th>Time</th><th>Transaction</th><th>Lock request</th></tr>' : '') + tk.map(r => '<tr>' + r.map(c => `<td>${esc(c)}</td>`).join('') + '</tr>').join('') + '</table></div>');
+      } else out.push('<ul class="qbul">' + rs.map(x => `<li>${inEn(x)}</li>`).join('') + '</ul>');
+      continue;
+    }
     const sents = /^[•\-|$]|^\d+[.)]\s/.test(l) ? [l] : l.split(/(?<!\b(?:e\.g|i\.e|vs|etc))(?<=[.?])\s+(?=[A-Z(])/);
     const long = l.length > 150;
     sents.forEach(x => { if (HOW.test(x)) how.push(x); else if (long) txt.push(x); else txt.push(x); });
