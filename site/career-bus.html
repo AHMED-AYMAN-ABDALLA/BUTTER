@@ -5,7 +5,7 @@
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700&family=IBM+Plex+Sans:wght@500;600;700&display=swap">
 <script>
 /* the platform's look: the theme saved in «زبدة» settings */
 (function () { var t = 'light'; try { var p = JSON.parse(localStorage.getItem('study-prefs') || 'null'); if (p && ['light', 'warm', 'dark'].indexOf(p.theme) >= 0) t = p.theme; } catch (e) {} document.documentElement.dataset.theme = t; })();
@@ -374,7 +374,69 @@ html.zgated,html.zgated body{overflow:hidden!important}
   const all = () => { walk(document.body); document.querySelectorAll('[title],[aria-label],[placeholder]').forEach(strip); };
   if (document.body) all(); document.addEventListener('DOMContentLoaded', all);
 })();
-</script></head>
+</script><style id="bus-theme">
+/* Business college look: navy and gold, a printed-report feel instead of the IT terminal */
+:root{--font:'Noto Kufi Arabic','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;--mono:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --c1:#0F2E52;--c2:#1D4E89;--c3:#B8913A;--gold:#B8913A;--grad:linear-gradient(120deg,#0F2E52 0%,#1D4E89 100%);--r:14px;--onpri:#fff}
+:root[data-theme="light"]{--bg:#F6F4EF;--surface:#FFFFFF;--surface2:#F9F7F2;--ink:#13233A;--muted:#5C6677;--line:#E5E0D4;--rule:#D3CCBC;--accent:#1D4E89;--accent-soft:#E7EEF7;--ok:#1E7556;--ok-soft:#E1F1E9;--amber:#946512;--amber-soft:#F6EDD8;--shadow:rgba(30,40,60,.13);--glass:rgba(246,244,239,.88)}
+:root[data-theme="warm"]{--c1:#3A2A1A;--c2:#7A5326;--c3:#A87B2E;--gold:#A87B2E;--grad:linear-gradient(120deg,#4A3420,#7A5326)}
+:root[data-theme="dark"]{--c1:#B8913A;--c2:#D9B866;--c3:#E3C77E;--gold:#D9B866;--grad:linear-gradient(120deg,#B8913A,#D9B866);--onpri:#0D1726;--bg:#0D1726;--surface:#132238;--surface2:#172A44;--ink:#EEF1F6;--muted:#9EABBF;--line:#23364F;--rule:#2E4566;--accent:#D9B866;--accent-soft:rgba(217,184,102,.14);--ok:#4CC79A;--ok-soft:rgba(76,199,154,.13);--amber:#E8C277;--amber-soft:rgba(232,194,119,.13);--shadow:rgba(0,0,0,.5);--glass:rgba(13,23,38,.88)}
+body{font-feature-settings:"tnum"}
+body::before{background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 9%,transparent),transparent 420px);-webkit-mask-image:none;mask-image:none;opacity:1}
+.card{border-radius:var(--r);box-shadow:0 1px 0 var(--line),0 18px 40px -34px var(--shadow)}
+.btn{border-radius:10px}
+.btn.pri,.chip[aria-pressed="true"],.top nav a.on{color:var(--onpri)}
+.btn.pri{box-shadow:0 12px 26px -14px var(--c1)}
+.back b{background:none;color:var(--ink);-webkit-text-fill-color:currentColor}
+.eyebrow{font-family:var(--body);direction:rtl;font-size:13px;font-weight:600;color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:6px}
+.eyebrow i{background:var(--gold);box-shadow:none;border-radius:1px;width:14px;height:2px;animation:none}
+.hero h1 span{background:none;color:var(--gold);-webkit-text-fill-color:currentColor;border-bottom:3px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.stat{border-radius:10px;border-top:3px solid var(--gold)}
+.stat b{font-weight:700}
+.sh .tag,.qzt .tag{font-family:var(--body);font-size:12.5px;font-weight:700;color:var(--gold);direction:rtl;display:flex;align-items:center;gap:10px;text-align:start}
+.sh .tag::after,.qzt .tag::after{content:"";height:1px;width:46px;background:var(--gold);opacity:.7}
+.sh h2,.qzt h2{font-weight:700}
+.q h3 b{border-radius:50%;background:var(--ink);color:var(--surface);font-family:var(--mono)}
+.tiles{grid-template-columns:repeat(4,1fr)}
+.tile{border-radius:12px}
+.tile svg,.pc .ic,.rhead .ic{color:var(--accent)}
+.tile:hover,.tile[aria-pressed="true"],.pc:hover{border-color:var(--accent)}
+.tile[aria-pressed="true"]{background:var(--accent-soft);box-shadow:inset 0 -3px 0 var(--gold)}
+.tile small,.pc .en{font-family:var(--mono)}
+.pc{border-top:3px solid var(--accent)}
+.pc::after{display:none}
+.pc .ic,.rhead .ic{background:var(--accent-soft);border-radius:10px}
+.rhead{background:linear-gradient(135deg,var(--accent-soft),transparent 75%)}
+.lvl .no{background:none;color:var(--gold);-webkit-text-fill-color:currentColor;font-family:var(--font)}
+.qzc{background:linear-gradient(120deg,var(--accent-soft),transparent 70%),var(--surface);border-color:var(--line);border-inline-start:4px solid var(--gold)}
+.qzc::after{display:none}
+.prog{background:var(--gold)}
+/* the college report beside the hero */
+.desk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 30px 60px -40px var(--shadow);overflow:hidden}
+.desk .dh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 18px;border-bottom:2px solid var(--ink)}
+.desk .dh span{font-family:var(--font);font-weight:700;font-size:1.02rem}
+.desk .dh b{font-size:.8rem;color:var(--muted);font-weight:600}
+.dbars{padding:12px 18px 6px;display:flex;flex-direction:column;gap:9px}
+.dr{display:grid;grid-template-columns:9.5rem 1fr 2rem;align-items:center;gap:10px;font-size:.86rem}
+.dr .dn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.dr .dt{height:12px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.dr .dt i{display:block;height:100%;background:var(--accent);border-radius:3px;position:relative}
+.dr .dt em{position:absolute;inset-block:0;inset-inline-start:0;background:var(--gold)}
+.dr b{font-family:var(--mono);text-align:end}
+.dfoot{display:flex;gap:16px;flex-wrap:wrap;padding:10px 18px 14px;font-size:.78rem;color:var(--muted);border-top:1px dashed var(--line)}
+.dfoot i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px;vertical-align:-1px}
+.dfoot .k1{background:var(--accent)}.dfoot .k2{background:var(--gold)}
+.dladder{padding:12px 18px;border-top:1px solid var(--line);font-size:.84rem}
+.dladder small{display:block;color:var(--muted);margin-bottom:6px}
+.dladder .st{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dladder .st span{border:1px solid var(--line);background:var(--surface2);border-radius:6px;padding:2px 9px;font-family:var(--mono);font-weight:600;direction:ltr}
+.dladder .st i{color:var(--gold);font-style:normal}
+.steps::before{background:linear-gradient(var(--gold),var(--line))}
+.steps input{border-color:var(--accent)}.steps input::after{color:var(--accent)}.steps input:checked{background:var(--accent)}.steps input:checked::after{color:var(--onpri)}
+.rhead .who{font-family:var(--body);direction:rtl;font-weight:600;border-radius:6px;border-color:color-mix(in srgb,var(--gold) 45%,var(--line));color:var(--gold)}
+@media (max-width:980px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,1fr)}.dr{grid-template-columns:7.6rem 1fr 1.6rem;font-size:.8rem}}
+</style></head>
 <body>
 <header class="top"><div class="in">
   <a class="back" href="index.html" aria-label="الرجوع إلى زبدة"><span aria-hidden="true">→</span> <b>زبدة</b></a>
@@ -387,19 +449,21 @@ html.zgated,html.zgated body{overflow:hidden!important}
 <main class="wrap">
   <section class="hero">
     <div>
-      <span class="eyebrow"><i></i>career.guide · verified <span id="ver"></span></span>
+      <span class="eyebrow"><i></i>دليل كلية إدارة الأعمال · آخر تحقق <span id="ver"></span></span>
       <h1>مساري <span>المهني</span> في إدارة الأعمال</h1>
       <p class="lead">اختر تخصصك ومستواك، وخذ خريطة واضحة: وش تتعلم أول، وأي شهادة تبدأ فيها، وكم تكلفك الرحلة، وهل يعوّضك «هدف».</p>
       <div class="cta"><a class="btn pri" href="#advisor">ابدأ: اكتشف مسارك</a><a class="btn sec" href="#certs">تصفح الشهادات</a></div>
       <div class="stats" id="stats"></div>
     </div>
-    <div class="term" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>zubda@career: ~</span></div><pre id="tty"></pre></div>
+    <div class="desk"><div class="dh"><span>تقرير الكلية</span><b id="dmeta"></b></div><div class="dbars" id="dbars"></div>
+      <div class="dfoot"><span><i class="k1"></i>شهادات التخصص</span><span><i class="k2"></i>منها مدرجة في «هدف»</span></div>
+      <div class="dladder" id="dlad"></div></div>
   </section>
 
   <section class="blk rv" id="whichpath">
     <div class="card qzc">
       <div class="qzt">
-        <span class="tag">// 00 · path finder</span>
+        <span class="tag">00 · مكتشف التخصص</span>
         <h2>محتار وش تتخصص؟</h2>
         <p>اختبار تفاعلي بسيط يساعدك تكتشف أقرب تخصص لاهتماماتك من بين تخصصات كلية إدارة الأعمال السبعة.</p>
         <div class="qzmeta"><span>10 أسئلة</span><span>تتغير حسب إجاباتك</span><span>دقيقة تقريباً</span></div>
@@ -409,7 +473,7 @@ html.zgated,html.zgated body{overflow:hidden!important}
   </section>
 
   <section class="blk rv" id="advisor">
-    <div class="sh"><div><span class="tag">// 01 · career advisor</span><h2>اكتشف مسارك المهني</h2><p>ثلاث خطوات، وتطلع لك خريطة تعلّم وشهادات مرتبة حسب مستواك وهدفك.</p></div></div>
+    <div class="sh"><div><span class="tag">01 · المستشار المهني</span><h2>اكتشف مسارك المهني</h2><p>ثلاث خطوات، وتطلع لك خريطة تعلّم وشهادات مرتبة حسب مستواك وهدفك.</p></div></div>
     <div class="card adv">
       <div class="q"><h3><b>1</b>اختر التخصص</h3><div class="tiles" id="tiles" role="group" aria-label="التخصص"></div></div>
       <div class="q"><h3><b>2</b>مستواك الحالي</h3><div class="chips" id="lvl" role="group" aria-label="المستوى">
@@ -422,12 +486,12 @@ html.zgated,html.zgated body{overflow:hidden!important}
   </section>
 
   <section class="blk rv" id="paths">
-    <div class="sh"><div><span class="tag">// 02 · paths</span><h2>التخصصات السبعة</h2><p>اضغط أي مسار ويفتح لك خريطته مباشرة.</p></div></div>
+    <div class="sh"><div><span class="tag">02 · التخصصات</span><h2>التخصصات السبعة</h2><p>اضغط أي مسار ويفتح لك خريطته مباشرة.</p></div></div>
     <div class="pgrid" id="pgrid"></div>
   </section>
 
   <section class="blk rv" id="levels">
-    <div class="sh"><div><span class="tag">// 03 · levels</span><h2>نظام التدرج المهني</h2></div></div>
+    <div class="sh"><div><span class="tag">03 · التدرج المهني</span><h2>نظام التدرج المهني</h2></div></div>
     <div class="lvl">
       <div class="card"><div class="no">01</div><h3>Foundation · التأسيس</h3><p>تفهم المفاهيم الأساسية والتقنيات المستخدمة في المجال، وتتعلم الأدوات الأولية.</p></div>
       <div class="card"><div class="no">02</div><h3>Associate · التطبيق</h3><p>تنفذ مشاريع عملية، وتتعامل مع الأنظمة والأدوات، وتاخذ الشهادات المهنية الأساسية.</p></div>
@@ -437,7 +501,7 @@ html.zgated,html.zgated body{overflow:hidden!important}
   </section>
 
   <section class="blk rv" id="certs">
-    <div class="sh"><div><span class="tag">// 04 · certifications db</span><h2>قاعدة الشهادات</h2><p>الأسعار رسوم الاختبار فقط (بدون تدريب)، بالدولار وبالريال (1$ = 3.75 ر.س). وحالة «هدف» من صفحة البرنامج الرسمية.</p></div></div>
+    <div class="sh"><div><span class="tag">04 · قاعدة الشهادات</span><h2>قاعدة الشهادات</h2><p>الأسعار رسوم الاختبار فقط (بدون تدريب)، بالدولار وبالريال (1$ = 3.75 ر.س). وحالة «هدف» من صفحة البرنامج الرسمية.</p></div></div>
     <div class="card trk" id="trk"></div>
     <div class="card filters">
       <input type="search" id="q" placeholder="ابحث: CMA، PMP، SOCPA…" aria-label="بحث في الشهادات">
@@ -450,7 +514,7 @@ html.zgated,html.zgated body{overflow:hidden!important}
   </section>
 
   <section class="blk rv" id="tools">
-    <div class="sh"><div><span class="tag">// 05 · compare & cost</span><h2>المقارنة وحاسبة التكلفة</h2><p>من بطاقات الشهادات اضغط «قارن» (حتى 3) أو «للحاسبة».</p></div></div>
+    <div class="sh"><div><span class="tag">05 · المقارنة والتكلفة</span><h2>المقارنة وحاسبة التكلفة</h2><p>من بطاقات الشهادات اضغط «قارن» (حتى 3) أو «للحاسبة».</p></div></div>
     <div class="two">
       <div class="card panel"><h3>مقارنة الشهادات</h3><div id="cmp"></div></div>
       <div class="card panel calc"><h3>حاسبة تكلفة المسار</h3><div id="calc"></div></div>
@@ -458,14 +522,14 @@ html.zgated,html.zgated body{overflow:hidden!important}
   </section>
 
   <section class="blk rv" id="hadaf">
-    <div class="sh"><div><span class="tag">// 06 · HRDF support</span><h2>دعم الشهادات من «هدف»</h2><p>صندوق تنمية الموارد البشرية يعوّض تكلفة الشهادة المهنية بعد اجتيازها، بحد أعلى لكل شهادة.</p></div></div>
+    <div class="sh"><div><span class="tag">06 · دعم «هدف»</span><h2>دعم الشهادات من «هدف»</h2><p>صندوق تنمية الموارد البشرية يعوّض تكلفة الشهادة المهنية بعد اجتيازها، بحد أعلى لكل شهادة.</p></div></div>
     <div class="hd"><div class="card panel"><h3>الشروط</h3><ul id="hrules"></ul></div><div class="card panel"><h3>خطوات الاستفادة</h3><ol id="hsteps"></ol></div></div>
     <div class="links" id="hlinks"></div>
     <p class="disc" id="hsrc"></p>
   </section>
 
   <section class="blk rv" id="src">
-    <div class="sh"><div><span class="tag">// 07 · sources</span><h2>المصادر الرسمية</h2></div></div>
+    <div class="sh"><div><span class="tag">07 · المصادر</span><h2>المصادر الرسمية</h2></div></div>
     <div class="src" id="srcl"></div>
     <p class="disc">الأسعار تقديرية وليست عرض سعر لحظي، والضرائب والعملة المحلية قد تغيّرها، وبعض الاختبارات تتحدث أو تتقاعد. راجع الجهة المانحة وموقع «هدف» قبل الدفع أو التقديم. آخر تحقق: <span id="ver2"></span>.</p>
   </section>
@@ -522,26 +586,16 @@ const priceHTML = c => c.usd != null ? `<span class="mono">$${fmt(c.usd)}</span>
 const hadafHTML = c => c.hadaf === true ? '<span class="hadaf">● مدرجة في هدف · الحد في بطاقتها عندهم</span>' : c.hadaf ? `<span class="hadaf">● مدعومة · حتى <span class="mono">${fmt(c.hadaf)}</span> ر.س</span>` : '<span class="hadaf no">ما تأكدنا من إدراجها في هدف</span>';
 
 /* ---------- hero */
-$('#ver').textContent = D.verified; $('#ver2').textContent = verTxt;
+$('#ver').textContent = verTxt; $('#ver2').textContent = verTxt;
 const hadafN = D.certs.filter(c => c.hadaf).length;
 $('#stats').innerHTML = [[D.paths.length, 'مسارات'], [D.certs.length, 'شهادة'], [hadafN, 'مدعومة من هدف'], [verTxt.split(' ').slice(1).join(' '), 'آخر تحقق']]
   .map(([n, t]) => `<div class="stat"><b class="${typeof n === 'number' ? '' : 't'}">${esc(n)}</b><small>${t}</small></div>`).join('');
-(function tty() {
-  const lines = [['p', '$ '], ['k', 'zubda career --find-my-path\n'], ['m', '> scanning 7 business majors…\n'], ['m', `> loading ${D.certs.length} certifications (prices: ${D.verified})\n`],
-    ['y', '? specialization: '], ['', 'Accounting\n'], ['y', '? level: '], ['', 'beginner\n'], ['m', '> roadmap ready:\n'],
-    ['', '  SOCPA Tech  →  CMA | CIA  →  SOCPA\n'], ['p', '✓ '], ['', 'HRDF (هدف) eligible certs found\n'], ['p', '$ ']];
-  const el = $('#tty'); let i = 0, j = 0, cur = null;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const add = (cls, txt) => { cur = document.createElement('span'); if (cls) cur.className = cls; cur.textContent = txt; el.insertBefore(cur, el.lastChild); };
-  el.innerHTML = '<span class="cursor"></span>';
-  if (still) { lines.forEach(([c, t]) => add(c, t)); return; }
-  (function step() {
-    if (i >= lines.length) return;
-    const [cls, txt] = lines[i];
-    if (j === 0) add(cls, '');
-    cur.textContent = txt.slice(0, ++j);
-    if (j >= txt.length) { i++; j = 0; setTimeout(step, txt.endsWith('\n') ? 260 : 60); } else setTimeout(step, cls === 'm' ? 12 : 34);
-  })();
+(function desk() {   // a small report from the data: certificates per major and how many HRDF lists
+  const max = Math.max(...D.paths.map(p => p.certs.length));
+  $('#dmeta').textContent = `${D.paths.length} تخصصات · ${D.certs.length} شهادة`;
+  $('#dbars').innerHTML = D.paths.map(p => { const n = p.certs.length, h = p.certs.filter(id => C[id].hadaf).length;
+    return `<div class="dr"><span class="dn">${esc(p.ar)}</span><span class="dt"><i style="width:${n / max * 100}%"><em style="width:${h / n * 100}%"></em></i></span><b>${n}</b></div>`; }).join('');
+  $('#dlad').innerHTML = '<small>مثال: طريق المحاسب</small><div class="st">' + ['socpat', 'cma', 'cia', 'socpa'].map(id => `<span>${esc(C[id].code)}</span>`).join('<i>←</i>') + '</div>';
 })();
 
 /* ---------- advisor */
@@ -577,7 +631,7 @@ function roadmap(scroll) {
   const goalTxt = { job: 'الحصول على وظيفة', pro: 'الوصول للاحتراف', uni: 'تطوير المستوى الأكاديمي' }[S.goal];
   $('#out').innerHTML = `<article class="card road" style="--h:${p.hue}">
     <div class="rhead"><div class="ic">${svg(p.icon)}</div><div><h3>${esc(p.ar)} <span class="en mono" style="font-size:.8rem;color:var(--muted)">${esc(p.en)}</span></h3><p>${bd(p.intro)}</p></div>
-      <span class="who">level=${['beginner', 'intermediate', 'advanced'][S.lvl]} · goal=${S.goal}</span></div>
+      <span class="who">${['مبتدئ', 'متوسط', 'متقدم'][S.lvl]} · ${esc(goalTxt)}</span></div>
     <div class="rgrid">
       <div class="rcol"><h4>خريطة التعلّم <small>${done.length}/${p.steps.length}</small></h4>
         <ol class="steps">${p.steps.map((s, i) => `<li class="${i < skip ? 'known' : ''}"><label><input type="checkbox" data-step="${i}" data-n="${i + 1}" ${done.includes(i) ? 'checked' : ''} aria-label="${esc(s)}"><span>${bd(s)}</span></label></li>`).join('')}</ol>
