@@ -2693,6 +2693,233 @@ const CH9={num:9,short:A('تحكم 2','Control 2'),title:'JavaScript: Control St
     sol:'var x = 1;\nwhile ( x <= 20 ) {\n   document.write( x + " " );\n   if ( x % 5 == 0 )\n      document.writeln( "<br>" );\n   ++x;\n}'}]},
  testNote:A('كل أسئلة الفصل 9 اللي طلعت في فاينل 2022 و 2023، منسوخة بنفس صياغتها. أسئلة الناتج (break و continue) طلعت في الفاينلين.','Every Chapter 9 question from Final 2022 and 2023, copied as written. The break/continue output question appeared in both finals.')};
 
+/* ======================= Chapter 10: Android Software Development (shown from 4 Jan 2027) ======================= */
+const L10=[
+{slide:A('سلايد 3 إلى 10','Slides 3 to 10'),title:A('نظرة عامة على Android، الأدوات، ومعمارية التطبيق: Activities و View files و Intents','Android overview, the tools, and the application architecture: activities, view files and intents'),lang:'html',
+ idea:A('Android نظام تشغيل <b>مفتوح المصدر</b> للجوالات، مكتوب بـ <b>Java</b> وينفذ بمفسرات تشبه الـ JVM (بس مو نفسها)، فسهل تنقله لأي جهاز. والتطبيق يتكون أساسًا من <b>Activities</b> و<b>View files</b> و<b>Intents</b>.','Android is an <b>open-source</b> OS for smart phones, written in <b>Java</b> and executed with interpreters similar to (but not the same as) the JVM, so it is easy to port to any hardware. An app is mainly made of <b>activities</b>, <b>view files</b> and <b>intents</b>.'),
+ what:A(`<h4>Overview</h4><ul>
+  <li>سوق الجوالات الذكية تسيطر عليه 3 منصات: <b>Apple iOS</b> و<b>Google Android</b> و<b>Microsoft Windows Phone</b>.</li>
+  <li><b>Android</b> نظام تشغيل <b>open-source</b> للجوالات الذكية.</li>
+  <li>البرامج مكتوبة بـ <b>Java</b> وتنفذ بـ <b>interpreters</b> تشبه الـ <b>JVM</b> لكنها <b>مو نفسها</b>، عشان كذا Android <b>سهل ينتقل (port) لأي hardware</b>.</li></ul>
+  <h4>The tools</h4><ul>
+  <li>فيه IDEs قوية كثيرة لتطوير Android، وأدوات مرافقة.</li>
+  <li>أول أداة لازمة: <b>JDK (Java Development Kit)</b>. و<b>JRE (Java Runtime Environment) لحاله ما يكفي</b>.</li>
+  <li>باقي الأدوات تجي مجمعة في <b>Android SDK (Software Development Kit)</b>.</li></ul>
+  <h4>Servlets (للمقارنة)</h4><ul>
+  <li>الـ servlets كلاسات تشتغل كـ <b>slaves</b> للـ servlet engine.</li>
+  <li>لما السيرفر يستقبل طلب، الـ servlet engine ينشئ instance من الكلاس ويستدعي ميثود، غالبًا <b>doGet</b> أو <b>doPost</b>.</li></ul>
+  <h4>أجزاء تطبيق Android</h4><table class="t"><tr><th>الجزء</th><th>وش هو</th></tr>
+  <tr><td><b>Activity</b></td><td>مرتبط بفكرة الـ servlets. instance من كلاس معه <b>view markup file</b> للتفاعل مع المستخدم، ويدير <b>صفحة عرض وحدة</b>. مكتوب بـ Java، والتطبيق فيه <b>activity وحدة أو أكثر</b>.</td></tr>
+  <tr><td><b>View file</b></td><td>يقابل <b>الـ forms</b> في تطبيقات الويب، ومكوناته تشبه مكونات الفورم. <b>كل activity لها view file</b>.</td></tr>
+  <tr><td><b>Intent</b></td><td>وسيلة <b>تواصل</b> داخل التطبيق وبين التطبيقات، وهو instance من كلاس Java. يستخدم <b>لتشغيل وإيقاف الـ activities</b>، وينقل التحكم والبيانات بينها.</td></tr></table>
+  <h4>Implementation</h4><ul>
+  <li>التطبيقات تنبني كـ <b>projects</b>، وكل project نظام وحيد قابل للنشر (single deployable system)، أبسطها فيه activity وحدة أو كم وحدة.</li>
+  <li>كود Java يتحول (compile) لـ <b>intermediate form</b> ويتفسر، بس <b>مو بـ JVM عادي</b>.</li></ul>`,
+ `<h4>Overview</h4><ul>
+  <li>The smart phone market is dominated by three platforms: <b>Apple's iOS</b>, <b>Google's Android</b> and <b>Microsoft's Windows Phone</b>.</li>
+  <li><b>Android</b> is an <b>open-source</b> operating system developed for smart phones.</li>
+  <li>The software is written in <b>Java</b> and executed with <b>interpreters</b> similar to, but <b>not the same as</b>, the <b>JVM</b>, so Android is <b>relatively easy to port to any hardware platform</b>.</li></ul>
+  <h4>The tools</h4><ul>
+  <li>There are several powerful IDEs for Android development, plus associated tools.</li>
+  <li>The first required tool is the <b>JDK (Java Development Kit)</b>. Just the <b>JRE (Java Runtime Environment) is not sufficient</b>.</li>
+  <li>The other tools are bundled in the <b>Android SDK (Software Development Kit)</b>.</li></ul>
+  <h4>Servlets (for comparison)</h4><ul>
+  <li>Servlets are classes that act as <b>slaves</b> to the servlet engine.</li>
+  <li>When a web server receives a request to run a servlet, the servlet engine instantiates the class and calls one of its methods, usually <b>doGet</b> or <b>doPost</b>.</li></ul>
+  <h4>Parts of an Android application</h4><table class="t"><tr><th>Part</th><th>What it is</th></tr>
+  <tr><td><b>Activity</b></td><td>Related to servlets. A class instance with an associated <b>view markup file</b> to support user interactions; it manages <b>one page of display</b>. Written in Java; an app includes <b>one or more activities</b>.</td></tr>
+  <tr><td><b>View file</b></td><td>Corresponds to the <b>forms</b> in a web application; its components are similar to form components. <b>Each activity has an associated view file</b>.</td></tr>
+  <tr><td><b>Intent</b></td><td>A means of <b>communication</b> within and among applications; an instance of a Java class. Used to <b>start and stop activities</b>, and to move control and pass data among them.</td></tr></table>
+  <h4>Implementation</h4><ul>
+  <li>Android applications are built as <b>projects</b>, which are single deployable systems; the simplest includes one or a few activities.</li>
+  <li>The Java code is compiled to an <b>intermediate form</b> and interpreted, but <b>not with a standard JVM</b>.</li></ul>`),
+ code:`Android application
+ ├─ Activity  : Java class instance, manages ONE page of display
+ │              (an app has one or more activities)
+ ├─ View file : like an HTML form, each activity has one
+ └─ Intent    : communication; starts/stops activities,
+                passes control and data
+
+Tools: JDK (JRE is NOT enough) + Android SDK`,
+ fmt:[['Activity',A('صفحة عرض وحدة','one page of display')],['View file',A('يقابل الـ form','like a form')],['Intent',A('تواصل وتشغيل activities','communication, start/stop activities')],['JDK',A('لازم (JRE ما يكفي)','required (JRE is not enough)')]],
+ demoTip:A('افتح كل بطاقة واختبر نفسك قبل ما تشوف الجواب.','Open each card and test yourself before reading the answer.'),
+ demo:A(`<details><summary>ليش Android سهل ينتقل لأي جهاز؟</summary><p>لأن برامجه مكتوبة بـ Java وتنفذ بمفسرات تشبه الـ JVM.</p></details>
+  <details><summary>هل JRE يكفي لتطوير Android؟</summary><p>لا، لازم JDK، وباقي الأدوات في Android SDK.</p></details>
+  <details><summary>وش يقابل الـ view file في تطبيقات الويب؟</summary><p>الـ form.</p></details>
+  <details><summary>وش وظيفة الـ intent؟</summary><p>التواصل داخل التطبيق وبين التطبيقات، وتشغيل وإيقاف الـ activities، ونقل البيانات بينها.</p></details>`,
+ `<details><summary>Why is Android easy to port to any hardware?</summary><p>Its software is written in Java and executed with interpreters similar to the JVM.</p></details>
+  <details><summary>Is the JRE enough for Android development?</summary><p>No, the JDK is required; the other tools are in the Android SDK.</p></details>
+  <details><summary>What does a view file correspond to in a web application?</summary><p>A form.</p></details>
+  <details><summary>What is an intent used for?</summary><p>Communication within and among applications, starting and stopping activities, and passing data among them.</p></details>`),
+ errIntro:A('لا تخلط:','Don\'t mix up:'),errs:[[A('JRE يكفي','JRE is enough'),A('لازم JDK','The JDK is required')],[A('Android يستخدم JVM عادي','Android uses a standard JVM'),A('مفسر يشبه JVM بس مو نفسه','An interpreter similar to, but not, the JVM')],[A('الـ activity تدير كل الشاشات','An activity manages all screens'),A('تدير صفحة عرض وحدة','It manages one page of display')]],errOutro:'',
+ exam:A(['Android = open-source · Java · مفسر يشبه JVM','الأدوات: JDK (مو JRE) + Android SDK','Servlet: doGet أو doPost','Activity = صفحة عرض وحدة · Java · وحدة أو أكثر','View file = form · لكل activity','Intent = تواصل · start/stop activities · نقل بيانات','Project = single deployable system'],['Android = open-source · Java · JVM-like interpreter','Tools: JDK (not JRE) + Android SDK','Servlet: doGet or doPost','Activity = one page of display · Java · one or more','View file = form · one per activity','Intent = communication · start/stop activities · pass data','Project = single deployable system']),
+ quiz:[
+  ['Android is an ______ operating system developed for smart phones.',['open-source','closed-source','web-based','paid'],0,'Slide 4.'],
+  ['Android software is written in ______.',['C#','Java','Swift','PHP'],1,'Slide 4.'],
+  ['Android is relatively easy to port to any hardware platform because its software is executed with interpreters similar to the JVM.',TF,0,'Slide 4.'],
+  ['The Java Runtime Environment (JRE) alone is sufficient for Android development.',TF,1,'The JDK is required.'],
+  ['The tools needed besides the JDK are bundled in the ______.',['Android SDK','JRE','servlet engine','AVD'],0,'Slide 5.'],
+  ['When a web server receives a request to run a servlet, the servlet engine usually calls ______.',['onCreate or onStart','doGet or doPost','main','onClick'],1,'Slide 6.'],
+  ['An activity is a class instance that has an associated view markup file and manages ______.',['all pages of the app','one page of display','the device hardware','the network'],1,'Slide 7.'],
+  ['View files in Android correspond to the ______ in a web application.',['servlets','forms','databases','cookies'],1,'Slide 8.'],
+  ['______ are used to start and stop activities and to pass data among them.',['Intents','Layouts','Views','Projects'],0,'Slide 9.'],
+  ['The Java code of an Android application is interpreted with a standard JVM.',TF,1,'Not with a standard JVM.']],
+ task:{kind:'self',prompt:A('عرّف الـ Activity والـ View file والـ Intent في تطبيق Android.','Define an activity, a view file and an intent in an Android application.'),sol:A('Activity: instance من كلاس Java معه view markup file للتفاعل مع المستخدم، ويدير صفحة عرض وحدة، والتطبيق فيه وحدة أو أكثر.\nView file: يقابل الـ form في تطبيقات الويب، ولكل activity واحد.\nIntent: وسيلة تواصل داخل التطبيق وبين التطبيقات، يشغّل ويوقف الـ activities وينقل البيانات بينها.','Activity: a Java class instance with an associated view markup file that supports user interaction and manages one page of display; an app has one or more.\nView file: corresponds to a form in a web application; each activity has one.\nIntent: a means of communication within and among applications; it starts and stops activities and passes data among them.')}},
+
+{slide:A('سلايد 11 إلى 16','Slides 11 to 16'),title:A('نموذج التنفيذ: الـ stack ودورة حياة الـ Activity (onCreate و onStart و onResume و onPause و onStop و onRestart و onDestroy)','The execution model: the stack and the activity life cycle (onCreate, onStart, onResume, onPause, onStop, onRestart, onDestroy)'),lang:'html',
+ idea:A('Android يتحكم بالتنفيذ عن طريق <b>callback methods</b> جاهزة تنستدعى ضمنيًا لما تصير أحداث. الـ activities محطوطة في <b>stack</b>، واللي فوق هي اللي تشتغل وتنعرض.','Android controls execution with predefined <b>callback methods</b> that are called implicitly when events are raised. Activities are kept on a <b>stack</b>; the one on top is running and displayed.'),
+ what:A(`<h4>The execution model</h4><ul>
+  <li>التطبيق يبدأ لما <b>المستخدم يشغله</b>، ويستمر لين المستخدم يشغل تطبيق ثاني، أو <b>نظام التشغيل يوقفه</b> لأنه يحتاج موارده لتطبيقات <b>أولويتها أعلى</b>.</li>
+  <li>آلية التحكم: مجموعة <b>predefined callback methods</b> تنستدعى <b>ضمنيًا</b> لما أحداث تصير من النظام أو المستخدم.</li>
+  <li>الـ activities في <b>stack</b>: اللي <b>فوق</b> هي اللي تنفذ وعرضها ظاهر على الشاشة. ولما يشغل المستخدم تطبيق جديد، الـ activity الأولى حقته تنحط <b>فوق الـ stack</b>.</li></ul>
+  <h4>دورة حياة الـ Activity (Figure 14.1)</h4><table class="t"><tr><th>الميثود</th><th>وش يسوي</th><th>الحالة</th></tr>
+  <tr><td><b>onCreate</b></td><td>يحدد واجهة الـ activity (الـ view) وغالبًا يهيئ متغيرات class-scope. للـ main activity ينستدعى أول ما المستخدم يختار <b>أيقونة التطبيق</b></td><td>Created</td></tr>
+  <tr><td><b>onStart</b></td><td>يبدأ الـ activity ويعرض الـ view. ينستدعى ضمنيًا <b>أول ما onCreate يخلص</b></td><td>Started (visible)</td></tr>
+  <tr><td><b>onResume</b></td><td>يبدأ تنفيذ الكود، وهي الحالة اللي <b>يتفاعل فيها المستخدم</b> عن طريق الـ view. ينستدعى أول ما onStart يخلص</td><td>Resumed (visible)</td></tr>
+  <tr><td><b>onPause</b></td><td>من Resumed إلى Paused</td><td>Paused (partially visible)</td></tr>
+  <tr><td><b>onStop</b></td><td>من Paused إلى Stopped</td><td>Stopped (hidden)</td></tr>
+  <tr><td><b>onRestart</b></td><td>من Stopped إلى <b>Started</b></td><td>Started</td></tr>
+  <tr><td><b>onDestroy</b></td><td>من Stopped إلى Destroyed</td><td>Destroyed</td></tr></table>
+  <ul><li>حالتا <b>Created</b> و<b>Started</b> <b>انتقاليتين (transitional)</b>: الـ activity ما تقدر تبقى فيها مدة طويلة.</li>
+  <li>من <b>Paused</b> ترجع لـ <b>Resumed</b> بـ <b>onResume</b>.</li>
+  <li>من <b>Stopped</b> ترجع لـ <b>Started</b> بـ <b>onRestart</b>.</li></ul>`,
+ `<h4>The execution model</h4><ul>
+  <li>An app begins when <b>the user starts it</b>, and continues until the user starts another app or <b>the operating system stops it</b> because it needs its resources for apps with <b>higher priorities</b>.</li>
+  <li>The control mechanism: a collection of <b>predefined callback methods</b> that are <b>implicitly called</b> when events are raised by the system or the user.</li>
+  <li>Activities are placed on a <b>stack</b>: the one on <b>top</b> is executing and its view is displayed. When the user starts a new app, its initial activity is placed <b>on top of the stack</b>.</li></ul>
+  <h4>The activity life cycle (Figure 14.1)</h4><table class="t"><tr><th>Method</th><th>What it does</th><th>State</th></tr>
+  <tr><td><b>onCreate</b></td><td>Sets the activity's interface (view) and often initializes class-scope variables. For the main activity it is called as soon as the user selects the <b>app's icon</b></td><td>Created</td></tr>
+  <tr><td><b>onStart</b></td><td>Starts the activity and displays its view. Called implicitly <b>as soon as onCreate finishes</b></td><td>Started (visible)</td></tr>
+  <tr><td><b>onResume</b></td><td>Starts executing the code; the state in which <b>the user interacts</b> through the view. Called as soon as onStart finishes</td><td>Resumed (visible)</td></tr>
+  <tr><td><b>onPause</b></td><td>Resumed → Paused</td><td>Paused (partially visible)</td></tr>
+  <tr><td><b>onStop</b></td><td>Paused → Stopped</td><td>Stopped (hidden)</td></tr>
+  <tr><td><b>onRestart</b></td><td>Stopped → <b>Started</b></td><td>Started</td></tr>
+  <tr><td><b>onDestroy</b></td><td>Stopped → Destroyed</td><td>Destroyed</td></tr></table>
+  <ul><li>The <b>created</b> and <b>started</b> states are <b>transitional</b>: an activity cannot stay in them for long.</li>
+  <li>A <b>paused</b> activity moves to <b>resumed</b> when <b>onResume</b> is called.</li>
+  <li>A <b>stopped</b> activity moves to <b>started</b> when <b>onRestart</b> is called.</li></ul>`),
+ code:`onCreate → [Created] → onStart → [Started, visible] → onResume → [Resumed, visible]
+[Resumed] → onPause → [Paused, partially visible] → onResume → back to [Resumed]
+[Paused]  → onStop  → [Stopped, hidden] → onRestart → back to [Started]
+[Stopped] → onDestroy → [Destroyed]
+
+Stack: the activity on TOP is running and displayed`,
+ fmt:[['onCreate','Created'],['onStart','Started (visible)'],['onResume','Resumed (visible)'],['onPause','Paused (partially visible)'],['onStop','Stopped (hidden)'],['onRestart',A('Stopped → Started','Stopped → Started')]],
+ demoTip:A('رتّب دورة الحياة في راسك قبل ما تفتح الجواب.','Run through the life cycle in your head before opening the answer.'),
+ demo:A(`<details><summary>وش الحالتين الانتقاليتين؟</summary><p>Created و Started.</p></details>
+  <details><summary>Paused ترجع لوين وبأي ميثود؟</summary><p>لـ Resumed بـ onResume.</p></details>
+  <details><summary>Stopped ترجع لوين وبأي ميثود؟</summary><p>لـ Started بـ onRestart.</p></details>
+  <details><summary>أي activity تنعرض على الشاشة؟</summary><p>اللي فوق الـ stack.</p></details>`,
+ `<details><summary>Which two states are transitional?</summary><p>Created and started.</p></details>
+  <details><summary>Paused goes back to which state, with which method?</summary><p>Resumed, with onResume.</p></details>
+  <details><summary>Stopped goes back to which state, with which method?</summary><p>Started, with onRestart.</p></details>
+  <details><summary>Which activity is displayed on the screen?</summary><p>The one on top of the stack.</p></details>`),
+ errIntro:A('لا تخلط:','Don\'t mix up:'),errs:[[A('onRestart يرجع لـ Resumed','onRestart returns to resumed'),A('يرجع لـ Started','It returns to started')],[A('Paused = hidden','Paused = hidden'),A('Paused = partially visible، و Stopped = hidden','Paused = partially visible; stopped = hidden')],[A('المستخدم يتفاعل في Started','The user interacts in started'),A('يتفاعل في Resumed','The user interacts in resumed')]],errOutro:'',
+ exam:A(['التطبيق يتوقف لو المستخدم شغل غيره أو النظام احتاج الموارد لأولوية أعلى','callback methods تنستدعى ضمنيًا','الـ stack: اللي فوق هي اللي تشتغل','onCreate ← Created · onStart ← Started · onResume ← Resumed','Created و Started انتقاليتين','Paused ← onResume ← Resumed · Stopped ← onRestart ← Started'],['An app stops when the user starts another or the OS needs resources for higher priority apps','Callback methods are called implicitly','Stack: the top activity is running','onCreate → created · onStart → started · onResume → resumed','Created and started are transitional','Paused → onResume → resumed · stopped → onRestart → started']),
+ quiz:[
+  ['The mechanism by which Android controls the execution of applications is a collection of predefined ______ methods.',['callback','static','private','abstract'],0,'Slide 11.'],
+  ['The activities of an Android application are placed on a ______.',['queue','stack','tree','table'],1,'Slide 12.'],
+  ['The activity on top of the stack is the one currently in execution and whose view is displayed.',TF,0,'Slide 12.'],
+  ['Which callback method sets the activity\'s interface (view) and causes it to be in the created state?',['onStart','onResume','onCreate','onRestart'],2,'Slide 13.'],
+  ['The onStart method is called implicitly as soon as ______ finishes.',['onCreate','onResume','onPause','onStop'],0,'Slide 14.'],
+  ['The state in which the user interacts with the activity through its view is the ______ state.',['created','started','resumed','stopped'],2,'Slide 14.'],
+  ['The created and started states are transitional states.',TF,0,'Slide 15.'],
+  ['An activity in the stopped state is moved to the started state when ______ is called on it.',['onResume','onRestart','onStart','onCreate'],1,'Slide 15.'],
+  ['An activity in the paused state is moved to the resumed state when ______ is called on it.',['onResume','onRestart','onStop','onDestroy'],0,'Slide 15.'],
+  ['In Figure 14.1, the paused state is described as ______.',['hidden','partially visible','destroyed','created'],1,'Slide 16.']],
+ task:{kind:'self',prompt:A('اشرح دورة حياة الـ Activity من onCreate إلى onDestroy (حسب Figure 14.1).','Explain the activity life cycle from onCreate to onDestroy (Figure 14.1).'),sol:A('onCreate ← Created، ثم onStart ← Started (visible)، ثم onResume ← Resumed (visible) ويتفاعل المستخدم.\nonPause ← Paused (partially visible)، ومنها onResume يرجعها Resumed، أو onStop ← Stopped (hidden).\nمن Stopped: onRestart يرجعها Started، أو onDestroy ← Destroyed.\nCreated و Started حالتين انتقاليتين.','onCreate → created, then onStart → started (visible), then onResume → resumed (visible), where the user interacts.\nonPause → paused (partially visible); from there onResume returns to resumed, or onStop → stopped (hidden).\nFrom stopped: onRestart returns to started, or onDestroy → destroyed.\nCreated and started are transitional states.')}},
+
+{slide:A('سلايد 17 إلى 37','Slides 17 to 37'),title:A('View groups والـ layouts الأربعة، TextView و EditText و Button، الأحداث، وأول تطبيق (HelloAndroid و main.xml و strings.xml و AndroidManifest.xml)','View groups and the four layouts, TextView, EditText and Button, events, and a first app (HelloAndroid, main.xml, strings.xml, AndroidManifest.xml)'),lang:'html',
+ idea:A('تطبيقات Android مبنية بأسلوب <b>MVC</b>، والعناصر اسمها <b>views</b> وكلها امتداد لكلاس <b>View</b>. الـ <b>layouts</b> مشتقة من <b>ViewGroup</b>، والـ markup لغة <b>XML</b> بالـ prefix <b>android</b>.','Android apps are built as <b>MVC</b> applications; the markup elements are <b>views</b>, all extensions of the <b>View</b> class. <b>Layouts</b> derive from <b>ViewGroup</b>, and the markup is an <b>XML</b> language with the prefix <b>android</b>.'),
+ what:A(`<h4>View groups</h4><ul>
+  <li>التطبيقات <b>Model-View-Controller (MVC)</b>، فعناصر الـ markup اسمها <b>views</b> وكلها <b>extensions</b> من كلاس <b>View</b>.</li>
+  <li>واجهة التطبيق عادة <b>مجموعة views</b> مثل <b>HTML form</b>، مو view وحدة.</li>
+  <li>الـ <b>layout managers</b> (layouts) مشتقة من كلاس <b>ViewGroup</b>.</li></ul>
+  <table class="t"><tr><th>الـ Layout (4)</th><th>يرتب الـ views كذا</th></tr>
+  <tr><td><b>LinearLayout</b></td><td>عمود رأسي (vertical) أو صف أفقي (horizontal)</td></tr>
+  <tr><td><b>FrameLayout</b></td><td>يثبتها (pins) حول الإطار</td></tr>
+  <tr><td><b>RelativeLayout</b></td><td>مكانها نسبة لـ views ثانية</td></tr>
+  <tr><td><b>GridLayout</b></td><td>في شبكة (grid)</td></tr></table>
+  <ul><li>الـ markup لغة <b>XML</b> خاصة، والـ prefix حقها <b>android</b>.</li>
+  <li>أول attribute في أي layout دايم <b>xmlns</b> وقيمته <code>http://schemas.android.com/apk/res/android</code>.</li></ul>
+  <h4>TextView و EditText و Button</h4><table class="t"><tr><th>العنصر</th><th>المعلومة</th></tr>
+  <tr><td><b>TextView</b></td><td>نص ثابت، غالبًا label لـ views ثانية. attributes الأربعة: <b>id</b> و<b>layout_width</b> و<b>layout_height</b> و<b>text</b>. الـ id: <code>"@+id/the_name"</code>: الـ <b>@</b> يخلي الـ XML parser يتعرف عليه كـ resource id، والـ <b>+</b> يعني اسم جديد ينضاف للـ resources في ملف <b>R.java</b>، ومنه نوصل للعنصر بـ <b>findViewById</b></td></tr>
+  <tr><td><b>EditText</b></td><td><b>subclass من TextView</b> قابل للتعديل، يشبه textbox و textarea في HTML بس <b>أقوى</b>. الـ <b>hint</b> يحط نص مبدئي. وبما إن الجهاز ما يعرض كيبورد، الضغط على الحقل يطلع الكيبورد (Figure 14.2) ويحط المؤشر فيه</td></tr>
+  <tr><td><b>Button</b></td><td>يشبه HTML، والعنوان بـ <b>text</b> مثل <code>"@string/button_send"</code>، وقيمته في <b>res/values/strings.xml</b>: <code>&lt;string name = "button_send"&gt; Send &lt;/string&gt;</code></td></tr></table>
+  <h4>Events</h4><ul><li>حدث ضغط الزر اسمه <b>Click</b>. الـ handler ينسجل بطريقتين: <b>markup</b> أو <b>code</b>، والشرح بالـ markup: اسم الميثود في attribute <b>onClick</b>.</li></ul>
+  <h4>أول تطبيق</h4><ol><li>جهز البيئة: Android Studio مع SDK، و JDK، وأنشئ <b>AVD (Android Virtual Device)</b>.</li><li>أنشئ project: File ← New ← Project ← Android Project.</li><li>شغله في <b>الـ emulator</b> (Run)، وتشغيله ياخذ دقائق، وما تحتاج تعيد تشغيله لكل نسخة جديدة.</li></ol>
+  <table class="t"><tr><th>الملف</th><th>وظيفته</th></tr>
+  <tr><td><b>HelloAndroid.java</b></td><td>الـ activity: <code>extends Activity</code>، و onCreate يستدعي <code>setContentView(R.layout.main)</code></td></tr>
+  <tr><td><b>main.xml</b></td><td>الـ UI layout: LinearLayout فيه TextView نصه <code>@string/hello</code></td></tr>
+  <tr><td><b>strings.xml</b></td><td>الثوابت النصية: hello و app_name</td></tr>
+  <tr><td><b>AndroidManifest.xml</b></td><td>الإعدادات (configuration): الأيقونة والاسم والـ activity، و intent-filter فيه <b>MAIN</b> و <b>LAUNCHER</b></td></tr></table>`,
+ `<h4>View groups</h4><ul>
+  <li>Android apps are <b>Model-View-Controller (MVC)</b> applications, so the markup elements are called <b>views</b>, and they are all <b>extensions</b> of the <b>View</b> class.</li>
+  <li>The user interface is typically a <b>collection of views</b>, similar to an <b>HTML form</b>, not a single view.</li>
+  <li><b>Layout managers</b> (layouts) are derived from the <b>ViewGroup</b> class.</li></ul>
+  <table class="t"><tr><th>Layout (4)</th><th>Arranges its views</th></tr>
+  <tr><td><b>LinearLayout</b></td><td>In a vertical column or a horizontal row</td></tr>
+  <tr><td><b>FrameLayout</b></td><td>Pins them around its frame</td></tr>
+  <tr><td><b>RelativeLayout</b></td><td>Relative to other views in the layout</td></tr>
+  <tr><td><b>GridLayout</b></td><td>In a grid</td></tr></table>
+  <ul><li>The markup is an <b>XML</b> language defined for the purpose; the tag set uses the prefix <b>android</b>.</li>
+  <li>The first attribute of a layout element is always <b>xmlns</b>, with the value <code>http://schemas.android.com/apk/res/android</code>.</li></ul>
+  <h4>TextView, EditText and Button</h4><table class="t"><tr><th>Element</th><th>Key facts</th></tr>
+  <tr><td><b>TextView</b></td><td>Fixed text, often labeling other views. Usually four attributes: <b>id</b>, <b>layout_width</b>, <b>layout_height</b> and <b>text</b>. The id is <code>"@+id/the_name"</code>: <b>@</b> tells the XML parser to expand it as a resource id; <b>+</b> means a new resource name added to the generated file <b>R.java</b>, so Java code can reach it with <b>findViewById</b></td></tr>
+  <tr><td><b>EditText</b></td><td>A <b>subclass of TextView</b> that can be edited; similar to HTML textboxes and textarea but <b>more powerful</b>. The <b>hint</b> attribute places initial text. Devices show no keyboard by default; tapping the field shows the standard keyboard (Figure 14.2) and places the cursor</td></tr>
+  <tr><td><b>Button</b></td><td>Similar to HTML; the label is the <b>text</b> attribute, e.g. <code>"@string/button_send"</code>, defined in <b>res/values/strings.xml</b>: <code>&lt;string name = "button_send"&gt; Send &lt;/string&gt;</code></td></tr></table>
+  <h4>Events</h4><ul><li>The button click event is <b>Click</b>. A handler can be registered in <b>markup</b> or in <b>code</b>; in markup, the handler method name is assigned to the <b>onClick</b> attribute.</li></ul>
+  <h4>A first app</h4><ol><li>Set up the environment: Android Studio with the SDK, the JDK, and create an <b>AVD (Android Virtual Device)</b>.</li><li>Create a project: File → New → Project → Android Project.</li><li>Run it in the <b>emulator</b> (Run); it may take a few minutes to start, and you need not restart it for a new version.</li></ol>
+  <table class="t"><tr><th>File</th><th>Role</th></tr>
+  <tr><td><b>HelloAndroid.java</b></td><td>The activity: <code>extends Activity</code>; onCreate calls <code>setContentView(R.layout.main)</code></td></tr>
+  <tr><td><b>main.xml</b></td><td>The UI layout: a LinearLayout with a TextView whose text is <code>@string/hello</code></td></tr>
+  <tr><td><b>strings.xml</b></td><td>String constants: hello and app_name</td></tr>
+  <tr><td><b>AndroidManifest.xml</b></td><td>Configuration: icon, label, the activity, and an intent-filter with <b>MAIN</b> and <b>LAUNCHER</b></td></tr></table>`),
+ code:`<LinearLayout xmlns:android = "http://schemas.android.com/apk/res/android"
+    android:layout_width = "match_parent"
+    android:layout_height = "match_parent"
+    android:orientation = "vertical" >
+
+  <TextView android:id = "@+id/label1"
+      android:layout_width = "wrap_content"
+      android:layout_height = "wrap_content"
+      android:text = "The temperature is: " />
+
+  <Button android:id = "@+id/button_send"
+      android:layout_width = "wrap_content"
+      android:layout_height = "wrap_content"
+      android:text = "@string/button_send"
+      android:onClick = "the_handler" />
+</LinearLayout>`,
+ fmt:[['LinearLayout',A('عمود أو صف','column or row')],['FrameLayout',A('حول الإطار','around its frame')],['RelativeLayout',A('نسبة لـ views ثانية','relative to other views')],['GridLayout','grid'],['@+id',A('id جديد في R.java','new id in R.java')],['onClick',A('اسم الـ handler','handler name')]],
+ demoTip:A('حاول تجاوب قبل ما تفتح البطاقة.','Try to answer before opening each card.'),
+ demo:A(`<details><summary>وش الـ layouts الأربعة؟</summary><p>LinearLayout و FrameLayout و RelativeLayout و GridLayout، وكلها من ViewGroup.</p></details>
+  <details><summary>وش معنى @ و + في "@+id/label1"؟</summary><p>@: الـ parser يتعرف عليه كـ resource id. +: اسم جديد ينضاف في R.java.</p></details>
+  <details><summary>EditText subclass من وش؟</summary><p>من TextView، والـ hint يحط نص مبدئي.</p></details>
+  <details><summary>وين يتعرف نص الزر "@string/button_send"؟</summary><p>في res/values/strings.xml.</p></details>`,
+ `<details><summary>What are the four layouts?</summary><p>LinearLayout, FrameLayout, RelativeLayout and GridLayout, all derived from ViewGroup.</p></details>
+  <details><summary>What do @ and + mean in "@+id/label1"?</summary><p>@: the parser treats it as a resource id. +: a new name added to R.java.</p></details>
+  <details><summary>EditText is a subclass of what?</summary><p>TextView; the hint attribute places initial text.</p></details>
+  <details><summary>Where is the button text "@string/button_send" defined?</summary><p>In res/values/strings.xml.</p></details>`),
+ errIntro:A('لا تخلط:','Don\'t mix up:'),errs:[[A('Layouts مشتقة من View','Layouts derive from View'),A('مشتقة من ViewGroup','They derive from ViewGroup')],[A('TextView subclass من EditText','TextView is a subclass of EditText'),A('العكس: EditText subclass من TextView','The reverse: EditText is a subclass of TextView')],[A('أول attribute في الـ layout هو orientation','The first layout attribute is orientation'),A('دايم xmlns','Always xmlns')]],errOutro:'',
+ exam:A(['MVC · views امتداد من View · layouts من ViewGroup','4 layouts: Linear (عمود/صف) · Frame (حول الإطار) · Relative (نسبة لغيره) · Grid','XML · prefix android · أول attribute xmlns','TextView: id و layout_width و layout_height و text · @+id و R.java و findViewById','EditText subclass من TextView · hint','Button: text من strings.xml · حدث Click · onClick','AVD · emulator · Manifest: MAIN و LAUNCHER'],['MVC · views extend View · layouts from ViewGroup','4 layouts: Linear (column/row) · Frame (around frame) · Relative (to other views) · Grid','XML · prefix android · first attribute xmlns','TextView: id, layout_width, layout_height, text · @+id, R.java, findViewById','EditText is a subclass of TextView · hint','Button: text from strings.xml · Click event · onClick','AVD · emulator · Manifest: MAIN and LAUNCHER']),
+ quiz:[
+  ['Android applications are built as ______ applications.',['MVC','client-only','batch','peer-to-peer'],0,'Slide 17.'],
+  ['Layout managers in Android are derived from the ______ class.',['View','ViewGroup','Activity','Intent'],1,'Slide 17.'],
+  ['Which layout arranges its contained views in either a vertical column or a horizontal row?',['FrameLayout','GridLayout','LinearLayout','RelativeLayout'],2,'Slide 18.'],
+  ['Which layout allows the designer to position views relative to other views?',['RelativeLayout','LinearLayout','FrameLayout','GridLayout'],0,'Slide 18.'],
+  ['The first attribute of a layout element is always ______.',['android:orientation','xmlns','android:id','android:text'],1,'Slide 19.'],
+  ['In "@+id/the_name", the + indicates a new resource name that is added to the generated file ______.',['strings.xml','R.java','main.xml','AndroidManifest.xml'],1,'Slide 21.'],
+  ['EditText is a subclass of TextView that allows its elements to be edited.',TF,0,'Slide 23.'],
+  ['The ______ attribute can be used to place initial text in an EditText control.',['hint','text','value','placeholder'],0,'Slide 23.'],
+  ['In the markup approach, the name of the event handler is assigned to the ______ attribute of the Button element.',['onClick','onPress','handler','click'],0,'Slide 26.'],
+  ['To run an Android app on the computer, you create an AVD (Android Virtual Device) and run the app in the emulator.',TF,0,'Slides 28 and 32.']],
+ task:{kind:'self',prompt:A('اكتب عنصر Button في Android عنوانه من strings.xml واسمه button_send، والـ handler اسمه the_handler، واكتب سطر الـ string المقابل.','Write an Android Button whose label comes from strings.xml (button_send) with the handler the_handler, and write the matching string line.'),sol:'<Button android:id = "@+id/button_send"\n    android:layout_width = "wrap_content"\n    android:layout_height = "wrap_content"\n    android:text = "@string/button_send"\n    android:onClick = "the_handler" />\n\nres/values/strings.xml:\n<string name = "button_send"> Send </string>'}}
+];
+const CH10={num:10,short:A('أندرويد','Android'),title:'Android Software Development',sub:A('نظرة عامة والأدوات، معمارية التطبيق (Activity و View file و Intent)، نموذج التنفيذ ودورة حياة الـ Activity، الـ layouts والعناصر والأحداث، وأول تطبيق. 3 دروس.','Overview and tools, app architecture (activity, view file, intent), the execution model and activity life cycle, layouts, widgets and events, and a first app. 3 lessons.'),lessons:L10,
+ test:{mc:[],written:[{kind:'self',part:'Theory',title:A('سؤال مقالي','Essay question'),prompt:A('اذكر الـ layouts الأربعة في Android وطريقة ترتيب كل واحد، ثم اشرح الحالتين الانتقاليتين في دورة حياة الـ Activity.','List the four Android layouts and how each arranges its views, then explain the two transitional states of the activity life cycle.'),sol:A('LinearLayout: عمود رأسي أو صف أفقي.\nFrameLayout: حول الإطار.\nRelativeLayout: نسبة لـ views ثانية.\nGridLayout: شبكة.\nالحالتين الانتقاليتين: Created (بعد onCreate) و Started (بعد onStart)، لأن onStart ينستدعى أول ما onCreate يخلص، و onResume أول ما onStart يخلص، فما تقدر الـ activity تبقى فيهم مدة طويلة.','LinearLayout: a vertical column or a horizontal row.\nFrameLayout: around its frame.\nRelativeLayout: relative to other views.\nGridLayout: a grid.\nTransitional states: created (after onCreate) and started (after onStart), since onStart is called as soon as onCreate finishes and onResume as soon as onStart finishes, so an activity cannot stay in them for long.')}]},
+ testNote:A('ما لقينا أسئلة سابقة لهالفصل، لأنه فصل جديد. حطينا سؤال مقالي بأسلوب الاختبار.','No past questions were found for this chapter (it is new), so here is an exam-style essay question.')};
+
 /* ======================= Chapter 11 ======================= */
 const L11=[
 {slide:A('سلايد 3 إلى 8','Slides 3 to 8'),title:A('معنى الأثر المحلي والعالمي، والأثر المحلي','Local vs global impact, and local impact'),lang:'html',
@@ -2937,7 +3164,7 @@ REVIEW.cards.forEach(c=>{const h=HARD[c.num];c.traps=(c.traps||[]).concat(h||[])
  if(!REVIEW.cards.some(c=>c.num===1))REVIEW.cards.unshift(R(1,'Web Technology Terms and Internet Applications',[],A('فاينل 2025: سؤالين اختيار وسؤالين صح وخطأ.','Final 2025: two multiple-choice and two True/False questions.'),[]));
  REVIEW.cards.forEach(c=>{if(NEWP[c.num])c.points=(c.points||[]).concat(NEWP[c.num]);if(c.num!==1&&NEWP[c.num]&&typeof c.past==='string')c.past+=A(' وفي فاينل 2025 والفاينل والميد من ملف الاختبارات السابقة بعد.',' Also in Final 2025 and the final and midterm from the past exams file.')});}
 
-return {CH1,CH2,CH8,CH9,CH11,REVIEW};
+return {CH1,CH2,CH8,CH9,CH10,CH11,REVIEW};
 };
 
 </script>
@@ -5937,8 +6164,8 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Obj
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 /* finals moved from 11 to 41 to make room for more midterm models */
 if(!state.fn41){const mv=n=>n>=11&&n<=40?n+30:n,mm={},ee={};Object.keys(state.mid||{}).forEach(k=>{mm[mv(+k)]=state.mid[k]});Object.keys(state.ex||{}).forEach(k=>{const r=/^m(\d+)-/.exec(k);ee[r?'m'+mv(+r[1])+k.slice(r[0].length-1):k]=state.ex[k]});state.mid=mm;state.ex=ee;state.fn41=1;save()}
-const __N=window.__WEBNEW({TF:TF,runJS:runJS,en:false}),CH1=__N.CH1,CH2=__N.CH2,CH8=__N.CH8,CH9=__N.CH9,CH11=__N.CH11,REVIEW=__N.REVIEW;
-const CHAPTERS=[CH1,CH2,CH3,CH4,CH5,CH6,CH7,CH8,CH9,CH11];
+const __N=window.__WEBNEW({TF:TF,runJS:runJS,en:false}),CH1=__N.CH1,CH2=__N.CH2,CH8=__N.CH8,CH9=__N.CH9,CH10=__N.CH10,CH11=__N.CH11,REVIEW=__N.REVIEW;
+const CHAPTERS=[CH1,CH2,CH3,CH4,CH5,CH6,CH7,CH8,CH9,...(Date.now()>=Date.parse('2027-01-04T00:00:00+03:00')?[CH10]:[]),CH11];
 /* past papers added later (Final 2025, and a final and a midterm from the past exams file) join the chapter tests */
 {const NEW=/^(f25|fx|mx)$/,k=q=>String(q[0]).slice(0,60);
  CHAPTERS.forEach(ch=>{if(!ch.test)return;ch.test.mc=ch.test.mc||[];ch.test.written=ch.test.written||[];const have=new Set(ch.test.mc.map(k));(ch.lessons||[]).forEach(l=>(l.quiz||[]).forEach(q=>{if(NEW.test(q[4])&&!have.has(k(q))){have.add(k(q));ch.test.mc.push(q)}}))});
@@ -8783,8 +9010,8 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Obj
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 /* finals moved from 11 to 41 to make room for more midterm models */
 if(!state.fn41){const mv=n=>n>=11&&n<=40?n+30:n,mm={},ee={};Object.keys(state.mid||{}).forEach(k=>{mm[mv(+k)]=state.mid[k]});Object.keys(state.ex||{}).forEach(k=>{const r=/^m(\d+)-/.exec(k);ee[r?'m'+mv(+r[1])+k.slice(r[0].length-1):k]=state.ex[k]});state.mid=mm;state.ex=ee;state.fn41=1;save()}
-const __N=window.__WEBNEW({TF:TF,runJS:runJS,en:true}),CH1=__N.CH1,CH2=__N.CH2,CH8=__N.CH8,CH9=__N.CH9,CH11=__N.CH11,REVIEW=__N.REVIEW;
-const CHAPTERS=[CH1,CH2,CH3,CH4,CH5,CH6,CH7,CH8,CH9,CH11];
+const __N=window.__WEBNEW({TF:TF,runJS:runJS,en:true}),CH1=__N.CH1,CH2=__N.CH2,CH8=__N.CH8,CH9=__N.CH9,CH10=__N.CH10,CH11=__N.CH11,REVIEW=__N.REVIEW;
+const CHAPTERS=[CH1,CH2,CH3,CH4,CH5,CH6,CH7,CH8,CH9,...(Date.now()>=Date.parse('2027-01-04T00:00:00+03:00')?[CH10]:[]),CH11];
 /* past papers added later (Final 2025, and a final and a midterm from the past exams file) join the chapter tests */
 {const NEW=/^(f25|fx|mx)$/,k=q=>String(q[0]).slice(0,60);
  CHAPTERS.forEach(ch=>{if(!ch.test)return;ch.test.mc=ch.test.mc||[];ch.test.written=ch.test.written||[];const have=new Set(ch.test.mc.map(k));(ch.lessons||[]).forEach(l=>(l.quiz||[]).forEach(q=>{if(NEW.test(q[4])&&!have.has(k(q))){have.add(k(q));ch.test.mc.push(q)}}))});
