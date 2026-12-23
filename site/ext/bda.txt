@@ -3124,6 +3124,279 @@ qs:[
 ]}
 ]});
 
+ZB.chapters.push({
+id:'c11',num:11,title:'Mining Data Streams',titleAr:'تنقيب تدفقات البيانات (Data Streams)',
+intro:'تدفقات البيانات وخصائصها، أنظمة البث (Continuous Operator و Micro-batch)، الخوارزمية النموذجية للبث وحلول المعالجة، تحليل التعقيد الزمني والمكاني و Big O، خوارزميات البث (أكبر وأصغر قيمة، المعاملات البنكية بالـ Regular Expressions وشجرة التقييم)، والخوارزمية المعتمدة على العدادات (Counter-based).',
+introEn:'Data streams and their attributes, streaming systems (continuous operator and micro-batch), the typical streaming algorithm and existing solutions, time-space complexity and Big O, streaming algorithms (max and min, bank transactions with regular expressions and tree evaluation), and the counter-based algorithm.',
+units:[
+
+/* ---------------------------------------------------------------- 1 */
+{slides:'3',title:'Data streams',titleAr:'وش هي تدفقات البيانات (Data streams)',
+points:[
+ {h:'What a data stream is',hAr:'تعريف الـ Data stream والـ Streaming algorithms',
+  en:`**Data streams**
+• Data stream is a **massive amount of data that cannot be stored**.
+• Algorithms usually need to process the **full dataset**, but in streaming, we **don't have the full data**. We have only a **portion of real-time data**.
+• **Streaming algorithms** are algorithms for processing data streams.`,
+  ar:`**Data stream** = كمية **ضخمة** من البيانات **ما نقدر نخزنها**.
+- الخوارزميات العادية تحتاج **كل البيانات (full dataset)** عشان تشتغل.
+- في الـ streaming **ما عندنا كل البيانات**، عندنا بس **جزء من البيانات اللحظية (real-time)**.
+- **Streaming algorithms** = الخوارزميات اللي تعالج تدفقات البيانات.`,
+  ex:`مثل نهر يمشي قدامك: ما تقدر تحط النهر كله في كاسة، تاخذ اللي يمر قدامك الحين وتحلله وتخليه يمشي.`,
+  z:[{t:'Data stream',d:'A **massive amount of data that cannot be stored**; we only have a **portion of real-time data**, not the full dataset.',ar:'بيانات ضخمة ما تنخزن، وعندنا بس جزء لحظي منها.',k:['massive','cannot be stored','real-time','portion']},
+     {t:'Streaming algorithms',d:'Algorithms for **processing data streams**.',ar:'خوارزميات تعالج تدفقات البيانات.',k:['processing','data streams']}]},
+ {h:'Attributes, samples and fields',hAr:'خصائص الـ stream وأمثلته والمجالات اللي يتبع لها',
+  en:`**Attributes:**
+• The input data can be accessed **only sequentially** (one after the other) in the form of a stream.
+• The **working memory is much smaller** than the size of the full input stream.
+**Sample of data streams:** Computer network traffic · Phone conversations · ATM transactions · Web searches · Sensor data.
+**Data stream mining is a subfield of:** Data science · Machine learning · Knowledge discovery.`,
+  ar:`**خصائصه (Attributes):**
+- البيانات نوصلها **بالتسلسل بس (sequentially)**: وحدة بعد الثانية.
+- **الذاكرة الشغالة (working memory) أصغر بكثير** من حجم الـ stream كامل.
+**أمثلة:** حركة الشبكات، المكالمات، معاملات الصراف (ATM)، عمليات البحث في الويب، بيانات الحساسات (sensors).
+**تنقيب الـ data stream فرع من:** Data science و Machine learning و Knowledge discovery.`,
+  ex:`حساس حرارة في مصنع يرسل قراءة كل ثانية طول السنة: القراءات تجي وحدة ورا الثانية، والجهاز ذاكرته ما تكفي يخزنها كلها.`,
+  z:[{t:'Stream attributes',d:'Input accessed **only sequentially**; **working memory much smaller** than the full stream.',ar:'وصول متسلسل فقط، وذاكرة أصغر بكثير من الـ stream.',k:['sequentially','working memory','smaller']},
+     {t:'Data stream mining',d:'A subfield of **data science, machine learning and knowledge discovery**.',ar:'فرع من علم البيانات وتعلم الآلة واكتشاف المعرفة.',k:['data science','machine learning','knowledge discovery']}]}
+],
+sum:{rel:`**Data stream** بيانات ضخمة ما تنخزن، نعالج منها جزء لحظي بـ **streaming algorithms**، والوصول لها **متسلسل** والذاكرة **أصغر** منها.`,
+ diff:['الخوارزمية العادية تحتاج **كل البيانات** · الـ streaming عنده **جزء لحظي** بس.'],
+ exam:['تعريف الـ data stream.','الخاصيتين: sequential و working memory أصغر.','أمثلة الـ data streams.','تنقيب الـ streams فرع من وش.']},
+qs:[
+ {t:'def',q:'A massive amount of data that cannot be stored is called:',o:['Data stream','Data warehouse','Metadata','Data mart'],a:0,p:0,e:'Data stream = بيانات ضخمة ما نقدر نخزنها.',w:{1:'Data warehouse مستودع يخزن البيانات.',2:'Metadata بيانات عن البيانات.',3:'Data mart جزء من مستودع البيانات.'}},
+ {t:'tf',q:'In streaming, we have the full dataset available before processing.',o:['True','False'],a:1,p:0,e:'خطأ: في الـ streaming عندنا بس جزء من البيانات اللحظية.'},
+ {t:'mcq',q:'In a data stream, the input data can be accessed:',o:['only sequentially (one after the other)','randomly in any order','all at once','only after it is fully stored'],a:0,p:1,e:'من خصائص الـ stream إن الوصول متسلسل.',w:{1:'الوصول العشوائي يحتاج البيانات مخزنة.',2:'ما عندنا البيانات كلها مرة وحدة.',3:'الـ stream ما ينخزن كامل.'}},
+ {t:'mcq',q:'Which of the following is NOT listed as a sample of data streams?',o:['A printed textbook','ATM transactions','Sensor data','Web searches'],a:0,p:1,e:'الأمثلة: network traffic و phone conversations و ATM و web searches و sensor data.',w:{1:'ATM transactions من الأمثلة.',2:'Sensor data من الأمثلة.',3:'Web searches من الأمثلة.'}},
+ {t:'concept',q:'The working memory in data streaming is:',o:['much smaller than the size of the full input stream','larger than the full stream','equal to the stream size','not needed'],a:0,p:1,e:'الذاكرة الشغالة أصغر بكثير من الـ stream كامل.',w:{1:'لو كانت أكبر كان خزنا الـ stream.',2:'مو متساوية.',3:'الذاكرة لازمة بس صغيرة.'}}
+]},
+
+/* ---------------------------------------------------------------- 2 */
+{slides:'4–7',title:'Streaming systems and processing',titleAr:'أنظمة البث: Continuous Operator و Micro-batch',
+points:[
+ {h:'Continuous operator streaming systems',hAr:'Continuous Operator Streaming systems',
+  en:`**Continuous Operator Streaming systems**
+● **Low latency** during normal operation periods.
+● **No communication delays**.
+● Create **data snapshots periodically**.
+● **Pros:** Lower latency.
+● **Cons:** All nodes are **reverted to the last checkpoint** node. Therefore: **increasing latency in case of failures**.
+**Low latency**: where an optimized network processes a massive data volume with a **minimum delay**.`,
+  ar:`**Continuous Operator**:
+- **تأخير قليل (low latency)** وقت التشغيل العادي.
+- **ما فيه تأخير تواصل** بين الأجهزة (nodes).
+- يسوي **نسخ (snapshots) للبيانات بشكل دوري**.
+- **الميزة:** تأخير أقل.
+- **العيب:** لو صار عطل، **كل الأجهزة ترجع لآخر checkpoint**، فـ **التأخير يزيد وقت الأعطال**.
+**Low latency** = شبكة محسّنة تعالج كمية ضخمة بـ **أقل تأخير**.`,
+  ex:`مثل لعبة فيها حفظ تلقائي: تلعب بسرعة بدون توقف، بس لو طاحت اللعبة ترجع لآخر نقطة حفظ وتعيد اللي بعدها.`,
+  z:[{t:'Continuous operator system',d:'**Low latency**, **no communication delays**, **periodic snapshots**; con: all nodes **revert to the last checkpoint** → **more latency on failures**.',ar:'تأخير قليل وبدون تأخير تواصل، وعيبه الرجوع لآخر checkpoint عند العطل.',k:['low latency','no communication delays','snapshots','checkpoint','failures']},
+     {t:'Low latency',d:'An optimized network processes a massive data volume with a **minimum delay**.',ar:'معالجة كمية ضخمة بأقل تأخير.',k:['minimum delay']}]},
+ {h:'Micro-batch systems, typical algorithm and solutions',hAr:'Micro-batch والخوارزمية النموذجية والحلول الموجودة',
+  en:`**Micro-batch systems**
+● Systems like **MapReduce** where the nodes **communicate** to begin the next process.
+● Computations are performed similar to a **directed-acyclic graph (DAG)**.
+● Every micro-batch is created for **T seconds**: collecting the data from the streaming **source** → process through the **DAG** → send output to streaming target (**sink**).
+● Uses a **centralized driver** to schedule tasks.
+**DAG**: sequence of nodes where each edge is directed from earlier to later (**no directed cycle**).
+**Typical streaming algorithm:**
+state s = initialize; for each packet p { s = update(s, p); output d = decide(s) }
+Example: a switch reads (source IP, dest IP, payload) and decides: drop / forward to port X / alert controller → dynamic network management for traffic engineering, real-time response to attacks.
+**Existing stream processing solutions:** Storm · Heron · Apache Flink · Samza · Spark Streaming · Apache Kafka (a distributed streaming platform).`,
+  ar:`**Micro-batch**:
+- أنظمة مثل **MapReduce**، الأجهزة **تتواصل** عشان تبدأ العملية اللي بعدها.
+- الحسابات تمشي بشكل **DAG (directed-acyclic graph)**.
+- كل micro-batch يتكوّن كل **T ثانية**: يجمع البيانات من **المصدر (source)** ← يعالجها عبر الـ **DAG** ← يرسل الناتج للهدف (**sink**).
+- يستخدم **driver مركزي (centralized)** يجدول المهام.
+**DAG** = عقد (nodes) كل حافة فيها اتجاهها من الأقدم للأحدث، و**بدون دائرة (no directed cycle)**.
+**الخوارزمية النموذجية للبث:** نبدأ بـ state، ولكل packet نحدّث الـ state (update) ونطلع قرار (decide).
+مثال: الـ switch يشوف (source IP و dest IP و payload) ويقرر: drop أو forward لمنفذ أو alert للـ controller، وهذا يفيد في إدارة الشبكة والرد اللحظي على الهجمات.
+**حلول موجودة:** Storm و Heron و Apache Flink و Samza و Spark Streaming و Apache Kafka.`,
+  ex:`Micro-batch مثل باص يطلع كل 5 دقايق: يجمع الركاب (البيانات) خلال الفترة T، بعدين يوديهم مرة وحدة، بدل ما كل راكب يطلع لحاله.`,
+  z:[{t:'Micro-batch system',d:'Like **MapReduce**; nodes **communicate**; computations as a **DAG**; a batch every **T seconds** (source → DAG → sink); a **centralized driver** schedules tasks.',ar:'دفعات صغيرة كل T ثانية عبر DAG بـ driver مركزي.',k:['MapReduce','DAG','T seconds','source','sink','centralized driver']},
+     {t:'DAG',d:'Directed-acyclic graph: edges go from earlier to later, **no directed cycle**.',ar:'رسم موجّه بدون دوائر.',k:['directed','acyclic','no cycle']},
+     {t:'Typical streaming algorithm',d:'state s = initialize; for each packet p: **s = update(s, p)**; **d = decide(s)**.',ar:'تحديث الحالة لكل packet ثم القرار.',k:['initialize','update','decide']}]}
+],
+sum:{rel:`**Continuous operator**: تأخير أقل، بس العطل يرجّع الكل لآخر checkpoint. **Micro-batch**: دفعات كل T ثانية عبر **DAG** بـ **driver مركزي** مثل MapReduce.`,
+ diff:['**Continuous operator** = لا تأخير تواصل + snapshots · **Micro-batch** = الأجهزة تتواصل + DAG + driver مركزي.'],
+ exam:['مميزات وعيوب Continuous operator.','معنى low latency.','خطوات الـ micro-batch (source ← DAG ← sink).','تعريف DAG.','الخوارزمية النموذجية (update و decide).','أسماء حلول المعالجة.']},
+qs:[
+ {t:'mcq',q:'Which is a disadvantage of continuous operator streaming systems?',o:['All nodes are reverted to the last checkpoint, increasing latency in case of failures','Communication delays between nodes','No data snapshots','High latency during normal operation'],a:0,p:0,e:'العيب: الرجوع لآخر checkpoint يزيد التأخير وقت الأعطال.',w:{1:'ما فيه تأخير تواصل في continuous operator.',2:'يسوي snapshots بشكل دوري.',3:'وقت التشغيل العادي التأخير قليل.'}},
+ {t:'def',q:'Where an optimized network processes a massive data volume with a minimum delay is called:',o:['Low latency','High throughput','Checkpointing','Batching'],a:0,p:0,e:'هذا تعريف low latency في السلايد.',w:{1:'Throughput كمية، مو تعريف السلايد.',2:'Checkpoint نقطة حفظ.',3:'Batching تجميع على دفعات.'}},
+ {t:'mcq',q:'In micro-batch systems, computations are performed similar to a:',o:['directed-acyclic graph (DAG)','circular linked list','binary search tree','hash table'],a:0,p:1,e:'الحسابات في micro-batch تمشي بشكل DAG.',w:{1:'الـ DAG بدون دوائر.',2:'مو شجرة بحث.',3:'مو جدول hash.'}},
+ {t:'tf',q:'Micro-batch systems use a centralized driver to schedule tasks.',o:['True','False'],a:0,p:1,e:'صحيح: driver مركزي يجدول المهام.'},
+ {t:'concept',q:'In the typical streaming algorithm, for each packet p the algorithm:',o:['updates the state s = update(s, p) and outputs d = decide(s)','stores all packets and decides at the end','sorts packets before processing','drops every packet'],a:0,p:1,e:'لكل packet: نحدث الحالة ثم نقرر.',w:{1:'الـ stream ما ينخزن كامل.',2:'ما فيه ترتيب.',3:'الـ drop قرار من القرارات بس.'}}
+]},
+
+/* ---------------------------------------------------------------- 3 */
+{slides:'8–10',title:'Time-space complexity analysis',titleAr:'تحليل التعقيد الزمني والمكاني و Big O',
+points:[
+ {h:'Time and space complexity',hAr:'التعقيد الزمني والمكاني',
+  en:`**Streaming algorithms analysis** looks at two main parameters: **time complexity** and **space complexity**.
+• Algorithms usually differ by their time/space complexities.
+• **Space complexity is the secondary concern**. Why? The storage devices are **large and inexpensive**.
+• **Time Complexity**: the **amount of time** required to execute an algorithm.
+• **Space Complexity**: the **amount of memory** required to execute an algorithm.
+**Big O Notation** describes the amount of time an algorithm can take in the **worst case**, based on the input size **n** → we **ignore constants**: O(C * f(n)) = O(g(n)) or **O(5N) = O(N)**.`,
+  ar:`نحلل خوارزميات البث بمعيارين: **Time complexity** و **Space complexity**.
+- **Time complexity** = **الوقت** اللي تحتاجه الخوارزمية عشان تتنفذ.
+- **Space complexity** = **الذاكرة** اللي تحتاجها.
+- **المكاني اهتمام ثانوي (secondary concern)** لأن أجهزة التخزين **كبيرة ورخيصة**.
+**Big O** = يوصف الوقت في **أسوأ حالة (worst case)** حسب حجم المدخل **n**، و**نتجاهل الثوابت**: O(5N) = O(N).`,
+  ex:`لو خوارزمية تاخذ 5 ثواني لكل عنصر، و n = مليون، الثابت 5 ما يغير طبيعة النمو: كل ما زاد n زاد الوقت بشكل خطي، فهي O(n).`,
+  z:[{t:'Time complexity',d:'The **amount of time** required to execute an algorithm.',ar:'الوقت اللازم لتنفيذ الخوارزمية.',k:['time','execute']},
+     {t:'Space complexity',d:'The **amount of memory** required to execute an algorithm; the **secondary concern** because storage is large and inexpensive.',ar:'الذاكرة اللازمة، واهتمام ثانوي لأن التخزين رخيص.',k:['memory','secondary','inexpensive']},
+     {t:'Big O notation',d:'Time in the **worst case** based on input size n, **ignoring constants**: O(5N) = O(N).',ar:'أسوأ حالة مع تجاهل الثوابت.',k:['worst case','n','ignore constants']}]},
+ {h:'Complexity examples and the order of growth',hAr:'أمثلة التعقيد وترتيب الأفضل للأسوأ',
+  en:`**Example 1:**
+for (i = 0, j = 1; i < n; i++) { j = j * i; }
+• This loop takes time **k*n + c** (k: the time to go through the loop once, n: number of iterations, c: the time to start the loop).
+• The total time k*n + c is **linear in n → O(n)**.
+**Example 2:** a loop inside a loop: O(n) * O(n) → **O(n²)**.
+**From BETTER to WORSE:**
+O(1) constant · O(log n) log · O(n) linear · O(n log n) log linear · O(n²) quadratic · O(n³) cubic · O(2ⁿ) exponential.`,
+  ar:`**مثال 1:** حلقة تلف n مرة: الوقت **k*n + c**:
+- k = وقت اللفة الوحدة، n = عدد اللفات، c = وقت بداية الحلقة.
+- خطي في n، يعني **O(n)**.
+**مثال 2:** حلقة داخل حلقة = O(n) × O(n) = **O(n²)**.
+**الترتيب من الأفضل للأسوأ:**
+O(1) ثابت ← O(log n) لوغاريتمي ← O(n) خطي ← O(n log n) ← O(n²) تربيعي ← O(n³) تكعيبي ← O(2ⁿ) أُسّي.`,
+  ex:`لو n = 1000: O(n) تقريبًا 1000 خطوة، أما O(n²) فمليون خطوة. عشان كذا الحلقة داخل الحلقة أبطأ بكثير.`,
+  z:[{t:'k*n + c',d:'k: time of one loop pass · n: iterations · c: time to start → **O(n)** (linear).',ar:'وقت الحلقة الخطية.',k:['k','n','c','linear']},
+     {t:'Order of growth',d:'Better → worse: **O(1), O(log n), O(n), O(n log n), O(n²), O(n³), O(2ⁿ)**.',ar:'ترتيب التعقيدات من الأفضل للأسوأ.',k:['constant','log','linear','quadratic','cubic','exponential']}]}
+],
+sum:{rel:`نقيس خوارزميات البث بالـ **time** (الأهم) والـ **space** (ثانوي لأن التخزين رخيص). **Big O** لأسوأ حالة مع تجاهل الثوابت. حلقة وحدة **O(n)** وحلقة داخل حلقة **O(n²)**.`,
+ diff:['**Time** = وقت · **Space** = ذاكرة (ثانوي).','O(5N) = O(N) لأننا نتجاهل الثوابت.'],
+ exam:['تعريف time و space complexity.','ليش الـ space ثانوي.','Big O وتجاهل الثوابت.','k*n + c = O(n).','ترتيب التعقيدات من الأفضل للأسوأ.']},
+qs:[
+ {t:'mcq',q:'Why is space complexity the secondary concern in streaming algorithms analysis?',o:['Storage devices are large and inexpensive','Memory is always unlimited','Time is not important','Streams are small'],a:0,p:0,e:'لأن أجهزة التخزين كبيرة ورخيصة.',w:{1:'الذاكرة مو غير محدودة.',2:'الوقت هو الأهم.',3:'الـ streams ضخمة.'}},
+ {t:'def',q:'The amount of memory required to execute an algorithm is:',o:['Space complexity','Time complexity','Big O','Latency'],a:0,p:0,e:'Space complexity = الذاكرة اللازمة.',w:{1:'Time complexity للوقت.',2:'Big O طريقة كتابة.',3:'Latency تأخير.'}},
+ {t:'mcq',q:'Using Big O notation, O(5N) equals:',o:['O(N)','O(5)','O(N²)','O(5N²)'],a:0,p:0,e:'نتجاهل الثوابت: O(5N) = O(N).',w:{1:'نتجاهل الثابت مو n.',2:'ما فيه تربيع.',3:'ما فيه تربيع.'}},
+ {t:'concept',q:'The loop "for (i = 0, j = 1; i < n; i++) { j = j * i; }" takes time k*n + c, so its complexity is:',o:['O(n)','O(1)','O(n²)','O(log n)'],a:0,p:1,e:'k*n + c خطي في n، يعني O(n).',w:{1:'الوقت يزيد مع n.',2:'ما فيه حلقة داخل حلقة.',3:'ما فيه تقسيم على 2 كل مرة.'}},
+ {t:'mcq',q:'Which complexity is the WORST among the following?',o:['O(2ⁿ)','O(n log n)','O(n²)','O(log n)'],a:0,p:1,e:'O(2ⁿ) الأسّي هو الأسوأ في القائمة.',w:{1:'n log n أفضل من التربيعي.',2:'التربيعي أفضل من الأسّي.',3:'log n من الأفضل.'}}
+]},
+
+/* ---------------------------------------------------------------- 4 */
+{slides:'11–16',title:'Streaming algorithms: max/min and bank transactions',titleAr:'خوارزميات البث: أكبر وأصغر قيمة، والمعاملات البنكية',
+points:[
+ {h:'Find max and min in a stream',hAr:'أكبر وأصغر قيمة في stream من الأرقام',
+  en:`**Streaming algorithm 1: Find Max Value in the Stream of Numbers**
+• Input: a data stream of numbers a1 a2 a3 … an. Aim: the **maximum element**.
+Max = 0
+For each i in {1,…,n} { If Max < ai → Max = ai }
+Return Max
+**Now find minimum:**
+Min = 1000000 // large number
+For each i in {1,…,n} { If Min > ai → Min = ai }
+Return Min`,
+  ar:`**أكبر قيمة (Max):** نبدأ Max = 0، ونمر على الأرقام **وحدة وحدة**: لو الرقم الجاي **أكبر** من Max نخليه هو Max. في النهاية نرجّع Max.
+**أصغر قيمة (Min):** نبدأ Min = **رقم كبير جدًا** (1000000)، ولو الرقم الجاي **أصغر** من Min نخليه هو Min.
+- ما نحتاج نخزن الـ stream، بس متغير واحد.
+- الوقت **O(n)** لأننا نمر على كل رقم مرة وحدة.`,
+  ex:`الأرقام: 7، 3، 12، 5. Max: 0 ← 7 ← 7 ← 12 ← 12، فالنتيجة 12. Min: 1000000 ← 7 ← 3 ← 3 ← 3، فالنتيجة 3.`,
+  z:[{t:'Max in a stream',d:'Max = 0; for each ai: **if Max < ai then Max = ai**; return Max.',ar:'نبدأ بصفر ونحدّث لو جا رقم أكبر.',k:['Max = 0','Max < ai']},
+     {t:'Min in a stream',d:'Min = a **large number** (1000000); for each ai: **if Min > ai then Min = ai**.',ar:'نبدأ برقم كبير ونحدّث لو جا رقم أصغر.',k:['large number','Min > ai']}]},
+ {h:'Bank transactions: regular expressions and tree evaluation',hAr:'المعاملات البنكية: الـ Regular Expressions وشجرة التقييم',
+  en:`**Streaming algorithm 2: Mining Frequent Items in Data Streams**
+Data stream: sequence of **bank transactions** of a single customer:
+• **T**: transaction with a positive/negative amount · **D**: end-of-day · **M**: end-of-month.
+Stream: 12 -5 D 200 D -25 D M 20
+Problem: compute **maximum over months** of the **average net-deposit per day** during a month.
+**Regular expression**: a sequence of characters that define a **search pattern** in data streams, usually for "find" or "find and replace", or input validation. The star ( * ) means **1 or more instances** (as in the slides). A day = T* . D
+• **T** maps an item, if it's a transaction, to its amount.
+• **f = iter(T, +)** maps a sequence of transactions to its **sum**.
+• **D** maps an end-of-day marker to **0**.
+• **g = split(f, D, +)** maps daily transactions to the **net deposit** during that day: g : T* . D → net-deposit.
+• k : (T*.D)* . M → average daily net-deposit; then **iter(k, max)** → maximum over months.
+**Tree evaluation (average per month):** 12 -5 D 10 -8 -9 D 24 89 -5 12 D 400 D → each day's transactions are added (+ 0 for D) → the daily sums go to **average**.`,
+  ar:`**المسألة:** stream معاملات بنكية لعميل واحد:
+- **T** = معاملة بمبلغ موجب أو سالب، **D** = نهاية يوم، **M** = نهاية شهر.
+- المطلوب: **أكبر قيمة عبر الشهور** لـ **متوسط صافي الإيداع اليومي** في الشهر.
+**Regular expression** = سلسلة رموز تحدد **نمط بحث** في البيانات، تستخدم للبحث (find) أو البحث والاستبدال أو التحقق من المدخلات. النجمة ( * ) = **مرة أو أكثر** (حسب السلايد).
+ملاحظة: هذا كلام السلايد، والأدق في الـ regular expressions إن النجمة تعني **صفر مرة أو أكثر**، و + هي اللي تعني مرة أو أكثر. في الاختبار جاوب حسب السلايد. اليوم = T* . D (معاملات بعدها نهاية يوم).
+- **T**: يحول المعاملة لمبلغها.
+- **f = iter(T, +)**: يجمع المعاملات (**مجموع**).
+- **D**: نهاية اليوم = **0**.
+- **g = split(f, D, +)**: صافي الإيداع لكل يوم.
+- k : (T*.D)* . M: متوسط صافي الإيداع اليومي للشهر، و**iter(k, max)** يطلع أكبر شهر.
+**شجرة التقييم:** كل يوم نجمع معاملاته (+ 0 لعلامة D)، وبعدين ناخذ **متوسط** مجاميع الأيام.`,
+  ex:`مثال الشجرة: 12 -5 D 10 -8 -9 D 24 89 -5 12 D 400 D. مجاميع الأيام: 12 − 5 = 7، و 10 − 8 − 9 = −7، و 24 + 89 − 5 + 12 = 120، و 400. المتوسط = (7 − 7 + 120 + 400) ÷ 4 = 130.`,
+  z:[{t:'Regular expression',d:'A sequence of characters defining a **search pattern** in data streams; used for **find / find and replace** or **input validation**.',ar:'نمط بحث يستخدم للبحث والاستبدال والتحقق.',k:['search pattern','find','replace','validation']},
+     {t:'T, D, M',d:'**T** transaction amount · **D** end-of-day marker (maps to 0) · **M** end-of-month.',ar:'معاملة، نهاية يوم، نهاية شهر.',k:['transaction','end-of-day','end-of-month']},
+     {t:'f, g, k',d:'**f = iter(T, +)** sum of transactions · **g = split(f, D, +)** daily net deposit · k : (T*.D)*.M average daily net-deposit; **iter(k, max)** max over months.',ar:'f مجموع، g صافي يومي، k متوسط شهري، ثم max.',k:['iter','split','sum','average','max']}]}
+],
+sum:{rel:`أكبر قيمة: نبدأ **Max = 0** ونحدث لو جا أكبر، وأصغر قيمة: نبدأ **برقم كبير**. المعاملات البنكية: T* . D = يوم، **f** يجمع، **g** صافي اليوم، **k** متوسط الشهر، و **iter(k, max)** أكبر شهر.`,
+ diff:['Max يبدأ **0** · Min يبدأ **رقم كبير**.','**f = iter(T, +)** مجموع · **g = split(f, D, +)** صافي يومي.'],
+ exam:['خوارزمية Max و Min.','تعريف regular expression واستخدامه.','معنى T و D و M.','f و g و k و iter(k, max).','حساب شجرة متوسط الشهر.']},
+qs:[
+ {t:'mcq',q:'In the "find maximum" streaming algorithm, the variable Max is initialized to:',o:['0','a large number such as 1000000','the last element','n'],a:0,p:0,e:'Max = 0 ثم نحدث لو جا رقم أكبر.',w:{1:'الرقم الكبير لبداية Min.',2:'ما عندنا آخر عنصر مسبقًا.',3:'n عدد العناصر.'}},
+ {t:'concept',q:'In the "find minimum" algorithm, Min is updated when:',o:['Min > ai','Min < ai','Min = ai','ai = 0'],a:0,p:0,e:'لو الرقم الجاي أصغر من Min (Min > ai) نخليه Min.',w:{1:'هذا شرط Max.',2:'المساواة ما تغير شي.',3:'ما له علاقة.'}},
+ {t:'def',q:'A sequence of characters that defines a search pattern in data streams is:',o:['Regular expression','Big O notation','DAG','Checkpoint'],a:0,p:1,e:'Regular expression = نمط بحث.',w:{1:'Big O للتعقيد.',2:'DAG رسم موجه.',3:'Checkpoint نقطة حفظ.'}},
+ {t:'mcq',q:'In the bank transactions stream, the expression g = split(f, D, +) maps daily transactions to:',o:['the net deposit during that day','the maximum over months','the number of transactions','the end-of-month marker'],a:0,p:1,e:'g يطلع صافي الإيداع لكل يوم.',w:{1:'أكبر شهر يطلع من iter(k, max).',2:'ما يعد المعاملات.',3:'M هي نهاية الشهر.'}},
+ {t:'concept',q:'Stream: 12 -5 D 10 -8 -9 D 24 89 -5 12 D 400 D. What is the average of the daily net deposits?',o:['130','520','7','120'],a:0,p:1,e:'المجاميع: 7 و −7 و 120 و 400، مجموعها 520 ÷ 4 أيام = 130.',w:{1:'520 المجموع قبل القسمة.',2:'7 صافي أول يوم بس.',3:'120 صافي اليوم الثالث بس.'}}
+]},
+
+/* ---------------------------------------------------------------- 5 */
+{slides:'17–20',title:'Counter-based algorithm',titleAr:'الخوارزمية المعتمدة على العدادات (Counter-based)',
+points:[
+ {h:'Counter-based algorithm specifications and steps',hAr:'مواصفات الخوارزمية وخطواتها',
+  en:`**Specifications of counter-based algorithms:**
+• **Count** the current streaming items.
+• **Save them or not**.
+• **Only positive values counts**.
+**A data stream algorithm to mine frequent items:** for each new coming item:
+• **Add counts** if the item is **already on the list**.
+• If the number of saved items is **less than k**, **save a new item** (set count to **1**).
+• **Otherwise decrement all the counters**.
+• If the item count equals **0**, then **delete the item**.`,
+  ar:`**المواصفات:**
+- **يعد** العناصر اللي تجي في الـ stream.
+- **يقرر يحفظها أو لا**.
+- **العدادات الموجبة بس تُحسب**.
+**الخطوات لكل عنصر جديد:**
+1. لو العنصر **موجود في القائمة** ← **نزيد عداده +1**.
+2. لو مو موجود وعدد العناصر المحفوظة **أقل من k** ← **نحفظه** وعداده = **1**.
+3. لو مو موجود والقائمة **مليانة** ← **ننقص كل العدادات −1**.
+4. أي عنصر عداده يصير **0** ← **ينحذف**.`,
+  ex:`تخيل k = 3 أماكن في القائمة: لو جا زائر مسجل نزيد عداده، ولو فيه مكان فاضي نسجله بـ 1، ولو القائمة مليانة ننقص الكل واحد، واللي يوصل صفر يطلع.`,
+  z:[{t:'Counter-based algorithm',d:'Counts current streaming items, **saves them or not**, **only positive counts**.',ar:'يعد العناصر ويقرر يحفظها، والعدادات الموجبة بس.',k:['count','save','positive']},
+     {t:'Frequent items steps',d:'**Item on list → +1** · **saved < k → save with count 1** · **otherwise → decrement all** · **count = 0 → delete**.',ar:'+1 للموجود، حفظ بـ 1 لو فيه مكان، وإلا −1 للكل، والصفر ينحذف.',k:['+1','less than k','count 1','decrement all','delete at 0']}]},
+ {h:'The worked example and the summary',hAr:'مثال الشريحة والملخص',
+  en:`**Mine Frequent Items (slides 18–19)** with k = 4 places:
+• A **grey** item arrives; it is already on the list → its counter **+1** (2 → 3).
+• An **orange** item arrives; it is not on the list and there is a free place (a counter at 0) → it is saved with count **1**; another orange arrives → **+1** (count 2).
+• A **green** item arrives; it is not on the list and the list is full → **decrement all counters −1** (3 → 2, 6 → 5, 1 → 0, 2 → 1); the item whose count reaches **0** is **deleted**.
+• The next green item takes the free place → saved with count **1**.
+**Summary:**
+• Data stream is a massive amount of data that cannot be stored.
+• Streaming algorithms are useful for processing the data streams.
+• Time and space complexities are important parameters to evaluate streaming algorithms.
+• A regular expression performs find/replace operations in string contents.
+• Tree structure is useful to evaluate streaming patterns.
+• Counter-based algorithms enumerate the current streaming items.`,
+  ar:`**مثال السلايد** (القائمة فيها 4 أماكن):
+- يجي عنصر **رمادي** موجود في القائمة ← عداده **+1** (من 2 إلى 3).
+- يجي عنصر **برتقالي** مو موجود، وفيه مكان فاضي ← ينحفظ بعداد **1**، ويجي برتقالي ثاني ← **+1** فيصير 2.
+- يجي عنصر **أخضر** مو موجود والقائمة **مليانة** ← **ننقص كل العدادات −1** (3←2، 6←5، 1←0، 2←1)، واللي صار عداده **0** ينحذف.
+- الأخضر اللي بعده ياخذ المكان الفاضي بعداد **1**.
+**الملخص:** الـ stream ضخم ما ينخزن، والخوارزميات تعالجه، ونقيسها بالـ time والـ space، والـ regular expression للبحث والاستبدال، والشجرة لتقييم الأنماط، والـ counter-based يعد العناصر الحالية.`,
+  ex:`قائمة k = 2 فيها {A:1، B:2}، وجا C: القائمة مليانة ← ننقص الكل: A = 0 (ينحذف) و B = 1. لو جا C مرة ثانية ياخذ المكان الفاضي بعداد 1.`,
+  z:[{t:'Full list rule',d:'New item + full list → **decrement all counters**; counters reaching **0 are deleted**, freeing places for new items.',ar:'القائمة مليانة: ننقص الكل، والصفر ينحذف.',k:['full','decrement all','0','delete']},
+     {t:'Summary points',d:'Streams cannot be stored · time/space evaluate algorithms · **regex = find/replace** · **tree evaluates streaming patterns** · **counter-based enumerates current items**.',ar:'نقاط الملخص.',k:['regex','tree','counter-based']}]}
+],
+sum:{rel:`**Counter-based**: لكل عنصر: موجود ← **+1**، مو موجود وفيه مكان (أقل من **k**) ← يتحفظ بـ **1**، القائمة مليانة ← **−1 للكل**، والعداد **0** ← حذف.`,
+ diff:['القائمة فيها مكان ← **حفظ بعداد 1** · القائمة مليانة ← **إنقاص كل العدادات**.'],
+ exam:['مواصفات counter-based.','الخطوات الأربع.','تطبيق المثال (+1 و −1 والحذف).','نقاط الملخص.']},
+qs:[
+ {t:'mcq',q:'In the counter-based algorithm, when a new item is already on the list:',o:['its count is incremented by 1','all counters are decremented','it is deleted','it is saved with count 1'],a:0,p:0,e:'العنصر الموجود نزيد عداده.',w:{1:'الإنقاص للكل لما القائمة مليانة والعنصر جديد.',2:'الحذف لما العداد يصير 0.',3:'الحفظ بـ 1 للعنصر الجديد لو فيه مكان.'}},
+ {t:'concept',q:'A new item arrives that is not on the list, and the number of saved items is less than k. The algorithm:',o:['saves the new item with count 1','decrements all counters','deletes the oldest item','ignores the item'],a:0,p:0,e:'لو فيه مكان (أقل من k) نحفظه بعداد 1.',w:{1:'الإنقاص لما القائمة مليانة.',2:'ما فيه حذف للأقدم.',3:'ما نتجاهله لأن فيه مكان.'}},
+ {t:'tf',q:'In the counter-based algorithm, if an item count equals 0, the item is deleted.',o:['True','False'],a:0,p:0,e:'صحيح: العداد صفر = حذف العنصر.'},
+ {t:'mcq',q:'Counters are 3, 6, 1 and 2 with a full list (k = 4). A new item arrives that is not on the list. The counters become:',o:['2, 5, 0, 1 and the item with 0 is deleted','4, 7, 2, 3','3, 6, 1, 2, 1','0, 0, 0, 0'],a:0,p:1,e:'القائمة مليانة فننقص الكل واحد: 2 و 5 و 0 و 1، واللي صار 0 ينحذف.',w:{1:'هذا زيادة، والمطلوب إنقاص.',2:'ما فيه مكان نضيف فيه.',3:'ننقص واحد بس، مو نصفر الكل.'}},
+ {t:'mcq',q:'According to the summary, which structure is useful to evaluate streaming patterns?',o:['Tree structure','Hash table','Stack','Linked list'],a:0,p:1,e:'Tree structure is useful to evaluate streaming patterns.',w:{1:'مو مذكور.',2:'مو مذكور.',3:'مو مذكور.'}}
+]}
+]});
+
+
 /* Past-exam questions (typed from the real papers). Each one is placed FIRST in the check of its slide,
    replacing the practice question listed in `drop` (original index in that slide's check), so every slide still has 5.
    The same questions make up the past paper in data/exams.js (ids "past:…").
