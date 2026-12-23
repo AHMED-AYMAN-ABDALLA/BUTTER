@@ -489,8 +489,8 @@ ZB.chapters.push({
      "h": "Applications",
      "hAr": "التطبيقات",
      "en": "Banking (transactions), airlines (reservations, schedules), universities (registration, grades), sales, online retailers (order tracking, recommendations), manufacturing (inventory, supply chain), human resources (salaries).",
-     "ar": "البنوك (transactions)، الطيران (حجوزات وجداول)، الجامعات (تسجيل ودرجات)، المبيعات، المتاجر الإلكترونية (تتبع الطلبات والتوصيات)، التصنيع (المخزون وسلسلة الإمداد)، الموارد البشرية (الرواتب).",
-     "ex": "نظام البنك: كل تحويل وسحب وإيداع ينحفظ في قاعدة بيانات، وكذلك حجز مقعد طيران أو تسجيل مادة في الجامعة.",
+     "ar": "قواعد البيانات موجودة في أغلب الأنظمة اللي نستخدمها يوميًا. أي جهة عندها بيانات كثيرة ومهمة وتتعدّل باستمرار تحتاج DBMS:\n- **البنوك**: الحسابات وكل عملية سحب وإيداع وتحويل (transactions).\n- **الطيران**: الحجوزات وجداول الرحلات.\n- **الجامعات**: تسجيل المواد والدرجات.\n- **المبيعات والمتاجر الإلكترونية**: الطلبات وتتبعها والتوصيات.\n- **التصنيع**: المخزون وسلسلة الإمداد.\n- **الموارد البشرية**: بيانات الموظفين والرواتب.",
+     "ex": "لما تحجز مقعد في رحلة، النظام يتأكد من قاعدة البيانات إن المقعد فاضي، ويحجزه باسمك، ويمنع أي أحد ثاني يحجزه بنفس اللحظة.",
      "z": [
       {
        "t": "DBMS",
@@ -509,8 +509,8 @@ ZB.chapters.push({
      "h": "Drawbacks of file systems (7)",
      "hAr": "عيوب الـ file systems (7)",
      "en": "1. **Data redundancy and inconsistency**: the same data duplicated in different files and formats, which disagree.\n2. **Difficulty in accessing data**: every new task needs a new program.\n3. **Data isolation**: multiple files and formats.\n4. **Integrity problems**: constraints (e.g. balance > 0) are **buried in program code**; hard to add or change.\n5. **Atomicity of updates**: a failure can leave partial updates (a funds transfer must complete fully or not at all).\n6. **Concurrent access**: uncontrolled concurrent access causes inconsistency (two people withdrawing 50 from a balance of 100 at the same time).\n7. **Security problems**: hard to give a user access to some data but not all.",
-     "ar": "1. **Data redundancy and inconsistency**: نفس المعلومة مكررة بملفات وصيغ مختلفة، وتتناقض.\n2. **Difficulty in accessing data**: كل مهمة جديدة تحتاج برنامج جديد.\n3. **Data isolation**: ملفات وصيغ متعددة.\n4. **Integrity problems**: القيود (مثل balance > 0) **مدفونة في الكود**، وصعب نضيف أو نغير قيد.\n5. **Atomicity of updates**: لو صار عطل يبقى تحديث جزئي (تحويل فلوس لازم يكمل كله أو ما يصير).\n6. **Concurrent access**: وصول متزامن بدون تحكم يخرب البيانات (اثنين يسحبون 50 من رصيد 100 بنفس الوقت).\n7. **Security problems**: صعب تعطي مستخدم وصول لجزء من البيانات بس.",
-     "ex": "لو عنوان العميل محفوظ في ملف المبيعات وملف الشحن، وعدّلوه في واحد بس، صار عندنا عنوانين متناقضين: هذا redundancy و inconsistency.",
+     "ar": "قبل الـ DBMS كانت الشركات تحفظ بياناتها في **ملفات عادية**، وكل قسم يكتب برامجه الخاصة. هذا سبّب **7 مشاكل**:\n1. **Data redundancy and inconsistency**: نفس المعلومة مكررة في أكثر من ملف، فلو عدّلتها في مكان ونسيت الثاني صار عندك قيمتين متناقضتين.\n2. **Difficulty in accessing data**: أي سؤال جديد على البيانات يحتاج يكتبون له برنامج جديد.\n3. **Data isolation**: البيانات موزعة في ملفات وصيغ مختلفة، فصعب تجمعها.\n4. **Integrity problems**: القيود (مثل الرصيد لازم أكبر من صفر) مكتوبة **داخل كود البرامج**، فصعب تضيف قيد جديد أو تغيّره.\n5. **Atomicity of updates**: لو صار عطل في نص العملية تبقى نصف العملية منفذة (تنخصم الفلوس من حساب وما توصل للثاني).\n6. **Concurrent access**: لو شخصين عدّلوا نفس البيانات بنفس الوقت بدون تحكم، تخرب البيانات.\n7. **Security problems**: صعب تعطي موظف صلاحية على جزء من البيانات وتمنعه من الباقي.",
+     "ex": "حساب فيه 100 ريال، وشخصين سحبوا 50 بنفس اللحظة من جهازين. كل جهاز قرأ الرصيد 100 وكتب 50، فصار الرصيد النهائي 50 بدل صفر. هذي مشكلة concurrent access، والـ DBMS يمنعها.",
      "z": [
       {
        "t": "File-system drawbacks",
@@ -531,8 +531,8 @@ ZB.chapters.push({
      "h": "Functions of a DBMS",
      "hAr": "وظائف الـ DBMS",
      "en": "Creating databases, processing data, administering databases. **Creating and processing forms** is the application’s job, **not** a DBMS function.",
-     "ar": "إنشاء قواعد البيانات، معالجة البيانات، إدارتها (administering). أما **إنشاء ومعالجة النماذج (forms)** فهذا شغل التطبيق، **مو** من وظائف الـ DBMS.",
-     "ex": "برنامج شؤون الطلاب يعرض نموذج (form) التسجيل، لكن اللي يخزن البيانات ويديرها هو الـ DBMS، والنموذج شغل التطبيق.",
+     "ar": "الـ DBMS له **ثلاث وظائف** أساسية:\n- **إنشاء قواعد البيانات** (creating databases).\n- **معالجة البيانات** (processing data): إضافة وتعديل وحذف واستعلام.\n- **إدارة قاعدة البيانات** (administering): الصلاحيات والنسخ الاحتياطي والأداء.\n\n**انتبه:** **إنشاء ومعالجة النماذج (forms)** مو من وظائف الـ DBMS، هذي شغلة **التطبيق** اللي يستخدمه المستخدم.",
+     "ex": "في نظام شؤون الطلاب، الشاشة اللي تعبّي فيها بياناتك (form) يسويها التطبيق. أما حفظ بياناتك في الجداول واسترجاعها فهذا شغل الـ DBMS.",
      "z": [
       {
        "t": "DBMS functions",
@@ -716,8 +716,8 @@ ZB.chapters.push({
      "h": "The levels",
      "hAr": "المستويات",
      "en": "• **Physical level**: how a record (e.g. instructor) is stored on disk. **The lowest**.\n• **Logical level**: the data stored and the relationships among it (type instructor = record ID, name, dept_name, salary).\n• **View level**: **the highest level**, describing **only part** of the database; programs hide data types, and views hide information (e.g. salary). In the architecture, **external level = view level**.",
-     "ar": "- **Physical level**: كيف يتخزن السجل (مثل instructor) على القرص. **الأدنى**.\n- **Logical level**: البيانات المخزنة والعلاقات بينها (type instructor = record ID, name, dept_name, salary).\n- **View level**: **أعلى مستوى**، ويوصف **جزء بس** من قاعدة البيانات؛ التطبيقات تخفي أنواع البيانات، والـ views تخفي معلومات (مثل الراتب). وفي الـ architecture: **external level = view level**.",
-     "ex": "تطبيق بنكك يوريك رصيدك بس (view level)، والبنك يعرف جداول العملاء والحسابات (logical)، والسيرفر يعرف وين السجلات على القرص (physical).",
+     "ar": "قاعدة البيانات نشوفها على **ثلاث مستويات**، كل مستوى يخفي تفاصيل المستوى اللي تحته:\n- **Physical level** (الأدنى): **كيف** تتخزن البيانات فعليًا على القرص، مثل أي ملف وأي ترتيب.\n- **Logical level** (الأوسط): **وش** البيانات المخزنة والعلاقات بينها، مثل: instructor فيه ID و name و dept_name و salary.\n- **View level** (الأعلى): يعرض **جزء بس** من قاعدة البيانات حسب المستخدم، ويخفي معلومات ما يحتاجها (مثل الراتب).\n\nفي الـ architecture: **external level هو نفسه view level**.",
+     "ex": "تطبيق البنك يوريك رصيدك وعملياتك بس (view level). موظفين البنك يعرفون جداول العملاء والحسابات وعلاقاتها (logical level). والسيرفر يعرف وين كل سجل محفوظ على القرص (physical level).",
      "z": [
       {
        "t": "Levels of abstraction",
@@ -737,8 +737,8 @@ ZB.chapters.push({
      "h": "Schemas",
      "hAr": "الـ schema",
      "en": "• **Physical schema**: how data is stored (file structures, indices, partitioning, compression).\n• **Logical schema**: **what data and the overall logical structure**: tables, attributes, primary/foreign keys, constraints, **without** physical storage. It describes data as relational tables and columns, object-oriented classes or XML tags.\n• **View schema**: the highest abstraction, how each user interacts by role.\n• Designing a schema is called **data modeling**.",
-     "ar": "- **Physical schema**: كيف تتخزن (file structures، indices، partitioning، compression).\n- **Logical schema**: **وش البيانات والبنية المنطقية**: الجداول والأعمدة والـ primary/foreign keys والقيود، **بدون** التخزين الفعلي. ويوصف البيانات بـ relational tables and columns أو object-oriented classes أو XML tags.\n- **View schema**: أعلى تجريد، كيف يتعامل كل مستخدم حسب دوره.\n- تصميم الـ schema اسمه **data modeling**.",
-     "ex": "تصميم جدول الطلاب (أعمدته) هو الـ schema، والطلاب المسجلين اليوم هم الـ instance، وبكرة يتغير الـ instance والـ schema نفسه.",
+     "ar": "الـ **schema** هو **التصميم** أو الهيكل الثابت لقاعدة البيانات، وله ثلاث أنواع تقابل المستويات:\n- **Physical schema**: طريقة التخزين، مثل تنظيم الملفات والـ indices والتقسيم (partitioning) والضغط (compression).\n- **Logical schema**: **وش البيانات وهيكلها المنطقي**: الجداول والأعمدة والـ primary/foreign keys والقيود، **بدون** أي تفاصيل تخزين. يوصف البيانات كجداول وأعمدة (relational) أو classes (object-oriented) أو XML tags.\n- **View schema**: أعلى تجريد، يحدد وش يشوف كل مستخدم حسب دوره.\n\nوعملية تصميم الـ schema اسمها **data modeling**.",
+     "ex": "تصميم جدول الطلاب (الرقم، الاسم، التخصص) هو الـ schema وما يتغير كثير. أما الطلاب المسجلين فيه اليوم فهم الـ instance، ويتغيرون كل يوم.",
      "z": [
       {
        "t": "Schema vs instance",
@@ -757,8 +757,8 @@ ZB.chapters.push({
      "h": "Data independence",
      "hAr": "Data independence",
      "en": "• **Physical data independence**: modify the physical schema **without** changing the logical schema (e.g. moving from HDD to SSD).\n• **Logical data independence**: modify the conceptual schema without changing the view/external schema (e.g. adding a column).\n• So programs **do not depend** on logical or physical attributes.",
-     "ar": "- **Physical data independence**: نعدّل الـ physical schema **بدون** ما نغير الـ logical schema (مثل الانتقال من HDD إلى SSD).\n- **Logical data independence**: نعدّل الـ conceptual schema بدون ما نغير الـ view/external schema (مثل إضافة عمود).\n- يعني البرامج **ما تعتمد** على الصفات المنطقية ولا الفيزيائية.",
-     "ex": "الجامعة نقلت قاعدة البيانات من HDD إلى SSD، والبرامج والجداول ما تغير فيها شي: هذا physical data independence.",
+     "ar": "**Data independence** يعني نقدر نغيّر مستوى بدون ما نضطر نغيّر المستوى اللي فوقه، فالبرامج **ما تتأثر**:\n- **Physical data independence**: نغيّر طريقة التخزين (الـ physical schema) **بدون** ما يتغير الـ logical schema. مثل النقل من HDD إلى SSD أو إضافة index.\n- **Logical data independence**: نغيّر الـ logical (conceptual) schema **بدون** ما تتغير الـ views والبرامج اللي تستخدمها. مثل إضافة عمود جديد لجدول.\n\nالفائدة: البرامج ما تعتمد على تفاصيل التخزين ولا على كل أعمدة الجداول.",
+     "ex": "الجامعة نقلت قاعدة البيانات من HDD إلى SSD، وتطبيق الطلاب اشتغل مثل ما هو بدون أي تعديل. هذا physical data independence.",
      "z": [
       {
        "t": "Physical data independence",
@@ -982,8 +982,8 @@ ZB.chapters.push({
      "h": "Data models",
      "hAr": "نماذج البيانات",
      "en": "• **Relational model**: all data in tables (record-based).\n• **Entity-relationship**: for diagrammatic design.\n• **Object-based**: object-oriented and object-relational (complex types, non-atomic values, keeping relational foundations).\n• **Semistructured (XML)**: XML by the W3C; originally a document markup language, now the basis of data interchange.\n• Older: network and hierarchical.",
-     "ar": "- **Relational model**: كل البيانات في جداول (record-based).\n- **Entity-Relationship**: للتصميم بالرسم.\n- **Object-based**: object-oriented و object-relational (أنواع معقدة وقيم غير atomic مع الحفاظ على الأساس العلائقي).\n- **Semistructured (XML)**: XML من W3C؛ أصلاً لغة markup للمستندات وصار أساس تبادل البيانات.\n- قديمة: network و hierarchical.",
-     "ex": "جدول الطلاب بأعمدته (الرقم، الاسم، التخصص) مثال على الـ relational model، ورسمة الكيانات والعلاقات قبل التنفيذ هي ER.",
+     "ar": "الـ **data model** هو الطريقة اللي نوصف فيها البيانات وعلاقاتها وقيودها. أهم الأنواع:\n- **Relational model**: كل البيانات في **جداول** (صفوف وأعمدة)، وهو الأكثر استخدامًا.\n- **Entity-Relationship (ER)**: رسمة للكيانات والعلاقات، نستخدمها في **التصميم** قبل بناء الجداول.\n- **Object-based**: يدعم أنواع بيانات معقدة وقيم مو atomic، وفيه object-oriented و object-relational (يحافظ على أساس الجداول).\n- **Semistructured (XML)**: من W3C، بدأ كلغة لترميز المستندات وصار أساس تبادل البيانات بين الأنظمة.\n- **نماذج قديمة**: network و hierarchical.",
+     "ex": "جدول الطلاب بأعمدته (الرقم، الاسم، التخصص) مثال على الـ relational model. والرسمة اللي فيها «طالب يسجل في مادة» قبل التنفيذ مثال على ER.",
      "z": [
       {
        "t": "Data model",
@@ -1002,8 +1002,8 @@ ZB.chapters.push({
      "h": "DDL and DML",
      "hAr": "DDL و DML",
      "en": "• **DDL** defines the schema (create table…). Its compiler produces tables stored in the **data dictionary** = **metadata (data about data)**: schema, integrity constraints (primary key), authorization.\n• **DML** = query language: **pure** (relational algebra, tuple and domain relational calculus) and **commercial** (SQL).\n• SQL is not Turing-complete, so it is embedded in a high-level language (embedded SQL) or used through an API (ODBC/JDBC).",
-     "ar": "- **DDL**: يعرّف الـ schema (create table…). مترجمه يطلع جداول تنحفظ في الـ **data dictionary** = **metadata (بيانات عن البيانات)**: الـ schema، القيود (primary key)، الصلاحيات.\n- **DML** = query language: **pure** (relational algebra، tuple و domain relational calculus) و **commercial** (SQL).\n- SQL مو Turing-complete، فنضمّنه في لغة عالية (embedded SQL) أو نستخدم API (ODBC/JDBC).",
-     "ex": "CREATE TABLE student … هذا DDL، و SELECT name FROM student هذا DML، ومعلومات الجداول نفسها تنحفظ في الـ data dictionary.",
+     "ar": "لغة SQL فيها نوعين من الأوامر:\n- **DDL (Data Definition Language)**: أوامر **تعريف الهيكل**، مثل create table. نتيجتها تنحفظ في الـ **data dictionary**، وهو **metadata** يعني بيانات عن البيانات: الـ schema والقيود (مثل primary key) والصلاحيات.\n- **DML (Data Manipulation Language)**: أوامر **التعامل مع البيانات** نفسها (استعلام وإضافة وتعديل وحذف)، وتسمى query language. نوعين: **pure** (relational algebra و tuple/domain relational calculus) و **commercial** (SQL).\n\nSQL مو Turing-complete، يعني ما تقدر تكتب فيه أي برنامج، فنستخدمه داخل لغة ثانية (embedded SQL) أو عن طريق API مثل ODBC و JDBC.",
+     "ex": "CREATE TABLE student (…) أمر DDL لأنه يبني الجدول. SELECT name FROM student أمر DML لأنه يقرأ البيانات. ومعلومات الجدول نفسه (أعمدته وقيوده) تنحفظ في الـ data dictionary.",
      "z": [
       {
        "t": "DDL / DML / data dictionary",
@@ -1022,8 +1022,8 @@ ZB.chapters.push({
      "h": "The engine",
      "hAr": "محرك القاعدة",
      "en": "• **Storage manager**: the interface between stored data and the programs and queries; it **interacts with the OS file manager** and stores, retrieves and updates data efficiently (storage access, file organization, indexing and hashing).\n• **Query processor**: parsing and translation → optimization → evaluation.\n• **Transaction manager**: keeps the database consistent despite failures; with it the **concurrency-control manager** controls the interaction of concurrent transactions (it stops two customers buying the last item at the same time).",
-     "ar": "- **Storage manager**: الواجهة بين البيانات المخزنة وبين البرامج والاستعلامات؛ **يتعامل مع OS file manager**، ومسؤول عن التخزين والاسترجاع والتحديث بكفاءة (storage access، file organization، indexing and hashing).\n- **Query processor**: parsing and translation ← optimization ← evaluation.\n- **Transaction manager**: يحافظ على الاتساق رغم الأعطال؛ ومعه **concurrency-control manager** اللي يتحكم بتداخل الـ transactions (يمنع اثنين يشترون آخر قطعة بنفس الوقت).",
-     "ex": "عميلين يشترون آخر قطعة من منتج في نفس اللحظة: الـ concurrency control manager يضمن إن واحد بس ياخذها.",
+     "ar": "محرك قاعدة البيانات يتكون من ثلاث أجزاء رئيسية:\n- **Storage manager**: الوسيط بين البيانات المخزنة على القرص وبين البرامج والاستعلامات. **يتعامل مع OS file manager**، ومسؤول عن الحفظ والاسترجاع والتحديث بكفاءة، ويشمل storage access و file organization و indexing and hashing.\n- **Query processor**: يستقبل الاستعلام ويمرره على ثلاث خطوات: **parsing and translation** ثم **optimization** ثم **evaluation**.\n- **Transaction manager**: يحافظ على صحة البيانات حتى لو صار عطل. ومعه **concurrency-control manager** اللي ينظم العمليات المتزامنة عشان ما تخرب البيانات.",
+     "ex": "عميلين ضغطوا «شراء» على آخر قطعة من منتج في نفس اللحظة. الـ concurrency-control manager يضمن إن واحد بس يشتريها، والثاني يطلع له «نفدت الكمية».",
      "z": [
       {
        "t": "Storage manager / transaction manager",
@@ -1041,8 +1041,8 @@ ZB.chapters.push({
      "h": "Architectures",
      "hAr": "معماريات القاعدة",
      "en": "**Centralized** (one central server), **client-server**, **parallel** (multi-processor), **distributed**.",
-     "ar": "**Centralized** (سيرفر واحد مركزي)، **client-server**، **parallel** (multi-processor)، **distributed**.",
-     "ex": "نظام نقاط البيع في سلسلة محلات: سيرفر مركزي والأجهزة تتصل فيه، هذا client-server.",
+     "ar": "أنواع معمارية أنظمة قواعد البيانات:\n- **Centralized**: سيرفر واحد مركزي فيه كل شي.\n- **Client-server**: أجهزة المستخدمين (clients) تتصل بسيرفر قاعدة البيانات.\n- **Parallel**: جهاز فيه أكثر من معالج يشتغلون مع بعض لتسريع العمل.\n- **Distributed**: البيانات موزعة على أكثر من سيرفر في أماكن مختلفة.",
+     "ex": "أجهزة الكاشير في سلسلة محلات كلها تتصل بسيرفر رئيسي فيه الأسعار والمخزون. هذا client-server.",
      "z": [
       {
        "t": "Database architectures",
@@ -1392,8 +1392,8 @@ ZB.chapters.push({
      "h": "The JDBC model",
      "hAr": "نموذج JDBC",
      "en": "1. Open a **Connection** (DriverManager.getConnection).\n2. Create a **Statement**.\n3. Execute: **executeQuery** for SELECT (returns a **ResultSet**), **executeUpdate** for DML (insert/update/delete).\n4. Handle errors with **try-catch** (SQLException).\n\n• **Try-with-resources**: resources opened in try(...) close automatically; closing a Statement also closes its ResultSet.\n• rset.getString(\"dept_name\") equals getString(1) if it is the first column; **wasNull()** detects nulls.\n• **PreparedStatement**: a query with ? placeholders filled with setString/setInt. **Always use it with user input** (avoids concatenation problems such as D’Souza and SQL injection). The slide’s example is an insert.\n• **ResultSetMetaData** (rset.getMetaData()): column names and types (getColumnName, **getColumnTypeName**, getColumnCount). **DatabaseMetaData** (conn.getMetaData()): getColumns, getTables, getPrimaryKeys.\n• **Transactions**: the default is **auto-commit** (each statement is its own transaction). **setAutoCommit(false)**, then conn.commit() or conn.rollback(); setAutoCommit(true) turns it back on. Put commit/rollback inside try-catch.",
-     "ar": "1. افتح **Connection** (DriverManager.getConnection).\n2. أنشئ **Statement**.\n3. نفّذ: **executeQuery** للـ SELECT (يرجع **ResultSet**)، و**executeUpdate** للـ DML (insert/update/delete).\n4. تعامل مع الأخطاء بـ **try-catch** (SQLException).\n\n- **try-with-resources**: اللي ينفتح داخل try(...) يتسكّر تلقائياً. ولو تسكّر الـ Statement يتسكّر الـ ResultSet حقه معه.\n- rset.getString(\"dept_name\") و getString(1) نفس الشي لو أول عمود. و**wasNull()** للقيم الفاضية.\n- **PreparedStatement**: استعلام بعلامات ؟ ونعبّيها بـ setString/setInt. **استخدمه دايماً مع مدخلات المستخدم** (يمنع مشاكل الـ concatenation مثل D’Souza و SQL injection). مثاله بالسلايد insert.\n- **ResultSetMetaData** (rset.getMetaData()): أسماء وأنواع الأعمدة (getColumnName، **getColumnTypeName**، getColumnCount). و**DatabaseMetaData** (conn.getMetaData()): getColumns، getTables، getPrimaryKeys.\n- **Transactions**: الافتراضي **auto-commit** (كل جملة transaction لحالها). **setAutoCommit(false)** ثم conn.commit() أو conn.rollback()، و setAutoCommit(true) يرجّعها. والـ commit/rollback يتحطون داخل try-catch.",
-     "ex": "تطبيق Java لشؤون الطلاب يفتح Connection مع قاعدة البيانات، وينفذ SELECT ويقرأ النتائج من ResultSet، وبعدها يقفل الاتصال.",
+     "ar": "**JDBC** هي الطريقة اللي يكلم فيها برنامج Java قاعدة البيانات. الخطوات بالترتيب:\n1. افتح اتصال **Connection** باستخدام DriverManager.getConnection.\n2. أنشئ **Statement** عشان ترسل فيه الأوامر.\n3. نفّذ الأمر: **executeQuery** للـ SELECT ويرجّع لك **ResultSet** فيه النتائج، و **executeUpdate** لأوامر insert و update و delete.\n4. تعامل مع الأخطاء بـ **try-catch** (الخطأ نوعه SQLException).\n\nنقاط مهمة:\n- **try-with-resources**: أي شي تفتحه داخل try(...) يتسكّر لحاله بعد ما تخلص. ولو تسكّر الـ Statement يتسكّر الـ ResultSet معه.\n- rset.getString(\"dept_name\") يساوي getString(1) لو dept_name أول عمود. و **wasNull()** تعرف فيها إن القيمة فاضية (null).\n- **PreparedStatement**: استعلام فيه علامات ؟ تعبّيها بعدين بـ setString أو setInt. **استخدمه دايمًا مع مدخلات المستخدم**، لأنه يحميك من مشاكل دمج النصوص (مثل اسم فيه فاصلة علوية D'Souza) ومن **SQL injection**. ومثاله في السلايد أمر insert.\n- **ResultSetMetaData** (من rset.getMetaData()): يعطيك أسماء الأعمدة وأنواعها (getColumnName و **getColumnTypeName** و getColumnCount). و **DatabaseMetaData** (من conn.getMetaData()): يعطيك معلومات القاعدة كلها (getColumns و getTables و getPrimaryKeys).\n- **Transactions**: الافتراضي **auto-commit**، يعني كل أمر ينحفظ لحاله فورًا. لو تبي أكثر من أمر يصيرون عملية وحدة: **setAutoCommit(false)**، ثم conn.commit() للحفظ أو conn.rollback() للتراجع، وترجعها بـ setAutoCommit(true). والـ commit والـ rollback يتحطون داخل try-catch.",
+     "ex": "تطبيق Java للتسجيل: يفتح Connection، ويستخدم PreparedStatement عشان يبحث عن الطالب بالرقم اللي كتبه المستخدم، ويقرأ النتيجة من ResultSet، وبعدها يسكّر الاتصال.",
      "z": [
       {
        "t": "JDBC steps",
@@ -1413,8 +1413,8 @@ ZB.chapters.push({
      "h": "Embedded SQL",
      "hAr": "Embedded SQL",
      "en": "SQL statements inside a C/COBOL/Java program with **EXEC SQL**; host variables are declared in a DECLARE SECTION and used as :name.",
-     "ar": "جمل SQL داخل برنامج C/COBOL/Java بـ **EXEC SQL**، ومتغيرات البرنامج تنعرّف في DECLARE SECTION وتستخدم بـ :name.",
-     "ex": "برنامج C قديم في بنك يكتب داخله EXEC SQL SELECT … ويحط النتيجة في متغير :balance.",
+     "ar": "**Embedded SQL** يعني نكتب أوامر SQL **داخل** برنامج بلغة ثانية مثل C أو COBOL أو Java:\n- كل أمر SQL يبدأ بـ **EXEC SQL**.\n- متغيرات البرنامج (host variables) نعرّفها داخل **DECLARE SECTION**، ونستخدمها داخل أوامر SQL بنقطتين قبل الاسم مثل **:name**.",
+     "ex": "برنامج C في بنك يكتب EXEC SQL SELECT balance INTO :bal FROM account WHERE id = :acc، فالرصيد يوصل لمتغير bal داخل البرنامج.",
      "z": [
       {
        "t": "Embedded SQL",
@@ -1714,8 +1714,8 @@ ZB.chapters.push({
      "h": "Functions",
      "hAr": "Functions",
      "en": "• Added in SQL:1999; written in SQL or an external language (C, Java).\n• **begin … end** = compound statement; **returns** = the result type; **return** = the value.\n• **Table functions** (SQL:2003) return a relation: returns table(...), used as select * from table(instructor_of('Music')).",
-     "ar": "- SQL:1999 أضافها؛ تنكتب بـ SQL أو لغة خارجية (C، Java).\n- **begin … end** = compound statement. **returns** = نوع الناتج، **return** = القيمة.\n- **Table functions** (SQL:2003): ترجع جدول: returns table(...) و نستخدمها select * from table(instructor_of('Music')).",
-     "ex": "دالة dept_count('Biology') ترجع عدد المدرسين في القسم، ونقدر نستخدمها داخل WHERE في استعلام.",
+     "ar": "الـ **function** كود محفوظ في قاعدة البيانات يرجّع **قيمة**:\n- انضافت في SQL:1999، وتنكتب بـ SQL أو بلغة خارجية مثل C أو Java.\n- **begin … end** تجمع أكثر من أمر (compound statement).\n- **returns** (بحرف s) تحدد **نوع** الناتج، و **return** (بدون s) ترجّع **القيمة** نفسها.\n- **Table functions** (من SQL:2003): ترجّع **جدول** كامل بدل قيمة وحدة. نكتب returns table(...)، ونستخدمها كذا: select * from table(instructor_of('Music')).",
+     "ex": "دالة dept_count('Biology') ترجع عدد مدرسين قسم الأحياء، ونقدر نستخدمها داخل WHERE عشان نجيب الأقسام اللي فيها أكثر من 12 مدرس.",
      "z": [
       {
        "t": "SQL function",
@@ -1733,8 +1733,8 @@ ZB.chapters.push({
      "h": "Procedures",
      "hAr": "Procedures",
      "en": "• Precompiled stored SQL code that can be reused; benefits: **code reusability, improved performance, security**.\n• Parameters **in** (input) and **out** (output). Invocation: **declare d_count integer; call dept_count_proc('Physics', d_count);**\n• **Name overloading**: the same name is allowed if the number or types of arguments differ.\n• MySQL: CREATE PROCEDURE … BEGIN … END, CALL, DROP PROCEDURE.",
-     "ar": "- كود SQL محفوظ **precompiled** نعيد استخدامه؛ فوائده: **إعادة الاستخدام، أداء أفضل، أمان**.\n- معاملات **in** (مدخل) و **out** (مخرج). الاستدعاء: **declare d_count integer; call dept_count_proc('Physics', d_count);**\n- **Name overloading**: نفس الاسم مسموح لو اختلف عدد أو نوع المعاملات.\n- MySQL: CREATE PROCEDURE … BEGIN … END، CALL، DROP PROCEDURE.",
-     "ex": "إجراء مخزّن لتسجيل طالب في مادة: يتحقق من المقاعد ويضيف السجل، ويستدعونه بـ call من أكثر من برنامج.",
+     "ar": "الـ **procedure** (stored procedure) كود SQL **محفوظ ومترجم مسبقًا** (precompiled) في قاعدة البيانات، ننفذه متى ما احتجنا:\n- فوائده: **إعادة الاستخدام**، **أداء أفضل** لأنه مترجم مسبقًا، و**أمان** لأن المستخدم ينفذه بدون ما يوصل للجداول مباشرة.\n- معاملاته نوعين: **in** للمدخلات و **out** للمخرجات.\n- طريقة الاستدعاء: **declare d_count integer; call dept_count_proc('Physics', d_count);** فالنتيجة ترجع في d_count.\n- **Name overloading**: مسموح أكثر من procedure بنفس الاسم إذا اختلف عدد المعاملات أو أنواعها.\n- في MySQL: CREATE PROCEDURE … BEGIN … END، وننفذه بـ CALL، ونحذفه بـ DROP PROCEDURE.",
+     "ex": "إجراء مخزّن لتسجيل طالب في مادة: يتحقق إن فيه مقاعد، ويضيف التسجيل، وينقص المقاعد. وكل التطبيقات (الموقع وتطبيق الجوال) تستدعيه بـ call بدل ما كل واحد يكتب نفس الكود.",
      "z": [
       {
        "t": "Stored procedure",
@@ -1753,8 +1753,8 @@ ZB.chapters.push({
      "h": "Constructs",
      "hAr": "Constructs",
      "en": "**while … do … end while**, **repeat … until … end repeat**, **for r as select … do … end for**, plus if-then-else and case.",
-     "ar": "**while … do … end while**، **repeat … until … end repeat**، **for r as select … do … end for**، و if-then-else و case.",
-     "ex": "حلقة for تمر على كل مادة في الجدول وتجمع ساعاتها لحساب العبء الدراسي.",
+     "ar": "داخل الـ functions والـ procedures نقدر نستخدم أوامر تحكم مثل لغات البرمجة:\n- **while … do … end while**: يكرر طول ما الشرط صحيح.\n- **repeat … until … end repeat**: ينفذ مرة على الأقل، ويكرر لين يتحقق الشرط.\n- **for r as select … do … end for**: يمر على كل صف من نتيجة استعلام.\n- و **if-then-else** و **case** للشروط.",
+     "ex": "حلقة for تمر على كل مادة مسجلها الطالب وتجمع ساعاتها، عشان تعرف إذا تعدّى الحد المسموح.",
      "z": [
       {
        "t": "Procedural constructs",
@@ -1774,8 +1774,8 @@ ZB.chapters.push({
      "h": "External-language routines",
      "hAr": "External language routines",
      "en": "• language C external name '/usr/…'. **More efficient** and more expressive.\n• Drawbacks: the code runs in the database’s address space: **risk of corrupting database structures** and **a security risk**.\n• Remedies: a **sandbox** (a safe language like Java) or a **separate process** (with performance overhead).",
-     "ar": "- language C external name '/usr/…'. **أكفأ** وأقوى تعبيرياً.\n- العيوب: الكود يشتغل داخل عنوان القاعدة: **خطر إفساد البيانات** و**خطر أمني**.\n- الحل: **sandbox** (لغة آمنة مثل Java) أو **process منفصل** (بتكلفة أداء).",
-     "ex": "دالة مكتوبة بلغة C لحساب معقد تنحط داخل قاعدة البيانات، أسرع لكن لو فيها خطأ ممكن تأثر على النظام.",
+     "ar": "نقدر نكتب function أو procedure بلغة خارجية مثل C، ونربطها بقاعدة البيانات: language C external name '/usr/…'.\n- **المزايا**: **أسرع** في العمليات الحسابية المعقدة، وتقدر تسوي أشياء ما يقدر عليها SQL.\n- **العيوب**: الكود يشتغل داخل مساحة ذاكرة قاعدة البيانات نفسها، فلو فيه خطأ ممكن **يخرّب هياكل البيانات**، وفيه **خطر أمني**.\n- **الحلول**: نشغّله في **sandbox** بلغة آمنة مثل Java، أو في **process منفصل** (أأمن بس أبطأ).",
+     "ex": "دالة C لحساب معقد تشتغل داخل قاعدة البيانات بسرعة عالية. لكن لو فيها خطأ في الذاكرة ممكن تخرّب البيانات، عشان كذا يشغلونها أحيانًا في process منفصل.",
      "z": [
       {
        "t": "External-language routines",
@@ -2000,8 +2000,8 @@ ZB.chapters.push({
      "h": "Syntax",
      "hAr": "الصيغة",
      "en": "• **create trigger** name **before | afterinsert | update [of column] | deleteon** table\n• **referencing new row as** nrow / **old row as** orow (old row = the old value of an **updated or deleted** row).\n• **for each row** (row-level) or **for each statement** (once per statement; more efficient when many rows change).\n• **when** (condition), then **begin atomic … end**.\n• MySQL: **SET NEW.col = …** in a BEFORE INSERT trigger.",
-     "ar": "- **create trigger** name **before | afterinsert | update [of column] | deleteon** table\n- **referencing new row as** nrow / **old row as** orow (old row = القيمة القديمة لصف **محدّث أو محذوف**).\n- **for each row** (row-level) أو **for each statement** (مرة وحدة لكل جملة؛ أكفأ لو الجملة تعدل صفوف كثيرة).\n- **when** (شرط) ثم **begin atomic … end**.\n- MySQL: **SET NEW.col = …** في BEFORE INSERT.",
-     "ex": "تريقر before insert على جدول الطلاب يتأكد إن المعدل بين 0 و 5 قبل ما ينضاف السجل.",
+     "ar": "الـ **trigger** كود يشتغل **تلقائيًا** لما يصير حدث معيّن على جدول. صيغته:\n- **create trigger** الاسم، ثم **before** أو **after**، ثم الحدث: **insert** أو **update [of column]** أو **delete**، ثم **on** اسم الجدول.\n- **referencing new row as** nrow: الصف الجديد. و **old row as** orow: القيمة القديمة لصف **تعدّل أو انحذف**.\n- **for each row**: يشتغل مرة لكل صف تأثر. و **for each statement**: مرة وحدة لكل أمر، وهو أكفأ لو الأمر يغيّر صفوف كثيرة.\n- **when** (الشرط)، وبعدها الأكشن داخل **begin atomic … end**.\n- في MySQL نعدّل القيمة قبل الحفظ بـ **SET NEW.col = …** داخل trigger من نوع BEFORE INSERT.",
+     "ex": "trigger من نوع before insert على جدول الطلاب: قبل ما ينضاف أي طالب يتأكد إن المعدل بين 0 و 5، ولو غلط يرفض الإضافة.",
      "z": [
       {
        "t": "Trigger",
@@ -2021,8 +2021,8 @@ ZB.chapters.push({
      "h": "When not to use triggers",
      "hAr": "متى ما نستخدمها",
      "en": "1. **Performance**: complex logic or many rows.\n2. **Cross-database or cross-server** operations.\n3. **Infinite loops**: a trigger on A updates B and a trigger on B updates A.",
-     "ar": "1. **الأداء**: منطق معقد أو صفوف كثيرة.\n2. **عمليات بين قواعد أو سيرفرات** مختلفة.\n3. **Infinite loop**: trigger على A يعدل B و trigger على B يعدل A.",
-     "ex": "تريقر يعدّل جدول ثاني، والجدول الثاني فيه تريقر يعدّل الأول، فيدخلون في حلقة ما تنتهي (infinite loop).",
+     "ar": "الـ triggers مفيدة، بس فيه حالات **لا تستخدمها** فيها:\n1. **الأداء**: لو المنطق معقد أو يأثر على صفوف كثيرة، يبطّئ كل عملية على الجدول.\n2. **العمليات بين قواعد بيانات أو سيرفرات مختلفة**.\n3. **الحلقة اللانهائية (infinite loop)**: trigger على جدول A يعدّل B، و trigger على B يعدّل A، فيظلون يشغلون بعض بدون نهاية.",
+     "ex": "trigger على جدول الطلبات يحدّث المخزون، و trigger على المخزون يحدّث الطلبات. أي تعديل يشغّل الثاني، والثاني يرجع يشغّل الأول، وهكذا بدون نهاية.",
      "z": [
       {
        "t": "When not to use triggers",
@@ -2040,8 +2040,8 @@ ZB.chapters.push({
      "h": "Facts from the exams",
      "hAr": "معلومات من الاختبارات",
      "en": "• A trigger needs the **event**, the **condition** and the **action**.\n• Complex integrity constraints: **BEFORE ROW** triggers (stop bad data before it is written).\n• Oracle prefixes: **new and old**. **After triggers** run after an insert, update or delete.",
-     "ar": "- الـ trigger يحتاج: **الحدث** (event) و**الشرط** (condition) و**الأكشن**.\n- القيود المعقدة: **BEFORE ROW** triggers (تمنع البيانات الغلط قبل ما تدخل).\n- Oracle: البادئات المتاحة **new و old**. و**after triggers** تشتغل بعد insert أو update أو delete.",
-     "ex": "تريقر for each statement يسجل في السجل «تم تحديث الرواتب» مرة وحدة، حتى لو تعدّل ألف صف.",
+     "ar": "معلومات تكررت في الاختبارات:\n- أي trigger يحتاج ثلاث أشياء: **event** (الحدث)، **condition** (الشرط)، و**action** (الأكشن).\n- القيود المعقدة نطبقها بـ **BEFORE ROW** triggers، لأنها تمنع البيانات الغلط **قبل** ما تنحفظ.\n- في Oracle، البادئات المتاحة داخل الـ trigger هي **new** و **old**.\n- **after triggers** تشتغل **بعد** insert أو update أو delete.",
+     "ex": "trigger من نوع for each statement يسجّل «تم تحديث الرواتب» مرة وحدة في سجل العمليات، حتى لو الأمر عدّل رواتب ألف موظف.",
      "z": [
       {
        "t": "Row vs statement trigger",
@@ -2285,8 +2285,8 @@ ZB.chapters.push({
      "h": "Recursion",
      "hAr": "Recursion",
      "en": "• Useful for hierarchical data (org charts, menus, sub-tasks).\n• Examples: the ancestors of Frank, and **rec_prereq** = the **transitive closure** of prereq.\n• Without recursion only a **fixed** number of joins is possible; the alternative is an iterating procedure.\n• A recursive view must be **monotonic**: adding tuples never removes earlier ones.",
-     "ar": "- مفيد للبيانات الهرمية (هيكل المنظمة، القوائم، المهام الفرعية).\n- المثال: ancestors لـ Frank، و**rec_prereq** = **transitive closure** لجدول prereq.\n- بدون recursion نقدر نسوي عدد **ثابت** من الـ joins بس؛ البديل procedure تتكرر.\n- الـ view التكراري لازم يكون **monotonic**: إضافة tuples ما تشيل اللي قبل.",
-     "ex": "شجرة المتطلبات: مادة 3 تحتاج مادة 2 اللي تحتاج مادة 1. الاستعلام التكراري يجيب كل المتطلبات، يعني الـ transitive closure.",
+     "ar": "الـ **recursive query** استعلام يستدعي نفسه، ونستخدمه مع **البيانات الهرمية** مثل الهيكل التنظيمي أو القوائم المتفرعة أو المهام الفرعية:\n- أمثلة السلايدات: أجداد Frank كلهم (ancestors)، و **rec_prereq** اللي يجيب كل متطلبات المادة المباشرة وغير المباشرة، وهذا اسمه **transitive closure** لجدول prereq.\n- **بدون recursion** نقدر نسوي عدد **ثابت** بس من الـ joins، فما نعرف نوصل لأي عمق. البديل procedure فيها loop.\n- الـ recursive view لازم يكون **monotonic**: كل ما نضيف صفوف للمدخلات، النتيجة تزيد وما تنقص.",
+     "ex": "مادة 3 متطلبها مادة 2، ومادة 2 متطلبها مادة 1. الاستعلام العادي يعطيك المتطلب المباشر بس (مادة 2)، أما الـ recursive query فيعطيك كل السلسلة (مادة 2 ومادة 1).",
      "z": [
       {
        "t": "Recursive query",
@@ -2305,8 +2305,8 @@ ZB.chapters.push({
      "h": "Ranking",
      "hAr": "Ranking",
      "en": "• **rank() over (order by GPA desc)** leaves **gaps** (three tied at 1 → the next is 4).\n• **dense_rank()** leaves none (→ the next is 2).\n• The output is **not sorted** unless an extra **order by s_rank** is added.",
-     "ar": "- **rank() over (order by GPA desc)**: يترك **فراغات** (3 بالمركز 1 ← الجاي 4).\n- **dense_rank()**: بدون فراغات (← الجاي 2).\n- النتيجة **ما تطلع مرتبة** إلا بـ **order by s_rank** إضافي بالآخر.",
-     "ex": "ترتيب الطلاب حسب المعدل: لو ثلاثة بالمركز الأول، rank يعطي اللي بعدهم 4، و dense_rank يعطيه 2.",
+     "ar": "دوال الترتيب تعطي كل صف رتبته حسب عمود معيّن:\n- **rank() over (order by GPA desc)**: لو فيه تعادل يترك **فراغ** في الأرقام. مثلًا ثلاثة طلاب متعادلين في المركز 1، فالطالب اللي بعدهم ياخذ **4**.\n- **dense_rank()**: **ما يترك فراغ**، فالطالب اللي بعدهم ياخذ **2**.\n- النتيجة **ما تطلع مرتبة** تلقائيًا، لازم تضيف **order by s_rank** في آخر الاستعلام.",
+     "ex": "مسابقة فيها ثلاثة متعادلين على المركز الأول. بـ rank() يكون الرابع في الترتيب رقم 4، وبـ dense_rank() يكون رقم 2.",
      "z": [
       {
        "t": "rank vs dense_rank",
@@ -2325,8 +2325,8 @@ ZB.chapters.push({
      "h": "Windowing",
      "hAr": "Windowing",
      "en": "• Calculations over a set of rows = a **window**, defined by **OVER**: PARTITION BY (grouping) and ORDER BY (ordering).\n• Example: AVG(Salary) OVER (PARTITION BY Department).\n• Other specifications: **rows between 3 preceding and current row**, between rows 1 preceding and 1 following.\n• In a window function **OVER** is required; **PARTITION BY** and **ORDER BY** are optional.",
-     "ar": "- حسابات على مجموعة صفوف = **window** عن طريق **OVER**: PARTITION BY (التقسيم) و ORDER BY (الترتيب).\n- مثال: AVG(Salary) OVER (PARTITION BY Department).\n- مواصفات أخرى: **rows between 3 preceding and current row**، و between rows 1 preceding and 1 following.\n- في دالة window: الـ **OVER** ضروري، و**PARTITION BY** و**ORDER BY** اختياريين.",
-     "ex": "متوسط مبيعات آخر 3 أيام لكل يوم (moving average) يُحسب بـ window.",
+     "ar": "الـ **window function** تحسب قيمة على **مجموعة صفوف مرتبطة بالصف الحالي** (اسمها window)، وتخلي كل صف موجود (عكس GROUP BY اللي يدمج الصفوف):\n- نحدد الـ window بـ **OVER**، وداخلها **PARTITION BY** للتقسيم إلى مجموعات و **ORDER BY** للترتيب.\n- مثال: AVG(Salary) OVER (PARTITION BY Department) تحط جنب كل موظف متوسط رواتب قسمه.\n- نقدر نحدد مدى الصفوف: **rows between 3 preceding and current row** (الصف الحالي و3 قبله)، أو between 1 preceding and 1 following.\n- **OVER إجباري**، أما **PARTITION BY و ORDER BY اختياريين**.",
+     "ex": "متوسط المبيعات المتحرك لآخر 4 أيام: كل يوم تحسب متوسطه مع الثلاث أيام اللي قبله باستخدام rows between 3 preceding and current row.",
      "z": [
       {
        "t": "Window function",
@@ -2545,8 +2545,8 @@ ZB.chapters.push({
      "h": "Concepts",
      "hAr": "المفاهيم",
      "en": "• **Cross-tab (pivot table)**: one dimension’s values as row headers, another’s as column headers, cells hold aggregates (sum). The value **all** marks aggregates; SQL uses **null** instead.\n• **Data cube**: the multidimensional generalization of a cross-tab (n dimensions).\n• **Measure attributes** (e.g. quantity) **can be aggregated**; dimension attributes (item_name, color, size) are grouped on.",
-     "ar": "- **Cross-tab (pivot table)**: قيم بُعد بالصفوف وبُعد بالأعمدة والخلايا تجميع (sum). القيمة **all** للتجميع، والـ SQL يستخدم **null** مكانها.\n- **Data cube**: تعميم متعدد الأبعاد للـ cross-tab (n أبعاد).\n- **Measure attributes** (مثل quantity) **تتجمّع**، و dimension attributes (item_name، color، size) نجمع عليها.",
-     "ex": "جدول المبيعات: الصفوف أسماء المنتجات، والأعمدة الألوان، وكل خانة مجموع الكمية. هذا cross-tab.",
+     "ar": "مفاهيم التحليل (OLAP):\n- **Cross-tab (pivot table)**: جدول قيم بُعد معيّن تكون عناوين الصفوف، وقيم بُعد ثاني عناوين الأعمدة، والخلايا فيها مجموع (sum). خانة **all** تعني المجموع الكلي، و SQL يكتب مكانها **null**.\n- **Data cube**: نفس فكرة الـ cross-tab بس بأكثر من بُعدين (n أبعاد).\n- **Measure attributes** (مثل الكمية): أرقام **نقدر نجمعها**. أما **dimension attributes** (مثل اسم المنتج واللون والمقاس) فنجمّع على أساسها.",
+     "ex": "جدول في Excel: الصفوف أسماء المنتجات، والأعمدة الألوان، وكل خلية فيها عدد المبيع. هذا cross-tab، والكمية هي الـ measure.",
      "z": [
       {
        "t": "Cross-tab / data cube",
@@ -2565,8 +2565,8 @@ ZB.chapters.push({
      "h": "CUBE and ROLLUP",
      "hAr": "CUBE و ROLLUP",
      "en": "• group by **cube**(item_name, color, size) → **8**: (i,c,s), (i,c), (i,s), (c,s), (i), (c), (s), ().\n• group by **rollup**(item_name, color, size) → **4**: (i,c,s), (i,c), (i), ().\n• rollup(item_name), rollup(color, size) → their cross product → **6**.\n• rollup(category, item_name) → a hierarchical summary.",
-     "ar": "- group by **cube**(item_name, color, size) ← **8**: (i,c,s)، (i,c)، (i,s)، (c,s)، (i)، (c)، (s)، ().\n- group by **rollup**(item_name, color, size) ← **4**: (i,c,s)، (i,c)، (i)، ().\n- rollup(item_name), rollup(color, size) ← حاصل ضرب ← **6**.\n- rollup(category, item_name) ← ملخص هرمي.",
-     "ex": "تقرير مبيعات بثلاثة أبعاد (منتج، لون، مقاس): CUBE يطلع 8 تجميعات، و ROLLUP يطلع 4 بس.",
+     "ar": "CUBE و ROLLUP يحسبون أكثر من تجميع (grouping) في أمر واحد:\n- **group by cube(item_name, color, size)**: كل التركيبات الممكنة = 2³ = **8**: (i,c,s) و (i,c) و (i,s) و (c,s) و (i) و (c) و (s) و ().\n- **group by rollup(item_name, color, size)**: تجميعات **هرمية** من اليسار: (i,c,s) و (i,c) و (i) و () = **4** (عدد الأعمدة + 1).\n- **rollup(item_name), rollup(color, size)**: نضرب تجميعات الاثنين: 2 × 3 = **6**.\n- **rollup(category, item_name)**: ملخص هرمي: لكل منتج، ثم لكل فئة، ثم المجموع الكلي.",
+     "ex": "تقرير مبيعات: rollup(السنة، الشهر) يعطيك مبيعات كل شهر، ثم مجموع كل سنة، ثم المجموع الكلي، بأمر واحد.",
      "z": [
       {
        "t": "CUBE vs ROLLUP",
@@ -2585,8 +2585,8 @@ ZB.chapters.push({
      "h": "Operations",
      "hAr": "العمليات",
      "en": "|**Roll up (drill up)**|from finer-granularity data to coarser by aggregation; zoom out|\n|**Drill down (roll down)**|the reverse: summary to detail; zoom in|\n|**Slice**|a single fixed value for a dimension (e.g. temperature = cool) → a 2-D cross-tab|\n|**Pivot (rotation)**|rotating the axes (swapping rows and columns)|",
-     "ar": "|**Roll up (drill up)**|من بيانات تفصيلية (finer) إلى ملخص (coarser) بالتجميع؛ zoom out|\n|**Drill down (roll down)**|العكس: من ملخص لتفصيل؛ zoom in|\n|**Slice**|قيمة وحدة ثابتة لبُعد (مثل temperature = cool) ← cross-tab ثنائي|\n|**Pivot (rotation)**|تدوير المحاور (تبديل الصفوف والأعمدة)|",
-     "ex": "المدير يشوف مبيعات السنة، وبعدين يفتح الربع الأول، وبعدين شهر يناير: هذا drill down. والعكس roll up.",
+     "ar": "العمليات على الـ data cube:\n\n|العملية|معناها|\n|**Roll up (drill up)**|من التفاصيل إلى الملخص بالتجميع، كأنك تبعّد الصورة (zoom out)|\n|**Drill down (roll down)**|العكس: من الملخص إلى التفاصيل (zoom in)|\n|**Slice**|نثبّت قيمة وحدة لبُعد معيّن (مثل temperature = cool)، فيطلع لك cross-tab ببُعدين|\n|**Pivot (rotation)**|ندوّر المحاور، يعني نبدّل الصفوف والأعمدة|",
+     "ex": "تقرير مبيعات سنوي: تضغط على سنة 2024 فتشوف مبيعات كل شهر (drill down). ترجع للسنوات (roll up). تختار منطقة الرياض بس (slice). تقلب الجدول بحيث الأشهر صفوف بدل أعمدة (pivot).",
      "z": [
       {
        "t": "OLAP operations",
@@ -2606,8 +2606,8 @@ ZB.chapters.push({
      "h": "Implementation",
      "hAr": "التنفيذ",
      "en": "• **MOLAP**: the earliest systems; multidimensional arrays in memory.\n• **ROLAP**: only relational database features.\n• **HOLAP**: hybrid: some summaries in memory, base data and other summaries in a relational database.",
-     "ar": "- **MOLAP**: أوائل الأنظمة؛ multidimensional arrays في الذاكرة.\n- **ROLAP**: ميزات القاعدة العلائقية بس.\n- **HOLAP**: hybrid: بعض الملخصات بالذاكرة والبيانات الأساسية وباقي الملخصات في قاعدة علائقية.",
-     "ex": "نظام تحليل يحمّل الأرقام في مصفوفات بالذاكرة (MOLAP)، ونظام ثاني يستخدم جداول عادية (ROLAP).",
+     "ar": "طرق تنفيذ أنظمة OLAP:\n- **MOLAP**: أقدم الأنظمة، تحفظ البيانات في **مصفوفات متعددة الأبعاد في الذاكرة**.\n- **ROLAP**: تعتمد على **قاعدة بيانات علائقية** بس.\n- **HOLAP**: **هجين** بينهم: بعض الملخصات في الذاكرة، والبيانات الأساسية والملخصات الباقية في قاعدة بيانات علائقية.",
+     "ex": "نظام تقارير يحفظ ملخصات المبيعات الشهرية في الذاكرة عشان تطلع بسرعة، ويحفظ تفاصيل كل فاتورة في قاعدة البيانات. هذا HOLAP.",
      "z": [
       {
        "t": "MOLAP / ROLAP / HOLAP",
@@ -2986,8 +2986,8 @@ ZB.chapters.push({
      "h": "Index evaluation metrics",
      "hAr": "مقاييس تقييم الـ index",
      "en": "**Access types** (a specific value or a range), **access time** (time to find the item), **insertion time**, **deletion time**, **space overhead**.",
-     "ar": "**Access types** (قيمة محددة أو مدى)، **access time** (الوقت اللي ناخذه نلقى العنصر)، **insertion time**، **deletion time**، **space overhead**.",
-     "ex": "فهرس آخر الكتاب: بدال ما تقلب كل الصفحات، تروح للكلمة وتشوف رقم صفحتها. وسرعته تقاس بوقت البحث ووقت الإضافة والحذف.",
+     "ar": "نقيّم أي index بخمسة معايير:\n- **Access types**: نوع البحث اللي يخدمه (قيمة محددة أو مدى من القيم).\n- **Access time**: الوقت اللي ياخذه عشان يلقى العنصر.\n- **Insertion time**: وقت الإضافة.\n- **Deletion time**: وقت الحذف.\n- **Space overhead**: المساحة الإضافية اللي ياخذها الـ index.",
+     "ex": "فهرس الكتاب يخليك توصل للصفحة بسرعة (access time)، بس ياخذ صفحات زيادة (space overhead)، ولو أضفت فصل لازم تحدّثه (insertion time).",
      "z": [
       {
        "t": "Index metrics",
@@ -3007,8 +3007,8 @@ ZB.chapters.push({
      "h": "Kinds",
      "hAr": "الأنواع",
      "en": "• **Primary (clustering) index**: the search key defines **the file’s sequential order** (usually, not necessarily, the primary key). **Index-sequential file** = an ordered file + a primary index.\n• **Secondary (non-clustering)**: an order different from the file; an entry points to a bucket of pointers to all records with that value. Examples: B-tree, hash, bitmap. (A sequential scan through it is expensive: each record may need a new block, 5–10 ms vs 100 ns for memory.)\n• **Dense index**: an entry for **every** search-key value.\n• **Sparse index**: entries for **only some** values (the file must be ordered), pointing to **blocks**. To find K: take the largest value ≤ K, then scan the file. Less space and maintenance, but slower. A good trade-off: one entry per block.\n• **Multilevel index**: if the primary index does not fit in memory, treat it as a file and build a sparse (outer) index on it; the original is the inner index.\n• **Composite**: a search key of several attributes (dept_name, salary) in lexicographic order: it serves dept = X and salary = Y or salary < Y, but **not** dept < X and salary = Y. **The attribute order matters**.",
-     "ar": "- **Primary (clustering) index**: الـ search key يحدد **ترتيب الملف** (غالباً الـ primary key بس مو شرط). **Index-sequential file** = ملف مرتب + primary index.\n- **Secondary (non-clustering)**: ترتيب مختلف عن ترتيب الملف؛ الـ entry يأشر على bucket فيه مؤشرات كل السجلات بنفس القيمة. أمثلة: B-tree، hash، bitmap. (القراءة المتتالية فيه مكلفة: كل سجل ممكن block جديد، 5–10 ms ضد 100 ns للذاكرة.)\n- **Dense index**: entry لـ**كل** قيمة search-key.\n- **Sparse index**: entries لـ**بعض** القيم بس (الملف لازم يكون مرتب)، ويأشر على **blocks**. للبحث عن K: أكبر قيمة ≤ K ثم نمشي بالملف. أقل مساحة وصيانة، بس أبطأ. أحسن توازن: entry لكل block.\n- **Multilevel index**: لو الـ primary index ما يدخل الذاكرة: نعامله كملف ونبني عليه sparse index (outer) والأصلي inner.\n- **Composite**: search key من أكثر من عمود (dept_name, salary) بترتيب lexicographic: يخدم dept = X and salary = Y أو salary < Y، لكن **ما يخدم** dept < X and salary = Y. **ترتيب الأعمدة مهم**.",
-     "ex": "دليل الهاتف مرتب بالاسم: الفهرس على الاسم primary (clustering). وفهرس على رقم الجوال يكون secondary.",
+     "ar": "أنواع الـ indices:\n- **Primary (clustering) index**: الـ search key حقه هو نفسه **ترتيب الملف**. غالبًا يكون الـ primary key بس مو شرط. والملف المرتب مع primary index اسمه **index-sequential file**.\n- **Secondary (non-clustering) index**: ترتيبه **غير** ترتيب الملف، وكل مدخل فيه يأشر على bucket فيه مؤشرات لكل السجلات اللي لها نفس القيمة. أمثلة: B-tree و hash و bitmap. المرور على الملف كله باستخدامه مكلف، لأن كل سجل ممكن يكون في block مختلف (5 إلى 10 ms للقرص مقابل 100 ns للذاكرة).\n- **Dense index**: مدخل لـ **كل** قيمة.\n- **Sparse index**: مدخلات لـ **بعض** القيم بس، ويأشر على **blocks**، والملف لازم يكون مرتب. عشان تلقى K: تاخذ أكبر قيمة أصغر من أو تساوي K، وتكمل البحث في الملف. ياخذ مساحة أقل وصيانته أسهل، بس أبطأ. وأفضل توازن: مدخل لكل block.\n- **Multilevel index**: لو الـ primary index كبير وما يدخل في الذاكرة، نعامله كملف ونبني عليه sparse index ثاني (outer index)، والأصلي يصير inner index.\n- **Composite index**: على أكثر من عمود مثل (dept_name, salary)، ومرتب حسب العمود الأول ثم الثاني. يخدم dept = X and salary = Y، ويخدم dept = X and salary < Y، لكن **ما يخدم** dept < X and salary = Y. يعني **ترتيب الأعمدة مهم**.",
+     "ex": "دليل الهاتف مرتب بالاسم الأخير ثم الأول، فهو مثل composite index. تقدر تبحث عن «العتيبي محمد» بسرعة، بس ما تقدر تبحث عن كل اللي اسمهم «محمد» بسرعة لأن الاسم الأول مو أول ترتيب.",
      "z": [
       {
        "t": "Dense vs sparse index",
@@ -3028,8 +3028,8 @@ ZB.chapters.push({
      "h": "Updates",
      "hAr": "التحديث",
      "en": "• **Deletion**: dense → delete the entry; sparse → replace the entry with the next search-key value in the file (if not already indexed), otherwise delete it.\n• **Insertion**: dense → add if the value is new; sparse (one entry per block) → no change unless a new block is created.\n• Every index must be updated on each modification → overhead.",
-     "ar": "- **الحذف**: dense ← نحذف الـ entry؛ sparse ← نبدل الـ entry بالقيمة التالية بالملف (لو مو موجودة أصلاً بالـ index)، وإلا نحذفها.\n- **الإدخال**: dense ← نضيف لو القيمة جديدة؛ sparse (entry لكل block) ← ما يتغير إلا لو انضاف block جديد.\n- كل index لازم يتحدث مع كل تعديل ← تكلفة.",
-     "ex": "لو انحذف آخر سجل بقيمة معيّنة في فهرس dense، ينحذف مدخله من الفهرس.",
+     "ar": "كيف نحدّث الـ index لما تتغير البيانات:\n- **الحذف**: في dense نحذف المدخل. في sparse، لو المحذوف كان له مدخل نستبدله بالقيمة اللي بعده في الملف (إذا ما لها مدخل أصلًا)، وإلا نحذف المدخل.\n- **الإضافة**: في dense نضيف مدخل لو القيمة جديدة. في sparse (مدخل لكل block) ما يتغير شي إلا لو انضاف block جديد.\n- كل index لازم يتحدّث مع كل تعديل، وهذا **تكلفة إضافية**، عشان كذا كثرة الـ indices تبطّئ الإضافة والتعديل.",
+     "ex": "فهرس الكتاب: لو حذفت أول موضوع في صفحة، تكتب في الفهرس الموضوع اللي بعده بدال. ولو أضفت موضوع داخل صفحة موجودة ما تحتاج تغيّر الفهرس.",
      "z": [
       {
        "t": "Multilevel index",
@@ -3316,8 +3316,8 @@ ZB.chapters.push({
      "h": "Constraints (n = max pointers = the order)",
      "hAr": "القيود (n = أقصى عدد مؤشرات = order)",
      "en": "|max keys per node|n − 1|\n|leaf min keys|⌈(n − 1)/2⌉|\n|internal min children|⌈n/2⌉|\n|root|at least 2 children (if not a leaf)|\n|height|≤ ⌈log_⌈n/2⌉(K)⌉|\n\nExample: 7 pointers → minimum **3** keys in a leaf; 5 pointers → **2**.",
-     "ar": "|max keys per node|n − 1|\n|leaf min keys|⌈(n − 1)/2⌉|\n|internal min children|⌈n/2⌉|\n|root|at least 2 children (if not a leaf)|\n|height|≤ ⌈log_⌈n/2⌉(K)⌉|\n\nمثال: 7 مؤشرات ← أقل مفاتيح بالورقة **3**. و 5 مؤشرات ← **2**.",
-     "ex": "مع n = 5 مؤشرات، كل عقدة فيها 4 مفاتيح كحد أقصى، والورقة لازم فيها مفتاحين على الأقل.",
+     "ar": "قيود الـ **B+-tree**، و n هو أقصى عدد مؤشرات في العقدة (الـ order):\n\n|القيد|القيمة|\n|أقصى عدد مفاتيح في العقدة|n − 1|\n|أقل عدد مفاتيح في الورقة (leaf)|⌈(n − 1)/2⌉|\n|أقل عدد أبناء للعقدة الداخلية|⌈n/2⌉|\n|الجذر (root)|ابنين على الأقل (إذا ما كان ورقة)|\n|الارتفاع|≤ ⌈log_⌈n/2⌉(K)⌉|\n\nمثال: لو n = 7 فأقل عدد مفاتيح في الورقة = (7 − 1)/2 = **3**. ولو n = 5 فأقل عدد = **2**.",
+     "ex": "لو n = 5، أي ورقة تقدر تشيل من 2 إلى 4 مفاتيح. لو صارت 5 مفاتيح تنقسم، ولو نزلت تحت 2 تستلف من جارتها أو تندمج معها.",
      "z": [
       {
        "t": "B+-tree constraints",
@@ -3336,8 +3336,8 @@ ZB.chapters.push({
      "h": "Insertion",
      "hAr": "الإدخال",
      "en": "1. Go down to the right leaf and insert the key in order.\n2. If the leaf now holds n keys (overflow), **split it**; the middle key is **copied to the parent and kept in the right half** (slides: “the middle key is promoted to the parent as well as retained in right half node”).\n3. If the parent overflows, split it; its middle key **moves up and is not kept**. If the root splits → a new root and the height grows by one.\n\n**Note:** the slide’s letters example (C N G A H …) moves G up like a B-tree, and the textbook keeps ⌈n/2⌉ keys on the left. The graded exams follow “the middle goes right and is copied”, so that is the simulator’s default (you can switch the rule).",
-     "ar": "1. ننزل للورقة المناسبة ونحط المفتاح بترتيبه.\n2. لو الورقة صار فيها n مفاتيح (overflow): **نقسمها**؛ المفتاح الأوسط **يتنسخ للأب ويبقى في النص اليمين** (السلايدات: \"the middle key is promoted to the parent as well as retained in right half node\").\n3. لو الأب امتلى: نقسمه، والأوسط **يطلع للأب وما يبقى**. ولو الجذر انقسم ← جذر جديد والطول يزيد واحد.\n\n**ملاحظة:** مثال الحروف بالسلايد (C N G A H …) يحرّك G للأب مثل الـ B-tree، والكتاب يخلي ⌈n/2⌉ مفاتيح باليسار. الاختبارات المصححة مشت على \"الأوسط يروح يمين وينسخ\"، فهذا اللي بالمحاكي (وتقدر تغير القاعدة).",
-     "ex": "ندخل 120 في ورقة ممتلئة [60 78 90 108]: تصير [60 78] و [90 108 120]، والـ 90 ينسخ للأب ويبقى في الورقة.",
+     "ar": "خطوات الإضافة في B+-tree:\n1. انزل من الجذر للورقة المناسبة، وحط المفتاح في مكانه بالترتيب.\n2. لو الورقة امتلت أكثر من اللازم (صار فيها n مفاتيح)، **قسّمها** لنصين. المفتاح اللي في النص **ينسخ للأب ويبقى في النص اليمين**، لأن الأوراق لازم تحتوي كل المفاتيح.\n3. لو الأب امتلى بعد، قسّمه. لكن في العقدة الداخلية المفتاح الأوسط **يطلع للأب وما يبقى** فيها. ولو انقسم الجذر، يطلع جذر جديد ويزيد ارتفاع الشجرة واحد.\n\n**ملاحظة:** مثال الحروف في السلايد (C N G A H …) يطلّع G مثل B-tree، والكتاب يخلي ⌈n/2⌉ مفاتيح في اليسار. لكن الاختبارات المصححة تمشي على «الأوسط يروح يمين وينسخ للأب»، فالمحاكي يمشي عليها، وتقدر تغيّر القاعدة.",
+     "ex": "ورقة n = 4 فيها 10 و 20 و 30، وأضفنا 40 فصارت 4 مفاتيح وانقسمت: اليسار 10 و 20، واليمين 30 و 40، والـ 30 تنسخ للأب كفاصل.",
      "z": [
       {
        "t": "Leaf split vs internal split",
@@ -3356,8 +3356,8 @@ ZB.chapters.push({
      "h": "Deletion",
      "hAr": "الحذف",
      "en": "1. Delete from the leaf. If it stays above the minimum, stop (if the key was a separator in an internal node, it may be replaced by the new first key).\n2. On underflow: **borrow** from an adjacent sibling with spare keys, otherwise **merge** with it and remove the separator from the parent.\n3. If the parent underflows, repeat; an internal merge **pulls the separator down** from the grandparent. If the root is left with one child → the height shrinks.",
-     "ar": "1. نحذف من الورقة. لو بقت فوق الحد الأدنى خلاص (ولو كان المفتاح فاصل بعقدة داخلية ممكن نبدله بالمفتاح الجديد الأول).\n2. لو نقصت (underflow): **نستلف** من أخ مجاور عنده زيادة، وإلا **ندمج** معه ونشيل الفاصل من الأب.\n3. لو الأب نقص: نفس الشي، والدمج الداخلي **ينزّل الفاصل** من الجد. ولو الجذر بقى له ابن واحد ← الطول ينقص.",
-     "ex": "نحذف مفتاح من ورقة فيها مفتاحين بس (n = 5): تصير أقل من الحد، فتستلف من أختها أو تندمج معها.",
+     "ar": "خطوات الحذف في B+-tree:\n1. احذف المفتاح من الورقة. لو بقى فيها العدد الأدنى أو أكثر، خلصت (ولو كان المفتاح فاصل في عقدة داخلية، ممكن نستبدله بأول مفتاح جديد في الورقة).\n2. لو صار فيها **أقل من الحد الأدنى (underflow)**: **استلف** مفتاح من الجارة لو عندها زيادة، وإذا ما عندها **ادمج** الورقتين واحذف الفاصل من الأب.\n3. لو الأب صار فيه underflow، كرر نفس الشي. والدمج في العقد الداخلية **ينزّل الفاصل** من الجد. ولو بقى للجذر ابن واحد بس، ينحذف الجذر ويقل ارتفاع الشجرة.",
+     "ex": "ورقة الحد الأدنى فيها مفتاحين، حذفنا منها مفتاح وبقى واحد. جارتها فيها 3 مفاتيح فاستلفنا منها واحد. لو كانت جارتها فيها مفتاحين بس، ندمج الورقتين.",
      "z": [
       {
        "t": "Deletion: borrow or merge",
@@ -3615,8 +3615,8 @@ ZB.chapters.push({
      "h": "The hash function",
      "hAr": "دالة الـ hash",
      "en": "• Example: h(107) = 107 mod 5 = 2.\n• Strings: **the sum of ASCII codes mod the number of buckets**: H(Music) = (77+117+115+105+99) mod 7 = 513 mod 7 = **2**, H(History) = 754 mod 7 = 5, Physics 1, Elec. Eng. 6, Finance 5, Comp. Sci. 5, Biology 4.\n• The **worst** function maps every value to one bucket. The **ideal** one is **uniform** (each bucket gets the same number) and **random** (regardless of the values’ distribution).\n• Different keys can share a bucket → the bucket is searched sequentially.",
-     "ar": "- مثال: h(107) = 107 mod 5 = 2.\n- النصوص: **مجموع ASCII mod عدد الـ buckets**: H(Music) = (77+117+115+105+99) mod 7 = 513 mod 7 = **2**، H(History) = 754 mod 7 = 5، Physics 1، Elec. Eng. 6، Finance 5، Comp. Sci. 5، Biology 4.\n- **أسوأ** دالة: كل القيم بنفس الـ bucket. **المثالية**: **uniform** (كل bucket نفس العدد) و**random** (بغض النظر عن توزيع القيم).\n- سجلات بقيم مختلفة ممكن تجي بنفس الـ bucket ← لازم نبحث فيه sequentially.",
-     "ex": "رقم الطالب 107 مع 5 buckets: 107 mod 5 = 2، فيروح للـ bucket رقم 2.",
+     "ar": "الـ **hash function** تحوّل قيمة المفتاح لرقم bucket مباشرة، بدل ما ندوّر:\n- مثال أرقام: h(107) = 107 mod 5 = **2**، يعني السجل يروح bucket رقم 2.\n- مثال نصوص: نجمع **أكواد ASCII للحروف** ثم ناخذ الباقي على عدد الـ buckets: H(Music) = (77+117+115+105+99) mod 7 = 513 mod 7 = **2**. و History = 754 mod 7 = 5. وكذلك Physics = 1، و Elec. Eng. = 6، و Finance = 5، و Comp. Sci. = 5، و Biology = 4.\n- **أسوأ** دالة: ترسل كل القيم لنفس الـ bucket. **أفضل** دالة: **uniform** (كل bucket ياخذ نفس العدد تقريبًا) و **random** (التوزيع ما يتأثر بنمط القيم).\n- مفاتيح مختلفة ممكن توصل لنفس الـ bucket، فنبحث داخله بالتسلسل.",
+     "ex": "مثل خزائن المدرسة: تاخذ آخر رقم من رقمك الجامعي وتروح للخزانة اللي بنفس الرقم مباشرة، بدون ما تدوّر في كل الخزائن.",
      "z": [
       {
        "t": "Hash function",
@@ -3634,8 +3634,8 @@ ZB.chapters.push({
      "h": "Bucket overflow",
      "hAr": "Bucket overflow",
      "en": "• Causes: **insufficient buckets** and **skew** (many records with the same key, or a non-uniform hash function).\n• It can be reduced, not eliminated; handled with **overflow buckets** chained in a linked list = **overflow chaining** (= open hashing = closed addressing = separate chaining). The alternative is closed hashing (open addressing).",
-     "ar": "- أسبابه: **insufficient buckets** و**skew** (سجلات كثيرة بنفس القيمة، أو دالة توزيعها غير منتظم).\n- نقلله بس ما نلغيه؛ الحل **overflow buckets** مربوطة بـ linked list = **overflow chaining** (= open hashing = closed addressing = separate chaining). البديل: closed hashing (open addressing).",
-     "ex": "لو أغلب الطلاب تخصصهم واحد وهو المفتاح، كلهم يروحون لنفس الـ bucket ويمتلئ (skew).",
+     "ar": "**Bucket overflow** يصير لما الـ bucket يمتلي وما فيه مكان لسجل جديد:\n- أسبابه: **عدد buckets قليل**، أو **skew** يعني توزيع غير متساوي (سجلات كثيرة لها نفس المفتاح، أو hash function ما توزع بالتساوي).\n- ما نقدر نمنعه تمامًا، بس نقلله. ونتعامل معه بـ **overflow buckets** مربوطة ببعض في linked list، وهذا اسمه **overflow chaining** (ونفسه open hashing و closed addressing و separate chaining). والبديل closed hashing (open addressing).",
+     "ex": "لو 100 طالب كلهم أرقامهم تنتهي بـ 7، كلهم يروحون لنفس الخزانة فتمتلي. نضيف خزانة إضافية مربوطة فيها، وهذا overflow chaining.",
      "z": [
       {
        "t": "Bucket overflow",
@@ -3653,8 +3653,8 @@ ZB.chapters.push({
      "h": "Hash index",
      "hAr": "Hash index",
      "en": "Organizes search keys with their record pointers into a hash file. Hash indices are always **secondary**.",
-     "ar": "ينظم الـ search keys مع مؤشراتها في hash file. والـ hash indices دايماً **secondary**.",
-     "ex": "فهرس hash على رقم الهوية الوطنية يوصل للسجل بخطوة وحدة تقريبًا عند البحث بقيمة محددة.",
+     "ar": "الـ **hash index** يرتب مفاتيح البحث مع مؤشرات السجلات في ملف hash. وهو دايمًا **secondary index**، لأنه ما يحدد ترتيب الملف الأصلي.",
+     "ex": "دفتر فيه أرقام الطلاب موزعة على صفحات حسب آخر رقم، وجنب كل رقم مكان ملف الطالب. الدفتر نفسه ما يغير ترتيب الملفات.",
      "z": [
       {
        "t": "Hash index",
@@ -3672,8 +3672,8 @@ ZB.chapters.push({
      "h": "Deficiencies of static hashing",
      "hAr": "عيوب الـ static hashing",
      "en": "• Databases grow and shrink: too few buckets → many overflows and poor performance; too many → wasted space.\n• Fix: periodic reorganization (expensive) or **dynamic hashing**.",
-     "ar": "- القاعدة تكبر وتصغر: buckets قليلة ← overflow كثير وأداء يسوء؛ buckets كثيرة ← مساحة ضايعة.\n- الحل: إعادة تنظيم دورية (مكلفة) أو **dynamic hashing**.",
-     "ex": "متجر بدأ بـ 100 منتج وصار عنده مليون: عدد الـ buckets الثابت ما عاد يكفي، وكثرت السلاسل.",
+     "ar": "مشكلة **static hashing** إن عدد الـ buckets ثابت، وقاعدة البيانات تكبر وتصغر:\n- لو الـ buckets **قليلة**: يصير overflow كثير ويبطّئ البحث.\n- لو **كثيرة**: مساحة ضايعة.\n- الحل: نعيد التنظيم كل فترة (مكلف)، أو نستخدم **dynamic hashing** اللي يكبر ويصغر مع البيانات.",
+     "ex": "موقف سيارات فيه 10 مواقف ثابتة: لو جوا 50 سيارة ما يكفي، ولو جت سيارتين بس فيه مواقف فاضية كثير.",
      "z": [
       {
        "t": "Static hashing deficiency",
@@ -3691,8 +3691,8 @@ ZB.chapters.push({
      "h": "Dynamic (extendible) hashing",
      "hAr": "Dynamic (extendible) hashing",
      "en": "• Components: data buckets, a flexible hash function, and **directories** (pointers to buckets).\n• **Global depth** = **the number of bits in each directory id**.",
-     "ar": "- مكوناته: data buckets، دالة hash مرنة، و**directories** (تخزن المؤشرات للـ buckets).\n- **Global depth** = **عدد البتات في كل directory id**.",
-     "ex": "الـ directory مثل فهرس يكبر بالضعف لما bucket يمتلئ وعمقه يساوي العمق العام (global depth).",
+     "ar": "الـ **dynamic (extendible) hashing** يكبّر عدد الـ buckets حسب الحاجة. مكوناته:\n- **data buckets**: فيها السجلات.\n- **flexible hash function**: يستخدم عدد bits يتغير مع حجم البيانات.\n- **directories**: مؤشرات على الـ buckets.\n\n**Global depth** = **عدد الـ bits** في رقم كل directory.",
+     "ex": "لو global depth = 2، الـ directory فيه 4 خانات (00 و 01 و 10 و 11). لو امتلى bucket ممكن نزوده لـ 3 bits فيصير 8 خانات.",
      "z": [
       {
        "t": "Extendible hashing",
@@ -3711,8 +3711,8 @@ ZB.chapters.push({
      "h": "Hashing vs ordered indices",
      "hAr": "Hashing ضد ordered index",
      "en": "Hashing is better for **a specified key value (equality)**; ordered indices are preferred for **range queries**. (PostgreSQL supports hash indices, Oracle static hash organization, SQL Server only B+-trees.)",
-     "ar": "Hashing أحسن لـ**قيمة محددة (equality)**؛ و ordered indices أحسن لـ**range queries**. (PostgreSQL فيه hash indices، Oracle static hash organization، SQL Server B+-trees بس.)",
-     "ex": "البحث عن طالب برقمه المحدد يناسبه hashing، لكن «كل الطلاب اللي معدلهم بين 3 و 4» يناسبه فهرس مرتب.",
+     "ar": "متى نستخدم hashing ومتى ordered index:\n- **Hashing** أفضل للبحث عن **قيمة محددة** (equality)، مثل where id = 105.\n- **Ordered index** (مثل B+-tree) أفضل للبحث عن **مدى** (range)، مثل where salary between 5000 and 8000، لأن الـ hash ما يحفظ الترتيب.\n\n(PostgreSQL يدعم hash indices، و Oracle يدعم static hash organization، و SQL Server يدعم B+-trees بس.)",
+     "ex": "البحث عن طالب برقمه الجامعي: hashing أسرع. البحث عن كل الطلاب اللي معدلهم بين 4 و 5: B+-tree أنسب.",
      "z": [
       {
        "t": "Hashing vs ordered index",
@@ -4021,8 +4021,8 @@ ZB.chapters.push({
      "h": "The idea",
      "hAr": "الفكرة",
      "en": "• Useful for queries on **several attributes**, not for a single attribute.\n• 100110 AND 110011 = 100010 · 100110 OR 110011 = 110111 · NOT 100110 = 011001.\n• Counting matches is even faster: count the 1s.\n• Small: an attribute with 8 distinct values needs only 8 bitmaps.\n• Bitmaps **can be combined with B+-trees** (true, Midterm 2021).\n• Numeric attributes (salary, balance) are divided into **ranges**, one bitmap per range.",
-     "ar": "- مفيد لاستعلامات **أكثر من عمود**، مو مفيد لعمود واحد.\n- 100110 AND 110011 = 100010 · 100110 OR 110011 = 110111 · NOT 100110 = 011001.\n- العدّ (count) أسرع بكثير: نعدّ الـ 1.\n- صغير: لو العمود فيه 8 قيم مختلفة نحتاج 8 bitmaps بس.\n- Bitmaps **تنجمع مع B+-trees** (صح، ميد 2021).\n- للأعمدة الرقمية (salary، balance) نقسم القيم لـ**نطاقات** ونسوي bitmap لكل نطاق.",
-     "ex": "bitmap للجنس وbitmap للقسم، و AND بينهم يعطي بسرعة الموظفين الذكور في قسم الموارد البشرية.",
+     "ar": "الـ **bitmap index** يسوي لكل قيمة سلسلة bits، كل bit يمثل سجل: 1 لو السجل فيه هذي القيمة و 0 لو لا:\n- مفيد للاستعلامات على **أكثر من عمود**، وما يفيد كثير لعمود واحد.\n- نجمع الشروط بعمليات bits سريعة جدًا: 100110 AND 110011 = 100010، و 100110 OR 110011 = 110111، و NOT 100110 = 011001.\n- عدّ النتائج أسرع: نعدّ الـ 1 بس.\n- حجمه صغير: عمود فيه 8 قيم مختلفة يحتاج 8 bitmaps بس.\n- **يمكن دمجه مع B+-trees** (صح في ميد 2021).\n- الأعمدة الرقمية مثل الراتب نقسمها **لمدى (ranges)**، وكل مدى له bitmap.",
+     "ex": "جدول 6 موظفين: bitmap «جنس = ذكر» هو 100110، و bitmap «قسم = مبيعات» هو 110011. الذكور في المبيعات = AND = 100010، يعني السجل الأول والخامس.",
      "z": [
       {
        "t": "Bitmap index",
@@ -4042,8 +4042,8 @@ ZB.chapters.push({
      "h": "Index definition in SQL",
      "hAr": "تعريف index بـ SQL",
      "en": "• **create index** name **on** relation(attribute-list)\n• **create unique index** enforces that the search key is a candidate key.\n• **drop index** name.",
-     "ar": "- **create index** name **on** relation(attribute-list)\n- **create unique index** يفرض إن الـ search key candidate key.\n- **drop index** name.",
-     "ex": "create unique index on student(email) يمنع تكرار الإيميل، لأنه يجبر إن المفتاح candidate key.",
+     "ar": "تعريف الـ indices في SQL:\n- **create index** الاسم **on** الجدول(الأعمدة): ينشئ index.\n- **create unique index**: يمنع تكرار القيم، يعني الـ search key يصير candidate key.\n- **drop index** الاسم: يحذف الـ index.",
+     "ex": "create unique index idx_email on users(email) يمنع إن مستخدمين يسجلون بنفس الإيميل.",
      "z": [
       {
        "t": "create index",
@@ -4377,8 +4377,8 @@ ZB.chapters.push({
      "h": "The evaluation plan",
      "hAr": "الـ evaluation plan",
      "en": "An **annotated** relational-algebra expression that specifies **a detailed evaluation strategy** (which algorithm and which index for each operation). Example: select emp_name from Employee where salary > 10000 → **Π_emp_name(σ_salary>10000(Employee))**.",
-     "ar": "تعبير relational algebra **مُعلَّم (annotated)** يحدد **استراتيجية تنفيذ مفصلة** (أي algorithm لكل عملية وأي index). مثال: select emp_name from Employee where salary > 10000 ← **Π_emp_name(σ_salary>10000(Employee))**.",
-     "ex": "الاستعلام يمر بثلاث مراحل: يتحلل ويتحول لجبر علائقي، ثم يُختار أرخص plan، ثم ينفذ.",
+     "ar": "الـ **evaluation plan** هو تعبير relational algebra **مع تعليمات تفصيلية** لكل عملية: أي خوارزمية نستخدم، وأي index. يعني الخطة الكاملة اللي ينفذ فيها النظام الاستعلام.\n\nمثال: select emp_name from Employee where salary > 10000 يصير **Π_emp_name(σ_salary>10000(Employee))**: أول نختار الصفوف (σ) ثم الأعمدة (Π).",
+     "ex": "مثل وصفة طبخ: ما يكفي تعرف المكونات، لازم تعرف الخطوات بالترتيب وأي أداة تستخدم في كل خطوة.",
      "z": [
       {
        "t": "Evaluation plan",
@@ -4397,8 +4397,8 @@ ZB.chapters.push({
      "h": "Query cost",
      "hAr": "تكلفة الاستعلام",
      "en": "• Total elapsed time: disk access, CPU, network.\n• **Disk access dominates** and is easy to estimate → we count **blocks transferred** (the book also counts seeks).\n• Cost depends on the buffer size: more memory → fewer disk accesses.",
-     "ar": "- الوقت الكلي: قراءة القرص، الـ CPU، الشبكة.\n- **قراءة القرص هي الأكبر** وسهلة التقدير ← نقيس بـ**عدد الـ blocks المنقولة** (وفي الكتاب: transfers و seeks).\n- التكلفة تعتمد على حجم الـ buffer: ذاكرة أكثر ← قراءات أقل.",
-     "ex": "تكلفة الاستعلام نحسبها بعدد البلوكات اللي تنقرأ من القرص وعدد الـ seeks، لأن القرص أبطأ شي.",
+     "ar": "كيف نحسب تكلفة الاستعلام:\n- التكلفة الكلية = وقت القرص + المعالج + الشبكة.\n- **وقت القرص هو الأكبر** وأسهل في التقدير، فنحسب **عدد الـ blocks المنقولة** (والكتاب يحسب كمان عدد الـ seeks).\n- التكلفة تعتمد على حجم الـ buffer: كل ما زادت الذاكرة، قلّت مرات القراءة من القرص.",
+     "ex": "لو الاستعلام يقرأ 1000 block من القرص، هذا أهم شي في التكلفة، لأن قراءة القرص أبطأ بكثير من المعالجة.",
      "z": [
       {
        "t": "Query cost",
@@ -4418,8 +4418,8 @@ ZB.chapters.push({
      "h": "Query blocks",
      "hAr": "Query blocks",
      "en": "The unit translated into relational algebra and optimized: one SELECT-FROM-WHERE (with GROUP BY and HAVING). A **nested query** is a separate block: SALARY > (SELECT MAX(SALARY) … DNO = 5) → **ℱ_MAX SALARY(σ_DNO=5(EMPLOYEE))** = C, then **Π_LNAME,FNAME(σ_SALARY>C(EMPLOYEE))**.",
-     "ar": "الوحدة اللي تتحول لـ relational algebra وتتحسن: SELECT-FROM-WHERE واحد (مع GROUP BY و HAVING). **الاستعلام المتداخل** = block منفصل: SALARY > (SELECT MAX(SALARY) … DNO = 5) ← **ℱ_MAX SALARY(σ_DNO=5(EMPLOYEE))** = C، ثم **Π_LNAME,FNAME(σ_SALARY>C(EMPLOYEE))**.",
-     "ex": "استعلام فيه subquery داخل WHERE ينقسم لـ query block خارجي وواحد داخلي، وكل واحد يتحسن لحاله.",
+     "ar": "الـ **query block** هو الوحدة اللي تتحول لـ relational algebra وتتحسّن لحالها: يعني select-from-where واحد (مع group by و having).\n- **الاستعلام المتداخل (nested)** يكون block مستقل.\n- مثال: SALARY > (SELECT MAX(SALARY) FROM EMPLOYEE WHERE DNO = 5):\n  - الـ block الداخلي: **ℱ_MAX SALARY(σ_DNO=5(EMPLOYEE))**، ونتيجته قيمة نسميها C.\n  - الـ block الخارجي: **Π_LNAME,FNAME(σ_SALARY>C(EMPLOYEE))**.",
+     "ex": "«الموظفين اللي رواتبهم أعلى من أعلى راتب في قسم 5»: أول نحسب أعلى راتب في قسم 5، وبعدها نجيب الموظفين اللي رواتبهم أعلى منه.",
      "z": [
       {
        "t": "Query block",
@@ -4639,8 +4639,8 @@ ZB.chapters.push({
      "h": "The formulas (slides)",
      "hAr": "القوانين (السلايدات)",
      "en": "|initial runs|nR = ⌈b / nB⌉|\n|degree of merging|dM = min(nB − 1, nR)|\n|merge passes|nP = ⌈log_dM(nR)⌉|\n|total cost|2b + 2b·nP = 2b(nP + 1)|\n\nEach pass reads and writes the whole file (2b). Sorting is needed for order by, join, union, intersection and distinct.",
-     "ar": "|initial runs|nR = ⌈b / nB⌉|\n|degree of merging|dM = min(nB − 1, nR)|\n|merge passes|nP = ⌈log_dM(nR)⌉|\n|total cost|2b + 2b·nP = 2b(nP + 1)|\n\nكل pass يقرا ويكتب كل الملف (2b). والفرز مطلوب لـ order by و join و union و intersection و distinct.",
-     "ex": "ملف 10,000 صفحة والذاكرة تكفي 3 صفحات: يطلع 3334 run، والدمج ثنائي، ويحتاج 12 مرحلة دمج.",
+     "ar": "الـ **external sort-merge** نستخدمه لما الملف أكبر من الذاكرة. القوانين حسب السلايدات:\n\n|المطلوب|القانون|\n|عدد الـ runs الأولى|nR = ⌈b / nB⌉|\n|درجة الدمج|dM = min(nB − 1, nR)|\n|عدد مراحل الدمج|nP = ⌈log_dM(nR)⌉|\n|التكلفة الكلية|2b + 2b·nP = 2b(nP + 1)|\n\nb = عدد blocks الملف، و nB = عدد blocks الذاكرة.\n- كل مرحلة تقرأ الملف كله وتكتبه (2b)، ومرحلة تكوين الـ runs الأولى كمان 2b.\n- نحتاج الترتيب في order by و join و union و intersection و distinct.",
+     "ex": "عندك 100 ورقة امتحان وطاولتك تشيل 10 بس: ترتب كل 10 لحالها (runs)، وبعدين تدمج المرتبة مع بعض على مراحل لين تصير كلها مرتبة.",
      "z": [
       {
        "t": "External sort-merge formulas",
@@ -4659,8 +4659,8 @@ ZB.chapters.push({
      "h": "Slide examples",
      "hAr": "مثال السلايدات",
      "en": "b = 10,000, nB = 3: nR = 3334, dM = 2, nP = ⌈log₂ 3334⌉ = 12, cost = 2 × 10000 × 13 = **260,000**. With 205 runs and dM = 4: 205 → 52 → 13 → 4 → 1 (4 passes).",
-     "ar": "b = 10,000، nB = 3: nR = 3334، dM = 2، nP = ⌈log₂ 3334⌉ = 12، cost = 2 × 10000 × 13 = **260,000**. ومثال 205 run بـ dM = 4: 205 ← 52 ← 13 ← 4 ← 1 (4 passes).",
-     "ex": "205 runs بدمج رباعي: 205 ← 52 ← 13 ← 4 ← 1، يعني 4 مراحل.",
+     "ar": "أمثلة السلايدات خطوة بخطوة:\n- b = 10,000 و nB = 3:\n  - nR = ⌈10000/3⌉ = **3334**.\n  - dM = min(3 − 1, 3334) = **2**.\n  - nP = ⌈log₂ 3334⌉ = **12**.\n  - التكلفة = 2 × 10000 × (12 + 1) = **260,000**.\n- 205 run و dM = 4: كل مرحلة تقسم العدد على 4: 205 ← 52 ← 13 ← 4 ← 1، يعني **4 مراحل**.",
+     "ex": "تأكد من nP بالقسمة المتكررة: 205 ÷ 4 = 51.25 تقرّب لـ 52، ثم 13، ثم 4، ثم 1. عدد الأسهم 4 = عدد المراحل.",
      "z": [
       {
        "t": "Merge passes by hand",
@@ -4678,8 +4678,8 @@ ZB.chapters.push({
      "h": "The textbook form (M = buffer pages)",
      "hAr": "صيغة الكتاب (M = buffer pages)",
      "en": "• runs = ⌈b/M⌉, passes = ⌈log_M−1(b/M)⌉.\n• block transfers = b(2⌈log_M−1(b/M)⌉ + 1) (not counting the final write).\n• seeks = 2⌈b/M⌉ + ⌈b/b_b⌉(2⌈log_M−1(b/M)⌉ − 1).",
-     "ar": "- runs = ⌈b/M⌉، passes = ⌈log_M−1(b/M)⌉.\n- block transfers = b(2⌈log_M−1(b/M)⌉ + 1) (بدون كتابة الناتج النهائي).\n- seeks = 2⌈b/M⌉ + ⌈b/b_b⌉(2⌈log_M−1(b/M)⌉ − 1).",
-     "ex": "نفس السؤال بصيغة الكتاب: M صفحات بالذاكرة، والمراحل = ⌈log_(M−1)(b/M)⌉.",
+     "ar": "صيغة الكتاب (M = عدد صفحات الـ buffer):\n- عدد الـ runs = ⌈b/M⌉، وعدد المراحل = ⌈log_(M−1)(b/M)⌉.\n- block transfers = b(2⌈log_(M−1)(b/M)⌉ + 1)، بدون حساب الكتابة الأخيرة.\n- seeks = 2⌈b/M⌉ + ⌈b/b_b⌉(2⌈log_(M−1)(b/M)⌉ − 1).\n\nالفكرة نفسها مثل السلايدات، بس الكتاب ما يحسب كتابة الناتج النهائي ويحسب الـ seeks.",
+     "ex": "لو b = 1000 و M = 11: runs = 91، ومراحل الدمج = ⌈log₁₀ 91⌉ = 2، فالـ transfers = 1000 × (2×2 + 1) = 5000.",
      "z": [
       {
        "t": "Textbook form",
@@ -4885,8 +4885,8 @@ ZB.chapters.push({
      "h": "The catalog",
      "hAr": "الـ catalog",
      "en": "• **Selectivity** sl = records satisfying the condition ÷ all records; **s = sl × r**.\n• Key: d = r, sl = 1/r, s = 1. Non-key: sl = 1/d, s = r/d.",
-     "ar": "- **selectivity** sl = السجلات اللي تحقق الشرط ÷ كل السجلات، و**s = sl × r**.\n- key: d = r، sl = 1/r، s = 1. non-key: sl = 1/d، s = r/d.",
-     "ex": "لو 1000 طالب و 10 تخصصات بالتساوي، شرط «التخصص = IT» يطلع تقريبًا 100 طالب: sl = 1/10 و s = 100.",
+     "ar": "الـ **catalog** فيه إحصائيات عن الجداول يستخدمها النظام لتقدير التكلفة:\n- **Selectivity (sl)** = عدد السجلات اللي تحقق الشرط ÷ كل السجلات. وعدد النتائج المتوقع **s = sl × r** (r = عدد السجلات).\n- لو الشرط على **مفتاح** (key): القيم كلها مختلفة (d = r)، فـ sl = 1/r ويطلع **سجل واحد** (s = 1).\n- لو الشرط على **عمود مو مفتاح**: sl = 1/d (d = عدد القيم المختلفة)، فالنتائج s = r/d.",
+     "ex": "جدول 10,000 موظف و 50 قسم: شرط dept = 5 يطلع تقريبًا 10000 ÷ 50 = 200 موظف. أما شرط id = 5 فيطلع موظف واحد.",
      "z": [
       {
        "t": "Selectivity",
@@ -4905,8 +4905,8 @@ ZB.chapters.push({
      "h": "The algorithms",
      "hAr": "الخوارزميات",
      "en": "|S1 linear search|non-key C = b · key equality C = b/2 (found), b (not found)|\n|S2 binary search|C = log₂ b (file ordered on the attribute)|\n|S3 primary index / hash, key equality|C = x + 1 · hash 1 (static) or 2 (extendible)|\n|S4 primary index, range|C = x + b/2|\n|S5 clustering index, non-key equality|C = x + s/bfr|\n|S6 secondary index (B+-tree)|key: x + 1 · non-key: x + s|",
-     "ar": "|S1 linear search|non-key C = b · key equality C = b/2 (found), b (not found)|\n|S2 binary search|C = log₂ b (file ordered on the attribute)|\n|S3 primary index / hash, key equality|C = x + 1 · hash 1 (static) or 2 (extendible)|\n|S4 primary index, range|C = x + b/2|\n|S5 clustering index, non-key equality|C = x + s/bfr|\n|S6 secondary index (B+-tree)|key: x + 1 · non-key: x + s|",
-     "ex": "البحث برقم الطالب في ملف غير مرتب: نقرأ الملف كامل (linear). لو الملف مرتب بالرقم نستخدم binary search.",
+     "ar": "خوارزميات الاختيار (selection) وتكلفتها. b = عدد blocks الملف، x = ارتفاع الـ index، s = عدد النتائج، bfr = عدد السجلات في الـ block:\n\n|الخوارزمية|متى|التكلفة|\n|**S1 linear search**|أي شرط، نقرأ الملف كله|عمود مو مفتاح: **b**. مفتاح بـ =: **b/2** لو لقيناه، و **b** لو ما لقيناه|\n|**S2 binary search**|الملف مرتب على العمود|**log₂ b**|\n|**S3 primary index أو hash**|= على مفتاح|**x + 1**. والـ hash: **1** (static) أو **2** (extendible)|\n|**S4 primary index**|مدى (range)|**x + b/2**|\n|**S5 clustering index**|= على عمود مو مفتاح|**x + s/bfr**|\n|**S6 secondary index (B+-tree)**|=|مفتاح: **x + 1**. مو مفتاح: **x + s**|\n\nالفكرة: الـ index ننزل فيه x مستويات، وبعدها نقرأ الـ blocks اللي فيها النتائج.",
+     "ex": "ملف 1000 block مرتب على الرقم: البحث الخطي ممكن ياخذ 1000 block، والبحث الثنائي ياخذ log₂ 1000 ≈ 10 بس.",
      "z": [
       {
        "t": "S1 / S2",
@@ -4925,8 +4925,8 @@ ZB.chapters.push({
      "h": "Complex conditions",
      "hAr": "الشروط المركبة",
      "en": "• **S7 conjunctive (AND) using one index**: pick the cheapest condition, test the others in memory.\n• **S8 composite index** on the combined attributes.\n• **S9 intersection of record pointers**.\n• **S10 disjunctive (OR) by union of identifiers**: only if every condition has an index, else a linear scan.\n• **Negation (¬θ)**: a linear scan, or an index if few records satisfy it.",
-     "ar": "- **S7 conjunctive (AND) بـ index واحد**: نختار أرخص شرط ونفحص الباقي بالذاكرة.\n- **S8 composite index**: لو فيه index على الأعمدة مع بعض.\n- **S9 تقاطع مؤشرات السجلات** (intersection of record pointers).\n- **S10 disjunctive (OR) باتحاد المؤشرات**: لو كل الشروط لها indices، وإلا linear scan.\n- **Negation (¬θ)**: linear scan، أو index لو قليل يحققه.",
-     "ex": "شرط «التخصص = IT AND المعدل > 4»: نستخدم فهرس على أرخص شرط، والثاني نفحصه في الذاكرة.",
+     "ar": "لما يكون في الشرط أكثر من جزء:\n- **S7 (AND) باستخدام index واحد**: نختار الشرط اللي تكلفته أقل وله index، ونجيب نتائجه، وبعدين نفحص باقي الشروط في الذاكرة.\n- **S8 composite index**: لو فيه index على الأعمدة مجتمعة نستخدمه مباشرة.\n- **S9 تقاطع المؤشرات**: نجيب مؤشرات كل شرط من الـ index حقه، وناخذ **التقاطع**.\n- **S10 (OR) باتحاد المؤشرات**: نجمع مؤشرات كل الشروط، **بشرط** كل شرط له index، وإلا نقرأ الملف كله (linear scan).\n- **النفي (¬θ)**: غالبًا نقرأ الملف كله، إلا لو السجلات اللي تحقق الشرط قليلة فنستخدم index.",
+     "ex": "where dept = 'IT' AND salary > 9000: لو فيه index على dept بس، نجيب موظفين IT بالـ index، وبعدين نفحص الراتب لكل واحد منهم في الذاكرة. هذا S7.",
      "z": [
       {
        "t": "Complex selections",
@@ -4946,8 +4946,8 @@ ZB.chapters.push({
      "h": "Conjunctive selection",
      "hAr": "Conjunctive selection",
      "en": "“A selection satisfying the **intersection** of all records satisfying the individual simple conditions” → **conjunctive selection**.",
-     "ar": "\"selection of the form satisfying the **intersection** of all records satisfying individual simple conditions\" ← **conjunctive selection**.",
-     "ex": "«الطلاب في IT» ∩ «الطلاب بمعدل > 4» = الطلاب اللي يحققون الشرطين.",
+     "ar": "**Conjunctive selection** هو الاختيار اللي شرطه مكوّن من شروط مربوطة بـ **AND**، ونتيجته **تقاطع** السجلات اللي تحقق كل شرط لحاله. (لو الشروط مربوطة بـ OR يكون اتحاد، واسمه disjunctive.)",
+     "ex": "«طالب في قسم الحاسب AND معدله فوق 4»: النتيجة هي الطلاب اللي في القائمتين مع بعض، يعني التقاطع.",
      "z": [
       {
        "t": "Conjunctive selection",
@@ -5164,8 +5164,8 @@ ZB.chapters.push({
      "h": "The formulas (the book’s, used in the exams)",
      "hAr": "القوانين (الكتاب، اللي بالاختبارات)",
      "en": "|NLJ (worst case)|transfers = b_outer + n_outer × b_inner · seeks = b_outer + n_outer|\n|BNLJ (worst case)|transfers = b_outer + b_outer × b_inner · seeks = 2 × b_outer|\n|best (smaller fits in memory)|b_r + b_s transfers, 2 seeks|\n|BNLJ with M blocks|⌈b_r/(M−2)⌉ × b_s + b_r|\n|indexed NLJ|b_r + n_r × c (c = cost per index lookup)|\n|merge join (sorted)|b_r + b_s (+ sort cost if unsorted)|\n\nThe slides add **b_RS** (writing the result). Slide example: depositor (5000 tuples, 100 blocks) and customer (10000, 400): BNLJ = 100 + 100 × 400 = 40,100; indexed (B+-tree height 4 + 1) = 100 + 5000 × 5 = 25,100.",
-     "ar": "|NLJ (worst case)|transfers = b_outer + n_outer × b_inner · seeks = b_outer + n_outer|\n|BNLJ (worst case)|transfers = b_outer + b_outer × b_inner · seeks = 2 × b_outer|\n|best (smaller fits in memory)|b_r + b_s transfers, 2 seeks|\n|BNLJ with M blocks|⌈b_r/(M−2)⌉ × b_s + b_r|\n|indexed NLJ|b_r + n_r × c (c = cost per index lookup)|\n|merge join (sorted)|b_r + b_s (+ sort cost if not sorted)|\n\nالسلايدات تضيف **b_RS** (كتابة الناتج). مثال السلايد: depositor (5000 tuple، 100 block) و customer (10000، 400): BNLJ = 100 + 100 × 400 = 40,100؛ indexed (B+-tree ارتفاعه 4 + 1) = 100 + 5000 × 5 = 25,100.",
-     "ex": "لو جدول الطلاب الخارجي والمواد الداخلي: لكل طالب نقرأ جدول المواد كامل، فالتكلفة تكبر بسرعة.",
+     "ar": "قوانين تكلفة الـ join (حسب الكتاب، وهي المستخدمة في الاختبارات). b = عدد الـ blocks، و n = عدد الصفوف:\n\n|الخوارزمية|التكلفة|\n|**NLJ** (أسوأ حالة)|transfers = b_outer + n_outer × b_inner، و seeks = b_outer + n_outer|\n|**BNLJ** (أسوأ حالة)|transfers = b_outer + b_outer × b_inner، و seeks = 2 × b_outer|\n|أفضل حالة (الأصغر يدخل في الذاكرة)|b_r + b_s transfers، و 2 seeks|\n|**BNLJ** مع M blocks|⌈b_r/(M−2)⌉ × b_s + b_r|\n|**Indexed NLJ**|b_r + n_r × c (c = تكلفة البحث في الـ index لكل صف)|\n|**Merge join** (الجداول مرتبة)|b_r + b_s (ونضيف تكلفة الترتيب لو مو مرتبة)|\n\nالسلايدات تضيف **b_RS** (كتابة الناتج). مثال السلايد: depositor (5000 صف، 100 block) و customer (10000 صف، 400 block):\n- BNLJ = 100 + 100 × 400 = **40,100**.\n- Indexed (B+-tree ارتفاعه 4، يعني c = 4 + 1 = 5) = 100 + 5000 × 5 = **25,100**.",
+     "ex": "الفرق بين NLJ و BNLJ: في NLJ نقرأ الجدول الداخلي كامل مرة لكل **صف** من الخارجي (5000 مرة)، وفي BNLJ مرة لكل **block** (100 مرة بس)، عشان كذا BNLJ أرخص بكثير.",
      "z": [
       {
        "t": "Join costs (worst case)",
@@ -5184,8 +5184,8 @@ ZB.chapters.push({
      "h": "Notes",
      "hAr": "ملاحظات",
      "en": "• NLJ needs no indices and works with **any condition**, but is expensive.\n• A smaller outer relation is usually cheaper (for NLJ, the one with fewer tuples). With indices on both, the relation with fewer tuples is the outer.\n• BNLJ is **never slower** than NLJ.\n• **Merge join** works for **equi-joins and natural joins only** (R.key1 ≥ S.key2 → not applicable).\n• The maximum size of a join of m and n tuples is **m × n**.",
-     "ar": "- NLJ ما يحتاج indices ويشتغل مع **أي شرط**، بس غالي.\n- الخارجية الأصغر غالباً أرخص (الأفضل بالـ NLJ: العلاقة بعدد tuples أقل). لو index على الاثنين: الأقل tuples هي الخارجية.\n- BNLJ **عمره ما يكون أبطأ** من NLJ.\n- **Merge join** للـ **equi-join و natural join بس** (R.key1 ≥ S.key2 ← not applicable).\n- أقصى حجم لـ join بين m و n tuple = **m × n**.",
-     "ex": "نختار الجدول الأصغر كخارجي عشان نقلل عدد مرات قراءة الجدول الداخلي.",
+     "ar": "ملاحظات مهمة عن الـ joins:\n- **NLJ** ما يحتاج أي index ويشتغل مع **أي شرط**، بس تكلفته عالية.\n- غالبًا الأرخص نخلي الجدول **الأصغر** هو الخارجي (outer). في NLJ الأصغر بعدد الصفوف. ولو فيه index على الاثنين، نخلي اللي صفوفه أقل خارجي.\n- **BNLJ ما يكون أبطأ من NLJ أبدًا**.\n- **Merge join** يشتغل مع **equi-join و natural join بس** (شرط =). لو الشرط R.key1 ≥ S.key2 ما ينفع.\n- أقصى حجم لنتيجة join بين جدول فيه m صف وجدول فيه n صف هو **m × n**.",
+     "ex": "جدول 100 صف وجدول 1000 صف: أقصى عدد صفوف ممكن يطلع من الـ join = 100 × 1000 = 100,000، وهذا لو كل صف تطابق مع كل صف.",
      "z": [
       {
        "t": "Choosing the outer relation",
@@ -5202,8 +5202,8 @@ ZB.chapters.push({
      "h": "Materialization vs pipelining",
      "hAr": "Materialization ضد pipelining",
      "en": "• **Materialization**: evaluate one operation at a time from the bottom, storing temporary results on disk.\n• **Pipelining**: pass tuples straight to the next operation without storing them (stream-based) → cheaper. Not always possible (sort, hash join).\n• **Demand-driven** pipeline: the system makes repeated requests for tuples from the operation at the top.",
-     "ar": "- **Materialization**: ننفذ عملية عملية من تحت ونخزن الناتج المؤقت على القرص.\n- **Pipelining**: نمرر الـ tuples للعملية الجاية مباشرة بدون تخزين (stream-based) ← أرخص. ما يصير دايماً (sort، hash-join).\n- **Demand-driven** pipeline: النظام يطلب tuples من العملية اللي بأعلى الـ pipeline.",
-     "ex": "خط إنتاج: كل محطة تسلّم القطعة للي بعدها على طول (pipelining)، بدال ما تخزن كل القطع وبعدين تسلمها (materialization).",
+     "ar": "طريقتين لتنفيذ سلسلة عمليات في الاستعلام:\n- **Materialization**: ننفذ عملية وحدة في كل مرة من تحت لفوق، ونحفظ النتيجة المؤقتة **على القرص**، وبعدين العملية اللي بعدها تقرأها.\n- **Pipelining**: نمرر الصفوف **مباشرة** للعملية اللي بعدها بدون ما نحفظها، فهو **أرخص**. بس ما ينفع دايمًا، مثل الـ sort والـ hash join لأنهم يحتاجون كل البيانات قبل ما يطلعون نتيجة.\n- **Demand-driven pipeline**: العملية اللي فوق تطلب الصفوف واحد واحد من اللي تحتها.",
+     "ex": "خط تجميع سيارات: كل قطعة تخلص تنتقل للمحطة اللي بعدها مباشرة (pipelining)، بدل ما ننتظر كل القطع تخلص ونخزنها في مستودع (materialization).",
      "z": [
       {
        "t": "Materialization vs pipelining",
@@ -5587,8 +5587,8 @@ ZB.chapters.push({
      "h": "Operations",
      "hAr": "العمليات",
      "en": "• **σ_rating>8(S2)**: the rows satisfying the condition, same schema.\n• **Π_sname,rating(S2)**: only the listed columns, removing duplicates (Π_age(S2) → 35.0, 55.5).\n• Composition: **Π_sname,rating(σ_rating>8(S2))**.\n• **Union and difference** need **union-compatible** relations. Difference: S1 − S2 ≠ S2 − S1.\n• **Cross-product R × S**: every row of R with every row of S → |R| × |S| rows.",
-     "ar": "- **σ_rating>8(S2)**: الصفوف اللي تحقق الشرط، ونفس الـ schema.\n- **Π_sname,rating(S2)**: الأعمدة المطلوبة بس، ويشيل التكرار (Π_age(S2) ← 35.0، 55.5).\n- التركيب: **Π_sname,rating(σ_rating>8(S2))**.\n- **Union و difference**: لازم الجدولين **union compatible**. الـ difference: S1 − S2 ≠ S2 − S1.\n- **Cross-product R × S**: كل صف من R مع كل صف من S ← عدد الصفوف = |R| × |S|.",
-     "ex": "من جدول البحّارة: σ_rating>8 يجيب اللي تقييمهم فوق 8، و Π_sname يجيب أسماءهم بس بدون تكرار.",
+     "ar": "عمليات الـ relational algebra الأساسية:\n- **σ (selection)**: تختار **الصفوف** اللي تحقق الشرط، وتبقى نفس الأعمدة. مثال: σ_rating>8(S2).\n- **Π (projection)**: تختار **أعمدة** معيّنة وتحذف الصفوف المكررة. مثال: Π_age(S2) تطلع 35.0 و 55.5 بس.\n- نقدر نركّبهم: **Π_sname,rating(σ_rating>8(S2))**.\n- **Union (∪) و Difference (−)**: لازم الجدولين **union-compatible** (نفس عدد الأعمدة وأنواعها). والطرح مو تبديلي: S1 − S2 غير S2 − S1.\n- **Cross-product (R × S)**: كل صف من R مع كل صف من S، فعدد الصفوف = |R| × |S|.",
+     "ex": "من جدول الطلاب: σ تجيب الطلاب اللي معدلهم فوق 4 (صفوف)، و Π تجيب عمود الأسماء بس.",
      "z": [
       {
        "t": "σ and Π",
@@ -5617,8 +5617,8 @@ ZB.chapters.push({
      "h": "Joins",
      "hAr": "الـ Joins",
      "en": "• **Natural join ⋈**: R × S, keep the rows where **common attributes are equal**, and keep one copy of each common attribute.\n• **Theta join R ⋈_θ S** = σ_θ(R × S) (e.g. S1.sid < R1.sid).",
-     "ar": "- **Natural join ⋈**: R × S ثم نختار الصفوف اللي **الأعمدة المشتركة متساوية** ثم نشيل التكرار من العمود المشترك.\n- **Theta join R ⋈_θ S** = σ_θ(R × S) (مثل S1.sid < R1.sid).",
-     "ex": "جدول الطلاب وجدول التسجيل فيهم عمود رقم الطالب: natural join يربطهم على هذا العمود ويخلي نسخة وحدة منه.",
+     "ar": "أنواع الـ join:\n- **Natural join ⋈**: نسوي R × S، ونخلي بس الصفوف اللي **الأعمدة المشتركة فيها متساوية**، ونخلي نسخة وحدة من كل عمود مشترك.\n- **Theta join R ⋈_θ S** = σ_θ(R × S): يعني cross-product وبعده نطبق أي شرط θ (مثل S1.sid < R1.sid).",
+     "ex": "جدول الطلاب وجدول التسجيل فيهم عمود student_id مشترك. الـ natural join يربط كل طالب بتسجيلاته اللي لها نفس الرقم.",
      "z": [
       {
        "t": "Natural join vs theta join",
@@ -5829,8 +5829,8 @@ ZB.chapters.push({
      "h": "The rules",
      "hAr": "القواعد",
      "en": "1. σ_θ1∧θ2(E) = σ_θ1(σ_θ2(E)) (a conjunctive selection decomposes).\n2. σ_θ1(σ_θ2(E)) = σ_θ2(σ_θ1(E)) (commutative).\n3. In a sequence of projections only the last is needed.\n4. σ_θ(E1 × E2) = E1 ⋈_θ E2.\n5. Theta joins and natural joins are **commutative**: E1 ⋈ E2 = E2 ⋈ E1.\n6. Natural joins are **associative**: (E1 ⋈ E2) ⋈ E3 = E1 ⋈ (E2 ⋈ E3).\n7. Selection **distributes** over a join: (a) if the condition uses only E1: σ_θ0(E1 ⋈ E2) = σ_θ0(E1) ⋈ E2; (b) θ1 on E1 and θ2 on E2.\n8. Projection distributes over a join.\n9. ∪ and ∩ are commutative (**set difference is not**).\n10. ∪ and ∩ are associative.\n11. Selection distributes over ∪, ∩ and −.\n12. Projection distributes over ∪.",
-     "ar": "1. σ_θ1∧θ2(E) = σ_θ1(σ_θ2(E)) (الـ conjunctive selection تتفكك).\n2. σ_θ1(σ_θ2(E)) = σ_θ2(σ_θ1(E)) (تبديلية).\n3. سلسلة projections: الأخيرة بس تكفي.\n4. σ_θ(E1 × E2) = E1 ⋈_θ E2.\n5. الـ theta join والـ natural join **تبديليين**: E1 ⋈ E2 = E2 ⋈ E1.\n6. الـ natural join **تجميعي**: (E1 ⋈ E2) ⋈ E3 = E1 ⋈ (E2 ⋈ E3).\n7. الـ selection **تتوزع** على الـ join: (a) لو الشرط على E1 بس: σ_θ0(E1 ⋈ E2) = σ_θ0(E1) ⋈ E2. (b) θ1 على E1 و θ2 على E2.\n8. الـ projection تتوزع على الـ join.\n9. ∪ و ∩ تبديليين (**الـ set difference لا**).\n10. ∪ و ∩ تجميعيين.\n11. الـ selection تتوزع على ∪ و ∩ و −.\n12. الـ projection تتوزع على ∪.",
-     "ex": "«الطلاب في IT ومعدلهم > 4» نقدر نكتبها σ_IT(σ_GPA>4(E)) أو بالعكس، والنتيجة نفسها لأن الاختيار تبادلي.",
+     "ar": "قواعد التكافؤ (equivalence rules): تحويلات تعطي **نفس النتيجة**، ويستخدمها الـ optimizer عشان يلقى خطة أرخص:\n1. شرط AND نقدر نفصّله: σ_θ1∧θ2(E) = σ_θ1(σ_θ2(E)).\n2. ترتيب الـ selections ما يفرق: σ_θ1(σ_θ2(E)) = σ_θ2(σ_θ1(E)).\n3. في سلسلة projections، **آخر وحدة بس** تكفي.\n4. selection على cross-product = theta join: σ_θ(E1 × E2) = E1 ⋈_θ E2.\n5. الـ theta join والـ natural join **تبديليين**: E1 ⋈ E2 = E2 ⋈ E1.\n6. الـ natural join **تجميعي**: (E1 ⋈ E2) ⋈ E3 = E1 ⋈ (E2 ⋈ E3).\n7. الـ selection **تتوزع** على الـ join: (أ) لو الشرط يخص E1 بس: σ_θ0(E1 ⋈ E2) = σ_θ0(E1) ⋈ E2. (ب) θ1 على E1 و θ2 على E2 كل واحد على جدوله.\n8. الـ projection تتوزع على الـ join.\n9. ∪ و ∩ تبديليين (**الطرح لا**).\n10. ∪ و ∩ تجميعيين.\n11. الـ selection تتوزع على ∪ و ∩ و −.\n12. الـ projection تتوزع على ∪.",
+     "ex": "قاعدة 7: بدل ما نربط كل الطلاب بكل التسجيلات ثم نختار طلاب قسم الحاسب، نختار طلاب قسم الحاسب أول ثم نربطهم. نفس النتيجة بس أسرع بكثير.",
      "z": [
       {
        "t": "Equivalence rules",
@@ -5849,8 +5849,8 @@ ZB.chapters.push({
      "h": "Heuristics",
      "hAr": "Heuristics",
      "en": "• **Perform selection and projection operations early.**\n• **Perform the most restrictive selection and join operations first** (those yielding the fewest rows).\n• **Join ordering**: if r1 ⋈ r2 is small and r2 ⋈ r3 large, compute (r1 ⋈ r2) ⋈ r3.\n• **Left-deep plan**: every join’s right child is a base relation: ((R1 ⋈ R2) ⋈ R3) ⋈ R4.\n• **Interesting sort order**: a tuple order useful for a later operation (e.g. a merge join or order by).",
-     "ar": "- **Perform selection and projection operations early.**\n- **Perform the most restrictive selection and join operations first** (اللي يطلع أقل صفوف).\n- **Join ordering**: لو r1 ⋈ r2 صغير و r2 ⋈ r3 كبير، نسوي (r1 ⋈ r2) ⋈ r3.\n- **Left-deep plan**: كل join ابنه اليمين علاقة أساسية: ((R1 ⋈ R2) ⋈ R3) ⋈ R4.\n- **Interesting sort order**: ترتيب tuples مفيد لعملية بعدين (مثل merge join أو order by).",
-     "ex": "بدال ما نربط جدول مليون طالب بجدول التسجيل وبعدين نختار تخصص IT، نختار IT أول فيصير الربط على عدد أقل بكثير.",
+     "ar": "قواعد التحسين العملية (heuristics):\n- **نفّذ الـ selection والـ projection بدري**: عشان تصغر البيانات قبل العمليات الثقيلة.\n- **نفّذ الأكثر تقييدًا أول**: الـ selection والـ join اللي تطلع أقل عدد صفوف.\n- **ترتيب الـ joins**: لو r1 ⋈ r2 نتيجته صغيرة و r2 ⋈ r3 كبيرة، نحسب (r1 ⋈ r2) ⋈ r3.\n- **Left-deep plan**: كل join الابن اليمين حقه جدول أساسي: ((R1 ⋈ R2) ⋈ R3) ⋈ R4.\n- **Interesting sort order**: ترتيب للصفوف يفيد عملية جاية (مثل merge join أو order by)، فنحافظ عليه.",
+     "ex": "لو تبي تدوّر على كتاب في مكتبة، تروح للقسم الصحيح أول (selection بدري) بدل ما تمر على كل رفوف المكتبة.",
      "z": [
       {
        "t": "Heuristic optimization",
@@ -6194,8 +6194,8 @@ ZB.chapters.push({
      "h": "ACID on the transfer example (A = 200, B = 100)",
      "hAr": "ACID على مثال التحويل (A = 200، B = 100)",
      "en": "• **Atomicity** (the “all or nothing rule”): a failure after write(A) and before write(B) loses 50; the system must **not reflect** a partial transaction’s updates. Two operations: **abort** (changes not visible) and **commit** (visible).\n• **Consistency**: total before = 300, after = 150 + 150 = 300; constraints hold.\n• **Isolation**: if T2 reads A and B between steps 3 and 6 it sees a smaller sum. Serial execution ensures it, but concurrency has benefits.\n• **Durability**: once the user is told the transfer completed, the updates **persist** even after failures.",
-     "ar": "- **Atomicity** (\"all or nothing rule\"): لو صار عطل بعد write(A) وقبل write(B) تضيع 50؛ النظام **ما يعكس** تحديثات transaction ناقصة. عمليتين: **abort** (التغييرات ما تبين) و **commit** (تبين).\n- **Consistency**: المجموع قبل = 300 وبعد = 150 + 150 = 300. يحافظ على القيود.\n- **Isolation**: لو T2 قرأ A و B بين الخطوة 3 و 6 بيشوف مجموع أقل. نضمنه بالتسلسل، بس التزامن له فوائد.\n- **Durability**: بعد ما نبلّغ المستخدم إن التحويل تم، التحديثات **تبقى** حتى لو صار عطل.",
-     "ex": "تحويل 50 من حساب A إلى B: لو انقطعت الكهرباء بعد ما نقص A وقبل ما يزيد B، atomicity تضمن إن العملية تنلغى كاملة.",
+     "ar": "خصائص **ACID** على مثال تحويل 50 ريال من A (200) إلى B (100):\n- **Atomicity** (كل شي أو لا شي): لو صار عطل بعد خصم A وقبل إضافة B، ضاعت 50 ريال. فالنظام لازم **ما يُظهر** أي نتيجة جزئية. وفيه حالتين: **abort** (تنلغى التغييرات) و **commit** (تنحفظ).\n- **Consistency**: المجموع قبل = 300 وبعد = 150 + 150 = 300، والقيود محترمة.\n- **Isolation**: لو معاملة ثانية T2 قرأت A و B في نص التحويل، بتشوف مجموع أقل من الصحيح. التنفيذ التسلسلي يضمنها، بس التنفيذ المتزامن له فوائد، فنحتاج تحكم.\n- **Durability**: بعد ما يقول النظام للعميل «تم التحويل»، التغيير **يبقى** حتى لو انطفى السيرفر.",
+     "ex": "لو الكهرباء انقطعت وأنت تحول من حسابك: يا يكمل التحويل كامل، يا يرجع كل شي مثل ما كان (atomicity). وبعد ما يطلع لك «تم التحويل» ما يضيع حتى لو تعطل النظام (durability).",
      "z": [
       {
        "t": "ACID",
@@ -6214,8 +6214,8 @@ ZB.chapters.push({
      "h": "States",
      "hAr": "الحالات",
      "en": "|**Active**|initial, while executing|\n|**Partially committed**|after the final statement; changes not yet permanent|\n|**Failed**|after discovering normal execution can no longer proceed|\n|**Aborted**|after rollback and restoring the prior state; then **restart** (if no internal logical error) or **kill**|\n|**Committed**|after successful completion|\n\nA transaction has **terminated** if it has committed **or** aborted.",
-     "ar": "|**Active**|البداية، وهي تتنفذ|\n|**Partially committed**|بعد آخر جملة، والتغييرات لسه ما صارت دائمة|\n|**Failed**|لما نكتشف إن التنفيذ الطبيعي ما يقدر يكمل|\n|**Aborted**|بعد الـ rollback ورجوع القاعدة لحالتها قبل؛ بعدها: **restart** (لو ما فيه خطأ منطقي) أو **kill**|\n|**Committed**|بعد النجاح|\n\nالـ transaction **انتهت (terminated)** لو صارت committed **أو** aborted.",
-     "ex": "المعاملة تنفذ آخر جملة (partially committed)، وبعدين تنحفظ نهائيًا (committed). ولو فشلت ترجع (aborted).",
+     "ar": "حالات الـ transaction:\n\n|الحالة|متى|\n|**Active**|البداية وأثناء التنفيذ|\n|**Partially committed**|بعد آخر أمر، والتغييرات لسا مو نهائية|\n|**Failed**|لما يتضح إن التنفيذ ما يقدر يكمل|\n|**Aborted**|بعد التراجع (rollback) وإرجاع البيانات مثل قبل. بعدها يا **restart** (لو المشكلة مو خطأ منطقي داخلها) يا **kill**|\n|**Committed**|بعد ما تخلص بنجاح|\n\nالـ transaction تعتبر **terminated** لو صارت committed **أو** aborted.",
+     "ex": "تحويل بنكي: أثناء التنفيذ active، بعد آخر خطوة partially committed، ولو انحفظ committed. ولو الرصيد ما يكفي يصير failed ثم aborted.",
      "z": [
       {
        "t": "Transaction states",
@@ -6235,8 +6235,8 @@ ZB.chapters.push({
      "h": "In SQL",
      "hAr": "بـ SQL",
      "en": "A transaction begins implicitly and ends with **commit work** or **rollback work**. By default each statement commits implicitly (turned off with setAutoCommit(false)).",
-     "ar": "تبدأ ضمنياً، وتنتهي بـ **commit work** أو **rollback work**. وكل جملة غالباً commit تلقائي (يقفل بـ setAutoCommit(false)).",
-     "ex": "في SQL: نبدأ نعدّل، وبعدين commit work يثبّت التغييرات، أو rollback work يلغيها.",
+     "ar": "في SQL، الـ transaction تبدأ **تلقائيًا** مع أول أمر، وتنتهي بـ **commit work** (حفظ) أو **rollback work** (تراجع). والافتراضي إن كل أمر ينحفظ لحاله (auto-commit)، ونوقفه بـ setAutoCommit(false) لو نبي أكثر من أمر يصيرون عملية وحدة.",
+     "ex": "تحويل بين حسابين يحتاج أمرين update. نوقف auto-commit، ننفذ الأمرين، وبعدين commit. ولو صار خطأ نسوي rollback.",
      "z": [
       {
        "t": "commit / rollback",
@@ -6579,8 +6579,8 @@ ZB.chapters.push({
      "h": "Why concurrency?",
      "hAr": "ليش التزامن؟",
      "en": "• **Increased processor and disk utilization** → higher throughput (one uses the CPU while another reads the disk).\n• **Reduced average response time**: short transactions need not wait behind long ones.\n• **Concurrency-control schemes** achieve isolation.",
-     "ar": "- **زيادة استخدام المعالج والقرص** ← throughput أعلى (وحدة تستخدم الـ CPU والثانية تقرا من القرص).\n- **تقليل متوسط وقت الاستجابة**: القصيرة ما تنتظر الطويلة.\n- **Concurrency control schemes** تحقق الـ isolation.",
-     "ex": "وحدة من المعاملات تستخدم المعالج وثانية تقرأ من القرص في نفس الوقت، فيزيد عدد المعاملات المنجزة ويقل الانتظار.",
+     "ar": "ليش نخلي الـ transactions تشتغل **بنفس الوقت** (concurrency) بدل وحدة بعد وحدة؟\n- **استغلال أفضل للمعالج والقرص**: وحدة تستخدم المعالج والثانية تقرأ من القرص بنفس الوقت، فيزيد عدد المعاملات المنجزة (throughput).\n- **تقليل متوسط وقت الاستجابة**: المعاملات القصيرة ما تنتظر الطويلة تخلص.\n- بس لازم **concurrency-control** عشان نحافظ على الـ isolation وما تتداخل بشكل يخرب البيانات.",
+     "ex": "صيدلية فيها كاشيرين بدل واحد: العميل اللي عنده غرض واحد ما ينتظر العميل اللي عنده سلة كاملة.",
      "z": [
       {
        "t": "Benefits of concurrency",
@@ -6598,8 +6598,8 @@ ZB.chapters.push({
      "h": "Schedules",
      "hAr": "الـ schedule",
      "en": "• A schedule contains **all** the instructions, **in each transaction’s own order**.\n• A successful transaction ends with commit, a failed one with abort.\n• **Serial**: one whole transaction after another (Schedules 1 and 2). Schedule 3 is not serial but is equivalent to 1.",
-     "ar": "- فيه **كل** تعليمات الـ transactions، و**بنفس ترتيبها داخل كل transaction**.\n- الناجحة آخرها commit، والفاشلة آخرها abort.\n- **Serial**: transaction كاملة بعدها الثانية (Schedule 1 و 2). Schedule 3 مو serial بس مكافئ لـ 1.",
-     "ex": "جدول زمني (schedule) لمعاملتين: كل وحدة تحافظ على ترتيب أوامرها، لكنها تتداخل مع الثانية.",
+     "ar": "الـ **schedule** هو الترتيب الزمني لتنفيذ أوامر أكثر من transaction:\n- لازم يحتوي **كل** أوامر الـ transactions، ويحافظ على **ترتيب أوامر كل transaction** داخلها، بس ممكن يداخل بينها.\n- الـ transaction الناجحة آخرها commit، والفاشلة آخرها abort.\n- **Serial schedule**: transaction كاملة، وبعدها الثانية كاملة، بدون تداخل (مثل Schedule 1 و 2).\n- Schedule 3 **مو serial** لأن فيه تداخل، بس نتيجته **مكافئة** لـ Schedule 1.",
+     "ex": "T1 فيها أمرين (A ثم B)، و T2 فيها أمرين (C ثم D). schedule مسموح: A ثم C ثم B ثم D. أما B قبل A فممنوع، لأنه يغيّر ترتيب T1.",
      "z": [
       {
        "t": "Schedule",
@@ -6618,8 +6618,8 @@ ZB.chapters.push({
      "h": "Conflicting operations",
      "hAr": "العمليات المتعارضة (conflicting)",
      "en": "Two operations conflict if **all** hold: (1) **different transactions**, (2) **the same data item**, (3) at least one is a **write**. (read(Q) and read(Q) do not conflict → their order does not matter.)",
-     "ar": "عمليتين يتعارضون لو **كل** الشروط: (1) من **transactions مختلفة**، (2) على **نفس العنصر**، (3) وحدة منهم على الأقل **write**. (read(Q) و read(Q) ما يتعارضون ← ترتيبهم ما يهم.)",
-     "ex": "T1 يقرأ A و T2 يكتب A: هذا تعارض. لكن قراءتين لنفس العنصر ما يتعارضون.",
+     "ar": "عمليتين **تتعارضان (conflict)** إذا تحققت **الشروط الثلاثة كلها**:\n1. من **transactions مختلفة**.\n2. على **نفس العنصر** (نفس البيان).\n3. وحدة منهم على الأقل **write**.\n\nليش؟ لأن تبديل ترتيبهم **يغيّر النتيجة**. أما read(Q) مع read(Q) فما يتعارضون، لأن القراءتين يعطون نفس القيمة مهما كان الترتيب.\n\n|T1|T2|تعارض؟|\n|read(A)|read(A)|لا|\n|read(A)|write(A)|نعم|\n|write(A)|write(A)|نعم|\n|write(A)|read(B)|لا (عنصرين مختلفين)|",
+     "ex": "شخصين يقرون نفس الإعلان في لوحة: ما فيه مشكلة. لكن لو واحد يقرأ والثاني يعدّل الإعلان، اللي قرأ يختلف عليه المحتوى حسب مين سبق. هذا تعارض.",
      "z": [
       {
        "t": "Conflicting operations",
@@ -6637,8 +6637,8 @@ ZB.chapters.push({
      "h": "Conflict serializability",
      "hAr": "Conflict serializability",
      "en": "• If S can become S′ by swapping **non-conflicting** operations, they are **conflict equivalent**.\n• S is **conflict serializable** if conflict equivalent to a serial schedule. Every conflict-serializable schedule is view serializable.",
-     "ar": "- لو نقدر نحوّل S لـ S′ بتبديل عمليات **غير متعارضة** ← **conflict equivalent**.\n- S **conflict serializable** لو conflict equivalent لـ serial schedule. وكل conflict serializable هو view serializable.",
-     "ex": "لو نقدر نبدّل أوامر ما تتعارض لين يصير الجدول serial، فهو conflict serializable.",
+     "ar": "الفكرة الأساسية: التنفيذ المتداخل (concurrent) **آمن** إذا كانت نتيجته مثل نتيجة تنفيذ الـ transactions **وحدة بعد وحدة** (serial).\n\n**كيف نتأكد؟** نحاول نرتب الـ schedule:\n- نبدّل أي عمليتين **متجاورتين ما بينهم تعارض** (من الدرس السابق: transactions مختلفة + نفس العنصر + write).\n- التبديل هذا **ما يغيّر النتيجة**، فالـ schedule الجديد **conflict equivalent** للقديم.\n- لو قدرنا بهذي التبديلات نوصل لـ **serial schedule**، يعني الـ schedule الأصلي **conflict serializable** (آمن).\n- ولو ما قدرنا لأن فيه عمليات متعارضة تمنع الترتيب، فهو **مو conflict serializable**.\n\n**مثال قصير:**\n\n|الترتيب الأصلي|بعد التبديل|\n|T1: read(A)|T1: read(A)|\n|T2: read(B)|T1: write(A)|\n|T1: write(A)|T2: read(B)|\n|T2: write(B)|T2: write(B)|\n\nبدّلنا عملية read(B) حقت T2 مع عملية write(A) حقت T1، لأنهم على عنصرين مختلفين (B و A) فما بينهم تعارض. والنتيجة صارت T1 كاملة ثم T2، يعني serial، فالـ schedule الأصلي conflict serializable.\n\n**معلومة للاختبار:** كل conflict serializable هو view serializable (والعكس مو شرط).",
+     "ex": "تخيل طالبين يعدلون ملف مشترك: واحد يعدّل صفحة 1 والثاني صفحة 5. ما يفرق مين يبدأ، لأنهم ما يلمسون نفس الصفحة، فنقدر نعتبر كأنهم اشتغلوا واحد بعد الثاني. لكن لو الاثنين يعدّلون صفحة 1، الترتيب يفرق والنتيجة تتغير، وهنا التبديل ممنوع.",
      "z": [
       {
        "t": "Conflict serializability",
@@ -6656,8 +6656,8 @@ ZB.chapters.push({
      "h": "The precedence graph",
      "hAr": "الـ precedence graph",
      "en": "• A vertex per transaction and an arc **Ti → Tj** when they conflict and **Ti accessed the item first** (label the arc with the item).\n• **Conflict serializable ⇔ acyclic**. Cycle detection is O(n²) (or O(n + e)).\n• The serial order = a **topological sort**.",
-     "ar": "- رأس لكل transaction، وسهم **Ti → Tj** لو يتعارضون و**Ti وصل للعنصر أول** (نكتب العنصر على السهم).\n- **conflict serializable ⇔ acyclic**. كشف الدائرة O(n²) (أو O(n + e)).\n- الترتيب التسلسلي = **topological sort**.",
-     "ex": "T1 قرأ A قبل ما T2 يكتبه: سهم T1 ← T2. لو صار فيه دائرة، الجدول مو serializable.",
+     "ar": "الـ **precedence graph** طريقة سريعة نعرف فيها إذا الـ schedule **conflict serializable** بدون ما نجرب التبديلات:\n- نرسم **دائرة (vertex) لكل transaction**.\n- لكل عمليتين متعارضتين، نرسم سهم **Ti → Tj** من اللي **وصل للعنصر أول** للي بعده، ونكتب اسم العنصر على السهم.\n- لو الرسمة **ما فيها دائرة مغلقة (acyclic)** ← الـ schedule **conflict serializable**. ولو فيها دائرة ← **مو** conflict serializable.\n- الترتيب التسلسلي المكافئ نطلعه بـ **topological sort** (نبدأ بالـ transaction اللي ما يدخلها أي سهم).\n- كشف الدائرة تكلفته O(n²)، أو O(n + e).",
+     "ex": "T1 قرأ A وبعدين T2 كتب A: سهم T1 → T2. ولو بعدين T2 كتب B قبل ما T1 يقرأه: سهم T2 → T1. صار عندنا T1 → T2 → T1 دائرة، فالـ schedule مو serializable.",
      "z": [
       {
        "t": "Precedence graph",
@@ -7081,8 +7081,8 @@ ZB.chapters.push({
      "h": "Locks",
      "hAr": "الأقفال",
      "en": "• **X** (lock-X): the item can be read and written. **S** (lock-S): read only.\n• Requests go to the **concurrency-control manager**; the transaction proceeds only once the request is granted.\n\n||S|X|\n|**S**|true|false|\n|**X**|false|false|\n\n• **Any number** of transactions can hold S on an item; if one holds X no other may hold any lock on it.\n• If a lock cannot be granted, the requester **waits** until all incompatible locks are released.\n• Example T2: lock-S(A) read(A) unlock(A) lock-S(B) read(B) unlock(B) display(A + B) → locking alone is **not sufficient** for serializability (if A and B are updated in between, the sum is wrong). A **locking protocol** is a set of rules for requesting and releasing locks that restricts the possible schedules.",
-     "ar": "- **X** (lock-X): العنصر يُقرا ويُكتب. **S** (lock-S): يُقرا بس.\n- الطلبات تروح لـ **concurrency-control manager**، والـ transaction تكمل بس بعد ما ينعطى القفل.\n\n||S|X|\n|**S**|true|false|\n|**X**|false|false|\n\n- **أي عدد** من الـ transactions يقدرون يمسكون S على نفس العنصر؛ بس لو وحدة ماسكة X ما أحد ثاني يمسك أي قفل.\n- لو ما ينعطى القفل ← الطالب **ينتظر** لين تنفك كل الأقفال غير المتوافقة.\n- مثال T2: lock-S(A) read(A) unlock(A) lock-S(B) read(B) unlock(B) display(A + B) ← الأقفال لحالها **ما تكفي** للـ serializability (لو تحدّث A و B بينهم المجموع غلط). الـ **locking protocol** = قواعد لطلب وفك الأقفال تقيّد الـ schedules.",
-     "ex": "معاملة تقرأ رصيد حساب تاخذ S-lock، ومعاملة ثانية تبي تعدّله تحتاج X-lock فتنتظر لين ينفك الـ S.",
+     "ar": "الـ **lock** طريقة نمنع فيها التعارض: الـ transaction تقفل العنصر قبل ما تستخدمه:\n- **X (exclusive، lock-X)**: تقدر **تقرأ وتكتب** العنصر.\n- **S (shared، lock-S)**: تقدر **تقرأ بس**.\n- الطلبات تروح لـ **concurrency-control manager**، والـ transaction ما تكمل إلا بعد ما ينعطى القفل.\n\n**جدول التوافق (هل ينعطى القفل الجديد؟):**\n\n||S|X|\n|**S**|true|false|\n|**X**|false|false|\n\n- **أي عدد** من الـ transactions يقدرون يمسكون S على نفس العنصر بنفس الوقت (قراءة مع قراءة ما تضر).\n- لو وحدة ماسكة **X**، ما أحد ثاني يقدر ياخذ أي قفل على العنصر.\n- لو القفل ما ينعطى، الطالب **ينتظر** لين تنفك كل الأقفال المتعارضة.\n- مثال T2: lock-S(A) read(A) unlock(A) lock-S(B) read(B) unlock(B) display(A + B). الأقفال **لحالها ما تكفي**: لو أحد عدّل A و B بين ما T2 فك قفل A وقفل B، بيطلع المجموع غلط. عشان كذا نحتاج **locking protocol**: قواعد لطلب الأقفال وفكها تحدد الـ schedules المسموحة.",
+     "ex": "قاعة مكتبة: أي عدد طلاب يقرون نفس الكتاب المرجعي بنفس الوقت (S). لكن لو أحد بيعدّل الكتاب (X)، ما أحد ثاني يمسكه لين يخلص.",
      "z": [
       {
        "t": "Shared and exclusive locks",
@@ -7100,8 +7100,8 @@ ZB.chapters.push({
      "h": "Two-phase locking (2PL)",
      "hAr": "Two-phase locking (2PL)",
      "en": "• **Growing**: may obtain locks, may not release. **Shrinking**: may release, may not obtain.\n• Ensures conflict-serializable schedules; the order is that of the **lock points** (where each acquired its final lock).\n• **Lock conversions**: first phase: lock-S, lock-X, and **upgrade** S → X. Second phase: release S and X, and **downgrade** X → S. Still relies on the programmer to insert the instructions.",
-     "ar": "- **Growing**: ياخذ أقفال، ما يفك. **Shrinking**: يفك، ما ياخذ.\n- يضمن conflict-serializable، والترتيب = ترتيب الـ **lock points** (لحظة آخر قفل أخذه).\n- **Lock conversions**: بالمرحلة الأولى: lock-S، lock-X، و**upgrade** S ← X. بالثانية: فك S و X و**downgrade** X ← S. لسه يعتمد على المبرمج يحط التعليمات.",
-     "ex": "المعاملة تاخذ كل الأقفال اللي تحتاجها أول (growing)، وبعد ما تفك أول قفل ما تقدر تاخذ قفل جديد (shrinking).",
+     "ar": "**Two-phase locking (2PL)** بروتوكول يضمن إن الـ schedule **conflict serializable**. كل transaction تمر بمرحلتين:\n- **Growing phase (مرحلة النمو)**: تاخذ أقفال، وما تفك أي قفل.\n- **Shrinking phase (مرحلة الانكماش)**: تفك أقفال، وما تاخذ أي قفل جديد.\n- بمجرد ما تفك أول قفل، ما تقدر تاخذ قفل جديد.\n- الترتيب التسلسلي المكافئ هو ترتيب **lock points** (اللحظة اللي أخذت فيها كل transaction آخر قفل).\n- **تحويل الأقفال (lock conversions)**: في المرحلة الأولى نقدر **نرفع** S إلى X (**upgrade**). وفي المرحلة الثانية نقدر **ننزّل** X إلى S (**downgrade**).\n- لكن لسا يعتمد على المبرمج يحط أوامر القفل في أماكنها.",
+     "ex": "مثل تجهيز سفرة: تجيب كل الأغراض اللي تحتاجها أول (growing)، وبعد ما تبدأ ترجّع الأغراض ما تجيب شي جديد (shrinking).",
      "z": [
       {
        "t": "Two-phase locking (2PL)",
@@ -7121,8 +7121,8 @@ ZB.chapters.push({
      "h": "Starvation",
      "hAr": "Starvation",
      "en": "• When the concurrency-control manager is badly designed: a transaction waits for X while a sequence of others are granted S on the same item, or **the same transaction is repeatedly rolled back** due to deadlocks.\n• Reasons: an unfair waiting scheme (priority queue), the same victim chosen repeatedly, a resource leak, a denial-of-service attack.",
-     "ar": "- لما يكون الـ concurrency-control manager مصمم غلط: transaction تنتظر X وسلسلة ثانية تاخذ S على نفس العنصر، أو **نفس الـ transaction ترجع (rollback) كل مرة** بسبب deadlock.\n- الأسباب: طريقة انتظار غير عادلة (priority queue)، اختيار نفس الضحية، resource leak، هجوم denial-of-service.",
-     "ex": "معاملة تبي X على عنصر، وكل شوي تجي معاملة جديدة تاخذ S عليه، فتظل الأولى تنتظر للأبد.",
+     "ar": "الـ **starvation** يعني transaction تنتظر **للأبد** وما تاخذ دورها، ويصير لما الـ concurrency-control manager مصمم بشكل سيئ:\n- مثال: transaction تبي X على عنصر، وكل شوي تجي transactions ثانية تاخذ S عليه، فما يفضى العنصر لها أبدًا.\n- أو **نفس الـ transaction ترجع (rollback) كل مرة** بسبب الـ deadlocks.\n- أسبابه: طريقة انتظار غير عادلة (priority queue)، اختيار نفس الضحية كل مرة، تسرّب الموارد (resource leak)، أو هجوم denial-of-service.",
+     "ex": "شخص واقف في طابور، وكل شوي يجي أحد له أولوية ويتقدم عليه، فما يوصل دوره أبدًا.",
      "z": [
       {
        "t": "Starvation",
@@ -7139,8 +7139,8 @@ ZB.chapters.push({
      "h": "The lock manager and lock table",
      "hAr": "الـ lock manager والـ lock table",
      "en": "• A **separate process** receiving lock/unlock requests and replying with a grant (or asking for a rollback on deadlock); the requester waits for the reply.\n• The **lock table**: an in-memory hash table indexed on the item name, recording granted locks, pending requests and the lock type.\n• A new request is added to **the end of the queue** and granted if compatible with all earlier locks. An unlock deletes the request and checks the later ones.\n• If a transaction **aborts**, all its waiting and granted requests are deleted; the manager **may keep a list of locks held by each transaction** to do this efficiently.",
-     "ar": "- **process مستقلة** تستقبل طلبات lock/unlock وترد بـ grant (أو تطلب rollback لو deadlock)، والطالب ينتظر الرد.\n- **Lock table**: hash table بالذاكرة مفهرس باسم العنصر؛ يسجل الأقفال الممنوحة والطلبات المنتظرة ونوعها.\n- الطلب الجديد ينضاف **لآخر الطابور** وينعطى لو متوافق مع كل اللي قبله. الـ unlock يحذف الطلب ويفحص اللي بعده.\n- لو الـ transaction **abort** تنحذف كل طلباتها (المنتظرة والممنوحة)، والـ manager **ممكن يحتفظ بقائمة أقفال كل transaction** عشان يسويها بكفاءة.",
-     "ex": "الـ lock manager مثل موظف الاستقبال: يستقبل طلبات الأقفال ويرد بالموافقة أو الانتظار، ويسجلها في جدول.",
+     "ar": "الـ **lock manager** هو المسؤول عن الأقفال:\n- **process منفصل** يستقبل طلبات القفل والفك، ويرد بالموافقة (أو يطلب rollback لو فيه deadlock). والطالب ينتظر الرد.\n- **Lock table**: جدول hash في الذاكرة، مفهرس باسم العنصر، يسجل الأقفال الممنوحة والطلبات المنتظرة ونوع كل قفل.\n- أي طلب جديد يروح **آخر الطابور**، وينعطى لو يتوافق مع كل الأقفال اللي قبله.\n- لما ينفك قفل، ينحذف الطلب ونشيّك على الطلبات اللي بعده.\n- لو transaction **انلغت (abort)**، تنحذف كل طلباتها (المنتظرة والممنوحة). وعشان يسويها بسرعة، ممكن يحتفظ **بقائمة الأقفال لكل transaction**.",
+     "ex": "مثل موظف استقبال عنده دفتر الغرف: يسجل مين ماسك كل غرفة ومين ينتظرها، ولما تفضى غرفة يعطيها لأول واحد في الطابور.",
      "z": [
       {
        "t": "Lock manager / lock table",
@@ -7477,8 +7477,8 @@ ZB.chapters.push({
      "h": "The example",
      "hAr": "المثال",
      "en": "T3 holds X(B) and T4 holds S(A); T4 requests lock-S(B) and waits for T3, and T3 requests lock-X(A) and waits for T4 → neither can proceed = **deadlock**; one must be rolled back and its locks released. 2PL does **not** ensure freedom from deadlocks.",
-     "ar": "T3 ماسك X(B) وT4 ماسك S(A)؛ T4 يطلب lock-S(B) فينتظر T3، وT3 يطلب lock-X(A) فينتظر T4 ← ولا وحدة تتقدم = **deadlock**، ولازم نرجّع وحدة منهم ونفك أقفالها. والـ 2PL **ما يضمن** عدم الـ deadlock.",
-     "ex": "T3 ماسك B وينتظر A، و T4 ماسك A وينتظر B: كل واحد ينتظر الثاني للأبد. هذا deadlock.",
+     "ar": "الـ **deadlock** يصير لما كل transaction تنتظر الثانية، فما أحد يقدر يكمل:\n- T3 ماسكة **X(B)**، و T4 ماسكة **S(A)**.\n- T4 تطلب lock-S(B) فتنتظر T3 تفك B.\n- T3 تطلب lock-X(A) فتنتظر T4 تفك A.\n- الاثنين ينتظرون بعض للأبد = **deadlock**. الحل: نرجّع وحدة منهم (rollback) ونفك أقفالها.\n- **انتبه:** الـ 2PL **ما يمنع** الـ deadlock.",
+     "ex": "سيارتين في شارع ضيق كل وحدة من جهة: كل وحدة تنتظر الثانية ترجع، ولو ما رجعت وحدة منهم ما أحد يمشي.",
      "z": [
       {
        "t": "Deadlock",
@@ -7495,8 +7495,8 @@ ZB.chapters.push({
      "h": "Detection: the wait-for graph",
      "hAr": "الكشف: wait-for graph",
      "en": "• G = (V, E): vertices are all transactions, and **Ti → Tj** means Ti waits for Tj to release an item.\n• The edge is inserted when Ti requests an item held by Tj and removed when Tj no longer holds an item Ti needs.\n• **Deadlock if and only if there is a cycle**; the detection algorithm runs **periodically**. (Not the precedence graph!)",
-     "ar": "- G = (V, E): الرؤوس = كل الـ transactions، و**Ti → Tj** = Ti ينتظر Tj يفك عنصر.\n- السهم ينضاف لما Ti يطلب عنصر ماسكه Tj، وينشال لما Tj ما يعود ماسك اللي يحتاجه Ti.\n- **deadlock إذا وبس إذا فيه دائرة**، والخوارزمية تنفّذ **دورياً**. (مو الـ precedence graph!)",
-     "ex": "نرسم سهم من T3 إلى T4 لأن T3 ينتظر T4، ولو صار فيه دائرة فهذا deadlock.",
+     "ar": "نكتشف الـ deadlock بالـ **wait-for graph**:\n- نرسم كل الـ transactions، والسهم **Ti → Tj** يعني Ti **تنتظر** Tj تفك عنصر.\n- السهم ينضاف لما Ti تطلب عنصر ماسكته Tj، وينشال لما Tj تفك العنصر.\n- **فيه deadlock إذا وفقط إذا فيه دائرة** في الرسمة. والنظام يشغّل خوارزمية الكشف **كل فترة**.\n- **لا تخلطه** مع الـ precedence graph: الـ precedence graph للـ serializability، والـ wait-for graph للـ deadlock.",
+     "ex": "T1 تنتظر T2، و T2 تنتظر T3، و T3 تنتظر T1: الأسهم تسوي دائرة، فهذا deadlock.",
      "z": [
       {
        "t": "Wait-for graph",
@@ -7514,8 +7514,8 @@ ZB.chapters.push({
      "h": "Prevention",
      "hAr": "المنع (prevention)",
      "en": "• **Pre-declaration**: each transaction locks **all** its items before it begins.\n• **Partial ordering**: items may be locked only in the specified order.\n• Allocating resources so that a deadlock never occurs.\n\n|Ti requests a lock held by Tj|Wait-die (non-preemptive)|Wound-wait (preemptive)|\n|Ti **older** (smaller TS)|Ti **waits**|Ti **wounds** Tj (Tj rolled back)|\n|Ti **younger** (larger TS)|Ti **dies** (rolled back)|Ti **waits**|\n\n• A rolled-back transaction restarts after a random delay **with its original timestamp** → older ones have precedence → **no starvation**.",
-     "ar": "- **Pre-declaration**: كل transaction تقفل **كل** عناصرها قبل ما تبدأ.\n- **Partial ordering**: تقفل العناصر بس بالترتيب المحدد.\n- توزيع الموارد بطريقة ما يصير فيها deadlock.\n\n|Ti يطلب قفل ماسكه Tj|Wait-die (non-preemptive)|Wound-wait (preemptive)|\n|Ti **أقدم** (TS أصغر)|Ti **ينتظر**|Ti **يجرح** Tj (Tj يرجع)|\n|Ti **أصغر** (TS أكبر)|Ti **يموت** (rollback)|Ti **ينتظر**|\n\n- اللي يرجع يبدأ بعد تأخير عشوائي **بنفس الـ timestamp** ← الأقدم له أولوية ← **ما فيه starvation**.",
-     "ex": "wait-die: المعاملة الأقدم تنتظر، والأحدث تموت (rollback). wound-wait: الأقدم تجرح الأحدث، والأحدث تنتظر.",
+     "ar": "طرق **منع** الـ deadlock قبل ما يصير:\n- **Pre-declaration**: كل transaction تقفل **كل** العناصر اللي تحتاجها **قبل** ما تبدأ.\n- **Partial ordering**: تقفل العناصر بترتيب محدد للكل (مثل أبجديًا)، فما يصير انتظار دائري.\n- توزيع الموارد بطريقة ما يصير فيها deadlock.\n\nوفيه طريقتين تعتمد على **timestamp (TS)**، والأقدم TS حقه أصغر:\n\n|Ti تطلب قفل ماسكته Tj|Wait-die (non-preemptive)|Wound-wait (preemptive)|\n|Ti **أقدم** (TS أصغر)|Ti **تنتظر**|Ti **تجرح** Tj (ترجّعها)|\n|Ti **أحدث** (TS أكبر)|Ti **تموت** (ترجع)|Ti **تنتظر**|\n\n- **طريقة الحفظ:** في الاثنين، **الأحدث هو اللي يرجع دايمًا**، والأقدم ما يرجع.\n- اللي يرجع يبدأ من جديد بعد وقت عشوائي **بنفس الـ timestamp الأصلي**، فيصير أقدم مع الوقت وياخذ أولوية، فما يصير **starvation**.",
+     "ex": "Wait-die: الكبير ينتظر الصغير، والصغير ينسحب لو لقى الكبير ماسك شي. Wound-wait: الكبير يزيح الصغير، والصغير ينتظر الكبير.",
      "z": [
       {
        "t": "Wait-die vs wound-wait",
@@ -7535,8 +7535,8 @@ ZB.chapters.push({
      "h": "Timeout",
      "hAr": "Timeout",
      "en": "• A transaction waits for a lock only **a specified time**; if not granted → rollback and restart → **deadlocks are not possible**.\n• Simple, but **starvation is possible**, and a good timeout value is hard to choose.",
-     "ar": "- ينتظر القفل **وقت محدد** بس؛ لو ما انعطى ← rollback وrestart ← **الـ deadlock مستحيل**.\n- سهل، بس **الـ starvation ممكن**، وصعب نحدد وقت مناسب.",
-     "ex": "لو المعاملة انتظرت قفل أكثر من 5 ثواني، تنرد وتبدأ من جديد، فما يصير deadlock.",
+     "ar": "**Timeout**: الـ transaction تنتظر القفل **مدة محددة بس**:\n- لو ما انعطت القفل خلال المدة، ترجع (rollback) وتبدأ من جديد، فما يمكن يصير deadlock دائم.\n- **مميزاتها**: بسيطة.\n- **عيوبها**: ممكن يصير **starvation**، وصعب نختار المدة المناسبة (لو قصيرة ترجع معاملات ما كان فيها deadlock، ولو طويلة ننتظر كثير).",
+     "ex": "مثل لو اتصلت على أحد وما رد خلال 30 ثانية تقفل وتعيد الاتصال بعدين، بدل ما تنتظر على الخط للأبد.",
      "z": [
       {
        "t": "Timeout-based scheme",
@@ -7554,8 +7554,8 @@ ZB.chapters.push({
      "h": "Recovery",
      "hAr": "الاسترداد (recovery)",
      "en": "• Choose a **victim** with minimum cost and roll it back.\n• **Total rollback** (abort and restart) or roll back **only as far as needed** to break the deadlock (more effective).\n• **Starvation** if the same victim is always chosen → include **the number of rollbacks** in the cost.",
-     "ar": "- نختار **ضحية (victim)** بأقل تكلفة ونرجعها.\n- **Total rollback** (abort وrestart) أو نرجع **بقدر ما يكسر الـ deadlock** (أكفأ).\n- **Starvation** لو نفس الضحية كل مرة ← نحسب **عدد مرات الـ rollback** ضمن التكلفة.",
-     "ex": "نختار الضحية (victim) اللي إلغاؤها أرخص، ونرجعها كامل أو بس للنقطة اللي تفك الـ deadlock.",
+     "ar": "**التعافي (recovery)** بعد ما نكتشف deadlock:\n- نختار **ضحية (victim)**: الـ transaction اللي تكلفة إرجاعها أقل، ونرجّعها.\n- الإرجاع يا يكون **كامل (total rollback)**: نلغيها ونبدأها من جديد. يا **جزئي**: نرجعها بس للنقطة اللي تفك الـ deadlock، وهذا أكفأ.\n- لو نختار نفس الضحية كل مرة يصير **starvation**، فالحل نحسب **عدد مرات الإرجاع** ضمن التكلفة.",
+     "ex": "في زحمة شارع ضيق، نرجّع السيارة اللي مشت أقل مسافة لأن رجوعها أسهل. ولو رجعناها كم مرة، المرة الجاية نعطيها أولوية.",
      "z": [
       {
        "t": "Deadlock recovery",
