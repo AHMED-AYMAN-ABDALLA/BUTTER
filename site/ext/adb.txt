@@ -437,7 +437,7 @@ ol{padding-left:1.4rem}
 .wq textarea:not(:disabled){background:var(--surface)}
 .wp .qparts{list-style:none;padding:0;margin:.6rem 0}.wp .qparts li{display:block;line-height:1.6;padding:.5rem .7rem;margin:.4rem 0;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}.wp .qparts .qk{color:var(--accent)}.wp .qparts .qk{margin-right:.3rem}.wp .qparts .mk{display:inline-block;margin-left:.4rem;font-size:.78rem;color:var(--muted);white-space:nowrap;border:1px solid var(--line);border-radius:10px;padding:0 .45rem}
 .wp p{margin:.4rem 0;line-height:1.65}.wp .qlbl{margin-top:.6rem}.wp .dtab{margin:.4rem 0 .7rem}.qhow{margin:.7rem 0 .2rem;padding:.6rem .8rem;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:6px;font-size:.92rem}.qhow b{display:inline-block;margin-right:.5rem}.qhow .qhowar{color:var(--muted);font-size:.85rem}.qhow p{margin:.3rem 0 0}
-.wq .alab{display:block;margin:.9rem 0 -.5rem;font-size:.85rem;font-weight:600;color:var(--muted)}.wq textarea{min-height:7.5rem;overflow:hidden}.wp .qparth{margin:.9rem 0 .3rem;font-weight:700;color:var(--accent)}.wp .qterms li{padding:.35rem .7rem;margin:.25rem 0}.wp .qmatch td{vertical-align:top;line-height:1.5}.wp .qmatch td b{color:var(--accent);margin-right:.25rem}.wp .qcol{margin:.6rem 0 .1rem;font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}.wp .qmhint{font-size:.85rem;color:var(--muted);margin:.2rem 0 .6rem}.pqfrom{margin:1.6rem 0 .4rem;font-size:1rem;color:var(--accent)}
+.wq .alab{display:block;margin:.9rem 0 -.5rem;font-size:.85rem;font-weight:600;color:var(--muted)}.wq textarea{min-height:7.5rem;overflow:hidden}.wp .qparth{margin:.9rem 0 .3rem;font-weight:700;color:var(--accent)}.wp .qterms li{padding:.35rem .7rem;margin:.25rem 0}.wp .qmatch td{vertical-align:top;line-height:1.5}.wp .qmatch td b{color:var(--accent);margin-right:.25rem}.wp .qcol{margin:.6rem 0 .1rem;font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}.wp .qmhint{font-size:.85rem;color:var(--muted);margin:.2rem 0 .6rem}.qfig{margin:.7rem 0 .4rem}.qfig .figcap{font-size:.8rem;font-weight:700;color:var(--muted);margin:.5rem 0 .2rem;text-transform:uppercase;letter-spacing:.03em}.qfig .dtab table{width:auto;min-width:60%}.qfig .dtab td,.qfig .dtab th{text-align:center;padding:.3rem .6rem}.qfig svg{display:block;max-width:100%;height:auto;margin:.2rem auto}.qfig .sched td{font-family:var(--mono,monospace);font-size:.8rem;text-align:left}.qfig .sched td.t{color:var(--muted);text-align:center}.qfig .sched td:empty{background:color-mix(in srgb,var(--line) 25%,transparent)}.pqfrom{margin:1.6rem 0 .4rem;font-size:1rem;color:var(--accent)}
 
 .numin small{color:var(--muted);font-weight:400}
 
@@ -11422,7 +11422,7 @@ ZB.examSets = [
    under that name, with every question of the exam (Q1 to Q6). It keeps paper number 1, so saved best scores
    and statistics stay with it. Questions from it inside the slides carry the new label. */
 (function () {
-  const T1 = 'Final 2026 · Term 1', TF = ['True', 'False'];
+  const T1 = 'Final 2026 · Term 2', TF = ['True', 'False'];
   const mid = (ZB.examSets || []).find(s => s.id === 'mid'), fin = (ZB.examSets || []).find(s => s.id === 'fin');
   if (!mid || !fin || fin.papers.some(p => p.id === 'adb-fin-2026-1')) return;
   const old = mid.papers.find(p => p.n === 1 && p.label === 'Midterm 2026'); if (!old) return;
@@ -11445,6 +11445,22 @@ ZB.examSets = [
   ];
   const n10 = fin.papers.find(p => p.n === 10), w10 = n10 ? (n10.sections.find(s => s.type === 'prob') || {}).items || [] : [];
   const reuse = (re, part, title) => { const w = w10.find(x => re.test(x.part || '') ); return w ? Object.assign({}, w, { src: T1, part, title }) : null; };
+
+  /* simple drawings: the tables and graphs of the paper, redrawn cleanly */
+  const tbl = (cap, head, rows, cls) => `<p class="figcap">${cap}</p><div class="dtab"><table${cls ? ` class="${cls}"` : ''}><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map((c, j) => `<td${cls && j === 0 ? ' class="t"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  const graph = (cap, pos, edges, w, h) => {
+    const R = 19, line = ([a, b]) => { const [x1, y1] = pos[a], [x2, y2] = pos[b], d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d;
+      return `<line x1="${(x1 + ux * R).toFixed(1)}" y1="${(y1 + uy * R).toFixed(1)}" x2="${(x2 - ux * (R + 4)).toFixed(1)}" y2="${(y2 - uy * (R + 4)).toFixed(1)}" stroke="currentColor" stroke-width="2" marker-end="url(#ah${cap.length})"/>`; };
+    return `<p class="figcap">${cap}</p><svg viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${cap}" style="color:var(--ink,#222)"><defs><marker id="ah${cap.length}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>${edges.map(line).join('')}${Object.entries(pos).map(([n, [x, y]]) => `<circle cx="${x}" cy="${y}" r="${R}" fill="var(--blue-soft,#e8f0fb)" stroke="var(--accent,#c2410c)" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">${n}</text>`).join('')}</svg>`;
+  };
+  const FIG_Q3 = tbl('Relation R', ['SID', 'SNAME', 'RATING', 'AGE'], [['29', 'Fahad', '7', '45'], ['37', 'Aziz', '8', '55'], ['12', 'Naif', '10', '35'], ['40', 'Ahmad', '6', '33'], ['30', 'Khalid', '9', '44']])
+    + tbl('Relation S', ['SID', 'BID', 'DATE'], [['34', '101', '10/10/96'], ['23', '103', '11/12/96']]);
+  const SOL_Q3 = tbl('a) R ⋈ R.SID &lt; S.SID S (4 tuples)', ['R.SID', 'SNAME', 'RATING', 'AGE', 'S.SID', 'BID', 'DATE'], [['29', 'Fahad', '7', '45', '34', '101', '10/10/96'], ['12', 'Naif', '10', '35', '34', '101', '10/10/96'], ['12', 'Naif', '10', '35', '23', '103', '11/12/96'], ['30', 'Khalid', '9', '44', '34', '101', '10/10/96']])
+    + tbl('b) Π AGE', ['AGE'], [['45'], ['35'], ['44']]);
+  const S5 = [['2', 'read(A)', '', ''], ['3', 'write(A)', '', ''], ['4', '', 'read(B)', ''], ['5', '', 'write(B)', ''], ['6', '', '', 'read(C)'], ['7', '', '', 'write(C)'], ['8', 'read(B)', '', ''], ['9', 'write(B)', '', ''], ['10', '', 'read(C)', ''], ['11', '', 'write(C)', ''], ['12', 'commit', '', ''], ['13', '', 'commit', ''], ['14', '', '', 'commit']];
+  const FIG_Q5 = tbl('The schedule', ['#', 'T0', 'T1', 'T2'], S5, 'sched');
+  const SOL_Q5 = graph('Precedence graph', { T2: [40, 60], T1: [150, 60], T0: [260, 60] }, [['T2', 'T1'], ['T1', 'T0']], 300, 110);
+  const FIG_Q6 = graph('Wait-for graph', { T1: [80, 35], T2: [230, 35], T4: [40, 135], T3: [160, 135] }, [['T1', 'T2'], ['T2', 'T3'], ['T3', 'T1'], ['T4', 'T1']], 270, 170);
   const q3 = reuse(/2026 Q3/, 'Q3', 'Relational algebra');
   if (q3) q3.sol += '\nملاحظة: ورقة الحل المجمّعة تكتب 3 صفوف بس وتنسى خالد (30 < 34)، والأدق 4 صفوف، والأعمار 45 و 35 و 44.';
   const written = [q3,
@@ -11459,10 +11475,17 @@ ZB.examSets = [
     reuse(/2026 Q5/, 'Q5', 'Conflict serializability and the precedence graph'),
     reuse(/2026 Q6/, 'Q6', 'Concurrency control and deadlocks')
   ].filter(Boolean);
+  /* the drawings, and clearer wording around them (the same questions in the compiled paper get them too) */
+  const dress = w => { if (!w) return;
+    if (/Q3/.test(w.part)) { w.fig = FIG_Q3; w.solFig = SOL_Q3; w.prompt = 'Consider the two relations R and S drawn below. Calculate the result of the following relational algebra queries.\na) R ⋈ R.SID < S.SID S (2 marks)\nb) Π AGE (R ⋈ R.SID < S.SID S) (2 marks)\nWrite the matching (R.SID S.SID) pairs one per line, like 29 34, in R order then S order, and on the last line the ages separated by spaces, with no duplicates.'; }
+    if (/Q5/.test(w.part)) { w.fig = FIG_Q5; w.solFig = SOL_Q5; w.prompt = 'Consider the schedule drawn below: three transactions T0, T1 and T2 working on the data items A, B and C (time goes down).\na) Create the precedence graph for the schedule. (3 marks)\nb) Is the schedule conflict serializable? Justify your answer. (2 marks)'; }
+    if (/Q6/.test(w.part)) { w.fig = FIG_Q6; w.prompt = w.prompt.replace(/Part two \(2\):[^\n]*$/, 'Part two (2): Consider the wait-for graph drawn below. a) Is there a deadlock? Justify your answer. b) Mention two strategies for deadlock handling.'); }
+  };
+  written.forEach(dress); w10.filter(w => /2026 Q[356]/.test(w.part || '')).forEach(dress);
   const qs = mc.concat(tfs);
   const paper = { id: 'adb-fin-2026-1', n: 1, label: T1, past: true, src: T1, year: 2026, total: 0,
-    note: 'The final exam of term 1, 2026, with all six questions. Two answers on the compiled answer sheet are corrected (each one says so).',
-    noteAr: 'فاينل الترم الأول 2026 بأسئلته الست. فيه جوابين في ورقة الحل المجمّعة متصححين، ومكتوب عند كل واحد.',
+    note: 'The final exam of term 2, 2026 (last term), with all six questions. Two answers on the compiled answer sheet are corrected (each one says so).',
+    noteAr: 'فاينل الترم الثاني 2026 (الترم الماضي) بأسئلته الست. فيه جوابين في ورقة الحل المجمّعة متصححين، ومكتوب عند كل واحد.',
     sections: [{ type: 'mcq', title: 'Q1 multiple choice and Q2 true or false', marks: qs.length, qs },
                { type: 'prob', title: 'Written questions (Q3 to Q6)', marks: written.reduce((t, w) => t + (w.marks || 0), 0), items: written }] };
   paper.total = paper.sections.reduce((t, s) => t + s.marks, 0);
@@ -11475,6 +11498,17 @@ ZB.examSets = [
   ZB.chapters.forEach(c => c.units.forEach(u => [...u.qs, ...(u.more || [])].forEach(relabel)));
   (ZB.examSets || []).forEach(s => s.papers.forEach(p => p.sections.forEach(se => (se.qs || []).forEach(relabel))));
   w10.forEach(w => { if (/2026 Q[356]/.test(w.part || '') && w.src === 'Midterm 2026') { w.src = T1; w.title = (w.title || '').replace(/Midterm 2026/g, T1); } });
+  /* older final papers that repeat questions of this exam move to their own set «اختبارات سابقة» (Past exams);
+     they stay in the final set's list behind the scenes, so saved scores and paper numbers do not change */
+  const KEYS = [/dense index/i, /setAutoCommit/, /10,000 pages/, /R\.SID\s*<\s*S\.SID/, /2026 Q[356]/, /T1 → T2, T2 → T3, T3 → T1/];
+  const hits = pp => pp.sections.some(se => (se.qs || []).concat(se.items || []).some(q => KEYS.some(r => r.test([q.q, q.prompt, q.part].join(' ')))));
+  const moved = fin.papers.filter(pp => pp !== paper && hits(pp));
+  if (moved.length && !ZB.examSets.some(x => x.id === 'past')) {
+    moved.forEach(pp => { pp.movedTo = 'past'; });
+    ZB.examSets.push({ id: 'past', label: 'Past exams', title: 'Past exams · اختبارات سابقة', scope: 'Older final papers with questions repeated in Final 2026', chs: [1, 2, 3, 4, 5, 6, 7], papers: moved,
+      lead: 'Older compiled final papers whose questions also came in the Final 2026 paper. The clean Final 2026 paper is in the Final exam section.',
+      srcnote: 'Each paper shows only the exam type and year.' });
+  }
 })();
 </script>
 <script>
@@ -12471,7 +12505,7 @@ document.addEventListener('input', e => { const t = e.target; if (t && t.matches
 function pqItems(mode) {
   const out = [], seen = new Set();
   const add = (w, from) => { const k = String(w.prompt).replace(/\s+/g, ' ').trim(); if (seen.has(k)) return; seen.add(k); out.push(Object.assign({}, w, { from })); };
-  EXAMS.forEach(set => { if (mode === 'fin' && set.id !== 'fin') return; set.papers.forEach(p => { if (!p.past) return;
+  EXAMS.forEach(set => { set.papers.forEach(p => { if (!p.past || (p.movedTo && p.movedTo !== set.id)) return; if (mode === 'fin' && set.id !== 'fin' && set.id !== 'past' && !/final/i.test(p.label + ' ' + (p.src || ''))) return;
     p.sections.forEach(se => { if (se.type === 'prob') se.items.forEach(w => add(w, /midterm|final/i.test(p.label) ? p.label : (set.id === 'fin' ? 'Final' : 'Midterm') + ' · ' + p.label)); }); }); });
   CHAPTERS.forEach(c => (c.written || []).forEach(w => { if (w.src && (mode === 'all' || /final/i.test(w.src))) add(w, 'Chapter ' + c.num + ' · ' + w.src); }));
   return out;
@@ -12535,8 +12569,8 @@ function examsCardsHTML() {
   if (!EXAMS.length) return '';
   return `<h2 class="sec">Midterm and final</h2>
     <div class="tests">${EXAMS.map(x => {
-      const past = x.papers.filter(p => p.past).length, done = x.papers.filter(p => EXP.best[p.id]).length;
-      return `<button class="tcard ${x.id === 'mid' ? 'pri' : ''}" data-set0="${x.id}"><b>${x.title}</b><span>${x.scope} · ${past ? past + ' past paper' + (past > 1 ? 's' : '') + ' + ' : ''}${x.papers.length - past} practice models${done ? ` · ${done} done` : ''}</span></button>`;
+      const P = x.papers.filter(p => !p.movedTo || p.movedTo === x.id), past = P.filter(p => p.past).length, done = P.filter(p => EXP.best[p.id]).length;
+      return `<button class="tcard ${x.id === 'mid' ? 'pri' : ''}" data-set0="${x.id}"><b>${x.title}</b><span>${x.scope} · ${past ? past + ' past paper' + (past > 1 ? 's' : '') : ''}${P.length - past ? (past ? ' + ' : '') + (P.length - past) + ' practice models' : ''}${done ? ` · ${done} done` : ''}</span></button>`;
     }).join('')}${pqCardHTML()}</div>`;
 }
 function setHTML() {
@@ -12548,7 +12582,7 @@ function setHTML() {
       <span><span class="t">${esc(p.label)}${p.past ? ' <span class="tag src past">Past exam</span>' : ''}</span><span class="m">${parts} · ${fmt(p.total)} marks${p.minutes ? ` · ${p.minutes} min` : ''}</span></span>
       <span class="s">${b ? fmt(b.score) + '/' + p.total : ''}</span><span class="go" aria-hidden="true">&rsaquo;</span></button></li>`;
   };
-  const past = x.papers.map((p, i) => [p, i]).filter(([p]) => p.past), prac = x.papers.map((p, i) => [p, i]).filter(([p]) => !p.past);
+  const shown = x.papers.map((p, i) => [p, i]).filter(([p]) => !p.movedTo || p.movedTo === x.id), past = shown.filter(([p]) => p.past), prac = shown.filter(([p]) => !p.past);
   return `${barHTML('<button class="text" data-act="chapters">&larr; All chapters</button>')}
     <div class="kick">${esc(x.scope)}</div>
     <h1>${x.title}</h1>
@@ -12620,8 +12654,8 @@ function wHTML(w, i) {
   return `${wHead(w, i)}${nums}${lines}<div class="row-btns wb">${btns}</div>${st.checked ? wSol(w) : ''}</div>`;
 }
 const wHead = (w, i) => `<div class="wq" id="w-${i}"><div class="wh"><span class="pn">${i + 1}</span><b>${esc(w.title)}</b><span class="tag ty">${fmt(w.marks)} marks</span>${w.ch !== '' && w.ch !== undefined ? `<span class="tag src">Chapter ${esc(w.ch)}</span>` : ''}${w.src ? `<span class="tag src past">Past exam · ${esc(w.src)}</span>` : ''}${w.f >= 2 ? `<span class="tag rep">Repeated ×${w.f}</span>` : ''}</div>
-    <div class="wp">${fmtQ(w.prompt)}</div>`;
-const wSol = w => `<div class="wsol"><h4>Model answer</h4>${blockEn(fmtSol(w.sol))}${PREFS.arabic && (w.solAr || w.ar) ? `<div class="ar" dir="rtl">${blockAr(fmtSol(w.solAr || w.ar))}</div>` : ''}</div>`;
+    <div class="wp">${fmtQ(w.prompt)}</div>${w.fig ? `<div class="qfig">${w.fig}</div>` : ''}`;
+const wSol = w => `<div class="wsol"><h4>Model answer</h4>${w.solFig ? `<div class="qfig">${w.solFig}</div>` : ''}${blockEn(fmtSol(w.sol))}${PREFS.arabic && (w.solAr || w.ar) ? `<div class="ar" dir="rtl">${blockAr(fmtSol(w.solAr || w.ar))}</div>` : ''}</div>`;
 function selfHTML(w, i, st) {
   const btns = !st.shown ? `<button class="btn sm pri" data-wshow="${i}">Show the model answer</button>`
     : st.self === undefined || st.self === null ? `<span class="hint">Compare with your answer:</span><button class="btn sm" data-wself="${i}:1">I got it right</button><button class="btn sm" data-wself="${i}:0.5">Partly right</button><button class="btn sm" data-wself="${i}:0">I missed it</button>`
