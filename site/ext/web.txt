@@ -3063,6 +3063,75 @@ return {models,past:!!PAST,intro:A('5 نماذج فاينل بنفس شكل فا
 
 </script>
 <script>
+/* ===== written questions: clear layout, answer space sized to the answer, accuracy % (both languages) ===== */
+window.__WX=(function(){
+  var EN=window.__LANG==='en',T=function(a,e){return EN?e:a};
+  var AR=/[\u0600-\u06FF]/;
+  var CODE1=/^\s*(<[!\/a-z?]|\$[a-z_]|[{}]|\/\/)|;\s*$|\{\s*$/i,CODE2=/^\s*(var|let|const|function|for|while|if|else|do|switch|case|echo|print|return|document\.|window\.|alert)\b/i;
+  var isCode=function(l){return CODE1.test(l)||(CODE2.test(l)&&/[(=;{]/.test(l))};
+  function e(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  /* a prompt becomes short paragraphs, numbered/lettered lists and code blocks, each in its own direction */
+  function prompt(t){
+    var s=String(t.prompt||'').replace(/\r/g,'');
+    if(/^\s*(output|result|the output|what is the output)\s*[:?]?\s*$/i.test(s)&&t.code)
+      return '<div class="qtext qfmt"><p dir="ltr"><b>What is the output of the following code?</b></p><p class="qsub" dir="'+(EN?'ltr':'rtl')+'">'+T('اقرأ الكود تحت، واكتب اللي يطلع في الصفحة سطر بسطر بنفس الترتيب.','Read the code below and type what appears on the page, line by line, in the same order.')+'</p></div>';
+    var L=s.split('\n'),h='',list=null,code=[];
+    var closeL=function(){if(list){h+='</'+list+'>';list=null}};
+    var closeC=function(){if(code.length){h+='<pre class="qcode inl" dir="ltr">'+e(code.join('\n'))+'</pre>';code=[]}};
+    L.forEach(function(raw){var l=raw.replace(/\s+$/,''),m;
+      if(!l.trim()){closeL();closeC();return}
+      if(!AR.test(l)&&isCode(l)&&!/^\s*(note|output|result)\s*:/i.test(l)){closeL();code.push(l);return}
+      closeC();
+      var d=AR.test(l)?'rtl':'ltr';
+      if((m=l.match(/^\s*(\d+|[a-hA-H])\s*[.)-]\s+(.*)$/))){if(list!=='ol'){closeL();h+='<ol class="qlist" dir="'+d+'">';list='ol'}h+='<li><b class="qn">'+e(m[1])+')</b> '+e(m[2])+'</li>';return}
+      if((m=l.match(/^\s*[-•*]\s+(.*)$/))){if(list!=='ul'){closeL();h+='<ul class="qlist" dir="'+d+'">';list='ul'}h+='<li>'+e(m[1])+'</li>';return}
+      closeL();
+      var x=e(l.trim()).replace(/^(Note|Notes|Output|Result|Question|Q\d+|ملاحظة|المطلوب)\s*:/,'<b>$1:</b>');
+      h+='<p dir="'+d+'">'+x+'</p>'});
+    closeL();closeC();
+    return '<div class="qtext qfmt">'+h+'</div>';
+  }
+  /* rows from the length of the expected answer: enough room, never a cramped box */
+  function rows(t){
+    var a=String(t.kind==='output'?(t.answer||t.sol||''):(t.sol||'')),n=a.split('\n').length,w=Math.ceil(a.length/38);
+    return Math.max(5,Math.min(24,Math.max(n,t.kind==='self'?w:0)+2));
+  }
+  function alab(id,t){return '<label class="alab" for="'+id+'">'+(t.kind==='output'?T('اكتب الناتج هنا (كل سطر لحاله):','Type the output here (one line each):'):t.kind==='self'?T('اكتب إجابتك هنا:','Write your answer here:'):T('اكتب الكود هنا:','Write your code here:'))+'</label>'}
+  /* similarity of two answers, 0..1: token order (LCS) and token bag together */
+  function toks(s){s=String(s||'').toLowerCase().replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->/g,' ').replace(/(^|[^:])\/\/.*$/gm,'$1');
+    return (s.match(/[a-z_$\u0600-\u06FF][\w$\-\u0600-\u06FF]*|\d+(?:\.\d+)?|"[^"\n]*"|'[^'\n]*'|[^\s\w]/g)||[]).slice(0,700)}
+  function sim(a,b){var A=toks(a),B=toks(b);if(!A.length||!B.length)return 0;
+    var p=new Array(B.length+1).fill(0),c;for(var i=1;i<=A.length;i++){c=new Array(B.length+1).fill(0);for(var j=1;j<=B.length;j++)c[j]=A[i-1]===B[j-1]?p[j-1]+1:Math.max(p[j],c[j-1]);p=c}
+    var lcs=2*p[B.length]/(A.length+B.length),M={},x=0;B.forEach(function(k){M[k]=(M[k]||0)+1});A.forEach(function(k){if(M[k]>0){M[k]--;x++}});
+    return 0.5*lcs+0.5*(2*x/(A.length+B.length))}
+  /* the accuracy line under the checks */
+  function acc(box,t,code,r){
+    var old=box.querySelector('.acc');if(old)old.remove();
+    if(!String(code||'').trim()||(r&&r.empty))return;
+    var pct,how;
+    if(r&&r.res&&r.res.length){var ok=r.res.filter(function(x){return x[0]}).length,tot=r.res.length;
+      if(ok===tot)pct=100;else{var sm=t.sol&&t.kind!=='output'?sim(code,t.sol):ok/tot;pct=Math.round(100*(0.75*ok/tot+0.25*sm));if(pct>=100)pct=99}
+      how=T(ok+' من '+tot+' نقاط التصحيح صح','Passed '+ok+' of '+tot+' checks')}
+    else{if(!t.sol)return;pct=Math.round(100*sim(code,t.sol));how=T('مقارنة تقريبية مع الإجابة النموذجية','Rough comparison with the model answer')}
+    var cl=pct>=80?'hi':pct>=50?'md':'lo',d=document.createElement('div');d.className='acc '+cl;
+    d.innerHTML='<div class="acct"><span>'+T('دقة جوابك','Your accuracy')+'</span><b dir="ltr">'+pct+'%</b></div><div class="accbar"><i style="width:'+pct+'%"></i></div><small>'+how+(pct<100&&r?T(' · شوف النقاط اللي عليها ✗ وعدّلها',' · fix the points marked ✗'):'')+'</small>';
+    var at=box.querySelector('.checks');box.insertBefore(d,at&&!at.hidden?at:box.querySelector('.solv'));
+  }
+  function grow(ta){ta.style.height='auto';ta.style.height=Math.max(ta.scrollHeight+4,ta.offsetHeight)+'px'}
+  document.addEventListener('input',function(ev){var ta=ev.target;if(ta&&ta.matches&&ta.matches('.box.task textarea')){ta.style.height='auto';ta.style.height=(ta.scrollHeight+4)+'px'}});
+  var st=document.createElement('style');st.textContent=
+   '.qfmt p{margin:.35em 0;line-height:1.75}.qfmt .qsub{color:var(--muted,#666);font-size:.93em}.qfmt .qlist{margin:.4em 0 .6em;padding-inline-start:1.4em}.qfmt .qlist li{margin:.3em 0;line-height:1.7}.qfmt .qlist .qn{color:var(--amber,#b45309);margin-inline-end:.2em}'+
+   '.qfmt ol.qlist{list-style:none;padding-inline-start:.2em}.qfmt pre.qcode.inl{margin:.5em 0;white-space:pre-wrap}'+
+   '.box.task .alab{display:block;margin:.9em 0 .35em;font-weight:600;font-size:.92em}.box.task textarea{min-height:120px;line-height:1.6;overflow:hidden}'+
+   '.acc{margin:.7em 0;padding:.6em .8em;border:1px solid var(--line,#ddd);border-radius:10px}.acc .acct{display:flex;justify-content:space-between;align-items:center;gap:.5em}.acc .acct b{font-size:1.25em}'+
+   '.accbar{height:8px;border-radius:5px;background:rgba(127,127,127,.18);margin:.45em 0 .3em;overflow:hidden}.accbar i{display:block;height:100%;border-radius:5px}'+
+   '.acc.hi b{color:#15803d}.acc.hi .accbar i{background:#16a34a}.acc.md b{color:#b45309}.acc.md .accbar i{background:#f59e0b}.acc.lo b{color:#b91c1c}.acc.lo .accbar i{background:#dc2626}.acc small{opacity:.8}'+
+   '.pqask{margin-top:1em}.pqask .cxopts{display:grid;gap:.6em}.pqask .cxopts .btn{display:block;text-align:start;padding:.8em 1em;height:auto}.pqask .cxopts small{display:block;opacity:.8;margin-top:.2em;font-weight:400}';
+  (document.head||document.documentElement).appendChild(st);
+  return {prompt:prompt,rows:rows,alab:alab,acc:acc,sim:sim,grow:grow};
+})();
+</script>
+<script>
 if(window.__LANG!=="en")(function(){
 /* ---------- shared helpers ---------- */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -6038,13 +6107,13 @@ function taskBox(box,t,taId,isDone,onDone,title){
  const ph={css:'p { color: navy; }',js:'document.writeln( "..." );',output:'اكتب الناتج سطر بسطر',php:'<?php ... ?>',self:'اكتب إجابتك هنا'}[kind]||'<input ... />';
  box.innerHTML=`<div class="boxh"><h3>${title}</h3><span>${ok?'مكتمل':self?'سؤال مقالي':'اكتب الكود'}</span></div>
   ${freqTag(t.freq)}${t.src?srcTag(t.src):(t.freq===undefined?'<p class="src gen">مراجعة عامة · General review</p>':'')}${t.head?`<p class="ehead" dir="ltr">${esc(t.head)}</p>`:''}
-  <p class="qtext pre" dir="auto">${esc(t.prompt)}</p>${t.code?`<pre dir="ltr" class="qcode">${hlCode(t.code,t.lang||'php')}</pre>`:''}
-  <textarea id="${taId}" spellcheck="false" placeholder="${esc(ph)}" aria-label="إجابتك" dir="ltr">${ok&&!self?esc(t.sol):''}</textarea>
+  ${__WX.prompt(t)}${t.code?`<pre dir="ltr" class="qcode">${hlCode(t.code,t.lang||'php')}</pre>`:''}
+  ${__WX.alab(taId,t)}<textarea id="${taId}" rows="${__WX.rows(t)}" spellcheck="false" placeholder="${esc(ph)}" aria-label="إجابتك" dir="ltr">${ok&&!self?esc(t.sol):''}</textarea>
   <div class="row">${self?`<button type="button" class="btn sol">شوف الإجابة النموذجية</button>`:`<button type="button" class="btn chk">${kind==='output'?'صحّح الناتج':'تحقق من الكود'}</button><button type="button" class="btn ghost sol" hidden>شوف الحل</button>`}</div>
   <ul class="checks" hidden></ul><pre class="jsout" hidden dir="ltr"></pre><div class="note solv" hidden></div>`;
  const sol=box.querySelector('.sol');
  sol.onclick=()=>{const p=box.querySelector('.solv');p.hidden=false;p.innerHTML=(self?'الإجابة النموذجية:':'الحل:')+`<pre dir="ltr"${t.code?'':' class="wrap"'}>${esc(t.sol)}</pre>`+(t.solNote?`<p>${t.solNote}</p>`:'')+(self?'<div class="row"><button type="button" class="btn ghost selfok">جاوبت صح</button></div>':'اكتبه بنفسك في الصندوق.');
-  const so=p.querySelector('.selfok');if(so)so.onclick=()=>{if(!isDone())onDone();box.querySelector('.boxh span').textContent='مكتمل';so.disabled=true;so.textContent='تم التسجيل'}};
+  if(self)__WX.acc(box,t,box.querySelector('textarea').value,null);const so=p.querySelector('.selfok');if(so)so.onclick=()=>{if(!isDone())onDone();box.querySelector('.boxh span').textContent='مكتمل';so.disabled=true;so.textContent='تم التسجيل'}};
  if(self)return;
  box.querySelector('.chk').onclick=()=>{
   const code=box.querySelector('textarea').value,ul=box.querySelector('.checks'),jo=box.querySelector('.jsout');
@@ -6052,6 +6121,7 @@ function taskBox(box,t,taId,isDone,onDone,title){
   if(r.empty)ul.innerHTML=`<li><span class="ic n">✗</span><span>${r.empty}</span></li>`;
   else{all=r.res.every(x=>x[0]);ul.innerHTML=r.res.map(([ok,label,h])=>`<li><span class="ic ${ok?'y':'n'}">${ok?'✓':'✗'}</span><span>${label}${h?' · <b>'+h+'</b>':''}</span></li>`).join('')}
   if(r.out){const o=r.out;jo.hidden=false;jo.textContent='الناتج:\n'+(plain(o.out)||'(ما طبع شي)')+(o.alerts.length?'\nalert: '+o.alerts.join('\nalert: '):'')}else jo.hidden=true;
+  __WX.acc(box,t,code,r);
   if(all&&!isDone()){onDone();box.querySelector('.boxh span').textContent='مكتمل'}
   if(!all&&tries>=3)sol.hidden=false};
  box.querySelector('textarea').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')box.querySelector('.chk').click()});
@@ -6198,10 +6268,35 @@ function cxApply(){const v=document.getElementById('v-code');if(!v)return;
     const jb=jump&&jump.querySelector(`[onclick*="cx-${g}'"]`);if(jb)jb.style.display=c?'':'none';});
   [...(jump?jump.querySelectorAll('button'):[])].forEach(b=>{if(/cx-(fin|old)/.test(b.getAttribute('onclick')||''))b.style.display='none'});}
 
+/* ---------- Practice Questions: every written question from the past exams, grouped by paper ---------- */
+const PQ=(()=>{const seen=new Set(),L=[];
+ const add=(w,from)=>{if(!w||!w.src||!SRC[w.src])return;const key=[w.prompt,w.code,w.sol].map(x=>String(x||'').replace(/\s+/g,'')).join('|');if(seen.has(key))return;seen.add(key);L.push({w,src:w.src,fin:/^f/.test(w.src),from})};
+ MIDTERMS.forEach(m=>(m.written||[]).forEach(w=>add(w,m.title)));FINALS.forEach(m=>m.written.forEach(w=>add(w,m.title)));
+ CHAPTERS.forEach(ch=>ch.test.written.forEach(w=>add(w,'ch'+ch.num)));
+ [6,7].forEach(c=>QUIZ2[c].forEach(m=>m.written.forEach(w=>add(w,'q2'))));
+ const rank=s=>/^f/.test(s)?0:/^m|^cust$|^q$/.test(s)?1:2,yr=s=>{const m=String(SRC[s]).match(/20\d\d/);return m?+m[0]:0};
+ const G={};L.forEach(it=>(G[it.src]=G[it.src]||[]).push(it));
+ const keys=Object.keys(G).sort((a,b)=>rank(a)-rank(b)||yr(b)-yr(a)||a.localeCompare(b));
+ return {G,keys,n:{all:L.length,fin:L.filter(x=>x.fin).length}}})();
+let PQMODE=null;
+function pqHTML(){
+ return `<div class="view" id="v-pq" hidden><header class="chead"><p class="course">IT1390 · Practice Questions</p><h1>Practice Questions</h1><p class="lead">${QA('كل الأسئلة المقالية والأكواد اللي جت في الاختبارات السابقة، مرتبة حسب الاختبار. اكتب جوابك، وصحّحه، وشوف نسبة دقته.','Every written and code question from the past exams, grouped by paper. Write your answer, check it and see its accuracy.')}</p>
+  <div class="pqask" id="pqask"><p class="cxq pqq"><b>${QA('وش تبي تحل؟','What do you want to practise?')}</b></p><div class="cxopts"><button type="button" class="btn" data-pq="all"><b>${QA('كل الأسئلة المقالية السابقة','All past written questions')}</b><small>${QA('ميد وكويز وفاينل','Midterms, quizzes and finals')} · ${PQ.n.all} ${QA('سؤال','questions')}</small></button><button type="button" class="btn" data-pq="fin"><b>${QA('أسئلة الفاينل بس','Final questions only')}</b><small>${QA('اللي جت في الفاينلات السابقة','From past finals')} · ${PQ.n.fin} ${QA('سؤال','questions')}</small></button></div><p class="cxnow pqnow" hidden></p></div></header>
+  ${PQ.keys.map((s,i)=>`<section class="lesson ref rev pqsec" id="pqs-${s}" data-fin="${/^f/.test(s)?1:0}"><div class="lh"><span class="num">${i+1}</span><div><p class="eyebrow">${QA('اختبار سابق','Past exam')}</p><h2>${esc(SRC[s])} · ${PQ.G[s].length} ${QA('سؤال','questions')}</h2></div><span class="badge"></span></div>
+   <div class="lbody">${PQ.G[s].map((_,k)=>`<div class="box task" id="pq-${s}-${k}"></div>`).join('')}</div></section>`).join('')}
+ </div>`}
+function pqApply(){const v=document.getElementById('v-pq');if(!v)return;const ask=document.getElementById('pqask');
+ ask.querySelector('.cxopts').style.display=PQMODE?'none':'';ask.querySelector('.pqq').style.display=PQMODE?'none':'';
+ const now=ask.querySelector('.pqnow');now.hidden=!PQMODE;
+ if(PQMODE)now.innerHTML=`${QA('تعرض','Showing')}: <b>${PQMODE==='fin'?QA('أسئلة الفاينل بس','final questions only'):QA('كل الأسئلة المقالية السابقة','all past written questions')}</b> · ${PQ.n[PQMODE]} ${QA('سؤال','questions')} <button type="button" class="btn ghost sm" data-pqre="1">${QA('غيّر','Change')}</button>`;
+ v.querySelectorAll('.pqsec').forEach(sec=>{sec.style.display=PQMODE&&(PQMODE==='all'||sec.dataset.fin==='1')?'':'none'});}
+function pqInit(){PQ.keys.forEach(s=>PQ.G[s].forEach((it,k)=>{const el=document.getElementById(`pq-${s}-${k}`);if(el)taskBox(el,it.w,`pqa-${s}-${k}`,()=>!!state.ex['pq'+s+'-'+k],()=>{state.ex['pq'+s+'-'+k]=1;save();refresh()},`${QA('سؤال','Question')} ${k+1}${it.w.part?' · '+esc(it.w.part):''}`)}));
+ const ask=document.getElementById('pqask');if(ask&&!ask.dataset.on){ask.dataset.on=1;ask.addEventListener('click',e=>{const b=e.target.closest('[data-pq]');if(b){PQMODE=b.dataset.pq;pqApply();}else if(e.target.closest('[data-pqre]')){PQMODE=null;pqApply();}})}
+ document.querySelectorAll('#v-pq .pqsec').forEach(sec=>{if(!sec.dataset.w){sec.dataset.w=1;wireLesson(sec)}})}
 const app=document.getElementById('app');
 const PASTFIN=MIDTERMS.map((m,k)=>/^Final/.test(m.title)?k:-1).filter(k=>k>=0);
 const GENMID=MIDTERMS.map((m,k)=>/^Mock Midterm [34]$/.test(m.title)?k:-1).filter(k=>k>=0);
-const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`الفصل ${ch.num}`,sub:ch.short})),{id:'rev',label:'المراجعة',sub:'ليلة الفاينل'},{id:'fin',label:'نماذج الفاينل',sub:`${FINALS.length+PASTFIN.length} نماذج`},{id:'mid',label:'نماذج الميد',sub:`${MIDTERMS.length-PASTFIN.length-GENMID.length} نماذج`},{id:'code',label:'تجميعات الأكواد',sub:`${CXN.all} سؤال`}];
+const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`الفصل ${ch.num}`,sub:ch.short})),{id:'rev',label:'المراجعة',sub:'ليلة الفاينل'},{id:'fin',label:'نماذج الفاينل',sub:`${FINALS.length+PASTFIN.length} نماذج`},{id:'pq',label:'Practice Questions',sub:`${PQ.n.all} ${QA('سؤال مقالي','written')}`},{id:'mid',label:'نماذج الميد',sub:`${MIDTERMS.length-PASTFIN.length-GENMID.length} نماذج`},{id:'code',label:'تجميعات الأكواد',sub:`${CXN.all} سؤال`}];
 app.innerHTML=`<nav class="tabs" aria-label="الفصول"><div class="tabin">${tabs.map(t=>`<button type="button" class="tab" data-view="${t.id}"><b>${t.label}</b><small>${t.sub}</small></button>`).join('')}</div></nav>
  ${CHAPTERS.map(chapterHTML).join('')}
  ${revHTML()}
@@ -6215,6 +6310,7 @@ app.innerHTML=`<nav class="tabs" aria-label="الفصول"><div class="tabin">${
    <div class="lbody">${CODEX.old.map(c=>`<h3 class="parth">الفصل ${c.num} · ${c.title}</h3>${c.code.map(([t,lang,src])=>`<p class="note"><b>${t}</b></p><pre dir="ltr" data-lang="${lang}">${hlCode(src,lang)}</pre>`).join('')}`).join('')}</div></section>
  </div>
  <div class="view" id="v-fin" hidden><header class="chead"><p class="course">IT1390 · Mock finals</p><h1>نماذج الفاينل</h1></header>${PASTFIN.map(k=>midHTML(MIDTERMS[k],k+1)).join('')}${FINALS.map((m,k)=>midHTML(m,FN+k)).join('')}</div>
+ ${pqHTML()}
  <div class="view" id="v-mid" hidden><header class="chead"><p class="course">IT1390 · Mock midterms</p><h1>نماذج الميد</h1><p class="lead">${MIDTERMS_INTRO}</p></header>${MIDTERMS.map((m,k)=>PASTFIN.includes(k)||GENMID.includes(k)?'':midHTML(m,k+1)).join('')}</div>
  ${[6,7].map(c=>`<div class="view" id="v-q2c${c}" hidden><header class="chead"><p class="course">IT1390 · Quiz 2</p><h1>${QA('كويز 2 · الفصل '+c,'Quiz 2 · Chapter '+c)} (${c===6?'PHP':'JavaScript'})</h1><p class="lead">${QA('التحديد: الفصل '+c+' بس. 3 نماذج، كل نموذج 10 اختيار و5 صح وخطأ وسؤالين كتابة. جاوب وبعدين صحّح، والكتابي يتصحح كل سؤال لحاله.','Scope: chapter '+c+' only. 3 models, each with 10 multiple choice, 5 true/false and 2 written questions. Answer, then grade; each written question is checked on its own.')}</p></header>${QUIZ2[c].map((m,k)=>q2HTML(m,Q2N(c,k),k+1)).join('')}</div>`).join('')}`;
 
@@ -6236,6 +6332,8 @@ function refresh(){
   else if(v==='code'){const tot=CODEX.n,dn=Object.keys(state.ex).filter(x=>/^cx/.test(x)).length;document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent=`تجميعات الأكواد: ${dn} من ${tot}`;rs.textContent='ابدأ التدريبات من جديد';
     CODEX.L.forEach(([g])=>{const b=document.querySelector(`#cx-${g} .badge`),d=CODEX.G[g].filter(it=>state.ex['cx'+g+'-'+it.k0]).length;if(b)b.textContent=d?`${d}/${CODEX.G[g].length}`:''});
     const fb=document.querySelector('#cx-fin .badge'),fd=CODEX.F.filter((_,k)=>state.ex['cxf-'+k]).length;if(fb)fb.textContent=fd?`${fd}/${CODEX.F.length}`:'';}
+  else if(v==='pq'){const dn=Object.keys(state.ex).filter(x=>/^pq/.test(x)).length;document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent=`Practice Questions: ${dn} / ${PQ.n.all}`;rs.textContent=QA('ابدأ من جديد','Start again');
+    PQ.keys.forEach(s=>{const b=document.querySelector(`#pqs-${s} .badge`),d=PQ.G[s].filter((_,k)=>state.ex['pq'+s+'-'+k]).length;if(b)b.textContent=d?`${d}/${PQ.G[s].length}`:''});}
   else if(v==='rev'){document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent='المراجعة: '+REVIEW.cards.length+' فصول';rs.textContent='ابدأ من جديد';}
   else if(v==='mid'){const tried=MIDTERMS.filter((_,k)=>state.mid[k+1]!==undefined).length;
     document.getElementById('dots').innerHTML=MIDTERMS.map((_,k)=>GENMID.includes(k)?'':`<span class="dot ${state.mid[k+1]!==undefined?'on':''}" title="النموذج ${k+1}"></span>`).join('');
@@ -6247,6 +6345,7 @@ function refresh(){
 function show(view){
   if(!document.getElementById('v-'+view))view='c1';
   if(view==='code'){if(state.view!=='code')CXMODE=null;cxApply();}
+  if(view==='pq'){if(state.view!=='pq')PQMODE=null;pqApply();}
   state.view=view;save();
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',t.dataset.view===view?'page':'false'));
@@ -6281,6 +6380,7 @@ function init(){
   CODEX.L.forEach(([g])=>CODEX.G[g].forEach(it=>{const k=it.k0;taskBox(document.getElementById(`cxb-${g}-${k}`),it.w,`cxa-${g}-${k}`,()=>!!state.ex['cx'+g+'-'+k],()=>{state.ex['cx'+g+'-'+k]=1;save();refresh()},(it.reps>1?`<span class="cxrep">تكرر ×${it.reps}</span> `:'')+it.labs.map(l=>`<bdi>${esc(l)}</bdi>`).join(' · '))}));
   CODEX.F.forEach((it,k)=>taskBox(document.getElementById(`cxb-f-${k}`),it.w,`cxa-f-${k}`,()=>!!state.ex['cxf-'+k],()=>{state.ex['cxf-'+k]=1;save();refresh()},`${it.from} · ${it.w.part}`));
   [6,7].forEach(c=>QUIZ2[c].forEach((m,k)=>initQ2(m,Q2N(c,k),k+1)));
+  pqInit();
   refresh();
 }
 document.querySelectorAll('.lesson').forEach(wireLesson);
@@ -6309,13 +6409,14 @@ document.querySelectorAll('form.demo').forEach(f=>{
 });
 document.getElementById('reset').onclick=()=>{const v=state.view;if(v==='rev'){scrollTo(0,0);return}
   if(/^q2c[67]$/.test(v)){const c=v.slice(3);Object.keys(state.q2).filter(k=>k.startsWith('q'+c+'-')).forEach(k=>delete state.q2[k]);Object.keys(state.ex).filter(k=>k.startsWith('q2q'+c+'-')).forEach(k=>delete state.ex[k]);}
+  else if(v==='pq'){Object.keys(state.ex).filter(x=>/^pq/.test(x)).forEach(x=>delete state.ex[x]);}
   else if(v==='code'){Object.keys(state.ex).filter(x=>/^cx/.test(x)).forEach(x=>delete state.ex[x]);}
   else if(v==='fin'){FINALS.map((_,k)=>FN+k).concat(PASTFIN.map(k=>k+1)).forEach(n=>{delete state.mid[n];Object.keys(state.ex).filter(x=>x.indexOf('m'+n+'-')===0).forEach(x=>delete state.ex[x])});}
   else if(v==='mid'){const keep=n=>PASTFIN.includes(n-1);Object.keys(state.mid).filter(x=>+x<FN&&!keep(+x)).forEach(x=>delete state.mid[x]);Object.keys(state.ex).filter(k=>/^m\d+-/.test(k)&&parseInt(k.slice(1))<FN&&!keep(parseInt(k.slice(1)))).forEach(k=>delete state.ex[k]);}
   else{const c=v.slice(1);['quiz','code','seen','read'].forEach(g=>Object.keys(state[g]).filter(k=>k.split('-')[0]===c).forEach(k=>delete state[g][k]));delete state.test[c];Object.keys(state.ex).filter(k=>k.split('-')[0]===c).forEach(k=>delete state.ex[k]);}
   save();init();scrollTo(0,0)};
 init();
-show(/^#(c(?:[1-9]|11)|rev|code|fin|mid)$/.test(location.hash)?location.hash.slice(1):(/^q2c/.test(state.view)?'c3':(state.view||'c1')));
+show(/^#(c(?:[1-9]|11)|rev|code|fin|mid|pq)$/.test(location.hash)?location.hash.slice(1):(/^q2c/.test(state.view)?'c3':(state.view||'c1')));
 
 })();
 </script>
@@ -8852,13 +8953,13 @@ function taskBox(box,t,taId,isDone,onDone,title){
  const ph={css:'p { color: navy; }',js:'document.writeln( "..." );',output:'Write the output line by line',php:'<?php ... ?>',self:'Write your answer here'}[kind]||'<input ... />';
  box.innerHTML=`<div class="boxh"><h3>${title}</h3><span>${ok?'Complete':self?'Written answer':'Write the code'}</span></div>
   ${freqTag(t.freq)}${t.src?srcTag(t.src):(t.freq===undefined?'<p class="src gen">General review</p>':'')}${t.head?`<p class="ehead" dir="ltr">${esc(t.head)}</p>`:''}
-  <p class="qtext pre" dir="auto">${esc(t.prompt)}</p>${t.code?`<pre dir="ltr" class="qcode">${hlCode(t.code,t.lang||'php')}</pre>`:''}
-  <textarea id="${taId}" spellcheck="false" placeholder="${esc(ph)}" aria-label="Your answer" dir="ltr">${ok&&!self?esc(t.sol):''}</textarea>
+  ${__WX.prompt(t)}${t.code?`<pre dir="ltr" class="qcode">${hlCode(t.code,t.lang||'php')}</pre>`:''}
+  ${__WX.alab(taId,t)}<textarea id="${taId}" rows="${__WX.rows(t)}" spellcheck="false" placeholder="${esc(ph)}" aria-label="Your answer" dir="ltr">${ok&&!self?esc(t.sol):''}</textarea>
   <div class="row">${self?`<button type="button" class="btn sol">Show the model answer</button>`:`<button type="button" class="btn chk">${kind==='output'?'Check the output':'Check the code'}</button><button type="button" class="btn ghost sol" hidden>Show the solution</button>`}</div>
   <ul class="checks" hidden></ul><pre class="jsout" hidden dir="ltr"></pre><div class="note solv" hidden></div>`;
  const sol=box.querySelector('.sol');
  sol.onclick=()=>{const p=box.querySelector('.solv');p.hidden=false;p.innerHTML=(self?'Model answer:':'Solution:')+`<pre dir="ltr"${t.code?'':' class="wrap"'}>${esc(t.sol)}</pre>`+(t.solNote?`<p>${t.solNote}</p>`:'')+(self?'<div class="row"><button type="button" class="btn ghost selfok">I got it right</button></div>':'Type it yourself in the box.');
-  const so=p.querySelector('.selfok');if(so)so.onclick=()=>{if(!isDone())onDone();box.querySelector('.boxh span').textContent='Complete';so.disabled=true;so.textContent='Recorded'}};
+  if(self)__WX.acc(box,t,box.querySelector('textarea').value,null);const so=p.querySelector('.selfok');if(so)so.onclick=()=>{if(!isDone())onDone();box.querySelector('.boxh span').textContent='Complete';so.disabled=true;so.textContent='Recorded'}};
  if(self)return;
  box.querySelector('.chk').onclick=()=>{
   const code=box.querySelector('textarea').value,ul=box.querySelector('.checks'),jo=box.querySelector('.jsout');
@@ -8866,6 +8967,7 @@ function taskBox(box,t,taId,isDone,onDone,title){
   if(r.empty)ul.innerHTML=`<li><span class="ic n">✗</span><span>${r.empty}</span></li>`;
   else{all=r.res.every(x=>x[0]);ul.innerHTML=r.res.map(([ok,label,h])=>`<li><span class="ic ${ok?'y':'n'}">${ok?'✓':'✗'}</span><span>${label}${h?' · <b>'+h+'</b>':''}</span></li>`).join('')}
   if(r.out){const o=r.out;jo.hidden=false;jo.textContent='Output:\n'+(plain(o.out)||'(nothing printed)')+(o.alerts.length?'\nalert: '+o.alerts.join('\nalert: '):'')}else jo.hidden=true;
+  __WX.acc(box,t,code,r);
   if(all&&!isDone()){onDone();box.querySelector('.boxh span').textContent='Complete'}
   if(!all&&tries>=3)sol.hidden=false};
  box.querySelector('textarea').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')box.querySelector('.chk').click()});
@@ -9012,10 +9114,35 @@ function cxApply(){const v=document.getElementById('v-code');if(!v)return;
     const jb=jump&&jump.querySelector(`[onclick*="cx-${g}'"]`);if(jb)jb.style.display=c?'':'none';});
   [...(jump?jump.querySelectorAll('button'):[])].forEach(b=>{if(/cx-(fin|old)/.test(b.getAttribute('onclick')||''))b.style.display='none'});}
 
+/* ---------- Practice Questions: every written question from the past exams, grouped by paper ---------- */
+const PQ=(()=>{const seen=new Set(),L=[];
+ const add=(w,from)=>{if(!w||!w.src||!SRC[w.src])return;const key=[w.prompt,w.code,w.sol].map(x=>String(x||'').replace(/\s+/g,'')).join('|');if(seen.has(key))return;seen.add(key);L.push({w,src:w.src,fin:/^f/.test(w.src),from})};
+ MIDTERMS.forEach(m=>(m.written||[]).forEach(w=>add(w,m.title)));FINALS.forEach(m=>m.written.forEach(w=>add(w,m.title)));
+ CHAPTERS.forEach(ch=>ch.test.written.forEach(w=>add(w,'ch'+ch.num)));
+ [6,7].forEach(c=>QUIZ2[c].forEach(m=>m.written.forEach(w=>add(w,'q2'))));
+ const rank=s=>/^f/.test(s)?0:/^m|^cust$|^q$/.test(s)?1:2,yr=s=>{const m=String(SRC[s]).match(/20\d\d/);return m?+m[0]:0};
+ const G={};L.forEach(it=>(G[it.src]=G[it.src]||[]).push(it));
+ const keys=Object.keys(G).sort((a,b)=>rank(a)-rank(b)||yr(b)-yr(a)||a.localeCompare(b));
+ return {G,keys,n:{all:L.length,fin:L.filter(x=>x.fin).length}}})();
+let PQMODE=null;
+function pqHTML(){
+ return `<div class="view" id="v-pq" hidden><header class="chead"><p class="course">IT1390 · Practice Questions</p><h1>Practice Questions</h1><p class="lead">${QA('كل الأسئلة المقالية والأكواد اللي جت في الاختبارات السابقة، مرتبة حسب الاختبار. اكتب جوابك، وصحّحه، وشوف نسبة دقته.','Every written and code question from the past exams, grouped by paper. Write your answer, check it and see its accuracy.')}</p>
+  <div class="pqask" id="pqask"><p class="cxq pqq"><b>${QA('وش تبي تحل؟','What do you want to practise?')}</b></p><div class="cxopts"><button type="button" class="btn" data-pq="all"><b>${QA('كل الأسئلة المقالية السابقة','All past written questions')}</b><small>${QA('ميد وكويز وفاينل','Midterms, quizzes and finals')} · ${PQ.n.all} ${QA('سؤال','questions')}</small></button><button type="button" class="btn" data-pq="fin"><b>${QA('أسئلة الفاينل بس','Final questions only')}</b><small>${QA('اللي جت في الفاينلات السابقة','From past finals')} · ${PQ.n.fin} ${QA('سؤال','questions')}</small></button></div><p class="cxnow pqnow" hidden></p></div></header>
+  ${PQ.keys.map((s,i)=>`<section class="lesson ref rev pqsec" id="pqs-${s}" data-fin="${/^f/.test(s)?1:0}"><div class="lh"><span class="num">${i+1}</span><div><p class="eyebrow">${QA('اختبار سابق','Past exam')}</p><h2>${esc(SRC[s])} · ${PQ.G[s].length} ${QA('سؤال','questions')}</h2></div><span class="badge"></span></div>
+   <div class="lbody">${PQ.G[s].map((_,k)=>`<div class="box task" id="pq-${s}-${k}"></div>`).join('')}</div></section>`).join('')}
+ </div>`}
+function pqApply(){const v=document.getElementById('v-pq');if(!v)return;const ask=document.getElementById('pqask');
+ ask.querySelector('.cxopts').style.display=PQMODE?'none':'';ask.querySelector('.pqq').style.display=PQMODE?'none':'';
+ const now=ask.querySelector('.pqnow');now.hidden=!PQMODE;
+ if(PQMODE)now.innerHTML=`${QA('تعرض','Showing')}: <b>${PQMODE==='fin'?QA('أسئلة الفاينل بس','final questions only'):QA('كل الأسئلة المقالية السابقة','all past written questions')}</b> · ${PQ.n[PQMODE]} ${QA('سؤال','questions')} <button type="button" class="btn ghost sm" data-pqre="1">${QA('غيّر','Change')}</button>`;
+ v.querySelectorAll('.pqsec').forEach(sec=>{sec.style.display=PQMODE&&(PQMODE==='all'||sec.dataset.fin==='1')?'':'none'});}
+function pqInit(){PQ.keys.forEach(s=>PQ.G[s].forEach((it,k)=>{const el=document.getElementById(`pq-${s}-${k}`);if(el)taskBox(el,it.w,`pqa-${s}-${k}`,()=>!!state.ex['pq'+s+'-'+k],()=>{state.ex['pq'+s+'-'+k]=1;save();refresh()},`${QA('سؤال','Question')} ${k+1}${it.w.part?' · '+esc(it.w.part):''}`)}));
+ const ask=document.getElementById('pqask');if(ask&&!ask.dataset.on){ask.dataset.on=1;ask.addEventListener('click',e=>{const b=e.target.closest('[data-pq]');if(b){PQMODE=b.dataset.pq;pqApply();}else if(e.target.closest('[data-pqre]')){PQMODE=null;pqApply();}})}
+ document.querySelectorAll('#v-pq .pqsec').forEach(sec=>{if(!sec.dataset.w){sec.dataset.w=1;wireLesson(sec)}})}
 const app=document.getElementById('app');
 const PASTFIN=MIDTERMS.map((m,k)=>/^Final/.test(m.title)?k:-1).filter(k=>k>=0);
 const GENMID=MIDTERMS.map((m,k)=>/^Mock Midterm [34]$/.test(m.title)?k:-1).filter(k=>k>=0);
-const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`Chapter ${ch.num}`,sub:ch.short})),{id:'rev',label:'Final review',sub:'Night before the final'},{id:'fin',label:'Mock finals',sub:`${FINALS.length+PASTFIN.length} models`},{id:'mid',label:'Mock midterms',sub:`${MIDTERMS.length-PASTFIN.length-GENMID.length} models`},{id:'code',label:'Code collection',sub:`${CXN.all} questions`}];
+const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`Chapter ${ch.num}`,sub:ch.short})),{id:'rev',label:'Final review',sub:'Night before the final'},{id:'fin',label:'Mock finals',sub:`${FINALS.length+PASTFIN.length} models`},{id:'pq',label:'Practice Questions',sub:`${PQ.n.all} ${QA('سؤال مقالي','written')}`},{id:'mid',label:'Mock midterms',sub:`${MIDTERMS.length-PASTFIN.length-GENMID.length} models`},{id:'code',label:'Code collection',sub:`${CXN.all} questions`}];
 app.innerHTML=`<nav class="tabs" aria-label="Chapters"><div class="tabin">${tabs.map(t=>`<button type="button" class="tab" data-view="${t.id}"><b>${t.label}</b><small>${t.sub}</small></button>`).join('')}</div></nav>
  ${CHAPTERS.map(chapterHTML).join('')}
  ${revHTML()}
@@ -9029,6 +9156,7 @@ app.innerHTML=`<nav class="tabs" aria-label="Chapters"><div class="tabin">${tabs
    <div class="lbody">${CODEX.old.map(c=>`<h3 class="parth">Chapter ${c.num} · ${c.title}</h3>${c.code.map(([t,lang,src])=>`<p class="note"><b>${t}</b></p><pre dir="ltr" data-lang="${lang}">${hlCode(src,lang)}</pre>`).join('')}`).join('')}</div></section>
  </div>
  <div class="view" id="v-fin" hidden><header class="chead"><p class="course">IT1390 · Mock finals</p><h1>Mock finals</h1></header>${PASTFIN.map(k=>midHTML(MIDTERMS[k],k+1)).join('')}${FINALS.map((m,k)=>midHTML(m,FN+k)).join('')}</div>
+ ${pqHTML()}
  <div class="view" id="v-mid" hidden><header class="chead"><p class="course">IT1390 · Mock midterms</p><h1>Mock midterms</h1><p class="lead">${MIDTERMS_INTRO}</p></header>${MIDTERMS.map((m,k)=>PASTFIN.includes(k)||GENMID.includes(k)?'':midHTML(m,k+1)).join('')}</div>
  ${[6,7].map(c=>`<div class="view" id="v-q2c${c}" hidden><header class="chead"><p class="course">IT1390 · Quiz 2</p><h1>${QA('كويز 2 · الفصل '+c,'Quiz 2 · Chapter '+c)} (${c===6?'PHP':'JavaScript'})</h1><p class="lead">${QA('التحديد: الفصل '+c+' بس. 3 نماذج، كل نموذج 10 اختيار و5 صح وخطأ وسؤالين كتابة. جاوب وبعدين صحّح، والكتابي يتصحح كل سؤال لحاله.','Scope: chapter '+c+' only. 3 models, each with 10 multiple choice, 5 true/false and 2 written questions. Answer, then grade; each written question is checked on its own.')}</p></header>${QUIZ2[c].map((m,k)=>q2HTML(m,Q2N(c,k),k+1)).join('')}</div>`).join('')}`;
 
@@ -9050,6 +9178,8 @@ function refresh(){
   else if(v==='code'){const tot=CODEX.n,dn=Object.keys(state.ex).filter(x=>/^cx/.test(x)).length;document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent=`Code collection: ${dn} of ${tot}`;rs.textContent='Start the practice again';
     CODEX.L.forEach(([g])=>{const b=document.querySelector(`#cx-${g} .badge`),d=CODEX.G[g].filter(it=>state.ex['cx'+g+'-'+it.k0]).length;if(b)b.textContent=d?`${d}/${CODEX.G[g].length}`:''});
     const fb=document.querySelector('#cx-fin .badge'),fd=CODEX.F.filter((_,k)=>state.ex['cxf-'+k]).length;if(fb)fb.textContent=fd?`${fd}/${CODEX.F.length}`:'';}
+  else if(v==='pq'){const dn=Object.keys(state.ex).filter(x=>/^pq/.test(x)).length;document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent=`Practice Questions: ${dn} / ${PQ.n.all}`;rs.textContent=QA('ابدأ من جديد','Start again');
+    PQ.keys.forEach(s=>{const b=document.querySelector(`#pqs-${s} .badge`),d=PQ.G[s].filter((_,k)=>state.ex['pq'+s+'-'+k]).length;if(b)b.textContent=d?`${d}/${PQ.G[s].length}`:''});}
   else if(v==='rev'){document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent='Final review: '+REVIEW.cards.length+' chapters';rs.textContent='Start from the beginning';}
   else if(v==='mid'){const tried=MIDTERMS.filter((_,k)=>state.mid[k+1]!==undefined).length;
     document.getElementById('dots').innerHTML=MIDTERMS.map((_,k)=>GENMID.includes(k)?'':`<span class="dot ${state.mid[k+1]!==undefined?'on':''}" title="Model ${k+1}"></span>`).join('');
@@ -9061,6 +9191,7 @@ function refresh(){
 function show(view){
   if(!document.getElementById('v-'+view))view='c1';
   if(view==='code'){if(state.view!=='code')CXMODE=null;cxApply();}
+  if(view==='pq'){if(state.view!=='pq')PQMODE=null;pqApply();}
   state.view=view;save();
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+view);
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',t.dataset.view===view?'page':'false'));
@@ -9095,6 +9226,7 @@ function init(){
   CODEX.L.forEach(([g])=>CODEX.G[g].forEach(it=>{const k=it.k0;taskBox(document.getElementById(`cxb-${g}-${k}`),it.w,`cxa-${g}-${k}`,()=>!!state.ex['cx'+g+'-'+k],()=>{state.ex['cx'+g+'-'+k]=1;save();refresh()},(it.reps>1?`<span class="cxrep">Repeated ×${it.reps}</span> `:'')+it.labs.map(l=>`<bdi>${esc(l)}</bdi>`).join(' · '))}));
   CODEX.F.forEach((it,k)=>taskBox(document.getElementById(`cxb-f-${k}`),it.w,`cxa-f-${k}`,()=>!!state.ex['cxf-'+k],()=>{state.ex['cxf-'+k]=1;save();refresh()},`${it.from} · ${it.w.part}`));
   [6,7].forEach(c=>QUIZ2[c].forEach((m,k)=>initQ2(m,Q2N(c,k),k+1)));
+  pqInit();
   refresh();
 }
 document.querySelectorAll('.lesson').forEach(wireLesson);
@@ -9123,13 +9255,14 @@ document.querySelectorAll('form.demo').forEach(f=>{
 });
 document.getElementById('reset').onclick=()=>{const v=state.view;if(v==='rev'){scrollTo(0,0);return}
   if(/^q2c[67]$/.test(v)){const c=v.slice(3);Object.keys(state.q2).filter(k=>k.startsWith('q'+c+'-')).forEach(k=>delete state.q2[k]);Object.keys(state.ex).filter(k=>k.startsWith('q2q'+c+'-')).forEach(k=>delete state.ex[k]);}
+  else if(v==='pq'){Object.keys(state.ex).filter(x=>/^pq/.test(x)).forEach(x=>delete state.ex[x]);}
   else if(v==='code'){Object.keys(state.ex).filter(x=>/^cx/.test(x)).forEach(x=>delete state.ex[x]);}
   else if(v==='fin'){FINALS.map((_,k)=>FN+k).concat(PASTFIN.map(k=>k+1)).forEach(n=>{delete state.mid[n];Object.keys(state.ex).filter(x=>x.indexOf('m'+n+'-')===0).forEach(x=>delete state.ex[x])});}
   else if(v==='mid'){const keep=n=>PASTFIN.includes(n-1);Object.keys(state.mid).filter(x=>+x<FN&&!keep(+x)).forEach(x=>delete state.mid[x]);Object.keys(state.ex).filter(k=>/^m\d+-/.test(k)&&parseInt(k.slice(1))<FN&&!keep(parseInt(k.slice(1)))).forEach(k=>delete state.ex[k]);}
   else{const c=v.slice(1);['quiz','code','seen','read'].forEach(g=>Object.keys(state[g]).filter(k=>k.split('-')[0]===c).forEach(k=>delete state[g][k]));delete state.test[c];Object.keys(state.ex).filter(k=>k.split('-')[0]===c).forEach(k=>delete state.ex[k]);}
   save();init();scrollTo(0,0)};
 init();
-show(/^#(c(?:[1-9]|11)|rev|code|fin|mid)$/.test(location.hash)?location.hash.slice(1):(/^q2c/.test(state.view)?'c3':(state.view||'c1')));
+show(/^#(c(?:[1-9]|11)|rev|code|fin|mid|pq)$/.test(location.hash)?location.hash.slice(1):(/^q2c/.test(state.view)?'c3':(state.view||'c1')));
 
 })();
 </script>

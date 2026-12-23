@@ -433,6 +433,10 @@ ol{padding-left:1.4rem}
 .check.written{margin-top:2rem}
 .wfrom{font-size:.8rem;font-weight:600;color:var(--muted);margin:1.2rem 0 .35rem;text-transform:none}
 .wq textarea:not(:disabled){background:var(--surface)}
+.wp .qparts{list-style:none;padding:0;margin:.6rem 0}.wp .qparts li{display:block;line-height:1.6;padding:.5rem .7rem;margin:.4rem 0;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}.wp .qparts .qk{color:var(--accent)}.wp .qparts .qk{margin-right:.3rem}.wp .qparts .mk{display:inline-block;margin-left:.4rem;font-size:.78rem;color:var(--muted);white-space:nowrap;border:1px solid var(--line);border-radius:10px;padding:0 .45rem}
+.wp p{margin:.4rem 0;line-height:1.65}.wp .qlbl{margin-top:.6rem}.wp .dtab{margin:.4rem 0 .7rem}.qhow{margin:.7rem 0 .2rem;padding:.6rem .8rem;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:6px;font-size:.92rem}.qhow b{display:inline-block;margin-right:.5rem}.qhow .qhowar{color:var(--muted);font-size:.85rem}.qhow p{margin:.3rem 0 0}
+.wq .alab{display:block;margin:.9rem 0 -.5rem;font-size:.85rem;font-weight:600;color:var(--muted)}.wq textarea{min-height:7.5rem;overflow:hidden}.pqfrom{margin:1.6rem 0 .4rem;font-size:1rem;color:var(--accent)}
+
 .numin small{color:var(--muted);font-weight:400}
 
 @media (max-width:620px){
@@ -12121,7 +12125,7 @@ function applySetting(key, val) {
 function render(keep) {
   if (S.wctx) wSync();
   const app = $('#app'), y = window.scrollY;
-  app.innerHTML = S.screen === 'chapters' ? chaptersHTML() : S.screen === 'home' ? homeHTML() : S.screen === 'summary' ? slideHTML() : S.screen === 'set' ? setHTML() : S.screen === 'written' ? writtenHTML() : S.screen === 'review' ? reviewHTML() : S.screen === 'model' ? modelHTML() : specialHTML();
+  app.innerHTML = S.screen === 'chapters' ? chaptersHTML() : S.screen === 'home' ? homeHTML() : S.screen === 'summary' ? slideHTML() : S.screen === 'set' ? setHTML() : S.screen === 'written' ? writtenHTML() : S.screen === 'review' ? reviewHTML() : S.screen === 'model' ? modelHTML() : S.screen === 'pq' ? pqHTML() : specialHTML();
   if (S.screen === 'summary' && finishedReading()) { buildExplore(); toolInit(SLIDES[S.slide]); if (!S.runs[S.slide]) S.runs[S.slide] = newRun(pick5(SLIDES[S.slide].qs)); renderQuiz(); }
   if (S.screen === 'special' || S.screen === 'model') renderQuiz();
   if (keep) window.scrollTo({ top: y, behavior: 'instant' });
@@ -12305,6 +12309,81 @@ function reviewHTML() {
     </div>`;
 }
 
+
+/* ---------- written questions: a clear layout ----------
+   data rows joined with « · » after a «Name (A, B, C):» line become a table, «a) … (2 marks)» parts become a list,
+   SQL lines a code box, and «Write N lines …» goes into a separate «how to type your answer» note */
+function fmtQ(raw) {
+  const L = String(raw || '').split('\n').map(x => x.trim()), out = [], how = [];
+  let txt = [], parts = [];
+  const flushT = () => { if (txt.length) { out.push(blockEn(txt.join('\n'))); txt = []; } };
+  const flushP = () => { if (parts.length) { out.push('<ol class="qparts">' + parts.map(([k, t, m]) => `<li><b class="qk">${esc(k)})</b> <span>${inEn(t)}</span>${m ? `<span class="mk">${esc(m)}</span>` : ''}</li>`).join('') + '</ol>'); parts = []; } };
+  for (let i = 0; i < L.length; i++) {
+    const l = L[i]; let m;
+    if (!l) { flushP(); txt.push(''); continue; }
+    const hm = l.match(/^(.*?)\(([^()]*,[^()]*)\)\s*:\s*(.*)$/);
+    if (hm) {
+      const cols = hm[2].split(',').map(x => x.trim()), rest = hm[3] || L[i + 1] || '';
+      const rows = rest.replace(/\.$/, '').split(/\s+·\s+/).map(r => r.trim().split(/\s+/));
+      if (rows.length >= 2 && rows.every(r => r.length === cols.length)) {
+        flushP(); flushT(); if (hm[1].trim()) out.push(`<p class="qlbl"><b>${inEn(hm[1].trim())}</b></p>`);
+        out.push('<div class="dtab"><table><tr>' + cols.map(c => `<th>${esc(c)}</th>`).join('') + '</tr>' + rows.map(r => '<tr>' + r.map(c => `<td>${esc(c)}</td>`).join('') + '</tr>').join('') + '</table></div>');
+        if (!hm[3]) i++; continue;
+      }
+    }
+    if ((m = l.match(/^\(?([a-hA-H]|[ivx]+)\)\s+(.*?)\s*(\((\d+(?:\.\d+)?)\s*marks?\))?$/))) { flushT(); parts.push([m[1], m[2], m[4] ? m[4] + (m[4] === '1' ? ' mark' : ' marks') : '']); continue; }
+    if (/^(select\b.+\bfrom\b|insert\s+into\b|update\s+\w+\s+set\b|delete\s+from\b|create\s+(table|view|index|unique|or\s+replace|function|trigger|procedure)\b|with\s+\w+\s+as\b)/i.test(l)) { flushP(); flushT(); out.push(`<pre class="code qcode" dir="ltr"><code>${hlCode(l, 'sql')}</code></pre>`); continue; }
+    const HOW = /^(write|type|enter|give your answer|answer with)\b.*\b(lines?|separated|per line|e\.g\.|order|format|spaces?)\b/i;
+    flushP();
+    if ((l.match(/\s·\s/g) || []).length >= 2 && !/^\|/.test(l)) { l.split(/\s+·\s+/).forEach(x => txt.push('• ' + x)); continue; }
+    const sents = /^[•\-|$]|^\d+[.)]\s/.test(l) ? [l] : l.split(/(?<!\b(?:e\.g|i\.e|vs|etc))(?<=[.?])\s+(?=[A-Z(])/);
+    const long = l.length > 150;
+    sents.forEach(x => { if (HOW.test(x)) how.push(x); else if (long) txt.push(x); else txt.push(x); });
+    if (!long) { const keep = sents.filter(x => !HOW.test(x)); if (keep.length > 1) { txt.splice(txt.length - keep.length, keep.length, keep.join(' ')); } }
+  }
+  flushP(); flushT();
+  return out.join('') + (how.length ? `<div class="qhow"><b>How to type your answer</b><span dir="rtl" class="qhowar">طريقة كتابة الجواب</span>${how.map(h => `<p>${inEn(h)}</p>`).join('')}</div>` : '');
+}
+/* model answers written on one line with « · » between the steps: one step per line */
+const fmtSol = s => String(s || '').split('\n').map(l => { const t = l.trim(); if (!t || /^[|$]/.test(t)) return l;
+  let seg = (t.match(/\s·\s/g) || []).length ? t.split(/\s+·\s+/) : [t];
+  seg = seg.flatMap(x => x.length > 110 ? x.split(/(?<!\b(?:e\.g|i\.e|vs|etc))(?<=[.؟?])\s+(?=[0-9A-Z(\u0600-\u06FF])/) : [x]);
+  return seg.length > 1 ? seg.map(x => '- ' + x).join('\n') : l; }).join('\n').replace(/(^|\n)(- )?(Note:|Notes:|ملاحظة:)/g, '\n\n$3');
+const ansRows = w => { const a = String(w.sol || ''); return Math.max(5, Math.min(16, w.lines ? w.lines.length + 3 : Math.ceil(a.length / 48) + 3)); };
+document.addEventListener('input', e => { const t = e.target; if (t && t.matches && t.matches('.wq textarea')) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px'; } });
+
+/* ---------- Practice Questions: every written problem from the past papers, all of them or the finals only ---------- */
+function pqItems(mode) {
+  const out = [], seen = new Set();
+  const add = (w, from) => { const k = String(w.prompt).replace(/\s+/g, ' ').trim(); if (seen.has(k)) return; seen.add(k); out.push(Object.assign({}, w, { from })); };
+  EXAMS.forEach(set => { if (mode === 'fin' && set.id !== 'fin') return; set.papers.forEach(p => { if (!p.past) return;
+    p.sections.forEach(se => { if (se.type === 'prob') se.items.forEach(w => add(w, /midterm|final/i.test(p.label) ? p.label : (set.id === 'fin' ? 'Final' : 'Midterm') + ' · ' + p.label)); }); }); });
+  CHAPTERS.forEach(c => (c.written || []).forEach(w => { if (w.src && (mode === 'all' || /final/i.test(w.src))) add(w, 'Chapter ' + c.num + ' · ' + w.src); }));
+  return out;
+}
+function pqCardHTML() {
+  return `<button class="tcard" data-act="pq"><b>Practice Questions</b><span>Every written problem from past exams · ${pqItems('all').length} questions · all of them or the finals only</span></button>`;
+}
+function pqHTML() {
+  const bar = barHTML('<button class="text" data-act="chapters">&larr; All chapters</button>');
+  if (!S.pqMode) {
+    const a = pqItems('all').length, f = pqItems('fin').length;
+    return `${bar}<div class="kick">Past exams</div><h1>Practice Questions</h1>
+      <p class="lead">Written problems from the past midterms and finals, laid out clearly. Solve on paper, type your answer, then check it or open the model answer.</p>
+      <p class="ar" dir="rtl" style="margin:.2rem 0 1rem">وش تبي تحل؟ اختر واحد:</p>
+      <div class="tests"><button class="tcard pri" data-pq="all"><b>All past written questions</b><span dir="rtl">كل الأسئلة المقالية السابقة</span><span>${a} questions from past midterms and finals</span></button>
+      <button class="tcard" data-pq="fin"><b>Final questions only</b><span dir="rtl">أسئلة الفاينل بس</span><span>${f} questions from past finals</span></button></div>`;
+  }
+  const items = pqItems(S.pqMode), all = S.pqst = S.pqst || {};
+  S.wctx = { items, st: all[S.pqMode] || (all[S.pqMode] = items.map(() => ({ checked: false, got: 0, shown: false }))) };
+  const got = S.wctx.st.reduce((a, x) => a + (x.got || 0), 0), max = items.reduce((a, w) => a + (w.marks || 0), 0), done = S.wctx.st.filter(x => x.checked).length;
+  let last = '';
+  return `${bar}<div class="kick">Practice Questions</div>
+    <h2>${S.pqMode === 'fin' ? 'Final questions only' : 'All past written questions'}</h2>
+    <p class="lead" style="margin:.3rem 0 1.2rem">${items.length} questions${done ? ` · so far ${fmt(got)} / ${fmt(max)} marks on ${done}` : ''} · <button class="text" data-pq="x">Change</button></p>
+    ${items.map((w, i) => { const h = w.from !== last ? `<h3 class="pqfrom">${esc(w.from)}</h3>` : ''; last = w.from; return h + wHTML(w, i); }).join('')}`;
+}
+
 /* ---------- 3.7b Midterm and final papers ----------
    Data: ZB.examSets (data/exams.js). Every paper has the format of the real Midterm 2026 (term 2):
    Question 1 multiple choice (instant feedback) · Question 2 fill the blanks from a word bank · Question 3 written problems.
@@ -12343,7 +12422,7 @@ function examsCardsHTML() {
     <div class="tests">${EXAMS.map(x => {
       const past = x.papers.filter(p => p.past).length, done = x.papers.filter(p => EXP.best[p.id]).length;
       return `<button class="tcard ${x.id === 'mid' ? 'pri' : ''}" data-set0="${x.id}"><b>${x.title}</b><span>${x.scope} · ${past ? past + ' past paper' + (past > 1 ? 's' : '') + ' + ' : ''}${x.papers.length - past} practice models${done ? ` · ${done} done` : ''}</span></button>`;
-    }).join('')}</div>`;
+    }).join('')}${pqCardHTML()}</div>`;
 }
 function setHTML() {
   const x = S.set;
@@ -12420,19 +12499,19 @@ function wHTML(w, i) {
       const r = st.res && st.res.n[j];
       return `<label class="numin ${r === true ? 'ok' : r === false ? 'no' : ''}"><span>${esc(n[0])}${n[2] ? ` <small>(${esc(n[2])})</small>` : ''}</span><input type="text" inputmode="decimal" data-w="${i}" data-j="${j}" value="${esc((st.vals || [])[j] || '')}" ${st.checked ? 'disabled' : ''}>${st.checked ? `<em>${r ? '✓' : 'Answer: ' + esc(n[1])}</em>` : ''}</label>`;
     }).join('')}</div>` : '';
-  const lines = w.lines ? `<textarea rows="${Math.min(8, w.lines.length + 1)}" data-w="${i}" ${st.checked ? 'disabled' : ''} placeholder="One answer per line">${esc(st.val || '')}</textarea>
+  const lines = w.lines ? `<label class="alab">Your answer · one line each</label><textarea rows="${ansRows(w)}" data-w="${i}" ${st.checked ? 'disabled' : ''} placeholder="One answer per line">${esc(st.val || '')}</textarea>
     ${st.checked ? `<div class="lines">${w.lines.map((a, j) => `<div class="${st.res.l[j] ? 'ok' : 'no'}">${st.res.l[j] ? '✓' : 'Expected:'} ${esc(a)}</div>`).join('')}</div>` : ''}` : '';
   const btns = st.checked ? `<span class="wgot">${fmt(st.got)} / ${w.marks} marks</span>` : `<button class="btn sm pri" data-wcheck="${i}">Check my answer</button><button class="text" data-wshow="${i}">Show the solution</button>`;
   return `${wHead(w, i)}${nums}${lines}<div class="row-btns wb">${btns}</div>${st.checked ? wSol(w) : ''}</div>`;
 }
 const wHead = (w, i) => `<div class="wq" id="w-${i}"><div class="wh"><span class="pn">${i + 1}</span><b>${esc(w.title)}</b><span class="tag ty">${fmt(w.marks)} marks</span>${w.ch !== '' && w.ch !== undefined ? `<span class="tag src">Chapter ${esc(w.ch)}</span>` : ''}${w.src ? `<span class="tag src past">Past exam · ${esc(w.src)}</span>` : ''}${w.f >= 2 ? `<span class="tag rep">Repeated ×${w.f}</span>` : ''}</div>
-    <div class="wp">${blockEn(w.prompt)}</div>`;
-const wSol = w => `<div class="wsol"><h4>Model answer</h4>${blockEn(w.sol)}${PREFS.arabic && (w.solAr || w.ar) ? `<div class="ar" dir="rtl">${blockAr(w.solAr || w.ar)}</div>` : ''}</div>`;
+    <div class="wp">${fmtQ(w.prompt)}</div>`;
+const wSol = w => `<div class="wsol"><h4>Model answer</h4>${blockEn(fmtSol(w.sol))}${PREFS.arabic && (w.solAr || w.ar) ? `<div class="ar" dir="rtl">${blockAr(fmtSol(w.solAr || w.ar))}</div>` : ''}</div>`;
 function selfHTML(w, i, st) {
   const btns = !st.shown ? `<button class="btn sm pri" data-wshow="${i}">Show the model answer</button>`
     : st.self === undefined || st.self === null ? `<span class="hint">Compare with your answer:</span><button class="btn sm" data-wself="${i}:1">I got it right</button><button class="btn sm" data-wself="${i}:0.5">Partly right</button><button class="btn sm" data-wself="${i}:0">I missed it</button>`
     : `<span class="wgot">${fmt(st.got)} / ${w.marks} marks</span>`;
-  return `${wHead(w, i)}<textarea rows="4" data-w="${i}" placeholder="Write your answer here (optional), then show the model answer">${esc(st.val || '')}</textarea><div class="row-btns wb">${btns}</div>${st.shown ? wSol(w) : ''}</div>`;
+  return `${wHead(w, i)}<label class="alab">Your answer</label><textarea rows="${ansRows(w)}" data-w="${i}" placeholder="Write your answer here (optional), then show the model answer">${esc(st.val || '')}</textarea><div class="row-btns wb">${btns}</div>${st.shown ? wSol(w) : ''}</div>`;
 }
 function wSync() {
   if (!S.wctx) return;
@@ -12640,6 +12719,7 @@ document.addEventListener('click', e => {
   if (d.set0) return go('set', { set: EXAMS.find(x => x.id === d.set0) });
   if (d.model !== undefined) return openModel(S.set.id, +d.model);
   if (d.gochap) { const [c, sl, k] = d.gochap.split(':'); loadChapter(c); return goPoint(+sl, +k); }
+  if (d.pq) { S.pqMode = d.pq === 'x' ? null : d.pq; render(); return window.scrollTo({ top: 0, behavior: 'instant' }); }
   if (d.wcheck !== undefined) return wCheck(+d.wcheck);
   if (d.bcheck) return bCheck();
   if (d.sortpick) { const [i, k] = d.sortpick.split(':').map(Number); return sortPick(i, k); }
@@ -12665,6 +12745,7 @@ document.addEventListener('click', e => {
     case 'all': return revealMore(true);
     case 'final': return startSpecial('full');
     case 'written': return go('written');
+    case 'pq': S.pqMode = null; return go('pq');
     case 'review': return startSpecial('review');
     case 'menu': S.menu = !S.menu; return render(true);
     case 'reset': return resetProgress();
