@@ -437,7 +437,7 @@ ol{padding-left:1.4rem}
 .wq textarea:not(:disabled){background:var(--surface)}
 .wp .qparts{list-style:none;padding:0;margin:.6rem 0}.wp .qparts li{display:block;line-height:1.6;padding:.5rem .7rem;margin:.4rem 0;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}.wp .qparts .qk{color:var(--accent)}.wp .qparts .qk{margin-right:.3rem}.wp .qparts .mk{display:inline-block;margin-left:.4rem;font-size:.78rem;color:var(--muted);white-space:nowrap;border:1px solid var(--line);border-radius:10px;padding:0 .45rem}
 .wp p{margin:.4rem 0;line-height:1.65}.wp .qlbl{margin-top:.6rem}.wp .dtab{margin:.4rem 0 .7rem}.qhow{margin:.7rem 0 .2rem;padding:.6rem .8rem;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:6px;font-size:.92rem}.qhow b{display:inline-block;margin-right:.5rem}.qhow .qhowar{color:var(--muted);font-size:.85rem}.qhow p{margin:.3rem 0 0}
-.wq .alab{display:block;margin:.9rem 0 -.5rem;font-size:.85rem;font-weight:600;color:var(--muted)}.wq textarea{min-height:7.5rem;overflow:hidden}.wrap:has(.wq){max-width:60rem}.wq{overflow-wrap:break-word;min-width:0}.wq pre,.wq .qcode{white-space:pre-wrap;word-break:break-word;max-width:100%}.wq .dtab{max-width:100%;overflow-x:auto}.wp .qrows table{width:auto;min-width:50%}.wp .qrows td,.wp .qrows th{text-align:center;padding:.3rem .7rem;font-family:var(--mono,monospace);font-size:.85rem}.wp .qbul{margin:.3rem 0 .6rem;padding-left:1.2rem}.wp .qbul li{margin:.2rem 0;line-height:1.55}.wp .qparth{margin:.9rem 0 .3rem;font-weight:700;color:var(--accent)}.wp .qterms li{padding:.35rem .7rem;margin:.25rem 0}.wp .qmatch td{vertical-align:top;line-height:1.5}.wp .qmatch td b{color:var(--accent);margin-right:.25rem}.wp .qcol{margin:.6rem 0 .1rem;font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}.wp .qmhint{font-size:.85rem;color:var(--muted);margin:.2rem 0 .6rem}.qfig{margin:.7rem 0 .4rem}.qfig .figcap{font-size:.8rem;font-weight:700;color:var(--muted);margin:.5rem 0 .2rem;text-transform:uppercase;letter-spacing:.03em}.qfig .dtab table{width:auto;min-width:60%}.qfig .dtab td,.qfig .dtab th{text-align:center;padding:.3rem .6rem}.qfig svg{display:block;max-width:100%;height:auto;margin:.2rem auto}.qfig .sched td{font-family:var(--mono,monospace);font-size:.8rem;text-align:left}.qfig .sched td.t{color:var(--muted);text-align:center}.qfig .sched td:empty{background:color-mix(in srgb,var(--line) 25%,transparent)}.pqfrom{margin:1.6rem 0 .4rem;font-size:1rem;color:var(--accent)}
+.wq .alab{display:block;margin:.9rem 0 -.5rem;font-size:.85rem;font-weight:600;color:var(--muted)}.wq textarea{min-height:7.5rem;overflow:hidden}.wrap:has(.wq){max-width:60rem}.wq{overflow-wrap:break-word;min-width:0}.wq pre,.wq .qcode{white-space:pre-wrap;word-break:break-word;max-width:100%}.wq .dtab{max-width:100%;overflow-x:auto}.wp .qrows table{width:auto;min-width:50%}.wp .qrows td,.wp .qrows th{text-align:center;padding:.3rem .7rem;font-family:var(--mono,monospace);font-size:.85rem}.wp .qbul{margin:.3rem 0 .6rem;padding-left:1.2rem}.wp .qbul li{margin:.2rem 0;line-height:1.55}.wp .qparth{margin:.9rem 0 .3rem;font-weight:700;color:var(--accent)}.wp .qterms li{padding:.35rem .7rem;margin:.25rem 0}.wp .qmatch td{vertical-align:top;line-height:1.5}.wp .qmatch td b{color:var(--accent);margin-right:.25rem}.wp .qcol{margin:.6rem 0 .1rem;font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}.wp .qmatch{margin:.5rem 0}.wp .qmatch table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.88rem}.wp .qmatch th{background:var(--blue-soft);padding:.35rem .5rem;text-align:left;border:1px solid var(--line)}.wp .qmatch td{border:1px solid var(--line);padding:.4rem .5rem;vertical-align:top;line-height:1.45;text-align:left}.wp .qmatch .qk{color:var(--accent);margin-right:.25rem}.wp .qmatch .qma{width:42%}.wp .qmsel{display:block;margin-top:.35rem;font:inherit;font-size:.85rem;padding:.15rem .3rem;border:1px solid var(--line);border-radius:6px;background:var(--surface)}.wp .qmatch td.ok{background:color-mix(in srgb,#16a34a 12%,transparent)}.wp .qmatch td.no{background:color-mix(in srgb,#dc2626 10%,transparent)}.wp .qmscore{font-weight:700;color:var(--ink)}.wp .qmhint{font-size:.85rem;color:var(--muted);margin:.2rem 0 .6rem}.qfig{margin:.7rem 0 .4rem}.qfig .figcap{font-size:.8rem;font-weight:700;color:var(--muted);margin:.5rem 0 .2rem;text-transform:uppercase;letter-spacing:.03em}.qfig .dtab table{width:auto;min-width:60%}.qfig .dtab td,.qfig .dtab th{text-align:center;padding:.3rem .6rem}.qfig svg{display:block;max-width:100%;height:auto;margin:.2rem auto}.qfig .sched td{font-family:var(--mono,monospace);font-size:.8rem;text-align:left}.qfig .sched td.t{color:var(--muted);text-align:center}.qfig .sched td:empty{background:color-mix(in srgb,var(--line) 25%,transparent)}.pqfrom{margin:1.6rem 0 .4rem;font-size:1rem;color:var(--accent)}
 
 .numin small{color:var(--muted);font-weight:400}
 
@@ -11464,11 +11464,11 @@ ZB.examSets = [
   const q3 = reuse(/2026 Q3/, 'Q3', 'Relational algebra');
   if (q3) q3.sol += '\nملاحظة: ورقة الحل المجمّعة تكتب 3 صفوف بس وتنسى خالد (30 < 34)، والأدق 4 صفوف، والأعمار 45 و 35 و 44.';
   const written = [q3,
-    { kind: 'num', marks: 3, ch: '', part: 'Q4 Part 1', src: T1, title: 'Block nested-loop join',
+    { kind: 'num', marks: 2, ch: '', part: 'Q4 Part 1', src: T1, title: 'Block nested-loop join',
       prompt: 'Relation R contains 5,000 tuples (10 tuples per block); relation S contains 2,000 tuples (5 tuples per block). a) Give the number of blocks of R and of S. b) Block nested-loop join, worst case, R as the outer relation: give the number of block transfers and seeks.',
       sol: 'bR = 5000 / 10 = 500 · bS = 2000 / 5 = 400\nworst case: transfers = bR × bS + bR = 500 × 400 + 500 = 200,500 · seeks = 2 × bR = 1,000',
       nums: [['blocks of R', 500], ['blocks of S', 400], ['block transfers', 200500], ['seeks', 1000]], tol: 0.01 },
-    { kind: 'num', marks: 3, ch: '', part: 'Q4 Part 2', src: T1, title: 'External merge sort',
+    { kind: 'num', marks: 2, ch: '', part: 'Q4 Part 2', src: T1, title: 'External merge sort',
       prompt: 'A table has 10,000 pages (blocks). A computer can sort 5 pages at a time (6 buffer pages). Give: a) the number of initial runs, b) the number of merge passes, c) the total I/O cost.',
       sol: 'runs = ⌈10000 / 5⌉ = 2000\npasses = ⌈log₅ 2000⌉ = ⌈4.72⌉ = 5 (merge 5 runs at a time: 6 buffers − 1 for output)\ncost = 2 × 10000 × (1 + 5) = 120,000 I/Os',
       nums: [['initial runs', 2000], ['merge passes', 5], ['total I/O', 120000]], tol: 0.01 },
@@ -12432,7 +12432,9 @@ function reviewHTML() {
 /* ---------- written questions: a clear layout ----------
    data rows joined with « · » after a «Name (A, B, C):» line become a table, «a) … (2 marks)» parts become a list,
    SQL lines a code box, and «Write N lines …» goes into a separate «how to type your answer» note */
-function fmtQ(raw) {
+function fmtQ(raw, w) {
+  /* the answer key of a match question («1 C · 2 F · …», first line of the model answer) */
+  const KEY = {}; String((w && w.sol) || '').split('\n')[0].split(/\s+·\s+/).forEach(x => { const m = x.trim().match(/^(\d{1,2})\s*[→=:-]?\s*([A-J])$/); if (m) KEY[m[1]] = m[2]; });
   const L = [], out = [], how = [];
   /* «Part one — match (10): …» becomes a heading; «… a) … b) …» on one line becomes separate parts */
   String(raw || '').split('\n').map(x => x.trim()).forEach(l => {
@@ -12466,8 +12468,12 @@ function fmtQ(raw) {
       if (/^\d/.test(labs[0][0])) { flushT(); pend = labs; continue; }
       if (pend) {   // numbered terms, then lettered descriptions: the two columns of a match question
         const A = pend; pend = null; flushT();
-        const li = X => '<ol class="qparts qterms">' + X.map(([k, t]) => `<li><b class="qk">${esc(k)}</b> <span>${inEn(t)}</span></li>`).join('') + '</ol>';
-        out.push(`<p class="qcol">Column A · terms</p>${li(A)}<p class="qcol">Column B · descriptions</p>${li(labs)}<p class="qmhint" dir="rtl">طابق كل رقم من العمود A بالحرف المناسب من العمود B، مثال: <bdi dir="ltr">1 → C</bdi></p>`); continue;
+        const n = Math.max(A.length, labs.length), letters = labs.map(x => x[0]), keyed = A.every(a => KEY[a[0]]);
+        let rows = '';
+        for (let k = 0; k < n; k++) { const a = A[k], b = labs[k];
+          const pick = a && keyed ? `<select class="qmsel" data-mk="${KEY[a[0]]}" aria-label="Answer for ${esc(a[0])}"><option value="">—</option>${letters.map(L => `<option>${L}</option>`).join('')}</select>` : '';
+          rows += `<tr><td class="qma">${a ? `<span class="qmt"><b class="qk">${esc(a[0])}</b> ${inEn(a[1])}</span>${pick}` : ''}</td><td class="qmb">${b ? `<b class="qk">${esc(b[0])}</b> ${inEn(b[1])}` : ''}</td></tr>`; }
+        out.push(`<div class="qmatch"><table><tr><th>Column A</th><th>Column B</th></tr>${rows}</table></div><p class="qmhint" dir="rtl">${keyed ? 'اختر لكل مصطلح في العمود A الحرف المناسب من العمود B، ويتصحح على طول.' : 'طابق كل رقم من العمود A بالحرف المناسب من العمود B.'} <span class="qmscore"></span></p>`); continue;
       }
       flushT(); out.push('<ol class="qparts qterms">' + labs.map(([k, t]) => `<li><b class="qk">${esc(k)}</b> <span>${inEn(t)}</span></li>`).join('') + '</ol>'); continue;
     }
@@ -12516,6 +12522,12 @@ const fmtSol = s => String(s || '').split('\n').map(l => { const t = l.trim(); i
   if (seg.length >= 3 && seg.every(x => /^\d{1,2}\s*[→=:-]?\s*[A-J]$/.test(x.trim()))) return '|Term|Answer|\n' + seg.map(x => { const m = x.trim().match(/^(\d{1,2})\s*[→=:-]?\s*([A-J])$/); return `|${m[1]}|${m[2]}|`; }).join('\n') + '\n';
   seg = seg.flatMap(x => x.length > 110 ? x.split(/(?<!\b(?:e\.g|i\.e|vs|etc))(?<=[.؟?])\s+(?=[0-9A-Z(\u0600-\u06FF])/) : [x]);
   return seg.length > 1 ? seg.map(x => '- ' + x).join('\n') : l; }).join('\n').replace(/(^|\n)(- )?(Note:|Notes:|ملاحظة:)/g, '\n\n$3');
+
+/* match questions: each choice is checked at once, with a running score */
+document.addEventListener('change', e => { const t = e.target; if (!t || !t.matches || !t.matches('.qmsel')) return;
+  const td = t.closest('td'); td.classList.remove('ok', 'no'); if (t.value) td.classList.add(t.value === t.dataset.mk ? 'ok' : 'no');
+  const box = t.closest('.wp'), all = box.querySelectorAll('.qmsel'), right = [...all].filter(x => x.value && x.value === x.dataset.mk).length, done = [...all].filter(x => x.value).length;
+  const sc = box.querySelector('.qmscore'); if (sc) sc.textContent = done ? ` · ${right} / ${all.length} صح` : ''; });
 const ansRows = w => { const a = String(w.sol || ''); return Math.max(5, Math.min(16, w.lines ? w.lines.length + 3 : Math.ceil(a.length / 48) + 3)); };
 document.addEventListener('input', e => { const t = e.target; if (t && t.matches && t.matches('.wq textarea')) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px'; } });
 
@@ -12672,7 +12684,7 @@ function wHTML(w, i) {
   return `${wHead(w, i)}${nums}${lines}<div class="row-btns wb">${btns}</div>${st.checked ? wSol(w) : ''}</div>`;
 }
 const wHead = (w, i) => `<div class="wq" id="w-${i}"><div class="wh"><span class="pn">${i + 1}</span><b>${esc(w.title)}</b><span class="tag ty">${fmt(w.marks)} marks</span>${w.ch !== '' && w.ch !== undefined ? `<span class="tag src">Chapter ${esc(w.ch)}</span>` : ''}${w.src ? `<span class="tag src past">Past exam · ${esc(w.src)}</span>` : ''}${w.f >= 2 ? `<span class="tag rep">Repeated ×${w.f}</span>` : ''}</div>
-    <div class="wp">${fmtQ(w.prompt)}</div>${w.fig ? `<div class="qfig">${w.fig}</div>` : ''}`;
+    <div class="wp">${fmtQ(w.prompt, w)}</div>${w.fig ? `<div class="qfig">${w.fig}</div>` : ''}`;
 const wSol = w => `<div class="wsol"><h4>Model answer</h4>${w.solFig ? `<div class="qfig">${w.solFig}</div>` : ''}${blockEn(fmtSol(w.sol))}${PREFS.arabic && (w.solAr || w.ar) ? `<div class="ar" dir="rtl">${blockAr(fmtSol(w.solAr || w.ar))}</div>` : ''}</div>`;
 function selfHTML(w, i, st) {
   const btns = !st.shown ? `<button class="btn sm pri" data-wshow="${i}">Show the model answer</button>`
