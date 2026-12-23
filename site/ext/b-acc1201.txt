@@ -3289,7 +3289,7 @@ const LQP=q=>Array.isArray(q)&&!!q[4]&&(typeof GEN!=='undefined'?!GEN[q[4]]:/^([
 const LQ=qs=>{const mix=a=>a.sort(()=>Math.random()-.5),p=mix(qs.filter(LQP)),r=mix(qs.filter(q=>!LQP(q)));return p.concat(r).slice(0,5)};
 function quiz(box,qs,title,onPass,already){
  let idx=0,right=0,order;
- const fixed=q=>!!q[4]||q[1]===TF;
+ const fixed=q=>q[1]===TF||LQP(q);
  const start=()=>{idx=0;right=0;order=qs.map(q=>fixed(q)?q[1].map((_,k)=>k):shuffle(q[1].map((_,k)=>k)));show()};
  const head=()=>`<div class="boxh"><h3>${title}</h3><span>${Math.min(idx+1,qs.length)} / ${qs.length} · Correct: ${right}</span></div><div class="qbar"><i style="width:${idx/qs.length*100}%"></i></div>`+(idx===0?(()=>{const p=qs.filter(q=>q[4]&&!GEN[q[4]]).length;return `<p class="qmix" dir="rtl">في هذا الاختبار: <b>${p}</b> من اختبارات سابقة، و <b>${qs.length-p}</b> مراجعة عامة بأسلوب الاختبار.</p>`})():'');
  function show(){
