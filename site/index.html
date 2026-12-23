@@ -2050,7 +2050,7 @@ html[data-ui="en"] .morewrap .menu.more{left:auto;right:0;transform-origin:top r
 <script id="zreturn-js">
 /* back to «التدريب التعاوني» or «مساري المهني» once the student has registered (only these two pages, within 30 minutes) */
 (() => {
-  const K = 'study-return-v1', PAGES = ['coop.html', 'career.html', 'gp.html'];
+  const K = 'study-return-v1', PAGES = ['coop.html', 'career.html', 'career-bus.html', 'gp.html'];
   const go = () => {
     let r = null, u = null;
     try { r = JSON.parse(localStorage.getItem(K) || 'null'); u = JSON.parse(localStorage.getItem('study-user-v1') || 'null'); } catch (e) { return true; }
@@ -2189,6 +2189,6 @@ window.__extLoad = cid => window.__EXT_SRC[cid] ? Promise.resolve(window.__EXT_S
 
 <!-- ===================== 3. APP ===================== -->
 <script src="scope.js?v=e89e3ecd7c"></script>
-<script src="app.js?v=d4d51d8f6a"></script>
+<script src="app.js?v=f5b918447e"></script>
 </body>
 </html>

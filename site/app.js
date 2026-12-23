@@ -659,6 +659,30 @@ const CourseUpdates = (() => {
   }
   return { html, seen };
 })();
+/* career page news: a short notice for one college, until the student closes it or opens the page */
+const CareerNews = (() => {
+  const KEY = 'study-career-news-seen-v1', DAYS = 30;
+  const LIST = [
+    { id: 'bus-2026-12-24', col: 'bus', date: '2026-12-24', page: 'career-bus.html',
+      ar: 'صار لكلية إدارة الأعمال «مساري المهني» خاص فيها: خريطة لكل تخصص من التخصصات السبعة (إدارة الأعمال، الاقتصاد، التسويق، التأمين، المحاسبة، المصرفية، التمويل والاستثمار)، و35 شهادة مهنية بأسعارها ودعم «هدف»، واختبار يساعدك تعرف أقرب تخصص لك.',
+      en: 'The Business college now has its own «My career path»: a map for each of the seven majors, 35 professional certificates with prices and HRDF support, and a quiz that finds the major closest to you.' }
+  ];
+  const seenSet = () => { let a = []; try { a = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {} return new Set(Array.isArray(a) ? a : []); };
+  const recent = u => Date.now() - Date.parse(u.date + 'T00:00:00+03:00') < DAYS * 864e5;
+  function list() {
+    if (!getMajor()) return [];
+    const col = curMajor().col.id, s = seenSet();
+    return LIST.filter(u => u.col === col && recent(u) && !s.has(u.id));
+  }
+  function seen(id) { const s = seenSet(); s.add(id); try { localStorage.setItem(KEY, JSON.stringify([...s])); } catch (e) {} }
+  function html() {
+    return list().map(u => `<section class="newc updc" role="status" dir="${DIR()}"><span class="newci" aria-hidden="true">🧭</span>
+      <div class="newcb"><b>${T('جديد: مساري المهني لتخصصك', 'New: a career path for your major')}</b><p class="updt">${esc(T(u.ar, u.en))}</p>
+      <div class="newcl"><button type="button" class="newcc" data-act="caropen" data-upd="${u.id}" data-page="${u.page}">${T('افتح مساري المهني', 'Open my career path')} ←</button></div></div>
+      <button type="button" class="text newcx" data-act="carseen" data-upd="${u.id}" aria-label="${T('إغلاق التنبيه', 'Close the alert')}">✕</button></section>`).join('');
+  }
+  return { html, seen };
+})();
 function landingHTML() {
   if (!getMajor() || MJ.open) return majorGateHTML();
   const P = curMajor(), isIT = P.id === 'it';
@@ -755,7 +779,7 @@ function landingHTML() {
     
     <h1 dir="${DIR()}">${T('أهلًا', 'Hi,')} ${esc(Stats.name())}</h1>${starsHTML()}
     <p class="lead" dir="${DIR()}">${T('وش تبي تذاكر اليوم؟', 'What would you like to study today?')}</p>
-    ${NewCourses.html()}${CourseUpdates.html()}${Replies.cardHTML()}${badgesHTML()}
+    ${NewCourses.html()}${CourseUpdates.html()}${CareerNews.html()}${Replies.cardHTML()}${badgesHTML()}
     ${Dates.toggleHTML()}${Dates.cardHTML()}
     ${planCardHTML()}${Majors.cardHTML()}${CSearch.html()}
     <div class="mjnow" dir="${DIR()}"><span class="mjgi">${MJ_IC[P.col.ic]}</span><span><small>${T('تخصصك', 'Your major')}</small><b>${esc(T(P.ar, P.en))}</b><i>${esc(T(P.col.full[0], P.col.full[1]))}</i></span><button type="button" class="btn pri mjchg" data-act="mjchange">${T('تغيير التخصص', 'Change major')}</button></div>
@@ -1711,6 +1735,8 @@ document.addEventListener('click', e => {
     case 'badgesseen': return Stats.markBadgesSeen();
     case 'newseen': NewCourses.seen(); return render(true);
     case 'updseen': CourseUpdates.seen(d.upd); return render(true);
+    case 'carseen': CareerNews.seen(d.upd); return render(true);
+    case 'caropen': CareerNews.seen(d.upd); location.href = d.page === 'career-bus.html' ? 'career-bus.html' : 'career.html'; return;
     case 'level': return setLevel(d.lv);
     case 'mjcol': MJ.col = +d.i; return render(true);
     case 'mjpick': return setMajor(d.id);
@@ -4346,8 +4372,10 @@ const Dates = (() => {
 function datesBtn() {
   return `<button type="button" class="gear plbtn dtbtn" onclick="Dates.go()" aria-label="${T('مواعيدي', 'My dates')}" title="${T('مواعيدي', 'My dates')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="15.5" cy="15.5" r="2.6"/><path d="M15.5 14.4v1.2l.8.6"/></svg><span>${T('مواعيدي', 'My dates')}</span></button>`;
 }
+/* «مساري المهني»: the business college has its own page, every other college the IT one */
+function careerPage() { try { return curMajor().col.id === 'bus' ? 'career-bus.html' : 'career.html'; } catch (e) { return 'career.html'; } }
 function careerBtn() {
-  return `<button type="button" class="gear plbtn carbtn" onclick="location.href='career.html'" aria-label="${T('مساري المهني', 'My career path')}" title="${T('مساري المهني', 'My career path')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h9"/><path d="m15.5 2.5 2.5 2.5-2.5 2.5"/></svg><span>${T('مساري المهني', 'My career')}</span></button>`;
+  return `<button type="button" class="gear plbtn carbtn" onclick="location.href=careerPage()" aria-label="${T('مساري المهني', 'My career path')}" title="${T('مساري المهني', 'My career path')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h9"/><path d="m15.5 2.5 2.5 2.5-2.5 2.5"/></svg><span>${T('مساري المهني', 'My career')}</span></button>`;
 }
 function coopBtn() {
   return `<button type="button" class="gear plbtn coopbtn" onclick="location.href='coop.html'" aria-label="${T('التدريب التعاوني', 'Cooperative training')}" title="${T('التدريب التعاوني', 'Cooperative training')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18M10.5 12.5v1.5h3v-1.5"/></svg><span>${T('التدريب التعاوني', 'Co-op training')}</span></button>`;
