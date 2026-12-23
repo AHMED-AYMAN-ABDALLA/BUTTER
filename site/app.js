@@ -4812,8 +4812,18 @@ const Reviews = (() => {
     </div>`;
   }
   function paintBox() { const ov = document.getElementById('rvov'); if (ov) ov.innerHTML = boxHTML(); }
+  /* only students who already studied are asked (new visitors are left alone): 20+ minutes of study time on any device
+     of this account, or 3+ saved quiz/test results */
+  function studied() {
+    let sec = 0; try { sec = Stats.studySec() || 0; } catch (e) {}
+    if (sec >= 1200) return true;
+    let n = 0;
+    try { const u = JSON.parse(localStorage.getItem('study-user-v1') || 'null'); n += Object.keys((u && u.b) || {}).length; } catch (e) {}
+    try { const g = JSON.parse(localStorage.getItem('gen-study-v1') || 'null'); n += Object.keys((g && g.best) || {}).length; } catch (e) {}
+    return n >= 3;
+  }
   function show() {
-    if (open || done() || skipped() || !Stats.name() || Stats.banned()) return;
+    if (open || done() || skipped() || !Stats.name() || Stats.banned() || !studied()) return;
     style(); open = true;
     const ov = document.createElement('div'); ov.id = 'rvov'; ov.className = 'rvov'; document.body.appendChild(ov); paintBox();
     ov.addEventListener('click', onClick); ov.addEventListener('input', e => { if (e.target.id !== 'rvtxt') return; const n = document.getElementById('rvn'); if (n) n.textContent = e.target.value.length;
