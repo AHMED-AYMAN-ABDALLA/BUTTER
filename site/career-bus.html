@@ -5,11 +5,11 @@
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700&family=Noto+Naskh+Arabic:wght@500;700&family=IBM+Plex+Sans:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Amiri:wght@700&family=Cairo:wght@700&family=Lalezar&family=Reem+Kufi:wght@600;700&display=swap">
 <script>
 (function () { var t = 'light'; try { var p = JSON.parse(localStorage.getItem('study-prefs') || 'null'); if (p && ['light', 'warm', 'dark'].indexOf(p.theme) >= 0) t = p.theme; } catch (e) {} document.documentElement.dataset.theme = t; })();
 </script>
-<link rel="stylesheet" href="career/bus.css?v=bafbf2ca42">
+<link rel="stylesheet" href="career/bus.css?v=822b05782a">
 <style id="zgate-css">
 #zgate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:1.2rem;background:rgba(14,14,40,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:inherit}
 #zgate .zg{width:min(26rem,100%);background:#fff;color:#17163f;border-radius:22px;padding:1.8rem 1.5rem 1.5rem;text-align:center;box-shadow:0 30px 80px -30px rgba(20,15,80,.6)}
@@ -52,7 +52,7 @@ html.zgated,html.zgated body{overflow:hidden!important}
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="pill" href="index.html" aria-label="الرجوع إلى زبدة">→ <b>زبدة</b></a>
+  <a class="pill" href="index.html" aria-label="الرجوع إلى زبدة"><i class="g g-back" aria-hidden="true"></i> <b>زبدة</b></a>
   <button type="button" class="pill" id="mode" aria-label="تبديل الوضع"></button>
   <nav aria-label="أقسام الصفحة"><a href="#worlds">العوالم</a><a href="#journey">رحلتي</a><a href="#skills">المهارات</a><a href="#library">الشهادات</a><a href="#hadaf">دعم هدف</a></nav>
   <button type="button" class="pill me" data-go="me">ملفي المهني <b id="mebadge">0%</b></button>
@@ -66,7 +66,7 @@ html.zgated,html.zgated body{overflow:hidden!important}
 /* light / dark switch, shared with the platform settings */
 (function () {
   var b = document.getElementById('mode');
-  var paint = function () { var d = document.documentElement.dataset.theme === 'dark'; b.innerHTML = d ? '☀︎ نهاري' : '☾ ليلي'; };
+  var paint = function () { var d = document.documentElement.dataset.theme === 'dark'; b.innerHTML = d ? '<i class="g g-sun" aria-hidden="true"></i> نهاري' : '<i class="g g-moon" aria-hidden="true"></i> ليلي'; };
   b.addEventListener('click', function () { var h = document.documentElement, t = h.dataset.theme === 'dark' ? 'light' : 'dark'; h.dataset.theme = t;
     try { var p = JSON.parse(localStorage.getItem('study-prefs') || '{}') || {}; p.theme = t; localStorage.setItem('study-prefs', JSON.stringify(p)); } catch (e) {} paint(); });
   paint();

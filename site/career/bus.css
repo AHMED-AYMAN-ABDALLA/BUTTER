@@ -2,9 +2,10 @@
    Zubda base look for the gateway, and seven world themes (.t-ba … .t-fin) that each set their own colours,
    type, pattern and section shapes. Every theme has a light and a dark palette. */
 :root{
-  --f-ui:'IBM Plex Sans Arabic','Readex Pro',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
-  --f-head:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;
-  --f-num:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --mu:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23000%22 stroke=%22%23000%22 stroke-width=%220%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 6 20 18H4z%22/%3E%3C/svg%3E");--mh:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z%22/%3E%3C/svg%3E");--md:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23000%22 stroke=%22%23000%22 stroke-width=%220%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 4 20 12 12 20 4 12z%22/%3E%3C/svg%3E");
+  --f-ui:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --f-head:'Noto Kufi Arabic','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --f-num:'IBM Plex Sans Arabic',system-ui,sans-serif;
   --r:18px;--ease:cubic-bezier(.2,.75,.2,1)
 }
 :root[data-theme="light"],:root[data-theme="warm"]{--bg:#F6F5FB;--surface:#fff;--surface2:#F1F0F9;--ink:#14143A;--muted:#5D5F86;--line:#E4E3F2;--acc:#5B46F5;--acc2:#22A6C9;--gold:#C9A34E;--ok:#0E9F6E;--okbg:#DFF6EC;--bad:#D6455B;--badbg:#FDE6EA;--shadow:rgba(30,25,90,.14);--glass:rgba(255,255,255,.75)}
@@ -56,7 +57,7 @@ a{color:inherit}
 .gate{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;min-height:calc(100svh - 120px);padding:26px 0 10px}
 .gate .kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--acc);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:4px 13px}
 .gate .kick i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--okbg)}
-.gate h1{font-size:clamp(2.1rem,5.4vw,3.7rem);font-weight:700;margin:16px 0 12px;letter-spacing:-.01em}
+.gate h1{font-size:clamp(2.1rem,5.4vw,3.6rem);font-weight:700;margin:16px 0 12px;line-height:1.45}
 .gate h1 em{font-style:normal;background:linear-gradient(110deg,var(--acc),var(--acc2) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .gate .lead{color:var(--muted);font-size:1.07rem;max-width:34rem}
 .gate .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
@@ -495,19 +496,19 @@ footer.ft{margin-top:60px;text-align:center;color:var(--muted);font-size:.85rem}
 .t-eco .wbody{background:linear-gradient(var(--w-line) 1px,transparent 1px) 0 0/100% 48px,linear-gradient(90deg,var(--w-line) 1px,transparent 1px) 0 0/48px 100%;background-blend-mode:normal}
 .t-eco .wbody{background-color:transparent}
 .t-eco .wc{border-inline-start:3px solid var(--w-a)}
-.t-eco .wsec>header .n::after{content:" ▲";color:var(--w-a)}
+.t-eco .wsec>header .n::after{content:"";display:inline-block;width:.7em;height:.7em;margin-inline-start:.4em;background:var(--w-a);-webkit-mask:var(--mu) center/contain no-repeat;mask:var(--mu) center/contain no-repeat}
 /* 3 · Marketing: purple, orange and pink; bold and playful */
-.t-mkt{--w-bg:#FFF5F0;--w-surface:#FFFFFF;--w-ink:#1D0F33;--w-muted:#6B5A7F;--w-line:#F0DCE6;--w-a:#7B2FF7;--w-b:#FF6B2C;--w-c:#FF2E88;--w-soft:#F7ECFF;--w-font:'Readex Pro',sans-serif;--w-hfont:'Readex Pro',sans-serif;--w-rad:26px;--w-rad-s:99px;--w-shadow:8px 8px 0 color-mix(in srgb,var(--w-c) 30%,transparent)}
+.t-mkt{--w-bg:#FFF5F0;--w-surface:#FFFFFF;--w-ink:#1D0F33;--w-muted:#6B5A7F;--w-line:#F0DCE6;--w-a:#7B2FF7;--w-b:#FF6B2C;--w-c:#FF2E88;--w-soft:#F7ECFF;--w-font:'IBM Plex Sans Arabic',sans-serif;--w-hfont:'Lalezar','Noto Kufi Arabic',sans-serif;--w-rad:26px;--w-rad-s:99px;--w-shadow:8px 8px 0 color-mix(in srgb,var(--w-c) 30%,transparent)}
 :root[data-theme="dark"] .t-mkt{--w-bg:#120A1F;--w-surface:#1D1230;--w-ink:#FFF1FA;--w-muted:#C3AFD6;--w-line:#36234F;--w-a:#A67BFF;--w-b:#FF8A55;--w-c:#FF5CA8;--w-soft:#271840;--w-on:#120A1F}
 .t-mkt .wsec>header h2{font-weight:700;font-size:clamp(1.6rem,4vw,2.4rem)}
 .t-mkt .wsec>header h2::after{content:"";display:block;height:8px;width:70px;margin-top:6px;border-radius:9px;background:linear-gradient(90deg,var(--w-a),var(--w-c),var(--w-b))}
 .t-mkt .wbtn{background:linear-gradient(120deg,var(--w-a),var(--w-c));border-radius:99px}
 .t-mkt .wsec:nth-of-type(even) .wc{transform:rotate(-.4deg)}
 /* 4 · Insurance and risk: dark blue, turquoise and silver; shields and networks */
-.t-ins{--w-bg:#EEF3F7;--w-surface:#FFFFFF;--w-ink:#0B1D33;--w-muted:#536479;--w-line:#D3DDE6;--w-a:#0F2A4D;--w-b:#11A99A;--w-c:#A9B6C3;--w-soft:#E5EEF3;--w-font:'IBM Plex Sans Arabic',sans-serif;--w-hfont:'Noto Kufi Arabic',sans-serif;--w-rad:4px;--w-rad-s:4px}
+.t-ins{--w-bg:#EEF3F7;--w-surface:#FFFFFF;--w-ink:#0B1D33;--w-muted:#536479;--w-line:#D3DDE6;--w-a:#0F2A4D;--w-b:#11A99A;--w-c:#A9B6C3;--w-soft:#E5EEF3;--w-font:'IBM Plex Sans Arabic',sans-serif;--w-hfont:'Cairo','Noto Kufi Arabic',sans-serif;--w-rad:4px;--w-rad-s:4px}
 :root[data-theme="dark"] .t-ins{--w-bg:#05101D;--w-surface:#0B1C30;--w-ink:#E8F1F8;--w-muted:#93A7BA;--w-line:#1A2F48;--w-a:#2DD4BF;--w-b:#5FA8FF;--w-soft:#0F243B;--w-on:#05101D}
 .t-ins .wc{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
-.t-ins .wsec>header h2::before{content:"⬡ ";color:var(--w-b)}
+.t-ins .wsec>header h2::before{content:"";display:inline-block;width:.75em;height:.75em;margin-inline-end:.35em;vertical-align:-.02em;background:var(--w-b);-webkit-mask:var(--mh) center/contain no-repeat;mask:var(--mh) center/contain no-repeat}
 /* 5 · Accounting: deep navy, white and gold; ledgers and tables */
 .t-acc{--w-bg:#FAF9F4;--w-surface:#FFFFFF;--w-ink:#0A1A33;--w-muted:#59627A;--w-line:#E3E0D4;--w-a:#0A1F44;--w-b:#B8913A;--w-c:#B3362E;--w-soft:#F3F1E9;--w-font:'IBM Plex Sans Arabic',sans-serif;--w-hfont:'Noto Naskh Arabic',serif;--w-rad:2px;--w-rad-s:2px;--w-shadow:none}
 :root[data-theme="dark"] .t-acc{--w-bg:#07101E;--w-surface:#0E1C31;--w-ink:#F1F3F8;--w-muted:#9FAAC2;--w-line:#1E2E48;--w-a:#C9D7F2;--w-b:#D9B866;--w-c:#FF7A6E;--w-soft:#12233C;--w-on:#07101E}
@@ -515,16 +516,16 @@ footer.ft{margin-top:60px;text-align:center;color:var(--muted);font-size:.85rem}
 .t-acc .wsec>header{border-bottom:3px double var(--w-ink);padding-bottom:10px}
 .t-acc .wsec>header h2{font-weight:700}
 /* 6 · Banking: midnight blue, gold and silver; institutional architecture */
-.t-bnk{--w-bg:#F4F3EE;--w-surface:#FFFFFF;--w-ink:#0B1530;--w-muted:#56607A;--w-line:#E1DED3;--w-a:#0C1B3F;--w-b:#B8944B;--w-c:#A7AFBD;--w-soft:#EEECE4;--w-font:'IBM Plex Sans Arabic',sans-serif;--w-hfont:'Noto Naskh Arabic',serif;--w-rad:10px;--w-rad-s:6px}
+.t-bnk{--w-bg:#F4F3EE;--w-surface:#FFFFFF;--w-ink:#0B1530;--w-muted:#56607A;--w-line:#E1DED3;--w-a:#0C1B3F;--w-b:#B8944B;--w-c:#A7AFBD;--w-soft:#EEECE4;--w-font:'IBM Plex Sans Arabic',sans-serif;--w-hfont:'Amiri','Noto Naskh Arabic',serif;--w-rad:10px;--w-rad-s:6px}
 :root[data-theme="dark"] .t-bnk{--w-bg:#040917;--w-surface:#0B142C;--w-ink:#F2EFE6;--w-muted:#A3A9BB;--w-line:#1C2647;--w-a:#D8B56A;--w-b:#A7B5D8;--w-soft:#101B38;--w-on:#040917}
 .t-bnk .wc{border:1px solid var(--w-line);outline:1px solid color-mix(in srgb,var(--w-b) 45%,transparent);outline-offset:-6px}
 .t-bnk .wsec>header{text-align:center;justify-content:center;flex-direction:column;align-items:center}
-.t-bnk .wsec>header h2::before,.t-bnk .wsec>header h2::after{content:"◆";color:var(--w-b);font-size:.55em;margin:0 10px;vertical-align:middle}
+.t-bnk .wsec>header h2::before,.t-bnk .wsec>header h2::after{content:"";display:inline-block;width:.4em;height:.4em;margin:0 12px;vertical-align:middle;background:var(--w-b);-webkit-mask:var(--md) center/contain no-repeat;mask:var(--md) center/contain no-repeat}
 /* 7 · Finance and investment: luxury black, emerald and gold; markets and growth */
-.t-fin{--w-bg:#F2F4F1;--w-surface:#FFFFFF;--w-ink:#0A0F0D;--w-muted:#58645D;--w-line:#DCE3DE;--w-a:#0A7F5A;--w-b:#B8913A;--w-c:#0A0F0D;--w-soft:#E8EFEA;--w-font:'Readex Pro',sans-serif;--w-hfont:'Readex Pro',sans-serif;--w-rad:16px;--w-rad-s:10px}
+.t-fin{--w-bg:#F2F4F1;--w-surface:#FFFFFF;--w-ink:#0A0F0D;--w-muted:#58645D;--w-line:#DCE3DE;--w-a:#0A7F5A;--w-b:#B8913A;--w-c:#0A0F0D;--w-soft:#E8EFEA;--w-font:'IBM Plex Sans Arabic',sans-serif;--w-hfont:'Reem Kufi','Noto Kufi Arabic',sans-serif;--w-rad:16px;--w-rad-s:10px}
 :root[data-theme="dark"] .t-fin,.t-fin.force-dark{--w-bg:#040605;--w-surface:#0D1310;--w-ink:#ECF2EE;--w-muted:#93A399;--w-line:#1B2620;--w-a:#22D49A;--w-b:#D9B866;--w-soft:#111A15;--w-on:#040605}
 .t-fin .wc{background:linear-gradient(160deg,color-mix(in srgb,var(--w-a) 6%,var(--w-surface)),var(--w-surface));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.t-fin .wsec>header h2{letter-spacing:-.01em}
+
 .t-fin .wsec>header .n{color:var(--w-a)}
 /* motion used by the world drawings */
 .draw{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);animation:draw 2.2s var(--ease) .2s forwards}
@@ -547,3 +548,61 @@ footer.ft{margin-top:60px;text-align:center;color:var(--muted);font-size:.85rem}
 .t-mkt .wbtn.ghost{background:transparent}
 .orbit{overflow:visible;max-width:100%}
 .gate{overflow:hidden}
+
+/* ---------- drawn glyphs (instead of text symbols) */
+.g{display:inline-block;width:1em;height:1em;vertical-align:-.14em;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;flex:0 0 auto}
+.g-ok{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m5 12.5 4.5 4.5L19 7.5%22/%3E%3C/svg%3E")}
+.g-no{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6.5 6.5l11 11M17.5 6.5l-11 11%22/%3E%3C/svg%3E")}
+.g-x{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7 7l10 10M17 7 7 17%22/%3E%3C/svg%3E")}
+.g-go{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M19 12H5M11 6l-6 6 6 6%22/%3E%3C/svg%3E")}
+.g-back{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 12h14M13 6l6 6-6 6%22/%3E%3C/svg%3E")}
+.g-ext{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4%22/%3E%3C/svg%3E")}
+.g-dot{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23000%22 stroke=%22%23000%22 stroke-width=%220%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%225%22/%3E%3C/svg%3E")}
+.g-bul{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23000%22 stroke=%22%23000%22 stroke-width=%220%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%223.2%22/%3E%3C/svg%3E")}
+.g-info{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Cpath d=%22M12 11v6M12 7.5v.01%22/%3E%3C/svg%3E")}
+.g-warn{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3.5 2.5 20h19z%22/%3E%3Cpath d=%22M12 10v4.5M12 17.5v.01%22/%3E%3C/svg%3E")}
+.g-star{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23000%22 stroke=%22%23000%22 stroke-width=%221%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z%22/%3E%3C/svg%3E")}
+.g-hex{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z%22/%3E%3C/svg%3E")}
+.g-dia{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23000%22 stroke=%22%23000%22 stroke-width=%220%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 4 20 12 12 20 4 12z%22/%3E%3C/svg%3E")}
+.g-up{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23000%22 stroke=%22%23000%22 stroke-width=%220%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 6 20 18H4z%22/%3E%3C/svg%3E")}
+.g-sun{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224.2%22/%3E%3Cpath d=%22M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4%22/%3E%3C/svg%3E")}
+.g-moon{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z%22/%3E%3C/svg%3E")}
+.g-dot{width:.55em;height:.55em;vertical-align:.05em}.g-bul{width:.5em;height:.5em;vertical-align:.1em;margin-inline-end:.3em}
+.g-back,.g-go{width:1.05em}
+.ico .f{fill:currentColor;stroke:none;opacity:.18}
+.ico{overflow:visible}
+
+/* ---------- quieter, hand-made finish: solid colours, no glow, Arabic type rhythm */
+body{line-height:1.85}
+h1,h2,h3,h4{line-height:1.5;letter-spacing:0;font-weight:700}
+p,li,small{text-wrap:pretty}
+.gate h1 em{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 38%,transparent) 62%,color-mix(in srgb,var(--gold) 38%,transparent) 92%,transparent 92%);-webkit-background-clip:border-box;background-clip:border-box;color:var(--acc);padding:0 .08em}
+.gate .kick{border-radius:6px}
+.gate .kick i{width:14px;height:2px;border-radius:0;background:var(--gold);box-shadow:none}
+.btn.pri{background:var(--acc);box-shadow:none}
+.btn.pri:hover{transform:none;background:color-mix(in srgb,var(--acc) 86%,var(--ink))}
+.btn{border-radius:10px}
+.pill.me{background:var(--ink);color:var(--bg)}
+.pill.me b{background:color-mix(in srgb,var(--bg) 18%,transparent)}
+.orb{background:var(--o);box-shadow:0 0 0 5px color-mix(in srgb,var(--o) 14%,transparent);border:2px solid var(--surface)}
+.orb span{font-family:var(--f-ui);font-weight:600}
+.orbit .core{background:var(--surface);box-shadow:none}
+.orbit .core b{font-family:var(--f-head)}
+.jst.cur .dot{animation:none;box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 15%,transparent)}
+.jst.done .dot{background:var(--acc)}
+.ring .fgc{stroke:var(--acc)}
+.pbar i b{background:var(--acc)}
+.card{box-shadow:0 1px 0 var(--line)}
+.wcard:hover{box-shadow:0 18px 40px -34px var(--w-ink)}
+.glow{filter:none}
+.t-mkt .wbtn{background:var(--w-a)}
+.t-mkt .wsec>header h2::after{height:6px;border-radius:0;background:linear-gradient(90deg,var(--w-a) 0 33%,var(--w-c) 33% 66%,var(--w-b) 66%)}
+.t-mkt .wsec>header h2,.t-mkt .whero h1{font-weight:400;letter-spacing:0}
+.t-bnk .whero h1,.t-bnk .wsec>header h2,.t-acc .wsec>header h2,.t-acc .whero h1{font-weight:700;line-height:1.6}
+.t-fin .whero h1,.t-fin .wsec>header h2{font-weight:700}
+.whero h1{line-height:1.45}
+.wcard h3{line-height:1.5}
+.qzi em,.score,.stat b{font-family:var(--f-num)}
+.ico{width:1.15em;height:1.15em;vertical-align:-.2em}
+.wbar .back{gap:6px}
+.wbar .back .ico{width:17px;height:17px}

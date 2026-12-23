@@ -26,34 +26,35 @@ const toast = t => { let el = $('#toast'); if (!el) { el = document.createElemen
 
 /* ---------- icons */
 const IP = {
-  brief: '<rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17"/>',
-  chart: '<path d="M4 20h16M7 16v-4M11.5 16V8M16 16v-6.5"/><path d="m6 9 4.5-4 3.5 3 4-4"/>',
-  mega: '<path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>',
-  shield: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
-  calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="3.5" rx=".8"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/>',
-  bank: '<path d="M3.5 9.5 12 4l8.5 5.5z"/><path d="M5.5 10v7M9.5 10v7M14.5 10v7M18.5 10v7M3.5 20h17"/>',
-  trend: '<path d="M4 20h16"/><path d="m5 15 4.5-4.5 3.5 3L19 7"/><path d="M15 7h4v4"/>',
-  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
-  people: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/>',
-  rocket: '<path d="M12 15c-2-2-2.5-6 2-10.5 2-2 5-2 5.5-1.5S19.5 7 17.5 9C13 13.5 9 13 7 11"/><path d="M9 13l-4 1 1-4M11 15l-1 4 4-1"/>',
-  compass: '<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
-  book: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
-  scale: '<path d="M12 4v16M6 20h12M5 7h14"/><path d="m5 7-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
-  db: '<ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v13c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-13M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/>',
-  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',
-  star: '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',
-  pen: '<path d="M14.5 5.5l4 4L8 20H4v-4z"/><path d="M12.5 7.5l4 4"/>',
-  search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/>',
-  file: '<path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5M9 13h6M9 16.5h4"/>',
-  check: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/>',
-  hand: '<path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11M10 10V5a1.5 1.5 0 0 1 3 0v5M13 10.5V6.5a1.5 1.5 0 0 1 3 0v6.5c0 4-2.5 7-6 7-3 0-4.5-1.5-6-4l-1.2-2a1.5 1.5 0 0 1 2.4-1.8L7 14"/>',
-  pie: '<path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15 2.8A8.5 8.5 0 0 1 21.2 9H15z"/>',
-  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.3-3.5-8.5s1.1-6 3.5-8.5z"/>',
-  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-  umb: '<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6.5a2 2 0 0 0 4 0"/>',
-  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
+  brief: '<path class="f" d="M3.5 12.5h17v5.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/><rect x="3.5" y="7" width="17" height="12.5" rx="1.5"/><path d="M9 7V5.6c0-.9.7-1.6 1.6-1.6h2.8c.9 0 1.6.7 1.6 1.6V7M3.5 12.5h17M11 12.5v2h2v-2"/>',
+  chart: '<path class="f" d="M5 20v-5h3v5zM10.5 20v-8.5h3V20zM16 20V8h3v12z"/><path d="M3.5 20.5h17M5 20v-5h3v5M10.5 20v-8.5h3V20M16 20V8h3v12"/><path d="m4.5 10.5 5-4 3.5 2.5 6-5"/>',
+  mega: '<path class="f" d="M13 5 7 9H5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h2l6 4z"/><path d="M13 5 7 9H5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h2l6 4zM7.5 15l1.2 4.5"/><path d="M16.3 9.2a4 4 0 0 1 0 5.6M18.8 6.8a7.4 7.4 0 0 1 0 10.4"/>',
+  shield: '<path class="f" d="M12 3.2 4.8 6v5.6c0 4.4 3 8 7.2 9.2 4.2-1.2 7.2-4.8 7.2-9.2V6z"/><path d="M12 3.2 4.8 6v5.6c0 4.4 3 8 7.2 9.2 4.2-1.2 7.2-4.8 7.2-9.2V6z"/><path d="m9 12.2 2.1 2.1 4-4.1"/>',
+  calc: '<rect class="f" x="7.5" y="5.5" width="9" height="4" rx=".6"/><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="7.5" y="5.5" width="9" height="4" rx=".6"/><path d="M8.5 13h1M11.5 13h1M14.5 13h1M8.5 16.5h1M11.5 16.5h1M14.5 16.5h1"/>',
+  bank: '<path class="f" d="M3.5 9.5 12 4.2l8.5 5.3z"/><path d="M3.5 9.5 12 4.2l8.5 5.3zM5.5 10.5v6.5M9.5 10.5v6.5M14.5 10.5v6.5M18.5 10.5v6.5M3.5 17.5h17M2.5 20.5h19"/>',
+  trend: '<path class="f" d="M4 20v-3.5l5-5 3.5 3L19 8v12z"/><path d="M3.5 20.5h17"/><path d="m4.5 16 5-5 3.5 3L19 7.5"/><path d="M15 7.5h4v4"/>',
+  flag: '<path class="f" d="M5.5 4.5h11l-2 3.8 2 3.7h-11z"/><path d="M5.5 21V4.5h11l-2 3.8 2 3.7h-11"/>',
+  gear: '<circle class="f" cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
+  people: '<circle class="f" cx="9" cy="8.5" r="3"/><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M15.5 6a2.6 2.6 0 0 1 0 5.2M17 14.2a4.6 4.6 0 0 1 3.5 4.6"/>',
+  rocket: '<path class="f" d="M14 4.5c2-2 5-2 5.5-1.5s.5 3.5-1.5 5.5L13 13.5 10.5 11z"/><path d="M10.5 11 14 4.5c2-2 5-2 5.5-1.5s.5 3.5-1.5 5.5L13 13.5z"/><path d="M10.5 11 7 10.5 4.5 13l4 .5M13 13.5l.5 3.5-2.5 2.5-.5-4M5 19l2.5-2.5"/>',
+  compass: '<path class="f" d="m15.5 8.5-2 5-5 2 2-5z"/><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+  book: '<path class="f" d="M12 6v14c-1.6-1.2-4-1.8-7.5-1.8V4.2C8 4.2 10.4 4.8 12 6z"/><path d="M12 6v14M12 6c-1.6-1.2-4-1.8-7.5-1.8v14c3.5 0 5.9.6 7.5 1.8 1.6-1.2 4-1.8 7.5-1.8v-14C16 4.2 13.6 4.8 12 6z"/>',
+  scale: '<path class="f" d="M2.8 13.5h4.4a2.2 2.2 0 0 1-4.4 0zM16.8 13.5h4.4a2.2 2.2 0 0 1-4.4 0z"/><path d="M12 4v16M7 20.5h10M5 7.5h14M5 7.5l-2.2 6h4.4zM19 7.5l-2.2 6h4.4z"/>',
+  db: '<ellipse class="f" cx="12" cy="6" rx="7" ry="2.7"/><ellipse cx="12" cy="6" rx="7" ry="2.7"/><path d="M5 6v12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V6M5 12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7"/>',
+  target: '<circle class="f" cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/>',
+  star: '<path class="f" d="m12 3.6 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/><path d="m12 3.6 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/>',
+  pen: '<path class="f" d="M14.5 5.5l4 4L8 20H4v-4z"/><path d="M14.5 5.5l4 4L8 20H4v-4zM12.5 7.5l4 4M4 20l4-4"/>',
+  search: '<circle class="f" cx="10.5" cy="10.5" r="6"/><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>',
+  file: '<path class="f" d="M14 3.5V8h4.5z"/><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8zM14 3.5V8h4.5M9 12.5h6M9 16h4"/>',
+  check: '<circle class="f" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/>',
+  hand: '<path d="M3 13.5h2.5v6H3zM5.5 14.5l3.8-1.6c.7-.3 1.5-.3 2.2 0l2.8 1.1a1.4 1.4 0 0 1-1 2.6H10.5M5.5 18.5H14l5.2-3.4a1.5 1.5 0 0 0-1.6-2.5l-3.8 2"/><circle class="f" cx="15.5" cy="6.5" r="3"/><circle cx="15.5" cy="6.5" r="3"/>',
+  pie: '<path class="f" d="M13 3v8h8a8 8 0 0 0-8-8z"/><path d="M13 3v8h8a8 8 0 0 0-8-8zM10.5 5.2A8 8 0 1 0 18.8 13.5H10.5z"/>',
+  globe: '<circle class="f" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.3 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.3-3.4-8.5s1.1-6.1 3.4-8.5z"/>',
+  user: '<circle class="f" cx="12" cy="8" r="4"/><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+  umb: '<path class="f" d="M3 12a9 9 0 0 1 18 0z"/><path d="M3 12a9 9 0 0 1 18 0zM12 12v6.5a2 2 0 0 1-4 0M12 3v.5"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
 };
-const ic = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[k] || IP.star}</svg>`;
+const ic = k => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[k] || IP.star}</svg>`;
 
 /* ---------- the seven themes: shape of the career map, order of the sections, orb colour, icon */
 const SEC = { discover: 'اكتشف مجالك', map: 'المسارات الوظيفية', certs: 'الشهادات المهنية', skills: 'المهارات المطلوبة', quiz: 'اختبر نفسك', sim: 'المحاكاة العملية', cv: 'جهّز سيرتك الذاتية', interview: 'استعد للمقابلات', opps: 'الفرص الوظيفية', gallery: 'معرض الإنجازات' };
@@ -165,7 +166,7 @@ const ART = {
     <g stroke="var(--w-line)">${Array.from({ length: 13 }, (_, i) => `<path d="M50 ${60 + i * 20}H350"/>`).join('')}</g>
     <path d="M290 20V320M230 20V320" stroke="var(--w-line)"/><path d="M84 20V320M88 20V320" stroke="var(--w-c)" stroke-width="1.2"/>
     <path d="M50 52H350" stroke="var(--w-a)" stroke-width="2"/>
-    <g fill="var(--w-muted)" font-family="IBM Plex Sans, sans-serif" font-size="11">${[80, 100, 120, 160, 180, 220, 240].map((y, i) => `<text x="342" y="${y + 14}" text-anchor="end">${['12,500', '8,000', '3,000', '60,000', '4,000', '50,000', '9,600'][i]}</text><text x="282" y="${y + 14}" text-anchor="end">${i % 2 ? '' : '—'}</text>`).join('')}</g>
+    <g fill="var(--w-muted)" font-family="IBM Plex Sans Arabic, sans-serif" font-size="11">${[80, 100, 120, 160, 180, 220, 240].map((y, i) => `<text x="342" y="${y + 14}" text-anchor="end">${['12,500', '8,000', '3,000', '60,000', '4,000', '50,000', '9,600'][i]}</text><text x="282" y="${y + 14}" text-anchor="end">${i % 2 ? '' : '—'}</text>`).join('')}</g>
     <path d="M230 286H350M230 291H350" stroke="var(--w-a)"/>
     <text x="140" y="250" font-size="120" font-family="Noto Naskh Arabic, serif" fill="var(--w-b)" opacity=".85" class="float">Σ</text>
     <path class="draw" style="--len:80" d="m110 120 14 14 26-30" fill="none" stroke="var(--w-good)" stroke-width="5" stroke-linecap="round"/></svg>`,
@@ -316,14 +317,14 @@ const HS = {
   worlds: () => `<section class="hs" id="worlds"><div class="sh"><span class="tag">العوالم السبعة</span><h2>كل تخصص عالم مختلف</h2><p>ادخل عالم تخصصك: هوية خاصة، وخريطة وظائف، ومحاكاة من واقع المجال.</p></div>
     <div class="wgrid">${M.worlds.map(w => `<button type="button" class="wcard t-${w.theme}" data-w="${w.id}">
       <div class="art">${art(w.theme)}</div><span class="ic">${ic(TH[w.theme].icon)}</span><span class="wn">${esc(w.world || '')}</span><h3>${esc(w.ar)}</h3><p>${bd(w.intro)}</p>
-      <div class="go"><b>ادخل العالم ←</b><small>${w.jobs.length} وظائف · ${w.certs.length} شهادات</small></div></button>`).join('')}</div></section>`,
+      <div class="go"><b>ادخل العالم <i class="g g-go" aria-hidden="true"></i></b><small>${w.jobs.length} وظائف · ${w.certs.length} شهادات</small></div></button>`).join('')}</div></section>`,
   journey: () => { const J = journey(), done = J.filter(x => x.done).length;
     return `<section class="hs" id="journey"><div class="sh"><span class="tag">رحلتك المهنية</span><h2>من الجامعة إلى سوق العمل</h2><p>سبع محطات تبني ملفك خطوة خطوة. كل محطة تنحسب من نشاطك الفعلي هنا. ${S.major ? `أنجزت <b class="num">${done}</b> من 7.` : ''}</p></div>
     <div class="card journey" style="padding:24px 18px"><svg class="road" viewBox="0 0 700 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 32 C 150 -10, 200 80, 300 32 S 450 -10, 650 32"/><path class="done" d="M50 32 C 150 -10, 200 80, 300 32 S 450 -10, 650 32" pathLength="100" style="stroke-dasharray:${done / 7 * 100} 100"/></svg>
-      <div class="jsteps">${J.map((x, i) => `<button type="button" class="jst${x.done ? ' done' : ''}${x.cur ? ' cur' : ''}" data-step="${x.go}"><span class="dot">${x.done ? '✓' : i + 1}</span><span><b>${x.t}</b><small>${x.d}</small></span></button>`).join('')}</div></div></section>`; },
+      <div class="jsteps">${J.map((x, i) => `<button type="button" class="jst${x.done ? ' done' : ''}${x.cur ? ' cur' : ''}" data-step="${x.go}"><span class="dot">${x.done ? '<i class="g g-ok" aria-hidden="true"></i>' : i + 1}</span><span><b>${x.t}</b><small>${x.d}</small></span></button>`).join('')}</div></div></section>`; },
   featured: () => { const f = M.certs.filter(c => c.hadaf && ORDER[c.level] <= 1).slice(0, 6), seen = new Set(), ops = M.worlds.flatMap(w => w.opps).filter(o => { const u = safeUrl(o.url); if (!u || seen.has(u)) return false; seen.add(u); return true; }).slice(0, 5);
     return `<section class="hs" id="featured"><div class="sh"><span class="tag">ابدأ من هنا</span><h2>شهادات وفرص تبدأ فيها</h2><p>شهادات تأسيسية مدرجة في «هدف»، ومنصات رسمية للوظائف والتدريب.</p></div>
-    <div class="feat"><div class="fcl">${f.map(c => `<a class="fc" href="${esc(safeUrl(c.url))}"${extA(c.url)}><b>${esc(c.name)}</b><small>${esc(c.org)} · ${LV[c.level]}</small><span class="hd">${c.hadaf === true ? '● مدرجة في هدف' : '● هدف حتى ' + fmt(c.hadaf) + ' ر.س'}</span></a>`).join('')}</div>
+    <div class="feat"><div class="fcl">${f.map(c => `<a class="fc" href="${esc(safeUrl(c.url))}"${extA(c.url)}><b>${esc(c.name)}</b><small>${esc(c.org)} · ${LV[c.level]}</small><span class="hd">${c.hadaf === true ? '<i class="g g-dot" aria-hidden="true"></i> مدرجة في هدف' : '<i class="g g-dot" aria-hidden="true"></i> هدف حتى ' + fmt(c.hadaf) + ' ر.س'}</span></a>`).join('')}</div>
     <div class="opl">${ops.map(o => `<a class="op" href="${esc(safeUrl(o.url))}"${extA(o.url)}><i>${ic(/coop/.test(o.url) ? 'people' : /linkedin/.test(o.url) ? 'search' : 'link')}</i><span><b>${esc(o.t)}</b><small>${esc(o.d)}</small></span></a>`).join('')}</div></div></section>`; },
   skills: () => `<section class="hs" id="skills"><div class="sh"><span class="tag">سوق العمل</span><h2>اكتشف المهارات المطلوبة</h2><p>المهارات الأساسية لكل وظيفة في العوالم السبعة. اضغط أي مهارة وتعرف وين تنطلب. الرقم جنبها = عدد الوظائف اللي تحتاجها.</p></div>
     <div class="card skx"><div class="bar" id="skbar"><button type="button" class="chip" data-skt="" aria-pressed="true">الكل</button><button type="button" class="chip" data-skt="tech" aria-pressed="false">مهارات تقنية ومعرفية</button><button type="button" class="chip" data-skt="soft" aria-pressed="false">مهارات شخصية</button>
@@ -337,19 +338,19 @@ const HS = {
     <div class="tools2"><div class="card"><h3>مقارنة (حتى 3)</h3><div id="cmp"></div></div><div class="card calc"><h3>حاسبة تكلفة مسارك</h3><div id="calc"></div></div></div></section>`,
   hadaf: () => { const H = D0.hadaf; return `<section class="hs" id="hadaf"><div class="sh"><span class="tag">دعم «هدف»</span><h2>تعويض الشهادات المهنية</h2><p>صندوق تنمية الموارد البشرية يعوّض تكلفة الشهادة بعد اجتيازها، بحد أعلى لكل شهادة.</p></div>
     <div class="hd2"><div class="card"><h3>الشروط</h3><ul>${H.rules.map(r => `<li>${bd(r)}</li>`).join('')}</ul></div><div class="card"><h3>خطوات الاستفادة</h3><ol>${H.steps.map(r => `<li>${esc(r)}</li>`).join('')}</ol></div></div>
-    <div class="links">${H.links.map(([t, u]) => safeUrl(u) ? `<a class="btn sec sm" href="${esc(u)}"${extA(u)}>${esc(t)} ↗</a>` : '').join('')}</div><p class="disc">${esc(H.source)}. القائمة والحدود قابلة للتحديث، فتأكد من موقع هدف قبل التقديم.</p></section>`; },
-  sources: () => `<section class="hs" id="sources"><div class="sh"><span class="tag">المصادر</span><h2>المصادر الرسمية</h2></div><div class="srcl">${D0.sources.map(([t, u]) => safeUrl(u) ? `<a href="${esc(u)}"${extA(u)}>${esc(t)} ↗</a>` : '').join('')}</div>
+    <div class="links">${H.links.map(([t, u]) => safeUrl(u) ? `<a class="btn sec sm" href="${esc(u)}"${extA(u)}>${esc(t)} <i class="g g-ext" aria-hidden="true"></i></a>` : '').join('')}</div><p class="disc">${esc(H.source)}. القائمة والحدود قابلة للتحديث، فتأكد من موقع هدف قبل التقديم.</p></section>`; },
+  sources: () => `<section class="hs" id="sources"><div class="sh"><span class="tag">المصادر</span><h2>المصادر الرسمية</h2></div><div class="srcl">${D0.sources.map(([t, u]) => safeUrl(u) ? `<a href="${esc(u)}"${extA(u)}>${esc(t)} <i class="g g-ext" aria-hidden="true"></i></a>` : '').join('')}</div>
     <p class="disc">الأسعار تقديرية وليست عرض سعر لحظي، والعملة والضرائب قد تغيّرها. راجع الجهة المانحة وموقع «هدف» قبل الدفع أو التقديم. آخر تحقق: ${esc(D0.v)}.</p></section>`
 };
 
 /* ---------- certificate cards, library, compare, calculator */
 const priceHTML = c => c.usd != null ? `<span class="num">$${fmt(c.usd)}</span> · <span class="num">${fmt(sar(c))}</span> ر.س${c.priceNote ? ` <small class="note">(${bd(c.priceNote)})</small>` : ''}` : `<small class="note">${bd(c.priceNote || 'راجع الجهة المانحة')}</small>`;
-const hadafHTML = c => c.hadaf === true ? '<span class="hadaf">● مدرجة في هدف · الحد في بطاقتها عندهم</span>' : c.hadaf ? `<span class="hadaf">● مدعومة · حتى <span class="num">${fmt(c.hadaf)}</span> ر.س</span>` : '<span class="hadaf no">ما تأكدنا من إدراجها في هدف</span>';
+const hadafHTML = c => c.hadaf === true ? '<span class="hadaf"><i class="g g-dot" aria-hidden="true"></i> مدرجة في هدف · الحد في بطاقتها عندهم</span>' : c.hadaf ? `<span class="hadaf"><i class="g g-dot" aria-hidden="true"></i> مدعومة · حتى <span class="num">${fmt(c.hadaf)}</span> ر.س</span>` : '<span class="hadaf no">ما تأكدنا من إدراجها في هدف</span>';
 const has = (k, id) => S[k].includes(id);
 const toggle = (k, id, max) => { const a = S[k], i = a.indexOf(id); if (i >= 0) a.splice(i, 1); else { if (max && a.length >= max) a.shift(); a.push(id); } save(); };
 const worldsOf = id => M.worlds.filter(w => w.certs.includes(id));
-const certActs = c => `<div class="acts">${safeUrl(c.url) ? `<a class="mb" href="${esc(c.url)}"${extA(c.url)}>الموقع الرسمي ↗</a>` : ''}
-  <button type="button" class="mb" data-ca="own" data-id="${c.id}" aria-pressed="${has('own', c.id)}">${has('own', c.id) ? '✓ حصلت عليها' : 'حصلت عليها؟'}</button>
+const certActs = c => `<div class="acts">${safeUrl(c.url) ? `<a class="mb" href="${esc(c.url)}"${extA(c.url)}>الموقع الرسمي <i class="g g-ext" aria-hidden="true"></i></a>` : ''}
+  <button type="button" class="mb" data-ca="own" data-id="${c.id}" aria-pressed="${has('own', c.id)}">${has('own', c.id) ? '<i class="g g-ok" aria-hidden="true"></i> حصلت عليها' : 'حصلت عليها؟'}</button>
   <button type="button" class="mb" data-ca="calc" data-id="${c.id}" aria-pressed="${has('calc', c.id)}">للحاسبة</button>
   <button type="button" class="mb" data-ca="cmp" data-id="${c.id}" aria-pressed="${has('cmp', c.id)}">قارن</button></div>`;
 const LF = { q: '', w: '', l: '', h: false };
@@ -361,7 +362,7 @@ function renderLib() {
   $('#lcnt').textContent = `${list.length} / ${M.certs.length}`;
   g.innerHTML = list.length ? list.map(c => `<article class="card cc"><div class="h"><div><h3>${esc(c.name)}</h3><span class="org">${esc(c.org)} · ${esc(c.code)}</span></div><span class="lv ${c.level}">${LV[c.level]}</span></div>
     <dl class="kv"><dt>الرسوم</dt><dd>${priceHTML(c)}</dd><dt>الصلاحية</dt><dd>${bd(c.valid)}</dd><dt>المتطلبات</dt><dd>${bd(c.pre)}</dd><dt>التخصص</dt><dd>${esc(worldsOf(c.id).map(w => w.ar).join('، ') || '—')}</dd><dt>هدف</dt><dd>${hadafHTML(c)}</dd></dl>
-    ${c.note ? `<span class="note">ⓘ ${bd(c.note)}</span>` : ''}${certActs(c)}</article>`).join('') : '<div class="card" style="padding:20px;text-align:center" >ما فيه شهادة تطابق البحث.</div>';
+    ${c.note ? `<span class="note"><i class="g g-info" aria-hidden="true"></i> ${bd(c.note)}</span>` : ''}${certActs(c)}</article>`).join('') : '<div class="card" style="padding:20px;text-align:center" >ما فيه شهادة تطابق البحث.</div>';
   renderTools();
 }
 function hadafBest(certs) { return certs.filter(c => typeof c.hadaf === 'number' && c.usd != null).map(c => Math.min(sar(c), c.hadaf)).sort((a, b) => b - a).slice(0, 2).reduce((a, b) => a + b, 0); }
@@ -392,7 +393,7 @@ function renderSkills() {
   const all = skillIndex().filter(x => (!SKF.t || x.t === SKF.t) && (!SKF.w || x.jobs.some(o => o.w.id === SKF.w))).sort((a, b) => b.jobs.length - a.jobs.length || a.s.localeCompare(b.s, 'ar'));
   $('#skcloud').innerHTML = all.slice(0, 90).map(x => `<button type="button" class="sk" data-sk="${esc(x.s)}" aria-pressed="${SKF.sel === x.s}">${bd(x.s)}<em>${x.jobs.length}</em></button>`).join('');
   const x = all.find(y => y.s === SKF.sel);
-  $('#skinfo').innerHTML = x ? `<b>${bd(x.s)}</b> <small class="hint">(${x.t === 'tech' ? 'مهارة تقنية ومعرفية' : 'مهارة شخصية'})</small><ul>${x.jobs.map(o => `<li><button type="button" class="mb" data-w="${o.w.id}" data-sec="skills" data-job="${o.j.id}">${esc(o.j.t)} · ${esc(o.w.ar)} ←</button></li>`).join('')}</ul>` : '';
+  $('#skinfo').innerHTML = x ? `<b>${bd(x.s)}</b> <small class="hint">(${x.t === 'tech' ? 'مهارة تقنية ومعرفية' : 'مهارة شخصية'})</small><ul>${x.jobs.map(o => `<li><button type="button" class="mb" data-w="${o.w.id}" data-sec="skills" data-job="${o.j.id}">${esc(o.j.t)} · ${esc(o.w.ar)} <i class="g g-go" aria-hidden="true"></i></button></li>`).join('')}</ul>` : '';
 }
 
 /* ---------- a world */
@@ -408,9 +409,9 @@ function openWorld(id, opt) {
   ov.className = 'ov t-' + w.theme + (was ? ' swap' : (RM ? '' : ' enter'));
   if (opt && opt.x != null) { ov.style.setProperty('--ox', opt.x + 'px'); ov.style.setProperty('--oy', opt.y + 'px'); }
   const secs = secList(w);
-  ov.innerHTML = `<div class="wbar"><button type="button" class="back" data-close="world">→ العوالم</button>
+  ov.innerHTML = `<div class="wbar"><button type="button" class="back" data-close="world"><i class="g g-back" aria-hidden="true"></i> العوالم</button>
     <div class="wsw" role="tablist" aria-label="العوالم">${M.worlds.map(x => `<button type="button" data-w="${x.id}" aria-current="${x.id === id}" style="--sw:${TH[x.theme].orb}"><i></i>${esc(x.ar.replace(/^المالية \((.+)\)$/, '$1'))}</button>`).join('')}</div>
-    <button type="button" class="back" data-go="me" aria-label="ملفي المهني">${ic('user').replace('<svg', '<svg width="16" height="16"')} <span class="num">${readiness().total}%</span></button></div>
+    <button type="button" class="back" data-go="me" aria-label="ملفي المهني">${ic('user')} <span class="num">${readiness().total}%</span></button></div>
     <nav class="wnav" aria-label="أقسام العالم">${secs.map(k => `<a href="#" data-sec="${k}">${esc(k === 'sim' && w.sim && w.sim.title ? w.sim.title : SEC[k])}</a>`).join('')}</nav>
     <div class="wbody">
       <section class="whero"><div><span class="wk">${esc(w.world || '')}</span><h1>${esc(w.ar)}</h1><p class="mot">${bd(w.motto || '')}</p><p>${bd(w.intro || '')}</p>
@@ -457,7 +458,7 @@ const WI = {};
 /* 1 · discover */
 WS.discover = w => !w.fields.length && !w.jobs.length ? '<div class="empty">ما فيه محتوى مضاف لهذا القسم.</div>' : `<div class="fgrid">${w.fields.map(f => `<div class="wc fld"><span class="fi">${ic(f.icon)}</span><b>${esc(f.t)}</b><p>${bd(f.d)}</p></div>`).join('')}</div>
   <div class="jobs">${w.jobs.map(j => { const on = S.target && S.target.w === w.id && S.target.job === j.id;
-    return `<button type="button" class="wc job" data-tgt="${j.id}" aria-pressed="${on}"><span class="en">${esc(j.en)}</span><b>${esc(j.t)}</b><p>${bd(j.d)}</p><span class="tgt">${on ? '★ وظيفتك المستهدفة' : 'اجعلها وظيفتي المستهدفة ←'}</span></button>`; }).join('')}</div>`;
+    return `<button type="button" class="wc job" data-tgt="${j.id}" aria-pressed="${on}"><span class="en">${esc(j.en)}</span><b>${esc(j.t)}</b><p>${bd(j.d)}</p><span class="tgt">${on ? '<i class="g g-star" aria-hidden="true"></i> وظيفتك المستهدفة' : 'اجعلها وظيفتي المستهدفة <i class="g g-go" aria-hidden="true"></i>'}</span></button>`; }).join('')}</div>`;
 /* 2 · career map: seven shapes */
 WS.map = w => {
   if (!w.ladder.length) return '<div class="empty">ما فيه خريطة مضافة.</div>';
@@ -467,7 +468,7 @@ WS.map = w => {
   if (t === 'ledger') body = `<table class="m-ledger"><thead><tr><th>المرحلة</th><th>الخبرة</th><th>الوظائف</th></tr></thead><tbody>${L.map((l, i) => `<tr data-lv="${i}" tabindex="0"><td><b>${esc(l.lv)}</b></td><td class="yr">${esc(l.yrs || '')}</td><td>${rl(l)}</td></tr>`).join('')}</tbody></table>`;
   else if (t === 'board') body = `<div class="m-board">${L.map((l, i) => btn(l, i, `style="--rot:${[-2, 1.5, -1, 2][i % 4]}deg"`)).join('')}</div>`;
   else body = `<div class="m-${t}">${L.map((l, i) => btn(l, i)).join('')}</div>`;
-  return `<div class="wc map">${body}<div class="mdet" id="mdet"><p class="wmuted">اضغط مرحلة وتطلع لك المتطلبات والشهادات المناسبة لها.</p></div></div>${w.warn ? `<div class="warn">⚠ ${bd(w.warn)}</div>` : ''}`;
+  return `<div class="wc map">${body}<div class="mdet" id="mdet"><p class="wmuted">اضغط مرحلة وتطلع لك المتطلبات والشهادات المناسبة لها.</p></div></div>${w.warn ? `<div class="warn"><i class="g g-warn" aria-hidden="true"></i> ${bd(w.warn)}</div>` : ''}`;
 };
 function mapDetail(w, i) {
   const l = w.ladder[i]; if (!l) return '';
@@ -484,8 +485,8 @@ WI.map = (w, box) => { box.addEventListener('click', e => { const b = e.target.c
   box.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('tr[data-lv]')) e.target.click(); }); };
 /* 3 · certificates */
 WS.certs = w => { const cs = w.certs.map(id => M.C[id]).filter(Boolean).sort((a, b) => ORDER[a.level] - ORDER[b.level]);
-  return cs.length ? `<div class="wcerts">${cs.map(c => `<article class="wc wcert">${has('own', c.id) ? '<span class="own">✓ عندك</span>' : ''}<span class="lv ${c.level}" style="align-self:flex-start">${LV[c.level]}</span><h3>${esc(c.name)}</h3><span class="org">${esc(c.org)}</span>
-    <dl class="kv"><dt>الرسوم</dt><dd>${priceHTML(c)}</dd><dt>المتطلبات</dt><dd>${bd(c.pre)}</dd><dt>الصلاحية</dt><dd>${bd(c.valid)}</dd><dt>هدف</dt><dd>${hadafHTML(c)}</dd></dl>${c.note ? `<span class="note">ⓘ ${bd(c.note)}</span>` : ''}${certActs(c)}</article>`).join('')}</div>` : '<div class="empty">ما فيه شهادات مضافة لهذا التخصص.</div>'; };
+  return cs.length ? `<div class="wcerts">${cs.map(c => `<article class="wc wcert">${has('own', c.id) ? '<span class="own"><i class="g g-ok" aria-hidden="true"></i> عندك</span>' : ''}<span class="lv ${c.level}" style="align-self:flex-start">${LV[c.level]}</span><h3>${esc(c.name)}</h3><span class="org">${esc(c.org)}</span>
+    <dl class="kv"><dt>الرسوم</dt><dd>${priceHTML(c)}</dd><dt>المتطلبات</dt><dd>${bd(c.pre)}</dd><dt>الصلاحية</dt><dd>${bd(c.valid)}</dd><dt>هدف</dt><dd>${hadafHTML(c)}</dd></dl>${c.note ? `<span class="note"><i class="g g-info" aria-hidden="true"></i> ${bd(c.note)}</span>` : ''}${certActs(c)}</article>`).join('')}</div>` : '<div class="empty">ما فيه شهادات مضافة لهذا التخصص.</div>'; };
 /* 4 · skills with self-rating */
 const RL = ['ما أعرفها', 'مبتدئ', 'جيد', 'متمكن'];
 WS.skills = w => { const j = curJob(w); if (!j) return '<div class="empty">ما فيه وظائف مضافة.</div>'; const r = (S.rate[w.id] || {})[j.id] || {};
@@ -511,7 +512,7 @@ WS.quiz = w => { const st = QS[w.id]; if (!w.quiz.length) return '<div class="em
   const q = w.quiz[st.i], ord = qShuffle(q.o.length, st.seed + st.i), picked = st.pick;
   return `<div class="wc wq"><div class="qp"><span>${st.i + 1} / ${w.quiz.length}</span><i><b style="width:${st.i / w.quiz.length * 100}%"></b></i></div><h3>${bd(q.q)}</h3>
     <div class="opts">${ord.map(k => `<button type="button" data-qo="${k}" ${picked != null ? 'disabled' : ''} class="${picked != null ? (k === q.a ? 'ok' : k === picked ? 'no' : '') : ''}">${bd(q.o[k])}</button>`).join('')}</div>
-    ${picked != null ? `<div class="ex">${picked === q.a ? '✓ صح. ' : '✗ مو صح. '}${bd(q.e)}</div><div style="margin-top:12px"><button type="button" class="wbtn" data-qz="next">${st.i + 1 < w.quiz.length ? 'السؤال التالي ←' : 'النتيجة'}</button></div>` : ''}</div>`; };
+    ${picked != null ? `<div class="ex">${picked === q.a ? '<i class="g g-ok" aria-hidden="true"></i> صح. ' : '<i class="g g-no" aria-hidden="true"></i> مو صح. '}${bd(q.e)}</div><div style="margin-top:12px"><button type="button" class="wbtn" data-qz="next">${st.i + 1 < w.quiz.length ? 'السؤال التالي <i class="g g-go" aria-hidden="true"></i>' : 'النتيجة'}</button></div>` : ''}</div>`; };
 WI.quiz = (w, box) => box.addEventListener('click', e => {
   const b = e.target.closest('[data-qz],[data-qo]'); if (!b) return;
   if (b.dataset.qz === 'start') QS[w.id] = { i: 0, ans: [], pick: null, seed: Math.floor(Math.random() * 1e6) };
@@ -533,9 +534,9 @@ WS.cv = w => { const c = S.cv, j = curJob(w), sk = arr(c.skills), owned = S.own.
     <div class="sug">${arr(w.cv.summary).map((s, i) => `<button type="button" data-cvs="${i}">نموذج ${i + 1}: ${esc(s.slice(0, 50))}…</button>`).join('')}</div>
     <label class="field" style="margin-top:10px"><span>التعليم</span><textarea data-cv="edu" maxlength="300" placeholder="بكالوريوس ${esc(w.ar)} · سنة التخرج المتوقعة">${esc(c.edu || '')}</textarea></label>
     <label class="field"><span>الخبرات والتدريب</span><textarea data-cv="exp" maxlength="600" placeholder="التدريب التعاوني، العمل الجزئي، التطوع… سطر لكل خبرة">${esc(c.exp || '')}</textarea></label>
-    <div class="field"><span>المهارات (${sk.length})</span><div class="sug">${sk.map(s => `<button type="button" data-cvk="${esc(s)}" title="شيلها">✕ ${esc(s)}</button>`).join('')}</div>
+    <div class="field"><span>المهارات (${sk.length})</span><div class="sug">${sk.map(s => `<button type="button" data-cvk="${esc(s)}" title="شيلها"><i class="g g-x" aria-hidden="true"></i> ${esc(s)}</button>`).join('')}</div>
       ${sugSk.length ? `<small class="wmuted">اقتراحات من وظيفتك:</small><div class="sug">${sugSk.map(s => `<button type="button" data-cva="${esc(s)}">+ ${esc(s)}</button>`).join('')}</div>` : ''}</div>
-    <p class="wmuted" style="font-size:.82rem">${arr(w.cv.tips).map(t => '• ' + bd(t)).join('<br>')}</p>
+    <p class="wmuted" style="font-size:.82rem">${arr(w.cv.tips).map(t => '<i class="g g-bul" aria-hidden="true"></i> ' + bd(t)).join('<br>')}</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="wbtn" data-cvp="1">اطبع أو احفظ PDF</button><button type="button" class="wbtn ghost" data-cvclr="1">مسح السيرة</button></div>
     <p class="wmuted" style="font-size:.78rem;margin-top:8px">بياناتك ما تطلع من جهازك.</p></div>
   <div class="cvp" id="cvprint" style="--w-a-print:${color}"><h1>${esc(c.name || UNAME || 'اسمك')}</h1><div class="ti">${esc(c.title || (j ? j.t : ''))}</div>
@@ -572,7 +573,7 @@ WI.interview = (w, box) => {
   box.addEventListener('change', e => { const c = e.target.closest('[data-ivk]'); if (!c) return; const i = +c.dataset.ivk, r = S.iv[w.id][i]; r.k = arr(r.k); r.k[+c.dataset.x] = c.checked; r.s = r.k.filter(Boolean).length / Math.max(1, w.interview[i].keys.length); save(); drawSec('interview'); const d = $$('details', box)[i]; if (d) d.open = true; });
 };
 /* 9 · opportunities */
-WS.opps = w => `<div class="wops">${w.opps.map(o => { const u = safeUrl(o.url); return u ? `<a class="wc wop" href="${esc(u)}"${extA(u)}><b>${esc(o.t)}</b><small>${bd(o.d)}</small><span class="lnk">${/^https/.test(u) ? 'افتح الموقع ↗' : 'افتح ←'}</span></a>` : ''; }).join('') || '<div class="empty">ما فيه فرص مضافة.</div>'}</div>`;
+WS.opps = w => `<div class="wops">${w.opps.map(o => { const u = safeUrl(o.url); return u ? `<a class="wc wop" href="${esc(u)}"${extA(u)}><b>${esc(o.t)}</b><small>${bd(o.d)}</small><span class="lnk">${/^https/.test(u) ? 'افتح الموقع <i class="g g-ext" aria-hidden="true"></i>' : 'افتح <i class="g g-go" aria-hidden="true"></i>'}</span></a>` : ''; }).join('') || '<div class="empty">ما فيه فرص مضافة.</div>'}</div>`;
 /* 10 · achievements */
 const ATY = ['مشروع', 'دورة', 'شهادة', 'تطوع', 'مسابقة', 'تدريب'];
 WS.gallery = w => { const mine = S.ach.filter(a => !a.w || a.w === w.id), other = S.ach.length - mine.length;
@@ -581,7 +582,7 @@ WS.gallery = w => { const mine = S.ach.filter(a => !a.w || a.w === w.id), other 
     <div class="row"><label class="field"><span>التاريخ</span><input id="aD" type="month"></label><label class="field"><span>رابط (اختياري، https)</span><input id="aL" type="url" dir="ltr" maxlength="200" placeholder="https://"></label></div>
     <label class="field"><span>وصف قصير</span><textarea id="aS" maxlength="300" placeholder="وش سويت ووش كانت النتيجة؟"></textarea></label>
     <button type="button" class="wbtn" data-ach="add">أضف للمعرض</button></div></details>
-    ${mine.length ? `<div class="gal">${mine.map(a => `<article class="wc ach"><button type="button" class="x" data-ach="del" data-id="${esc(a.id)}" aria-label="احذف">✕</button><span class="ty">${esc(a.type)}${a.date ? ' · ' + esc(a.date) : ''}</span><b>${esc(a.title)}</b>${a.desc ? `<small>${esc(a.desc)}</small>` : ''}${safeUrl(a.link) ? `<a class="lnk wmuted" style="font-size:.8rem" href="${esc(a.link)}" target="_blank" rel="noopener noreferrer">الرابط ↗</a>` : ''}</article>`).join('')}</div>`
+    ${mine.length ? `<div class="gal">${mine.map(a => `<article class="wc ach"><button type="button" class="x" data-ach="del" data-id="${esc(a.id)}" aria-label="احذف"><i class="g g-x" aria-hidden="true"></i></button><span class="ty">${esc(a.type)}${a.date ? ' · ' + esc(a.date) : ''}</span><b>${esc(a.title)}</b>${a.desc ? `<small>${esc(a.desc)}</small>` : ''}${safeUrl(a.link) ? `<a class="lnk wmuted" style="font-size:.8rem" href="${esc(a.link)}" target="_blank" rel="noopener noreferrer">الرابط <i class="g g-ext" aria-hidden="true"></i></a>` : ''}</article>`).join('')}</div>`
       : '<div class="empty">معرضك فاضي. أضف مشروع جامعي أو دورة أو تطوع، وتطلع هنا وفي سيرتك.</div>'}
     ${other ? `<p class="wmuted" style="margin-top:8px;font-size:.85rem">وعندك ${other} إنجاز في عوالم ثانية، تشوفها كلها في ملفك المهني.</p>` : ''}`; };
 WI.gallery = (w, box) => box.addEventListener('click', e => { const b = e.target.closest('[data-ach]'); if (!b) return;
@@ -614,7 +615,7 @@ SIMS.decisions = {
     const sc = steps[st.i];
     return `${kp}<p class="wmuted num" style="font-size:.82rem">الموقف ${st.i + 1} من ${steps.length}</p><p class="scen">${bd(sc.s)}</p>
       <div class="sopts">${arr(sc.o).map((o, i) => `<button type="button" data-so="${i}" ${st.pick != null ? 'disabled' : ''} style="${st.pick === i ? 'border-color:var(--w-a);background:var(--w-soft)' : ''}">${bd(o.t)}</button>`).join('')}</div>
-      ${st.pick != null ? `<div class="fb">${bd(sc.o[st.pick].f)}<div class="delta">${arr(sc.o[st.pick].d).map((d, i) => `<span class="${d > 0 ? 'up' : d < 0 ? 'dn' : ''}">${esc(s.kpis[i])} ${d > 0 ? '+' : ''}${d}</span>`).join('')}</div></div><div style="margin-top:10px"><button type="button" class="wbtn" data-sim="next">${st.i + 1 < steps.length ? 'الموقف التالي ←' : 'النتيجة'}</button></div>` : ''}`; },
+      ${st.pick != null ? `<div class="fb">${bd(sc.o[st.pick].f)}<div class="delta">${arr(sc.o[st.pick].d).map((d, i) => `<span class="${d > 0 ? 'up' : d < 0 ? 'dn' : ''}">${esc(s.kpis[i])} ${d > 0 ? '+' : ''}${d}</span>`).join('')}</div></div><div style="margin-top:10px"><button type="button" class="wbtn" data-sim="next">${st.i + 1 < steps.length ? 'الموقف التالي <i class="g g-go" aria-hidden="true"></i>' : 'النتيجة'}</button></div>` : ''}`; },
   wire(w, box, re) { box.addEventListener('click', e => { const b = e.target.closest('[data-so],[data-sim]'); if (!b) return; const st = SS[w.id], s = w.sim;
     if (b.dataset.sim === 'again') SS[w.id] = null;
     else if (b.dataset.sim === 'next') { st.i++; st.pick = null; if (st.i >= s.steps.length) simDone(w, st.k.reduce((a, c) => a + c, 0) / st.k.length); }
@@ -639,7 +640,7 @@ SIMS.market = {
         <text x="372" y="245" font-size="11" fill="var(--w-muted)" text-anchor="end">الكمية</text><text x="44" y="16" font-size="11" fill="var(--w-muted)">السعر</text></svg></div></div>
     <h3 style="font-family:var(--w-hfont);margin:20px 0 8px">${esc(d.title || '')}</h3>
     <table class="tbl"><thead><tr><th>الشهر</th><th>الكمية</th><th>السعر</th><th></th></tr></thead><tbody>${arr(d.months).map((m, i) => `<tr><td>${esc(m)} <small class="wmuted num">(${i + 1})</small></td><td class="n">${fmt(d.qty[i])}</td><td class="n">${d.price[i]}</td><td style="width:40%"><i style="display:block;height:8px;border-radius:9px;background:var(--w-a);width:${d.qty[i] / mx * 100}%"></i></td></tr>`).join('')}</tbody></table>
-    ${qs.map((q, i) => { const a = st.ans[i]; return `<div class="ansrow"><span style="flex:1 1 260px">${i + 1}. ${bd(q.q)}</span><input type="number" step="any" data-mq="${i}" value="${a ? esc(a.v) : ''}" aria-label="الإجابة"> <small>${esc(q.u)}</small> <button type="button" class="wbtn sm" data-mc="${i}">تحقق</button></div>${a ? `<div class="fb ${a.ok ? 'wok' : 'wbad'}" style="margin-top:0">${a.ok ? '✓ صح. ' : '✗ مو صح. '}<span style="color:var(--w-ink)">${bd(q.e)}</span></div>` : ''}`; }).join('')}`; },
+    ${qs.map((q, i) => { const a = st.ans[i]; return `<div class="ansrow"><span style="flex:1 1 260px">${i + 1}. ${bd(q.q)}</span><input type="number" step="any" data-mq="${i}" value="${a ? esc(a.v) : ''}" aria-label="الإجابة"> <small>${esc(q.u)}</small> <button type="button" class="wbtn sm" data-mc="${i}">تحقق</button></div>${a ? `<div class="fb ${a.ok ? 'wok' : 'wbad'}" style="margin-top:0">${a.ok ? '<i class="g g-ok" aria-hidden="true"></i> صح. ' : '<i class="g g-no" aria-hidden="true"></i> مو صح. '}<span style="color:var(--w-ink)">${bd(q.e)}</span></div>` : ''}`; }).join('')}`; },
   wire(w, box, re) {
     box.addEventListener('input', e => { const k = e.target.dataset.mk; if (!k) return; SS[w.id][k] = +e.target.value; const y = $('#world').scrollTop; re(); $('#world').scrollTop = y; const el = $(`[data-mk="${k}"]`, box); if (el) el.focus(); });
     box.addEventListener('click', e => { const b = e.target.closest('[data-mc]'); if (!b) return; const i = +b.dataset.mc, q = w.sim.data.qs[i], inp = $(`[data-mq="${i}"]`, box), v = parseFloat(inp.value);
@@ -719,12 +720,12 @@ SIMS.ledger = {
       return `${tabs}<p class="wmuted" style="font-size:.88rem">دفتر يومية لشركة افتراضية. لكل قيد اختر: صحيح، أو نوع الخطأ.</p>
         <div class="ent h"><div>العملية</div><div>مدين</div><div>دائن</div><div>المبلغ</div><div>الحكم</div></div>
         ${E.map((x, i) => `<div class="ent"><div>${bd(x.t)}</div><div>${esc(x.dr)}</div><div>${esc(x.cr)}</div><div class="amt">${fmt(x.amt)}</div><div><select data-le="${i}" ${st.ce ? 'disabled' : ''}>${arr(s.errTypes).map(t => `<option value="${t.id}" ${(st.e[i] || '') === t.id ? 'selected' : ''}>${esc(t.t)}</option>`).join('')}</select></div></div>
-          ${st.ce ? `<div class="fb ${(st.e[i] || '') === x.err ? 'wok' : 'wbad'}" style="margin:4px 0 8px">${(st.e[i] || '') === x.err ? '✓' : '✗'} <span style="color:var(--w-ink)">${bd(x.e)}</span></div>` : ''}`).join('')}
-        <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${st.ce ? `<span class="score">${ok}/${E.length}</span><button type="button" class="wbtn" data-lr="e">أعد</button><button type="button" class="wbtn ghost" data-lt="1">التالي: صنّف الحسابات ←</button>` : '<button type="button" class="wbtn" data-lc="e">صحّح الدفتر</button>'}</div>`; }
+          ${st.ce ? `<div class="fb ${(st.e[i] || '') === x.err ? 'wok' : 'wbad'}" style="margin:4px 0 8px">${(st.e[i] || '') === x.err ? '<i class="g g-ok" aria-hidden="true"></i>' : '<i class="g g-no" aria-hidden="true"></i>'} <span style="color:var(--w-ink)">${bd(x.e)}</span></div>` : ''}`).join('')}
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${st.ce ? `<span class="score">${ok}/${E.length}</span><button type="button" class="wbtn" data-lr="e">أعد</button><button type="button" class="wbtn ghost" data-lt="1">التالي: صنّف الحسابات <i class="g g-go" aria-hidden="true"></i></button>` : '<button type="button" class="wbtn" data-lc="e">صحّح الدفتر</button>'}</div>`; }
     const A = arr(s.accounts), ok = A.filter((x, i) => st.a[i] === x.s).length;
     return `${tabs}<p class="wmuted" style="font-size:.88rem">في أي قائمة مالية يظهر كل حساب؟</p>
       <div class="fgrid">${A.map((x, i) => `<div class="wc fld" style="padding:12px"><b>${esc(x.t)}</b><div class="sug" style="margin-top:6px">${arr(s.stmts).map(t => `<button type="button" class="wchip" data-la="${i}" data-v="${t.id}" aria-pressed="${st.a[i] === t.id}" ${st.ca ? 'disabled' : ''}>${esc(t.t)}</button>`).join('')}</div>
-        ${st.ca ? `<small class="${st.a[i] === x.s ? 'wok' : 'wbad'}">${st.a[i] === x.s ? '✓ صح' : '✗ الصحيح: ' + esc(arr(s.stmts).find(t => t.id === x.s).t)}</small>` : ''}</div>`).join('')}</div>
+        ${st.ca ? `<small class="${st.a[i] === x.s ? 'wok' : 'wbad'}">${st.a[i] === x.s ? '<i class="g g-ok" aria-hidden="true"></i> صح' : '<i class="g g-no" aria-hidden="true"></i> الصحيح: ' + esc(arr(s.stmts).find(t => t.id === x.s).t)}</small>` : ''}</div>`).join('')}</div>
       <div style="margin-top:12px;display:flex;gap:8px;align-items:center">${st.ca ? `<span class="score">${ok}/${A.length}</span><button type="button" class="wbtn" data-lr="a">أعد</button>` : '<button type="button" class="wbtn" data-lc="a">تحقق</button>'}</div>`; },
   wire(w, box, re) {
     const keep = () => { const y = $('#world').scrollTop; re(); $('#world').scrollTop = y; };
@@ -748,7 +749,7 @@ SIMS.credit = {
         <div class="ansrow"><label>نسبة الاستقطاع % <input type="number" step="0.1" data-cr="${i}" value="${v.r != null ? v.r : ''}" ${dn ? 'disabled' : ''}></label>
           <select data-cd="${i}" ${dn ? 'disabled' : ''} style="border:1px solid var(--w-line);background:var(--w-soft);border-radius:9px;padding:6px 8px;color:var(--w-ink)"><option value="">القرار</option>${DEC.map(([k, t]) => `<option value="${k}" ${v.d === k ? 'selected' : ''}>${t}</option>`).join('')}</select>
           ${dn ? '' : `<button type="button" class="wbtn sm" data-cg="${i}">اعتمد القرار</button>`}</div>
-        ${dn ? `<div class="fb"><span class="${okR ? 'wok' : 'wbad'}">${okR ? '✓' : '✗'} النسبة: ${fmt2(real)}%</span> · <span class="${okD ? 'wok' : 'wbad'}">${okD ? '✓' : '✗'} القرار: ${DEC.find(x => x[0] === f.ans)[1]}</span><br>${bd(f.e)}</div>` : ''}</div>`; }).join('') +
+        ${dn ? `<div class="fb"><span class="${okR ? 'wok' : 'wbad'}">${okR ? '<i class="g g-ok" aria-hidden="true"></i>' : '<i class="g g-no" aria-hidden="true"></i>'} النسبة: ${fmt2(real)}%</span> · <span class="${okD ? 'wok' : 'wbad'}">${okD ? '<i class="g g-ok" aria-hidden="true"></i>' : '<i class="g g-no" aria-hidden="true"></i>'} القرار: ${DEC.find(x => x[0] === f.ans)[1]}</span><br>${bd(f.e)}</div>` : ''}</div>`; }).join('') +
       (Object.keys(st.done).length === F.length ? `<div style="display:flex;gap:8px;align-items:center"><span class="score">${Math.round(this.pts(w) * 100)}%</span><button type="button" class="wbtn" data-crr="1">أعد الملفات</button></div>` : ''); },
   pts(w) { const st = SS[w.id], F = w.sim.files; let p = 0; F.forEach((f, i) => { const v = st.v[i] || {}; p += (Math.abs((v.r || 0) - (f.obl + f.req) / f.sal * 100) <= .6 ? .5 : 0) + (v.d === f.ans ? .5 : 0); }); return p / F.length; },
   wire(w, box, re) {
@@ -773,12 +774,12 @@ SIMS.portfolio = {
     return `<div class="sgrid"><div><p class="wmuted" style="font-size:.85rem">المبلغ: <b class="num">${fmt(s.cash)}</b> ريال افتراضية · المجموع <b class="num ${tot === 100 ? 'wok' : 'wbad'}">${tot}%</b></p>
       <div class="alloc">${A.map(a => `<span>${esc(a.t)} <small class="wmuted num">(عائد ${a.r}% · تذبذب ${a.v}%)</small></span><b class="num">${st.al[a.id] || 0}%</b><input type="range" min="0" max="100" step="5" value="${st.al[a.id] || 0}" data-pa="${a.id}">`).join('')}</div>
       <div class="sumbar">${A.map((a, i) => `<i style="width:${st.al[a.id] || 0}%;background:${['var(--w-muted)', 'var(--w-b)', 'var(--w-a)', '#E5484D', 'var(--w-ink)'][i % 5]}"></i>`).join('')}</div>
-      <div class="fb">العائد المتوقع للمحفظة <b class="num">${fmt2(er)}%</b> سنوياً، والتذبذب التقريبي <b class="num">${fmt2(vol)}%</b>. ${mx > 60 ? '⚠ أكثر من 60% في فئة وحدة: التنويع ضعيف.' : 'التنويع معقول.'}</div>
+      <div class="fb">العائد المتوقع للمحفظة <b class="num">${fmt2(er)}%</b> سنوياً، والتذبذب التقريبي <b class="num">${fmt2(vol)}%</b>. ${mx > 60 ? '<i class="g g-warn" aria-hidden="true"></i> أكثر من 60% في فئة وحدة: التنويع ضعيف.' : 'التنويع معقول.'}</div>
       <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="wbtn" data-pr="1" ${tot === 100 ? '' : 'disabled'}>${st.run ? 'شغّل سيناريو ثاني' : 'شغّل المحاكاة'}</button></div>
       <p class="wmuted" style="font-size:.76rem;margin-top:8px">افتراضات تعليمية ثابتة وعوائد عشوائية لكل سنة. ليست بيانات سوق ولا توصية استثمارية.</p></div>
       <div>${chart || '<div class="brief"><h4>محفظتك</h4><p class="wmuted">وزّع النسب لين المجموع 100% وشغّل المحاكاة.</p></div>'}</div></div>
       <h3 style="font-family:var(--w-hfont);margin:20px 0 8px">تحدي التقييم</h3>
-      ${arr(s.val).map((q, i) => { const a = st.ans[i]; return `<div class="ansrow"><span style="flex:1 1 260px">${i + 1}. ${bd(q.q)}</span><input type="number" step="any" data-pq="${i}" value="${a ? esc(a.v) : ''}" aria-label="الإجابة"> <small>${esc(q.u)}</small> <button type="button" class="wbtn sm" data-pc="${i}">تحقق</button></div>${a ? `<div class="fb ${a.ok ? 'wok' : 'wbad'}" style="margin-top:0">${a.ok ? '✓ صح. ' : '✗ مو صح. '}<span style="color:var(--w-ink)">${bd(q.e)}</span></div>` : ''}`; }).join('')}`; },
+      ${arr(s.val).map((q, i) => { const a = st.ans[i]; return `<div class="ansrow"><span style="flex:1 1 260px">${i + 1}. ${bd(q.q)}</span><input type="number" step="any" data-pq="${i}" value="${a ? esc(a.v) : ''}" aria-label="الإجابة"> <small>${esc(q.u)}</small> <button type="button" class="wbtn sm" data-pc="${i}">تحقق</button></div>${a ? `<div class="fb ${a.ok ? 'wok' : 'wbad'}" style="margin-top:0">${a.ok ? '<i class="g g-ok" aria-hidden="true"></i> صح. ' : '<i class="g g-no" aria-hidden="true"></i> مو صح. '}<span style="color:var(--w-ink)">${bd(q.e)}</span></div>` : ''}`; }).join('')}`; },
   wire(w, box, re) {
     const keep = f => { const y = $('#world').scrollTop; re(); $('#world').scrollTop = y; if (f) { const el = $(f, box); if (el) el.focus(); } };
     box.addEventListener('input', e => { const a = e.target.dataset.pa; if (!a) return; SS[w.id].al[a] = +e.target.value; keep(`[data-pa="${a}"]`); });
@@ -800,7 +801,7 @@ function openProf(focus) {
   const sims = M.worlds.filter(x => S.sim[x.id] && S.sim[x.id].done).map(x => [x.sim.title, S.sim[x.id].best + '%']);
   const owned = S.own.map(id => M.C[id]).filter(Boolean), ivN = Object.values(S.iv).reduce((a, o) => a + Object.values(o || {}).filter(x => x && typeof x.s === 'number').length, 0);
   const C = 2 * Math.PI * 80, off = C * (1 - R.total / 100);
-  ov.className = 'ov prof'; ov.innerHTML = `<div class="wbar"><button type="button" class="back" data-close="prof">→ رجوع</button><b style="font-family:var(--f-head)">ملفي المهني</b></div>
+  ov.className = 'ov prof'; ov.innerHTML = `<div class="wbar"><button type="button" class="back" data-close="prof"><i class="g g-back" aria-hidden="true"></i> رجوع</button><b style="font-family:var(--f-head)">ملفي المهني</b></div>
   <div class="wbody"><section style="padding-top:26px"><h1 style="font-size:clamp(1.6rem,4vw,2.4rem)">${esc(UNAME || 'ملفي المهني')}</h1><p class="wmuted">${j ? `وظيفتك المستهدفة: <b>${esc(tgtLabel())}</b>` : 'ما حددت وظيفة مستهدفة للحين. ادخل عالم تخصصك واختر وظيفة.'}</p>
     <div class="pgrid"><div class="wc" style="padding:20px"><div class="ring"><svg viewBox="0 0 180 180"><defs><linearGradient id="rg"><stop offset="0" stop-color="var(--acc)"/><stop offset="1" stop-color="var(--acc2)"/></linearGradient></defs><circle class="bgc" cx="90" cy="90" r="80"/><circle class="fgc" cx="90" cy="90" r="80" stroke-dasharray="${C}" stroke-dashoffset="${off}"/></svg><div><span><b>${R.total}%</b><small>الاستعداد المهني</small></span></div></div>
       <details class="how" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">كيف تنحسب النسبة؟</summary><table>${R.parts.map(p => `<tr><td>${p[0]}</td><td>${Math.round(p[2])} / ${p[1]}</td></tr>`).join('')}</table><p style="margin-top:6px">كل الأرقام من نشاطك في هالصفحة على هالجهاز.</p></details></div>
@@ -808,10 +809,10 @@ function openProf(focus) {
         <p class="hint" style="margin-top:8px">70% من تقييمك لنفسك، و30% من نتيجتك في الاختبار (للتقنية) وتدريب المقابلات (للشخصية).</p>` : '<p class="hint">حدّد وظيفة مستهدفة وقيّم مهاراتها، ويطلع مستواك هنا.</p>'}
         ${w ? `<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="wbtn sm" data-w="${w.id}" data-sec="skills">قيّم مهاراتك</button><button type="button" class="wbtn sm ghost" data-w="${w.id}" data-sec="quiz">اختبر نفسك</button></div>` : ''}</div></div>
     <div class="pgrid"><div class="wc" style="padding:20px" id="pgaps"><h3 style="margin-bottom:10px">مهارات تحتاج تحسين</h3>${G.length ? `<ul class="plist">${G.map(g => { const inP = S.plan.some(p => p.s === g.s); return `<li><span>${bd(g.s)} <small class="hint">(${g.t === 'tech' ? 'تقنية' : 'شخصية'})</small></span>${inP ? '<small class="wok">في خطتك</small>' : `<button type="button" class="mb" data-plan="${esc(g.s)}" data-t="${g.t}">أضف لخطتي</button>`}</li>`; }).join('')}</ul>` : `<p class="hint">${j ? 'ما فيه مهارة قيّمتها أقل من 2. قيّم كل المهارات عشان تطلع الصورة كاملة.' : 'تطلع هنا بعد ما تقيّم مهارات وظيفتك المستهدفة.'}</p>`}</div>
-      <div class="wc" style="padding:20px"><h3 style="margin-bottom:10px">خطتي للتطوير</h3>${S.plan.length ? `<ul class="plist">${S.plan.map((p, i) => `<li><label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" data-pd="${i}" ${p.done ? 'checked' : ''}><span><b style="${p.done ? 'text-decoration:line-through' : ''}">${bd(p.s)}</b><br><small class="hint">${esc(p.how)}</small></span></label><button type="button" class="mb" data-px="${i}" aria-label="شيل">✕</button></li>`).join('')}</ul>` : '<p class="hint">أضف مهارات من القائمة جنبها.</p>'}</div></div>
+      <div class="wc" style="padding:20px"><h3 style="margin-bottom:10px">خطتي للتطوير</h3>${S.plan.length ? `<ul class="plist">${S.plan.map((p, i) => `<li><label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" data-pd="${i}" ${p.done ? 'checked' : ''}><span><b style="${p.done ? 'text-decoration:line-through' : ''}">${bd(p.s)}</b><br><small class="hint">${esc(p.how)}</small></span></label><button type="button" class="mb" data-px="${i}" aria-label="شيل"><i class="g g-x" aria-hidden="true"></i></button></li>`).join('')}</ul>` : '<p class="hint">أضف مهارات من القائمة جنبها.</p>'}</div></div>
     <div class="pgrid"><div class="wc" style="padding:20px"><h3 style="margin-bottom:10px">الاختبارات والمحاكاة</h3>${tests.length || sims.length ? `<ul class="plist">${tests.map(t => `<li><span>اختبر نفسك · ${esc(t[0])}</span><b class="num">${t[1]} <small class="hint">(${t[2]} محاولة)</small></b></li>`).join('')}${sims.map(t => `<li><span>${esc(t[0])}</span><b class="num">${t[1]}</b></li>`).join('')}</ul>` : '<p class="hint">ما كملت اختبار أو محاكاة للحين.</p>'}<p class="hint" style="margin-top:8px">أسئلة مقابلات قيّمتها: <b class="num">${ivN}</b> · سيرتك مكتملة <b class="num">${Math.round(cvPct() * 100)}%</b></p></div>
       <div class="wc" style="padding:20px"><h3 style="margin-bottom:10px">الشهادات والمشاريع</h3>${owned.length || S.ach.length ? `<ul class="plist">${owned.map(c => `<li><span class="ltr">${esc(c.name)}</span><small class="wok">شهادة</small></li>`).join('')}${S.ach.map(a => `<li><span>${esc(a.title)}</span><small class="hint">${esc(a.type)}</small></li>`).join('')}</ul>` : '<p class="hint">علّم الشهادات اللي عندك من مكتبة الشهادات، وأضف مشاريعك في «معرض الإنجازات».</p>'}</div></div>
-    <div class="wc" style="padding:20px;margin-top:16px"><h3 style="margin-bottom:10px">رحلتك</h3><ul class="plist">${J.map((x, i) => `<li><span>${i + 1}. ${x.t}</span>${x.done ? '<small class="wok">✓ تمت</small>' : x.cur ? '<button type="button" class="mb" data-step="' + x.go + '">ابدأ ←</button>' : '<small class="hint">لاحقاً</small>'}</li>`).join('')}</ul></div>
+    <div class="wc" style="padding:20px;margin-top:16px"><h3 style="margin-bottom:10px">رحلتك</h3><ul class="plist">${J.map((x, i) => `<li><span>${i + 1}. ${x.t}</span>${x.done ? '<small class="wok"><i class="g g-ok" aria-hidden="true"></i> تمت</small>' : x.cur ? '<button type="button" class="mb" data-step="' + x.go + '">ابدأ <i class="g g-go" aria-hidden="true"></i></button>' : '<small class="hint">لاحقاً</small>'}</li>`).join('')}</ul></div>
     <p class="hint" style="margin-top:16px;text-align:center">ملفك محفوظ في هالمتصفح. <button type="button" class="mb" data-reset="1">مسح ملفي المهني</button></p></section></div>`;
   ov.hidden = false; document.body.classList.add('lock'); ov.scrollTop = 0;
   if (focus === 'gaps') requestAnimationFrame(() => { const g = $('#pgaps'); if (g) ov.scrollTo({ top: g.offsetTop - 80 }); });
@@ -857,11 +858,11 @@ function qzPaint() {
   const box = $('#qzbody'), seq = qzSeq(), n = Math.min(QZN, seq.length);
   if (QI >= n) { const sc = qzScore(seq, n), top = qzRank(sc).slice(0, 3);
     box.innerHTML = `<h3>أقرب 3 عوالم لك</h3><p class="hint">${(sc[top[0]] || 0) ? 'حسب إجاباتك، ادخل أي واحد وجرّبه.' : 'ما بان ميل واضح. جرّب تتصفح العوالم السبعة.'}</p>
-      <div class="qzres">${top.map((id, i) => `<div class="qzi"><h4><span>${i + 1}. ${esc(M.W[id].ar)}</span><em>${Math.min(100, Math.round((sc[id] || 0) / QZFULL * 100))}%</em></h4><p class="hint">${bd(M.W[id].intro)}</p><button type="button" class="btn ${i ? 'sec' : 'pri'} sm" data-w="${id}" data-qzc="1" style="margin-top:8px">ادخل العالم ←</button></div>`).join('')}</div>
+      <div class="qzres">${top.map((id, i) => `<div class="qzi"><h4><span>${i + 1}. ${esc(M.W[id].ar)}</span><em>${Math.min(100, Math.round((sc[id] || 0) / QZFULL * 100))}%</em></h4><p class="hint">${bd(M.W[id].intro)}</p><button type="button" class="btn ${i ? 'sec' : 'pri'} sm" data-w="${id}" data-qzc="1" style="margin-top:8px">ادخل العالم <i class="g g-go" aria-hidden="true"></i></button></div>`).join('')}</div>
       <div style="margin-top:12px"><button type="button" class="btn sec sm" id="qzagain">أعد الاختبار</button></div>`; return; }
   const { q, h } = seq[QI];
   box.innerHTML = `<small class="num hint">${QI + 1} / ${n}</small><h3 style="margin:8px 0 4px">${esc(q)}</h3><p class="hint">${bd(h)}</p>
-    <div class="qzo">${QZOPT.map(([t], i) => `<button type="button" data-qi="${i}">${t}</button>`).join('')}</div>${QI ? '<button type="button" class="mb" id="qzback" style="margin-top:10px">→ السابق</button>' : ''}`;
+    <div class="qzo">${QZOPT.map(([t], i) => `<button type="button" data-qi="${i}">${t}</button>`).join('')}</div>${QI ? '<button type="button" class="mb" id="qzback" style="margin-top:10px"><i class="g g-back" aria-hidden="true"></i> السابق</button>' : ''}`;
 }
 const qzOpen = () => { QA = []; QI = 0; $('#qzm').hidden = false; document.body.classList.add('lock'); qzPaint(); };
 const qzClose = () => { $('#qzm').hidden = true; if ($('#world').hidden && $('#prof').hidden) document.body.classList.remove('lock'); };
