@@ -4812,18 +4812,18 @@ const Reviews = (() => {
     </div>`;
   }
   function paintBox() { const ov = document.getElementById('rvov'); if (ov) ov.innerHTML = boxHTML(); }
-  /* only students who already studied are asked (new visitors are left alone): 20+ minutes of study time on any device
-     of this account, or 3+ saved quiz/test results */
+  /* asked only after the student studied a course (new visitors are left alone): a lesson read or finished, a quiz/test
+     result, or 10+ minutes of study time on any device of this account. Asked on the home page, never in the middle of a lesson. */
   function studied() {
     let sec = 0; try { sec = Stats.studySec() || 0; } catch (e) {}
-    if (sec >= 1200) return true;
+    if (sec >= 600) return true;
     let n = 0;
-    try { const u = JSON.parse(localStorage.getItem('study-user-v1') || 'null'); n += Object.keys((u && u.b) || {}).length; } catch (e) {}
-    try { const g = JSON.parse(localStorage.getItem('gen-study-v1') || 'null'); n += Object.keys((g && g.best) || {}).length; } catch (e) {}
-    return n >= 3;
+    try { const u = JSON.parse(localStorage.getItem('study-user-v1') || 'null'); n += Object.keys((u && u.b) || {}).length + Object.keys((u && u.r) || {}).length; } catch (e) {}
+    try { const g = JSON.parse(localStorage.getItem('gen-study-v1') || 'null'); n += Object.keys((g && g.best) || {}).length + Object.values((g && g.done) || {}).filter(Boolean).length; } catch (e) {}
+    return n >= 1;
   }
   function show() {
-    if (open || done() || skipped() || !Stats.name() || Stats.banned() || !studied()) return;
+    if (open || done() || skipped() || !Stats.name() || Stats.banned() || !document.querySelector('#app .lvnav') || S.screen === 'ext' || document.getElementById('extwrap') || !studied()) return;
     style(); open = true;
     const ov = document.createElement('div'); ov.id = 'rvov'; ov.className = 'rvov'; document.body.appendChild(ov); paintBox();
     ov.addEventListener('click', onClick); ov.addEventListener('input', e => { if (e.target.id !== 'rvtxt') return; const n = document.getElementById('rvn'); if (n) n.textContent = e.target.value.length;
