@@ -1647,6 +1647,7 @@ a{color:var(--sk-c)}
 .idea{background:linear-gradient(90deg,var(--sk-soft),var(--surface))!important;border:1px solid color-mix(in srgb,var(--sk-c) 25%,var(--line))!important;border-radius:16px!important}
 .idea::before{background:var(--sk-c2)!important}
 :is(.lx-tbl,.tblwrap) table th{background:var(--sk-soft)!important;color:var(--sk-c)!important;border-bottom:2px solid var(--sk-c2)!important}
+
 </style>
 <!-- zb-pilot-skin:end -->
 </head>

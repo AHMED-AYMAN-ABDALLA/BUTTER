@@ -1617,6 +1617,39 @@ span.lx-flow{display:inline-flex;margin:.25rem .1rem}
 
 :root{--lx-c:#F59E6B}
 </style>
+<!-- zb-pilot-skin:start -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700&display=swap">
+<style id="zb-pilot-skin">
+/* pilot skin «eco» for b-eco1301: isolated to this course; delete this block to roll back */
+:root{--bg:#F4F6F1;--surface:#FFFFFF;--ink:#18261E;--muted:#5A6B60;--line:#DCE3D8;--lx-c:#17583A;--sk-c:#17583A;--sk-c2:#C2922B;--sk-soft:#E4F0E7;--sk-on:#FFFFFF;--accent:#17583A;--accent-soft:#E4F0E7;--lx-tint:color-mix(in srgb,#17583A 6%,#FFFFFF);--hero-a:#0F3D27;--hero-b:#1E6A45;--hero-ink:#F4F1E2;--amber:#C2922B;--amber-soft:color-mix(in srgb,#C2922B 16%,#FFFFFF);--sk-disp:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1511;--surface:#15201A;--ink:#E6F0E8;--muted:#A0B3A5;--line:#26392D;--lx-c:#5FBF86;--sk-c:#5FBF86;--sk-c2:#E2B94F;--sk-soft:#173426;--sk-on:#0E1511;--accent:#5FBF86;--accent-soft:#173426;--lx-tint:color-mix(in srgb,#5FBF86 6%,#15201A);--hero-a:#08241A;--hero-b:#124330;--hero-ink:#F4F1E2;--amber:#E2B94F;--amber-soft:color-mix(in srgb,#E2B94F 16%,#15201A)}}
+:root[data-theme="dark"]{--bg:#0E1511;--surface:#15201A;--ink:#E6F0E8;--muted:#A0B3A5;--line:#26392D;--lx-c:#5FBF86;--sk-c:#5FBF86;--sk-c2:#E2B94F;--sk-soft:#173426;--sk-on:#0E1511;--accent:#5FBF86;--accent-soft:#173426;--lx-tint:color-mix(in srgb,#5FBF86 6%,#15201A);--hero-a:#08241A;--hero-b:#124330;--hero-ink:#F4F1E2;--amber:#E2B94F;--amber-soft:color-mix(in srgb,#E2B94F 16%,#15201A)}
+h1,h2,h3,.lh h2,.chead h1,.qhead h3,.parth{font-family:var(--sk-disp)!important}
+.course{font-family:var(--sk-disp);letter-spacing:0;color:var(--sk-c)}
+.chead{background:linear-gradient(135deg,var(--hero-a),var(--hero-b))!important;color:var(--hero-ink)!important;border-radius:20px;padding:26px 24px 34px;padding-inline-end:clamp(24px,30%,230px)}
+.chead::after{display:none!important}
+.chead::before{content:""!important;display:block!important;position:absolute;inset:auto auto 14px 14px;right:auto!important;width:clamp(120px,30%,210px);aspect-ratio:3/2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 110' fill='none' stroke-linecap='round'%3E%3Cpath d='M14 8v92h140' stroke='%23F4F1E2' stroke-opacity='.55' stroke-width='1.6'/%3E%3Cpath d='M24 18 144 92' stroke='%23F4F1E2' stroke-opacity='.85' stroke-width='2.6'/%3E%3Cpath d='M24 92 144 18' stroke='%23E2B94F' stroke-width='2.6'/%3E%3Cpath d='M84 55H14M84 55v45' stroke='%23F4F1E2' stroke-opacity='.4' stroke-width='1.2' stroke-dasharray='3 4'/%3E%3Ccircle cx='84' cy='55' r='9' fill='%23E2B94F' fill-opacity='.22'/%3E%3Ccircle cx='84' cy='55' r='4.2' fill='%23E2B94F'/%3E%3C/svg%3E") left bottom/contain no-repeat;opacity:.95;pointer-events:none}
+@media (max-width:640px){.chead{padding-inline-end:24px;padding-bottom:104px}.chead::before{width:150px;opacity:.9}}
+.chead h1{font-size:clamp(26px,5.4vw,38px);line-height:1.3}
+.tab[aria-current="page"]{background:var(--sk-c)!important;color:var(--sk-on)!important;border-color:var(--sk-c)!important}.tab[aria-current="page"] small{color:var(--sk-on)!important;opacity:.85}
+.tab{border-radius:12px}
+.lesson::before{background:var(--sk-c)!important;height:3px}
+.eyebrow{color:var(--sk-c)!important}
+.lx-map{background:var(--sk-soft);border-color:color-mix(in srgb,var(--sk-c) 22%,var(--line))}
+.lx-map .lx-time{color:var(--sk-c)}
+.step .sn{background:var(--surface)!important;color:var(--sk-c)!important;border:1.5px solid var(--sk-c)!important}
+.step .sc li::marker{color:var(--sk-c)}
+.box{border-color:var(--sk-c)}
+.dot.on{background:var(--sk-c)}
+.btn:not(.ghost){background:var(--sk-c);border-color:var(--sk-c);color:var(--sk-on)}
+a{color:var(--sk-c)}
+.lh .num{border-radius:50%!important;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--sk-c2) 60%,#fff),var(--sk-c2) 70%)!important;color:#1C2A22!important;font-family:var(--sk-disp);box-shadow:0 0 0 3px color-mix(in srgb,var(--sk-c2) 30%,transparent)!important}
+.idea{background:linear-gradient(90deg,var(--sk-soft),var(--surface))!important;border:1px solid color-mix(in srgb,var(--sk-c) 25%,var(--line))!important;border-radius:16px!important}
+.idea::before{background:var(--sk-c2)!important}
+:is(.lx-tbl,.tblwrap) table th{background:var(--sk-soft)!important;color:var(--sk-c)!important;border-bottom:2px solid var(--sk-c2)!important}
+
+</style>
+<!-- zb-pilot-skin:end -->
 </head>
 <body>
 <div class="wrap" id="root" dir="rtl" lang="ar">

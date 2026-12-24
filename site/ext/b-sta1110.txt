@@ -1617,6 +1617,43 @@ span.lx-flow{display:inline-flex;margin:.25rem .1rem}
 
 :root{--lx-c:#F59E6B}
 </style>
+<!-- zb-pilot-skin:start -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style id="zb-pilot-skin">
+/* pilot skin «stats» for b-sta1110: isolated to this course; delete this block to roll back */
+:root{--bg:#F2F6F7;--surface:#FFFFFF;--ink:#102A43;--muted:#52677A;--line:#D3E0E4;--lx-c:#0B7A75;--sk-c:#0B7A75;--sk-c2:#E8590C;--sk-soft:#E1F2F1;--sk-on:#FFFFFF;--accent:#0B7A75;--accent-soft:#E1F2F1;--lx-tint:color-mix(in srgb,#0B7A75 6%,#FFFFFF);--hero-a:#FFFFFF;--hero-b:#F4FAFA;--hero-ink:#102A43;--amber:#E8590C;--amber-soft:color-mix(in srgb,#E8590C 16%,#FFFFFF);--sk-disp:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A171E;--surface:#10222B;--ink:#E3F0F3;--muted:#90AAB4;--line:#1F3A45;--lx-c:#3CC7C0;--sk-c:#3CC7C0;--sk-c2:#FF8A4C;--sk-soft:#123A3B;--sk-on:#0A171E;--accent:#3CC7C0;--accent-soft:#123A3B;--lx-tint:color-mix(in srgb,#3CC7C0 6%,#10222B);--hero-a:#0E2731;--hero-b:#123340;--hero-ink:#E3F0F3;--amber:#FF8A4C;--amber-soft:color-mix(in srgb,#FF8A4C 16%,#10222B)}}
+:root[data-theme="dark"]{--bg:#0A171E;--surface:#10222B;--ink:#E3F0F3;--muted:#90AAB4;--line:#1F3A45;--lx-c:#3CC7C0;--sk-c:#3CC7C0;--sk-c2:#FF8A4C;--sk-soft:#123A3B;--sk-on:#0A171E;--accent:#3CC7C0;--accent-soft:#123A3B;--lx-tint:color-mix(in srgb,#3CC7C0 6%,#10222B);--hero-a:#0E2731;--hero-b:#123340;--hero-ink:#E3F0F3;--amber:#FF8A4C;--amber-soft:color-mix(in srgb,#FF8A4C 16%,#10222B)}
+h1,h2,h3,.lh h2,.chead h1,.qhead h3,.parth{font-family:var(--sk-disp)!important}
+.course{font-family:var(--sk-disp);letter-spacing:0;color:var(--sk-c)}
+.chead{background:linear-gradient(135deg,var(--hero-a),var(--hero-b))!important;color:var(--hero-ink)!important;border-radius:20px;padding:26px 24px 34px;padding-inline-end:clamp(24px,30%,230px)}
+.chead::after{display:none!important}
+.chead::before{content:""!important;display:block!important;position:absolute;inset:auto auto 14px 14px;right:auto!important;width:clamp(120px,30%,210px);aspect-ratio:3/2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100' fill='none' stroke-linecap='round'%3E%3Cpath d='M8 90h146' stroke='%23102A43' stroke-opacity='.45' stroke-width='1.5'/%3E%3Cg fill='%230B7A75' fill-opacity='.18'%3E%3Crect x='30' y='70' width='14' height='20'/%3E%3Crect x='46' y='48' width='14' height='42'/%3E%3Crect x='62' y='24' width='14' height='66'/%3E%3Crect x='78' y='16' width='14' height='74'/%3E%3Crect x='94' y='34' width='14' height='56'/%3E%3Crect x='110' y='60' width='14' height='30'/%3E%3C/g%3E%3Cpath d='M10 88C46 88 56 12 80 12s34 76 70 76' stroke='%230B7A75' stroke-width='2.6'/%3E%3Cpath d='M80 12v78' stroke='%23E8590C' stroke-width='1.6' stroke-dasharray='3 4'/%3E%3Ccircle cx='80' cy='12' r='3.5' fill='%23E8590C'/%3E%3C/svg%3E") left bottom/contain no-repeat;opacity:.95;pointer-events:none}
+@media (max-width:640px){.chead{padding-inline-end:24px;padding-bottom:104px}.chead::before{width:150px;opacity:.9}}
+.chead h1{font-size:clamp(26px,5.4vw,38px);line-height:1.3}
+.tab[aria-current="page"]{background:var(--sk-c)!important;color:var(--sk-on)!important;border-color:var(--sk-c)!important}.tab[aria-current="page"] small{color:var(--sk-on)!important;opacity:.85}
+.tab{border-radius:12px}
+.lesson::before{background:var(--sk-c)!important;height:3px}
+.eyebrow{color:var(--sk-c)!important}
+.lx-map{background:var(--sk-soft);border-color:color-mix(in srgb,var(--sk-c) 22%,var(--line))}
+.lx-map .lx-time{color:var(--sk-c)}
+.step .sn{background:var(--surface)!important;color:var(--sk-c)!important;border:1.5px solid var(--sk-c)!important}
+.step .sc li::marker{color:var(--sk-c)}
+.box{border-color:var(--sk-c)}
+.dot.on{background:var(--sk-c)}
+.btn:not(.ghost){background:var(--sk-c);border-color:var(--sk-c);color:var(--sk-on)}
+a{color:var(--sk-c)}
+.lh .num{border-radius:8px!important;background:var(--sk-c)!important;color:var(--sk-on)!important;font-family:"JetBrains Mono",monospace;box-shadow:inset 0 -4px 0 color-mix(in srgb,#000 22%,var(--sk-c))!important}
+.chead{border:1px solid var(--line);background-color:var(--hero-a)!important;background-image:linear-gradient(color-mix(in srgb,var(--sk-c) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--sk-c) 9%,transparent) 1px,transparent 1px),linear-gradient(135deg,var(--hero-a),var(--hero-b))!important;background-size:18px 18px,18px 18px,auto!important}
+.chead .course{color:var(--sk-c)!important;opacity:1}
+.idea{background:var(--surface)!important;border:1px dashed var(--sk-c)!important;border-radius:10px!important}
+.idea::before{background:var(--sk-c2)!important;border-radius:50%!important}
+td,.lx-tbl td{font-variant-numeric:tabular-nums}
+:is(.lx-tbl,.tblwrap) table th{background:var(--sk-c)!important;color:var(--sk-on)!important}
+:is(.lx-tbl,.tblwrap) table tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--sk-c) 5%,var(--surface))}
+
+</style>
+<!-- zb-pilot-skin:end -->
 </head>
 <body>
 <div class="wrap" id="root" dir="rtl" lang="ar">

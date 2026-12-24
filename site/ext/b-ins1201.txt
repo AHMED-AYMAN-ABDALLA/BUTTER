@@ -1617,6 +1617,39 @@ span.lx-flow{display:inline-flex;margin:.25rem .1rem}
 
 :root{--lx-c:#F59E6B}
 </style>
+<!-- zb-pilot-skin:start -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;800&display=swap">
+<style id="zb-pilot-skin">
+/* pilot skin «shield» for b-ins1201: isolated to this course; delete this block to roll back */
+:root{--bg:#F1F6F7;--surface:#FFFFFF;--ink:#0F2A33;--muted:#52696F;--line:#D4E2E5;--lx-c:#155E75;--sk-c:#155E75;--sk-c2:#D97706;--sk-soft:#E2F0F3;--sk-on:#FFFFFF;--accent:#155E75;--accent-soft:#E2F0F3;--lx-tint:color-mix(in srgb,#155E75 6%,#FFFFFF);--hero-a:#0C3A4A;--hero-b:#16677F;--hero-ink:#F1F6F7;--amber:#D97706;--amber-soft:color-mix(in srgb,#D97706 16%,#FFFFFF);--sk-disp:"Noto Sans Arabic","IBM Plex Sans Arabic",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#09161A;--surface:#102227;--ink:#E3EFF1;--muted:#93AFB5;--line:#1F3A41;--lx-c:#5CC3DC;--sk-c:#5CC3DC;--sk-c2:#F5A524;--sk-soft:#12333B;--sk-on:#09161A;--accent:#5CC3DC;--accent-soft:#12333B;--lx-tint:color-mix(in srgb,#5CC3DC 6%,#102227);--hero-a:#06232C;--hero-b:#0F4252;--hero-ink:#F1F6F7;--amber:#F5A524;--amber-soft:color-mix(in srgb,#F5A524 16%,#102227)}}
+:root[data-theme="dark"]{--bg:#09161A;--surface:#102227;--ink:#E3EFF1;--muted:#93AFB5;--line:#1F3A41;--lx-c:#5CC3DC;--sk-c:#5CC3DC;--sk-c2:#F5A524;--sk-soft:#12333B;--sk-on:#09161A;--accent:#5CC3DC;--accent-soft:#12333B;--lx-tint:color-mix(in srgb,#5CC3DC 6%,#102227);--hero-a:#06232C;--hero-b:#0F4252;--hero-ink:#F1F6F7;--amber:#F5A524;--amber-soft:color-mix(in srgb,#F5A524 16%,#102227)}
+h1,h2,h3,.lh h2,.chead h1,.qhead h3,.parth{font-family:var(--sk-disp)!important}
+.course{font-family:var(--sk-disp);letter-spacing:0;color:var(--sk-c)}
+.chead{background:linear-gradient(135deg,var(--hero-a),var(--hero-b))!important;color:var(--hero-ink)!important;border-radius:20px;padding:26px 24px 34px;padding-inline-end:clamp(24px,30%,230px)}
+.chead::after{display:none!important}
+.chead::before{content:""!important;display:block!important;position:absolute;inset:auto auto 14px 14px;right:auto!important;width:clamp(120px,30%,210px);aspect-ratio:3/2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 110' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M48 12 84 24v30c0 24-16 40-36 48-20-8-36-24-36-48V24z' stroke='%23F1F6F7' stroke-opacity='.85' stroke-width='2.4'/%3E%3Cpath d='M34 54l10 10 20-22' stroke='%23F5A524' stroke-width='3'/%3E%3Cpath d='M96 60a26 26 0 0 1 52 0z' stroke='%23F1F6F7' stroke-opacity='.55' stroke-width='2'/%3E%3Cpath d='M122 60v30a6 6 0 0 1-12 0M122 30v4' stroke='%23F1F6F7' stroke-opacity='.55' stroke-width='2'/%3E%3C/svg%3E") left bottom/contain no-repeat;opacity:.95;pointer-events:none}
+@media (max-width:640px){.chead{padding-inline-end:24px;padding-bottom:104px}.chead::before{width:150px;opacity:.9}}
+.chead h1{font-size:clamp(26px,5.4vw,38px);line-height:1.3}
+.tab[aria-current="page"]{background:var(--sk-c)!important;color:var(--sk-on)!important;border-color:var(--sk-c)!important}.tab[aria-current="page"] small{color:var(--sk-on)!important;opacity:.85}
+.tab{border-radius:12px}
+.lesson::before{background:var(--sk-c)!important;height:3px}
+.eyebrow{color:var(--sk-c)!important}
+.lx-map{background:var(--sk-soft);border-color:color-mix(in srgb,var(--sk-c) 22%,var(--line))}
+.lx-map .lx-time{color:var(--sk-c)}
+.step .sn{background:var(--surface)!important;color:var(--sk-c)!important;border:1.5px solid var(--sk-c)!important}
+.step .sc li::marker{color:var(--sk-c)}
+.box{border-color:var(--sk-c)}
+.dot.on{background:var(--sk-c)}
+.btn:not(.ghost){background:var(--sk-c);border-color:var(--sk-c);color:var(--sk-on)}
+a{color:var(--sk-c)}
+:is(.lx-tbl,.tblwrap) table th{background:var(--surface)!important;color:var(--sk-c)!important;font-family:var(--sk-disp);font-size:1rem;border-bottom:3px double var(--sk-c)!important}
+:is(.lx-tbl,.tblwrap) table td{border-bottom:1px solid var(--line)}
+.lh .num{border-radius:10px 10px 50% 50%!important;background:var(--sk-c)!important;color:var(--sk-on)!important;font-family:var(--sk-disp);box-shadow:0 0 0 3px color-mix(in srgb,var(--sk-c2) 35%,transparent)!important}
+.idea{background:var(--surface)!important;border:1px solid var(--line)!important;border-inline-start:4px solid var(--sk-c2)!important;border-radius:12px!important}
+.idea::before{background:var(--sk-c)!important}
+</style>
+<!-- zb-pilot-skin:end -->
 </head>
 <body>
 <div class="wrap" id="root" dir="rtl" lang="ar">

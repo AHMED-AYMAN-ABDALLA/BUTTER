@@ -1617,6 +1617,40 @@ span.lx-flow{display:inline-flex;margin:.25rem .1rem}
 
 :root{--lx-c:#F59E6B}
 </style>
+<!-- zb-pilot-skin:start -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@600&display=swap">
+<style id="zb-pilot-skin">
+/* pilot skin «campaign» for b-mkt1201: isolated to this course; delete this block to roll back */
+:root{--bg:#FAF4F7;--surface:#FFFFFF;--ink:#2A0E1A;--muted:#6F5562;--line:#EEDBE4;--lx-c:#B3124F;--sk-c:#B3124F;--sk-c2:#2B59C3;--sk-soft:#FBE4EE;--sk-on:#FFFFFF;--accent:#B3124F;--accent-soft:#FBE4EE;--lx-tint:color-mix(in srgb,#B3124F 6%,#FFFFFF);--hero-a:#5E0A2B;--hero-b:#B3124F;--hero-ink:#FFF4F8;--amber:#2B59C3;--amber-soft:color-mix(in srgb,#2B59C3 16%,#FFFFFF);--sk-disp:"Lalezar","IBM Plex Sans Arabic",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#170A10;--surface:#221219;--ink:#F8E8EF;--muted:#C1A2B1;--line:#40222F;--lx-c:#FF6FA5;--sk-c:#FF6FA5;--sk-c2:#86A8FF;--sk-soft:#3D1424;--sk-on:#170A10;--accent:#FF6FA5;--accent-soft:#3D1424;--lx-tint:color-mix(in srgb,#FF6FA5 6%,#221219);--hero-a:#33061A;--hero-b:#6E0E34;--hero-ink:#FFF4F8;--amber:#86A8FF;--amber-soft:color-mix(in srgb,#86A8FF 16%,#221219)}}
+:root[data-theme="dark"]{--bg:#170A10;--surface:#221219;--ink:#F8E8EF;--muted:#C1A2B1;--line:#40222F;--lx-c:#FF6FA5;--sk-c:#FF6FA5;--sk-c2:#86A8FF;--sk-soft:#3D1424;--sk-on:#170A10;--accent:#FF6FA5;--accent-soft:#3D1424;--lx-tint:color-mix(in srgb,#FF6FA5 6%,#221219);--hero-a:#33061A;--hero-b:#6E0E34;--hero-ink:#FFF4F8;--amber:#86A8FF;--amber-soft:color-mix(in srgb,#86A8FF 16%,#221219)}
+h1,h2,h3,.lh h2,.chead h1,.qhead h3,.parth{font-family:var(--sk-disp)!important}
+.course{font-family:var(--sk-disp);letter-spacing:0;color:var(--sk-c)}
+.chead{background:linear-gradient(135deg,var(--hero-a),var(--hero-b))!important;color:var(--hero-ink)!important;border-radius:20px;padding:26px 24px 34px;padding-inline-end:clamp(24px,30%,230px)}
+.chead::after{display:none!important}
+.chead::before{content:""!important;display:block!important;position:absolute;inset:auto auto 14px 14px;right:auto!important;width:clamp(120px,30%,210px);aspect-ratio:3/2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 110' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14h70L56 46v30l-12 8V46z' stroke='%23FFF4F8' stroke-width='2.4'/%3E%3Cpath d='M20 24h50M30 34h30' stroke='%23FFF4F8' stroke-opacity='.5' stroke-width='1.6'/%3E%3Ccircle cx='112' cy='62' r='30' stroke='%23FFF4F8' stroke-opacity='.45' stroke-width='2'/%3E%3Ccircle cx='112' cy='62' r='18' stroke='%23FFF4F8' stroke-opacity='.7' stroke-width='2'/%3E%3Ccircle cx='112' cy='62' r='6' fill='%23FFD166'/%3E%3Cpath d='M84 90l22-22' stroke='%23FFD166' stroke-width='2.4'/%3E%3C/svg%3E") left bottom/contain no-repeat;opacity:.95;pointer-events:none}
+@media (max-width:640px){.chead{padding-inline-end:24px;padding-bottom:104px}.chead::before{width:150px;opacity:.9}}
+.chead h1{font-size:clamp(26px,5.4vw,38px);line-height:1.3}
+.tab[aria-current="page"]{background:var(--sk-c)!important;color:var(--sk-on)!important;border-color:var(--sk-c)!important}.tab[aria-current="page"] small{color:var(--sk-on)!important;opacity:.85}
+.tab{border-radius:12px}
+.lesson::before{background:var(--sk-c)!important;height:3px}
+.eyebrow{color:var(--sk-c)!important}
+.lx-map{background:var(--sk-soft);border-color:color-mix(in srgb,var(--sk-c) 22%,var(--line))}
+.lx-map .lx-time{color:var(--sk-c)}
+.step .sn{background:var(--surface)!important;color:var(--sk-c)!important;border:1.5px solid var(--sk-c)!important}
+.step .sc li::marker{color:var(--sk-c)}
+.box{border-color:var(--sk-c)}
+.dot.on{background:var(--sk-c)}
+.btn:not(.ghost){background:var(--sk-c);border-color:var(--sk-c);color:var(--sk-on)}
+a{color:var(--sk-c)}
+:is(.lx-tbl,.tblwrap) table th{background:var(--hero-a)!important;color:var(--hero-ink)!important}
+:is(.lx-tbl,.tblwrap) table tbody tr:hover td{background:color-mix(in srgb,var(--sk-c2) 14%,var(--surface))}
+.lh .num{border-radius:999px!important;width:auto!important;min-width:42px;padding:0 10px;background:var(--sk-c)!important;color:var(--sk-on)!important;font-family:var(--sk-disp);box-shadow:inset 0 -3px 0 var(--sk-c2)!important}
+.idea{background:var(--sk-soft)!important;border:0!important;border-radius:14px!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sk-c) 20%,transparent)}
+.idea::before{background:var(--sk-c2)!important}
+td,.lx-tbl td{font-variant-numeric:tabular-nums}
+</style>
+<!-- zb-pilot-skin:end -->
 </head>
 <body>
 <div class="wrap" id="root" dir="rtl" lang="ar">

@@ -1649,6 +1649,7 @@ a{color:var(--sk-c)}
 .idea::before{background:var(--sk-c2)!important}
 :is(.lx-tbl,.tblwrap) table th{background:var(--surface)!important;color:var(--sk-c)!important;font-family:var(--sk-disp);font-size:1rem;border-bottom:3px double var(--sk-c)!important}
 :is(.lx-tbl,.tblwrap) table td{border-bottom:1px solid var(--line)}
+
 </style>
 <!-- zb-pilot-skin:end -->
 </head>

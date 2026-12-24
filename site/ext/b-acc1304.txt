@@ -1617,6 +1617,40 @@ span.lx-flow{display:inline-flex;margin:.25rem .1rem}
 
 :root{--lx-c:#F59E6B}
 </style>
+<!-- zb-pilot-skin:start -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap">
+<style id="zb-pilot-skin">
+/* pilot skin «ledger» for b-acc1304: isolated to this course; delete this block to roll back */
+:root{--bg:#F3F5F9;--surface:#FFFFFF;--ink:#1A2236;--muted:#5B6478;--line:#DADFEA;--lx-c:#24345E;--sk-c:#24345E;--sk-c2:#B42318;--sk-soft:#E8ECF6;--sk-on:#FFFFFF;--accent:#24345E;--accent-soft:#E8ECF6;--lx-tint:color-mix(in srgb,#24345E 6%,#FFFFFF);--hero-a:#16203A;--hero-b:#2B3D6B;--hero-ink:#F3F5F9;--amber:#B42318;--amber-soft:color-mix(in srgb,#B42318 16%,#FFFFFF);--sk-disp:"Almarai","IBM Plex Sans Arabic",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1220;--surface:#161C2E;--ink:#E8ECF6;--muted:#9DA6BD;--line:#28304A;--lx-c:#9FB3EC;--sk-c:#9FB3EC;--sk-c2:#F07A6C;--sk-soft:#1E2A4A;--sk-on:#0E1220;--accent:#9FB3EC;--accent-soft:#1E2A4A;--lx-tint:color-mix(in srgb,#9FB3EC 6%,#161C2E);--hero-a:#0B1022;--hero-b:#1A2649;--hero-ink:#F3F5F9;--amber:#F07A6C;--amber-soft:color-mix(in srgb,#F07A6C 16%,#161C2E)}}
+:root[data-theme="dark"]{--bg:#0E1220;--surface:#161C2E;--ink:#E8ECF6;--muted:#9DA6BD;--line:#28304A;--lx-c:#9FB3EC;--sk-c:#9FB3EC;--sk-c2:#F07A6C;--sk-soft:#1E2A4A;--sk-on:#0E1220;--accent:#9FB3EC;--accent-soft:#1E2A4A;--lx-tint:color-mix(in srgb,#9FB3EC 6%,#161C2E);--hero-a:#0B1022;--hero-b:#1A2649;--hero-ink:#F3F5F9;--amber:#F07A6C;--amber-soft:color-mix(in srgb,#F07A6C 16%,#161C2E)}
+h1,h2,h3,.lh h2,.chead h1,.qhead h3,.parth{font-family:var(--sk-disp)!important}
+.course{font-family:var(--sk-disp);letter-spacing:0;color:var(--sk-c)}
+.chead{background:linear-gradient(135deg,var(--hero-a),var(--hero-b))!important;color:var(--hero-ink)!important;border-radius:20px;padding:26px 24px 34px;padding-inline-end:clamp(24px,30%,230px)}
+.chead::after{display:none!important}
+.chead::before{content:""!important;display:block!important;position:absolute;inset:auto auto 14px 14px;right:auto!important;width:clamp(120px,30%,210px);aspect-ratio:3/2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 110' fill='none' stroke-linecap='round'%3E%3Cpath d='M16 18h128M80 18v80' stroke='%23F3F5F9' stroke-opacity='.85' stroke-width='2.6'/%3E%3Cpath d='M24 34h44M24 48h36M24 62h44M92 34h40M92 48h30M92 62h44' stroke='%23F3F5F9' stroke-opacity='.4' stroke-width='1.6'/%3E%3Cpath d='M24 80h44M24 85h44M92 80h44M92 85h44' stroke='%23F07A6C' stroke-width='2'/%3E%3C/svg%3E") left bottom/contain no-repeat;opacity:.95;pointer-events:none}
+@media (max-width:640px){.chead{padding-inline-end:24px;padding-bottom:104px}.chead::before{width:150px;opacity:.9}}
+.chead h1{font-size:clamp(26px,5.4vw,38px);line-height:1.3}
+.tab[aria-current="page"]{background:var(--sk-c)!important;color:var(--sk-on)!important;border-color:var(--sk-c)!important}.tab[aria-current="page"] small{color:var(--sk-on)!important;opacity:.85}
+.tab{border-radius:12px}
+.lesson::before{background:var(--sk-c)!important;height:3px}
+.eyebrow{color:var(--sk-c)!important}
+.lx-map{background:var(--sk-soft);border-color:color-mix(in srgb,var(--sk-c) 22%,var(--line))}
+.lx-map .lx-time{color:var(--sk-c)}
+.step .sn{background:var(--surface)!important;color:var(--sk-c)!important;border:1.5px solid var(--sk-c)!important}
+.step .sc li::marker{color:var(--sk-c)}
+.box{border-color:var(--sk-c)}
+.dot.on{background:var(--sk-c)}
+.btn:not(.ghost){background:var(--sk-c);border-color:var(--sk-c);color:var(--sk-on)}
+a{color:var(--sk-c)}
+.lh .num{border-radius:4px!important;background:var(--surface)!important;color:var(--sk-c)!important;font-family:var(--sk-disp);font-weight:800;box-shadow:inset 0 0 0 1.5px var(--sk-c),inset 0 -5px 0 -3px var(--sk-c2)!important}
+.idea{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:6px!important;background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)!important}
+.idea::before{background:var(--sk-c2)!important}
+td,.lx-tbl td{font-variant-numeric:tabular-nums}
+:is(.lx-tbl,.tblwrap) table th{background:var(--sk-soft)!important;color:var(--sk-c)!important;border-bottom:2px solid var(--sk-c)!important}
+:is(.lx-tbl,.tblwrap) table td{border:1px solid var(--line)}
+</style>
+<!-- zb-pilot-skin:end -->
 </head>
 <body>
 <div class="wrap" id="root" dir="rtl" lang="ar">

@@ -1656,6 +1656,7 @@ a{color:var(--sk-c)}
 .lbody :is(.lx-ltr,.kwe,.ew){font-family:"Newsreader",Georgia,serif;font-size:1.06em}
 :is(.lx-tbl,.tblwrap) table th{background:var(--hero-a)!important;color:var(--hero-ink)!important}
 :is(.lx-tbl,.tblwrap) table tbody tr:hover td{background:color-mix(in srgb,var(--sk-c2) 14%,var(--surface))}
+
 </style>
 <!-- zb-pilot-skin:end -->
 </head>
