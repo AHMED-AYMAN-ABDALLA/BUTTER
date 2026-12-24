@@ -438,7 +438,7 @@ ol{padding-left:1.4rem}
 .wp .qparts{list-style:none;padding:0;margin:.6rem 0}.wp .qparts li{display:block;line-height:1.6;padding:.5rem .7rem;margin:.4rem 0;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}.wp .qparts .qk{color:var(--accent)}.wp .qparts .qk{margin-right:.3rem}.wp .qparts .mk{display:inline-block;margin-left:.4rem;font-size:.78rem;color:var(--muted);white-space:nowrap;border:1px solid var(--line);border-radius:10px;padding:0 .45rem}
 .wp p{margin:.4rem 0;line-height:1.65}.wp .qlbl{margin-top:.6rem}.wp .dtab{margin:.4rem 0 .7rem}.qhow{margin:.7rem 0 .2rem;padding:.6rem .8rem;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:6px;font-size:.92rem}.qhow b{display:inline-block;margin-right:.5rem}.qhow .qhowar{color:var(--muted);font-size:.85rem}.qhow p{margin:.3rem 0 0}
 .qmatch td.qmb.used{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--ok,#15803d);opacity:.5}.qmatch td.qmb.used .qk{text-decoration:line-through}
-.wq .alab{display:block;margin:.9rem 0 -.5rem;font-size:.85rem;font-weight:600;color:var(--muted)}.wq textarea{min-height:7.5rem;overflow:hidden}.wrap:has(.wq){max-width:60rem}.wq{overflow-wrap:break-word;min-width:0}.wq pre,.wq .qcode{white-space:pre-wrap;word-break:break-word;max-width:100%}.wq .dtab{max-width:100%;overflow-x:auto}.wp .qrows table{width:auto;min-width:50%}.wp .qrows td,.wp .qrows th{text-align:center;padding:.3rem .7rem;font-family:var(--mono,monospace);font-size:.85rem}.wp .qbul{margin:.3rem 0 .6rem;padding-left:1.2rem}.wp .qbul li{margin:.2rem 0;line-height:1.55}.wp .qparth{margin:.9rem 0 .3rem;font-weight:700;color:var(--accent)}.wp .qterms li{padding:.35rem .7rem;margin:.25rem 0}.wp .qmatch td{vertical-align:top;line-height:1.5}.wp .qmatch td b{color:var(--accent);margin-right:.25rem}.wp .qcol{margin:.6rem 0 .1rem;font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}.wp .qmatch{margin:.5rem 0}.wp .qmatch table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.88rem}.wp .qmatch th{background:var(--blue-soft);padding:.35rem .5rem;text-align:left;border:1px solid var(--line)}.wp .qmatch td{border:1px solid var(--line);padding:.4rem .5rem;vertical-align:top;line-height:1.45;text-align:left}.wp .qmatch .qk{color:var(--accent);margin-right:.25rem}.wp .qmatch .qma{width:42%}.wp .qmsel{display:block;margin-top:.35rem;font:inherit;font-size:.85rem;padding:.15rem .3rem;border:1px solid var(--line);border-radius:6px;background:var(--surface)}.wp .qmatch td.ok{background:color-mix(in srgb,#16a34a 12%,transparent)}.wp .qmatch td.no{background:color-mix(in srgb,#dc2626 10%,transparent)}.wp .qmscore{font-weight:700;color:var(--ink)}.wp .qmhint{font-size:.85rem;color:var(--muted);margin:.2rem 0 .6rem}.qfig{margin:.7rem 0 .4rem}.qfig .figcap{font-size:.8rem;font-weight:700;color:var(--muted);margin:.5rem 0 .2rem;text-transform:uppercase;letter-spacing:.03em}.qfig .dtab table{width:auto;min-width:60%}.qfig .dtab td,.qfig .dtab th{text-align:center;padding:.3rem .6rem}.qfig svg{display:block;max-width:100%;height:auto;margin:.2rem auto}.qfig .sched td{font-family:var(--mono,monospace);font-size:.8rem;text-align:left}.qfig .sched td.t{color:var(--muted);text-align:center}.qfig .sched td:empty{background:color-mix(in srgb,var(--line) 25%,transparent)}.pqfrom{margin:1.6rem 0 .4rem;font-size:1rem;color:var(--accent)}
+.wq .alab{display:block;margin:.9rem 0 -.5rem;font-size:.85rem;font-weight:600;color:var(--muted)}.wq textarea{min-height:7.5rem;overflow:hidden}.wrap:has(.wq){max-width:60rem}.wq{overflow-wrap:break-word;min-width:0}.wq pre,.wq .qcode{white-space:pre-wrap;word-break:break-word;max-width:100%}.wq .dtab{max-width:100%;overflow-x:auto}.wp .qrows table{width:auto;min-width:50%}.wp .qrows td,.wp .qrows th{text-align:center;padding:.3rem .7rem;font-family:var(--mono,monospace);font-size:.85rem}.wp .qbul{margin:.3rem 0 .6rem;padding-left:1.2rem}.wp .qbul li{margin:.2rem 0;line-height:1.55}.wp .qparth{margin:.9rem 0 .3rem;font-weight:700;color:var(--accent)}.wp .qterms li{padding:.35rem .7rem;margin:.25rem 0}.wp .qmatch td{vertical-align:top;line-height:1.5}.wp .qmatch td b{color:var(--accent);margin-right:.25rem}.wp .qcol{margin:.6rem 0 .1rem;font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}.wp .qmatch{margin:.5rem 0}.wp .qmatch table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.88rem}.wp .qmatch th{background:var(--blue-soft);padding:.35rem .5rem;text-align:left;border:1px solid var(--line)}.wp .qmatch td{border:1px solid var(--line);padding:.4rem .5rem;vertical-align:top;line-height:1.45;text-align:left}.wp .qmatch .qk{color:var(--accent);margin-right:.25rem}.wp .qmatch .qma{width:42%}.wp .qmsel{display:block;margin-top:.35rem;font:inherit;font-size:.85rem;padding:.15rem .3rem;border:1px solid var(--line);border-radius:6px;background:var(--surface)}.wp .qmatch td.ok{background:color-mix(in srgb,#16a34a 12%,transparent)}.wp .qmatch td.no{background:color-mix(in srgb,#dc2626 10%,transparent)}.wp .qmscore{font-weight:700;color:var(--ink)}.wp .qmhint{font-size:.85rem;color:var(--muted);margin:.2rem 0 .6rem}.qfig{margin:.7rem 0 .4rem}.qfig:has(.bt){overflow-x:auto}.qfig .bt{display:grid;gap:10px;margin:.3rem 0 .8rem;width:max-content;min-width:100%;justify-items:center}.qfig .bl{display:flex;gap:6px;flex-wrap:nowrap}@media (max-width:520px){.qfig .bn{font-size:.75rem;padding:.1rem .35rem}}.qfig .bn{font-family:var(--mono,monospace);font-size:.85rem;border:1.5px solid var(--accent);border-radius:6px;padding:.15rem .55rem;background:var(--surface,#fff);white-space:nowrap}.qfig .bl+.bl{position:relative}.qfig .dtab td{white-space:nowrap}.qfig .figcap{font-size:.8rem;font-weight:700;color:var(--muted);margin:.5rem 0 .2rem;text-transform:uppercase;letter-spacing:.03em}.qfig .dtab table{width:auto;min-width:60%}.qfig .dtab td,.qfig .dtab th{text-align:center;padding:.3rem .6rem}.qfig svg{display:block;max-width:100%;height:auto;margin:.2rem auto}.qfig .sched td{font-family:var(--mono,monospace);font-size:.8rem;text-align:left}.qfig .sched td.t{color:var(--muted);text-align:center}.qfig .sched td:empty{background:color-mix(in srgb,var(--line) 25%,transparent)}.pqfrom{margin:1.6rem 0 .4rem;font-size:1rem;color:var(--accent)}
 
 .numin small{color:var(--muted);font-weight:400}
 
@@ -4349,7 +4349,7 @@ ZB.chapters.push({
    "marks": 6,
    "ch": 3,
    "title": "Midterm (paper) Q3 (6 marks)",
-   "prompt": "B+-trees with n = 4.\na) Root [23]; internal [12] and [31 42 66]; leaves 7 10 | 12 18 | 23 25 27 | 31 34 36 | 42 57 | 66 90. Draw the tree after inserting 39. (3.5)\nb) Root [15]; internal [5] and [40]; leaves 2 3 | 5 11 | 15 17 29 | 40 63. Draw the tree after deleting 3. (2.5)",
+   "prompt": "B+-trees with n = 4. The two starting trees are drawn below.\na) Draw tree (a) after inserting 39. (3.5)\nb) Draw tree (b) after deleting 3. (2.5)", "fig": "<p class=\"figcap\">Tree (a)</p><div class=\"bt\"><div class=\"bl\"><span class=\"bn\">23</span></div><div class=\"bl\"><span class=\"bn\">12</span><span class=\"bn\">31 42 66</span></div><div class=\"bl\"><span class=\"bn\">7 10</span><span class=\"bn\">12 18</span><span class=\"bn\">23 25 27</span><span class=\"bn\">31 34 36</span><span class=\"bn\">42 57</span><span class=\"bn\">66 90</span></div></div><p class=\"figcap\">Tree (b)</p><div class=\"bt\"><div class=\"bl\"><span class=\"bn\">15</span></div><div class=\"bl\"><span class=\"bn\">5</span><span class=\"bn\">40</span></div><div class=\"bl\"><span class=\"bn\">2 3</span><span class=\"bn\">5 11</span><span class=\"bn\">15 17 29</span><span class=\"bn\">40 63</span></div></div>",
    "sol": "a) leaf [31 34 36 39] overflows → [31 34] | [36 39], 36 copied up → internal [31 36 42 66] overflows → [31 36] | [66], 42 moves up\n   root [23 42]; internal [12] [31 36] [66]; leaves 7 10 | 12 18 | 23 25 27 | 31 34 | 36 39 | 42 57 | 66 90\nb) leaf [2] underflows (min 2 keys); sibling [5 11] cannot lend → merge [2 5 11]; internal [5] loses its key (1 child) and its sibling [40] cannot lend → merge through the root key 15\n   root [15 40]; leaves 2 5 11 | 15 17 29 | 40 63 (height decreases by one)",
    "src": "Midterm",
    "f": 2
@@ -4359,7 +4359,7 @@ ZB.chapters.push({
    "marks": 2.5,
    "ch": 3,
    "title": "Midterm (paper, 2) Q3 Part 1 (2.5 marks)",
-   "prompt": "B+-tree with n = 4: root [15]; internal [6] and [35]; leaves 2 5 | 6 12 | 15 16 29 | 35 44. Draw the tree after deleting 5.",
+   "prompt": "B+-tree with n = 4, drawn below. Draw the tree after deleting 5.", "fig": "<p class=\"figcap\">The tree (root, internal nodes, leaves)</p><div class=\"bt\"><div class=\"bl\"><span class=\"bn\">15</span></div><div class=\"bl\"><span class=\"bn\">6</span><span class=\"bn\">35</span></div><div class=\"bl\"><span class=\"bn\">2 5</span><span class=\"bn\">6 12</span><span class=\"bn\">15 16 29</span><span class=\"bn\">35 44</span></div></div>",
    "sol": "leaf [2] underflows; its sibling [6 12] has only 2 keys → merge [2 6 12]; internal [6] now has one child and its sibling [35] cannot lend → merge with the root key 15 → root [15 35]\nfinal: root [15 35]; leaves 2 6 12 | 15 16 29 | 35 44",
    "src": "Midterm"
   }
@@ -7045,7 +7045,7 @@ ZB.chapters.push({
    "marks": 5,
    "ch": 6,
    "title": "Midterm 2026 Q5 (5 marks)",
-   "prompt": "Schedule (time 1–14): T0 read(A), write(A) [1–3]; T1 read(B), write(B) [4–5]; T2 read(C), write(C) [6–7]; T0 read(B), write(B) [8–9]; T1 read(C), write(C) [10–11]; commit T0 (12), T1 (13), T2 (14).\na) Draw the precedence graph.\nb) Is the schedule conflict serializable? If yes, give the equivalent serial order.",
+   "prompt": "The schedule is below, one operation per step, each transaction in its own column.\na) Draw the precedence graph.\nb) Is the schedule conflict serializable? If yes, give the equivalent serial order.", "fig": "<p class=\"figcap\">The schedule</p><div class=\"dtab\"><table><tr><th>Step</th><th>T0</th><th>T1</th><th>T2</th></tr><tr><td>1</td><td>read(A)</td><td></td><td></td></tr><tr><td>2</td><td>write(A)</td><td></td><td></td></tr><tr><td>3</td><td></td><td>read(B)</td><td></td></tr><tr><td>4</td><td></td><td>write(B)</td><td></td></tr><tr><td>5</td><td></td><td></td><td>read(C)</td></tr><tr><td>6</td><td></td><td></td><td>write(C)</td></tr><tr><td>7</td><td>read(B)</td><td></td><td></td></tr><tr><td>8</td><td>write(B)</td><td></td><td></td></tr><tr><td>9</td><td></td><td>read(C)</td><td></td></tr><tr><td>10</td><td></td><td>write(C)</td><td></td></tr><tr><td>11</td><td>commit</td><td></td><td></td></tr><tr><td>12</td><td></td><td>commit</td><td></td></tr><tr><td>13</td><td></td><td></td><td>commit</td></tr></table></div>",
    "sol": "a) T1 → T0 (B: T1 writes B before T0 reads/writes it); T2 → T1 (C: T2 writes C before T1 reads/writes it). No other conflicts.\nb) The graph is acyclic → conflict serializable. Topological order: T2, T1, T0.",
    "src": "Midterm 2026"
   },
@@ -7054,7 +7054,7 @@ ZB.chapters.push({
    "marks": 10,
    "ch": 6,
    "title": "Final (paper) Q3 (10 marks)",
-   "prompt": "T1: R1(A), W1(A), R1(B), W1(B); T2: R2(A), W2(A), R2(B), W2(B). Schedule1: R2(A), W2(A), R1(A), W1(A), R1(B), W1(B), R2(B), W2(B).\na) Identify all non-conflicting operations of the schedule for swapping. (3)\nb) Identify all conflicting operations. (3)\nc) Is Schedule1 conflict serializable? (4)",
+   "prompt": "T1 = R1(A), W1(A), R1(B), W1(B) and T2 = R2(A), W2(A), R2(B), W2(B). Schedule1 is below.\na) Identify all non-conflicting operations of the schedule for swapping. (3)\nb) Identify all conflicting operations. (3)\nc) Is Schedule1 conflict serializable? (4)", "fig": "<p class=\"figcap\">Schedule1</p><div class=\"dtab\"><table><tr><th>Step</th><th>T1</th><th>T2</th></tr><tr><td>1</td><td></td><td>read(A)</td></tr><tr><td>2</td><td></td><td>write(A)</td></tr><tr><td>3</td><td>read(A)</td><td></td></tr><tr><td>4</td><td>write(A)</td><td></td></tr><tr><td>5</td><td>read(B)</td><td></td></tr><tr><td>6</td><td>write(B)</td><td></td></tr><tr><td>7</td><td></td><td>read(B)</td></tr><tr><td>8</td><td></td><td>write(B)</td></tr></table></div>",
    "sol": "b) Conflicting pairs: on A: R2(A)–W1(A), W2(A)–R1(A), W2(A)–W1(A) (all T2 before T1); on B: R1(B)–W2(B), W1(B)–R2(B), W1(B)–W2(B) (all T1 before T2).\na) Non-conflicting pairs between T1 and T2: those on different items (e.g. W1(A)–R2(B), R1(A)–W2(B), W2(A)–R1(B) …) and R2(A)–R1(A), R1(B)–R2(B) (both reads).\nc) A gives T2 → T1 and B gives T1 → T2: a cycle, so NOT conflict serializable (the B operations of T2 cannot be swapped before T1’s).",
    "src": "Final"
   },
@@ -8415,7 +8415,7 @@ ZB.examSets = [
         "marks": 4,
         "ch": "",
         "title": "Bitmap on Products",
-        "prompt": "Products (ProductID, Category, Status, Supplier, Price):\nP001 Electronics Active SupA 900 · P002 Clothing Active SupB 200 · P003 Electronics Discontinued SupA 1200 · P004 Food Active SupC 50 · P005 Clothing Pending SupB 170 · P006 Electronics Active SupC 3000 · P007 Books Active SupA 190 · P008 Food Discontinued SupB 30.\na) Construct a bitmap index on the Category attribute. (2 marks)\nb) Create a bitmap index on Price with 4 ranges: below 100, 100 - 500, 500 - 1000, and ≥ 1000. (2 marks)\nWrite 8 lines (bits P001 → P008): Electronics, Clothing, Food, Books, below 100, 100-500, 500-1000, ≥1000.",
+        "prompt": "The Products table is below.\na) Construct a bitmap index on the Category attribute. (2 marks)\nb) Create a bitmap index on Price with 4 ranges: below 100, 100 - 500, 500 - 1000, and ≥ 1000. (2 marks)\nWrite 8 lines (bits P001 → P008): Electronics, Clothing, Food, Books, below 100, 100-500, 500-1000, ≥1000.", "fig": "<p class=\"figcap\">Products</p><div class=\"dtab\"><table><tr><th>ProductID</th><th>Category</th><th>Status</th><th>Supplier</th><th>Price</th></tr><tr><td>P001</td><td>Electronics</td><td>Active</td><td>SupA</td><td>900</td></tr><tr><td>P002</td><td>Clothing</td><td>Active</td><td>SupB</td><td>200</td></tr><tr><td>P003</td><td>Electronics</td><td>Discontinued</td><td>SupA</td><td>1200</td></tr><tr><td>P004</td><td>Food</td><td>Active</td><td>SupC</td><td>50</td></tr><tr><td>P005</td><td>Clothing</td><td>Pending</td><td>SupB</td><td>170</td></tr><tr><td>P006</td><td>Electronics</td><td>Active</td><td>SupC</td><td>3000</td></tr><tr><td>P007</td><td>Books</td><td>Active</td><td>SupA</td><td>190</td></tr><tr><td>P008</td><td>Food</td><td>Discontinued</td><td>SupB</td><td>30</td></tr></table></div>",
         "sol": "Electronics 10100100 · Clothing 01001000 · Food 00010001 · Books 00000010\n<100: 50, 30 → 00010001 · 100–500: 200, 170, 190 → 01001010 · 500–1000: 900 → 10000000 · ≥1000: 1200, 3000 → 00100100",
         "src": "Midterm 2026",
         "lines": [
@@ -8581,7 +8581,7 @@ ZB.examSets = [
         "marks": 5,
         "ch": "",
         "title": "Employees bitmap",
-        "prompt": "Employees (EmpID, Department, Gender): 1 Finance M · 2 HR M · 3 Marketing F · 4 Finance M · 5 Marketing F · 6 HR F · 7 Finance M.\na) Construct the bitmap index on Department (Finance, HR, Marketing). b) Answer SELECT * FROM Employees WHERE Department = ‘HR’ and Gender = ‘M’: write the Gender = M bitmap and the result bitmap.\nWrite 5 lines: Finance, HR, Marketing, M, result.",
+        "prompt": "The Employees table is below.\na) Construct the bitmap index on Department (Finance, HR, Marketing).\nb) Answer SELECT * FROM Employees WHERE Department = ‘HR’ and Gender = ‘M’: write the Gender = M bitmap and the result bitmap.\nWrite 5 lines: Finance, HR, Marketing, M, result.", "fig": "<p class=\"figcap\">Employees</p><div class=\"dtab\"><table><tr><th>EmpID</th><th>Department</th><th>Gender</th></tr><tr><td>1</td><td>Finance</td><td>M</td></tr><tr><td>2</td><td>HR</td><td>M</td></tr><tr><td>3</td><td>Marketing</td><td>F</td></tr><tr><td>4</td><td>Finance</td><td>M</td></tr><tr><td>5</td><td>Marketing</td><td>F</td></tr><tr><td>6</td><td>HR</td><td>F</td></tr><tr><td>7</td><td>Finance</td><td>M</td></tr></table></div>",
         "sol": "Finance 1001001 · HR 0100010 · Marketing 0010100\nM 1101001 (F 0010110)\nHR AND M = 0100010 AND 1101001 = 0100000 → employee 2 (HR, M, salary 45000)",
         "src": "Midterm 2025",
         "lines": [
@@ -8770,7 +8770,7 @@ ZB.examSets = [
         "marks": 6,
         "ch": "",
         "title": "B+ tree with n = 4",
-        "prompt": "a) Root [23]; internal [12] and [31 42 66]; leaves 7 10 | 12 18 | 23 25 27 | 31 34 36 | 42 57 | 66 90. Draw the tree after inserting 39. (3.5)\nb) Root [15]; internal [5] and [40]; leaves 2 3 | 5 11 | 15 17 29 | 40 63. Draw the tree after deleting 3. (2.5)",
+        "prompt": "B+-tree with n = 4. The two starting trees are drawn below.\na) Draw tree (a) after inserting 39. (3.5)\nb) Draw tree (b) after deleting 3. (2.5)", "fig": "<p class=\"figcap\">Tree (a)</p><div class=\"bt\"><div class=\"bl\"><span class=\"bn\">23</span></div><div class=\"bl\"><span class=\"bn\">12</span><span class=\"bn\">31 42 66</span></div><div class=\"bl\"><span class=\"bn\">7 10</span><span class=\"bn\">12 18</span><span class=\"bn\">23 25 27</span><span class=\"bn\">31 34 36</span><span class=\"bn\">42 57</span><span class=\"bn\">66 90</span></div></div><p class=\"figcap\">Tree (b)</p><div class=\"bt\"><div class=\"bl\"><span class=\"bn\">15</span></div><div class=\"bl\"><span class=\"bn\">5</span><span class=\"bn\">40</span></div><div class=\"bl\"><span class=\"bn\">2 3</span><span class=\"bn\">5 11</span><span class=\"bn\">15 17 29</span><span class=\"bn\">40 63</span></div></div>",
         "sol": "a) Leaf [31 34 36 39] overflows → [31 34] | [36 39], 36 copied up → internal [31 36 42 66] overflows → [31 36] | [66], 42 moves up → root [23 42]; internals [12] [31 36] [66]; leaves 7 10 | 12 18 | 23 25 27 | 31 34 | 36 39 | 42 57 | 66 90\nb) Leaf [2] underflows; its sibling [5 11] cannot lend (it would drop below 2) → merge [2 5 11]; the internal node is left with one child and its sibling [40] cannot lend → merge it with 15 from the root → root [15 40]; leaves 2 5 11 | 15 17 29 | 40 63 (the height decreases by one).",
         "src": "Midterm",
         "f": 2,
@@ -9142,7 +9142,7 @@ ZB.examSets = [
         "marks": 2.5,
         "ch": "",
         "title": "Midterm (paper, 2) Q3 Part 1 (2.5 marks)",
-        "prompt": "B+-tree with n = 4: root [15]; internal [6] and [35]; leaves 2 5 | 6 12 | 15 16 29 | 35 44. Draw the tree after deleting 5.",
+        "prompt": "B+-tree with n = 4, drawn below. Draw the tree after deleting 5.", "fig": "<p class=\"figcap\">The tree (root, internal nodes, leaves)</p><div class=\"bt\"><div class=\"bl\"><span class=\"bn\">15</span></div><div class=\"bl\"><span class=\"bn\">6</span><span class=\"bn\">35</span></div><div class=\"bl\"><span class=\"bn\">2 5</span><span class=\"bn\">6 12</span><span class=\"bn\">15 16 29</span><span class=\"bn\">35 44</span></div></div>",
         "sol": "leaf [2] underflows; its sibling [6 12] has only 2 keys → merge [2 6 12]; internal [6] now has one child and its sibling [35] cannot lend → merge with the root key 15 → root [15 35]\nfinal: root [15 35]; leaves 2 6 12 | 15 16 29 | 35 44",
         "src": "Midterm",
         "part": "Q3 Part 1"
@@ -9152,7 +9152,7 @@ ZB.examSets = [
         "marks": 2.5,
         "ch": "",
         "title": "Emp bitmap",
-        "prompt": "Emp: 1 X1 IT Consultant dept 20 · 2 X2 Engineer dept 10 · 3 X3 Manager dept 10 · 4 X4 Clerk dept 20. Using bitmaps, find the engineers in department 10. Write 3 lines: the Engineer bitmap, the dept 10 bitmap, the result.",
+        "prompt": "The Emp table is below. Using bitmaps, find the engineers in department 10.\nWrite 3 lines: the Engineer bitmap, the dept 10 bitmap, the result.", "fig": "<p class=\"figcap\">Emp</p><div class=\"dtab\"><table><tr><th>EmpID</th><th>Name</th><th>Job</th><th>Dept</th></tr><tr><td>1</td><td>X1</td><td>IT Consultant</td><td>20</td></tr><tr><td>2</td><td>X2</td><td>Engineer</td><td>10</td></tr><tr><td>3</td><td>X3</td><td>Manager</td><td>10</td></tr><tr><td>4</td><td>X4</td><td>Clerk</td><td>20</td></tr></table></div>",
         "sol": "Job: IT 1000 · Engineer 0100 · Manager 0010 · Clerk 0001 · Dept: 10 → 0110, 20 → 1001\n0100 AND 0110 = 0100 → employee 2",
         "src": "Midterm",
         "lines": [
@@ -9303,7 +9303,7 @@ ZB.examSets = [
         "marks": 5,
         "ch": "",
         "title": "bitmap",
-        "prompt": "Student(ID, Name, Major, Level): 1234 IT 2 · 2345 IT 5 · 5673 CS 2 · 4894 CS 4 · 3994 IT 2. Use bitmaps to answer SELECT count(*) FROM student WHERE Major = 'IT' and Level = 2. Write 4 lines: the IT bitmap, the Level 2 bitmap, the result, the count.",
+        "prompt": "The Student table is below (the paper does not show the names). Use bitmaps to answer:\nSELECT count(*) FROM student WHERE Major = 'IT' and Level = 2\nWrite 4 lines: the IT bitmap, the Level 2 bitmap, the result, the count.", "fig": "<p class=\"figcap\">Student</p><div class=\"dtab\"><table><tr><th>ID</th><th>Major</th><th>Level</th></tr><tr><td>1234</td><td>IT</td><td>2</td></tr><tr><td>2345</td><td>IT</td><td>5</td></tr><tr><td>5673</td><td>CS</td><td>2</td></tr><tr><td>4894</td><td>CS</td><td>4</td></tr><tr><td>3994</td><td>IT</td><td>2</td></tr></table></div>",
         "sol": "11001\n10101\n10001\n2",
         "src": "Midterm 2018",
         "lines": [
@@ -9340,7 +9340,7 @@ ZB.examSets = [
         "marks": 6,
         "ch": "",
         "title": "Account bitmap",
-        "prompt": "account: AN-1 B 750 · AN-2 D 760 · AN-3 D 950 · AN-4 M 700 · AN-5 P 400 · AN-6 P 900 · AN-7 P 700 · AN-8 R 700 · AN-9 R 350. Balance ranges: <250, 250–<500, 500–<750, ≥750. Find the accounts at branch D with balance ≥ 750: write the D bitmap, the ≥ 750 bitmap, the result.",
+        "prompt": "The account table is below. Balance ranges: <250, 250–<500, 500–<750, ≥750.\nFind the accounts at branch D with balance ≥ 750: write the D bitmap, the ≥ 750 bitmap, the result.", "fig": "<p class=\"figcap\">account</p><div class=\"dtab\"><table><tr><th>Account</th><th>Branch</th><th>Balance</th></tr><tr><td>AN-1</td><td>B</td><td>750</td></tr><tr><td>AN-2</td><td>D</td><td>760</td></tr><tr><td>AN-3</td><td>D</td><td>950</td></tr><tr><td>AN-4</td><td>M</td><td>700</td></tr><tr><td>AN-5</td><td>P</td><td>400</td></tr><tr><td>AN-6</td><td>P</td><td>900</td></tr><tr><td>AN-7</td><td>P</td><td>700</td></tr><tr><td>AN-8</td><td>R</td><td>700</td></tr><tr><td>AN-9</td><td>R</td><td>350</td></tr></table></div>",
         "sol": "Branch: B 100000000 · D 011000000 · M 000100000 · P 000011100 · R 000000011\nBalance: <250 000000000 · 250–<500 000010001 · 500–<750 000100110 · ≥750 111001000\nD AND ≥750 = 011000000 → AN-2, AN-3",
         "src": "Midterm 2018",
         "lines": [
@@ -9706,7 +9706,7 @@ ZB.examSets = [
         "marks": 4,
         "ch": "",
         "title": "Relational algebra",
-        "prompt": "R(SID, SNAME, RATING, AGE): 29 Fahad 7 45 · 37 Aziz 8 55 · 12 Naif 10 35 · 40 Ahmad 6 33 · 30 Khalid 9 44. S(SID, BID, DATE): 34 101 10/10/96 · 23 103 11/12/96.\na) R ⋈ R.SID < S.SID S: write the matching (R.SID, S.SID) pairs one per line as “29 34”, in R order then S order. b) Π AGE of the result: write the ages separated by spaces (no duplicates).",
+        "prompt": "Relations R and S are below.\na) R ⋈ R.SID < S.SID S: write the matching (R.SID, S.SID) pairs one per line as “29 34”, in R order then S order.\nb) Π AGE of the result: write the ages separated by spaces (no duplicates).", "fig": "<p class=\"figcap\">R</p><div class=\"dtab\"><table><tr><th>SID</th><th>SNAME</th><th>RATING</th><th>AGE</th></tr><tr><td>29</td><td>Fahad</td><td>7</td><td>45</td></tr><tr><td>37</td><td>Aziz</td><td>8</td><td>55</td></tr><tr><td>12</td><td>Naif</td><td>10</td><td>35</td></tr><tr><td>40</td><td>Ahmad</td><td>6</td><td>33</td></tr><tr><td>30</td><td>Khalid</td><td>9</td><td>44</td></tr></table></div><p class=\"figcap\">S</p><div class=\"dtab\"><table><tr><th>SID</th><th>BID</th><th>DATE</th></tr><tr><td>34</td><td>101</td><td>10/10/96</td></tr><tr><td>23</td><td>103</td><td>11/12/96</td></tr></table></div>",
         "sol": "a) 29 < 34 ✔ · 37 ✘ · 12 < 34 ✔, 12 < 23 ✔ · 40 ✘ · 30 < 34 ✔ → 4 tuples (each keeps all R and S columns)\nb) Π AGE → 45, 35, 44 (35 appears twice but a projection removes duplicates)",
         "src": "Midterm 2026",
         "lines": [
@@ -9724,7 +9724,7 @@ ZB.examSets = [
         "marks": 5,
         "ch": "",
         "title": "Midterm 2026 Q5 (5 marks)",
-        "prompt": "Schedule (time 1–14): T0 read(A), write(A) [1–3]; T1 read(B), write(B) [4–5]; T2 read(C), write(C) [6–7]; T0 read(B), write(B) [8–9]; T1 read(C), write(C) [10–11]; commit T0 (12), T1 (13), T2 (14).\na) Draw the precedence graph.\nb) Is the schedule conflict serializable? If yes, give the equivalent serial order.",
+        "prompt": "The schedule is below, one operation per step, each transaction in its own column.\na) Draw the precedence graph.\nb) Is the schedule conflict serializable? If yes, give the equivalent serial order.", "fig": "<p class=\"figcap\">The schedule</p><div class=\"dtab\"><table><tr><th>Step</th><th>T0</th><th>T1</th><th>T2</th></tr><tr><td>1</td><td>read(A)</td><td></td><td></td></tr><tr><td>2</td><td>write(A)</td><td></td><td></td></tr><tr><td>3</td><td></td><td>read(B)</td><td></td></tr><tr><td>4</td><td></td><td>write(B)</td><td></td></tr><tr><td>5</td><td></td><td></td><td>read(C)</td></tr><tr><td>6</td><td></td><td></td><td>write(C)</td></tr><tr><td>7</td><td>read(B)</td><td></td><td></td></tr><tr><td>8</td><td>write(B)</td><td></td><td></td></tr><tr><td>9</td><td></td><td>read(C)</td><td></td></tr><tr><td>10</td><td></td><td>write(C)</td><td></td></tr><tr><td>11</td><td>commit</td><td></td><td></td></tr><tr><td>12</td><td></td><td>commit</td><td></td></tr><tr><td>13</td><td></td><td></td><td>commit</td></tr></table></div>",
         "sol": "a) T1 → T0 (B: T1 writes B before T0 reads/writes it); T2 → T1 (C: T2 writes C before T1 reads/writes it). No other conflicts.\nb) The graph is acyclic → conflict serializable. Topological order: T2, T1, T0.",
         "src": "Midterm 2026",
         "part": "2026 Q5"
@@ -10069,7 +10069,7 @@ ZB.examSets = [
         "marks": 5,
         "ch": "",
         "title": "B+ tree with 4 pointers",
-        "prompt": "Each node has 4 pointers (3 keys). Root [19]; internal [5 11] and [29]; leaves 2 3 | 5 7 9 | 11 17 | 19 23 | 29 31. Apply in order: insert 10, insert 8, insert 15, delete 11, insert 4. Write 3 lines: the root, the internal nodes separated by |, the leaves separated by |.",
+        "prompt": "Each node has 4 pointers (3 keys). The starting tree is drawn below. Apply in order: insert 10, insert 8, insert 15, delete 11, insert 4.\nWrite 3 lines: the root, the internal nodes separated by |, the leaves separated by |.", "fig": "<p class=\"figcap\">The starting tree</p><div class=\"bt\"><div class=\"bl\"><span class=\"bn\">19</span></div><div class=\"bl\"><span class=\"bn\">5 11</span><span class=\"bn\">29</span></div><div class=\"bl\"><span class=\"bn\">2 3</span><span class=\"bn\">5 7 9</span><span class=\"bn\">11 17</span><span class=\"bn\">19 23</span><span class=\"bn\">29 31</span></div></div>",
         "sol": "insert 10: [11 17] → [10 11 17]\ninsert 8: [5 7 9] → [5 7 8 9] splits [5 7] | [8 9], 8 up → [5 8 11]\ninsert 15: [10 11 17] → [10 11 15 17] splits [10 11] | [15 17], 15 up → internal [5 8 11 15] splits: 11 moves to the root → root [11 19]; internals [5 8] [15] [29]\ndelete 11: leaf [10] underflows → borrow/merge with [8 9]; the separators are fixed and the root shrinks back to [19]\ninsert 4: [2 3 4]\nFinal (graded answer): root 19; internals [5 9 15] [29]; leaves 2 3 4 | 5 7 8 | 9 10 | 15 17 | 19 23 | 29 31 — try it in the simulator (chapter 3).",
         "src": "Final 2023",
         "lines": [
@@ -10085,7 +10085,7 @@ ZB.examSets = [
         "marks": 4,
         "ch": "",
         "title": "Products bitmap",
-        "prompt": "Products: 11301 Canon camera E605 Electronics In stock 6,541 · 11202 Photo frame Art & Crafts Out of stock 30 · 11302 MacBook Pro 13in Electronics In stock 7,587 · 11543 Black notebook Stationery In stock 18 · 11941 Huawei Moon phase watch Electronics Out of stock 1,299. Query: category = 'Electronics' and status = 'In stock'. Write 4 lines: the Electronics bitmap, the In stock bitmap, the result, and the product names separated by commas.",
+        "prompt": "The Products table is below. Query: category = 'Electronics' and status = 'In stock'.\nWrite 4 lines: the Electronics bitmap, the In stock bitmap, the result, and the product names separated by commas.", "fig": "<p class=\"figcap\">Products</p><div class=\"dtab\"><table><tr><th>ID</th><th>Name</th><th>Category</th><th>Status</th><th>Price</th></tr><tr><td>11301</td><td>Canon camera E605</td><td>Electronics</td><td>In stock</td><td>6,541</td></tr><tr><td>11202</td><td>Photo frame</td><td>Art &amp; Crafts</td><td>Out of stock</td><td>30</td></tr><tr><td>11302</td><td>MacBook Pro 13in</td><td>Electronics</td><td>In stock</td><td>7,587</td></tr><tr><td>11543</td><td>Black notebook</td><td>Stationery</td><td>In stock</td><td>18</td></tr><tr><td>11941</td><td>Huawei Moon phase watch</td><td>Electronics</td><td>Out of stock</td><td>1,299</td></tr></table></div>",
         "sol": "Electronics = rows 1, 3, 5 → 10101 · In stock = rows 1, 3, 4 → 10110\nResult 10101 AND 10110 = 10100 → Canon camera E605, MacBook Pro 13in",
         "src": "Final 2023",
         "lines": [
@@ -10120,7 +10120,7 @@ ZB.examSets = [
         "marks": 6,
         "ch": "",
         "title": "Precedence graph",
-        "prompt": "T1 Read(C); T1 Write(C); T3 Read(C); T2 Read(B); T1 Read(B); T2 Write(B); T3 Write(C); T2 Read(C); T3 Write(A); T3 Write(B); T1 Read(D); T2 Write(C). Write 3 lines: the edges as T1->T2 separated by spaces (ordered T1->T2 T1->T3 T2->T3 T3->T2), serial? (yes/no), conflict serializable? (yes/no).",
+        "prompt": "The schedule is below, one operation per step.\nWrite 3 lines: the edges as T1->T2 separated by spaces (ordered T1->T2 T1->T3 T2->T3 T3->T2), serial? (yes/no), conflict serializable? (yes/no).", "fig": "<p class=\"figcap\">The schedule</p><div class=\"dtab\"><table><tr><th>Step</th><th>T1</th><th>T2</th><th>T3</th></tr><tr><td>1</td><td>Read(C)</td><td></td><td></td></tr><tr><td>2</td><td>Write(C)</td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td>Read(C)</td></tr><tr><td>4</td><td></td><td>Read(B)</td><td></td></tr><tr><td>5</td><td>Read(B)</td><td></td><td></td></tr><tr><td>6</td><td></td><td>Write(B)</td><td></td></tr><tr><td>7</td><td></td><td></td><td>Write(C)</td></tr><tr><td>8</td><td></td><td>Read(C)</td><td></td></tr><tr><td>9</td><td></td><td></td><td>Write(A)</td></tr><tr><td>10</td><td></td><td></td><td>Write(B)</td></tr><tr><td>11</td><td>Read(D)</td><td></td><td></td></tr><tr><td>12</td><td></td><td>Write(C)</td><td></td></tr></table></div>",
         "sol": "T1 → T3 (C) · T1 → T2 (C and B) · T2 → T3 (B: W2(B) before W3(B)) · T3 → T2 (C: W3(C) before R2(C), W2(C))\nNot serial; the cycle T2 ⇄ T3 ⇒ NOT conflict serializable",
         "src": "Final 2023",
         "lines": [
@@ -10136,7 +10136,7 @@ ZB.examSets = [
         "marks": 3,
         "ch": "",
         "title": "2PL",
-        "prompt": "T1: Lock-S(A) Read(A) Lock-X(B) Read(B) if A > 50 then B := B + 10 Write(B) Lock-X(A) A := A − 10 Write(A) Unlock(A) Unlock(B).  T2: Lock-S(B) Read(B) Unlock(B) Lock-S(A) Read(A) Unlock(A). Which transaction did NOT achieve 2PL?",
+        "prompt": "The two transactions are below, each statement in order. Which transaction did NOT achieve 2PL?", "fig": "<p class=\"figcap\">T1 and T2 (each column is one transaction on its own)</p><div class=\"dtab\"><table><tr><th>Step</th><th>T1</th><th>T2</th></tr><tr><td>1</td><td>Lock-S(A)</td><td>Lock-S(B)</td></tr><tr><td>2</td><td>Read(A)</td><td>Read(B)</td></tr><tr><td>3</td><td>Lock-X(B)</td><td>Unlock(B)</td></tr><tr><td>4</td><td>Read(B)</td><td>Lock-S(A)</td></tr><tr><td>5</td><td>if A &gt; 50 then B := B + 10</td><td>Read(A)</td></tr><tr><td>6</td><td>Write(B)</td><td>Unlock(A)</td></tr><tr><td>7</td><td>Lock-X(A)</td><td></td></tr><tr><td>8</td><td>A := A − 10</td><td></td></tr><tr><td>9</td><td>Write(A)</td><td></td></tr><tr><td>10</td><td>Unlock(A)</td><td></td></tr><tr><td>11</td><td>Unlock(B)</td><td></td></tr></table></div>",
         "sol": "T2: it locks A after unlocking B. T1 is 2PL (the S → X upgrade on A happens in the growing phase).",
         "src": "Final 2023",
         "lines": [
@@ -11003,7 +11003,7 @@ ZB.examSets = [
         "marks": 4,
         "ch": "",
         "title": "S1 and S2",
-        "prompt": "S1: R1(X), R2(X), W1(Y), W2(Y), R1(Y), R2(Y)   S2: W3(X), R1(X), W1(Y), R2(Z), W2(Z), R3(Z). Write 2 lines: for each schedule, “no” if not conflict serializable, otherwise its serial order as T2 T3 T1.",
+        "prompt": "Schedules S1 and S2 are below (R = read, W = write, the number is the transaction).\nWrite 2 lines: for each schedule, “no” if not conflict serializable, otherwise its serial order as T2 T3 T1.", "fig": "<p class=\"figcap\">S1</p><div class=\"dtab\"><table><tr><th>Step</th><th>T1</th><th>T2</th></tr><tr><td>1</td><td>read(X)</td><td></td></tr><tr><td>2</td><td></td><td>read(X)</td></tr><tr><td>3</td><td>write(Y)</td><td></td></tr><tr><td>4</td><td></td><td>write(Y)</td></tr><tr><td>5</td><td>read(Y)</td><td></td></tr><tr><td>6</td><td></td><td>read(Y)</td></tr></table></div><p class=\"figcap\">S2</p><div class=\"dtab\"><table><tr><th>Step</th><th>T1</th><th>T2</th><th>T3</th></tr><tr><td>1</td><td></td><td></td><td>write(X)</td></tr><tr><td>2</td><td>read(X)</td><td></td><td></td></tr><tr><td>3</td><td>write(Y)</td><td></td><td></td></tr><tr><td>4</td><td></td><td>read(Z)</td><td></td></tr><tr><td>5</td><td></td><td>write(Z)</td><td></td></tr><tr><td>6</td><td></td><td></td><td>read(Z)</td></tr></table></div>",
         "sol": "S1: on Y, W1(Y) before W2(Y) → T1 → T2, and W2(Y) before R1(Y) → T2 → T1: a cycle → not conflict serializable\nS2: X: W3(X) before R1(X) → T3 → T1; Z: W2(Z) before R3(Z) → T2 → T3 → acyclic, the only order T2, T3, T1",
         "src": "Midterm 2018",
         "lines": [
@@ -11080,7 +11080,7 @@ ZB.examSets = [
         "marks": 4,
         "ch": "",
         "title": "Schedule (practice)",
-        "prompt": "R1(A), W2(A), R3(B), W1(B), R2(B), W3(C), R1(C). Write 2 lines: the edges ordered T1->T2 T3->T1 (as present, separated by spaces), then the serial order as T3 T1 T2 or “no”.",
+        "prompt": "The schedule is below (R = read, W = write, the number is the transaction).\nWrite 2 lines: the edges ordered T1->T2 T3->T1 (as present, separated by spaces), then the serial order as T3 T1 T2 or “no”.", "fig": "<p class=\"figcap\">The schedule</p><div class=\"dtab\"><table><tr><th>Step</th><th>T1</th><th>T2</th><th>T3</th></tr><tr><td>1</td><td>read(A)</td><td></td><td></td></tr><tr><td>2</td><td></td><td>write(A)</td><td></td></tr><tr><td>3</td><td></td><td></td><td>read(B)</td></tr><tr><td>4</td><td>write(B)</td><td></td><td></td></tr><tr><td>5</td><td></td><td>read(B)</td><td></td></tr><tr><td>6</td><td></td><td></td><td>write(C)</td></tr><tr><td>7</td><td>read(C)</td><td></td><td></td></tr></table></div>",
         "sol": "R1(A)–W2(A) → T1 → T2 · R3(B)–W1(B) → T3 → T1 · W1(B)–R2(B) → T1 → T2 · W3(C)–R1(C) → T3 → T1\nAcyclic ⇒ conflict serializable; order T3, T1, T2",
         "lines": [
          "T1->T2 T3->T1",
@@ -11094,7 +11094,7 @@ ZB.examSets = [
         "marks": 5,
         "ch": "",
         "title": "Wait-die and wound-wait (practice)",
-        "prompt": "Timestamps T1 < T2 < T3 (T1 oldest). Requests: t1 T1 X(A) · t2 T2 S(B) · t3 T2 S(A) · t4 T3 X(B) · t5 T1 X(B). Give the result of each request under wait-die and under wound-wait.",
+        "prompt": "Timestamps TS(T1) < TS(T2) < TS(T3): T1 is the oldest and T3 the youngest. The five lock requests below arrive in order. Give the result of each request under wait-die and under wound-wait: granted, waits, dies (rolled back), or wounds the holder.", "fig": "<p class=\"figcap\">The requests, in order</p><div class=\"dtab\"><table><tr><th>Time</th><th>Transaction</th><th>Request</th></tr><tr><td>t1</td><td>T1</td><td>X(A)</td></tr><tr><td>t2</td><td>T2</td><td>S(B)</td></tr><tr><td>t3</td><td>T2</td><td>S(A)</td></tr><tr><td>t4</td><td>T3</td><td>X(B)</td></tr><tr><td>t5</td><td>T1</td><td>X(B)</td></tr></table></div><p class=\"figcap\">The two rules (older = smaller timestamp)</p><div class=\"dtab\"><table><tr><th>Situation</th><th>Wait-die</th><th>Wound-wait</th></tr><tr><td>Older asks for a lock held by a younger one</td><td>waits</td><td>wounds the younger (rolls it back)</td></tr><tr><td>Younger asks for a lock held by an older one</td><td>dies (rolled back)</td><td>waits</td></tr></table></div>",
         "sol": "Wait-die: t1 g · t2 g · t3 T2 younger than T1 → dies (releases B) · t4 B is free → granted · t5 T1 older than T3 → waits\nWound-wait: t1 g · t2 g · t3 T2 younger → waits for T1 · t4 T3 younger than T2 → waits · t5 T1 older than T2 → wounds T2 (rolled back, B freed) and gets X(B); T3 keeps waiting (now for T1)",
         "part": "P4"
        }
@@ -11263,7 +11263,7 @@ ZB.examSets = [
         "marks": 5,
         "ch": "",
         "title": "B+ tree with n = 3",
-        "prompt": "n = 3 (at most 2 keys per node). Root [11 26]; leaves 3 5 | 11 | 26 28. a) Insert 18. b) Then insert 40. Write 3 lines for the final tree: the root, the internal nodes separated by |, the leaves separated by |.",
+        "prompt": "n = 3 (at most 2 keys per node). The starting tree is drawn below.\na) Insert 18. b) Then insert 40.\nWrite 3 lines for the final tree: the root, the internal nodes separated by |, the leaves separated by |.", "fig": "<p class=\"figcap\">The starting tree (root, then leaves)</p><div class=\"bt\"><div class=\"bl\"><span class=\"bn\">11 26</span></div><div class=\"bl\"><span class=\"bn\">3 5</span><span class=\"bn\">11</span><span class=\"bn\">26 28</span></div></div>",
         "sol": "a) 18 goes to [11] → [11 18], no split.\nb) 40 goes to [26 28] → [26 28 40] overflows → [26] | [28 40], 28 copied up → root [11 26 28] overflows → [11] | [28], 26 moves up → root [26]; internals [11] [28]; leaves 3 5 | 11 18 | 26 | 28 40\nNote: with the textbook split (⌈n/2⌉ = 2 keys stay left) the leaves are [26 28] | [40] with 40 copied up, giving internals [11] [40] — also valid; use one rule consistently.",
         "src": "Final",
         "lines": [
@@ -11279,7 +11279,7 @@ ZB.examSets = [
         "marks": 5,
         "ch": "",
         "title": "Salary bitmap",
-        "prompt": "Employees: 1 Finance 55000 · 2 HR 48000 · 3 Finance 72000 · 4 Marketing 60000 · 5 Finance 80000 · 6 HR 53000 · 7 Marketing 67000.\na) Build bitmaps for the salary ranges <50000, 50000–<60000, 60000–<70000, ≥70000. b) Find Finance employees with salary ≥ 80000. Write 6 lines: the four range bitmaps, the Finance AND ≥70000 bitmap, and the final employee id(s).",
+        "prompt": "The Employees table is below.\na) Build bitmaps for the salary ranges <50000, 50000–<60000, 60000–<70000, ≥70000.\nb) Find Finance employees with salary ≥ 80000.\nWrite 6 lines: the four range bitmaps, the Finance AND ≥70000 bitmap, and the final employee id(s).", "fig": "<p class=\"figcap\">Employees</p><div class=\"dtab\"><table><tr><th>EmpID</th><th>Department</th><th>Salary</th></tr><tr><td>1</td><td>Finance</td><td>55000</td></tr><tr><td>2</td><td>HR</td><td>48000</td></tr><tr><td>3</td><td>Finance</td><td>72000</td></tr><tr><td>4</td><td>Marketing</td><td>60000</td></tr><tr><td>5</td><td>Finance</td><td>80000</td></tr><tr><td>6</td><td>HR</td><td>53000</td></tr><tr><td>7</td><td>Marketing</td><td>67000</td></tr></table></div>",
         "sol": "<50000 0100000 · 50000–<60000 1000010 · 60000–<70000 0001001 · ≥70000 0010100\nFinance 1010100 AND ≥70000 0010100 = 0010100 → candidates 3 and 5; the range bitmap cannot tell ≥ 80000, so check the records: 72000 ✘, 80000 ✔ → employee 5",
         "src": "Final",
         "lines": [
@@ -11298,7 +11298,7 @@ ZB.examSets = [
         "marks": 10,
         "ch": "",
         "title": "Final (paper) Q3 (10 marks)",
-        "prompt": "T1: R1(A), W1(A), R1(B), W1(B); T2: R2(A), W2(A), R2(B), W2(B). Schedule1: R2(A), W2(A), R1(A), W1(A), R1(B), W1(B), R2(B), W2(B).\na) Identify all non-conflicting operations of the schedule for swapping. (3)\nb) Identify all conflicting operations. (3)\nc) Is Schedule1 conflict serializable? (4)",
+        "prompt": "T1 = R1(A), W1(A), R1(B), W1(B) and T2 = R2(A), W2(A), R2(B), W2(B). Schedule1 is below.\na) Identify all non-conflicting operations of the schedule for swapping. (3)\nb) Identify all conflicting operations. (3)\nc) Is Schedule1 conflict serializable? (4)", "fig": "<p class=\"figcap\">Schedule1</p><div class=\"dtab\"><table><tr><th>Step</th><th>T1</th><th>T2</th></tr><tr><td>1</td><td></td><td>read(A)</td></tr><tr><td>2</td><td></td><td>write(A)</td></tr><tr><td>3</td><td>read(A)</td><td></td></tr><tr><td>4</td><td>write(A)</td><td></td></tr><tr><td>5</td><td>read(B)</td><td></td></tr><tr><td>6</td><td>write(B)</td><td></td></tr><tr><td>7</td><td></td><td>read(B)</td></tr><tr><td>8</td><td></td><td>write(B)</td></tr></table></div>",
         "sol": "b) Conflicting pairs: on A: R2(A)–W1(A), W2(A)–R1(A), W2(A)–W1(A) (all T2 before T1); on B: R1(B)–W2(B), W1(B)–R2(B), W1(B)–W2(B) (all T1 before T2).\na) Non-conflicting pairs between T1 and T2: those on different items (e.g. W1(A)–R2(B), R1(A)–W2(B), W2(A)–R1(B) …) and R2(A)–R1(A), R1(B)–R2(B) (both reads).\nc) A gives T2 → T1 and B gives T1 → T2: a cycle, so NOT conflict serializable (the B operations of T2 cannot be swapped before T1’s).",
         "src": "Final",
         "part": "Q3"
@@ -11308,7 +11308,7 @@ ZB.examSets = [
         "marks": 10,
         "ch": "",
         "title": "Lock table",
-        "prompt": "Lock requests in time order (no lock is released): t1 T1 S(A) · t2 T2 X(B) · t3 T1 S(B) · t4 T3 S(C) · t5 T3 X(D) · t6 T4 X(C) · t7 T3 X(A) · t8 T2 X(D).\na) Mark each request granted (g) or blocked (b). b) Draw the wait-for graph; is there a deadlock? c) Apply wait-die with priority T1 > T2 > T3 > T4 (T1 oldest).",
+        "prompt": "The lock requests below arrive in time order, and no lock is released.\na) Mark each request granted (g) or blocked (b).\nb) Draw the wait-for graph; is there a deadlock?\nc) Apply wait-die with priority T1 > T2 > T3 > T4 (T1 oldest).", "fig": "<p class=\"figcap\">The requests, in order</p><div class=\"dtab\"><table><tr><th>Time</th><th>Transaction</th><th>Request</th></tr><tr><td>t1</td><td>T1</td><td>S(A)</td></tr><tr><td>t2</td><td>T2</td><td>X(B)</td></tr><tr><td>t3</td><td>T1</td><td>S(B)</td></tr><tr><td>t4</td><td>T3</td><td>S(C)</td></tr><tr><td>t5</td><td>T3</td><td>X(D)</td></tr><tr><td>t6</td><td>T4</td><td>X(C)</td></tr><tr><td>t7</td><td>T3</td><td>X(A)</td></tr><tr><td>t8</td><td>T2</td><td>X(D)</td></tr></table></div>",
         "sol": "a) t1 g · t2 g · t3 b · t4 g · t5 g · t6 b · t7 b · t8 b\nb) T1 → T2 (B), T4 → T3 (C), T3 → T1 (A), T2 → T3 (D): the cycle T1 → T2 → T3 → T1 ⇒ deadlock\nc) t3 T1 is older → waits · t6 T4 is younger → dies · t7 T3 is younger → dies (releases C and D) · t8 T2 X(D) is now granted → no deadlock (T1 still waits for T2)",
         "src": "Final",
         "part": "Q4"
