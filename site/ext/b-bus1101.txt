@@ -1617,6 +1617,40 @@ span.lx-flow{display:inline-flex;margin:.25rem .1rem}
 
 :root{--lx-c:#F59E6B}
 </style>
+<!-- zb-pilot-skin:start -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<style id="zb-pilot-skin">
+/* pilot skin «law» for b-bus1101: isolated to this course; delete this block to roll back */
+:root{--bg:#F7F5F2;--surface:#FFFFFF;--ink:#241A1C;--muted:#6E6062;--line:#E6DDD7;--lx-c:#7A1F2B;--sk-c:#7A1F2B;--sk-c2:#A8843A;--sk-soft:#F6E9EA;--sk-on:#FFFFFF;--accent:#7A1F2B;--accent-soft:#F6E9EA;--lx-tint:color-mix(in srgb,#7A1F2B 6%,#FFFFFF);--hero-a:#4E0F19;--hero-b:#7A1F2B;--hero-ink:#FBF3E6;--amber:#A8843A;--amber-soft:color-mix(in srgb,#A8843A 16%,#FFFFFF);--sk-disp:"Amiri","Noto Naskh Arabic",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151012;--surface:#1F181A;--ink:#F2E9E4;--muted:#BBA9A6;--line:#3A2C2E;--lx-c:#E58B95;--sk-c:#E58B95;--sk-c2:#D9B36A;--sk-soft:#3A1F24;--sk-on:#151012;--accent:#E58B95;--accent-soft:#3A1F24;--lx-tint:color-mix(in srgb,#E58B95 6%,#1F181A);--hero-a:#2A0A10;--hero-b:#4E1520;--hero-ink:#FBF3E6;--amber:#D9B36A;--amber-soft:color-mix(in srgb,#D9B36A 16%,#1F181A)}}
+:root[data-theme="dark"]{--bg:#151012;--surface:#1F181A;--ink:#F2E9E4;--muted:#BBA9A6;--line:#3A2C2E;--lx-c:#E58B95;--sk-c:#E58B95;--sk-c2:#D9B36A;--sk-soft:#3A1F24;--sk-on:#151012;--accent:#E58B95;--accent-soft:#3A1F24;--lx-tint:color-mix(in srgb,#E58B95 6%,#1F181A);--hero-a:#2A0A10;--hero-b:#4E1520;--hero-ink:#FBF3E6;--amber:#D9B36A;--amber-soft:color-mix(in srgb,#D9B36A 16%,#1F181A)}
+h1,h2,h3,.lh h2,.chead h1,.qhead h3,.parth{font-family:var(--sk-disp)!important}
+.course{font-family:var(--sk-disp);letter-spacing:0;color:var(--sk-c)}
+.chead{background:linear-gradient(135deg,var(--hero-a),var(--hero-b))!important;color:var(--hero-ink)!important;border-radius:20px;padding:26px 24px 34px;padding-inline-end:clamp(24px,30%,230px)}
+.chead::after{display:none!important}
+.chead::before{content:""!important;display:block!important;position:absolute;inset:auto auto 14px 14px;right:auto!important;width:clamp(120px,30%,210px);aspect-ratio:3/2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%23D9B36A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='60' cy='17' r='4'/%3E%3Cpath d='M60 21v83M40 104h40M22 33h76'/%3E%3Cpath d='M22 33 12 64M22 33l10 31M98 33 88 64M98 33l10 31'/%3E%3Cpath d='M8 64q14 14 28 0zM84 64q14 14 28 0z'/%3E%3C/svg%3E") left bottom/contain no-repeat;opacity:.95;pointer-events:none}
+@media (max-width:640px){.chead{padding-inline-end:24px;padding-bottom:104px}.chead::before{width:150px;opacity:.9}}
+.chead h1{font-size:clamp(26px,5.4vw,38px);line-height:1.3}
+.tab[aria-current="page"]{background:var(--sk-c)!important;color:var(--sk-on)!important;border-color:var(--sk-c)!important}.tab[aria-current="page"] small{color:var(--sk-on)!important;opacity:.85}
+.tab{border-radius:12px}
+.lesson::before{background:var(--sk-c)!important;height:3px}
+.eyebrow{color:var(--sk-c)!important}
+.lx-map{background:var(--sk-soft);border-color:color-mix(in srgb,var(--sk-c) 22%,var(--line))}
+.lx-map .lx-time{color:var(--sk-c)}
+.step .sn{background:var(--surface)!important;color:var(--sk-c)!important;border:1.5px solid var(--sk-c)!important}
+.step .sc li::marker{color:var(--sk-c)}
+.box{border-color:var(--sk-c)}
+.dot.on{background:var(--sk-c)}
+.btn:not(.ghost){background:var(--sk-c);border-color:var(--sk-c);color:var(--sk-on)}
+a{color:var(--sk-c)}
+.lh .num{border-radius:50%!important;background:var(--surface)!important;color:var(--sk-c)!important;font-family:var(--sk-disp);font-size:1.25rem;box-shadow:0 0 0 2px var(--sk-c),0 0 0 5px var(--surface),0 0 0 6px var(--sk-c2)!important}
+.lesson.done .lh .num{color:var(--ok)!important;box-shadow:0 0 0 2px var(--ok),0 0 0 5px var(--surface),0 0 0 6px var(--ok)!important}
+.idea{background:var(--surface)!important;border:0!important;border-inline-start:4px solid var(--sk-c)!important;border-radius:4px 14px 14px 4px!important;box-shadow:inset 0 0 0 1px var(--line);font-family:"Amiri",serif;font-size:1.22em!important;font-weight:700!important;line-height:1.75!important}
+.idea::before{background:var(--sk-c2)!important}
+:is(.lx-tbl,.tblwrap) table th{background:var(--surface)!important;color:var(--sk-c)!important;font-family:var(--sk-disp);font-size:1rem;border-bottom:3px double var(--sk-c)!important}
+:is(.lx-tbl,.tblwrap) table td{border-bottom:1px solid var(--line)}
+</style>
+<!-- zb-pilot-skin:end -->
 </head>
 <body>
 <div class="wrap" id="root" dir="rtl" lang="ar">
