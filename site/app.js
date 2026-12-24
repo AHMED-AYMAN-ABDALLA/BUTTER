@@ -558,7 +558,16 @@ const Finals = (() => {
   const DAY_EN = { 'الأحد': 'Sunday', 'الاثنين': 'Monday', 'الإثنين': 'Monday', 'الثلاثاء': 'Tuesday', 'الأربعاء': 'Wednesday', 'الخميس': 'Thursday' };
   const st = () => { let s = null; try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} return s && typeof s === 'object' ? Object.assign({ pick: {} }, s) : { pick: {} }; };
   const put = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
-  const data = cid => { const F = window.FINALS && window.FINALS.courses; if (!F || !cid) return null; const p = EXT[cid] && EXT[cid].parent; return F[cid] || (p && F[p]) || null; };
+  /* business courses come compact (r = [g, section, date, start, room]) and are picked by section, not by instructor */
+  const ROOM = v => { const k = /^K:([AB]):?([\d,]*)$/.exec(v), c = /^C:(.+)$/.exec(v);
+    if (k) { const n = k[2] ? k[2].split(',').map(Number) : [], run = n.length > 2 && n.every((x, i) => !i || x === n[i - 1] + 1);
+      return T('مركز الملك سلمان للمعارض والمناسبات', 'King Salman Exhibition Centre') + ' · ' + T('المربع', 'block') + ' ' + k[1] + (n.length ? ' · ' + (n.length === 1 ? T('الصف ', 'row ') + n[0] : T('الصفوف ', 'rows ') + (run ? n[0] + T(' إلى ', ' to ') + n[n.length - 1] : n.join(T('، ', ', ')))) : ''); }
+    return c ? T('كلية الأعمال', 'College of Business') + ' · ' + (/^\d+$/.test(c[1]) ? T('قاعة ', 'room ') + c[1] : c[1]) : v; };
+  const expand = D => { if (!D || D.rows || !D.r) return D; const dy = window.FINALS.days || {}, code = D.codes[0].code;
+    D.rows = D.r.map(([g, sec, date, a, room, ref]) => { const [h, m] = a.split(':').map(Number);
+      return { g, ref: ref || '', doc: sec, sec: [sec], date, h: (dy[date] || [])[0] || '', day: (dy[date] || [])[1] || '', time: `${a}-${String(h + 2).padStart(2, '0')}:${String(m).padStart(2, '0')}`, room: ROOM(room), code }; });
+    return D; };
+  const data = cid => { const F = window.FINALS && window.FINALS.courses; if (!F || !cid) return null; const p = EXT[cid] && EXT[cid].parent; return expand(F[cid] || (p && F[p]) || null); };
   const end = r => Date.parse(r.date + 'T' + r.time.split('-')[1] + ':00+03:00');
   const dayStart = d => Date.parse(d + 'T00:00:00+03:00');
   function when(r) {
@@ -587,18 +596,21 @@ const Finals = (() => {
     if (s.hide) return `<section class="fxp mini" id="fxp" dir="${DIR()}"><span aria-hidden="true">📅</span><span>${T('الفاينل', 'Final')}${head ? `: ${esc(when(head).split(' · ')[0])}${s.nocd ? '' : ` · ${left(head)}`}` : ''}</span>${head && !s.nocd ? `<button type="button" class="text fxcdx" data-fx="nocd" title="${T('أخفِ كم باقي', 'Hide the countdown')}" aria-label="${T('أخفِ كم باقي', 'Hide the countdown')}">✕</button>` : ''}<button type="button" class="text" data-fx="show">${T('اعرض', 'Show')} ▾</button>${offBtn}</section>`;
     const seg = (k, v, label, on) => `<button type="button" class="fxs${on ? ' on' : ''}" data-fx="${k}" data-v="${esc(v)}" aria-pressed="${on}">${label}</button>`;
     const docs = []; pool.forEach(r => { if (!docs.includes(r.doc)) docs.push(r.doc); });
-    docs.sort((a, b) => a.replace(/^(أ\.د\.|د\.|أ\.)/, '').localeCompare(b.replace(/^(أ\.د\.|د\.|أ\.)/, ''), 'ar'));
+    const bySec = D.by === 'sec', sn = x => [/B/.test(x) ? 1 : 0, parseInt(x, 10) || 0];
+    if (bySec) docs.sort((a, b) => { const x = sn(a), y = sn(b); return x[0] - y[0] || x[1] - y[1]; });
+    else docs.sort((a, b) => a.replace(/^(أ\.د\.|د\.|أ\.)/, '').localeCompare(b.replace(/^(أ\.د\.|د\.|أ\.)/, ''), 'ar'));
     const secsOf = d => pool.filter(r => r.doc === d).flatMap(r => r.sec).sort();
-    const detail = r => `<div class="fxrow"><div><small>${T('اليوم', 'Day')}</small><b>${esc(when(r))}</b></div><div><small>${T('الوقت', 'Time')}</small><b dir="${DIR()}">${clock(r)}</b></div>${r.room ? `<div><small>${T('القاعة', 'Room')}</small><b dir="ltr">${esc(r.room)}</b></div>` : ''}<div><small>${T('الشعبة', 'Section')}</small><b>${esc(r.sec.slice().sort().join('، '))}</b></div></div>`;
+    const detail = r => `<div class="fxrow"><div><small>${T('اليوم', 'Day')}</small><b>${esc(when(r))}</b></div><div><small>${T('الوقت', 'Time')}</small><b dir="${DIR()}">${clock(r)}</b></div>${r.room ? `<div><small>${T('القاعة', 'Room')}</small><b dir="auto">${esc(r.room)}</b></div>` : ''}<div><small>${T('الشعبة', 'Section')}</small><b>${esc(r.sec.slice().sort().join('، '))}</b></div></div>`;
     let body = '', ctl = '';
     if (!g) body = `<p class="fxhint">${T('اختر طالب أو طالبة عشان يطلع لك موعدك.', 'Choose students or female students to see your exam.')}</p>`;
     else if (!code) body = `<p class="fxhint">${T('هالمادة لها أكثر من رمز في الجدول. اختر رمز مادتك.', 'This course has more than one code in the table. Pick yours.')}</p>`;
     else {
-      ctl = `<label class="fxdoc"><span class="fxsr">${T('دكتور المادة', 'Your instructor')}</span><select data-fxdoc="${cid}"><option value="">${T('اختر دكتورك', 'Choose your instructor')}</option>${docs.map(d => `<option value="${esc(d)}"${d === p.doc ? ' selected' : ''}>${esc(d)} · ${T('شعبة', 'section')} ${esc(secsOf(d).join('، '))}</option>`).join('')}</select></label>`;
+      ctl = bySec ? `<label class="fxdoc"><span class="fxsr">${T('شعبتك', 'Your section')}</span><select data-fxdoc="${cid}"><option value="">${T('اختر شعبتك', 'Choose your section')}</option>${docs.map(d => { const ref = (pool.find(r => r.doc === d) || {}).ref; return `<option value="${esc(d)}"${d === p.doc ? ' selected' : ''}>${T('شعبة', 'Section')} ${esc(d)}${ref ? ` · ${T('الرقم المرجعي', 'ref.')} ${esc(ref)}` : ''}</option>`; }).join('')}</select></label>`
+        : `<label class="fxdoc"><span class="fxsr">${T('دكتور المادة', 'Your instructor')}</span><select data-fxdoc="${cid}"><option value="">${T('اختر دكتورك', 'Choose your instructor')}</option>${docs.map(d => `<option value="${esc(d)}"${d === p.doc ? ' selected' : ''}>${esc(d)} · ${T('شعبة', 'section')} ${esc(secsOf(d).join('، '))}</option>`).join('')}</select></label>`;
       const one = mine.length > 1 && mine.every(r => r.date === mine[0].date && r.time === mine[0].time);
       const both = r => `<div class="fxrow"><div><small>${T('اليوم', 'Day')}</small><b>${esc(when(r))}</b></div><div><small>${T('الوقت', 'Time')}</small><b dir="${DIR()}">${clock(r)}</b></div></div>`;
-      const rooms = `<div class="fxrow">${mine.map(r => `<div><small>${T('القاعة', 'Room')} · ${T('شعبة', 'section')} ${esc(r.sec.slice().sort().join('، '))}</small><b dir="ltr">${esc(r.room)}</b></div>`).join('')}</div>`;
-      body = one ? both(mine[0]) + rooms : mine.length ? mine.map(detail).join('') : same ? `<p class="fxgen"><b>${esc(when(first))}</b> · <span dir="${DIR()}">${clock(first)}</span></p><p class="fxhint">${T('اختر دكتورك عشان تطلع لك القاعة.', 'Choose your instructor to see your room.')}</p>` : `<p class="fxhint">${T('الموعد يختلف حسب الشعبة. اختر دكتورك.', 'The time depends on the section. Choose your instructor.')}</p>`;
+      const rooms = `<div class="fxrow">${mine.map(r => `<div><small>${T('القاعة', 'Room')} · ${T('شعبة', 'section')} ${esc(r.sec.slice().sort().join('، '))}</small><b dir="auto">${esc(r.room)}</b></div>`).join('')}</div>`;
+      body = one ? both(mine[0]) + rooms : mine.length ? mine.map(detail).join('') : same ? `<p class="fxgen"><b>${esc(when(first))}</b> · <span dir="${DIR()}">${clock(first)}</span></p><p class="fxhint">${bySec ? T('اختر شعبتك عشان تطلع لك القاعة.', 'Choose your section to see your room.') : T('اختر دكتورك عشان تطلع لك القاعة.', 'Choose your instructor to see your room.')}</p>` : `<p class="fxhint">${bySec ? T('الموعد يختلف حسب الشعبة. اختر شعبتك.', 'The time depends on the section. Choose your section.') : T('الموعد يختلف حسب الشعبة. اختر دكتورك.', 'The time depends on the section. Choose your instructor.')}</p>`;
     }
     const star = mine.some(r => /\*/.test(r.room));
     return `<section class="fxp" id="fxp" dir="${DIR()}">
