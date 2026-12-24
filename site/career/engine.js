@@ -1,12 +1,13 @@
-/* «مساري المهني» · كلية إدارة الأعمال — the app.
-   Content comes from career/bus-data.js (window.CBD). The admin page can change it from study/siteFlags/careerBus
+/* «مساري المهني» — the shared engine for the college career pages (career-bus.html, career-soc.html).
+   Each page loads its own config (window.CBC: storage keys, database node, texts, finder questions) and its
+   content (window.CBD). The admin page can change the content from study/siteFlags/<CBC.node>
    (read without a key); that copy is cached in this browser so the page opens with it at once.
    Everything the student does (picks, ratings, answers, CV, achievements) stays in this browser under KEY;
    only counters (visits, seconds per world, quiz attempts and best score, per-question right/wrong) go to the
    platform database, and only for a registered student. */
 (() => {
 'use strict';
-const D0 = window.CBD; if (!D0) return;
+const D0 = window.CBD, CF = window.CBC; if (!D0 || !CF) return;
 const DB = 'https://footba-2993c-default-rtdb.firebaseio.com/study';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -52,6 +53,9 @@ const IP = {
   globe: '<circle class="f" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.3 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.3-3.4-8.5s1.1-6.1 3.4-8.5z"/>',
   user: '<circle class="f" cx="12" cy="8" r="4"/><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
   umb: '<path class="f" d="M3 12a9 9 0 0 1 18 0z"/><path d="M3 12a9 9 0 0 1 18 0zM12 12v6.5a2 2 0 0 1-4 0M12 3v.5"/>',
+  brain: '<path class="f" d="M12 5.5c-1-1.6-3.6-1.8-4.8-.3-1.6-.2-3 1.3-2.6 3-1.5.8-1.6 3.2-.2 4.1-.6 1.7.6 3.6 2.4 3.6.6 1.6 2.6 2.3 4 1.4z"/><path d="M12 5.5c-1-1.6-3.6-1.8-4.8-.3-1.6-.2-3 1.3-2.6 3-1.5.8-1.6 3.2-.2 4.1-.6 1.7.6 3.6 2.4 3.6.6 1.6 2.6 2.3 4 1.4V5.5zM12 5.5c1-1.6 3.6-1.8 4.8-.3 1.6-.2 3 1.3 2.6 3 1.5.8 1.6 3.2.2 4.1.6 1.7-.6 3.6-2.4 3.6-.6 1.6-2.6 2.3-4 1.4"/><path d="M8.5 9.5c1 .2 1.7 1 1.7 2M15.5 9.5c-1 .2-1.7 1-1.7 2M9 15c.8-.6 1.8-.6 2.6 0"/>',
+  city: '<path class="f" d="M4 20.5V9l5-2.5v14zM14 20.5V5h6v15.5z"/><path d="M2.5 20.5h19M4 20.5V9l5-2.5v14M9 20.5V11h5v9.5M14 20.5V5h6v15.5M16 8h2M16 11h2M16 14h2M6 11h1M6 14h1M11 14h1"/>',
+  hands: '<circle class="f" cx="7.5" cy="6.5" r="2.5"/><circle class="f" cx="16.5" cy="6.5" r="2.5"/><circle cx="7.5" cy="6.5" r="2.5"/><circle cx="16.5" cy="6.5" r="2.5"/><path d="M3.5 19v-3.5A4 4 0 0 1 7.5 11.5c1.5 0 2.8.8 3.5 2l1 1.5 1-1.5c.7-1.2 2-2 3.5-2a4 4 0 0 1 4 4V19"/><path d="M9.5 16.5 12 19l2.5-2.5"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
 };
 const ic = k => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[k] || IP.star}</svg>`;
@@ -65,29 +69,32 @@ const TH = {
   ins: { map: 'rings', icon: 'shield', orb: '#0F7F86', order: ['sim', 'discover', 'map', 'skills', 'quiz', 'certs', 'interview', 'cv', 'opps', 'gallery'] },
   acc: { map: 'ledger', icon: 'calc', orb: '#24467F', order: ['discover', 'certs', 'sim', 'map', 'skills', 'quiz', 'cv', 'interview', 'opps', 'gallery'] },
   bnk: { map: 'pillars', icon: 'bank', orb: '#8C6B2A', order: ['discover', 'sim', 'map', 'certs', 'skills', 'quiz', 'interview', 'cv', 'opps', 'gallery'] },
-  fin: { map: 'stairs', icon: 'trend', orb: '#0A7F5A', order: ['sim', 'map', 'discover', 'certs', 'skills', 'quiz', 'interview', 'cv', 'opps', 'gallery'] }
+  fin: { map: 'stairs', icon: 'trend', orb: '#0A7F5A', order: ['sim', 'map', 'discover', 'certs', 'skills', 'quiz', 'interview', 'cv', 'opps', 'gallery'] },
+  psy: { map: 'neural', icon: 'brain', orb: '#5B34A6', order: ['discover', 'sim', 'map', 'skills', 'certs', 'quiz', 'interview', 'cv', 'opps', 'gallery'] },
+  soc: { map: 'city', icon: 'city', orb: '#0E7A5A', order: ['sim', 'discover', 'map', 'skills', 'quiz', 'certs', 'cv', 'interview', 'opps', 'gallery'] },
+  sw: { map: 'path', icon: 'hands', orb: '#0B8A8A', order: ['discover', 'map', 'sim', 'gallery', 'skills', 'certs', 'quiz', 'interview', 'cv', 'opps'] }
 };
-const PRINT = { ba: '#1D3FAF', eco: '#0B8A66', mkt: '#7B2FF7', ins: '#0F2A4D', acc: '#0A1F44', bnk: '#0C1B3F', fin: '#0A7F5A' };
-const TRACK_CH = { ba: 2, eco: 3, mkt: 4, ins: 5, acc: 6, bnk: 7, fin: 8 };
+const PRINT = { psy: '#4B2A8C', soc: '#0E7A5A', sw: '#0B8A8A', ba: '#1D3FAF', eco: '#0B8A66', mkt: '#7B2FF7', ins: '#0F2A4D', acc: '#0A1F44', bnk: '#0C1B3F', fin: '#0A7F5A' };
+const TRACK_CH = CF.track || {};
 
 /* ---------- the student's state (this browser only) */
-const KEY = 'career-bus-v2';
+const KEY = CF.key;
 const S0 = () => ({ major: '', target: null, rate: {}, quiz: {}, sim: {}, cv: {}, iv: {}, ach: [], own: [], calc: [], cmp: [], plan: [], req: {}, prof: 0 });
 let S = S0();
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}') || {}); } catch (e) {}
-try { const o = JSON.parse(localStorage.getItem('career-bus-v1') || 'null'); if (o && !S._m1) { ['own', 'calc', 'cmp'].forEach(k => { if (Array.isArray(o[k])) S[k] = [...new Set([...(S[k] || []), ...o[k]])]; }); S._m1 = 1; } } catch (e) {}
+try { const o = JSON.parse(localStorage.getItem(CF.legacy || '-') || 'null'); if (o && !S._m1) { ['own', 'calc', 'cmp'].forEach(k => { if (Array.isArray(o[k])) S[k] = [...new Set([...(S[k] || []), ...o[k]])]; }); S._m1 = 1; } } catch (e) {}
 ['rate', 'quiz', 'sim', 'cv', 'iv', 'req'].forEach(k => { if (!S[k] || typeof S[k] !== 'object' || Array.isArray(S[k])) S[k] = {}; });
 ['ach', 'own', 'calc', 'cmp', 'plan'].forEach(k => { if (!Array.isArray(S[k])) S[k] = []; });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 let USER = null; try { USER = JSON.parse(localStorage.getItem('study-user-v1') || 'null'); } catch (e) {}
 const UID = USER && /^[A-Za-z0-9_-]{22}$/.test(USER.id || '') && !USER.banned ? USER.id : '';
 const UNAME = USER && typeof USER.name === 'string' ? USER.name.trim().slice(0, 30) : '';
-if (!S.major) { try { const m = localStorage.getItem('study-major-v2'); if (TH[m]) S.major = m; } catch (e) {} }
+if (!S.major) { try { const m = localStorage.getItem('study-major-v2'); if (D0.worlds.some(w => w.id === m)) S.major = m; } catch (e) {} }
 
 /* ---------- admin layer: study/siteFlags/careerBus, merged over the defaults */
-const CFGK = 'career-bus-cfg';
+const CFGK = CF.key + '-cfg';
 let CFG = null; try { CFG = JSON.parse(localStorage.getItem(CFGK) || 'null'); } catch (e) {}
-const WKEYS = ['ar', 'en', 'world', 'motto', 'intro', 'fields', 'ladder', 'jobs', 'quiz', 'sim', 'cv', 'interview', 'opps', 'certs', 'steps', 'spec', 'warn'];
+const WKEYS = ['ar', 'en', 'world', 'motto', 'intro', 'fields', 'ladder', 'jobs', 'quiz', 'sim', 'cv', 'interview', 'opps', 'certs', 'steps', 'spec', 'warn', 'license'];
 const arr = v => Array.isArray(v) ? v : [];
 const str = (v, n) => typeof v === 'string' ? v.slice(0, n || 400) : '';
 function mergeWorld(base, o) {
@@ -186,20 +193,42 @@ const ART = {
     <circle cx="370" cy="60" r="7" fill="var(--w-b)" class="float"/>
     <circle cx="318" cy="250" r="34" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="12"/>
     <circle cx="318" cy="250" r="34" fill="none" stroke="var(--w-a)" stroke-width="12" stroke-dasharray="120 214" transform="rotate(-90 318 250)"/>
-    <circle cx="318" cy="250" r="34" fill="none" stroke="var(--w-b)" stroke-width="12" stroke-dasharray="50 214" stroke-dashoffset="-120" transform="rotate(-90 318 250)"/></svg>`
+    <circle cx="318" cy="250" r="34" fill="none" stroke="var(--w-b)" stroke-width="12" stroke-dasharray="50 214" stroke-dashoffset="-120" transform="rotate(-90 318 250)"/></svg>`,
+  psy: () => `<svg viewBox="0 0 400 340" aria-hidden="true">
+    <path d="M200 60c-40-34-118-22-128 34-40 6-58 52-34 86-16 38 14 80 58 78 16 40 72 52 104 24z" fill="var(--w-soft)" stroke="var(--w-a)" stroke-width="2"/>
+    <path d="M200 60c40-34 118-22 128 34 40 6 58 52 34 86 16 38-14 80-58 78-16 40-72 52-104 24z" fill="var(--w-soft)" stroke="var(--w-a)" stroke-width="2"/>
+    <path d="M200 60v222" stroke="var(--w-a)" stroke-width="1.5" stroke-dasharray="3 6"/>
+    <g fill="none" stroke="var(--w-b)" stroke-width="2" stroke-linecap="round">
+      <path class="flow" d="M110 120 C 140 100, 170 150, 200 130 S 260 90, 290 120"/><path class="flow" d="M100 200 C 140 230, 160 170, 200 190 S 270 240, 300 200" style="animation-delay:-1.2s"/>
+      <path class="flow" d="M150 260 C 170 220, 230 220, 250 260" style="animation-delay:-2.4s"/><path d="M110 120 C 120 160, 90 170, 100 200M290 120 C 280 160, 310 170, 300 200" opacity=".5"/></g>
+    ${[[110, 120], [200, 130], [290, 120], [100, 200], [200, 190], [300, 200], [150, 260], [250, 260]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 7 : 10}" fill="${i % 2 ? 'var(--w-c)' : 'var(--w-a)'}" class="${i % 2 ? 'float' : 'float2'}"/>`).join('')}
+    <circle cx="200" cy="130" r="18" fill="none" stroke="var(--w-c)" stroke-width="2" opacity=".7" class="float"/></svg>`,
+  soc: () => `<svg viewBox="0 0 400 340" aria-hidden="true">
+    <rect x="20" y="20" width="360" height="300" rx="14" fill="var(--w-c)" opacity=".35"/>
+    <g fill="var(--w-surface)" stroke="var(--w-line)">${[[40, 40, 90, 60], [140, 40, 60, 100], [210, 40, 150, 50], [40, 110, 90, 90], [210, 100, 70, 80], [290, 100, 70, 120], [40, 210, 160, 90], [210, 190, 70, 110], [290, 230, 70, 70]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>`).join('')}</g>
+    <path d="M20 100H380M130 20V320M200 20V320M20 205H380" stroke="var(--w-b)" stroke-width="5" opacity=".18"/>
+    <g stroke="var(--w-a)" stroke-width="1.8" fill="none">${[[85, 70, 170, 90], [170, 90, 285, 65], [170, 90, 245, 140], [245, 140, 325, 160], [85, 155, 170, 90], [85, 155, 120, 255], [120, 255, 245, 245], [245, 245, 325, 265], [245, 140, 245, 245]].map(([a, b, c, d]) => `<path d="M${a} ${b}L${c} ${d}"/>`).join('')}</g>
+    <g>${[[85, 70], [170, 90], [285, 65], [245, 140], [325, 160], [85, 155], [120, 255], [245, 245], [325, 265]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i === 1 ? 11 : 7}" fill="${i % 3 ? 'var(--w-b)' : 'var(--w-a)'}" class="${i % 2 ? 'float' : ''}"/>`).join('')}</g>
+    <g transform="translate(300 180)">${[[0, 30], [4, 24], [8, 18], [12, 12]].map(([o, w], i) => `<rect x="${-w}" y="${-i * 9}" width="${w * 2}" height="7" rx="2" fill="var(--w-a)" opacity="${.5 + i * .15}"/>`).join('')}</g></svg>`,
+  sw: () => `<svg viewBox="0 0 400 340" aria-hidden="true">
+    <circle cx="200" cy="190" r="140" fill="var(--w-soft)"/><path d="M70 190a130 130 0 0 1 260 0" fill="none" stroke="var(--w-b)" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+    ${[[120, 'var(--w-a)', 0], [200, 'var(--w-b)', -16], [280, 'var(--w-c)', 0]].map(([x, c, dy], i) => `<g class="${i === 1 ? 'float' : 'float2'}"><circle cx="${x}" cy="${150 + dy}" r="24" fill="${c}"/><path d="M${x - 34} ${250 + dy}c0-40 14-60 34-60s34 20 34 60z" fill="${c}"/></g>`).join('')}
+    <path class="draw" style="--len:420" d="M86 242 C 130 200, 160 200, 200 226 S 270 252, 314 242" fill="none" stroke="var(--w-ink)" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+    <g fill="var(--w-b)"><circle cx="92" cy="70" r="6" class="float"/><circle cx="320" cy="62" r="5" class="float2"/><circle cx="350" cy="120" r="4"/></g>
+    <path d="M60 300h280" stroke="var(--w-line)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 10"/></svg>`
 };
 const art = t => (ART[t] || ART.ba)();
 
 /* ---------- counters for the admin page: study/people/<id>/c/careerbus (registered students only) */
 const T = (() => {
   if (!UID) return { sec() {}, quiz() {}, at() {} };
-  const base = `people/${UID}/c/careerbus`, NOW = { '.sv': 'timestamp' }, INC = n => ({ '.sv': { increment: n } });
+  const base = `people/${UID}/c/${CF.course}`, NOW = { '.sv': 'timestamp' }, INC = n => ({ '.sv': { increment: n } });
   const send = (u, late) => fetch(`${DB}/.json`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, referrerPolicy: 'no-referrer', keepalive: !!late, body: JSON.stringify(u) }).then(r => r.ok).catch(() => false);
-  let first = false; try { first = !!localStorage.getItem('career-bus-first'); } catch (e) {}
+  let first = false; try { first = !!localStorage.getItem(CF.course + '-first'); } catch (e) {}
   (async () => {
     const u = { [`${base}/last`]: NOW, [`${base}/visits`]: INC(1) }; if (!first) u[`${base}/first`] = NOW;
     let ok = await send(u); if (!ok && !first) { delete u[`${base}/first`]; ok = await send(u); }
-    if (ok) try { localStorage.setItem('career-bus-first', '1'); } catch (e) {}
+    if (ok) try { localStorage.setItem(CF.course + '-first', '1'); } catch (e) {}
   })();
   const acc = {};
   function flush(late) {
@@ -216,7 +245,7 @@ const T = (() => {
       const u = { [`${base}/ex/ch${n}/n`]: INC(1), [`${base}/ex/ch${n}/of`]: of, [`${base}/ex/ch${n}/t`]: NOW, [`${base}/last`]: NOW };
       answers.forEach((ok, i) => { u[`${base}/q/ch${n}s1q${i + 1}/a`] = INC(1); if (ok) u[`${base}/q/ch${n}s1q${i + 1}/c`] = INC(1); });
       await send(u);
-      const k = 'career-bus-best-' + n; let b = -1; try { b = +(localStorage.getItem(k) || -1); } catch (e) {}
+      const k = CF.course + '-best-' + n; let b = -1; try { b = +(localStorage.getItem(k) || -1); } catch (e) {}
       if (right > b && await send({ [`${base}/ex/ch${n}/b`]: right })) try { localStorage.setItem(k, String(right)); } catch (e) {}
     },
     at(ch, s) { send({ [`${base}/at`]: { ch: 'ch' + ch, s: clamp(s, 1, 99), t: NOW } }); }
@@ -300,9 +329,9 @@ function home() {
   $('#home').innerHTML = `
   <section class="gate" id="top">
     <div>
-      <span class="kick"><i></i>زبدة · كلية إدارة الأعمال</span>
+      <span class="kick"><i></i>زبدة · ${esc(CF.college)}</span>
       <h1>${esc(str(h.title, 80) || 'مستقبلك المهني')} <em>${esc(str(h.title2, 40) || 'يبدأ من هنا')}</em></h1>
-      <p class="lead">${esc(str(h.lead, 300) || 'سبعة عوالم مهنية، لكل تخصص هويته وأدواته: خريطة الوظائف، والشهادات، والمهارات، واختبارات ومحاكاة، وسيرة ذاتية ومقابلات، وملف مهني يتابع تقدمك.')}</p>
+      <p class="lead">${esc(str(h.lead, 300) || CF.lead || '')}</p>
       <div class="cta"><a class="btn pri" href="#worlds">استكشف العوالم</a><button type="button" class="btn sec" data-go="me">${ic('user')} ملفي المهني</button></div>
       <div class="gstats"><div><b>${n}</b><small>عوالم مهنية</small></div><div><b>${M.worlds.reduce((a, w) => a + w.jobs.length, 0)}</b><small>وظيفة مشروحة</small></div><div><b>${nCerts}</b><small>شهادة مهنية</small></div><div><b>${readiness().total}%</b><small>استعدادك المهني</small></div></div>
     </div>
@@ -310,11 +339,11 @@ function home() {
       <div class="core"><div><b>عوالمك<br>المهنية</b><small>اختر عالم وادخله</small></div></div><div class="lane">${orbs}</div></div>
   </section>
   ${seq.map(k => { try { return HS[k](); } catch (e) { return ''; } }).join('')}
-  <footer class="ft">زبدة · مساري المهني · كلية إدارة الأعمال<br><small>الفرص روابط لجهات رسمية ومنصات توظيف، والمحاكاة ببيانات تعليمية افتراضية.</small></footer>`;
+  <footer class="ft">زبدة · مساري المهني · ${esc(CF.college)}<br><small>الفرص روابط لجهات رسمية ومنصات توظيف، والمحاكاة ببيانات تعليمية افتراضية.</small></footer>`;
   wireLib();
 }
 const HS = {
-  worlds: () => `<section class="hs" id="worlds"><div class="sh"><span class="tag">العوالم السبعة</span><h2>كل تخصص عالم مختلف</h2><p>ادخل عالم تخصصك: هوية خاصة، وخريطة وظائف، ومحاكاة من واقع المجال.</p></div>
+  worlds: () => `<section class="hs" id="worlds"><div class="sh"><span class="tag">${esc(CF.worldsTag || 'العوالم')}</span><h2>كل تخصص عالم مختلف</h2><p>ادخل عالم تخصصك: هوية خاصة، وخريطة وظائف، ومحاكاة من واقع المجال.</p></div>
     <div class="wgrid">${M.worlds.map(w => `<button type="button" class="wcard t-${w.theme}" data-w="${w.id}">
       <div class="art">${art(w.theme)}</div><span class="ic">${ic(TH[w.theme].icon)}</span><span class="wn">${esc(w.world || '')}</span><h3>${esc(w.ar)}</h3><p>${bd(w.intro)}</p>
       <div class="go"><b>ادخل العالم <i class="g g-go" aria-hidden="true"></i></b><small>${w.jobs.length} وظائف · ${w.certs.length} شهادات</small></div></button>`).join('')}</div></section>`,
@@ -326,13 +355,13 @@ const HS = {
     return `<section class="hs" id="featured"><div class="sh"><span class="tag">ابدأ من هنا</span><h2>شهادات وفرص تبدأ فيها</h2><p>شهادات تأسيسية مدرجة في «هدف»، ومنصات رسمية للوظائف والتدريب.</p></div>
     <div class="feat"><div class="fcl">${f.map(c => `<a class="fc" href="${esc(safeUrl(c.url))}"${extA(c.url)}><b>${esc(c.name)}</b><small>${esc(c.org)} · ${LV[c.level]}</small><span class="hd">${c.hadaf === true ? '<i class="g g-dot" aria-hidden="true"></i> مدرجة في هدف' : '<i class="g g-dot" aria-hidden="true"></i> هدف حتى ' + fmt(c.hadaf) + ' ر.س'}</span></a>`).join('')}</div>
     <div class="opl">${ops.map(o => `<a class="op" href="${esc(safeUrl(o.url))}"${extA(o.url)}><i>${ic(/coop/.test(o.url) ? 'people' : /linkedin/.test(o.url) ? 'search' : 'link')}</i><span><b>${esc(o.t)}</b><small>${esc(o.d)}</small></span></a>`).join('')}</div></div></section>`; },
-  skills: () => `<section class="hs" id="skills"><div class="sh"><span class="tag">سوق العمل</span><h2>اكتشف المهارات المطلوبة</h2><p>المهارات الأساسية لكل وظيفة في العوالم السبعة. اضغط أي مهارة وتعرف وين تنطلب. الرقم جنبها = عدد الوظائف اللي تحتاجها.</p></div>
+  skills: () => `<section class="hs" id="skills"><div class="sh"><span class="tag">سوق العمل</span><h2>اكتشف المهارات المطلوبة</h2><p>المهارات الأساسية لكل وظيفة في كل العوالم. اضغط أي مهارة وتعرف وين تنطلب. الرقم جنبها = عدد الوظائف اللي تحتاجها.</p></div>
     <div class="card skx"><div class="bar" id="skbar"><button type="button" class="chip" data-skt="" aria-pressed="true">الكل</button><button type="button" class="chip" data-skt="tech" aria-pressed="false">مهارات تقنية ومعرفية</button><button type="button" class="chip" data-skt="soft" aria-pressed="false">مهارات شخصية</button>
       <select id="skw" aria-label="التخصص" style="border:1px solid var(--line);background:var(--surface2);border-radius:99px;padding:5px 12px"><option value="">كل التخصصات</option>${M.worlds.map(w => `<option value="${w.id}">${esc(w.ar)}</option>`).join('')}</select></div>
       <div class="skcloud" id="skcloud"></div><div class="skinfo" id="skinfo"></div></div></section>`,
   finder: () => `<section class="hs" id="finder"><div class="card finder"><div><span class="sh"><span class="tag">محتار؟</span></span><h2 style="font-size:1.5rem">وش التخصص الأقرب لك؟</h2><p class="hint" style="font-size:.95rem">10 أسئلة تتغير حسب إجاباتك، وتطلع لك أقرب 3 عوالم.</p></div><button type="button" class="btn pri" id="qzopen">ابدأ الاختبار</button></div></section>`,
   library: () => `<section class="hs lib" id="library"><div class="sh"><span class="tag">مكتبة الشهادات</span><h2>كل الشهادات المهنية</h2><p>رسوم الاختبار فقط بدون تدريب، بالدولار وبالريال (1$ = ${D0.rate} ر.س)، وحالة «هدف» من صفحة البرنامج الرسمية. علّم اللي حصلت عليها وتنضاف لملفك.</p></div>
-    <div class="card filters"><input type="search" id="lq" placeholder="ابحث: CMA، PMP، SOCPA…" aria-label="بحث"><select id="lw" aria-label="التخصص"><option value="">كل التخصصات</option>${M.worlds.map(w => `<option value="${w.id}">${esc(w.ar)}</option>`).join('')}</select>
+    <div class="card filters"><input type="search" id="lq" placeholder="${esc(CF.search || 'ابحث عن شهادة…')}" aria-label="بحث"><select id="lw" aria-label="التخصص"><option value="">كل التخصصات</option>${M.worlds.map(w => `<option value="${w.id}">${esc(w.ar)}</option>`).join('')}</select>
       <select id="ll" aria-label="المستوى"><option value="">كل المستويات</option>${Object.entries(LV).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select><button type="button" class="chip" id="lh" aria-pressed="false">مدرجة في هدف</button><span class="cnt" id="lcnt"></span></div>
     <div class="cgrid" id="lgrid"></div>
     <div class="tools2"><div class="card"><h3>مقارنة (حتى 3)</h3><div id="cmp"></div></div><div class="card calc"><h3>حاسبة تكلفة مسارك</h3><div id="calc"></div></div></div></section>`,
@@ -423,7 +452,7 @@ function openWorld(id, opt) {
   ov.hidden = false; document.body.classList.add('lock');
   secs.forEach(k => drawSec(k));
   ov.scrollTop = 0;
-  const cw = $('.wsw [aria-current="true"]', ov); if (cw) { const sw = $('.wsw', ov); sw.scrollLeft = cw.offsetLeft - sw.clientWidth / 2 + cw.clientWidth / 2; }
+  const cw = $('.wsw [aria-current="true"]', ov); if (cw) try { cw.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {}
   if (opt && opt.sec) requestAnimationFrame(() => goSec(opt.sec));
   if (!was) setTimeout(() => ov.classList.remove('enter'), 800);
   spy();
@@ -456,7 +485,8 @@ const curJob = w => { const id = CUR.job[w.id] || (S.target && S.target.w === w.
 const WS = {};
 const WI = {};
 /* 1 · discover */
-WS.discover = w => !w.fields.length && !w.jobs.length ? '<div class="empty">ما فيه محتوى مضاف لهذا القسم.</div>' : `<div class="fgrid">${w.fields.map(f => `<div class="wc fld"><span class="fi">${ic(f.icon)}</span><b>${esc(f.t)}</b><p>${bd(f.d)}</p></div>`).join('')}</div>
+const licHTML = w => w.license && w.license.d ? `<div class="wc lic"><span class="fi">${ic('shield')}</span><div><b>${esc(w.license.t || 'الترخيص المهني')}</b><p>${bd(w.license.d)}</p>${safeUrl(w.license.url) ? `<a href="${esc(w.license.url)}"${extA(w.license.url)}>المصدر الرسمي <i class="g g-ext" aria-hidden="true"></i></a>` : ''}</div></div>` : '';
+WS.discover = w => !w.fields.length && !w.jobs.length ? '<div class="empty">ما فيه محتوى مضاف لهذا القسم.</div>' : `${licHTML(w)}<div class="fgrid">${w.fields.map(f => `<div class="wc fld"><span class="fi">${ic(f.icon)}</span><b>${esc(f.t)}</b><p>${bd(f.d)}</p></div>`).join('')}</div>
   <div class="jobs">${w.jobs.map(j => { const on = S.target && S.target.w === w.id && S.target.job === j.id;
     return `<button type="button" class="wc job" data-tgt="${j.id}" aria-pressed="${on}"><span class="en">${esc(j.en)}</span><b>${esc(j.t)}</b><p>${bd(j.d)}</p><span class="tgt">${on ? '<i class="g g-star" aria-hidden="true"></i> وظيفتك المستهدفة' : 'اجعلها وظيفتي المستهدفة <i class="g g-go" aria-hidden="true"></i>'}</span></button>`; }).join('')}</div>`;
 /* 2 · career map: seven shapes */
@@ -468,7 +498,7 @@ WS.map = w => {
   if (t === 'ledger') body = `<table class="m-ledger"><thead><tr><th>المرحلة</th><th>الخبرة</th><th>الوظائف</th></tr></thead><tbody>${L.map((l, i) => `<tr data-lv="${i}" tabindex="0"><td><b>${esc(l.lv)}</b></td><td class="yr">${esc(l.yrs || '')}</td><td>${rl(l)}</td></tr>`).join('')}</tbody></table>`;
   else if (t === 'board') body = `<div class="m-board">${L.map((l, i) => btn(l, i, `style="--rot:${[-2, 1.5, -1, 2][i % 4]}deg"`)).join('')}</div>`;
   else body = `<div class="m-${t}">${L.map((l, i) => btn(l, i)).join('')}</div>`;
-  return `<div class="wc map">${body}<div class="mdet" id="mdet"><p class="wmuted">اضغط مرحلة وتطلع لك المتطلبات والشهادات المناسبة لها.</p></div></div>${w.warn ? `<div class="warn"><i class="g g-warn" aria-hidden="true"></i> ${bd(w.warn)}</div>` : ''}`;
+  return `<div class="wc map">${body}<div class="mdet" id="mdet"><p class="wmuted">اضغط مرحلة وتطلع لك المتطلبات والشهادات المناسبة لها.</p></div></div>${licHTML(w)}${w.warn ? `<div class="warn"><i class="g g-warn" aria-hidden="true"></i> ${bd(w.warn)}</div>` : ''}`;
 };
 function mapDetail(w, i) {
   const l = w.ladder[i]; if (!l) return '';
@@ -793,6 +823,90 @@ SIMS.portfolio = {
   }
 };
 
+/* lab: tabs of small tasks, all from data (social sciences). kinds: mcq, multi, num, order, class, table, stroop */
+const LAB = {};
+const labScore = (it, a) => {
+  if (a == null) return null;
+  if (it.k === 'mcq') return a === it.a ? 1 : 0;
+  if (it.k === 'num') return Math.abs(a - it.a) <= (it.tol || 0) + 1e-9 ? 1 : 0;
+  if (it.k === 'multi') { const A = new Set(arr(it.a)), B = new Set(arr(a)); const inter = [...B].filter(x => A.has(x)).length, uni = new Set([...A, ...B]).size; return uni ? inter / uni : 0; }
+  if (it.k === 'order') { const o = arr(it.o); return arr(a).filter((x, i) => x === i).length / Math.max(1, o.length); }
+  if (it.k === 'class') { const its = arr(it.items); return its.filter((x, i) => arr(a)[i] === x[1]).length / Math.max(1, its.length); }
+  return null;
+};
+const scorable = it => ['mcq', 'num', 'multi', 'order', 'class'].includes(it.k);
+SIMS.lab = {
+  st(w) { return SS[w.id] || (SS[w.id] = { tab: 0, a: {}, chk: {}, ord: {}, stroop: null }); },
+  draw(w) { const s = w.sim, tabs = arr(s.tabs), st = this.st(w), T0 = tabs[st.tab] || tabs[0]; if (!T0) return '<div class="empty">ما فيه محطات مضافة.</div>';
+    const done = ti => arr(tabs[ti].items).every((it, i) => !scorable(it) || st.chk[ti + ':' + i]);
+    const tabScore = ti => { const xs = arr(tabs[ti].items).map((it, i) => scorable(it) && st.chk[ti + ':' + i] ? labScore(it, st.a[ti + ':' + i]) : null).filter(x => x != null); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null; };
+    const head = `<div class="tabs2">${tabs.map((t, i) => { const sc = tabScore(i); return `<button type="button" class="wchip" data-lt="${i}" aria-pressed="${i === st.tab}">${i + 1} · ${esc(t.t)}${done(i) && sc != null ? ` <b class="num">${Math.round(sc * 100)}%</b>` : ''}</button>`; }).join('')}</div>`;
+    const body = arr(T0.items).map((it, i) => this.item(w, st, st.tab, i, it)).join('');
+    const sc = tabScore(st.tab);
+    return `${head}${T0.intro ? `<p class="scen">${bd(T0.intro)}</p>` : ''}${body}
+      ${done(st.tab) && sc != null ? `<div class="fb" style="margin-top:12px">نتيجة المحطة: <span class="score">${Math.round(sc * 100)}%</span> <button type="button" class="wbtn sm ghost" data-lr="${st.tab}">أعد المحطة</button>${st.tab + 1 < tabs.length ? ` <button type="button" class="wbtn sm" data-lt="${st.tab + 1}">المحطة التالية <i class="g g-go" aria-hidden="true"></i></button>` : ''}</div>` : ''}
+      ${s.disc ? `<p class="wmuted" style="font-size:.78rem;margin-top:12px"><i class="g g-info" aria-hidden="true"></i> ${bd(s.disc)}</p>` : ''}`; },
+  item(w, st, ti, i, it) {
+    const key = ti + ':' + i, a = st.a[key], chk = st.chk[key], sc = chk ? labScore(it, a) : null;
+    const fb = chk && it.e ? `<div class="fb ${sc >= .99 ? 'wok' : 'wbad'}"><i class="g ${sc >= .99 ? 'g-ok' : 'g-no'}" aria-hidden="true"></i> <span style="color:var(--w-ink)">${bd(it.e)}</span></div>` : '';
+    const btn = chk || !scorable(it) ? '' : `<div style="margin-top:8px"><button type="button" class="wbtn sm" data-lc="${key}">تحقق</button></div>`;
+    const box = inner => `<div class="risk lab">${it.q ? `<b>${bd(it.q)}</b>` : ''}${inner}${btn}${fb}</div>`;
+    if (it.k === 'table') return `<div class="wc" style="padding:8px 12px;margin-bottom:10px;overflow-x:auto"><table class="tbl"><thead><tr>${arr(it.head).map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${arr(it.rows).map(r => `<tr>${arr(r).map((c, x) => `<td class="${x ? 'n' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if (it.k === 'mcq') return box(`<div class="sopts">${arr(it.o).map((o, k) => `<button type="button" data-la="${key}" data-v="${k}" ${chk ? 'disabled' : ''} class="${chk ? (k === it.a ? 'ok' : k === a ? 'no' : '') : ''}" style="${!chk && a === k ? 'border-color:var(--w-a);background:var(--w-soft)' : ''}">${bd(o)}</button>`).join('')}</div>`);
+    if (it.k === 'multi') { const A = arr(a); return box(`<p class="wmuted" style="font-size:.8rem;margin:-4px 0 6px">اختر كل الإجابات المناسبة.</p><div class="sopts">${arr(it.o).map((o, k) => { const on = A.includes(k), good = arr(it.a).includes(k);
+      return `<button type="button" data-lm="${key}" data-v="${k}" ${chk ? 'disabled' : ''} class="${chk ? (good ? 'ok' : on ? 'no' : '') : ''}" aria-pressed="${on}" style="${!chk && on ? 'border-color:var(--w-a);background:var(--w-soft)' : ''}"><i class="g ${on ? 'g-ok' : 'g-bul'}" aria-hidden="true"></i> ${bd(o)}</button>`; }).join('')}</div>`); }
+    if (it.k === 'num') return box(`<div class="ansrow"><input type="number" step="any" data-ln="${key}" value="${a != null ? esc(a) : ''}" ${chk ? 'disabled' : ''} aria-label="الإجابة"> <small>${esc(it.u || '')}</small></div>`);
+    if (it.k === 'order') { const o = arr(it.o), pick = arr(a), sh = st.ord[key] || (st.ord[key] = qShuffle(o.length, o.length * 7 + i + 3));
+      return box(`<p class="wmuted" style="font-size:.8rem;margin:-4px 0 6px">اضغط الخطوات بالترتيب الصحيح.</p><ol class="ordl">${pick.map((x, n) => `<li class="${chk ? (x === n ? 'wok' : 'wbad') : ''}"><span style="color:var(--w-ink)">${bd(o[x])}</span></li>`).join('')}</ol>
+        ${chk ? '' : `<div class="sug">${sh.filter(x => !pick.includes(x)).map(x => `<button type="button" data-lo="${key}" data-v="${x}">${bd(o[x])}</button>`).join('')}</div>${pick.length ? `<button type="button" class="mb" data-lox="${key}" style="margin-top:6px">ابدأ من جديد</button>` : ''}`}
+        ${chk ? `<p class="wmuted" style="font-size:.85rem;margin-top:6px">الترتيب الصحيح: ${o.map((x, n) => `${n + 1}. ${esc(x)}`).join(' · ')}</p>` : ''}`); }
+    if (it.k === 'class') { const A = arr(a), cats = arr(it.cats);
+      return box(`<div class="fgrid" style="margin-top:6px">${arr(it.items).map((x, n) => `<div class="wc fld" style="padding:12px"><b style="font-family:var(--w-font);font-weight:600">${bd(x[0])}</b><div class="sug" style="margin-top:6px">${cats.map((c, k) => `<button type="button" class="wchip" data-lk="${key}" data-n="${n}" data-v="${k}" aria-pressed="${A[n] === k}" ${chk ? 'disabled' : ''}>${esc(c)}</button>`).join('')}</div>
+        ${chk ? `<small class="${A[n] === x[1] ? 'wok' : 'wbad'}"><i class="g ${A[n] === x[1] ? 'g-ok' : 'g-no'}" aria-hidden="true"></i> ${A[n] === x[1] ? 'صح' : 'الصحيح: ' + esc(cats[x[1]])}</small>` : ''}</div>`).join('')}</div>`); }
+    if (it.k === 'stroop') return this.stroop(w, st, it);
+    return '';
+  },
+  stroop(w, st, it) {   // the classic colour-word task: congruent vs incongruent reaction time
+    const C = [['أحمر', '#D7263D'], ['أزرق', '#2B59C3'], ['أخضر', '#1B9E5A'], ['أصفر', '#E0A100']], n = Math.max(8, Math.min(30, it.n || 16));
+    const r = st.stroop;
+    if (!r) return `<div class="risk lab"><b>جاهز؟</b><p class="wmuted" style="font-size:.88rem">بيطلع لك ${n} كلمة. اضغط زر <u>لون الحبر</u> بأسرع ما تقدر.</p><button type="button" class="wbtn" data-sp="go">ابدأ</button></div>`;
+    if (r.i < r.seq.length) { const [wi, ci] = r.seq[r.i];
+      return `<div class="risk lab stroop"><p class="wmuted num" style="font-size:.8rem">${r.i + 1} / ${r.seq.length}</p><div class="sword" style="color:${C[ci][1]}">${C[wi][0]}</div>
+        <div class="sopts" style="grid-template-columns:repeat(2,1fr)">${C.map(([t, c], k) => `<button type="button" data-sk2="${k}"><i class="g g-dot" style="color:${c}" aria-hidden="true"></i> ${t}</button>`).join('')}</div></div>`; }
+    const av = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0, con = r.res.filter(x => x.c && x.ok).map(x => x.t), inc = r.res.filter(x => !x.c && x.ok).map(x => x.t), acc = r.res.filter(x => x.ok).length;
+    const d = av(inc) - av(con);
+    return `<div class="risk lab"><b>نتيجتك</b><div class="kpis" style="margin-top:8px"><div class="kpi"><small>متطابق (الكلمة = اللون)</small><b>${Math.round(av(con))} ms</b></div><div class="kpi"><small>غير متطابق</small><b>${Math.round(av(inc))} ms</b></div><div class="kpi"><small>الفرق</small><b>${Math.round(d)} ms</b></div><div class="kpi"><small>الدقة</small><b>${acc}/${r.res.length}</b></div></div>
+      <p style="font-size:.9rem">${d > 30 ? 'أبطأ في غير المتطابق: هذا أثر ستروب. القراءة عملية آلية تتداخل مع تسمية اللون، فيحتاج الدماغ وقت يكبحها.' : 'الفرق صغير هالمرة. عادةً الناس يكونون أبطأ في غير المتطابق لأن القراءة تتداخل مع تسمية اللون.'}</p>
+      <p class="wmuted" style="font-size:.78rem">تمرين تعليمي لتوضيح مفهوم الانتباه الانتقائي، وليس اختباراً تشخيصياً.</p><button type="button" class="wbtn sm" data-sp="go">أعد التجربة</button></div>`;
+  },
+  wire(w, box, re) {
+    const keep = () => { const y = $('#world').scrollTop; re(); $('#world').scrollTop = y; };
+    const finish = () => { const tabs = arr(w.sim.tabs), st = this.st(w); let sum = 0, n = 0, all = true;
+      tabs.forEach((t, ti) => arr(t.items).forEach((it, i) => { if (!scorable(it)) return; if (!st.chk[ti + ':' + i]) { all = false; return; } sum += labScore(it, st.a[ti + ':' + i]); n++; }));
+      if (all && n) simDone(w, sum / n * 100); };
+    box.addEventListener('input', e => { const k = e.target.dataset.ln; if (k) { const v = parseFloat(e.target.value); this.st(w).a[k] = isNaN(v) ? null : v; } });
+    box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const st = this.st(w), d = b.dataset, tabs = arr(w.sim.tabs);
+      const it = k => { const [ti, i] = k.split(':').map(Number); return arr(tabs[ti] && tabs[ti].items)[i]; };
+      if (d.lt != null) st.tab = +d.lt;
+      else if (d.la) st.a[d.la] = +d.v;
+      else if (d.lm) { const A = arr(st.a[d.lm]).slice(), v = +d.v, x = A.indexOf(v); if (x >= 0) A.splice(x, 1); else A.push(v); st.a[d.lm] = A; }
+      else if (d.lo) { st.a[d.lo] = [...arr(st.a[d.lo]), +d.v]; }
+      else if (d.lox) st.a[d.lox] = [];
+      else if (d.lk) { const A = arr(st.a[d.lk]).slice(); A[+d.n] = +d.v; st.a[d.lk] = A; }
+      else if (d.lc) { const I = it(d.lc), a = st.a[d.lc];
+        const ready = I.k === 'mcq' ? a != null : I.k === 'num' ? typeof a === 'number' : I.k === 'multi' ? arr(a).length > 0 : I.k === 'order' ? arr(a).length === arr(I.o).length : I.k === 'class' ? arr(I.items).every((x, n) => arr(a)[n] != null) : true;
+        if (!ready) { toast(I.k === 'order' ? 'رتّب كل الخطوات أول' : I.k === 'class' ? 'صنّف كل البنود أول' : 'جاوب أول'); return; }
+        st.chk[d.lc] = 1; finish(); }
+      else if (d.lr != null) { const ti = +d.lr; Object.keys(st.a).concat(Object.keys(st.chk)).forEach(k => { if (k.split(':')[0] === String(ti)) { delete st.a[k]; delete st.chk[k]; delete st.ord[k]; } }); }
+      else if (d.sp) { const n = 16, seq = []; for (let x = 0; x < n; x++) { const wi = Math.floor(Math.random() * 4), c = x % 2 === 0; let ci = c ? wi : (wi + 1 + Math.floor(Math.random() * 3)) % 4; seq.push([wi, ci]); }
+        for (let x = seq.length - 1; x > 0; x--) { const k = Math.floor(Math.random() * (x + 1)); [seq[x], seq[k]] = [seq[k], seq[x]]; }
+        st.stroop = { seq, i: 0, res: [], t0: performance.now() }; }
+      else if (d.sk2 != null) { const r = st.stroop; if (!r || r.i >= r.seq.length) return; const [wi, ci] = r.seq[r.i], t = performance.now() - r.t0; r.res.push({ c: wi === ci, ok: +d.sk2 === ci, t }); r.i++; r.t0 = performance.now(); }
+      else return;
+      keep(); });
+  }
+};
+
 /* ---------- my career profile */
 function openProf(focus) {
   const ov = $('#prof'); S.prof = (S.prof || 0) + 1; save();
@@ -826,27 +940,7 @@ $('#prof').addEventListener('click', e => { const b = e.target.closest('[data-pl
 $('#prof').addEventListener('change', e => { const c = e.target.closest('[data-pd]'); if (!c) return; S.plan[+c.dataset.pd].done = c.checked; save(); openProf(); });
 
 /* ---------- «وش التخصص الأقرب لك؟» */
-const QZ1 = [
-  ['تستمتع لما تتعامل مع الأرقام والحسابات، وتتأكد إن كل ريال في مكانه؟', 'مثل لما ترتب مصروفك الشهري وتعرف وين راحت فلوسك.', { acc: 1, fin: 1, bnk: .6, eco: .6 }],
-  ['تحب تنظم الشغل وتوزع المهام وتقود فريق لين يخلص المشروع؟', 'مثل لما تكون المسؤول عن تنظيم مشروع جماعي.', { ba: 1, mkt: .6 }],
-  ['تحب تتكلم مع الناس وتقنعهم وتبني علاقات معهم؟', 'مثل لما تقنع صاحبك بفكرة أو منتج.', { mkt: 1, bnk: 1, ba: .6 }],
-  ['يشدك تعرف ليش الأسعار تتغير، وكيف الشركات تتوقع المخاطر وتستعد لها؟', 'مثل ليش يرتفع سعر شي فجأة، أو كيف يتحسب أحد لمشكلة قبل تصير.', { eco: 1, ins: 1, fin: .6 }]];
-const QZP = {   // per major: [everyday question, deeper question]
-  ba: [['لما تشوف محل أو شركة، تفكر كيف ممكن تنظم شغلهم وتخليه أسرع وأوفر؟', 'تلاحظ الطوابير والتأخير وتفكر بحل.'],
-       ['يعجبك تكون المسؤول عن توظيف الناس أو خطة مشروع كامل من بدايته لنهايته؟', 'هذا شغل مدير الموارد البشرية أو مدير المشاريع.']],
-  eco: [['تتابع أخبار الأسعار والتضخم والأسواق وتحب تفهم أسبابها؟', 'مثل لما تسمع عن ارتفاع الأسعار وتبي تعرف ليش.'],
-        ['تستمتع تحلل بيانات كثيرة وتطلع منها توقع لوش بيصير في السوق؟', 'هذا شغل المحلل الاقتصادي.']],
-  mkt: [['تنتبه للإعلانات وتقول هذا الإعلان ناجح وهذا لا، وتعرف ليش؟', 'تشوف إعلان في السوشال وتحلل فكرته.'],
-        ['ودك تدير حملة إعلانية وتتابع أرقامها يوم بيوم لين تجيب نتيجة؟', 'هذا شغل مختص التسويق الرقمي.']],
-  ins: [['تفكر دايم في «وش لو صار كذا؟» وتحب تحسب احتمالات الأشياء؟', 'مثل لما تخطط لرحلة وتحسب حساب الظروف.'],
-        ['يعجبك تقيّم الخطر وتحدد سعر التأمين المناسب لسيارة أو شركة؟', 'هذا شغل مختص الاكتتاب وإدارة المخاطر.']],
-  acc: [['تحب الدقة والترتيب، وما ترتاح إلا إذا الحساب طلع مضبوط؟', 'مثل لما تراجع فاتورة وتلقى فيها خطأ.'],
-        ['تتخيل نفسك تراجع حسابات شركة كاملة وتتأكد إن قوائمها المالية صحيحة؟', 'هذا شغل المحاسب والمراجع.']],
-  bnk: [['يهمك تعرف كيف البنوك تعطي القروض وكيف تحمي فلوس الناس؟', 'مثل لما تسمع عن تمويل شخصي وتبي تفهم شروطه.'],
-        ['يعجبك تخدم عملاء البنك وتدرس طلبات التمويل وتتأكد إن كل شي نظامي؟', 'هذا شغل موظف المصرفية والائتمان والالتزام.']],
-  fin: [['تتابع أسهم الشركات وتحب تعرف أي شركة تستاهل الاستثمار؟', 'تشوف نتائج الشركات وتقارن بينها.'],
-        ['ودك تبني نموذج في Excel يقيّم شركة كاملة ويقول كم تسوى؟', 'هذا شغل المحلل المالي ومحلل الاستثمار.']]};
-
+const QZ1 = arr(CF.qz1), QZP = CF.qzp || {};
 const QZOPT = [['إي، مرة', 3], ['إي، شوي', 2], ['مو متأكد', 1], ['لا', 0]], QZN = 10, QZFULL = 9;
 let QA = [], QI = 0;
 const qzScore = (seq, n) => { const sc = {}; for (let i = 0; i < n && i < seq.length; i++) if (QA[i] != null) Object.entries(seq[i].w).forEach(([k, v]) => { sc[k] = (sc[k] || 0) + v * QZOPT[QA[i]][1]; }); return sc; };
@@ -857,7 +951,7 @@ function qzSeq() { const seq = QZ1.map(([q, h, w]) => ({ q, h, w }));
 function qzPaint() {
   const box = $('#qzbody'), seq = qzSeq(), n = Math.min(QZN, seq.length);
   if (QI >= n) { const sc = qzScore(seq, n), top = qzRank(sc).slice(0, 3);
-    box.innerHTML = `<h3>أقرب 3 عوالم لك</h3><p class="hint">${(sc[top[0]] || 0) ? 'حسب إجاباتك، ادخل أي واحد وجرّبه.' : 'ما بان ميل واضح. جرّب تتصفح العوالم السبعة.'}</p>
+    box.innerHTML = `<h3>${M.worlds.length > 3 ? 'أقرب 3 عوالم لك' : 'ترتيب العوالم حسب إجاباتك'}</h3><p class="hint">${(sc[top[0]] || 0) ? 'حسب إجاباتك، ادخل أي واحد وجرّبه.' : 'ما بان ميل واضح. جرّب تتصفح العوالم.'}</p>
       <div class="qzres">${top.map((id, i) => `<div class="qzi"><h4><span>${i + 1}. ${esc(M.W[id].ar)}</span><em>${Math.min(100, Math.round((sc[id] || 0) / QZFULL * 100))}%</em></h4><p class="hint">${bd(M.W[id].intro)}</p><button type="button" class="btn ${i ? 'sec' : 'pri'} sm" data-w="${id}" data-qzc="1" style="margin-top:8px">ادخل العالم <i class="g g-go" aria-hidden="true"></i></button></div>`).join('')}</div>
       <div style="margin-top:12px"><button type="button" class="btn sec sm" id="qzagain">أعد الاختبار</button></div>`; return; }
   const { q, h } = seq[QI];
@@ -919,7 +1013,7 @@ const nb = $('#mebadge'); const paintMe = () => { if (nb) nb.textContent = readi
 home(); paintMe(); route();
 setInterval(paintMe, 4000);
 /* fresh admin settings: redraw if they changed */
-fetch(`${DB}/siteFlags/careerBus.json`, { cache: 'no-store', referrerPolicy: 'no-referrer' }).then(r => r.ok ? r.json() : null).then(c => {
+fetch(`${DB}/siteFlags/${CF.node}.json`, { cache: 'no-store', referrerPolicy: 'no-referrer' }).then(r => r.ok ? r.json() : null).then(c => {
   const a = JSON.stringify(c || null), b = JSON.stringify(CFG || null); if (a === b) return;
   CFG = c && typeof c === 'object' ? c : null; try { if (CFG) localStorage.setItem(CFGK, a); else localStorage.removeItem(CFGK); } catch (e) {}
   build(); if (!$('#world').hidden && M.W[CUR.w]) openWorld(CUR.w, {}); else if (!$('#world').hidden) closeWorld(); home();

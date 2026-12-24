@@ -665,7 +665,10 @@ const CareerNews = (() => {
   const LIST = [
     { id: 'bus-2026-12-24b', col: 'bus', date: '2026-12-24', page: 'career-bus.html',
       ar: 'صار «مساري المهني» سبعة عوالم، لكل تخصص هوية خاصة. فيه خريطة وظائف ومهارات وشهادات ودعم «هدف»، واختبار ومحاكاة عملية، ومنشئ سيرة ذاتية وتدريب على المقابلات، وملف مهني يحسب استعدادك من نشاطك.',
-      en: 'My career path is now seven worlds, one per major: job maps, skills, certificates with HRDF support, a quiz and a hands-on simulation, a CV builder, interview practice, and a career profile that scores your readiness from what you do.' }
+      en: 'My career path is now seven worlds, one per major: job maps, skills, certificates with HRDF support, a quiz and a hands-on simulation, a CV builder, interview practice, and a career profile that scores your readiness from what you do.' },
+    { id: 'soc-2026-12-24', col: 'soc', date: '2026-12-24', page: 'career-soc.html',
+      ar: 'صار لكلية العلوم الاجتماعية «مساري المهني» خاص فيها: ثلاثة عوالم لعلم النفس وعلم الاجتماع والخدمة الاجتماعية. فيها خرائط وظائف ومتطلبات الترخيص، ومختبرات تفاعلية، واختبارات وسيرة ذاتية ومقابلات، وملف مهني يحسب استعدادك.',
+      en: 'The College of Social Sciences now has its own «My career path»: three worlds for psychology, sociology and social work, with job maps and licensing requirements, interactive labs, quizzes, a CV builder, interview practice and a career profile.' }
   ];
   const seenSet = () => { let a = []; try { a = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {} return new Set(Array.isArray(a) ? a : []); };
   const recent = u => Date.now() - Date.parse(u.date + 'T00:00:00+03:00') < DAYS * 864e5;
@@ -1736,7 +1739,7 @@ document.addEventListener('click', e => {
     case 'newseen': NewCourses.seen(); return render(true);
     case 'updseen': CourseUpdates.seen(d.upd); return render(true);
     case 'carseen': CareerNews.seen(d.upd); return render(true);
-    case 'caropen': CareerNews.seen(d.upd); location.href = d.page === 'career-bus.html' ? 'career-bus.html' : 'career.html'; return;
+    case 'caropen': CareerNews.seen(d.upd); location.href = ['career-bus.html', 'career-soc.html'].includes(d.page) ? d.page : 'career.html'; return;
     case 'level': return setLevel(d.lv);
     case 'mjcol': MJ.col = +d.i; return render(true);
     case 'mjpick': return setMajor(d.id);
@@ -4373,7 +4376,7 @@ function datesBtn() {
   return `<button type="button" class="gear plbtn dtbtn" onclick="Dates.go()" aria-label="${T('مواعيدي', 'My dates')}" title="${T('مواعيدي', 'My dates')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="15.5" cy="15.5" r="2.6"/><path d="M15.5 14.4v1.2l.8.6"/></svg><span>${T('مواعيدي', 'My dates')}</span></button>`;
 }
 /* «مساري المهني»: the business college has its own page, every other college the IT one */
-function careerPage() { try { return curMajor().col.id === 'bus' ? 'career-bus.html' : 'career.html'; } catch (e) { return 'career.html'; } }
+function careerPage() { try { const c = curMajor().col.id; return c === 'bus' ? 'career-bus.html' : c === 'soc' ? 'career-soc.html' : 'career.html'; } catch (e) { return 'career.html'; } }
 function careerBtn() {
   return `<button type="button" class="gear plbtn carbtn" onclick="location.href=careerPage()" aria-label="${T('مساري المهني', 'My career path')}" title="${T('مساري المهني', 'My career path')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h9"/><path d="m15.5 2.5 2.5 2.5-2.5 2.5"/></svg><span>${T('مساري المهني', 'My career')}</span></button>`;
 }

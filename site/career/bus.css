@@ -2,6 +2,7 @@
    Zubda base look for the gateway, and seven world themes (.t-ba … .t-fin) that each set their own colours,
    type, pattern and section shapes. Every theme has a light and a dark palette. */
 :root{
+  --mw:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 90 10%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M2 5c10-6 18 6 28 0s18 6 28 0 18 6 28 0%22/%3E%3C/svg%3E");
   --mu:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23000%22 stroke=%22%23000%22 stroke-width=%220%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 6 20 18H4z%22/%3E%3C/svg%3E");--mh:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z%22/%3E%3C/svg%3E");--md:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23000%22 stroke=%22%23000%22 stroke-width=%220%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 4 20 12 12 20 4 12z%22/%3E%3C/svg%3E");
   --f-ui:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
   --f-head:'Noto Kufi Arabic','IBM Plex Sans Arabic',system-ui,sans-serif;
@@ -606,3 +607,61 @@ p,li,small{text-wrap:pretty}
 .ico{width:1.15em;height:1.15em;vertical-align:-.2em}
 .wbar .back{gap:6px}
 .wbar .back .ico{width:17px;height:17px}
+
+/* =================================================================
+   SOCIAL SCIENCES THEMES (career-soc.html)
+   ================================================================= */
+.t-psy,.t-soc,.t-sw{--w-on:#fff;--w-good:#119b6c;--w-badc:#cf3f55;--w-font:'IBM Plex Sans Arabic',sans-serif}
+/* Psychology: deep violet, calm blue, soft pink; organic curves, neural links */
+.t-psy{--w-bg:#F7F4FC;--w-surface:#FFFFFF;--w-ink:#21153F;--w-muted:#62587E;--w-line:#E6DEF4;--w-a:#5B34A6;--w-b:#4F86E8;--w-c:#EFA4C4;--w-soft:#F0EAFA;--w-hfont:'El Messiri','Noto Kufi Arabic',sans-serif;--w-rad:28px;--w-rad-s:99px;--w-shadow:0 24px 50px -40px rgba(75,42,140,.45)}
+:root[data-theme="dark"] .t-psy{--w-bg:#0E0A1C;--w-surface:#171030;--w-ink:#F1ECFF;--w-muted:#B2A7D4;--w-line:#2A2050;--w-a:#A88BFF;--w-b:#7FAAF7;--w-c:#F3A9C9;--w-soft:#1E1640;--w-on:#0E0A1C}
+.t-psy .wbody{background:radial-gradient(60% 40% at 85% 10%,color-mix(in srgb,var(--w-c) 18%,transparent),transparent 70%),radial-gradient(50% 30% at 10% 60%,color-mix(in srgb,var(--w-b) 10%,transparent),transparent 70%)}
+.t-psy .wsec>header h2::after{content:"";display:block;width:90px;height:10px;margin-top:4px;background:var(--w-c);-webkit-mask:var(--mw) center/contain no-repeat;mask:var(--mw) center/contain no-repeat}
+.t-psy .wc{border-radius:var(--w-rad)}
+.t-psy .whero h1,.t-psy .wsec>header h2{font-weight:700}
+/* Sociology: emerald, deep blue, beige; city blocks and networks */
+.t-soc{--w-bg:#F6F3EB;--w-surface:#FFFDF8;--w-ink:#10263D;--w-muted:#5C6B78;--w-line:#E2DBCB;--w-a:#0E7A5A;--w-b:#12304F;--w-c:#E3D6BA;--w-soft:#EEE8DA;--w-hfont:'Cairo','Noto Kufi Arabic',sans-serif;--w-rad:8px;--w-rad-s:6px}
+:root[data-theme="dark"] .t-soc{--w-bg:#08141A;--w-surface:#0F2028;--w-ink:#EEF3EE;--w-muted:#9FB1AE;--w-line:#1E3540;--w-a:#3FD1A1;--w-b:#9DBBE0;--w-c:#5C5340;--w-soft:#13282F;--w-on:#08141A}
+.t-soc .wbody{background:linear-gradient(90deg,color-mix(in srgb,var(--w-line) 60%,transparent) 1px,transparent 1px) 0 0/90px 90px,linear-gradient(color-mix(in srgb,var(--w-line) 60%,transparent) 1px,transparent 1px) 0 0/90px 90px}
+.t-soc .wc{border-top:4px solid var(--w-a)}
+.t-soc .wsec>header .n{background:var(--w-b);color:var(--w-bg);padding:1px 8px;border-radius:4px}
+.t-soc .whero h1,.t-soc .wsec>header h2{font-weight:700}
+/* Social work: turquoise, warm orange, calm blue; warm human shapes */
+.t-sw{--w-bg:#F3FAF9;--w-surface:#FFFFFF;--w-ink:#0F2A2E;--w-muted:#557074;--w-line:#D6EAE8;--w-a:#0B8A8A;--w-b:#F08A3C;--w-c:#4C8BD6;--w-soft:#E7F5F3;--w-hfont:'Tajawal','IBM Plex Sans Arabic',sans-serif;--w-rad:22px;--w-rad-s:14px}
+:root[data-theme="dark"] .t-sw{--w-bg:#061517;--w-surface:#0C2225;--w-ink:#EAF7F5;--w-muted:#9DBDBA;--w-line:#1A393C;--w-a:#3CCFC6;--w-b:#F5A15F;--w-c:#7FB0EC;--w-soft:#102C30;--w-on:#061517}
+.t-sw .wsec>header h2{font-weight:800}
+.t-sw .wsec>header h2::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--w-b);margin-inline-end:10px;box-shadow:12px 0 0 -2px var(--w-a);vertical-align:.05em}
+.t-sw .wc{border:0;box-shadow:0 1px 0 var(--w-line),0 18px 40px -36px rgba(11,138,138,.5)}
+.t-sw .whero h1{font-weight:800}
+/* career maps for these worlds */
+.m-neural{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;padding:20px 0}
+.m-neural::before{content:"";position:absolute;inset:50% 6% auto;height:2px;background:repeating-linear-gradient(90deg,var(--w-b) 0 6px,transparent 6px 12px);opacity:.6}
+.m-neural .mlv{position:relative;border-radius:999px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}
+.m-neural .mlv:nth-child(even){transform:translateY(22px)}
+.m-neural .mlv .rl{display:none}
+.m-city{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;border-bottom:4px solid var(--w-b);padding-bottom:0}
+.m-city .mlv{border-radius:4px 4px 0 0;padding:14px 8px;background:linear-gradient(var(--w-surface),var(--w-surface)) padding-box,repeating-linear-gradient(0deg,var(--w-soft) 0 12px,var(--w-surface) 12px 24px)}
+.m-city .mlv:nth-child(1){min-height:110px}.m-city .mlv:nth-child(2){min-height:160px}.m-city .mlv:nth-child(3){min-height:130px}.m-city .mlv:nth-child(4){min-height:200px}
+.m-path{display:flex;flex-direction:column;gap:12px;position:relative;padding-inline-start:34px}
+.m-path::before{content:"";position:absolute;inset-inline-start:14px;top:10px;bottom:10px;width:4px;border-radius:9px;background:linear-gradient(var(--w-a),var(--w-b))}
+.m-path .mlv{position:relative;text-align:start;padding:14px 16px;border-radius:var(--w-rad-s)}
+.m-path .mlv::before{content:"";position:absolute;inset-inline-start:-28px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--w-surface);border:4px solid var(--w-b)}
+.m-path .mlv:nth-child(even){margin-inline-start:24px}
+@media (max-width:640px){.m-neural,.m-city{grid-template-columns:1fr 1fr}.m-neural .mlv:nth-child(even){transform:none}.m-neural::before{display:none}.m-city .mlv{min-height:0!important}.m-path .mlv:nth-child(even){margin-inline-start:0}}
+/* licence note, lab bits */
+.lic{display:flex;gap:14px;align-items:flex-start;padding:16px;margin-bottom:14px;border-inline-start:4px solid var(--w-b)!important}
+.lic .fi{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--w-soft);color:var(--w-b)}
+.lic .fi svg{width:22px;height:22px}
+.lic b{font-family:var(--w-hfont)}
+.lic p{font-size:.9rem;color:var(--w-muted);margin:4px 0 6px}
+.lic a{font-size:.85rem;font-weight:700;color:var(--w-a);text-decoration:none}
+.risk.lab .sopts button.ok{background:color-mix(in srgb,var(--w-good) 16%,var(--w-surface));border-color:var(--w-good)}
+.risk.lab .sopts button.no{background:color-mix(in srgb,var(--w-badc) 14%,var(--w-surface));border-color:var(--w-badc)}
+.ordl{margin:6px 0;padding-inline-start:22px;display:grid;gap:4px;font-size:.92rem}
+.ordl li.wok::marker{color:var(--w-good)}.ordl li.wbad::marker{color:var(--w-badc)}
+.stroop .sword{font-family:'Noto Kufi Arabic',sans-serif;font-size:clamp(2.6rem,10vw,4rem);font-weight:700;text-align:center;padding:18px 0;line-height:1.3}
+.flow{stroke-dasharray:6 10;animation:flow 3.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-64}}
+.m-neural .mlv{width:min(100%,170px);justify-self:center}
+.risk{border-radius:min(var(--w-rad-s,12px),16px)}
+.sopts button,.wq .opts button{border-radius:min(var(--w-rad-s,12px),16px)}
