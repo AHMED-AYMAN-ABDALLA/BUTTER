@@ -4815,11 +4815,69 @@ const M=[
    rules:[[has(/pinMode\s*\(\s*13\s*,\s*OUTPUT\s*\)/),'pinMode(13, OUTPUT)'],[has(/digitalWrite\s*\(\s*13\s*,\s*HIGH\s*\)/),'digitalWrite(13, HIGH)'],[has(/digitalWrite\s*\(\s*13\s*,\s*LOW\s*\)/),'digitalWrite(13, LOW)'],[has(/delay\s*\(\s*1000\s*\)/),'delay(1000)'],[has(/void\s+loop\s*\(\s*\)/),'void loop()']],
    sol:'void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);  // ON\n  delay(1000);             // one second\n  digitalWrite(13, LOW);   // OFF\n  delay(1000);\n}'},
   {part:'Calculate',marks:2,kind:'output',title:A('احسب','Calculate'),prompt:'A smart farm has 500 sensors; each sends 2 KB per second. Write, one per line: the total data in one minute in KB, then in MB rounded to 2 decimals (use 1024). Numbers only.',
-   answer:'60000\n58.59',sol:'60000\n58.59',solNote:A('500 × 2 KB × 60 ثانية = 60000 KB · 60000 ÷ 1024 ≈ 58.59 MB.','500 × 2 KB × 60 s = 60000 KB · 60000 ÷ 1024 ≈ 58.59 MB.')}]}
+   answer:'60000\n58.59',sol:'60000\n58.59',solNote:A('500 × 2 KB × 60 ثانية = 60000 KB · 60000 ÷ 1024 ≈ 58.59 MB.','500 × 2 KB × 60 s = 60000 KB · 60000 ÷ 1024 ≈ 58.59 MB.')}]},
+{tag:A('النموذج 9 · فاينل (الفصول 5 إلى 10)','Model 9 · Final (chapters 5 to 10)'),title:A('نموذج فاينل تدريبي 4','Practice final 4'),final:1,
+ note:A('نموذج تدريبي للفاينل من الفصول 5 إلى 10: السؤال 1 اختيار من متعدد (10)، السؤال 2 صح وخطأ (5)، وبعدها سؤال مقالي، وكتابة كود أردوينو، ومسائل. المجموع 30 درجة. جاوب الاختيار والصح والخطأ ثم اضغط صحّح، والأسئلة الكتابية تتصحح كل وحدة لحالها.','A practice final covering chapters 5 to 10: Question 1 multiple choice (10), Question 2 true/false (5), then an essay, Arduino code and problems. 30 marks in total. Answer the MCQ and true/false, press grade, and check each written question on its own.'),
+ mc:[
+  G('Which type of data analytics answers "Why did it happen?"',['Descriptive','Diagnostic','Predictive','Prescriptive'],1,'Diagnostic explains why · التشخيصي يشرح ليش صار.'),
+  G('JSON and XML files are examples of ______ data.',['structured','unstructured','semi-structured','continuous'],2,'They have tags or keys but no fixed table · شبه منظمة.'),
+  G('Data stored in a database and not moving is data ______.',['in motion','at rest','in use','in transit'],1,'At rest = stored · مخزنة.'),
+  G('Edge analytics mainly ______.',['moves all processing to the cloud','analyzes data near the device to reduce data sent and speed up response','analyzes only network congestion','replaces sensors'],1,'Near the device: less data, faster response · قرب الجهاز.'),
+  G('analogRead() on a 10-bit Arduino pin returns a value from ______.',['0 to 255','0 to 1023','0 to 5','0 to 100'],1,'10-bit → 0–1023.'),
+  G('Which function is used to start serial communication at 9600 baud?',['Serial.print(9600)','Serial.begin(9600)','Serial.start(9600)','begin(9600)'],1,'Serial.begin(9600) in setup().'),
+  G('Learning from rewards and penalties by trial and error is ______ learning.',['supervised','unsupervised','reinforcement','semi-supervised'],2,'Reinforcement = reward and feedback · التعلم المعزز.'),
+  G('Clustering customers with no labels is an example of ______.',['classification','regression','unsupervised learning','reinforcement learning'],2,'No labels → unsupervised.'),
+  G('In the CIA triad, keeping the system and data available when needed is ______.',['confidentiality','integrity','availability','authorization'],2,'Availability · التوفر.'),
+  G('Being legally responsible for harm caused by an IoT device is ______.',['accountability','liability','consent','ownership'],1,'Liability = legal responsibility · المسؤولية القانونية.')],
+ tf:[
+  G('Volume, Velocity and Variety are the three main characteristics of big data.',TF,0,'The 3Vs · صح.'),
+  G('Network analytics focuses on the performance of a single sensor.',TF,1,'It focuses on network performance · خطأ.'),
+  G('loop() runs only once when the board starts.',TF,1,'setup() runs once; loop() repeats · خطأ.'),
+  G('Regression predicts a continuous number such as a price.',TF,0,'Regression = a real number · صح.'),
+  G('A zero-day is a flaw that already has a published patch.',TF,1,'Zero-day = unknown flaw with no patch · خطأ.')],
+ written:[
+  {part:'Essay',marks:6,kind:'self',title:A('سؤال مقالي','Essay'),prompt:'(a) Compare edge analytics and network analytics. (b) Explain the CIA triad with one example of each. (6 Marks)',
+   sol:'(a) Edge analytics: analyzes data near the device; focus on the device; e.g. detecting a high temperature; goal: fast local decisions.\nNetwork analytics: analyzes data from the network; focus on network performance; e.g. detecting congestion; goal: better network management.\n(b) Confidentiality: only authorized access, e.g. encryption.\nIntegrity: data not changed without authorization, e.g. hashes.\nAvailability: data and system available when needed, e.g. backups and redundancy.'},
+  {part:'Arduino code',marks:5,kind:'php',title:A('اكتب الكود','Write the code'),prompt:'Write an Arduino sketch that reads a temperature sensor on A0. If the reading is greater than 600, turn ON a fan connected to pin 8; otherwise turn it OFF. Print the reading to the Serial Monitor every second. (5 Marks)',
+   rules:[[has(/Serial\.begin\s*\(\s*9600\s*\)/),'Serial.begin(9600)'],[has(/pinMode\s*\(\s*8\s*,\s*OUTPUT\s*\)/),'pinMode(8, OUTPUT)'],[has(/analogRead\s*\(\s*A0\s*\)/),'analogRead(A0)'],[has(/if\s*\([^)]*>\s*600/),'if (… > 600)'],[has(/digitalWrite\s*\(\s*8\s*,\s*HIGH\s*\)/),'digitalWrite(8, HIGH)'],[has(/digitalWrite\s*\(\s*8\s*,\s*LOW\s*\)/),'digitalWrite(8, LOW)'],[has(/Serial\.println?\s*\(/),'Serial.println(…)'],[has(/delay\s*\(\s*1000\s*\)/),'delay(1000)']],
+   sol:'void setup() {\n  Serial.begin(9600);\n  pinMode(8, OUTPUT);\n}\n\nvoid loop() {\n  int t = analogRead(A0);\n  if (t > 600) {\n    digitalWrite(8, HIGH);  // fan ON\n  } else {\n    digitalWrite(8, LOW);   // fan OFF\n  }\n  Serial.println(t);\n  delay(1000);\n}'},
+  {part:'Problems',marks:2,kind:'output',title:A('مسألة','Problem'),prompt:'A device produces 120 MB of data per minute. After edge analytics it sends 18 MB per minute. Write, one per line: the data reduction percentage, then the response-time improvement in ms if the response drops from 900 ms to 60 ms. Numbers only.',
+   answer:'85\n840',sol:'85\n840',solNote:A('(120 − 18) ÷ 120 × 100 = 85% · التحسن = 900 − 60 = 840 ms.','(120 − 18) ÷ 120 × 100 = 85% · improvement = 900 − 60 = 840 ms.')},
+  {part:'Problems',marks:2,kind:'output',title:A('مسألة','Problem'),prompt:'300 sensors each send 4 KB per second. Write, one per line: the total data in one minute in KB, then in MB rounded to 2 decimals (use 1024). Numbers only.',
+   answer:'72000\n70.31',sol:'72000\n70.31',solNote:A('300 × 4 × 60 = 72000 KB · 72000 ÷ 1024 ≈ 70.31 MB.','300 × 4 × 60 = 72000 KB · 72000 ÷ 1024 ≈ 70.31 MB.')}]},
+{tag:A('النموذج 10 · فاينل (الفصول 5 إلى 10)','Model 10 · Final (chapters 5 to 10)'),title:A('نموذج فاينل تدريبي 5','Practice final 5'),final:1,
+ note:A('نموذج تدريبي للفاينل من الفصول 5 إلى 10: السؤال 1 اختيار من متعدد (10)، السؤال 2 صح وخطأ (5)، وبعدها سؤال مقالي، وكتابة كود أردوينو، ومسائل. المجموع 30 درجة. جاوب الاختيار والصح والخطأ ثم اضغط صحّح، والأسئلة الكتابية تتصحح كل وحدة لحالها.','A practice final covering chapters 5 to 10: Question 1 multiple choice (10), Question 2 true/false (5), then an essay, Arduino code and problems. 30 marks in total. Answer the MCQ and true/false, press grade, and check each written question on its own.'),
+ mc:[
+  G('Which type of data analytics recommends what we should do?',['Descriptive','Diagnostic','Predictive','Prescriptive'],3,'Prescriptive recommends the action · الوصفي يوصي بالحل.'),
+  G('Images, videos and emails are examples of ______ data.',['structured','unstructured','semi-structured','categorical'],1,'No fixed format · غير منظمة.'),
+  G('Hadoop stores data using ______.',['HDFS','SQL tables only','RAID 0','Bluetooth'],0,'HDFS stores, MapReduce processes.'),
+  G('The "V" of big data that means how fast data is generated and analyzed is ______.',['Volume','Velocity','Variety','Value'],1,'Velocity = speed · السرعة.'),
+  G('analogWrite() accepts a value from ______.',['0 to 1023','0 to 255','0 to 1','0 to 5'],1,'PWM: 0–255.'),
+  G('Which function waits for a number of milliseconds?',['wait()','sleep()','delay()','pause()'],2,'delay(ms).'),
+  G('In the spam example, watching the user label emails as spam is ______.',['T','E','P','the label'],1,'Experience E · الخبرة.'),
+  G('Which chart is best to show a trend over time?',['Bar chart','Line chart','Pie chart','Scatter plot'],1,'Trend over time → line chart.'),
+  G('In AAA, the step that answers "What are you allowed to do?" is ______.',['authentication','authorization','accounting','availability'],1,'Authorization = permissions · الصلاحيات.'),
+  G('Which of the following is a LEGAL theme of IoT challenges?',['scalability','consent','data protection','reliability'],2,'Legal: data protection, liability, compliance.')],
+ tf:[
+  G('Data in use means data that is being processed right now.',TF,0,'In use = being processed · صح.'),
+  G('Edge analytics increases the amount of data sent to the cloud.',TF,1,'It reduces it · خطأ.'),
+  G('digitalWrite() can give values between 0 and 255.',TF,1,'digitalWrite gives HIGH or LOW only; analogWrite gives 0–255 · خطأ.'),
+  G('Classification predicts a category such as spam or not spam.',TF,0,'Classification = category · صح.'),
+  G('Informed consent means the user understands what data is collected and agrees before collection.',TF,0,'صح.')],
+ written:[
+  {part:'Essay',marks:6,kind:'self',title:A('سؤال مقالي','Essay'),prompt:'(a) Explain the three states of data with an example of each. (b) Compare supervised, unsupervised and reinforcement learning. (6 Marks)',
+   sol:'(a) In motion: moving on the network, e.g. sensor readings being sent.\nAt rest: stored, e.g. in a database or historian.\nIn use: being processed now, e.g. in memory by an application.\n(b) Supervised: labeled data, e.g. price prediction or spam detection.\nUnsupervised: no labels, finds groups or patterns, e.g. clustering customers.\nReinforcement: learns by trial and error from rewards and penalties, e.g. game playing.'},
+  {part:'Arduino code',marks:5,kind:'php',title:A('اكتب الكود','Write the code'),prompt:'Write an Arduino sketch that reads a light sensor (LDR) on A1. If the reading is less than 300 (dark), turn ON an LED on pin 12, otherwise turn it OFF. Print "Dark" or "Light" to the Serial Monitor. (5 Marks)',
+   rules:[[has(/Serial\.begin\s*\(\s*9600\s*\)/),'Serial.begin(9600)'],[has(/pinMode\s*\(\s*12\s*,\s*OUTPUT\s*\)/),'pinMode(12, OUTPUT)'],[has(/analogRead\s*\(\s*A1\s*\)/),'analogRead(A1)'],[has(/if\s*\([^)]*<\s*300/),'if (… < 300)'],[has(/digitalWrite\s*\(\s*12\s*,\s*HIGH\s*\)/),'digitalWrite(12, HIGH)'],[has(/digitalWrite\s*\(\s*12\s*,\s*LOW\s*\)/),'digitalWrite(12, LOW)'],[has(/"Dark"/),'"Dark"'],[has(/"Light"/),'"Light"']],
+   sol:'void setup() {\n  Serial.begin(9600);\n  pinMode(12, OUTPUT);\n}\n\nvoid loop() {\n  int v = analogRead(A1);\n  if (v < 300) {\n    digitalWrite(12, HIGH);\n    Serial.println("Dark");\n  } else {\n    digitalWrite(12, LOW);\n    Serial.println("Light");\n  }\n  delay(500);\n}'},
+  {part:'Problems',marks:2,kind:'output',title:A('مسألة','Problem'),prompt:'A smart building has 80 sensors; each produces 1.5 MB per minute. Edge analytics keeps only 20% of the data. Write, one per line: the total data per minute (MB), the data sent per minute (MB), and the reduction percentage. Numbers only.',
+   answer:'120\n24\n80',sol:'120\n24\n80',solNote:A('الكلي = 80 × 1.5 = 120 MB · المرسل = 20% من 120 = 24 MB · التقليل = 80%.','Total = 80 × 1.5 = 120 MB · sent = 20% of 120 = 24 MB · reduction = 80%.')},
+  {part:'Problems',marks:2,kind:'output',title:A('مسألة','Problem'),prompt:'A 10-bit ADC with Vref = 5 V reads 818. Write the voltage rounded to 2 decimals (use 1023), then the PWM value you get with map(818, 0, 1023, 0, 255). One per line, numbers only.',
+   answer:'4.00\n203',sol:'4.00\n203',solNote:A('V = 818 × 5 ÷ 1023 ≈ 4.00 V · map: 818 × 255 ÷ 1023 = 203.9 → 203 (map يقرّب للأسفل).','V = 818 × 5 ÷ 1023 ≈ 4.00 V · map: 818 × 255 ÷ 1023 = 203.9 → 203 (map truncates).')}]}
 ];
 return M;
 })();
-const MIDTERMS_INTRO=A('ما فيه اختبارات سابقة للفصول من 6 إلى 10، فهذي 8 نماذج تدريبية. <b>النماذج 6 و 7 و 8 نماذج فاينل شاملة</b> بنفس شكل اختبارات الفاينل الأخيرة في كلية الحاسب: السؤال 1 اختيار من متعدد (15 درجة)، السؤال 2 صح وخطأ (10 درجات)، وبعدها أسئلة كتابية: شرح، ومقارنة، وكتابة كود أردوينو، وحساب أو ناتج كود. المجموع 40 درجة. النماذج 1 إلى 3 للفصلين 6 و 7، والنموذجين 4 و 5 للفصول 8 و 9 و 10. جاوب على الاختيار والصح والخطأ ثم اضغط صحّح، والأسئلة الكتابية تتصحح كل وحدة لحالها.','There are no past exams for chapters 6 to 10, so these are 8 practice papers. <b>Models 6, 7 and 8 are comprehensive practice finals</b> in the format of recent computing-college finals: Question 1 multiple choice (15 marks), Question 2 true/false (10 marks), then written questions: explain, compare, write Arduino code, and a calculation or code output. 40 marks in total. Models 1 to 3 cover chapters 6 and 7, and models 4 and 5 cover chapters 8, 9 and 10. Answer the multiple-choice and true/false questions, then press Check; each written question is checked on its own.');
+const MIDTERMS_INTRO=A('ما فيه اختبارات سابقة للفصول من 6 إلى 10، فهذي 10 نماذج تدريبية. <b>النموذجين 9 و 10 فاينل من الفصول 5 إلى 10</b>: 10 اختيار، و5 صح وخطأ، ومقالي، وكود، ومسائل (30 درجة). <b>والنماذج 6 و 7 و 8 نماذج فاينل شاملة</b> بنفس شكل اختبارات الفاينل الأخيرة في كلية الحاسب: السؤال 1 اختيار من متعدد (15 درجة)، السؤال 2 صح وخطأ (10 درجات)، وبعدها أسئلة كتابية: شرح، ومقارنة، وكتابة كود أردوينو، وحساب أو ناتج كود. المجموع 40 درجة. النماذج 1 إلى 3 للفصلين 6 و 7، والنموذجين 4 و 5 للفصول 8 و 9 و 10. جاوب على الاختيار والصح والخطأ ثم اضغط صحّح، والأسئلة الكتابية تتصحح كل وحدة لحالها.','There are no past exams for chapters 6 to 10, so these are 10 practice papers. <b>Models 9 and 10 are finals for chapters 5 to 10</b>: 10 MCQ, 5 true/false, an essay, code and problems (30 marks). <b>Models 6, 7 and 8 are comprehensive practice finals</b> in the format of recent computing-college finals: Question 1 multiple choice (15 marks), Question 2 true/false (10 marks), then written questions: explain, compare, write Arduino code, and a calculation or code output. 40 marks in total. Models 1 to 3 cover chapters 6 and 7, and models 4 and 5 cover chapters 8, 9 and 10. Answer the multiple-choice and true/false questions, then press Check; each written question is checked on its own.');
 
 /* ---------- show the example's code/setup above every question that refers to it ---------- */
 (()=>{
@@ -5182,7 +5240,69 @@ app.innerHTML=`<nav class="tabs" aria-label="الفصول"><div class="tabin">${
 (function(){try{
  const EN=window.__LANG==='en',T=(a,e)=>EN?e:a,E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const isPast=w=>!!(w&&w.src)&&(typeof GEN==='undefined'||!GEN[w.src]);
- const WS=ch=>{const tw=(ch.test&&ch.test.written)||[];return [...ch.lessons.map(l=>l.task).filter(isPast),...tw.filter(isPast),...tw.filter(w=>!isPast(w))]};
+ const WS0=ch=>{const tw=(ch.test&&ch.test.written)||[];return [...ch.lessons.map(l=>l.task).filter(isPast),...tw.filter(isPast),...tw.filter(w=>!isPast(w))]};
+ /* added to the final review: chapter 5 (from the first half of the course), the chapter 6 code tasks, and short essays for 7 to 10 */
+ const SQ=(prompt,sol,ar)=>({kind:'self',prompt,sol,solNote:ar?T(ar,''):''});
+ const NQ=(prompt,answer,ar,en)=>({kind:'output',prompt,answer,sol:answer,solNote:T(ar,en)});
+ const hasR=re=>c=>re.test(String(c).replace(/\/\/.*$/gm,''));
+ const RX5=[
+  NQ('Chapter 5, Example 1 (data reduction). A device produces 100 MB of data per minute. After edge analytics it sends only 10 MB per minute to the cloud. What is the data reduction percentage? Write the number only.','90',
+     'نسبة التقليل = (الكلي − المرسل) ÷ الكلي × 100 = (100 − 10) ÷ 100 × 100 = 90%.','Reduction = (total − sent) ÷ total × 100 = (100 − 10) ÷ 100 × 100 = 90%.'),
+  NQ('Chapter 5, Example 2 (response time). Without edge processing the response time is 800 ms. With edge processing it is 50 ms. What is the improvement in response time in ms? Write the number only.','750',
+     'التحسن = الزمن بدون − الزمن مع = 800 − 50 = 750 ms.','Improvement = without − with = 800 − 50 = 750 ms.'),
+  NQ('A camera produces 250 MB per minute. After edge analytics it sends 40 MB per minute. Write, one per line: the data reduction percentage, then how many MB are NOT sent in one hour. Numbers only.','84\n12600',
+     '(250 − 40) ÷ 250 × 100 = 84%. اللي ما ينرسل في الدقيقة 210 MB، وفي الساعة 210 × 60 = 12600 MB.','(250 − 40) ÷ 250 × 100 = 84%. Not sent per minute: 210 MB; per hour: 210 × 60 = 12600 MB.'),
+  NQ('A smart factory has 50 sensors; each produces 2 MB per minute. Edge analytics keeps only 15% of the data and sends it to the cloud. Write, one per line: the total data per minute, the data sent per minute, and the reduction percentage. Numbers only.','100\n15\n85',
+     'الكلي = 50 × 2 = 100 MB في الدقيقة. المرسل = 15% من 100 = 15 MB. التقليل = 100% − 15% = 85%.','Total = 50 × 2 = 100 MB/min. Sent = 15% of 100 = 15 MB. Reduction = 100% − 15% = 85%.'),
+  NQ('A cloud alarm takes 1200 ms to respond; with edge processing it takes 150 ms. Write, one per line: the improvement in ms, then the improvement as a percentage of the old time. Numbers only.','1050\n87.5',
+     'التحسن = 1200 − 150 = 1050 ms. النسبة = 1050 ÷ 1200 × 100 = 87.5%.','Improvement = 1200 − 150 = 1050 ms. As a percentage: 1050 ÷ 1200 × 100 = 87.5%.'),
+  SQ('Compare structured, unstructured and semi-structured data, with one example of each.','Structured: organized in a fixed format (rows and columns), easy to search and analyze. Example: a table of sensor readings.\nUnstructured: no fixed format, harder to analyze. Example: images, videos, emails.\nSemi-structured: has some organization (tags or keys) but not a fixed table. Example: JSON or XML files.'),
+  SQ('Explain the three states of data: in motion, at rest and in use.','Data in motion: data moving across the network (streaming), e.g. sensor readings being sent.\nData at rest: data stored and not moving, e.g. in a database, a file or a historian.\nData in use: data being processed or analyzed now, e.g. in memory or by an application.'),
+  SQ('What are the 3Vs of big data? Explain each in one line.','Volume: the huge amount of data generated.\nVelocity: how fast data is generated, collected and analyzed (real time, streams or batches).\nVariety: the different types of data: structured, unstructured and semi-structured.'),
+  SQ('Compare edge analytics and network analytics (where the data is analyzed, focus, example, goal).','Edge analytics: analyzes data near the device; focuses on the device and nearby data; e.g. detecting a high temperature from a sensor; goal: fast local decisions.\nNetwork analytics: analyzes data from the network; focuses on network performance; e.g. detecting network congestion; goal: better network management and performance.'),
+  SQ('Why do traditional (relational) databases struggle with IoT data, and what technologies are used instead?','IoT data is huge, arrives fast (streams) and comes in many formats, while relational databases need a fixed schema and do not scale easily.\nInstead: NoSQL databases, MPP (massively parallel processing) databases and Hadoop (HDFS for storage and MapReduce for processing).'),
+  SQ('Give the four types of data analytics and the question each one answers.','Descriptive: what is happening?\nDiagnostic: why did it happen?\nPredictive: what may happen?\nPrescriptive: what should we do?')];
+ const RX5REF=T(`<div class="tblwrap"><table><thead><tr><th>الموضوع</th><th>الزبدة</th></tr></thead><tbody>
+  <tr><td><b>Data types</b></td><td><b>Structured</b> جداول منظمة · <b>Unstructured</b> صور وفيديو ونصوص · <b>Semi-structured</b> مثل JSON و XML</td></tr>
+  <tr><td><b>Data states</b></td><td><b>In motion</b> تنتقل في الشبكة · <b>At rest</b> مخزنة · <b>In use</b> تحت المعالجة الحين</td></tr>
+  <tr><td><b>Analytics types</b></td><td><b>Descriptive</b> وش يصير · <b>Diagnostic</b> ليش صار · <b>Predictive</b> وش بيصير · <b>Prescriptive</b> وش نسوي</td></tr>
+  <tr><td><b>Big data 3Vs</b></td><td><b>Volume</b> الحجم · <b>Velocity</b> السرعة · <b>Variety</b> التنوع</td></tr>
+  <tr><td><b>Databases</b></td><td>بدل الجداول التقليدية: <b>NoSQL</b> و <b>MPP</b> و <b>Hadoop</b> (HDFS للتخزين و MapReduce للمعالجة)</td></tr>
+  <tr><td><b>Edge analytics</b></td><td>تحليل <b>قرب الجهاز</b>: يقلل البيانات المرسلة للسحابة ويسرّع الاستجابة</td></tr>
+  <tr><td><b>Network analytics</b></td><td>تحليل <b>بيانات الشبكة</b> لتحسين أدائها، مثل اكتشاف الازدحام</td></tr>
+  <tr><td><b>المسائل</b></td><td>نسبة التقليل = (الكلي − المرسل) ÷ الكلي × 100 · التحسن في الاستجابة = الزمن بدون − الزمن مع</td></tr></tbody></table></div>`,
+  `<div class="tblwrap"><table><thead><tr><th>Topic</th><th>Key point</th></tr></thead><tbody>
+  <tr><td><b>Data types</b></td><td><b>Structured</b> tables · <b>Unstructured</b> images, video, text · <b>Semi-structured</b> JSON, XML</td></tr>
+  <tr><td><b>Data states</b></td><td><b>In motion</b> moving on the network · <b>At rest</b> stored · <b>In use</b> being processed</td></tr>
+  <tr><td><b>Analytics types</b></td><td><b>Descriptive</b> what is happening · <b>Diagnostic</b> why · <b>Predictive</b> what may happen · <b>Prescriptive</b> what to do</td></tr>
+  <tr><td><b>Big data 3Vs</b></td><td><b>Volume</b> · <b>Velocity</b> · <b>Variety</b></td></tr>
+  <tr><td><b>Databases</b></td><td>Instead of classic tables: <b>NoSQL</b>, <b>MPP</b> and <b>Hadoop</b> (HDFS stores, MapReduce processes)</td></tr>
+  <tr><td><b>Edge analytics</b></td><td>Analysis <b>near the device</b>: less data to the cloud, faster response</td></tr>
+  <tr><td><b>Network analytics</b></td><td>Analysis of <b>network data</b> to improve performance, e.g. detecting congestion</td></tr>
+  <tr><td><b>Problems</b></td><td>Reduction % = (total − sent) ÷ total × 100 · Response improvement = time without − time with</td></tr></tbody></table></div>`);
+ const RXC={
+  6:[{kind:'output',prompt:'What does this Arduino sketch print on the Serial Monitor? Write each printed line on its own line.',lang:'cpp',code:'void setup() {\n  Serial.begin(9600);\n  int x = 7;\n  Serial.println(x * 2);\n  Serial.println(x, BIN);\n  Serial.println(x % 3);\n}\nvoid loop() { }',answer:'14\n111\n1',sol:'14\n111\n1',solNote:T('7 × 2 = 14 · 7 بالثنائي 111 · باقي 7 ÷ 3 = 1.','7 × 2 = 14 · 7 in binary is 111 · 7 % 3 = 1.')},
+     {kind:'output',prompt:'A 10-bit ADC with Vref = 5 V reads the value 512. What is the voltage? Write it rounded to 2 decimals (use 1023).',answer:'2.50',sol:'2.50',solNote:T('V = 512 × 5 ÷ 1023 ≈ 2.50 V.','V = 512 × 5 ÷ 1023 ≈ 2.50 V.')},
+     {kind:'php',prompt:'Write an Arduino sketch that reads a potentiometer on A0 and uses it to set the brightness of an LED on pin 9 (map 0–1023 to 0–255).',rules:[[hasR(/analogRead\s*\(\s*A0\s*\)/),'analogRead(A0)'],[hasR(/map\s*\(/),'map(…)'],[hasR(/analogWrite\s*\(\s*9\s*,/),'analogWrite(9, …)'],[hasR(/pinMode\s*\(\s*9\s*,\s*OUTPUT\s*\)/),'pinMode(9, OUTPUT)']],
+      sol:'void setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  int v = analogRead(A0);          // 0 to 1023\n  int b = map(v, 0, 1023, 0, 255); // 0 to 255\n  analogWrite(9, b);               // PWM brightness\n}'},
+     {kind:'php',prompt:'Write an Arduino sketch that turns an LED on pin 13 ON while a push button on pin 2 is pressed, and OFF otherwise.',rules:[[hasR(/pinMode\s*\(\s*2\s*,\s*INPUT/),'pinMode(2, INPUT)'],[hasR(/pinMode\s*\(\s*13\s*,\s*OUTPUT\s*\)/),'pinMode(13, OUTPUT)'],[hasR(/digitalRead\s*\(\s*2\s*\)/),'digitalRead(2)'],[hasR(/if\s*\(/),'if (…)'],[hasR(/digitalWrite\s*\(\s*13\s*,\s*HIGH\s*\)/),'digitalWrite(13, HIGH)'],[hasR(/digitalWrite\s*\(\s*13\s*,\s*LOW\s*\)/),'digitalWrite(13, LOW)']],
+      sol:'void setup() {\n  pinMode(2, INPUT);\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(2) == HIGH) {\n    digitalWrite(13, HIGH);\n  } else {\n    digitalWrite(13, LOW);\n  }\n}'},
+     SQ('What is the difference between setup() and loop() in an Arduino sketch?','setup() runs once when the board starts or resets; it is used for pinMode and Serial.begin.\nloop() runs again and again forever after setup(); it holds the main program.'),
+     SQ('Compare digitalWrite() and analogWrite().','digitalWrite() sets a pin HIGH (5 V) or LOW (0 V) only.\nanalogWrite() uses PWM to give a value from 0 to 255, e.g. to dim an LED or control a motor speed; it works on PWM pins (~).')],
+  7:[SQ('Define machine learning using T, E and P, with the spam example.','A program learns from experience E with respect to a task T and a performance measure P if its performance on T, measured by P, improves with E.\nSpam: T = classifying emails as spam or not; E = watching you label emails; P = the percentage of emails classified correctly.'),
+     SQ('Compare supervised, unsupervised and reinforcement learning, with an example of each.','Supervised: learns from labeled data (known answers), e.g. house price prediction or spam detection.\nUnsupervised: no labels, finds patterns or groups, e.g. clustering customers or devices.\nReinforcement: an agent learns by trial and error from rewards and penalties, e.g. game playing or robot control.'),
+     SQ('What is the difference between classification and regression?','Classification predicts a category (discrete), e.g. spam or not spam.\nRegression predicts a real number (continuous), e.g. a house price or a temperature.')],
+  8:[SQ('List the three sources of IoT text data, with one example each.','Sensor logs: e.g. "Overheating detected" messages from a machine.\nCustomer feedback: e.g. reviews or support messages about a device.\nSocial media: e.g. posts and comments about a product.'),
+     SQ('What is customer sentiment analysis and why is it useful?','Analyzing text (reviews, posts, messages) to find whether opinions are positive, negative or neutral.\nUseful to understand customers, find problems early and improve products and services.'),
+     SQ('Which chart would you use for each: a trend over time, comparing devices, and the relation between two variables?','Trend over time: line chart.\nComparing devices or categories: bar chart.\nRelation between two variables: scatter plot.')],
+  9:[SQ('Explain the CIA triad.','Confidentiality: only authorized users can access the data (e.g. encryption).\nIntegrity: data is not changed without authorization (e.g. hashes, signatures).\nAvailability: the system and data are available when needed (e.g. backups, redundancy).'),
+     SQ('Explain AAA: authentication, authorization and accounting (audit).','Authentication: who are you? (verifying identity, e.g. password or certificate).\nAuthorization: what are you allowed to do? (permissions).\nAccounting / audit: what did you do? (logging actions for review).'),
+     SQ('What is a zero-day attack, and name two ways to reduce its risk.','A zero-day is an attack on an unknown flaw that has no patch yet.\nReduce risk: keep devices updated as soon as patches arrive, network segmentation, intrusion detection and monitoring, least privilege.')],
+  10:[SQ('List the three themes of IoT challenges and give two examples of each.','Ethical: privacy, consent, data ownership.\nTechnical: security, scalability, reliability.\nLegal: data protection, liability, compliance.'),
+     SQ('What is the difference between liability and accountability?','Liability: being legally responsible for harm or damage (can lead to fines or lawsuits).\nAccountability: having to explain and answer for decisions and actions, with review and audit trails.'),
+     SQ('What is informed consent in IoT, and why does it matter?','The user clearly understands what data is collected, why and how it is used, and agrees freely before collection.\nIt matters for privacy and trust, and it is required by data protection laws.')]};
+ const RXT=ch=>{const own=ch.num===6?ch.lessons.map(l=>l.task).filter(t=>t&&!isPast(t)):[];return own.concat(RXC[ch.num]||[])};
+ const WS=ch=>WS0(ch).concat(RXT(ch));
  const fmt=x=>typeof exFmt==='function'?exFmt(x):x;
  const nm=c=>typeof CNAME==='function'?CNAME(c):T('الفصل ','Chapter ')+c;
  const cards=CHAPTERS.map(ch=>{const c=ch.num,traps=[];
@@ -5219,12 +5339,19 @@ app.innerHTML=`<nav class="tabs" aria-label="الفصول"><div class="tabin">${
    <li><span class="in">Which type of analytics recommends what we should do?</span><span class="msg">Prescriptive</span></li>
    <li><span class="in">Streaming analytics?</span><span class="msg">${T('تحليل البيانات أول ما توصل (real time)','Analyzing data as it arrives (real time)')}</span></li>
   </ul></div></section>`;
- const view=`<div class="view" id="v-rev" hidden><header class="chead"><p class="course">${T('مراجعة الفاينل','Final review')}</p><h1>${T('المراجعة','Final review')}</h1><p class="lead">${T('أول شي أهم النقاط المتوقعة في الفاينل، وبعدها كل فصل في مكان واحد: أهم النقاط، والفخاخ، والأسئلة الكتابية المتوقعة، ونقاط كل درس.','First the points most likely in the final, then every chapter in one place: key points, traps, expected written questions and every lesson\u2019s points.')}</p><div class="row revjump">${CHAPTERS.map(ch=>`<button type="button" class="btn ghost" data-rvjump="rv${ch.num}">${ch.num}</button>`).join('')}</div></header>${TOPC}${cards}</div>`;
+
+ const card5=`<section class="lesson ref rev" id="rv5"><div class="lh"><span class="num">5</span><div><p class="eyebrow">${T('الفصل 5','Chapter 5')}</p><h2>Data Analytics in IoT</h2></div></div><div class="lbody">
+   <h3 class="parth">${T('أهم النقاط','Key points')}</h3>${RX5REF}
+   <h3 class="parth">${T('المسائل والأسئلة الكتابية: حلها بنفسك','Problems and written questions: solve them yourself')}</h3><p class="note">${T('أول مسألتين من أمثلة الفصل نفسه، وبعدها مسائل تدريبية بنفس الفكرة، وأسئلة مقالية قصيرة. اكتب الأرقام بس في المسائل.','The first two problems are the chapter\u2019s own examples, then practice problems on the same idea, then short essays. Write numbers only in the problems.')}</p>
+   ${RX5.map((w,k)=>`<div class="box task" id="rw5-${k}"></div>`).join('')}
+  </div></section>`;
+ const view=`<div class="view" id="v-rev" hidden><header class="chead"><p class="course">${T('مراجعة الفاينل','Final review')}</p><h1>${T('المراجعة','Final review')}</h1><p class="lead">${T('أول شي أهم النقاط المتوقعة في الفاينل، وبعدها كل فصل في مكان واحد: أهم النقاط، والفخاخ، والأسئلة الكتابية المتوقعة، ونقاط كل درس.','First the points most likely in the final, then every chapter in one place: key points, traps, expected written questions and every lesson\u2019s points.')}</p><div class="row revjump"><button type="button" class="btn ghost" data-rvjump="rv5">5</button>${CHAPTERS.map(ch=>`<button type="button" class="btn ghost" data-rvjump="rv${ch.num}">${ch.num}</button>`).join('')}</div></header>${TOPC}${card5}${cards}</div>`;
  const chv=[...app.querySelectorAll('.view')].filter(v=>/^v-c/.test(v.id)).pop();chv.insertAdjacentHTML('afterend',view);
  const cht=[...app.querySelectorAll('.tab')].filter(t=>/^c/.test(t.dataset.view)).pop();
  cht.insertAdjacentHTML('afterend',`<button type="button" class="tab extab" data-view="rev"><b>${T('المراجعة','Final review')}</b><small>${T('ليلة الفاينل','Night before the final')}</small></button>`);
  let tasksOn=false;
  const initTasks=()=>{if(tasksOn||typeof taskBox!=='function')return;tasksOn=true;const r0=document.getElementById('rv0');if(r0&&r0.classList.contains('shut')&&typeof openL==='function')openL(r0,true);
+  RX5.forEach((t,k)=>{const el=document.getElementById(`rw5-${k}`);if(el)taskBox(el,t,`rwa5-${k}`,()=>!!(state.ex&&state.ex['r5-'+k]),()=>{state.ex=state.ex||{};state.ex['r5-'+k]=1;save()},(t.kind==='output'?T('مسألة ','Problem '):T('سؤال مقالي ','Essay '))+(k+1)+T(' من ',' of ')+RX5.length)});
   CHAPTERS.forEach(ch=>{const ws=WS(ch);ws.forEach((t,k)=>{const el=document.getElementById(`rw${ch.num}-${k}`);
    if(el)taskBox(el,t,`rwa${ch.num}-${k}`,()=>!!(state.ex&&state.ex['r'+ch.num+'-'+k]),()=>{state.ex=state.ex||{};state.ex['r'+ch.num+'-'+k]=1;save()},(isPast(t)?T('اختبار سابق · ','Past exam · '):T('نموذج تدريبي · ','Practice · '))+T('سؤال ','Question ')+(k+1)+T(' من ',' of ')+ws.length)})})};
  window.__rvInit=initTasks;
@@ -8619,11 +8746,69 @@ const M=[
    rules:[[has(/pinMode\s*\(\s*13\s*,\s*OUTPUT\s*\)/),'pinMode(13, OUTPUT)'],[has(/digitalWrite\s*\(\s*13\s*,\s*HIGH\s*\)/),'digitalWrite(13, HIGH)'],[has(/digitalWrite\s*\(\s*13\s*,\s*LOW\s*\)/),'digitalWrite(13, LOW)'],[has(/delay\s*\(\s*1000\s*\)/),'delay(1000)'],[has(/void\s+loop\s*\(\s*\)/),'void loop()']],
    sol:'void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);  // ON\n  delay(1000);             // one second\n  digitalWrite(13, LOW);   // OFF\n  delay(1000);\n}'},
   {part:'Calculate',marks:2,kind:'output',title:A('احسب','Calculate'),prompt:'A smart farm has 500 sensors; each sends 2 KB per second. Write, one per line: the total data in one minute in KB, then in MB rounded to 2 decimals (use 1024). Numbers only.',
-   answer:'60000\n58.59',sol:'60000\n58.59',solNote:A('500 × 2 KB × 60 ثانية = 60000 KB · 60000 ÷ 1024 ≈ 58.59 MB.','500 × 2 KB × 60 s = 60000 KB · 60000 ÷ 1024 ≈ 58.59 MB.')}]}
+   answer:'60000\n58.59',sol:'60000\n58.59',solNote:A('500 × 2 KB × 60 ثانية = 60000 KB · 60000 ÷ 1024 ≈ 58.59 MB.','500 × 2 KB × 60 s = 60000 KB · 60000 ÷ 1024 ≈ 58.59 MB.')}]},
+{tag:A('النموذج 9 · فاينل (الفصول 5 إلى 10)','Model 9 · Final (chapters 5 to 10)'),title:A('نموذج فاينل تدريبي 4','Practice final 4'),final:1,
+ note:A('نموذج تدريبي للفاينل من الفصول 5 إلى 10: السؤال 1 اختيار من متعدد (10)، السؤال 2 صح وخطأ (5)، وبعدها سؤال مقالي، وكتابة كود أردوينو، ومسائل. المجموع 30 درجة. جاوب الاختيار والصح والخطأ ثم اضغط صحّح، والأسئلة الكتابية تتصحح كل وحدة لحالها.','A practice final covering chapters 5 to 10: Question 1 multiple choice (10), Question 2 true/false (5), then an essay, Arduino code and problems. 30 marks in total. Answer the MCQ and true/false, press grade, and check each written question on its own.'),
+ mc:[
+  G('Which type of data analytics answers "Why did it happen?"',['Descriptive','Diagnostic','Predictive','Prescriptive'],1,'Diagnostic explains why · التشخيصي يشرح ليش صار.'),
+  G('JSON and XML files are examples of ______ data.',['structured','unstructured','semi-structured','continuous'],2,'They have tags or keys but no fixed table · شبه منظمة.'),
+  G('Data stored in a database and not moving is data ______.',['in motion','at rest','in use','in transit'],1,'At rest = stored · مخزنة.'),
+  G('Edge analytics mainly ______.',['moves all processing to the cloud','analyzes data near the device to reduce data sent and speed up response','analyzes only network congestion','replaces sensors'],1,'Near the device: less data, faster response · قرب الجهاز.'),
+  G('analogRead() on a 10-bit Arduino pin returns a value from ______.',['0 to 255','0 to 1023','0 to 5','0 to 100'],1,'10-bit → 0–1023.'),
+  G('Which function is used to start serial communication at 9600 baud?',['Serial.print(9600)','Serial.begin(9600)','Serial.start(9600)','begin(9600)'],1,'Serial.begin(9600) in setup().'),
+  G('Learning from rewards and penalties by trial and error is ______ learning.',['supervised','unsupervised','reinforcement','semi-supervised'],2,'Reinforcement = reward and feedback · التعلم المعزز.'),
+  G('Clustering customers with no labels is an example of ______.',['classification','regression','unsupervised learning','reinforcement learning'],2,'No labels → unsupervised.'),
+  G('In the CIA triad, keeping the system and data available when needed is ______.',['confidentiality','integrity','availability','authorization'],2,'Availability · التوفر.'),
+  G('Being legally responsible for harm caused by an IoT device is ______.',['accountability','liability','consent','ownership'],1,'Liability = legal responsibility · المسؤولية القانونية.')],
+ tf:[
+  G('Volume, Velocity and Variety are the three main characteristics of big data.',TF,0,'The 3Vs · صح.'),
+  G('Network analytics focuses on the performance of a single sensor.',TF,1,'It focuses on network performance · خطأ.'),
+  G('loop() runs only once when the board starts.',TF,1,'setup() runs once; loop() repeats · خطأ.'),
+  G('Regression predicts a continuous number such as a price.',TF,0,'Regression = a real number · صح.'),
+  G('A zero-day is a flaw that already has a published patch.',TF,1,'Zero-day = unknown flaw with no patch · خطأ.')],
+ written:[
+  {part:'Essay',marks:6,kind:'self',title:A('سؤال مقالي','Essay'),prompt:'(a) Compare edge analytics and network analytics. (b) Explain the CIA triad with one example of each. (6 Marks)',
+   sol:'(a) Edge analytics: analyzes data near the device; focus on the device; e.g. detecting a high temperature; goal: fast local decisions.\nNetwork analytics: analyzes data from the network; focus on network performance; e.g. detecting congestion; goal: better network management.\n(b) Confidentiality: only authorized access, e.g. encryption.\nIntegrity: data not changed without authorization, e.g. hashes.\nAvailability: data and system available when needed, e.g. backups and redundancy.'},
+  {part:'Arduino code',marks:5,kind:'php',title:A('اكتب الكود','Write the code'),prompt:'Write an Arduino sketch that reads a temperature sensor on A0. If the reading is greater than 600, turn ON a fan connected to pin 8; otherwise turn it OFF. Print the reading to the Serial Monitor every second. (5 Marks)',
+   rules:[[has(/Serial\.begin\s*\(\s*9600\s*\)/),'Serial.begin(9600)'],[has(/pinMode\s*\(\s*8\s*,\s*OUTPUT\s*\)/),'pinMode(8, OUTPUT)'],[has(/analogRead\s*\(\s*A0\s*\)/),'analogRead(A0)'],[has(/if\s*\([^)]*>\s*600/),'if (… > 600)'],[has(/digitalWrite\s*\(\s*8\s*,\s*HIGH\s*\)/),'digitalWrite(8, HIGH)'],[has(/digitalWrite\s*\(\s*8\s*,\s*LOW\s*\)/),'digitalWrite(8, LOW)'],[has(/Serial\.println?\s*\(/),'Serial.println(…)'],[has(/delay\s*\(\s*1000\s*\)/),'delay(1000)']],
+   sol:'void setup() {\n  Serial.begin(9600);\n  pinMode(8, OUTPUT);\n}\n\nvoid loop() {\n  int t = analogRead(A0);\n  if (t > 600) {\n    digitalWrite(8, HIGH);  // fan ON\n  } else {\n    digitalWrite(8, LOW);   // fan OFF\n  }\n  Serial.println(t);\n  delay(1000);\n}'},
+  {part:'Problems',marks:2,kind:'output',title:A('مسألة','Problem'),prompt:'A device produces 120 MB of data per minute. After edge analytics it sends 18 MB per minute. Write, one per line: the data reduction percentage, then the response-time improvement in ms if the response drops from 900 ms to 60 ms. Numbers only.',
+   answer:'85\n840',sol:'85\n840',solNote:A('(120 − 18) ÷ 120 × 100 = 85% · التحسن = 900 − 60 = 840 ms.','(120 − 18) ÷ 120 × 100 = 85% · improvement = 900 − 60 = 840 ms.')},
+  {part:'Problems',marks:2,kind:'output',title:A('مسألة','Problem'),prompt:'300 sensors each send 4 KB per second. Write, one per line: the total data in one minute in KB, then in MB rounded to 2 decimals (use 1024). Numbers only.',
+   answer:'72000\n70.31',sol:'72000\n70.31',solNote:A('300 × 4 × 60 = 72000 KB · 72000 ÷ 1024 ≈ 70.31 MB.','300 × 4 × 60 = 72000 KB · 72000 ÷ 1024 ≈ 70.31 MB.')}]},
+{tag:A('النموذج 10 · فاينل (الفصول 5 إلى 10)','Model 10 · Final (chapters 5 to 10)'),title:A('نموذج فاينل تدريبي 5','Practice final 5'),final:1,
+ note:A('نموذج تدريبي للفاينل من الفصول 5 إلى 10: السؤال 1 اختيار من متعدد (10)، السؤال 2 صح وخطأ (5)، وبعدها سؤال مقالي، وكتابة كود أردوينو، ومسائل. المجموع 30 درجة. جاوب الاختيار والصح والخطأ ثم اضغط صحّح، والأسئلة الكتابية تتصحح كل وحدة لحالها.','A practice final covering chapters 5 to 10: Question 1 multiple choice (10), Question 2 true/false (5), then an essay, Arduino code and problems. 30 marks in total. Answer the MCQ and true/false, press grade, and check each written question on its own.'),
+ mc:[
+  G('Which type of data analytics recommends what we should do?',['Descriptive','Diagnostic','Predictive','Prescriptive'],3,'Prescriptive recommends the action · الوصفي يوصي بالحل.'),
+  G('Images, videos and emails are examples of ______ data.',['structured','unstructured','semi-structured','categorical'],1,'No fixed format · غير منظمة.'),
+  G('Hadoop stores data using ______.',['HDFS','SQL tables only','RAID 0','Bluetooth'],0,'HDFS stores, MapReduce processes.'),
+  G('The "V" of big data that means how fast data is generated and analyzed is ______.',['Volume','Velocity','Variety','Value'],1,'Velocity = speed · السرعة.'),
+  G('analogWrite() accepts a value from ______.',['0 to 1023','0 to 255','0 to 1','0 to 5'],1,'PWM: 0–255.'),
+  G('Which function waits for a number of milliseconds?',['wait()','sleep()','delay()','pause()'],2,'delay(ms).'),
+  G('In the spam example, watching the user label emails as spam is ______.',['T','E','P','the label'],1,'Experience E · الخبرة.'),
+  G('Which chart is best to show a trend over time?',['Bar chart','Line chart','Pie chart','Scatter plot'],1,'Trend over time → line chart.'),
+  G('In AAA, the step that answers "What are you allowed to do?" is ______.',['authentication','authorization','accounting','availability'],1,'Authorization = permissions · الصلاحيات.'),
+  G('Which of the following is a LEGAL theme of IoT challenges?',['scalability','consent','data protection','reliability'],2,'Legal: data protection, liability, compliance.')],
+ tf:[
+  G('Data in use means data that is being processed right now.',TF,0,'In use = being processed · صح.'),
+  G('Edge analytics increases the amount of data sent to the cloud.',TF,1,'It reduces it · خطأ.'),
+  G('digitalWrite() can give values between 0 and 255.',TF,1,'digitalWrite gives HIGH or LOW only; analogWrite gives 0–255 · خطأ.'),
+  G('Classification predicts a category such as spam or not spam.',TF,0,'Classification = category · صح.'),
+  G('Informed consent means the user understands what data is collected and agrees before collection.',TF,0,'صح.')],
+ written:[
+  {part:'Essay',marks:6,kind:'self',title:A('سؤال مقالي','Essay'),prompt:'(a) Explain the three states of data with an example of each. (b) Compare supervised, unsupervised and reinforcement learning. (6 Marks)',
+   sol:'(a) In motion: moving on the network, e.g. sensor readings being sent.\nAt rest: stored, e.g. in a database or historian.\nIn use: being processed now, e.g. in memory by an application.\n(b) Supervised: labeled data, e.g. price prediction or spam detection.\nUnsupervised: no labels, finds groups or patterns, e.g. clustering customers.\nReinforcement: learns by trial and error from rewards and penalties, e.g. game playing.'},
+  {part:'Arduino code',marks:5,kind:'php',title:A('اكتب الكود','Write the code'),prompt:'Write an Arduino sketch that reads a light sensor (LDR) on A1. If the reading is less than 300 (dark), turn ON an LED on pin 12, otherwise turn it OFF. Print "Dark" or "Light" to the Serial Monitor. (5 Marks)',
+   rules:[[has(/Serial\.begin\s*\(\s*9600\s*\)/),'Serial.begin(9600)'],[has(/pinMode\s*\(\s*12\s*,\s*OUTPUT\s*\)/),'pinMode(12, OUTPUT)'],[has(/analogRead\s*\(\s*A1\s*\)/),'analogRead(A1)'],[has(/if\s*\([^)]*<\s*300/),'if (… < 300)'],[has(/digitalWrite\s*\(\s*12\s*,\s*HIGH\s*\)/),'digitalWrite(12, HIGH)'],[has(/digitalWrite\s*\(\s*12\s*,\s*LOW\s*\)/),'digitalWrite(12, LOW)'],[has(/"Dark"/),'"Dark"'],[has(/"Light"/),'"Light"']],
+   sol:'void setup() {\n  Serial.begin(9600);\n  pinMode(12, OUTPUT);\n}\n\nvoid loop() {\n  int v = analogRead(A1);\n  if (v < 300) {\n    digitalWrite(12, HIGH);\n    Serial.println("Dark");\n  } else {\n    digitalWrite(12, LOW);\n    Serial.println("Light");\n  }\n  delay(500);\n}'},
+  {part:'Problems',marks:2,kind:'output',title:A('مسألة','Problem'),prompt:'A smart building has 80 sensors; each produces 1.5 MB per minute. Edge analytics keeps only 20% of the data. Write, one per line: the total data per minute (MB), the data sent per minute (MB), and the reduction percentage. Numbers only.',
+   answer:'120\n24\n80',sol:'120\n24\n80',solNote:A('الكلي = 80 × 1.5 = 120 MB · المرسل = 20% من 120 = 24 MB · التقليل = 80%.','Total = 80 × 1.5 = 120 MB · sent = 20% of 120 = 24 MB · reduction = 80%.')},
+  {part:'Problems',marks:2,kind:'output',title:A('مسألة','Problem'),prompt:'A 10-bit ADC with Vref = 5 V reads 818. Write the voltage rounded to 2 decimals (use 1023), then the PWM value you get with map(818, 0, 1023, 0, 255). One per line, numbers only.',
+   answer:'4.00\n203',sol:'4.00\n203',solNote:A('V = 818 × 5 ÷ 1023 ≈ 4.00 V · map: 818 × 255 ÷ 1023 = 203.9 → 203 (map يقرّب للأسفل).','V = 818 × 5 ÷ 1023 ≈ 4.00 V · map: 818 × 255 ÷ 1023 = 203.9 → 203 (map truncates).')}]}
 ];
 return M;
 })();
-const MIDTERMS_INTRO=A('ما فيه اختبارات سابقة للفصول من 6 إلى 10، فهذي 8 نماذج تدريبية. <b>النماذج 6 و 7 و 8 نماذج فاينل شاملة</b> بنفس شكل اختبارات الفاينل الأخيرة في كلية الحاسب: السؤال 1 اختيار من متعدد (15 درجة)، السؤال 2 صح وخطأ (10 درجات)، وبعدها أسئلة كتابية: شرح، ومقارنة، وكتابة كود أردوينو، وحساب أو ناتج كود. المجموع 40 درجة. النماذج 1 إلى 3 للفصلين 6 و 7، والنموذجين 4 و 5 للفصول 8 و 9 و 10. جاوب على الاختيار والصح والخطأ ثم اضغط صحّح، والأسئلة الكتابية تتصحح كل وحدة لحالها.','There are no past exams for chapters 6 to 10, so these are 8 practice papers. <b>Models 6, 7 and 8 are comprehensive practice finals</b> in the format of recent computing-college finals: Question 1 multiple choice (15 marks), Question 2 true/false (10 marks), then written questions: explain, compare, write Arduino code, and a calculation or code output. 40 marks in total. Models 1 to 3 cover chapters 6 and 7, and models 4 and 5 cover chapters 8, 9 and 10. Answer the multiple-choice and true/false questions, then press Check; each written question is checked on its own.');
+const MIDTERMS_INTRO=A('ما فيه اختبارات سابقة للفصول من 6 إلى 10، فهذي 10 نماذج تدريبية. <b>النموذجين 9 و 10 فاينل من الفصول 5 إلى 10</b>: 10 اختيار، و5 صح وخطأ، ومقالي، وكود، ومسائل (30 درجة). <b>والنماذج 6 و 7 و 8 نماذج فاينل شاملة</b> بنفس شكل اختبارات الفاينل الأخيرة في كلية الحاسب: السؤال 1 اختيار من متعدد (15 درجة)، السؤال 2 صح وخطأ (10 درجات)، وبعدها أسئلة كتابية: شرح، ومقارنة، وكتابة كود أردوينو، وحساب أو ناتج كود. المجموع 40 درجة. النماذج 1 إلى 3 للفصلين 6 و 7، والنموذجين 4 و 5 للفصول 8 و 9 و 10. جاوب على الاختيار والصح والخطأ ثم اضغط صحّح، والأسئلة الكتابية تتصحح كل وحدة لحالها.','There are no past exams for chapters 6 to 10, so these are 10 practice papers. <b>Models 9 and 10 are finals for chapters 5 to 10</b>: 10 MCQ, 5 true/false, an essay, code and problems (30 marks). <b>Models 6, 7 and 8 are comprehensive practice finals</b> in the format of recent computing-college finals: Question 1 multiple choice (15 marks), Question 2 true/false (10 marks), then written questions: explain, compare, write Arduino code, and a calculation or code output. 40 marks in total. Models 1 to 3 cover chapters 6 and 7, and models 4 and 5 cover chapters 8, 9 and 10. Answer the multiple-choice and true/false questions, then press Check; each written question is checked on its own.');
 
 /* ---------- show the example's code/setup above every question that refers to it ---------- */
 (()=>{
@@ -8986,7 +9171,69 @@ app.innerHTML=`<nav class="tabs" aria-label="Chapters"><div class="tabin">${tabs
 (function(){try{
  const EN=window.__LANG==='en',T=(a,e)=>EN?e:a,E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const isPast=w=>!!(w&&w.src)&&(typeof GEN==='undefined'||!GEN[w.src]);
- const WS=ch=>{const tw=(ch.test&&ch.test.written)||[];return [...ch.lessons.map(l=>l.task).filter(isPast),...tw.filter(isPast),...tw.filter(w=>!isPast(w))]};
+ const WS0=ch=>{const tw=(ch.test&&ch.test.written)||[];return [...ch.lessons.map(l=>l.task).filter(isPast),...tw.filter(isPast),...tw.filter(w=>!isPast(w))]};
+ /* added to the final review: chapter 5 (from the first half of the course), the chapter 6 code tasks, and short essays for 7 to 10 */
+ const SQ=(prompt,sol,ar)=>({kind:'self',prompt,sol,solNote:ar?T(ar,''):''});
+ const NQ=(prompt,answer,ar,en)=>({kind:'output',prompt,answer,sol:answer,solNote:T(ar,en)});
+ const hasR=re=>c=>re.test(String(c).replace(/\/\/.*$/gm,''));
+ const RX5=[
+  NQ('Chapter 5, Example 1 (data reduction). A device produces 100 MB of data per minute. After edge analytics it sends only 10 MB per minute to the cloud. What is the data reduction percentage? Write the number only.','90',
+     'نسبة التقليل = (الكلي − المرسل) ÷ الكلي × 100 = (100 − 10) ÷ 100 × 100 = 90%.','Reduction = (total − sent) ÷ total × 100 = (100 − 10) ÷ 100 × 100 = 90%.'),
+  NQ('Chapter 5, Example 2 (response time). Without edge processing the response time is 800 ms. With edge processing it is 50 ms. What is the improvement in response time in ms? Write the number only.','750',
+     'التحسن = الزمن بدون − الزمن مع = 800 − 50 = 750 ms.','Improvement = without − with = 800 − 50 = 750 ms.'),
+  NQ('A camera produces 250 MB per minute. After edge analytics it sends 40 MB per minute. Write, one per line: the data reduction percentage, then how many MB are NOT sent in one hour. Numbers only.','84\n12600',
+     '(250 − 40) ÷ 250 × 100 = 84%. اللي ما ينرسل في الدقيقة 210 MB، وفي الساعة 210 × 60 = 12600 MB.','(250 − 40) ÷ 250 × 100 = 84%. Not sent per minute: 210 MB; per hour: 210 × 60 = 12600 MB.'),
+  NQ('A smart factory has 50 sensors; each produces 2 MB per minute. Edge analytics keeps only 15% of the data and sends it to the cloud. Write, one per line: the total data per minute, the data sent per minute, and the reduction percentage. Numbers only.','100\n15\n85',
+     'الكلي = 50 × 2 = 100 MB في الدقيقة. المرسل = 15% من 100 = 15 MB. التقليل = 100% − 15% = 85%.','Total = 50 × 2 = 100 MB/min. Sent = 15% of 100 = 15 MB. Reduction = 100% − 15% = 85%.'),
+  NQ('A cloud alarm takes 1200 ms to respond; with edge processing it takes 150 ms. Write, one per line: the improvement in ms, then the improvement as a percentage of the old time. Numbers only.','1050\n87.5',
+     'التحسن = 1200 − 150 = 1050 ms. النسبة = 1050 ÷ 1200 × 100 = 87.5%.','Improvement = 1200 − 150 = 1050 ms. As a percentage: 1050 ÷ 1200 × 100 = 87.5%.'),
+  SQ('Compare structured, unstructured and semi-structured data, with one example of each.','Structured: organized in a fixed format (rows and columns), easy to search and analyze. Example: a table of sensor readings.\nUnstructured: no fixed format, harder to analyze. Example: images, videos, emails.\nSemi-structured: has some organization (tags or keys) but not a fixed table. Example: JSON or XML files.'),
+  SQ('Explain the three states of data: in motion, at rest and in use.','Data in motion: data moving across the network (streaming), e.g. sensor readings being sent.\nData at rest: data stored and not moving, e.g. in a database, a file or a historian.\nData in use: data being processed or analyzed now, e.g. in memory or by an application.'),
+  SQ('What are the 3Vs of big data? Explain each in one line.','Volume: the huge amount of data generated.\nVelocity: how fast data is generated, collected and analyzed (real time, streams or batches).\nVariety: the different types of data: structured, unstructured and semi-structured.'),
+  SQ('Compare edge analytics and network analytics (where the data is analyzed, focus, example, goal).','Edge analytics: analyzes data near the device; focuses on the device and nearby data; e.g. detecting a high temperature from a sensor; goal: fast local decisions.\nNetwork analytics: analyzes data from the network; focuses on network performance; e.g. detecting network congestion; goal: better network management and performance.'),
+  SQ('Why do traditional (relational) databases struggle with IoT data, and what technologies are used instead?','IoT data is huge, arrives fast (streams) and comes in many formats, while relational databases need a fixed schema and do not scale easily.\nInstead: NoSQL databases, MPP (massively parallel processing) databases and Hadoop (HDFS for storage and MapReduce for processing).'),
+  SQ('Give the four types of data analytics and the question each one answers.','Descriptive: what is happening?\nDiagnostic: why did it happen?\nPredictive: what may happen?\nPrescriptive: what should we do?')];
+ const RX5REF=T(`<div class="tblwrap"><table><thead><tr><th>الموضوع</th><th>الزبدة</th></tr></thead><tbody>
+  <tr><td><b>Data types</b></td><td><b>Structured</b> جداول منظمة · <b>Unstructured</b> صور وفيديو ونصوص · <b>Semi-structured</b> مثل JSON و XML</td></tr>
+  <tr><td><b>Data states</b></td><td><b>In motion</b> تنتقل في الشبكة · <b>At rest</b> مخزنة · <b>In use</b> تحت المعالجة الحين</td></tr>
+  <tr><td><b>Analytics types</b></td><td><b>Descriptive</b> وش يصير · <b>Diagnostic</b> ليش صار · <b>Predictive</b> وش بيصير · <b>Prescriptive</b> وش نسوي</td></tr>
+  <tr><td><b>Big data 3Vs</b></td><td><b>Volume</b> الحجم · <b>Velocity</b> السرعة · <b>Variety</b> التنوع</td></tr>
+  <tr><td><b>Databases</b></td><td>بدل الجداول التقليدية: <b>NoSQL</b> و <b>MPP</b> و <b>Hadoop</b> (HDFS للتخزين و MapReduce للمعالجة)</td></tr>
+  <tr><td><b>Edge analytics</b></td><td>تحليل <b>قرب الجهاز</b>: يقلل البيانات المرسلة للسحابة ويسرّع الاستجابة</td></tr>
+  <tr><td><b>Network analytics</b></td><td>تحليل <b>بيانات الشبكة</b> لتحسين أدائها، مثل اكتشاف الازدحام</td></tr>
+  <tr><td><b>المسائل</b></td><td>نسبة التقليل = (الكلي − المرسل) ÷ الكلي × 100 · التحسن في الاستجابة = الزمن بدون − الزمن مع</td></tr></tbody></table></div>`,
+  `<div class="tblwrap"><table><thead><tr><th>Topic</th><th>Key point</th></tr></thead><tbody>
+  <tr><td><b>Data types</b></td><td><b>Structured</b> tables · <b>Unstructured</b> images, video, text · <b>Semi-structured</b> JSON, XML</td></tr>
+  <tr><td><b>Data states</b></td><td><b>In motion</b> moving on the network · <b>At rest</b> stored · <b>In use</b> being processed</td></tr>
+  <tr><td><b>Analytics types</b></td><td><b>Descriptive</b> what is happening · <b>Diagnostic</b> why · <b>Predictive</b> what may happen · <b>Prescriptive</b> what to do</td></tr>
+  <tr><td><b>Big data 3Vs</b></td><td><b>Volume</b> · <b>Velocity</b> · <b>Variety</b></td></tr>
+  <tr><td><b>Databases</b></td><td>Instead of classic tables: <b>NoSQL</b>, <b>MPP</b> and <b>Hadoop</b> (HDFS stores, MapReduce processes)</td></tr>
+  <tr><td><b>Edge analytics</b></td><td>Analysis <b>near the device</b>: less data to the cloud, faster response</td></tr>
+  <tr><td><b>Network analytics</b></td><td>Analysis of <b>network data</b> to improve performance, e.g. detecting congestion</td></tr>
+  <tr><td><b>Problems</b></td><td>Reduction % = (total − sent) ÷ total × 100 · Response improvement = time without − time with</td></tr></tbody></table></div>`);
+ const RXC={
+  6:[{kind:'output',prompt:'What does this Arduino sketch print on the Serial Monitor? Write each printed line on its own line.',lang:'cpp',code:'void setup() {\n  Serial.begin(9600);\n  int x = 7;\n  Serial.println(x * 2);\n  Serial.println(x, BIN);\n  Serial.println(x % 3);\n}\nvoid loop() { }',answer:'14\n111\n1',sol:'14\n111\n1',solNote:T('7 × 2 = 14 · 7 بالثنائي 111 · باقي 7 ÷ 3 = 1.','7 × 2 = 14 · 7 in binary is 111 · 7 % 3 = 1.')},
+     {kind:'output',prompt:'A 10-bit ADC with Vref = 5 V reads the value 512. What is the voltage? Write it rounded to 2 decimals (use 1023).',answer:'2.50',sol:'2.50',solNote:T('V = 512 × 5 ÷ 1023 ≈ 2.50 V.','V = 512 × 5 ÷ 1023 ≈ 2.50 V.')},
+     {kind:'php',prompt:'Write an Arduino sketch that reads a potentiometer on A0 and uses it to set the brightness of an LED on pin 9 (map 0–1023 to 0–255).',rules:[[hasR(/analogRead\s*\(\s*A0\s*\)/),'analogRead(A0)'],[hasR(/map\s*\(/),'map(…)'],[hasR(/analogWrite\s*\(\s*9\s*,/),'analogWrite(9, …)'],[hasR(/pinMode\s*\(\s*9\s*,\s*OUTPUT\s*\)/),'pinMode(9, OUTPUT)']],
+      sol:'void setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  int v = analogRead(A0);          // 0 to 1023\n  int b = map(v, 0, 1023, 0, 255); // 0 to 255\n  analogWrite(9, b);               // PWM brightness\n}'},
+     {kind:'php',prompt:'Write an Arduino sketch that turns an LED on pin 13 ON while a push button on pin 2 is pressed, and OFF otherwise.',rules:[[hasR(/pinMode\s*\(\s*2\s*,\s*INPUT/),'pinMode(2, INPUT)'],[hasR(/pinMode\s*\(\s*13\s*,\s*OUTPUT\s*\)/),'pinMode(13, OUTPUT)'],[hasR(/digitalRead\s*\(\s*2\s*\)/),'digitalRead(2)'],[hasR(/if\s*\(/),'if (…)'],[hasR(/digitalWrite\s*\(\s*13\s*,\s*HIGH\s*\)/),'digitalWrite(13, HIGH)'],[hasR(/digitalWrite\s*\(\s*13\s*,\s*LOW\s*\)/),'digitalWrite(13, LOW)']],
+      sol:'void setup() {\n  pinMode(2, INPUT);\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(2) == HIGH) {\n    digitalWrite(13, HIGH);\n  } else {\n    digitalWrite(13, LOW);\n  }\n}'},
+     SQ('What is the difference between setup() and loop() in an Arduino sketch?','setup() runs once when the board starts or resets; it is used for pinMode and Serial.begin.\nloop() runs again and again forever after setup(); it holds the main program.'),
+     SQ('Compare digitalWrite() and analogWrite().','digitalWrite() sets a pin HIGH (5 V) or LOW (0 V) only.\nanalogWrite() uses PWM to give a value from 0 to 255, e.g. to dim an LED or control a motor speed; it works on PWM pins (~).')],
+  7:[SQ('Define machine learning using T, E and P, with the spam example.','A program learns from experience E with respect to a task T and a performance measure P if its performance on T, measured by P, improves with E.\nSpam: T = classifying emails as spam or not; E = watching you label emails; P = the percentage of emails classified correctly.'),
+     SQ('Compare supervised, unsupervised and reinforcement learning, with an example of each.','Supervised: learns from labeled data (known answers), e.g. house price prediction or spam detection.\nUnsupervised: no labels, finds patterns or groups, e.g. clustering customers or devices.\nReinforcement: an agent learns by trial and error from rewards and penalties, e.g. game playing or robot control.'),
+     SQ('What is the difference between classification and regression?','Classification predicts a category (discrete), e.g. spam or not spam.\nRegression predicts a real number (continuous), e.g. a house price or a temperature.')],
+  8:[SQ('List the three sources of IoT text data, with one example each.','Sensor logs: e.g. "Overheating detected" messages from a machine.\nCustomer feedback: e.g. reviews or support messages about a device.\nSocial media: e.g. posts and comments about a product.'),
+     SQ('What is customer sentiment analysis and why is it useful?','Analyzing text (reviews, posts, messages) to find whether opinions are positive, negative or neutral.\nUseful to understand customers, find problems early and improve products and services.'),
+     SQ('Which chart would you use for each: a trend over time, comparing devices, and the relation between two variables?','Trend over time: line chart.\nComparing devices or categories: bar chart.\nRelation between two variables: scatter plot.')],
+  9:[SQ('Explain the CIA triad.','Confidentiality: only authorized users can access the data (e.g. encryption).\nIntegrity: data is not changed without authorization (e.g. hashes, signatures).\nAvailability: the system and data are available when needed (e.g. backups, redundancy).'),
+     SQ('Explain AAA: authentication, authorization and accounting (audit).','Authentication: who are you? (verifying identity, e.g. password or certificate).\nAuthorization: what are you allowed to do? (permissions).\nAccounting / audit: what did you do? (logging actions for review).'),
+     SQ('What is a zero-day attack, and name two ways to reduce its risk.','A zero-day is an attack on an unknown flaw that has no patch yet.\nReduce risk: keep devices updated as soon as patches arrive, network segmentation, intrusion detection and monitoring, least privilege.')],
+  10:[SQ('List the three themes of IoT challenges and give two examples of each.','Ethical: privacy, consent, data ownership.\nTechnical: security, scalability, reliability.\nLegal: data protection, liability, compliance.'),
+     SQ('What is the difference between liability and accountability?','Liability: being legally responsible for harm or damage (can lead to fines or lawsuits).\nAccountability: having to explain and answer for decisions and actions, with review and audit trails.'),
+     SQ('What is informed consent in IoT, and why does it matter?','The user clearly understands what data is collected, why and how it is used, and agrees freely before collection.\nIt matters for privacy and trust, and it is required by data protection laws.')]};
+ const RXT=ch=>{const own=ch.num===6?ch.lessons.map(l=>l.task).filter(t=>t&&!isPast(t)):[];return own.concat(RXC[ch.num]||[])};
+ const WS=ch=>WS0(ch).concat(RXT(ch));
  const fmt=x=>typeof exFmt==='function'?exFmt(x):x;
  const nm=c=>typeof CNAME==='function'?CNAME(c):T('الفصل ','Chapter ')+c;
  const cards=CHAPTERS.map(ch=>{const c=ch.num,traps=[];
@@ -9023,12 +9270,19 @@ app.innerHTML=`<nav class="tabs" aria-label="Chapters"><div class="tabin">${tabs
    <li><span class="in">Which type of analytics recommends what we should do?</span><span class="msg">Prescriptive</span></li>
    <li><span class="in">Streaming analytics?</span><span class="msg">${T('تحليل البيانات أول ما توصل (real time)','Analyzing data as it arrives (real time)')}</span></li>
   </ul></div></section>`;
- const view=`<div class="view" id="v-rev" hidden><header class="chead"><p class="course">${T('مراجعة الفاينل','Final review')}</p><h1>${T('المراجعة','Final review')}</h1><p class="lead">${T('أول شي أهم النقاط المتوقعة في الفاينل، وبعدها كل فصل في مكان واحد: أهم النقاط، والفخاخ، والأسئلة الكتابية المتوقعة، ونقاط كل درس.','First the points most likely in the final, then every chapter in one place: key points, traps, expected written questions and every lesson\u2019s points.')}</p><div class="row revjump">${CHAPTERS.map(ch=>`<button type="button" class="btn ghost" data-rvjump="rv${ch.num}">${ch.num}</button>`).join('')}</div></header>${TOPC}${cards}</div>`;
+
+ const card5=`<section class="lesson ref rev" id="rv5"><div class="lh"><span class="num">5</span><div><p class="eyebrow">${T('الفصل 5','Chapter 5')}</p><h2>Data Analytics in IoT</h2></div></div><div class="lbody">
+   <h3 class="parth">${T('أهم النقاط','Key points')}</h3>${RX5REF}
+   <h3 class="parth">${T('المسائل والأسئلة الكتابية: حلها بنفسك','Problems and written questions: solve them yourself')}</h3><p class="note">${T('أول مسألتين من أمثلة الفصل نفسه، وبعدها مسائل تدريبية بنفس الفكرة، وأسئلة مقالية قصيرة. اكتب الأرقام بس في المسائل.','The first two problems are the chapter\u2019s own examples, then practice problems on the same idea, then short essays. Write numbers only in the problems.')}</p>
+   ${RX5.map((w,k)=>`<div class="box task" id="rw5-${k}"></div>`).join('')}
+  </div></section>`;
+ const view=`<div class="view" id="v-rev" hidden><header class="chead"><p class="course">${T('مراجعة الفاينل','Final review')}</p><h1>${T('المراجعة','Final review')}</h1><p class="lead">${T('أول شي أهم النقاط المتوقعة في الفاينل، وبعدها كل فصل في مكان واحد: أهم النقاط، والفخاخ، والأسئلة الكتابية المتوقعة، ونقاط كل درس.','First the points most likely in the final, then every chapter in one place: key points, traps, expected written questions and every lesson\u2019s points.')}</p><div class="row revjump"><button type="button" class="btn ghost" data-rvjump="rv5">5</button>${CHAPTERS.map(ch=>`<button type="button" class="btn ghost" data-rvjump="rv${ch.num}">${ch.num}</button>`).join('')}</div></header>${TOPC}${card5}${cards}</div>`;
  const chv=[...app.querySelectorAll('.view')].filter(v=>/^v-c/.test(v.id)).pop();chv.insertAdjacentHTML('afterend',view);
  const cht=[...app.querySelectorAll('.tab')].filter(t=>/^c/.test(t.dataset.view)).pop();
  cht.insertAdjacentHTML('afterend',`<button type="button" class="tab extab" data-view="rev"><b>${T('المراجعة','Final review')}</b><small>${T('ليلة الفاينل','Night before the final')}</small></button>`);
  let tasksOn=false;
  const initTasks=()=>{if(tasksOn||typeof taskBox!=='function')return;tasksOn=true;const r0=document.getElementById('rv0');if(r0&&r0.classList.contains('shut')&&typeof openL==='function')openL(r0,true);
+  RX5.forEach((t,k)=>{const el=document.getElementById(`rw5-${k}`);if(el)taskBox(el,t,`rwa5-${k}`,()=>!!(state.ex&&state.ex['r5-'+k]),()=>{state.ex=state.ex||{};state.ex['r5-'+k]=1;save()},(t.kind==='output'?T('مسألة ','Problem '):T('سؤال مقالي ','Essay '))+(k+1)+T(' من ',' of ')+RX5.length)});
   CHAPTERS.forEach(ch=>{const ws=WS(ch);ws.forEach((t,k)=>{const el=document.getElementById(`rw${ch.num}-${k}`);
    if(el)taskBox(el,t,`rwa${ch.num}-${k}`,()=>!!(state.ex&&state.ex['r'+ch.num+'-'+k]),()=>{state.ex=state.ex||{};state.ex['r'+ch.num+'-'+k]=1;save()},(isPast(t)?T('اختبار سابق · ','Past exam · '):T('نموذج تدريبي · ','Practice · '))+T('سؤال ','Question ')+(k+1)+T(' من ',' of ')+ws.length)})})};
  window.__rvInit=initTasks;
