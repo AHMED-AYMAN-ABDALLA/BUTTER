@@ -794,8 +794,8 @@ function landingHTML() {
     
     <h1 dir="${DIR()}">${T('أهلًا', 'Hi,')} ${esc(Stats.name())}</h1>${starsHTML()}
     <p class="lead" dir="${DIR()}">${T('وش تبي تذاكر اليوم؟', 'What would you like to study today?')}</p>
-    ${NewCourses.html()}${CourseUpdates.html()}${CareerNews.html()}${Replies.cardHTML()}${badgesHTML()}
-    ${Dates.toggleHTML()}${Dates.cardHTML()}
+    ${NewCourses.html()}${CourseUpdates.html()}${CareerNews.html()}${Replies.cardHTML()}${badgesOn() ? badgesHTML() : ''}
+    <div class="togrow">${badgesToggleHTML()}${Dates.toggleHTML()}</div>${Dates.cardHTML()}
     ${planCardHTML()}${Majors.cardHTML()}${CSearch.html()}
     <div class="mjnow" dir="${DIR()}"><span class="mjgi">${MJ_IC[P.col.ic]}</span><span><small>${T('تخصصك', 'Your major')}</small><b>${esc(T(P.ar, P.en))}</b><i>${esc(T(P.col.full[0], P.col.full[1]))}</i></span><button type="button" class="btn pri mjchg" data-act="mjchange">${T('تغيير التخصص', 'Change major')}</button></div>
     <div class="levels" dir="${DIR()}" lang="${UI_EN() ? 'en' : 'ar'}">${chips}${body}</div>${teamHTML()}`;
@@ -821,6 +821,16 @@ function holders(b) {
   if (UI_EN()) return n === 1 ? 'Only you have this badge' : `${n} people have it`;
   return n === 1 ? 'أنت الوحيد اللي عنده هالشارة' : n === 2 ? 'عند شخصين بس' : n <= 10 ? `عند ${n} أشخاص` : `عند ${n} شخص`;
 }
+/* the student can hide the «إنجازاتك» card from the home page; badges and points keep counting, and the choice stays on this device */
+const BADGES_HIDE_KEY = 'study-badges-hidden-v1';
+const badgesOn = () => { try { return localStorage.getItem(BADGES_HIDE_KEY) !== '1'; } catch (e) { return true; } };
+const badgesToggleHTML = () => Stats.badges().length ? `<div class="dttogw" dir="${DIR()}"><label class="dthome dttog"><input type="checkbox" data-bdh="home" ${badgesOn() ? 'checked' : ''}><span></span>${T('اعرض إنجازاتك', 'Show your achievements')}</label></div>` : '';
+document.addEventListener('change', e => {
+  if (!e.target.dataset || e.target.dataset.bdh !== 'home') return;
+  const on = e.target.checked; try { if (on) localStorage.removeItem(BADGES_HIDE_KEY); else localStorage.setItem(BADGES_HIDE_KEY, '1'); } catch (err) {}
+  const old = document.querySelector('.bwrap'); if (old) old.remove();
+  const row = e.target.closest('.togrow'); if (on && row) row.insertAdjacentHTML('beforebegin', badgesHTML());
+});
 function badgesHTML() {
   const all = Stats.badges(); if (!all.length) return '';
   const fresh = Stats.newBadges(), pts = all.reduce((a, b) => a + b.p, 0);
@@ -4355,7 +4365,7 @@ const Dates = (() => {
   });
   document.addEventListener('change', e => { if (e.target.id === 'dtpc' && e.target.value) { keepForm(); setMy([...new Set([...getMy(), e.target.value])]); if (!FORM.cid && !FORM.cname) FORM.cid = e.target.value; render(true); }
     if (e.target.dataset && e.target.dataset.dth === 'home') { D.hide = !e.target.checked; save();
-      const w = e.target.closest('.dttogw'); if (w) { const c = document.querySelector('.dtcard,.dtcta'); if (c) c.remove(); if (!D.hide) w.insertAdjacentHTML('afterend', cardHTML()); } }
+      const w0 = e.target.closest('.dttogw'), w = w0 && (w0.closest('.togrow') || w0); if (w) { const c = document.querySelector('.dtcard,.dtcta'); if (c) c.remove(); if (!D.hide) w.insertAdjacentHTML('afterend', cardHTML()); } }
     if (e.target.dataset && e.target.dataset.dth === 'alert') { D.quiet = !e.target.checked; save(); } });
   /* ---------- the reminder when the site opens: this week's dates, nearest first ---------- */
   function alertHTML(list) {

@@ -1805,6 +1805,9 @@ html[data-ui="en"] .bartools>.langwrap{margin-inline-end:0;margin-inline-start:a
 .dtseg small{margin-top:.15rem;font-size:.66rem;font-weight:700;color:var(--muted)}
 .dtl4{display:grid;gap:.45rem;margin-top:.6rem}
 .dttogw{display:flex;justify-content:center;margin:.2rem 0 .9rem}
+.togrow{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:.2rem 0 .9rem}
+.togrow:empty{display:none}
+.togrow .dttogw{margin:0}
 .dthome.dttog{display:inline-flex;margin:0;padding:.4rem .85rem .4rem .7rem;border-radius:99px;font-size:.84rem;color:var(--muted);box-shadow:0 4px 14px -10px rgba(20,22,60,.35)}
 .dthome.dttog:has(input:checked){color:var(--ink);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
 .dthome.dttog span{width:2.1rem;height:1.2rem}
@@ -2146,6 +2149,6 @@ window.__extLoad = cid => window.__EXT_SRC[cid] ? Promise.resolve(window.__EXT_S
 
 <!-- ===================== 3. APP ===================== -->
 <script src="scope.js?v=023a687c28"></script>
-<script src="app.js?v=42482afd4a"></script>
+<script src="app.js?v=541d3e8dae"></script>
 </body>
 </html>
