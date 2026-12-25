@@ -4411,7 +4411,13 @@ function ziInject(src) {
   try { const el = document.querySelector('script[src^="zi.js"]'), u = el ? el.getAttribute('src') : 'zi.js', tag = `<script src="${u}"><\/script>`;
     return /<\/head>/i.test(src) ? src.replace(/<\/head>/i, tag + '</head>') : tag + src; } catch (e) { return src; }
 }
+/* «الوظائف» fills a student's profile from what the platform knows on this device: the name and the major */
+function jobsHandoff() {
+  try { const m = curMajor(), v = JSON.stringify({ n: Stats.name() || '', mj: m && getMajor() ? m.ar : '', col: m && getMajor() && m.col ? m.col.ar : '' });
+    if (localStorage.getItem('zb-me-v1') !== v) localStorage.setItem('zb-me-v1', v); } catch (e) {}
+}
 function jobsBtn() {
+  jobsHandoff();
   if (!(window.ZScope && ZScope.jobsOn && ZScope.jobsOn())) return '';
   return `<button type="button" class="gear plbtn jobsbtn" onclick="location.href='jobs.html'" aria-label="${T('الوظائف', 'Jobs')}" title="${T('الوظائف', 'Jobs')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4M8.5 11h5M11 8.5v5"/></svg><span>${T('الوظائف', 'Jobs')}</span></button>`;
 }

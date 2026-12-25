@@ -53,9 +53,17 @@
     wire();
     await loadJobs();
     if (F.get('a')) loadMine().then(drawTabs);
+    if (/^#org$/.test(location.hash) && !F.get('o')) orgLogin();
+    else if (!F.get('o') && F.key()) gate();
     if (F.get('o')) openOrg();
     route();
     addEventListener('hashchange', route);
+  }
+  /* every student gets a ready profile before browsing: then every «قدّم» is one tap with that profile */
+  async function gate() {
+    try { await ensureMe(); if (!S.prof) S.prof = await F.read(`jobs/profiles/${S.me.uid}`, 'a').catch(() => null); } catch (e) { return; }
+    if (profReady(S.prof) || F.get('o')) return;
+    profileSheet(null, 'مرة وحدة بس: ملفك هذا هو اللي يوصل للجهة لما تضغط «قدّم». تقدر تعدّله أي وقت من «ملفي».', true);
   }
   function route() {
     const m = location.hash.match(/^#j=([A-Za-z0-9_-]+)/);
@@ -129,12 +137,13 @@
   function clearFilters() { S.q = S.city = S.type = S.major = S.exp = ''; $('q').value = ''; ['fCity', 'fType', 'fMajor', 'fExp'].forEach(i => { $(i).value = ''; $(i).classList.remove('on'); }); drawList(); }
 
   /* ---------- sheet ---------- */
-  function sheet(title, body, foot) {
+  function sheet(title, body, foot, forced) {
     let d = $('sheet'); if (d) d.close(), d.remove();
     d = h('dialog', { id: 'sheet', class: 'sheet', 'aria-label': title },
-      h('div', { class: 'sh' }, h('h2', { text: title }), h('button', { type: 'button', class: 'x', 'aria-label': 'إغلاق', onclick: () => d.close(), text: '×' })),
+      h('div', { class: 'sh' }, h('h2', { text: title }), forced ? null : h('button', { type: 'button', class: 'x', 'aria-label': 'إغلاق', onclick: () => d.close(), text: '×' })),
       h('div', { class: 'sb' }, body), foot ? h('div', { class: 'sf' }, foot) : null);
     d.addEventListener('close', () => { d.remove(); if (/^#j=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
+    if (forced) d.addEventListener('cancel', e => e.preventDefault());
     document.body.appendChild(d); d.showModal(); return d;
   }
   const sec = (t, ...c) => h('div', { class: 'sec' }, h('h4', { text: t }), ...c);
@@ -162,6 +171,7 @@
       list(j.reqs).length ? sec('المطلوب', ul(list(j.reqs))) : null,
       list(j.skills).length ? sec('المهارات', h('div', { class: 'chips' }, list(j.skills).map(s => h('span', { class: 'tag', text: s })))) : null,
       list(j.perks).length ? sec('المزايا', ul(list(j.perks))) : null,
+      profReady(S.prof) && !applied ? h('div', { class: 'note', style: 'background:var(--accent-soft)' }, 'بيوصل للجهة ملفك: ', h('b', { text: [S.prof.name, S.prof.major, S.prof.edu].filter(Boolean).join(' · ') }), S.prof.cv ? ' + سيرتك' : '', ' · ', h('button', { type: 'button', class: 'link', onclick: () => profileSheet(), text: 'عدّل ملفي' })) : null,
       h('p', { class: 'note', text: 'تتواصل معك الجهة مباشرة. «زبدة» ما تطلب منك أي رسوم، وما توظّف بنفسها. إذا أحد طلب منك فلوس مقابل وظيفة، لا تدفع وبلّغنا.' }),
     ], [ap, sv, h('span', { class: 'sp' }), share]);
   }
@@ -224,10 +234,29 @@
   const sel = (items, v, ph) => { const s = h('select', { class: 'inp' }, h('option', { value: '', text: ph || 'اختر' }), items.map(x => h('option', { value: x, text: x }))); s.value = v || ''; return s; };
   const inp = (v, a) => { const i = h('input', Object.assign({ class: 'inp', type: 'text' }, a || {})); i.value = v == null ? '' : v; return i; };
 
-  function profileSheet(after, lead) {
-    const p = S.prof || {};
+  /* what the platform already knows about this student on this device: their name and major in «زبدة»,
+     and what they typed in the co-op e-mail form or the join form. Only used to fill the profile form. */
+  function known() {
+    const g = k => { try { return JSON.parse(localStorage.getItem(k) || 'null') || {}; } catch (e) { return {}; } };
+    const me = g('zb-me-v1'), u = g('study-user-v1'), co = (g('coop-v1').form) || {}, jn = g('study-join-v1');
+    const ct = String(jn.ct || '').trim(), mail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ct) ? ct : '', tel = !mail && /^[+\d][\d\s-]{7,}$/.test(ct) ? ct.replace(/[^\d+]/g, '') : '';
+    const k = {
+      name: me.n || (u.f && u.f.n ? u.name : '') || co.name || jn.n || '',
+      major: co.major || me.mj || jn.majx || '',
+      phone: (co.phone || '').replace(/[^\d+]/g, '') || tel, email: mail,
+      skills: String(co.skills || '').split(/[,،\n]/).map(x => x.trim()).filter(Boolean).slice(0, 15),
+      links: /^https?:\/\//.test(jn.link || '') ? jn.link : '',
+      expYears: parseInt(jn.exp, 10) > 0 ? Math.min(45, parseInt(jn.exp, 10)) : undefined,
+      edu: 'بكالوريوس', langs: ['العربية'],
+    };
+    Object.keys(k).forEach(x => { if (k[x] === '' || k[x] === undefined || (Array.isArray(k[x]) && !k[x].length)) delete k[x]; });
+    return k;
+  }
+  function profileSheet(after, lead, forced) {
+    const kn = known(), p = Object.assign({}, kn, S.prof || {});
+    const filled = !S.prof && Object.keys(kn).some(x => !['edu', 'langs'].includes(x));
     const F1 = { name: inp(p.name, { maxlength: '80', autocomplete: 'name' }), email: inp(p.email, { type: 'email', maxlength: '120', autocomplete: 'email', dir: 'ltr' }), phone: inp(p.phone, { type: 'tel', maxlength: '20', autocomplete: 'tel', dir: 'ltr', placeholder: '05xxxxxxxx' }),
-      city: sel(CFG.cities, p.city), major: sel(CFG.majors.filter(m => m !== 'أي تخصص').concat('تخصص آخر'), p.major), edu: sel(EDUS, p.edu), uni: inp(p.uni, { maxlength: '80' }),
+      city: sel(CFG.cities, p.city), major: inp(p.major, { maxlength: '60', list: 'zjMaj', placeholder: 'اختر أو اكتب تخصصك' }), edu: sel(EDUS, p.edu), uni: inp(p.uni, { maxlength: '80' }),
       expYears: inp(p.expYears, { type: 'number', min: '0', max: '45', inputmode: 'numeric' }), about: h('textarea', { class: 'inp', maxlength: '600', rows: '3' }), links: inp(p.links, { maxlength: '200', dir: 'ltr', placeholder: 'LinkedIn أو GitHub' }) };
     F1.about.value = p.about || '';
     const skills = chipInput(p.skills, 'اكتب مهارة واضغط Enter'), certs = chipInput(p.certs, 'شهادة أو دورة'), langs = chipInput(p.langs || ['العربية'], 'لغة');
@@ -250,18 +279,20 @@
         v.up = F.NOW;
         await F.put(`jobs/profiles/${me.uid}`, v, 'a');
         S.prof = Object.assign({}, v, { up: Date.now() });
-        d.close(); toast('انحفظ ملفك.'); if (after) after(); else if (S.tab === 'me') drawMe();
+        d.close(); toast(forced ? 'انحفظ ملفك. الحين تقدّم على أي وظيفة بضغطة.' : 'انحفظ ملفك.'); if (after) after(); else if (S.tab === 'me') drawMe(); drawList();
       } catch (e) { save.disabled = false; msg.className = 'state err'; msg.textContent = 'ما انحفظ. تأكد من الاتصال وحاول مرة ثانية.'; }
     };
-    const d = sheet('ملفي', [
+    const d = sheet(forced ? 'جهّز ملفك للتقديم' : 'ملفي', [
+      h('datalist', { id: 'zjMaj' }, CFG.majors.filter(m => m !== 'أي تخصص').map(m => h('option', { value: m }))),
       lead ? h('p', { class: 'note', text: lead }) : null,
+      filled ? h('p', { class: 'note', style: 'background:var(--accent-soft)', text: 'عبّينا لك اللي نعرفه من «زبدة». راجعه وعدّل اللي يحتاج، وكمّل الناقص.' }) : null,
       h('div', { class: 'grid2' }, field('الاسم', F1.name), field('المدينة', F1.city), field('الإيميل', F1.email), field('الجوال', F1.phone)),
       h('div', { class: 'grid2' }, field('التخصص', F1.major), field('المؤهل', F1.edu), field('الجامعة أو المعهد', F1.uni, 'اختياري'), field('سنوات الخبرة', F1.expYears)),
       field('المهارات', skills, 'مثل: Excel، Python، خدمة العملاء'), h('div', { class: 'grid2' }, field('الشهادات والدورات', certs), field('اللغات', langs)),
       field('نبذة قصيرة', F1.about, 'اختياري، 600 حرف'), field('روابط', F1.links, 'اختياري'),
       h('div', { class: 'f' }, h('span', { text: 'السيرة الذاتية' }), h('div', { class: 'file' }, cvName, h('button', { type: 'button', class: 'btn ghost sm', onclick: () => cvIn.click(), text: p.cv ? 'استبدل' : 'ارفع' }), cvIn), h('small', { class: 'muted', text: 'PDF أو Word أو صورة، حتى 2MB. تشوفها بس الجهات اللي تقدّم لها.' })),
       h('p', { class: 'note', text: 'ما نسألك عن العمر أو الجنس أو الجنسية أو الحالة الاجتماعية أو صورتك، ولا تكتبها في ملفك. الجهات تشوف ملفك وسيرتك بس إذا قدّمت لها.' }),
-    ], [save, msg]);
+    ], [save, msg, forced ? h('button', { type: 'button', class: 'link', style: 'margin-inline-start:auto', onclick: () => { d.close(); orgLogin(); }, text: 'أنت جهة؟ دخول الجهات' }) : null], forced);
   }
   const b64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = no; r.readAsDataURL(f); });
 
