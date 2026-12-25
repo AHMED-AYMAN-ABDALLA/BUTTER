@@ -7,7 +7,7 @@
   const ST = 'https://securetoken.googleapis.com/v1/token';
   /* the project's public Web API key (safe to ship: access is decided by the database rules, not by this key).
      The admin page can also set or replace it at study/siteFlags/jobs/apiKey without a new upload. */
-  const KEY0 = '';
+  const KEY0 = 'AIzaSyBwkif7Na1hKj5AZDUFdDs9oxpAHla1NeQ';
   let KEY = KEY0;
   const store = (remember) => remember ? localStorage : sessionStorage;
   const enc = p => p.split('/').map(encodeURIComponent).join('/');

@@ -306,8 +306,8 @@
       p.name ? h('div', { class: 'kv' }, [['التخصص', p.major], ['المؤهل', p.edu], ['المدينة', p.city], ['الخبرة', p.expYears ? `${fmt.format(p.expYears)} سنة` : 'بدون'], ['السيرة', p.cv ? p.cv.n : 'ما رفعت']].map(([a, b]) => h('div', null, h('small', { text: a }), h('b', { text: b || '—' })))) : null,
       list(p.skills).length ? h('div', { class: 'chips' }, list(p.skills).map(s => h('span', { class: 'tag', text: s }))) : null),
       h('div', { class: 'panel', style: 'margin-top:14px' }, h('h3', { text: 'حسابك على هالجهاز' }),
-        h('p', { class: 'muted', text: 'حسابك محفوظ في هالمتصفح. إذا مسحت بيانات المتصفح أو غيّرت الجهاز، تبدأ من جديد. اربطه بإيميل وكلمة مرور عشان ترجع له من أي جهاز.' }),
-        h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn ghost sm', onclick: linkSheet, text: 'اربط بإيميل' }), h('button', { type: 'button', class: 'btn ghost sm', onclick: signInSheet, text: 'عندي حساب مربوط' }), h('span', { class: 'sp', style: 'flex:1' }), h('button', { type: 'button', class: 'link', onclick: wipeMe, text: 'احذف بياناتي' }))));
+        h('p', { class: 'muted', text: 'ملفك محفوظ على هالمتصفح. إذا مسحت بيانات المتصفح أو غيّرت الجهاز، تعبّيه من جديد.' }),
+        h('div', { class: 'row' }, h('span', { class: 'sp', style: 'flex:1' }), h('button', { type: 'button', class: 'link', onclick: wipeMe, text: 'احذف بياناتي' }))));
   }
   function linkSheet() {
     const e = inp('', { type: 'email', dir: 'ltr', autocomplete: 'email' }), p = inp('', { type: 'password', dir: 'ltr', autocomplete: 'new-password', minlength: '8' }), m = h('p', { class: 'state', role: 'status' });
