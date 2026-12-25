@@ -4696,127 +4696,7 @@ const M=[
    sol:'(a) Encrypt VM images (during migration and when powered off).\n(b) Restrict VM copy and movement, binding VMs to specific hardware.\n(c) Hardware-assisted security for secure hypervisor launching (detects and blocks rogue hypervisors).\n(d) A dedicated security VM that updates all VMs with the latest security patches.'},
   {part:'Ethics',marks:2,kind:'output',title:A('احسب','Calculate'),prompt:'A smart home IoT system collects 5000 records per day: 60% necessary and 40% unnecessary. Write the number of necessary records, then privacy-risk records, one per line.',
    answer:'3000\n2000',sol:'3000\n2000',solNote:A('60% × 5000 = 3000 · 40% × 5000 = 2000.','60% × 5000 = 3000 · 40% × 5000 = 2000.')}]},
-{tag:A('النموذج 6 · فاينل شامل','Model 6 · Comprehensive final'),title:A('نموذج فاينل تدريبي 1','Practice final 1'),final:1,
- note:A('نموذج تدريبي بنفس شكل الفاينل في اختبارات كلية الحاسب الأخيرة: السؤال 1 اختيار من متعدد (15)، السؤال 2 صح وخطأ (10)، وبعدها أسئلة كتابية: شرح، ومقارنة، وكتابة كود، وحساب. المجموع 40 درجة، ويغطي الفصول من 6 إلى 10.','A practice paper in the format of recent computing-college finals: Question 1 multiple choice (15), Question 2 true/false (10), then written questions: explain, compare, write code and calculate. 40 marks in total, covering chapters 6 to 10.'),
- mc:[
-  G('Which function runs repeatedly after setup() finishes?',['setup()','loop()','main()','start()'],1,'setup() runs once; loop() repeats forever.'),
-  G('The value passed to analogWrite() must be in the range ______.',['0–1023','0–255','0–5','0–100'],1,'analogWrite is PWM: 0 to 255.'),
-  G('delay(500) pauses the program for ______.',['5 seconds','0.5 second','500 seconds','50 milliseconds'],1,'delay is in milliseconds: 500 ms = 0.5 s.'),
-  G('What does Serial.print(10, BIN) print?',['10','1010','A','12'],1,'10 in binary is 1010.'),
-  G('In the spam example, "the percentage of emails classified correctly" is ______.',['T','E','P','the policy'],2,'The percentage is the performance measure P.'),
-  G('Predicting the price of a house is a ______ problem.',['classification','regression','clustering','association'],1,'y is a real number → regression.'),
-  G('Grouping IoT devices by their behaviour, with no labels, is ______.',['classification','clustering','regression','reinforcement learning'],1,'Clustering is unsupervised grouping.'),
-  G('Which of the following is NOT one of the three sources of IoT text data?',['Sensor logs','Customer feedback','Social media','RAID mirroring'],3,'The sources are sensor logs, customer feedback and social media.'),
-  G('A smart meter jumping from 5 to 50 kWh per day is an example of ______.',['predictive maintenance','fraud detection (energy theft)','market research','customer sentiment'],1,'A 10× jump suggests energy theft.'),
-  G('What does most IoT data analysis focus on today?',['Predictive and prescriptive analysis','Descriptive and diagnostic analysis','Prescriptive analysis only','Visualization only'],1,'Most IoT analysis today describes what is happening and why.'),
-  G('Which chart is best for comparing several devices?',['Line chart','Bar chart','Scatter plot','Heat map'],1,'Bar chart = comparison.'),
-  G('In AAA, the step that answers "Who are you?" is ______.',['authorization','audit','authentication','availability'],2,'Authentication verifies identity.'),
-  G('The mitigation for hyperjacking is ______.',['encrypting VM images','hardware-assisted secure hypervisor launch','a dedicated security VM','restricting VM copying'],1,'It detects and blocks rogue hypervisors.'),
-  G('Secure boot means the device ______.',['runs only digitally signed firmware','encrypts its whole disk','asks for a password at start','blocks all network packets'],0,'Only signed firmware runs.'),
-  G('The technical theme of IoT challenges covers ______.',['privacy, consent and ownership','security, scalability and reliability','data protection, liability and compliance','transparency and user control'],1,'Technical: security, scalability, reliability.')],
- tf:[
-  G('By default, Arduino digital pins function as output.',TF,1,'They are input by default.'),
-  G('When converting an analogRead value to voltage, divide by 1023, not 255.',TF,0,'analogRead is 10-bit: 0 to 1023.'),
-  G('In machine learning, data and output are given and the program is produced.',TF,0,'Traditional: data + program → output; ML: data + output → program.'),
-  G('Reinforcement learning learns from labelled data.',TF,1,'It learns from rewards and penalties.'),
-  G('Encryption at rest protects data while it moves between devices.',TF,1,'That is in transit; at rest is stored data.'),
-  G('Prescriptive analytics recommends what we should do.',TF,0,'Prescriptive = recommends the action.'),
-  G('A heat map is best for showing a value over time.',TF,1,'A value over time is a line chart.'),
-  G('RAID mirroring is a type of encryption.',TF,1,'RAID copies data across disks (resilience), it does not encrypt.'),
-  G('Clicking "Accept" on a long, complex agreement counts as informed consent.',TF,1,'That is not informed consent.'),
-  G('Defense-in-depth uses several protection layers, so if one breaks the rest still protect.',TF,0,'Physical, network, server and storage layers.')],
- written:[
-  {part:'Explain',marks:5,kind:'self',title:A('اشرح','Explain'),prompt:'Explain the four types of data analytics, and state which of them most IoT data analysis focuses on today. Then define streaming analytics. (5 Marks)',
-   sol:'Descriptive: explains what is happening now.\nDiagnostic: explains why something happened.\nPredictive: predicts what may happen in the future.\nPrescriptive: recommends what we should do.\nMost IoT data analysis today focuses on descriptive and diagnostic analysis.\nStreaming analytics: analyzing data as it arrives, in real time (tools from Google, Microsoft and IBM).'},
-  {part:'Compare',marks:4,kind:'self',title:A('قارن','Compare'),prompt:'Write the difference between Encryption and Resilience, with one example of each. (4 Marks)',
-   sol:'Encryption: the process of converting readable data (plaintext) into unreadable form (ciphertext) to protect it from unauthorized access. It protects the DATA, at rest and in transit. Example: PGP for files, emails and disk partitions.\nResilience: the ability of the system to keep working correctly and recover during attacks or failures. It protects the SYSTEM and its availability. Example: backups and redundancy, server clustering with failover, RAID mirroring.'},
-  {part:'Arduino code',marks:4,kind:'php',title:A('اكتب الكود','Write the code'),prompt:'Write an Arduino sketch that turns ON an LED on pin 13 while a pushbutton on pin 2 is pressed, and turns it OFF otherwise. (4 Marks)',
-   rules:[[has(/pinMode\s*\(\s*13\s*,\s*OUTPUT\s*\)/),'pinMode(13, OUTPUT)'],[has(/pinMode\s*\(\s*2\s*,\s*INPUT(_PULLUP)?\s*\)/),'pinMode(2, INPUT)'],[has(/digitalRead\s*\(\s*2\s*\)/),'digitalRead(2)'],[has(/digitalWrite\s*\(\s*13\s*,/),'digitalWrite(13, …)'],[has(/void\s+loop\s*\(\s*\)/),'void loop()']],
-   sol:'int val = 0;\n\nvoid setup() {\n  pinMode(13, OUTPUT);   // LED\n  pinMode(2, INPUT);     // pushbutton\n}\n\nvoid loop() {\n  val = digitalRead(2);  // read the button\n  digitalWrite(13, val); // LED follows the button\n}'},
-  {part:'Calculate',marks:2,kind:'output',title:A('احسب','Calculate'),prompt:'A sensor sends 1 KB every second. Write, one per line: the data in one hour in KB, then in MB rounded to 2 decimals (use 1024). Numbers only.',
-   answer:'3600\n3.52',sol:'3600\n3.52',solNote:A('1 KB × 3600 ثانية = 3600 KB · 3600 ÷ 1024 ≈ 3.52 MB.','1 KB × 3600 s = 3600 KB · 3600 ÷ 1024 ≈ 3.52 MB.')}]},
-
-{tag:A('النموذج 7 · فاينل شامل','Model 7 · Comprehensive final'),title:A('نموذج فاينل تدريبي 2','Practice final 2'),final:1,
- note:A('نموذج تدريبي ثاني بنفس الشكل: 15 اختيار، و10 صح وخطأ، وبعدها شرح، ومقارنة، وكتابة كود، وناتج كود. المجموع 40 درجة.','A second practice paper in the same format: 15 MCQ, 10 true/false, then explain, compare, write code and code output. 40 marks.'),
- mc:[
-  G('Where do Serial.begin() and pinMode() usually go?',['loop()','setup()','delay()','analogRead()'],1,'setup() prepares serial, pins and variables.'),
-  G('On a 10-bit ADC, analogRead() returns a value from ______.',['0 to 255','0 to 1023','0 to 512','0 to 4095'],1,'2^10 − 1 = 1023.'),
-  G('With Vref = 5V, which analogRead value gives about 2.5V?',['255','128','512','1023'],2,'512 × 5 / 1023 ≈ 2.5V.'),
-  G('In Arduino C, the operator ^ means ______.',['power','XOR','logical AND','remainder'],1,'^ is XOR; use pow() for powers.'),
-  G('"The ability to learn without being explicitly programmed" is the definition by ______.',['Herbert Simon','Arthur Samuel','Tom Mitchell','Ross Quinlan'],1,'Arthur Samuel (1959).'),
-  G('Every ML algorithm has three parts: ______.',['training, testing and deploying','representation, optimization and evaluation','input, process and output','agent, state and reward'],1,'Representation, optimization, evaluation.'),
-  G('If the test data distribution differs from the training data, we use ______.',['collective classification','clustering','transfer learning','PAC learning'],2,'Collective classification is for non-independent data.'),
-  G('Classification of IoT text means ______.',['turning readings into reports','sorting text into predefined classes','encrypting the logs','plotting the logs on charts'],1,'Predefined classes, e.g. Error/Maintenance.'),
-  G('Turning "temp=31.8C, door=open" into "The living room is warm and the door was left open" is ______.',['text classification','sentiment analysis','automated text generation','an integrity check'],2,'AI turns readings into readable text.'),
-  G('Streaming analytics means ______.',['storing data and analyzing it once a year','analyzing data as it arrives in real time','encrypting data streams','compressing sensor data'],1,'Real-time analysis as data arrives.'),
-  G('Which chart shows the relationship between two variables and the outliers?',['Line chart','Bar chart','Heat map','Scatter plot'],3,'Scatter plot.'),
-  G('Integrity in the CIA triad means ______.',['only authorized users see the data','no unauthorized write, delete or update','the data is accessible when needed','a log of who did what'],1,'Integrity = no unauthorized changes.'),
-  G('The trusted computing base (TCB) contains ______.',['all the user apps','only the critical components (the OS, configuration files)','the whole cloud','the backups only'],1,'Breaching the TCB compromises the whole system.'),
-  G('The mitigation for the instant-on gap is ______.',['encrypting VM images','hardware-assisted secure launch','restricting VM copying','a dedicated security VM that pushes patches'],3,'VMs that missed updates get patched.'),
-  G('"Who must explain what happened?" describes ______.',['liability','accountability','compliance','consent'],1,'Liability = legally responsible; accountability = must explain.')],
- tf:[
-  G('The function names setup and loop are written in lowercase.',TF,0,'setup and loop.'),
-  G('Serial.write(45) sends the characters 4 and 5.',TF,1,'Serial.print(45) sends 4 and 5; Serial.write(45) sends one byte valued 45.'),
-  G('In the binary counter, the loop is for (i = 0; i < 16; i++).',TF,0,'0 to 15, not i <= 16.'),
-  G('Clustering is a type of supervised learning.',TF,1,'Clustering is unsupervised.'),
-  G('A custom model is trained on your own data, so it is more accurate and relevant.',TF,0,'Custom model = your data, your business needs.'),
-  G('Predictive maintenance spots the problem after the failure happens.',TF,1,'Before the failure.'),
-  G('Diagnostic analytics explains why something happened.',TF,0,'Diagnostic = why.'),
-  G('MFA uses more than one independent proof of identity.',TF,0,'e.g. password + one-time code + fingerprint.'),
-  G('NoSQL databases have strong built-in security.',TF,1,'NoSQL has no built-in security; it lives in the middleware.'),
-  G('Security by design means adding security after the system is installed.',TF,1,'Security starts at design.')],
- written:[
-  {part:'Explain',marks:5,kind:'self',title:A('اشرح','Explain'),prompt:'Explain the CIA triad in IoT security, and explain defense-in-depth with its layers. (5 Marks)',
-   sol:'Confidentiality: only authorized users can see the data.\nIntegrity: no unauthorized write, delete or update of the data.\nAvailability: the data and services are accessible when needed (backups and redundancy).\nDefense-in-depth: several protection layers (physical, network, server, storage), so if one layer is breached the others still protect the system.'},
-  {part:'Compare',marks:4,kind:'self',title:A('قارن','Compare'),prompt:'Compare supervised, unsupervised, semi-supervised and reinforcement learning, with one example of each. (4 Marks)',
-   sol:'Supervised: training data with correct answers (labels); e.g. spam or not spam, house prices.\nUnsupervised: data with no labels; the algorithm finds hidden patterns; e.g. clustering IoT devices by behaviour.\nSemi-supervised: data with a few labels.\nReinforcement: an agent takes actions in an environment and learns from rewards and penalties; e.g. a robot learning to walk.'},
-  {part:'Arduino code',marks:4,kind:'php',title:A('اكتب الكود','Write the code'),prompt:'Write an Arduino sketch that reads a sensor on A0 and prints its value to the Serial Monitor every second at 9600 bps. (4 Marks)',
-   rules:[[has(/Serial\s*\.\s*begin\s*\(\s*9600\s*\)/),'Serial.begin(9600)'],[has(/analogRead\s*\(\s*A0\s*\)/),'analogRead(A0)'],[has(/Serial\s*\.\s*println?\s*\(/),'Serial.println(value)'],[has(/delay\s*\(\s*1000\s*\)/),'delay(1000)']],
-   sol:'int val = 0;\n\nvoid setup() {\n  Serial.begin(9600);     // 9600 bps\n}\n\nvoid loop() {\n  val = analogRead(A0);   // 0 - 1023\n  Serial.println(val);\n  delay(1000);            // one second\n}'},
-  {part:'Code output',marks:2,kind:'output',title:A('وش الناتج؟','What is the output?'),prompt:'What is the output in the Serial Monitor?',lang:'cpp',
-   code:'void setup() {\n  Serial.begin(9600);\n  int x = 13;\n  Serial.println(x, BIN);\n  Serial.println(x % 4);\n  Serial.println(x & 4);\n}\nvoid loop() { }',
-   answer:'1101\n1\n4',sol:'1101\n1\n4',solNote:A('13 بالثنائي 1101 · 13 % 4 = 1 · 13 & 4 = 4 (البت الثالث شغال).','13 in binary is 1101 · 13 % 4 = 1 · 13 & 4 = 4 (the third bit is on).')}]},
-
-{tag:A('النموذج 8 · فاينل شامل','Model 8 · Comprehensive final'),title:A('نموذج فاينل تدريبي 3','Practice final 3'),final:1,
- note:A('نموذج تدريبي ثالث بنفس الشكل، على النقاط اللي ما تكررت كثير في النموذجين قبله. المجموع 40 درجة.','A third practice paper in the same format, on the points less covered by the two before it. 40 marks.'),
- mc:[
-  G('The Arduino compiler is ______.',['javac','avr-gcc and avr-g++','python','node'],1,'avr-gcc and avr-g++.'),
-  G('Which built-in constant refers to the on-board LED?',['HIGH','PIN13','LED_BUILTIN','LED'],2,'LED_BUILTIN.'),
-  G('Serial.available() returns ______.',['the baud rate','the number of bytes ready to read','the last byte received','true when connected'],1,'Bytes ready to read.'),
-  G('In the binary counter, which expression tests the bit with value 4?',['i && 4','i & 4','i ^ 4','i % 4'],1,'Bitwise AND: i & 4.'),
-  G('In the checkers example, the experience E is ______.',['the percentage of games won','practice games against itself','the task of playing checkers','the checkers board'],1,'P = games won; E = practice games.'),
-  G('"Spam or not spam" is a ______ problem.',['regression','clustering','classification','association'],2,'y is a category.'),
-  G('In reinforcement learning, a policy ______.',['labels the data','maps states to actions','groups similar data','measures accuracy'],1,'States → actions.'),
-  G('Which belongs to the 1990s in ML history?',['The Perceptron','Deep learning','Data mining, reinforcement learning, bagging and boosting','Samuel\'s checkers player'],2,'1990s.'),
-  G('The main challenge of IoT text data is that it is ______.',['too small to analyze','unstructured and hard to analyze','always numeric','always encrypted'],1,'Unstructured → NLP + ML.'),
-  G('Which type of analytics explains what is happening now?',['Diagnostic','Predictive','Descriptive','Prescriptive'],2,'Descriptive = what is happening now.'),
-  G('Which is one of the four parts of the IoT text analytics platform?',['RAID','PKI','MapReduce','Decision support'],3,'Overview, trends and patterns, business applications, decision support.'),
-  G('A DDoS attack ______.',['floods servers so services become unavailable to legitimate users','steals a virtual machine','alters the firmware','spoofs device IDs'],0,'Availability attack.'),
-  G('PKI builds trust between devices using ______.',['passwords','RAID','digital certificates','heat maps'],2,'Digital certificates.'),
-  G('Why does BYOD raise the risk in IoT big data?',['Too much encryption','Spoofed device IDs, since sources are not validated','RAID failures','Heat maps reveal data'],1,'Sources are not validated.'),
-  G('The three ethical concerns of IoT are ______.',['scalability, reliability and security','privacy, unclear data ownership and informed consent','fines, lawsuits and reputation','volume, velocity and variety'],1,'Privacy, ownership, consent.')],
- tf:[
-  G('digitalWrite with HIGH gives 5V and with LOW gives 0V.',TF,0,'HIGH = 5V, LOW = 0V.'),
-  G('delay(1) pauses the program for one second.',TF,1,'delay(1) = one millisecond.'),
-  G('In traditional programming, data and a program produce the output.',TF,0,'Data + program → output.'),
-  G('Association groups similar data points together.',TF,1,'That is clustering; association finds relationships between items.'),
-  G('Sentiment analysis studies users\' feelings and opinions, not sensor readings.',TF,0,'Sentiment = emotions and opinions.'),
-  G('A line chart is the best chart for comparing devices.',TF,1,'Comparing devices → bar chart.'),
-  G('VM introspection monitors VMs from the hypervisor with no agent inside them.',TF,0,'Watching CPU, network and memory.'),
-  G('A zero-day is a known flaw that already has a patch.',TF,1,'It is an unknown flaw with no patch.'),
-  G('IoT devices with limited CPU and battery may not fit the strongest encryption.',TF,0,'Balance performance and protection.'),
-  G('Non-compliance with data protection laws can lead to fines, lawsuits and reputational damage.',TF,0,'Legal consequences.')],
- written:[
-  {part:'Explain',marks:5,kind:'self',title:A('اشرح','Explain'),prompt:'List the five business applications of IoT text data and explain each with one example. (5 Marks)',
-   sol:'Customer feedback analysis: collect and analyze feedback (ML, NLP) to find and fix problems.\nPredictive maintenance: spot a problem before the failure, e.g. "Overheating" logs every afternoon → cooling issue.\nFraud detection: e.g. a smart meter jumping from 5 to 50 kWh/day suggests energy theft.\nRisk assessment: e.g. abnormal vibration raises an alert.\nMarket research: e.g. a smart fridge sees milk and eggs ordered every Sunday → deals and reminders.'},
-  {part:'Explain',marks:4,kind:'self',title:A('اشرح','Explain'),prompt:'What is the trusted computing base (TCB)? Why must it be protected, and list three ways to protect it. (4 Marks)',
-   sol:'TCB: only the critical components of the system, such as the OS and the configuration files.\nWhy: breaching the TCB compromises the whole system, while breaching a non-critical part does not.\nProtection: authentication, access control, encryption and firewalls.'},
-  {part:'Arduino code',marks:4,kind:'php',title:A('اكتب الكود','Write the code'),prompt:'Write an Arduino sketch that blinks an LED on pin 13: ON for one second, then OFF for one second, forever. (4 Marks)',
-   rules:[[has(/pinMode\s*\(\s*13\s*,\s*OUTPUT\s*\)/),'pinMode(13, OUTPUT)'],[has(/digitalWrite\s*\(\s*13\s*,\s*HIGH\s*\)/),'digitalWrite(13, HIGH)'],[has(/digitalWrite\s*\(\s*13\s*,\s*LOW\s*\)/),'digitalWrite(13, LOW)'],[has(/delay\s*\(\s*1000\s*\)/),'delay(1000)'],[has(/void\s+loop\s*\(\s*\)/),'void loop()']],
-   sol:'void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);  // ON\n  delay(1000);             // one second\n  digitalWrite(13, LOW);   // OFF\n  delay(1000);\n}'},
-  {part:'Calculate',marks:2,kind:'output',title:A('احسب','Calculate'),prompt:'A smart farm has 500 sensors; each sends 2 KB per second. Write, one per line: the total data in one minute in KB, then in MB rounded to 2 decimals (use 1024). Numbers only.',
-   answer:'60000\n58.59',sol:'60000\n58.59',solNote:A('500 × 2 KB × 60 ثانية = 60000 KB · 60000 ÷ 1024 ≈ 58.59 MB.','500 × 2 KB × 60 s = 60000 KB · 60000 ÷ 1024 ≈ 58.59 MB.')}]},
-{tag:A('النموذج 9 · فاينل (الفصول 5 إلى 10)','Model 9 · Final (chapters 5 to 10)'),title:A('نموذج فاينل تدريبي 4','Practice final 4'),final:1,
+{tag:A('النموذج 6 · فاينل (الفصول 5 إلى 10)','Model 6 · Final (chapters 5 to 10)'),title:A('نموذج فاينل تدريبي 1','Practice final 1'),final:1,
  note:A('نموذج تدريبي للفاينل من الفصول 5 إلى 10: السؤال 1 اختيار من متعدد (10)، السؤال 2 صح وخطأ (5)، وبعدها سؤال مقالي، وكتابة كود أردوينو، ومسائل. المجموع 30 درجة. جاوب الاختيار والصح والخطأ ثم اضغط صحّح، والأسئلة الكتابية تتصحح كل وحدة لحالها.','A practice final covering chapters 5 to 10: Question 1 multiple choice (10), Question 2 true/false (5), then an essay, Arduino code and problems. 30 marks in total. Answer the MCQ and true/false, press grade, and check each written question on its own.'),
  mc:[
   G('Which type of data analytics answers "Why did it happen?"',['Descriptive','Diagnostic','Predictive','Prescriptive'],1,'Diagnostic explains why · التشخيصي يشرح ليش صار.'),
@@ -4845,7 +4725,7 @@ const M=[
    answer:'85\n840',sol:'85\n840',solNote:A('(120 − 18) ÷ 120 × 100 = 85% · التحسن = 900 − 60 = 840 ms.','(120 − 18) ÷ 120 × 100 = 85% · improvement = 900 − 60 = 840 ms.')},
   {part:'Problems',marks:2,kind:'output',title:A('مسألة','Problem'),prompt:'300 sensors each send 4 KB per second. Write, one per line: the total data in one minute in KB, then in MB rounded to 2 decimals (use 1024). Numbers only.',
    answer:'72000\n70.31',sol:'72000\n70.31',solNote:A('300 × 4 × 60 = 72000 KB · 72000 ÷ 1024 ≈ 70.31 MB.','300 × 4 × 60 = 72000 KB · 72000 ÷ 1024 ≈ 70.31 MB.')}]},
-{tag:A('النموذج 10 · فاينل (الفصول 5 إلى 10)','Model 10 · Final (chapters 5 to 10)'),title:A('نموذج فاينل تدريبي 5','Practice final 5'),final:1,
+{tag:A('النموذج 7 · فاينل (الفصول 5 إلى 10)','Model 7 · Final (chapters 5 to 10)'),title:A('نموذج فاينل تدريبي 2','Practice final 2'),final:1,
  note:A('نموذج تدريبي للفاينل من الفصول 5 إلى 10: السؤال 1 اختيار من متعدد (10)، السؤال 2 صح وخطأ (5)، وبعدها سؤال مقالي، وكتابة كود أردوينو، ومسائل. المجموع 30 درجة. جاوب الاختيار والصح والخطأ ثم اضغط صحّح، والأسئلة الكتابية تتصحح كل وحدة لحالها.','A practice final covering chapters 5 to 10: Question 1 multiple choice (10), Question 2 true/false (5), then an essay, Arduino code and problems. 30 marks in total. Answer the MCQ and true/false, press grade, and check each written question on its own.'),
  mc:[
   G('Which type of data analytics recommends what we should do?',['Descriptive','Diagnostic','Predictive','Prescriptive'],3,'Prescriptive recommends the action · الوصفي يوصي بالحل.'),
@@ -4877,7 +4757,7 @@ const M=[
 ];
 return M;
 })();
-const MIDTERMS_INTRO=A('ما فيه اختبارات سابقة للفصول من 6 إلى 10، فهذي 10 نماذج تدريبية. <b>النموذجين 9 و 10 فاينل من الفصول 5 إلى 10</b>: 10 اختيار، و5 صح وخطأ، ومقالي، وكود، ومسائل (30 درجة). <b>والنماذج 6 و 7 و 8 نماذج فاينل شاملة</b> بنفس شكل اختبارات الفاينل الأخيرة في كلية الحاسب: السؤال 1 اختيار من متعدد (15 درجة)، السؤال 2 صح وخطأ (10 درجات)، وبعدها أسئلة كتابية: شرح، ومقارنة، وكتابة كود أردوينو، وحساب أو ناتج كود. المجموع 40 درجة. النماذج 1 إلى 3 للفصلين 6 و 7، والنموذجين 4 و 5 للفصول 8 و 9 و 10. جاوب على الاختيار والصح والخطأ ثم اضغط صحّح، والأسئلة الكتابية تتصحح كل وحدة لحالها.','There are no past exams for chapters 6 to 10, so these are 10 practice papers. <b>Models 9 and 10 are finals for chapters 5 to 10</b>: 10 MCQ, 5 true/false, an essay, code and problems (30 marks). <b>Models 6, 7 and 8 are comprehensive practice finals</b> in the format of recent computing-college finals: Question 1 multiple choice (15 marks), Question 2 true/false (10 marks), then written questions: explain, compare, write Arduino code, and a calculation or code output. 40 marks in total. Models 1 to 3 cover chapters 6 and 7, and models 4 and 5 cover chapters 8, 9 and 10. Answer the multiple-choice and true/false questions, then press Check; each written question is checked on its own.');
+const MIDTERMS_INTRO=A('ما فيه اختبارات سابقة للفصول من 6 إلى 10، فهذي 7 نماذج تدريبية. <b>النموذجين 6 و 7 هم نماذج الفاينل</b> من الفصول 5 إلى 10: السؤال 1 اختيار من متعدد (10)، السؤال 2 صح وخطأ (5)، وبعدها مقالي، وكتابة كود أردوينو، ومسائل. المجموع 30 درجة. النماذج 1 إلى 3 للفصلين 6 و 7، والنموذجين 4 و 5 للفصول 8 و 9 و 10. جاوب على الاختيار والصح والخطأ ثم اضغط صحّح، والأسئلة الكتابية تتصحح كل وحدة لحالها.','There are no past exams for chapters 6 to 10, so these are 7 practice papers. <b>Models 6 and 7 are the practice finals</b> for chapters 5 to 10: Question 1 multiple choice (10), Question 2 true/false (5), then an essay, Arduino code and problems. 30 marks in total. Models 1 to 3 cover chapters 6 and 7, and models 4 and 5 cover chapters 8, 9 and 10. Answer the multiple-choice and true/false questions, then press Check; each written question is checked on its own.');
 
 /* ---------- show the example's code/setup above every question that refers to it ---------- */
 (()=>{
@@ -5005,6 +4885,8 @@ const blank=()=>({quiz:{},code:{},test:{},ex:{},mid:{},seen:{},read:{},view:'c6'
 let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+/* the old finals 6 to 8 were replaced by the two new finals: their saved scores no longer belong to these papers */
+if(!state.fv2){[6,7,8].forEach(n=>{delete state.mid[n]});Object.keys(state.ex||{}).forEach(k=>{if(/^m[678]-/.test(k))delete state.ex[k]});state.fv2=1;save()}
 const CHAPTERS=[CH6,CH7,CH8,CH9,CH10];
 const lessonKey=(c,i)=>c+'-'+i;
 const done=(c,i)=>{const k=lessonKey(c,i);return !!(state.code[k]||state.quiz[k]||state.read[k])};
@@ -5315,30 +5197,65 @@ app.innerHTML=`<nav class="tabs" aria-label="الفصول"><div class="tabin">${
    ${ch.test&&ch.test.mc&&ch.test.mc.length?`<div class="row"><button type="button" class="btn ghost" data-rvgo="c${c}" data-rvt="lf${c}">${T('حل اختبار الفصل: اختيار وصح وخطأ','Take the chapter test: MCQ and True/False')}</button></div>`:''}
    ${ls.length?`<h3 class="parth">${T('كل نقاط الفصل، درس درس','Every lesson\u2019s key points')}</h3>${ls.map((l,i)=>`<details class="revl"><summary>${i+1}. ${l.title}</summary><div class="exam"><ol>${l.exam.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol></div></details>`).join('')}`:''}
   </div></section>`}).join('');
- const TOPR=[
-  [9,T('اختبار سابق','Past exam'),'Encryption vs Resilience',T('Encryption يحمي <b>البيانات</b>: plaintext ← ciphertext (PGP). Resilience يخلي <b>النظام</b> يكمل ويتعافى: backups و redundancy و server clustering (failover) و RAID mirroring.','Encryption protects the <b>data</b>: plaintext → ciphertext (PGP). Resilience keeps the <b>system</b> running and recovering: backups, redundancy, server clustering (failover), RAID mirroring.')],
-  [8,T('مهم','Key'),'Data analytics types',T('<b>Descriptive</b> وش يصير الحين · <b>Diagnostic</b> ليش صار · <b>Predictive</b> وش ممكن يصير · <b>Prescriptive</b> وش نسوي. أغلب تحليل IoT اليوم = <b>Descriptive and diagnostic</b>.','<b>Descriptive</b> what is happening now · <b>diagnostic</b> why it happened · <b>predictive</b> what may happen · <b>prescriptive</b> what we should do. Most IoT analysis today = <b>descriptive and diagnostic</b>.')],
-  [8,T('مهم','Key'),'Streaming analytics',T('تحليل البيانات <b>أول ما توصل في real time</b>. أدوات من Google و Microsoft و IBM.','Analyzing data <b>as it arrives, in real time</b>. Tools from Google, Microsoft and IBM.')],
-  [8,T('مهم','Key'),'Visualization',T('line = تغيّر مع الزمن · bar = مقارنة فئات · scatter = علاقة متغيرين و outliers · heat map = كثافة بالألوان.','Line = change over time · bar = comparing categories · scatter = two variables and outliers · heat map = intensity by color.')],
-  [8,T('مهم','Key'),T('منصة التحليل والتطبيقات','Analytics platform and applications'),T('4 أجزاء: overview · trends and patterns · business applications · decision support. التطبيقات: sentiment · predictive maintenance · fraud · risk · market research.','4 parts: overview · trends and patterns · business applications · decision support. Applications: sentiment · predictive maintenance · fraud · risk · market research.')],
-  [9,T('مهم','Key'),'CIA · AAA · MFA',T('Confidentiality · Integrity · Availability. Authentication · Authorization (ACLs) · Audit trails. MFA = أكثر من عامل (password + key أو biometric).','Confidentiality · integrity · availability. Authentication · authorization (ACLs) · audit trails. MFA = more than one factor (password + key or biometric).')],
-  [9,T('مهم','Key'),T('تهديدات الـ VM وحمايتها','VM threats and mitigations'),T('images ← encrypt · theft ← restrict copy/move · hyperjacking ← hardware-assisted security · instant-on gaps ← security VM.','Images → encrypt · theft → restrict copy/move · hyperjacking → hardware-assisted security · instant-on gaps → security VM.')],
-  [9,T('مهم','Key'),T('إطار أمن IoT','Secure IoT framework'),T('ليش فريد: diverse devices · real-time · variety of use cases. الإطار: end-to-end · layered · continuous monitoring · adaptive and resilient.','Why unique: diverse devices · real-time · variety of use cases. Framework: end-to-end · layered · continuous monitoring · adaptive and resilient.')],
-  [7,T('مهم','Key'),T('أنواع تعلم الآلة','Types of machine learning'),T('Supervised = data + labels (regression رقم، classification فئة) · Unsupervised = بدون labels (clustering) · Semi-supervised = شوية labels · Reinforcement = agent و reward/penalty.','Supervised = data + labels (regression a number, classification a class) · unsupervised = no labels (clustering) · semi-supervised = a few labels · reinforcement = agent and reward/penalty.')],
-  [7,T('مهم','Key'),T('تعريفات ML','ML definitions'),T('Traditional: Data + Program ← Output · ML: Data + Output ← Program. Samuel 1959 · Mitchell 1998 &lt;P, T, E&gt; · المكونات: Representation · Optimization · Evaluation.','Traditional: data + program → output · ML: data + output → program. Samuel 1959 · Mitchell 1998 &lt;P, T, E&gt; · components: representation · optimization · evaluation.')],
-  [6,T('مهم','Key'),'Arduino',T('setup مرة وحدة · loop تتكرر · analogRead 0–1023 (10-bit) · analogWrite PWM 0–255 · digitalWrite 0V/5V · Aout = value × Vref / (2^n − 1).','setup once · loop repeats · analogRead 0–1023 (10-bit) · analogWrite PWM 0–255 · digitalWrite 0V/5V · Aout = value × Vref / (2^n − 1).')],
-  [10,T('مهم','Key'),T('الأخلاقيات والقانون','Ethics and law'),T('3 محاور: ethical (privacy, consent, ownership) · technical (security, scalability, reliability) · legal (data protection, liability, compliance). Liability = مسؤول قانونيًا · Accountability = لازم يشرح ويتحمل.','3 themes: ethical (privacy, consent, ownership) · technical (security, scalability, reliability) · legal (data protection, liability, compliance). Liability = legally responsible · accountability = must explain.')],
-  [10,T('مهم','Key'),T('حسابات الفصل 10','Chapter 10 calculations'),T('حجم البيانات = المعدل × الوقت × عدد الأجهزة. انتبه للتحويل: 1 KB = 1024 B و 1 MB = 1024 KB.','Data size = rate × time × number of devices. Mind the conversion: 1 KB = 1024 B and 1 MB = 1024 KB.')]];
+ const TOPG=[
+ [5,'Data Analytics in IoT',[
+  {t:['أنواع البيانات','Kinds of data'],r:[['Structured','منظمة في جداول: صفوف وأعمدة','Organized in tables: rows and columns'],['Unstructured','بدون شكل ثابت: صور وفيديو ونصوص','No fixed format: images, video, text'],['Semi-structured','فيها وسوم أو مفاتيح بدون جدول ثابت: JSON و XML','Has tags or keys but no fixed table: JSON, XML']]},
+  {t:['حالات البيانات','States of data'],r:[['Data in motion','تنتقل في الشبكة الحين','Moving across the network'],['Data at rest','مخزنة في قاعدة بيانات أو ملف','Stored in a database or a file'],['Data in use','تحت المعالجة الحين','Being processed right now']]},
+  {t:['أنواع التحليل الأربعة','The four types of analytics'],r:[['Descriptive','وش يصير الحين؟','What is happening now?'],['Diagnostic','ليش صار؟','Why did it happen?'],['Predictive','وش ممكن يصير؟','What may happen?'],['Prescriptive','وش لازم نسوي؟','What should we do?']],n:['أغلب تحليل IoT اليوم Descriptive و Diagnostic.','Most IoT analysis today is descriptive and diagnostic.']},
+  {t:['البيانات الضخمة 3Vs','Big data: the 3Vs'],r:[['Volume','حجم البيانات الهائل','The huge amount of data'],['Velocity','سرعة إنتاجها وتحليلها','How fast it is generated and analyzed'],['Variety','تنوع أنواعها: منظمة وغير منظمة وشبه منظمة','Its different kinds: structured, unstructured, semi-structured']]},
+  {t:['تقنيات قواعد البيانات','Database technologies'],r:[['NoSQL','مرنة بدون جدول ثابت','Flexible, no fixed schema'],['MPP','معالجة متوازية ضخمة على أجهزة كثيرة','Massively parallel processing on many machines'],['Hadoop','HDFS للتخزين و MapReduce للمعالجة','HDFS stores, MapReduce processes']]},
+  {t:['Edge و Network Analytics والمسائل','Edge vs network analytics, and the problems'],r:[['Edge analytics','يحلل قرب الجهاز: قرار سريع وبيانات أقل للسحابة','Analyzes near the device: fast decisions, less data to the cloud'],['Network analytics','يحلل بيانات الشبكة لتحسين أدائها، مثل اكتشاف الازدحام','Analyzes network data to improve performance, e.g. congestion']],
+   f:'Reduction % = (Total − Sent) ÷ Total × 100\nImprovement = Time without − Time with',n:['مثال الفصل: 100 MB صارت 10 MB، يعني تقليل 90%. والاستجابة من 800 ms إلى 50 ms، يعني تحسن 750 ms.','Chapter example: 100 MB down to 10 MB is a 90% reduction; 800 ms down to 50 ms is a 750 ms improvement.']}]],
+ [6,'Arduino Programming',[
+  {t:['هيكل البرنامج','Program structure'],r:[['sketch','اسم برنامج الأردوينو','An Arduino program'],['setup()','يشتغل مرة وحدة: pinMode و Serial.begin','Runs once: pinMode, Serial.begin'],['loop()','يتكرر للأبد بعد setup','Repeats forever after setup']]},
+  {t:['الدوال الرقمية','Digital functions'],r:[['pinMode(pin, OUTPUT)','يحدد الرجل إخراج أو إدخال','Sets a pin as output or input'],['digitalWrite','يعطي HIGH (5V) أو LOW (0V) بس','HIGH (5 V) or LOW (0 V) only'],['digitalRead','يقرأ HIGH أو LOW (مثل زر)','Reads HIGH or LOW (e.g. a button)']]},
+  {t:['الدوال التناظرية','Analog functions'],r:[['analogRead','من 0 إلى 1023 (10-bit)','0 to 1023 (10-bit)'],['analogWrite','PWM من 0 إلى 255 على الأرجل ~','PWM 0 to 255 on ~ pins'],['map()','يحول من مدى لمدى، مثل 0–1023 إلى 0–255','Converts a range, e.g. 0–1023 to 0–255']]},
+  {t:['Serial والوقت','Serial and timing'],r:[['Serial.begin(9600)','يبدأ الاتصال مع الكمبيوتر','Starts serial communication'],['print / println','println ينزل سطر جديد بعد الطباعة','println adds a new line'],['Serial.print(x, BIN)','يطبع الرقم بالثنائي: 10 تطلع 1010','Prints in binary: 10 → 1010'],['delay(ms)','بالملي ثانية: 1000 = ثانية','In milliseconds: 1000 = 1 s']],
+   f:'V = value × Vref ÷ 1023\nAout = value × Vref ÷ (2^n − 1)'}]],
+ [7,'Machine Learning',[
+  {t:['تعريف تعلّم الآلة','What machine learning is'],r:[['Traditional','Data + Program → Output','Data + Program → Output'],['Machine learning','Data + Output → Program','Data + Output → Program'],['Mitchell 1998','‹T, E, P›: المهمة والخبرة والأداء','‹T, E, P›: task, experience, performance']],
+   n:['مثال السبام: T تصنيف الإيميلات · E مشاهدة تصنيفك لها · P نسبة الإيميلات المصنفة صح. وتعريف Samuel سنة 1959.','Spam: T = classifying emails · E = watching you label them · P = the percentage classified correctly. Samuel defined it in 1959.']},
+  {t:['أنواع التعلّم','Types of learning'],r:[['Supervised','بيانات معها labels (إجابات معروفة)','Data with labels (known answers)'],['Unsupervised','بدون labels: يلقى المجموعات بنفسه','No labels: finds groups itself'],['Semi-supervised','شوية labels بس','Only a few labels'],['Reinforcement','agent يتعلم بالمكافأة والعقاب','An agent learns from reward and penalty']]},
+  {t:['نوع المسألة','Kind of problem'],r:[['Classification','يتوقع فئة: سبام ولا لا','Predicts a class: spam or not'],['Regression','يتوقع رقم: سعر بيت','Predicts a number: a house price'],['Clustering','يجمّع بدون labels','Groups with no labels']]},
+  {t:['مكونات أي خوارزمية','Parts of any algorithm'],r:[['Representation','شكل النموذج','The form of the model'],['Optimization','البحث عن أفضل نموذج','Searching for the best model'],['Evaluation','قياس جودة النموذج','Measuring how good it is']]}]],
+ [8,'IoT and Textual Data',[
+  {t:['مصادر البيانات النصية','Sources of text data'],r:[['Sensor logs','رسائل الأجهزة مثل Overheating','Device messages such as "Overheating"'],['Customer feedback','آراء وشكاوى العملاء','Customer reviews and complaints'],['Social media','منشورات وتعليقات','Posts and comments']]},
+  {t:['التطبيقات في الأعمال','Business applications'],r:[['Sentiment analysis','هل الرأي إيجابي ولا سلبي','Is the opinion positive or negative'],['Predictive maintenance','Overheating كل عصر يعني مشكلة تبريد','"Overheating" every afternoon → cooling problem'],['Fraud detection','عداد قفز من 5 إلى 50 kWh يعني سرقة كهرباء','Meter jumps from 5 to 50 kWh → energy theft'],['Risk assessment','اهتزاز غير طبيعي يطلع تنبيه','Abnormal vibration raises an alert'],['Market research','ثلاجة تطلب حليب وبيض كل أحد','A fridge orders milk and eggs every Sunday']]},
+  {t:['Streaming analytics ومنصة التحليل','Streaming analytics and the platform'],r:[['Streaming analytics','تحليل البيانات أول ما توصل في real time، أدوات من Google و Microsoft و IBM','Analyzing data as it arrives, in real time; tools from Google, Microsoft, IBM'],['Analytics platform','overview · trends and patterns · business applications · decision support','overview · trends and patterns · business applications · decision support']]},
+  {t:['الرسوم البيانية','Charts'],r:[['Line chart','تغيّر مع الزمن','Change over time'],['Bar chart','مقارنة بين فئات أو أجهزة','Comparing categories or devices'],['Scatter plot','علاقة متغيرين والقيم الشاذة','Two variables and outliers'],['Heat map','الكثافة بالألوان','Intensity by color']]}]],
+ [9,'IoT Security',[
+  {t:['Encryption و Resilience','Encryption vs resilience'],past:1,r:[['Encryption','يحمي البيانات: plaintext يصير ciphertext، مثل PGP','Protects the data: plaintext becomes ciphertext, e.g. PGP'],['Resilience','يخلي النظام يكمل ويتعافى: backups و redundancy و failover و RAID mirroring','Keeps the system running and recovering: backups, redundancy, failover, RAID mirroring']]},
+  {t:['CIA Triad','The CIA triad'],r:[['Confidentiality','ما يوصل للبيانات إلا المصرح له','Only authorized access'],['Integrity','البيانات ما تتغير بدون إذن','Data is not changed without permission'],['Availability','النظام متوفر وقت الحاجة','Available when needed']]},
+  {t:['AAA و MFA','AAA and MFA'],r:[['Authentication','من أنت؟','Who are you?'],['Authorization','وش مسموح لك؟ (ACLs)','What may you do? (ACLs)'],['Audit trails','وش سويت؟ سجل العمليات','What did you do? (logs)'],['MFA','أكثر من عامل: كلمة مرور + مفتاح أو بصمة','More than one factor: password + key or biometric']]},
+  {t:['تهديدات الـ VM وحمايتها','VM threats and fixes'],r:[['VM images','تشفيرها','Encrypt them'],['VM theft','تقييد النسخ والنقل','Restrict copying and moving'],['Hyperjacking','hardware-assisted secure hypervisor launch','Hardware-assisted secure hypervisor launch'],['Instant-on gaps','security VM مخصص','A dedicated security VM']]},
+  {t:['إطار أمن IoT ومصطلحات','Secure IoT framework and terms'],r:[['Why IoT is unique','diverse devices · real-time · variety of use cases','diverse devices · real-time · variety of use cases'],['Framework','end-to-end · layered · continuous monitoring · adaptive and resilient','end-to-end · layered · continuous monitoring · adaptive and resilient'],['Secure boot','ما يشغّل إلا firmware موقّع','Runs only signed firmware'],['TCB','الأجزاء الحرجة: نظام التشغيل وملفات الإعداد','The critical parts: the OS and configuration files'],['Zero-day','ثغرة مجهولة ما لها تحديث','An unknown flaw with no patch']]}]],
+ [10,'Ethics and Law in IoT',[
+  {t:['محاور التحديات الثلاثة','The three themes'],r:[['Ethical','privacy · consent · ownership','privacy · consent · ownership'],['Technical','security · scalability · reliability','security · scalability · reliability'],['Legal','data protection · liability · compliance','data protection · liability · compliance']]},
+  {t:['مصطلحات لازم تفرّق بينها','Terms to tell apart'],r:[['Liability','مسؤول قانونيًا عن الضرر','Legally responsible for harm'],['Accountability','لازم يشرح قراراته ويتحملها','Must explain and answer for decisions'],['Informed consent','المستخدم يفهم ويوافق قبل جمع بياناته','The user understands and agrees before collection'],['Non-compliance','غرامات وقضايا وضرر في السمعة','Fines, lawsuits, reputational damage']]},
+  {t:['حسابات الفصل','Chapter calculations'],f:'Data size = rate × time × number of devices\n1 KB = 1024 B · 1 MB = 1024 KB',n:['مثال: 500 حساس × 2 KB × 60 ثانية = 60000 KB، يعني 58.59 MB تقريبًا.','Example: 500 sensors × 2 KB × 60 s = 60000 KB ≈ 58.59 MB.']}]]];
+ const TQ=[
+  ['What is the main difference between encryption and resilience?',T('Encryption يحمي البيانات من الوصول غير المصرح. Resilience يخلي النظام يكمل ويتعافى وقت الهجمات والأعطال.','Encryption protects data from unauthorized access; resilience keeps the system working and recovering during attacks and failures.'),1],
+  ['What does most IoT data analysis focus on today?','Descriptive and diagnostic analysis'],
+  ['Which type of analytics recommends what we should do?','Prescriptive'],
+  ['What is streaming analytics?',T('تحليل البيانات أول ما توصل (real time).','Analyzing data as it arrives (real time).')],
+  ['Which runs once: setup() or loop()?','setup()'],
+  ['analogRead range and analogWrite range?','0–1023 · 0–255'],
+  ['Predicting a house price: classification or regression?','Regression'],
+  ['Who are you? / What may you do? in AAA',T('Authentication · Authorization','Authentication · authorization')],
+  ['Edge analytics data reduction: 100 MB → 10 MB?','90%']];
+ const tkE=x=>E(x).replace(/‹/g,'&lt;').replace(/›/g,'&gt;');
  const TOPC=`<section class="lesson ref rev" id="rv0"><div class="lh"><span class="num">★</span><div><p class="eyebrow">${T('قبل الاختبار','Before the exam')}</p><h2>${T('أهم النقاط المتوقعة في الفاينل','Points most likely in the final')}</h2></div></div><div class="lbody">
-  <p class="note">${T('ملخص من نقاط المنهج المهمة والأسئلة اللي جت في اختبارات سابقة. ما يغني عن مراجعة كل فصل تحت. اضغط رقم الفصل عشان تروح له.','A summary of the key syllabus points and questions that came up in past exams. It does not replace reviewing each chapter below. Tap the chapter number to jump to it.')}</p>
-  <style>.topk{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}.topk li{border:1px solid var(--line,#e3e3ea);border-radius:12px;padding:10px 12px;background:var(--card,#fff)}.topk .h{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px}.topk .h b{font-size:1rem}.topk .tg{font-size:.75rem;padding:2px 8px;border-radius:99px;background:#eef0ff;color:#4b3fc4}.topk .tg.past{background:#fff1dc;color:#9a5a00}.topk .go{margin-inline-start:auto;font-size:.8rem;border:0;background:none;color:#4b3fc4;cursor:pointer;padding:2px 0;text-decoration:underline}.topk p{margin:0;line-height:1.8}.topq .msg{color:#13795b!important}</style><ol class="topk">${TOPR.map(([c,tag,t,d],i)=>`<li><div class="h"><b>${t}</b><span class="tg${i?'':' past'}">${tag}</span><button type="button" class="go" data-rvjump="rv${c}">${T('الفصل ','Chapter ')}${c}</button></div><p>${d}</p></li>`).join('')}</ol>
-  <h3 class="parth">${T('أسئلة لازم تعرف جوابها','Questions you must know')}</h3>
-  <ul class="errs topq">
-   <li><span class="in">What is the main difference between encryption and resilience?</span><span class="msg">${T('اختبار سابق: Encryption يحمي البيانات من الوصول غير المصرح، و Resilience يخلي النظام يكمل ويتعافى وقت الهجمات والأعطال.','Past exam: encryption protects data from unauthorized access; resilience keeps the system working and recovering during attacks and failures.')}</span></li>
-   <li><span class="in">What does most IoT data analysis focus on today?</span><span class="msg">Descriptive and diagnostic analysis</span></li>
-   <li><span class="in">Which type of analytics recommends what we should do?</span><span class="msg">Prescriptive</span></li>
-   <li><span class="in">Streaming analytics?</span><span class="msg">${T('تحليل البيانات أول ما توصل (real time)','Analyzing data as it arrives (real time)')}</span></li>
-  </ul></div></section>`;
+  <p class="note">${T('كل فصل من 5 إلى 10 في مكان واحد: المصطلح بالإنجليزي وجنبه معناه، والقوانين في صندوق لحالها. بعدها أسئلة سريعة لازم تعرف جوابها. وتحت كل فصل مراجعته الكاملة وأسئلته.','Every chapter from 5 to 10 in one place: each English term next to its meaning, and the formulas in their own box. Then quick questions you must know. Each chapter\u2019s full review and questions come below.')}</p>
+  <style>.tkg{margin:16px 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tkg .cn{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:9px;background:#4b3fc4;color:#fff;font-weight:700}.tkg h3{margin:0;font-size:1.05rem}.tkg .go{margin-inline-start:auto;font-size:.82rem;border:0;background:none;color:#4b3fc4;cursor:pointer;text-decoration:underline}
+   .tki{border:1px solid var(--line,#e3e3ea);border-radius:14px;padding:12px 14px;margin:8px 0;background:var(--card,#fff)}.tki>b{display:block;font-size:1rem;margin-bottom:8px}.tki .tg{font-size:.74rem;padding:2px 8px;border-radius:99px;background:#fff1dc;color:#9a5a00;margin-inline-start:6px;font-weight:600}
+   .tkr{display:grid;grid-template-columns:minmax(110px,36%) 1fr;gap:6px 12px;align-items:start}.tkr code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:inherit;font-weight:700;background:#eef0ff;color:#3a2fb0;border-radius:8px;padding:2px 8px;font-size:.9rem}.tkr span{line-height:1.7}
+   .tkf{direction:ltr;text-align:left;white-space:pre-line;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;background:#f6f7fb;border-inline-start:4px solid #4b3fc4;border-radius:8px;padding:8px 12px;margin-top:10px}
+   .tkn{margin:8px 0 0;color:var(--muted,#5b6280);font-size:.92rem}.tqs{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}.tqs li{border:1px solid var(--line,#e3e3ea);border-radius:12px;padding:10px 12px}.tqs .q{display:block;direction:ltr;text-align:left;font-weight:600}.tqs .a{display:block;margin-top:4px;color:#13795b;font-weight:600}
+   @media(max-width:560px){.tkr{grid-template-columns:1fr;gap:2px}.tkr span{margin-bottom:6px}}
+   [data-theme="dark"] .tkr code,.dark .tkr code{background:#2a2f5c;color:#cfd2ff}[data-theme="dark"] .tkf,.dark .tkf{background:#1d2142}</style>
+  ${TOPG.map(([c,name,items])=>`<div class="tkg"><span class="cn">${c}</span><h3 dir="ltr">${name}</h3><button type="button" class="go" data-rvjump="rv${c}">${T('مراجعة الفصل كاملة','Full chapter review')}</button></div>`+items.map(it=>`<div class="tki"><b>${T(it.t[0],it.t[1])}${it.past?`<span class="tg">${T('جا في اختبار سابق','Past exam')}</span>`:''}</b>${it.r?`<div class="tkr">${it.r.map(([k,a,e])=>`<div><code>${tkE(k)}</code></div><span dir="${/[\u0600-\u06FF]/.test(T(a,e))?'rtl':'ltr'}">${tkE(T(a,e))}</span>`).join('')}</div>`:''}${it.f?`<div class="tkf">${E(it.f)}</div>`:''}${it.n?`<p class="tkn">${E(T(it.n[0],it.n[1]))}</p>`:''}</div>`).join('')).join('')}
+  <h3 class="parth">${T('أسئلة سريعة لازم تعرف جوابها','Quick questions you must know')}</h3>
+  <ul class="tqs">${TQ.map(([q,a,p])=>`<li><span class="q">${E(q)}</span><span class="a">${p?T('اختبار سابق: ','Past exam: '):''}${E(a)}</span></li>`).join('')}</ul></div></section>`;
 
  const card5=`<section class="lesson ref rev" id="rv5"><div class="lh"><span class="num">5</span><div><p class="eyebrow">${T('الفصل 5','Chapter 5')}</p><h2>Data Analytics in IoT</h2></div></div><div class="lbody">
    <h3 class="parth">${T('أهم النقاط','Key points')}</h3>${RX5REF}
@@ -8627,127 +8544,7 @@ const M=[
    sol:'(a) Encrypt VM images (during migration and when powered off).\n(b) Restrict VM copy and movement, binding VMs to specific hardware.\n(c) Hardware-assisted security for secure hypervisor launching (detects and blocks rogue hypervisors).\n(d) A dedicated security VM that updates all VMs with the latest security patches.'},
   {part:'Ethics',marks:2,kind:'output',title:A('احسب','Calculate'),prompt:'A smart home IoT system collects 5000 records per day: 60% necessary and 40% unnecessary. Write the number of necessary records, then privacy-risk records, one per line.',
    answer:'3000\n2000',sol:'3000\n2000',solNote:A('60% × 5000 = 3000 · 40% × 5000 = 2000.','60% × 5000 = 3000 · 40% × 5000 = 2000.')}]},
-{tag:A('النموذج 6 · فاينل شامل','Model 6 · Comprehensive final'),title:A('نموذج فاينل تدريبي 1','Practice final 1'),final:1,
- note:A('نموذج تدريبي بنفس شكل الفاينل في اختبارات كلية الحاسب الأخيرة: السؤال 1 اختيار من متعدد (15)، السؤال 2 صح وخطأ (10)، وبعدها أسئلة كتابية: شرح، ومقارنة، وكتابة كود، وحساب. المجموع 40 درجة، ويغطي الفصول من 6 إلى 10.','A practice paper in the format of recent computing-college finals: Question 1 multiple choice (15), Question 2 true/false (10), then written questions: explain, compare, write code and calculate. 40 marks in total, covering chapters 6 to 10.'),
- mc:[
-  G('Which function runs repeatedly after setup() finishes?',['setup()','loop()','main()','start()'],1,'setup() runs once; loop() repeats forever.'),
-  G('The value passed to analogWrite() must be in the range ______.',['0–1023','0–255','0–5','0–100'],1,'analogWrite is PWM: 0 to 255.'),
-  G('delay(500) pauses the program for ______.',['5 seconds','0.5 second','500 seconds','50 milliseconds'],1,'delay is in milliseconds: 500 ms = 0.5 s.'),
-  G('What does Serial.print(10, BIN) print?',['10','1010','A','12'],1,'10 in binary is 1010.'),
-  G('In the spam example, "the percentage of emails classified correctly" is ______.',['T','E','P','the policy'],2,'The percentage is the performance measure P.'),
-  G('Predicting the price of a house is a ______ problem.',['classification','regression','clustering','association'],1,'y is a real number → regression.'),
-  G('Grouping IoT devices by their behaviour, with no labels, is ______.',['classification','clustering','regression','reinforcement learning'],1,'Clustering is unsupervised grouping.'),
-  G('Which of the following is NOT one of the three sources of IoT text data?',['Sensor logs','Customer feedback','Social media','RAID mirroring'],3,'The sources are sensor logs, customer feedback and social media.'),
-  G('A smart meter jumping from 5 to 50 kWh per day is an example of ______.',['predictive maintenance','fraud detection (energy theft)','market research','customer sentiment'],1,'A 10× jump suggests energy theft.'),
-  G('What does most IoT data analysis focus on today?',['Predictive and prescriptive analysis','Descriptive and diagnostic analysis','Prescriptive analysis only','Visualization only'],1,'Most IoT analysis today describes what is happening and why.'),
-  G('Which chart is best for comparing several devices?',['Line chart','Bar chart','Scatter plot','Heat map'],1,'Bar chart = comparison.'),
-  G('In AAA, the step that answers "Who are you?" is ______.',['authorization','audit','authentication','availability'],2,'Authentication verifies identity.'),
-  G('The mitigation for hyperjacking is ______.',['encrypting VM images','hardware-assisted secure hypervisor launch','a dedicated security VM','restricting VM copying'],1,'It detects and blocks rogue hypervisors.'),
-  G('Secure boot means the device ______.',['runs only digitally signed firmware','encrypts its whole disk','asks for a password at start','blocks all network packets'],0,'Only signed firmware runs.'),
-  G('The technical theme of IoT challenges covers ______.',['privacy, consent and ownership','security, scalability and reliability','data protection, liability and compliance','transparency and user control'],1,'Technical: security, scalability, reliability.')],
- tf:[
-  G('By default, Arduino digital pins function as output.',TF,1,'They are input by default.'),
-  G('When converting an analogRead value to voltage, divide by 1023, not 255.',TF,0,'analogRead is 10-bit: 0 to 1023.'),
-  G('In machine learning, data and output are given and the program is produced.',TF,0,'Traditional: data + program → output; ML: data + output → program.'),
-  G('Reinforcement learning learns from labelled data.',TF,1,'It learns from rewards and penalties.'),
-  G('Encryption at rest protects data while it moves between devices.',TF,1,'That is in transit; at rest is stored data.'),
-  G('Prescriptive analytics recommends what we should do.',TF,0,'Prescriptive = recommends the action.'),
-  G('A heat map is best for showing a value over time.',TF,1,'A value over time is a line chart.'),
-  G('RAID mirroring is a type of encryption.',TF,1,'RAID copies data across disks (resilience), it does not encrypt.'),
-  G('Clicking "Accept" on a long, complex agreement counts as informed consent.',TF,1,'That is not informed consent.'),
-  G('Defense-in-depth uses several protection layers, so if one breaks the rest still protect.',TF,0,'Physical, network, server and storage layers.')],
- written:[
-  {part:'Explain',marks:5,kind:'self',title:A('اشرح','Explain'),prompt:'Explain the four types of data analytics, and state which of them most IoT data analysis focuses on today. Then define streaming analytics. (5 Marks)',
-   sol:'Descriptive: explains what is happening now.\nDiagnostic: explains why something happened.\nPredictive: predicts what may happen in the future.\nPrescriptive: recommends what we should do.\nMost IoT data analysis today focuses on descriptive and diagnostic analysis.\nStreaming analytics: analyzing data as it arrives, in real time (tools from Google, Microsoft and IBM).'},
-  {part:'Compare',marks:4,kind:'self',title:A('قارن','Compare'),prompt:'Write the difference between Encryption and Resilience, with one example of each. (4 Marks)',
-   sol:'Encryption: the process of converting readable data (plaintext) into unreadable form (ciphertext) to protect it from unauthorized access. It protects the DATA, at rest and in transit. Example: PGP for files, emails and disk partitions.\nResilience: the ability of the system to keep working correctly and recover during attacks or failures. It protects the SYSTEM and its availability. Example: backups and redundancy, server clustering with failover, RAID mirroring.'},
-  {part:'Arduino code',marks:4,kind:'php',title:A('اكتب الكود','Write the code'),prompt:'Write an Arduino sketch that turns ON an LED on pin 13 while a pushbutton on pin 2 is pressed, and turns it OFF otherwise. (4 Marks)',
-   rules:[[has(/pinMode\s*\(\s*13\s*,\s*OUTPUT\s*\)/),'pinMode(13, OUTPUT)'],[has(/pinMode\s*\(\s*2\s*,\s*INPUT(_PULLUP)?\s*\)/),'pinMode(2, INPUT)'],[has(/digitalRead\s*\(\s*2\s*\)/),'digitalRead(2)'],[has(/digitalWrite\s*\(\s*13\s*,/),'digitalWrite(13, …)'],[has(/void\s+loop\s*\(\s*\)/),'void loop()']],
-   sol:'int val = 0;\n\nvoid setup() {\n  pinMode(13, OUTPUT);   // LED\n  pinMode(2, INPUT);     // pushbutton\n}\n\nvoid loop() {\n  val = digitalRead(2);  // read the button\n  digitalWrite(13, val); // LED follows the button\n}'},
-  {part:'Calculate',marks:2,kind:'output',title:A('احسب','Calculate'),prompt:'A sensor sends 1 KB every second. Write, one per line: the data in one hour in KB, then in MB rounded to 2 decimals (use 1024). Numbers only.',
-   answer:'3600\n3.52',sol:'3600\n3.52',solNote:A('1 KB × 3600 ثانية = 3600 KB · 3600 ÷ 1024 ≈ 3.52 MB.','1 KB × 3600 s = 3600 KB · 3600 ÷ 1024 ≈ 3.52 MB.')}]},
-
-{tag:A('النموذج 7 · فاينل شامل','Model 7 · Comprehensive final'),title:A('نموذج فاينل تدريبي 2','Practice final 2'),final:1,
- note:A('نموذج تدريبي ثاني بنفس الشكل: 15 اختيار، و10 صح وخطأ، وبعدها شرح، ومقارنة، وكتابة كود، وناتج كود. المجموع 40 درجة.','A second practice paper in the same format: 15 MCQ, 10 true/false, then explain, compare, write code and code output. 40 marks.'),
- mc:[
-  G('Where do Serial.begin() and pinMode() usually go?',['loop()','setup()','delay()','analogRead()'],1,'setup() prepares serial, pins and variables.'),
-  G('On a 10-bit ADC, analogRead() returns a value from ______.',['0 to 255','0 to 1023','0 to 512','0 to 4095'],1,'2^10 − 1 = 1023.'),
-  G('With Vref = 5V, which analogRead value gives about 2.5V?',['255','128','512','1023'],2,'512 × 5 / 1023 ≈ 2.5V.'),
-  G('In Arduino C, the operator ^ means ______.',['power','XOR','logical AND','remainder'],1,'^ is XOR; use pow() for powers.'),
-  G('"The ability to learn without being explicitly programmed" is the definition by ______.',['Herbert Simon','Arthur Samuel','Tom Mitchell','Ross Quinlan'],1,'Arthur Samuel (1959).'),
-  G('Every ML algorithm has three parts: ______.',['training, testing and deploying','representation, optimization and evaluation','input, process and output','agent, state and reward'],1,'Representation, optimization, evaluation.'),
-  G('If the test data distribution differs from the training data, we use ______.',['collective classification','clustering','transfer learning','PAC learning'],2,'Collective classification is for non-independent data.'),
-  G('Classification of IoT text means ______.',['turning readings into reports','sorting text into predefined classes','encrypting the logs','plotting the logs on charts'],1,'Predefined classes, e.g. Error/Maintenance.'),
-  G('Turning "temp=31.8C, door=open" into "The living room is warm and the door was left open" is ______.',['text classification','sentiment analysis','automated text generation','an integrity check'],2,'AI turns readings into readable text.'),
-  G('Streaming analytics means ______.',['storing data and analyzing it once a year','analyzing data as it arrives in real time','encrypting data streams','compressing sensor data'],1,'Real-time analysis as data arrives.'),
-  G('Which chart shows the relationship between two variables and the outliers?',['Line chart','Bar chart','Heat map','Scatter plot'],3,'Scatter plot.'),
-  G('Integrity in the CIA triad means ______.',['only authorized users see the data','no unauthorized write, delete or update','the data is accessible when needed','a log of who did what'],1,'Integrity = no unauthorized changes.'),
-  G('The trusted computing base (TCB) contains ______.',['all the user apps','only the critical components (the OS, configuration files)','the whole cloud','the backups only'],1,'Breaching the TCB compromises the whole system.'),
-  G('The mitigation for the instant-on gap is ______.',['encrypting VM images','hardware-assisted secure launch','restricting VM copying','a dedicated security VM that pushes patches'],3,'VMs that missed updates get patched.'),
-  G('"Who must explain what happened?" describes ______.',['liability','accountability','compliance','consent'],1,'Liability = legally responsible; accountability = must explain.')],
- tf:[
-  G('The function names setup and loop are written in lowercase.',TF,0,'setup and loop.'),
-  G('Serial.write(45) sends the characters 4 and 5.',TF,1,'Serial.print(45) sends 4 and 5; Serial.write(45) sends one byte valued 45.'),
-  G('In the binary counter, the loop is for (i = 0; i < 16; i++).',TF,0,'0 to 15, not i <= 16.'),
-  G('Clustering is a type of supervised learning.',TF,1,'Clustering is unsupervised.'),
-  G('A custom model is trained on your own data, so it is more accurate and relevant.',TF,0,'Custom model = your data, your business needs.'),
-  G('Predictive maintenance spots the problem after the failure happens.',TF,1,'Before the failure.'),
-  G('Diagnostic analytics explains why something happened.',TF,0,'Diagnostic = why.'),
-  G('MFA uses more than one independent proof of identity.',TF,0,'e.g. password + one-time code + fingerprint.'),
-  G('NoSQL databases have strong built-in security.',TF,1,'NoSQL has no built-in security; it lives in the middleware.'),
-  G('Security by design means adding security after the system is installed.',TF,1,'Security starts at design.')],
- written:[
-  {part:'Explain',marks:5,kind:'self',title:A('اشرح','Explain'),prompt:'Explain the CIA triad in IoT security, and explain defense-in-depth with its layers. (5 Marks)',
-   sol:'Confidentiality: only authorized users can see the data.\nIntegrity: no unauthorized write, delete or update of the data.\nAvailability: the data and services are accessible when needed (backups and redundancy).\nDefense-in-depth: several protection layers (physical, network, server, storage), so if one layer is breached the others still protect the system.'},
-  {part:'Compare',marks:4,kind:'self',title:A('قارن','Compare'),prompt:'Compare supervised, unsupervised, semi-supervised and reinforcement learning, with one example of each. (4 Marks)',
-   sol:'Supervised: training data with correct answers (labels); e.g. spam or not spam, house prices.\nUnsupervised: data with no labels; the algorithm finds hidden patterns; e.g. clustering IoT devices by behaviour.\nSemi-supervised: data with a few labels.\nReinforcement: an agent takes actions in an environment and learns from rewards and penalties; e.g. a robot learning to walk.'},
-  {part:'Arduino code',marks:4,kind:'php',title:A('اكتب الكود','Write the code'),prompt:'Write an Arduino sketch that reads a sensor on A0 and prints its value to the Serial Monitor every second at 9600 bps. (4 Marks)',
-   rules:[[has(/Serial\s*\.\s*begin\s*\(\s*9600\s*\)/),'Serial.begin(9600)'],[has(/analogRead\s*\(\s*A0\s*\)/),'analogRead(A0)'],[has(/Serial\s*\.\s*println?\s*\(/),'Serial.println(value)'],[has(/delay\s*\(\s*1000\s*\)/),'delay(1000)']],
-   sol:'int val = 0;\n\nvoid setup() {\n  Serial.begin(9600);     // 9600 bps\n}\n\nvoid loop() {\n  val = analogRead(A0);   // 0 - 1023\n  Serial.println(val);\n  delay(1000);            // one second\n}'},
-  {part:'Code output',marks:2,kind:'output',title:A('وش الناتج؟','What is the output?'),prompt:'What is the output in the Serial Monitor?',lang:'cpp',
-   code:'void setup() {\n  Serial.begin(9600);\n  int x = 13;\n  Serial.println(x, BIN);\n  Serial.println(x % 4);\n  Serial.println(x & 4);\n}\nvoid loop() { }',
-   answer:'1101\n1\n4',sol:'1101\n1\n4',solNote:A('13 بالثنائي 1101 · 13 % 4 = 1 · 13 & 4 = 4 (البت الثالث شغال).','13 in binary is 1101 · 13 % 4 = 1 · 13 & 4 = 4 (the third bit is on).')}]},
-
-{tag:A('النموذج 8 · فاينل شامل','Model 8 · Comprehensive final'),title:A('نموذج فاينل تدريبي 3','Practice final 3'),final:1,
- note:A('نموذج تدريبي ثالث بنفس الشكل، على النقاط اللي ما تكررت كثير في النموذجين قبله. المجموع 40 درجة.','A third practice paper in the same format, on the points less covered by the two before it. 40 marks.'),
- mc:[
-  G('The Arduino compiler is ______.',['javac','avr-gcc and avr-g++','python','node'],1,'avr-gcc and avr-g++.'),
-  G('Which built-in constant refers to the on-board LED?',['HIGH','PIN13','LED_BUILTIN','LED'],2,'LED_BUILTIN.'),
-  G('Serial.available() returns ______.',['the baud rate','the number of bytes ready to read','the last byte received','true when connected'],1,'Bytes ready to read.'),
-  G('In the binary counter, which expression tests the bit with value 4?',['i && 4','i & 4','i ^ 4','i % 4'],1,'Bitwise AND: i & 4.'),
-  G('In the checkers example, the experience E is ______.',['the percentage of games won','practice games against itself','the task of playing checkers','the checkers board'],1,'P = games won; E = practice games.'),
-  G('"Spam or not spam" is a ______ problem.',['regression','clustering','classification','association'],2,'y is a category.'),
-  G('In reinforcement learning, a policy ______.',['labels the data','maps states to actions','groups similar data','measures accuracy'],1,'States → actions.'),
-  G('Which belongs to the 1990s in ML history?',['The Perceptron','Deep learning','Data mining, reinforcement learning, bagging and boosting','Samuel\'s checkers player'],2,'1990s.'),
-  G('The main challenge of IoT text data is that it is ______.',['too small to analyze','unstructured and hard to analyze','always numeric','always encrypted'],1,'Unstructured → NLP + ML.'),
-  G('Which type of analytics explains what is happening now?',['Diagnostic','Predictive','Descriptive','Prescriptive'],2,'Descriptive = what is happening now.'),
-  G('Which is one of the four parts of the IoT text analytics platform?',['RAID','PKI','MapReduce','Decision support'],3,'Overview, trends and patterns, business applications, decision support.'),
-  G('A DDoS attack ______.',['floods servers so services become unavailable to legitimate users','steals a virtual machine','alters the firmware','spoofs device IDs'],0,'Availability attack.'),
-  G('PKI builds trust between devices using ______.',['passwords','RAID','digital certificates','heat maps'],2,'Digital certificates.'),
-  G('Why does BYOD raise the risk in IoT big data?',['Too much encryption','Spoofed device IDs, since sources are not validated','RAID failures','Heat maps reveal data'],1,'Sources are not validated.'),
-  G('The three ethical concerns of IoT are ______.',['scalability, reliability and security','privacy, unclear data ownership and informed consent','fines, lawsuits and reputation','volume, velocity and variety'],1,'Privacy, ownership, consent.')],
- tf:[
-  G('digitalWrite with HIGH gives 5V and with LOW gives 0V.',TF,0,'HIGH = 5V, LOW = 0V.'),
-  G('delay(1) pauses the program for one second.',TF,1,'delay(1) = one millisecond.'),
-  G('In traditional programming, data and a program produce the output.',TF,0,'Data + program → output.'),
-  G('Association groups similar data points together.',TF,1,'That is clustering; association finds relationships between items.'),
-  G('Sentiment analysis studies users\' feelings and opinions, not sensor readings.',TF,0,'Sentiment = emotions and opinions.'),
-  G('A line chart is the best chart for comparing devices.',TF,1,'Comparing devices → bar chart.'),
-  G('VM introspection monitors VMs from the hypervisor with no agent inside them.',TF,0,'Watching CPU, network and memory.'),
-  G('A zero-day is a known flaw that already has a patch.',TF,1,'It is an unknown flaw with no patch.'),
-  G('IoT devices with limited CPU and battery may not fit the strongest encryption.',TF,0,'Balance performance and protection.'),
-  G('Non-compliance with data protection laws can lead to fines, lawsuits and reputational damage.',TF,0,'Legal consequences.')],
- written:[
-  {part:'Explain',marks:5,kind:'self',title:A('اشرح','Explain'),prompt:'List the five business applications of IoT text data and explain each with one example. (5 Marks)',
-   sol:'Customer feedback analysis: collect and analyze feedback (ML, NLP) to find and fix problems.\nPredictive maintenance: spot a problem before the failure, e.g. "Overheating" logs every afternoon → cooling issue.\nFraud detection: e.g. a smart meter jumping from 5 to 50 kWh/day suggests energy theft.\nRisk assessment: e.g. abnormal vibration raises an alert.\nMarket research: e.g. a smart fridge sees milk and eggs ordered every Sunday → deals and reminders.'},
-  {part:'Explain',marks:4,kind:'self',title:A('اشرح','Explain'),prompt:'What is the trusted computing base (TCB)? Why must it be protected, and list three ways to protect it. (4 Marks)',
-   sol:'TCB: only the critical components of the system, such as the OS and the configuration files.\nWhy: breaching the TCB compromises the whole system, while breaching a non-critical part does not.\nProtection: authentication, access control, encryption and firewalls.'},
-  {part:'Arduino code',marks:4,kind:'php',title:A('اكتب الكود','Write the code'),prompt:'Write an Arduino sketch that blinks an LED on pin 13: ON for one second, then OFF for one second, forever. (4 Marks)',
-   rules:[[has(/pinMode\s*\(\s*13\s*,\s*OUTPUT\s*\)/),'pinMode(13, OUTPUT)'],[has(/digitalWrite\s*\(\s*13\s*,\s*HIGH\s*\)/),'digitalWrite(13, HIGH)'],[has(/digitalWrite\s*\(\s*13\s*,\s*LOW\s*\)/),'digitalWrite(13, LOW)'],[has(/delay\s*\(\s*1000\s*\)/),'delay(1000)'],[has(/void\s+loop\s*\(\s*\)/),'void loop()']],
-   sol:'void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);  // ON\n  delay(1000);             // one second\n  digitalWrite(13, LOW);   // OFF\n  delay(1000);\n}'},
-  {part:'Calculate',marks:2,kind:'output',title:A('احسب','Calculate'),prompt:'A smart farm has 500 sensors; each sends 2 KB per second. Write, one per line: the total data in one minute in KB, then in MB rounded to 2 decimals (use 1024). Numbers only.',
-   answer:'60000\n58.59',sol:'60000\n58.59',solNote:A('500 × 2 KB × 60 ثانية = 60000 KB · 60000 ÷ 1024 ≈ 58.59 MB.','500 × 2 KB × 60 s = 60000 KB · 60000 ÷ 1024 ≈ 58.59 MB.')}]},
-{tag:A('النموذج 9 · فاينل (الفصول 5 إلى 10)','Model 9 · Final (chapters 5 to 10)'),title:A('نموذج فاينل تدريبي 4','Practice final 4'),final:1,
+{tag:A('النموذج 6 · فاينل (الفصول 5 إلى 10)','Model 6 · Final (chapters 5 to 10)'),title:A('نموذج فاينل تدريبي 1','Practice final 1'),final:1,
  note:A('نموذج تدريبي للفاينل من الفصول 5 إلى 10: السؤال 1 اختيار من متعدد (10)، السؤال 2 صح وخطأ (5)، وبعدها سؤال مقالي، وكتابة كود أردوينو، ومسائل. المجموع 30 درجة. جاوب الاختيار والصح والخطأ ثم اضغط صحّح، والأسئلة الكتابية تتصحح كل وحدة لحالها.','A practice final covering chapters 5 to 10: Question 1 multiple choice (10), Question 2 true/false (5), then an essay, Arduino code and problems. 30 marks in total. Answer the MCQ and true/false, press grade, and check each written question on its own.'),
  mc:[
   G('Which type of data analytics answers "Why did it happen?"',['Descriptive','Diagnostic','Predictive','Prescriptive'],1,'Diagnostic explains why · التشخيصي يشرح ليش صار.'),
@@ -8776,7 +8573,7 @@ const M=[
    answer:'85\n840',sol:'85\n840',solNote:A('(120 − 18) ÷ 120 × 100 = 85% · التحسن = 900 − 60 = 840 ms.','(120 − 18) ÷ 120 × 100 = 85% · improvement = 900 − 60 = 840 ms.')},
   {part:'Problems',marks:2,kind:'output',title:A('مسألة','Problem'),prompt:'300 sensors each send 4 KB per second. Write, one per line: the total data in one minute in KB, then in MB rounded to 2 decimals (use 1024). Numbers only.',
    answer:'72000\n70.31',sol:'72000\n70.31',solNote:A('300 × 4 × 60 = 72000 KB · 72000 ÷ 1024 ≈ 70.31 MB.','300 × 4 × 60 = 72000 KB · 72000 ÷ 1024 ≈ 70.31 MB.')}]},
-{tag:A('النموذج 10 · فاينل (الفصول 5 إلى 10)','Model 10 · Final (chapters 5 to 10)'),title:A('نموذج فاينل تدريبي 5','Practice final 5'),final:1,
+{tag:A('النموذج 7 · فاينل (الفصول 5 إلى 10)','Model 7 · Final (chapters 5 to 10)'),title:A('نموذج فاينل تدريبي 2','Practice final 2'),final:1,
  note:A('نموذج تدريبي للفاينل من الفصول 5 إلى 10: السؤال 1 اختيار من متعدد (10)، السؤال 2 صح وخطأ (5)، وبعدها سؤال مقالي، وكتابة كود أردوينو، ومسائل. المجموع 30 درجة. جاوب الاختيار والصح والخطأ ثم اضغط صحّح، والأسئلة الكتابية تتصحح كل وحدة لحالها.','A practice final covering chapters 5 to 10: Question 1 multiple choice (10), Question 2 true/false (5), then an essay, Arduino code and problems. 30 marks in total. Answer the MCQ and true/false, press grade, and check each written question on its own.'),
  mc:[
   G('Which type of data analytics recommends what we should do?',['Descriptive','Diagnostic','Predictive','Prescriptive'],3,'Prescriptive recommends the action · الوصفي يوصي بالحل.'),
@@ -8808,7 +8605,7 @@ const M=[
 ];
 return M;
 })();
-const MIDTERMS_INTRO=A('ما فيه اختبارات سابقة للفصول من 6 إلى 10، فهذي 10 نماذج تدريبية. <b>النموذجين 9 و 10 فاينل من الفصول 5 إلى 10</b>: 10 اختيار، و5 صح وخطأ، ومقالي، وكود، ومسائل (30 درجة). <b>والنماذج 6 و 7 و 8 نماذج فاينل شاملة</b> بنفس شكل اختبارات الفاينل الأخيرة في كلية الحاسب: السؤال 1 اختيار من متعدد (15 درجة)، السؤال 2 صح وخطأ (10 درجات)، وبعدها أسئلة كتابية: شرح، ومقارنة، وكتابة كود أردوينو، وحساب أو ناتج كود. المجموع 40 درجة. النماذج 1 إلى 3 للفصلين 6 و 7، والنموذجين 4 و 5 للفصول 8 و 9 و 10. جاوب على الاختيار والصح والخطأ ثم اضغط صحّح، والأسئلة الكتابية تتصحح كل وحدة لحالها.','There are no past exams for chapters 6 to 10, so these are 10 practice papers. <b>Models 9 and 10 are finals for chapters 5 to 10</b>: 10 MCQ, 5 true/false, an essay, code and problems (30 marks). <b>Models 6, 7 and 8 are comprehensive practice finals</b> in the format of recent computing-college finals: Question 1 multiple choice (15 marks), Question 2 true/false (10 marks), then written questions: explain, compare, write Arduino code, and a calculation or code output. 40 marks in total. Models 1 to 3 cover chapters 6 and 7, and models 4 and 5 cover chapters 8, 9 and 10. Answer the multiple-choice and true/false questions, then press Check; each written question is checked on its own.');
+const MIDTERMS_INTRO=A('ما فيه اختبارات سابقة للفصول من 6 إلى 10، فهذي 7 نماذج تدريبية. <b>النموذجين 6 و 7 هم نماذج الفاينل</b> من الفصول 5 إلى 10: السؤال 1 اختيار من متعدد (10)، السؤال 2 صح وخطأ (5)، وبعدها مقالي، وكتابة كود أردوينو، ومسائل. المجموع 30 درجة. النماذج 1 إلى 3 للفصلين 6 و 7، والنموذجين 4 و 5 للفصول 8 و 9 و 10. جاوب على الاختيار والصح والخطأ ثم اضغط صحّح، والأسئلة الكتابية تتصحح كل وحدة لحالها.','There are no past exams for chapters 6 to 10, so these are 7 practice papers. <b>Models 6 and 7 are the practice finals</b> for chapters 5 to 10: Question 1 multiple choice (10), Question 2 true/false (5), then an essay, Arduino code and problems. 30 marks in total. Models 1 to 3 cover chapters 6 and 7, and models 4 and 5 cover chapters 8, 9 and 10. Answer the multiple-choice and true/false questions, then press Check; each written question is checked on its own.');
 
 /* ---------- show the example's code/setup above every question that refers to it ---------- */
 (()=>{
@@ -8936,6 +8733,8 @@ const blank=()=>({quiz:{},code:{},test:{},ex:{},mid:{},seen:{},read:{},view:'c6'
 let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+/* the old finals 6 to 8 were replaced by the two new finals: their saved scores no longer belong to these papers */
+if(!state.fv2){[6,7,8].forEach(n=>{delete state.mid[n]});Object.keys(state.ex||{}).forEach(k=>{if(/^m[678]-/.test(k))delete state.ex[k]});state.fv2=1;save()}
 const CHAPTERS=[CH6,CH7,CH8,CH9,CH10];
 const lessonKey=(c,i)=>c+'-'+i;
 const done=(c,i)=>{const k=lessonKey(c,i);return !!(state.code[k]||state.quiz[k]||state.read[k])};
@@ -9246,30 +9045,65 @@ app.innerHTML=`<nav class="tabs" aria-label="Chapters"><div class="tabin">${tabs
    ${ch.test&&ch.test.mc&&ch.test.mc.length?`<div class="row"><button type="button" class="btn ghost" data-rvgo="c${c}" data-rvt="lf${c}">${T('حل اختبار الفصل: اختيار وصح وخطأ','Take the chapter test: MCQ and True/False')}</button></div>`:''}
    ${ls.length?`<h3 class="parth">${T('كل نقاط الفصل، درس درس','Every lesson\u2019s key points')}</h3>${ls.map((l,i)=>`<details class="revl"><summary>${i+1}. ${l.title}</summary><div class="exam"><ol>${l.exam.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol></div></details>`).join('')}`:''}
   </div></section>`}).join('');
- const TOPR=[
-  [9,T('اختبار سابق','Past exam'),'Encryption vs Resilience',T('Encryption يحمي <b>البيانات</b>: plaintext ← ciphertext (PGP). Resilience يخلي <b>النظام</b> يكمل ويتعافى: backups و redundancy و server clustering (failover) و RAID mirroring.','Encryption protects the <b>data</b>: plaintext → ciphertext (PGP). Resilience keeps the <b>system</b> running and recovering: backups, redundancy, server clustering (failover), RAID mirroring.')],
-  [8,T('مهم','Key'),'Data analytics types',T('<b>Descriptive</b> وش يصير الحين · <b>Diagnostic</b> ليش صار · <b>Predictive</b> وش ممكن يصير · <b>Prescriptive</b> وش نسوي. أغلب تحليل IoT اليوم = <b>Descriptive and diagnostic</b>.','<b>Descriptive</b> what is happening now · <b>diagnostic</b> why it happened · <b>predictive</b> what may happen · <b>prescriptive</b> what we should do. Most IoT analysis today = <b>descriptive and diagnostic</b>.')],
-  [8,T('مهم','Key'),'Streaming analytics',T('تحليل البيانات <b>أول ما توصل في real time</b>. أدوات من Google و Microsoft و IBM.','Analyzing data <b>as it arrives, in real time</b>. Tools from Google, Microsoft and IBM.')],
-  [8,T('مهم','Key'),'Visualization',T('line = تغيّر مع الزمن · bar = مقارنة فئات · scatter = علاقة متغيرين و outliers · heat map = كثافة بالألوان.','Line = change over time · bar = comparing categories · scatter = two variables and outliers · heat map = intensity by color.')],
-  [8,T('مهم','Key'),T('منصة التحليل والتطبيقات','Analytics platform and applications'),T('4 أجزاء: overview · trends and patterns · business applications · decision support. التطبيقات: sentiment · predictive maintenance · fraud · risk · market research.','4 parts: overview · trends and patterns · business applications · decision support. Applications: sentiment · predictive maintenance · fraud · risk · market research.')],
-  [9,T('مهم','Key'),'CIA · AAA · MFA',T('Confidentiality · Integrity · Availability. Authentication · Authorization (ACLs) · Audit trails. MFA = أكثر من عامل (password + key أو biometric).','Confidentiality · integrity · availability. Authentication · authorization (ACLs) · audit trails. MFA = more than one factor (password + key or biometric).')],
-  [9,T('مهم','Key'),T('تهديدات الـ VM وحمايتها','VM threats and mitigations'),T('images ← encrypt · theft ← restrict copy/move · hyperjacking ← hardware-assisted security · instant-on gaps ← security VM.','Images → encrypt · theft → restrict copy/move · hyperjacking → hardware-assisted security · instant-on gaps → security VM.')],
-  [9,T('مهم','Key'),T('إطار أمن IoT','Secure IoT framework'),T('ليش فريد: diverse devices · real-time · variety of use cases. الإطار: end-to-end · layered · continuous monitoring · adaptive and resilient.','Why unique: diverse devices · real-time · variety of use cases. Framework: end-to-end · layered · continuous monitoring · adaptive and resilient.')],
-  [7,T('مهم','Key'),T('أنواع تعلم الآلة','Types of machine learning'),T('Supervised = data + labels (regression رقم، classification فئة) · Unsupervised = بدون labels (clustering) · Semi-supervised = شوية labels · Reinforcement = agent و reward/penalty.','Supervised = data + labels (regression a number, classification a class) · unsupervised = no labels (clustering) · semi-supervised = a few labels · reinforcement = agent and reward/penalty.')],
-  [7,T('مهم','Key'),T('تعريفات ML','ML definitions'),T('Traditional: Data + Program ← Output · ML: Data + Output ← Program. Samuel 1959 · Mitchell 1998 &lt;P, T, E&gt; · المكونات: Representation · Optimization · Evaluation.','Traditional: data + program → output · ML: data + output → program. Samuel 1959 · Mitchell 1998 &lt;P, T, E&gt; · components: representation · optimization · evaluation.')],
-  [6,T('مهم','Key'),'Arduino',T('setup مرة وحدة · loop تتكرر · analogRead 0–1023 (10-bit) · analogWrite PWM 0–255 · digitalWrite 0V/5V · Aout = value × Vref / (2^n − 1).','setup once · loop repeats · analogRead 0–1023 (10-bit) · analogWrite PWM 0–255 · digitalWrite 0V/5V · Aout = value × Vref / (2^n − 1).')],
-  [10,T('مهم','Key'),T('الأخلاقيات والقانون','Ethics and law'),T('3 محاور: ethical (privacy, consent, ownership) · technical (security, scalability, reliability) · legal (data protection, liability, compliance). Liability = مسؤول قانونيًا · Accountability = لازم يشرح ويتحمل.','3 themes: ethical (privacy, consent, ownership) · technical (security, scalability, reliability) · legal (data protection, liability, compliance). Liability = legally responsible · accountability = must explain.')],
-  [10,T('مهم','Key'),T('حسابات الفصل 10','Chapter 10 calculations'),T('حجم البيانات = المعدل × الوقت × عدد الأجهزة. انتبه للتحويل: 1 KB = 1024 B و 1 MB = 1024 KB.','Data size = rate × time × number of devices. Mind the conversion: 1 KB = 1024 B and 1 MB = 1024 KB.')]];
+ const TOPG=[
+ [5,'Data Analytics in IoT',[
+  {t:['أنواع البيانات','Kinds of data'],r:[['Structured','منظمة في جداول: صفوف وأعمدة','Organized in tables: rows and columns'],['Unstructured','بدون شكل ثابت: صور وفيديو ونصوص','No fixed format: images, video, text'],['Semi-structured','فيها وسوم أو مفاتيح بدون جدول ثابت: JSON و XML','Has tags or keys but no fixed table: JSON, XML']]},
+  {t:['حالات البيانات','States of data'],r:[['Data in motion','تنتقل في الشبكة الحين','Moving across the network'],['Data at rest','مخزنة في قاعدة بيانات أو ملف','Stored in a database or a file'],['Data in use','تحت المعالجة الحين','Being processed right now']]},
+  {t:['أنواع التحليل الأربعة','The four types of analytics'],r:[['Descriptive','وش يصير الحين؟','What is happening now?'],['Diagnostic','ليش صار؟','Why did it happen?'],['Predictive','وش ممكن يصير؟','What may happen?'],['Prescriptive','وش لازم نسوي؟','What should we do?']],n:['أغلب تحليل IoT اليوم Descriptive و Diagnostic.','Most IoT analysis today is descriptive and diagnostic.']},
+  {t:['البيانات الضخمة 3Vs','Big data: the 3Vs'],r:[['Volume','حجم البيانات الهائل','The huge amount of data'],['Velocity','سرعة إنتاجها وتحليلها','How fast it is generated and analyzed'],['Variety','تنوع أنواعها: منظمة وغير منظمة وشبه منظمة','Its different kinds: structured, unstructured, semi-structured']]},
+  {t:['تقنيات قواعد البيانات','Database technologies'],r:[['NoSQL','مرنة بدون جدول ثابت','Flexible, no fixed schema'],['MPP','معالجة متوازية ضخمة على أجهزة كثيرة','Massively parallel processing on many machines'],['Hadoop','HDFS للتخزين و MapReduce للمعالجة','HDFS stores, MapReduce processes']]},
+  {t:['Edge و Network Analytics والمسائل','Edge vs network analytics, and the problems'],r:[['Edge analytics','يحلل قرب الجهاز: قرار سريع وبيانات أقل للسحابة','Analyzes near the device: fast decisions, less data to the cloud'],['Network analytics','يحلل بيانات الشبكة لتحسين أدائها، مثل اكتشاف الازدحام','Analyzes network data to improve performance, e.g. congestion']],
+   f:'Reduction % = (Total − Sent) ÷ Total × 100\nImprovement = Time without − Time with',n:['مثال الفصل: 100 MB صارت 10 MB، يعني تقليل 90%. والاستجابة من 800 ms إلى 50 ms، يعني تحسن 750 ms.','Chapter example: 100 MB down to 10 MB is a 90% reduction; 800 ms down to 50 ms is a 750 ms improvement.']}]],
+ [6,'Arduino Programming',[
+  {t:['هيكل البرنامج','Program structure'],r:[['sketch','اسم برنامج الأردوينو','An Arduino program'],['setup()','يشتغل مرة وحدة: pinMode و Serial.begin','Runs once: pinMode, Serial.begin'],['loop()','يتكرر للأبد بعد setup','Repeats forever after setup']]},
+  {t:['الدوال الرقمية','Digital functions'],r:[['pinMode(pin, OUTPUT)','يحدد الرجل إخراج أو إدخال','Sets a pin as output or input'],['digitalWrite','يعطي HIGH (5V) أو LOW (0V) بس','HIGH (5 V) or LOW (0 V) only'],['digitalRead','يقرأ HIGH أو LOW (مثل زر)','Reads HIGH or LOW (e.g. a button)']]},
+  {t:['الدوال التناظرية','Analog functions'],r:[['analogRead','من 0 إلى 1023 (10-bit)','0 to 1023 (10-bit)'],['analogWrite','PWM من 0 إلى 255 على الأرجل ~','PWM 0 to 255 on ~ pins'],['map()','يحول من مدى لمدى، مثل 0–1023 إلى 0–255','Converts a range, e.g. 0–1023 to 0–255']]},
+  {t:['Serial والوقت','Serial and timing'],r:[['Serial.begin(9600)','يبدأ الاتصال مع الكمبيوتر','Starts serial communication'],['print / println','println ينزل سطر جديد بعد الطباعة','println adds a new line'],['Serial.print(x, BIN)','يطبع الرقم بالثنائي: 10 تطلع 1010','Prints in binary: 10 → 1010'],['delay(ms)','بالملي ثانية: 1000 = ثانية','In milliseconds: 1000 = 1 s']],
+   f:'V = value × Vref ÷ 1023\nAout = value × Vref ÷ (2^n − 1)'}]],
+ [7,'Machine Learning',[
+  {t:['تعريف تعلّم الآلة','What machine learning is'],r:[['Traditional','Data + Program → Output','Data + Program → Output'],['Machine learning','Data + Output → Program','Data + Output → Program'],['Mitchell 1998','‹T, E, P›: المهمة والخبرة والأداء','‹T, E, P›: task, experience, performance']],
+   n:['مثال السبام: T تصنيف الإيميلات · E مشاهدة تصنيفك لها · P نسبة الإيميلات المصنفة صح. وتعريف Samuel سنة 1959.','Spam: T = classifying emails · E = watching you label them · P = the percentage classified correctly. Samuel defined it in 1959.']},
+  {t:['أنواع التعلّم','Types of learning'],r:[['Supervised','بيانات معها labels (إجابات معروفة)','Data with labels (known answers)'],['Unsupervised','بدون labels: يلقى المجموعات بنفسه','No labels: finds groups itself'],['Semi-supervised','شوية labels بس','Only a few labels'],['Reinforcement','agent يتعلم بالمكافأة والعقاب','An agent learns from reward and penalty']]},
+  {t:['نوع المسألة','Kind of problem'],r:[['Classification','يتوقع فئة: سبام ولا لا','Predicts a class: spam or not'],['Regression','يتوقع رقم: سعر بيت','Predicts a number: a house price'],['Clustering','يجمّع بدون labels','Groups with no labels']]},
+  {t:['مكونات أي خوارزمية','Parts of any algorithm'],r:[['Representation','شكل النموذج','The form of the model'],['Optimization','البحث عن أفضل نموذج','Searching for the best model'],['Evaluation','قياس جودة النموذج','Measuring how good it is']]}]],
+ [8,'IoT and Textual Data',[
+  {t:['مصادر البيانات النصية','Sources of text data'],r:[['Sensor logs','رسائل الأجهزة مثل Overheating','Device messages such as "Overheating"'],['Customer feedback','آراء وشكاوى العملاء','Customer reviews and complaints'],['Social media','منشورات وتعليقات','Posts and comments']]},
+  {t:['التطبيقات في الأعمال','Business applications'],r:[['Sentiment analysis','هل الرأي إيجابي ولا سلبي','Is the opinion positive or negative'],['Predictive maintenance','Overheating كل عصر يعني مشكلة تبريد','"Overheating" every afternoon → cooling problem'],['Fraud detection','عداد قفز من 5 إلى 50 kWh يعني سرقة كهرباء','Meter jumps from 5 to 50 kWh → energy theft'],['Risk assessment','اهتزاز غير طبيعي يطلع تنبيه','Abnormal vibration raises an alert'],['Market research','ثلاجة تطلب حليب وبيض كل أحد','A fridge orders milk and eggs every Sunday']]},
+  {t:['Streaming analytics ومنصة التحليل','Streaming analytics and the platform'],r:[['Streaming analytics','تحليل البيانات أول ما توصل في real time، أدوات من Google و Microsoft و IBM','Analyzing data as it arrives, in real time; tools from Google, Microsoft, IBM'],['Analytics platform','overview · trends and patterns · business applications · decision support','overview · trends and patterns · business applications · decision support']]},
+  {t:['الرسوم البيانية','Charts'],r:[['Line chart','تغيّر مع الزمن','Change over time'],['Bar chart','مقارنة بين فئات أو أجهزة','Comparing categories or devices'],['Scatter plot','علاقة متغيرين والقيم الشاذة','Two variables and outliers'],['Heat map','الكثافة بالألوان','Intensity by color']]}]],
+ [9,'IoT Security',[
+  {t:['Encryption و Resilience','Encryption vs resilience'],past:1,r:[['Encryption','يحمي البيانات: plaintext يصير ciphertext، مثل PGP','Protects the data: plaintext becomes ciphertext, e.g. PGP'],['Resilience','يخلي النظام يكمل ويتعافى: backups و redundancy و failover و RAID mirroring','Keeps the system running and recovering: backups, redundancy, failover, RAID mirroring']]},
+  {t:['CIA Triad','The CIA triad'],r:[['Confidentiality','ما يوصل للبيانات إلا المصرح له','Only authorized access'],['Integrity','البيانات ما تتغير بدون إذن','Data is not changed without permission'],['Availability','النظام متوفر وقت الحاجة','Available when needed']]},
+  {t:['AAA و MFA','AAA and MFA'],r:[['Authentication','من أنت؟','Who are you?'],['Authorization','وش مسموح لك؟ (ACLs)','What may you do? (ACLs)'],['Audit trails','وش سويت؟ سجل العمليات','What did you do? (logs)'],['MFA','أكثر من عامل: كلمة مرور + مفتاح أو بصمة','More than one factor: password + key or biometric']]},
+  {t:['تهديدات الـ VM وحمايتها','VM threats and fixes'],r:[['VM images','تشفيرها','Encrypt them'],['VM theft','تقييد النسخ والنقل','Restrict copying and moving'],['Hyperjacking','hardware-assisted secure hypervisor launch','Hardware-assisted secure hypervisor launch'],['Instant-on gaps','security VM مخصص','A dedicated security VM']]},
+  {t:['إطار أمن IoT ومصطلحات','Secure IoT framework and terms'],r:[['Why IoT is unique','diverse devices · real-time · variety of use cases','diverse devices · real-time · variety of use cases'],['Framework','end-to-end · layered · continuous monitoring · adaptive and resilient','end-to-end · layered · continuous monitoring · adaptive and resilient'],['Secure boot','ما يشغّل إلا firmware موقّع','Runs only signed firmware'],['TCB','الأجزاء الحرجة: نظام التشغيل وملفات الإعداد','The critical parts: the OS and configuration files'],['Zero-day','ثغرة مجهولة ما لها تحديث','An unknown flaw with no patch']]}]],
+ [10,'Ethics and Law in IoT',[
+  {t:['محاور التحديات الثلاثة','The three themes'],r:[['Ethical','privacy · consent · ownership','privacy · consent · ownership'],['Technical','security · scalability · reliability','security · scalability · reliability'],['Legal','data protection · liability · compliance','data protection · liability · compliance']]},
+  {t:['مصطلحات لازم تفرّق بينها','Terms to tell apart'],r:[['Liability','مسؤول قانونيًا عن الضرر','Legally responsible for harm'],['Accountability','لازم يشرح قراراته ويتحملها','Must explain and answer for decisions'],['Informed consent','المستخدم يفهم ويوافق قبل جمع بياناته','The user understands and agrees before collection'],['Non-compliance','غرامات وقضايا وضرر في السمعة','Fines, lawsuits, reputational damage']]},
+  {t:['حسابات الفصل','Chapter calculations'],f:'Data size = rate × time × number of devices\n1 KB = 1024 B · 1 MB = 1024 KB',n:['مثال: 500 حساس × 2 KB × 60 ثانية = 60000 KB، يعني 58.59 MB تقريبًا.','Example: 500 sensors × 2 KB × 60 s = 60000 KB ≈ 58.59 MB.']}]]];
+ const TQ=[
+  ['What is the main difference between encryption and resilience?',T('Encryption يحمي البيانات من الوصول غير المصرح. Resilience يخلي النظام يكمل ويتعافى وقت الهجمات والأعطال.','Encryption protects data from unauthorized access; resilience keeps the system working and recovering during attacks and failures.'),1],
+  ['What does most IoT data analysis focus on today?','Descriptive and diagnostic analysis'],
+  ['Which type of analytics recommends what we should do?','Prescriptive'],
+  ['What is streaming analytics?',T('تحليل البيانات أول ما توصل (real time).','Analyzing data as it arrives (real time).')],
+  ['Which runs once: setup() or loop()?','setup()'],
+  ['analogRead range and analogWrite range?','0–1023 · 0–255'],
+  ['Predicting a house price: classification or regression?','Regression'],
+  ['Who are you? / What may you do? in AAA',T('Authentication · Authorization','Authentication · authorization')],
+  ['Edge analytics data reduction: 100 MB → 10 MB?','90%']];
+ const tkE=x=>E(x).replace(/‹/g,'&lt;').replace(/›/g,'&gt;');
  const TOPC=`<section class="lesson ref rev" id="rv0"><div class="lh"><span class="num">★</span><div><p class="eyebrow">${T('قبل الاختبار','Before the exam')}</p><h2>${T('أهم النقاط المتوقعة في الفاينل','Points most likely in the final')}</h2></div></div><div class="lbody">
-  <p class="note">${T('ملخص من نقاط المنهج المهمة والأسئلة اللي جت في اختبارات سابقة. ما يغني عن مراجعة كل فصل تحت. اضغط رقم الفصل عشان تروح له.','A summary of the key syllabus points and questions that came up in past exams. It does not replace reviewing each chapter below. Tap the chapter number to jump to it.')}</p>
-  <style>.topk{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}.topk li{border:1px solid var(--line,#e3e3ea);border-radius:12px;padding:10px 12px;background:var(--card,#fff)}.topk .h{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px}.topk .h b{font-size:1rem}.topk .tg{font-size:.75rem;padding:2px 8px;border-radius:99px;background:#eef0ff;color:#4b3fc4}.topk .tg.past{background:#fff1dc;color:#9a5a00}.topk .go{margin-inline-start:auto;font-size:.8rem;border:0;background:none;color:#4b3fc4;cursor:pointer;padding:2px 0;text-decoration:underline}.topk p{margin:0;line-height:1.8}.topq .msg{color:#13795b!important}</style><ol class="topk">${TOPR.map(([c,tag,t,d],i)=>`<li><div class="h"><b>${t}</b><span class="tg${i?'':' past'}">${tag}</span><button type="button" class="go" data-rvjump="rv${c}">${T('الفصل ','Chapter ')}${c}</button></div><p>${d}</p></li>`).join('')}</ol>
-  <h3 class="parth">${T('أسئلة لازم تعرف جوابها','Questions you must know')}</h3>
-  <ul class="errs topq">
-   <li><span class="in">What is the main difference between encryption and resilience?</span><span class="msg">${T('اختبار سابق: Encryption يحمي البيانات من الوصول غير المصرح، و Resilience يخلي النظام يكمل ويتعافى وقت الهجمات والأعطال.','Past exam: encryption protects data from unauthorized access; resilience keeps the system working and recovering during attacks and failures.')}</span></li>
-   <li><span class="in">What does most IoT data analysis focus on today?</span><span class="msg">Descriptive and diagnostic analysis</span></li>
-   <li><span class="in">Which type of analytics recommends what we should do?</span><span class="msg">Prescriptive</span></li>
-   <li><span class="in">Streaming analytics?</span><span class="msg">${T('تحليل البيانات أول ما توصل (real time)','Analyzing data as it arrives (real time)')}</span></li>
-  </ul></div></section>`;
+  <p class="note">${T('كل فصل من 5 إلى 10 في مكان واحد: المصطلح بالإنجليزي وجنبه معناه، والقوانين في صندوق لحالها. بعدها أسئلة سريعة لازم تعرف جوابها. وتحت كل فصل مراجعته الكاملة وأسئلته.','Every chapter from 5 to 10 in one place: each English term next to its meaning, and the formulas in their own box. Then quick questions you must know. Each chapter\u2019s full review and questions come below.')}</p>
+  <style>.tkg{margin:16px 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tkg .cn{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:9px;background:#4b3fc4;color:#fff;font-weight:700}.tkg h3{margin:0;font-size:1.05rem}.tkg .go{margin-inline-start:auto;font-size:.82rem;border:0;background:none;color:#4b3fc4;cursor:pointer;text-decoration:underline}
+   .tki{border:1px solid var(--line,#e3e3ea);border-radius:14px;padding:12px 14px;margin:8px 0;background:var(--card,#fff)}.tki>b{display:block;font-size:1rem;margin-bottom:8px}.tki .tg{font-size:.74rem;padding:2px 8px;border-radius:99px;background:#fff1dc;color:#9a5a00;margin-inline-start:6px;font-weight:600}
+   .tkr{display:grid;grid-template-columns:minmax(110px,36%) 1fr;gap:6px 12px;align-items:start}.tkr code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:inherit;font-weight:700;background:#eef0ff;color:#3a2fb0;border-radius:8px;padding:2px 8px;font-size:.9rem}.tkr span{line-height:1.7}
+   .tkf{direction:ltr;text-align:left;white-space:pre-line;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;background:#f6f7fb;border-inline-start:4px solid #4b3fc4;border-radius:8px;padding:8px 12px;margin-top:10px}
+   .tkn{margin:8px 0 0;color:var(--muted,#5b6280);font-size:.92rem}.tqs{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}.tqs li{border:1px solid var(--line,#e3e3ea);border-radius:12px;padding:10px 12px}.tqs .q{display:block;direction:ltr;text-align:left;font-weight:600}.tqs .a{display:block;margin-top:4px;color:#13795b;font-weight:600}
+   @media(max-width:560px){.tkr{grid-template-columns:1fr;gap:2px}.tkr span{margin-bottom:6px}}
+   [data-theme="dark"] .tkr code,.dark .tkr code{background:#2a2f5c;color:#cfd2ff}[data-theme="dark"] .tkf,.dark .tkf{background:#1d2142}</style>
+  ${TOPG.map(([c,name,items])=>`<div class="tkg"><span class="cn">${c}</span><h3 dir="ltr">${name}</h3><button type="button" class="go" data-rvjump="rv${c}">${T('مراجعة الفصل كاملة','Full chapter review')}</button></div>`+items.map(it=>`<div class="tki"><b>${T(it.t[0],it.t[1])}${it.past?`<span class="tg">${T('جا في اختبار سابق','Past exam')}</span>`:''}</b>${it.r?`<div class="tkr">${it.r.map(([k,a,e])=>`<div><code>${tkE(k)}</code></div><span dir="${/[\u0600-\u06FF]/.test(T(a,e))?'rtl':'ltr'}">${tkE(T(a,e))}</span>`).join('')}</div>`:''}${it.f?`<div class="tkf">${E(it.f)}</div>`:''}${it.n?`<p class="tkn">${E(T(it.n[0],it.n[1]))}</p>`:''}</div>`).join('')).join('')}
+  <h3 class="parth">${T('أسئلة سريعة لازم تعرف جوابها','Quick questions you must know')}</h3>
+  <ul class="tqs">${TQ.map(([q,a,p])=>`<li><span class="q">${E(q)}</span><span class="a">${p?T('اختبار سابق: ','Past exam: '):''}${E(a)}</span></li>`).join('')}</ul></div></section>`;
 
  const card5=`<section class="lesson ref rev" id="rv5"><div class="lh"><span class="num">5</span><div><p class="eyebrow">${T('الفصل 5','Chapter 5')}</p><h2>Data Analytics in IoT</h2></div></div><div class="lbody">
    <h3 class="parth">${T('أهم النقاط','Key points')}</h3>${RX5REF}
