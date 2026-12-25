@@ -313,7 +313,7 @@ function majorGateHTML() {
     <h1 dir="${DIR()}">${T('أهلًا', 'Hi,')} ${esc(Stats.name())}</h1>
     <p class="lead" dir="${DIR()}">${T('عشان نعرض لك مواد خطتك، اختر كليتك وبعدها تخصصك.', 'To show the courses of your study plan, choose your college, then your major.')}</p>
     <section class="mjgate" dir="${DIR()}" lang="${UI_EN() ? 'en' : 'ar'}"><p class="mjstep"><span>1</span>${T('اختر الكلية', 'Choose the college')}</p>
-      <div class="mjcols mjgcols">${cols}</div>${majs}
+      <div class="mjcols mjgcols">${cols}</div>${majs}<div class="rvslot"></div>
       <p class="gatehint">${cur ? `<button type="button" class="text" data-act="mjcancel">${T('رجوع بدون تغيير', 'Back without changes')}</button>` : T('تقدر تغيّر تخصصك بعدين من الصفحة الرئيسية.', 'You can change your major later from the home page.')}</p></section>`;
 }
 /* "my courses": the student picks courses; the list is kept on this device */
@@ -4875,7 +4875,18 @@ const Reviews = (() => {
 .rvcard{flex:0 0 auto;width:250px;direction:rtl;text-align:right;background:var(--surface,#fff);border:1px solid var(--line,#e5e5e5);border-radius:14px;padding:.7rem .85rem;box-shadow:0 2px 10px rgba(0,0,0,.04)}
 .rvcard .st{color:#f5b301;letter-spacing:1px;font-size:.95rem;direction:ltr;unicode-bidi:isolate;text-align:right}.rvcard q{display:block;margin:.35rem 0;line-height:1.55;font-size:.9rem;quotes:none;color:var(--ink,#222)}
 .rvcard b{font-size:.82rem;color:var(--accent,#c2410c)}
-@media (prefers-reduced-motion:reduce){.rvtrack{animation:none}.rvstrip{overflow-x:auto}}`;
+@media (prefers-reduced-motion:reduce){.rvtrack{animation:none}.rvstrip{overflow-x:auto}}
+.rvslot{width:100%;display:flex;justify-content:center}.rvslot:empty{display:none}
+.rvbtn{display:flex;align-items:center;gap:.7rem;width:100%;max-width:22rem;margin:.5rem auto .1rem;padding:.65rem .9rem;border-radius:14px;border:1.5px solid var(--line,#e5e5e5);background:var(--surface,#fff);color:var(--ink,#222);font:inherit;cursor:pointer;text-align:start;transition:border-color .15s,transform .15s}
+.rvbtn:hover{border-color:color-mix(in srgb,var(--accent,#c2410c) 55%,var(--line,#e5e5e5));transform:translateY(-1px)}
+.rvbs{color:#f5b301;letter-spacing:1px;font-size:1rem;white-space:nowrap}.rvbt{flex:1;display:flex;flex-direction:column;gap:.1rem}.rvbt b{font-size:.92rem}.rvbt small{font-size:.76rem;color:var(--muted,#888)}.rvbgo{font-size:1.3rem;color:var(--muted,#888);line-height:1}
+.rvst{position:relative;max-height:88vh;overflow-y:auto;text-align:start}.rvst h2{text-align:center;padding:0 1.6rem}.rvst h3{font-size:.95rem;margin:1rem 0 .5rem}
+.rvx{position:absolute;top:.55rem;inset-inline-end:.6rem;width:2rem;height:2rem;border-radius:50%;border:1px solid var(--line,#ddd);background:var(--bg,#fafafa);color:var(--ink,#222);font-size:1.2rem;line-height:1;cursor:pointer}
+.rvsum{display:flex;align-items:center;justify-content:center;gap:.8rem;margin:.6rem 0 .9rem}.rvsum>b{font-size:2.6rem;line-height:1}.rvsum .rvbs{font-size:1.25rem}.rvsum small{color:var(--muted,#888);font-size:.82rem}
+.rvdist{display:flex;flex-direction:column;gap:.4rem}.rvrow{display:grid;grid-template-columns:2.6rem 1fr 4.6rem;align-items:center;gap:.5rem;font-size:.85rem}.rvrow>span{white-space:nowrap;font-weight:700}
+.rvrow i{display:block;height:.55rem;border-radius:99px;background:var(--line,#eee);overflow:hidden}.rvrow em{display:block;height:100%;border-radius:99px;background:#f5b301}.rvrow small{color:var(--muted,#888);font-size:.76rem;white-space:nowrap}
+.rvkpi{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.9rem}.rvkpi>div{border:1px solid var(--line,#e5e5e5);border-radius:12px;padding:.55rem .6rem;text-align:center;display:flex;flex-direction:column;gap:.1rem}.rvkpi b{font-size:1.2rem}.rvkpi small{font-size:.76rem;color:var(--muted,#888)}
+.rvlist{display:flex;flex-direction:column;gap:.55rem}.rvlist .rvcard{width:auto}`;
   function style() { if (document.getElementById('rvcss')) return; const s = document.createElement('style'); s.id = 'rvcss'; s.textContent = css; document.head.appendChild(s); }
   const LBL = () => [T('اختر عدد النجوم', 'Pick the stars'), T('سيئة', 'Poor'), T('مقبولة', 'Fair'), T('جيدة', 'Good'), T('ممتازة', 'Very good'), T('رهيبة!', 'Excellent!')];
   function boxHTML() {
@@ -4941,16 +4952,42 @@ const Reviews = (() => {
     loading = false; if (pub.length) paint();
   }
   const card = x => `<div class="rvcard"><div class="st" aria-label="${x.s} / 5">${'★'.repeat(x.s)}${'☆'.repeat(5 - x.s)}</div>${x.c ? `<q dir="auto">${esc(String(x.c).slice(0, 300))}</q>` : ''}<b>${x.n ? esc(String(x.n).slice(0, 30)) : T('طالب في زُبدة', 'A Zobdah student')}</b></div>`;
+  const avgOf = () => pub.reduce((a, x) => a + x.s, 0) / pub.length;
+  const starLine = v => { const f = Math.round(v); return `${'★'.repeat(f)}${'☆'.repeat(5 - f)}`; };
+  const cntT = n => UI_EN() ? (n === 1 ? '1 rating' : `${n} ratings`) : (n === 1 ? 'تقييم واحد' : n === 2 ? 'تقييمين' : n <= 10 ? `${n} تقييمات` : `${n} تقييم`);
+  /* the ratings sit in the major chooser, under «اختر تخصصك»: one button, and a tap opens the rating statistics */
   function paint(root) {
     root = root || document.getElementById('app'); if (!root) return;
-    const nav = root.querySelector('.lvnav'); if (!nav || root.querySelector('.rvstrip')) return;
+    const slot = root.querySelector('.rvslot'); if (!slot || slot.firstChild) return;
     if (!pub) return load();
     if (!pub.length) return;
     style();
-    const avg = pub.reduce((a, x) => a + x.s, 0) / pub.length, list = pub.length < 4 ? [...pub, ...pub, ...pub] : pub;
-    nav.insertAdjacentHTML('beforebegin', `<section class="rvwrap" aria-label="${T('آراء الطلاب وتجربتهم', 'What students say')}"><div class="rvhead"><h2>${T('آراء الطلاب وتجربتهم', 'What students say')}</h2><small dir="ltr">★ ${avg.toFixed(1)} · ${pub.length}</small></div>
-      <div class="rvstrip" dir="ltr"><div class="rvtrack" style="--rvdur:${Math.max(25, list.length * 7)}s">${list.map(card).join('')}${list.map(card).join('')}</div></div></section>`);
+    const a = avgOf();
+    slot.innerHTML = `<button type="button" class="rvbtn" data-rvstats="1" aria-haspopup="dialog"><span class="rvbs" dir="ltr" aria-hidden="true">${starLine(a)}</span><span class="rvbt"><b>${T('تقييمات الطلاب', 'Student ratings')}</b><small><span dir="ltr">${a.toFixed(1)} / 5</span> · ${cntT(pub.length)}</small></span><span class="rvbgo" aria-hidden="true">${T('‹', '›')}</span></button>`;
   }
+  function statsHTML() {
+    const n = pub.length, a = avgOf(), by = [5, 4, 3, 2, 1].map(k => [k, pub.filter(x => x.s === k).length]);
+    const withC = pub.filter(x => x.c), good = pub.filter(x => x.s >= 4).length;
+    return `<div class="rvbox rvst" role="dialog" aria-modal="true" aria-labelledby="rvst" dir="${DIR()}">
+      <button type="button" class="rvx" data-rvclose="1" aria-label="${T('إغلاق', 'Close')}">×</button>
+      <h2 id="rvst">${T('إحصائيات التقييم', 'Rating statistics')}</h2>
+      <div class="rvsum"><b dir="ltr">${a.toFixed(1)}</b><div><div class="rvbs" dir="ltr" aria-label="${a.toFixed(1)} / 5">${starLine(a)}</div><small>${T(`من ${cntT(n)}`, `from ${cntT(n)}`)}</small></div></div>
+      <div class="rvdist">${by.map(([k, c]) => `<div class="rvrow"><span dir="ltr">${k} ★</span><i><em style="width:${Math.round(c / n * 100)}%"></em></i><small dir="ltr">${c} · ${Math.round(c / n * 100)}%</small></div>`).join('')}</div>
+      <div class="rvkpi"><div><b dir="ltr">${Math.round(good / n * 100)}%</b><small>${T('قيّموا 4 نجوم أو أكثر', 'gave 4 stars or more')}</small></div><div><b dir="ltr">${withC.length}</b><small>${T('كتبوا رأيهم', 'wrote a comment')}</small></div></div>
+      ${withC.length ? `<h3>${T('آراء الطلاب وتجربتهم', 'What students say')}</h3><div class="rvlist">${withC.map(card).join('')}</div>` : ''}
+    </div>`;
+  }
+  function openStats() {
+    if (!pub || !pub.length || document.getElementById('rvsov')) return;
+    style();
+    const ov = document.createElement('div'); ov.id = 'rvsov'; ov.className = 'rvov'; ov.innerHTML = statsHTML(); document.body.appendChild(ov);
+    const shut = () => { ov.remove(); document.removeEventListener('keydown', esc1); const b = document.querySelector('[data-rvstats]'); if (b) b.focus(); };
+    const esc1 = e => { if (e.key === 'Escape') shut(); };
+    ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-rvclose]')) shut(); });
+    document.addEventListener('keydown', esc1);
+    setTimeout(() => { const x = ov.querySelector('.rvx'); if (x) x.focus(); }, 30);
+  }
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-rvstats]')) openStats(); });
   setInterval(show, 4000); setTimeout(show, 1200);
   return { paint, show };
 })();
