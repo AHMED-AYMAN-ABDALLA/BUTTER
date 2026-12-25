@@ -260,7 +260,11 @@
     const t = inp(has ? '' : v || '', { maxlength: '60', placeholder: 'اكتب هنا' }); t.style.marginTop = '6px';
     s.value = has ? v : v ? OTHER : ''; t.hidden = s.value !== OTHER;
     s.addEventListener('change', () => { t.hidden = s.value !== OTHER; if (!t.hidden) t.focus(); });
-    const box = h('div', null, s, t); box.val = () => s.value === OTHER ? t.value.trim() : s.value; return box;
+    const box = h('div', null, s, t); box.val = () => s.value === OTHER ? t.value.trim() : s.value; box.sel = s;
+    /* swap the list (the universities follow the city) and keep what was picked: a value not in the new list goes to «غير ذلك» */
+    box.setItems = (next, ph2) => { const cur = box.val(); fill(s, h('option', { value: '', text: ph2 || ph || 'اختر' }), next.map(x => h('option', { value: x, text: x })), h('option', { value: OTHER, text: OTHER + '…' }));
+      if (!cur) s.value = ''; else if (next.includes(cur)) s.value = cur; else { s.value = OTHER; t.value = cur; } t.hidden = s.value !== OTHER; };
+    return box;
   }
   function pickChips(items, values, max) {
     let on = new Set(list(values)); const extra = [...on].filter(x => !items.includes(x));
@@ -277,18 +281,40 @@
     'التسويق الرقمي', 'إدارة المشاريع', 'المحاسبة', 'SAP أو ERP', 'إدخال البيانات', 'خدمة العملاء', 'المبيعات', 'التواصل', 'العمل الجماعي', 'حل المشكلات', 'إدارة الوقت', 'القيادة', 'العرض والتقديم', 'الكتابة', 'الترجمة'];
   const LANGS = ['العربية', 'الإنجليزية', 'الفرنسية', 'الأوردو', 'الهندية', 'التركية', 'الصينية'];
   const NATS = ['سعودي', 'مصري', 'يمني', 'سوداني', 'أردني', 'سوري', 'فلسطيني', 'لبناني', 'عراقي', 'مغربي', 'تونسي', 'جزائري', 'باكستاني', 'هندي', 'بنغلاديشي', 'فلبيني', 'إندونيسي'];
+  /* universities and colleges by city; the national ones are offered everywhere */
+  const UNI_ALL = ['الجامعة السعودية الإلكترونية', 'الكلية التقنية (التدريب التقني والمهني)', 'جامعة خارج المملكة'];
+  const UNI_EAST = ['جامعة الإمام عبدالرحمن بن فيصل', 'جامعة الملك فهد للبترول والمعادن', 'جامعة الأمير محمد بن فهد', 'جامعة الملك فيصل'];
+  const UNIS = {
+    'الرياض': ['جامعة الملك سعود', 'جامعة الإمام محمد بن سعود الإسلامية', 'جامعة الأميرة نورة بنت عبدالرحمن', 'جامعة الملك سعود بن عبدالعزيز للعلوم الصحية', 'جامعة الأمير سلطان', 'جامعة الفيصل', 'جامعة اليمامة', 'جامعة دار العلوم', 'جامعة المعرفة', 'جامعة رياض العلم', 'جامعة نايف العربية للعلوم الأمنية', 'جامعة الأمير سطام بن عبدالعزيز', 'جامعة شقراء', 'جامعة المجمعة'],
+    'جدة': ['جامعة الملك عبدالعزيز', 'جامعة جدة', 'جامعة الأعمال والتكنولوجيا', 'جامعة دار الحكمة', 'جامعة عفت', 'جامعة الملك عبدالله للعلوم والتقنية', 'كليات بترجي الطبية', 'جامعة أم القرى'],
+    'مكة المكرمة': ['جامعة أم القرى', 'جامعة الملك عبدالعزيز', 'جامعة جدة'],
+    'المدينة المنورة': ['جامعة طيبة', 'الجامعة الإسلامية بالمدينة المنورة'],
+    'الدمام': UNI_EAST, 'الخبر': UNI_EAST, 'الظهران': UNI_EAST,
+    'الأحساء': ['جامعة الملك فيصل', 'جامعة الإمام عبدالرحمن بن فيصل'],
+    'القصيم': ['جامعة القصيم'],
+    'الطائف': ['جامعة الطائف', 'جامعة أم القرى'],
+    'أبها': ['جامعة الملك خالد', 'جامعة بيشة'],
+    'تبوك': ['جامعة تبوك', 'جامعة فهد بن سلطان'],
+    'حائل': ['جامعة حائل'],
+    'جازان': ['جامعة جازان'],
+    'نجران': ['جامعة نجران'],
+    'الباحة': ['جامعة الباحة'],
+    'الجوف': ['جامعة الجوف', 'جامعة الحدود الشمالية'],
+  };
+  const uniFor = city => { const L = UNIS[city]; return (L ? L.slice() : [...new Set(Object.values(UNIS).flat())].sort((a, b) => a.localeCompare(b, 'ar'))).concat(UNI_ALL.filter(x => !(L || []).includes(x))); };
   const AGES = ['أقل من 20', '20 إلى 24', '25 إلى 29', '30 إلى 34', '35 إلى 39', '40 إلى 49', '50 فأكثر'];
   const EXPS = [['0', 'بدون خبرة'], ['1', 'سنة'], ['2', 'سنتين'], ['3', '3 سنوات'], ['4', '4 سنوات'], ['5', '5 سنوات'], ['7', '6 إلى 9 سنوات'], ['10', '10 سنوات فأكثر']];
   function profileSheet(after, lead, forced) {
     const kn = known(), p = Object.assign({}, kn, S.prof || {});
     const filled = !S.prof && Object.keys(kn).some(x => !['edu', 'langs'].includes(x));
     const F1 = { name: inp(p.name, { maxlength: '80', autocomplete: 'name' }), email: inp(p.email, { type: 'email', maxlength: '120', autocomplete: 'email', dir: 'ltr' }), phone: inp(p.phone, { type: 'tel', maxlength: '20', autocomplete: 'tel', dir: 'ltr', placeholder: '05xxxxxxxx' }),
-      city: selOther(CFG.cities, p.city), major: selOther(CFG.majors.filter(m => m !== 'أي تخصص'), p.major), edu: sel(EDUS, p.edu), uni: inp(p.uni, { maxlength: '80' }),
+      city: selOther(CFG.cities, p.city), major: selOther(CFG.majors.filter(m => m !== 'أي تخصص'), p.major), edu: sel(EDUS, p.edu), uni: selOther(uniFor(p.city), p.uni, 'اختر جامعتك أو كليتك'),
       nat: selOther(NATS, p.nat), age: sel(AGES, p.age),
       expYears: h('select', { class: 'inp' }, EXPS.map(([v, t]) => h('option', { value: v, text: t }))),
       about: h('textarea', { class: 'inp', maxlength: '600', rows: '3' }), links: inp(p.links, { maxlength: '200', dir: 'ltr', placeholder: 'LinkedIn أو GitHub' }) };
     { const e = +p.expYears || 0; F1.expYears.value = String(EXPS.map(x => +x[0]).filter(x => x <= e).pop() || 0); }
     F1.about.value = p.about || '';
+    { const upd = () => F1.uni.setItems(uniFor(F1.city.val())); F1.city.sel.addEventListener('change', upd); F1.city.querySelector('input').addEventListener('input', upd); }
     const skills = pickChips(SKILLS, p.skills), certs = chipInput(p.certs, 'اكتب الشهادة أو الدورة واضغط Enter'), langs = pickChips(LANGS, p.langs || ['العربية'], 10);
     let cvFile = null;
     const cvName = h('b', { text: p.cv && p.cv.n ? p.cv.n : 'ما رفعت سيرة للحين' });
@@ -296,7 +322,7 @@
     const msg = h('p', { class: 'state', role: 'status' });
     const save = h('button', { type: 'button', class: 'btn', text: after ? 'احفظ وقدّم' : 'احفظ' });
     save.onclick = async () => {
-      const v = { name: F1.name.value.trim(), email: F1.email.value.trim(), phone: F1.phone.value.replace(/[^\d+]/g, ''), city: F1.city.val(), major: F1.major.val(), edu: F1.edu.value, uni: F1.uni.value.trim(),
+      const v = { name: F1.name.value.trim(), email: F1.email.value.trim(), phone: F1.phone.value.replace(/[^\d+]/g, ''), city: F1.city.val(), major: F1.major.val(), edu: F1.edu.value, uni: F1.uni.val(),
         nat: F1.nat.val(), age: F1.age.value, expYears: +F1.expYears.value || 0, about: F1.about.value.trim(), links: F1.links.value.trim(), skills: skills.val(), certs: certs.val(), langs: langs.val() };
       if (!v.name || (!v.email && !v.phone) || !v.major || !v.edu || !v.nat || !v.age) { msg.className = 'state err'; msg.textContent = 'الاسم، ووسيلة تواصل، والتخصص، والمؤهل، والجنسية، والعمر مطلوبة.'; return; }
       if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) { msg.className = 'state err'; msg.textContent = 'الإيميل غير صحيح.'; return; }
@@ -316,7 +342,7 @@
       lead ? h('p', { class: 'note', text: lead }) : null,
       filled ? h('p', { class: 'note', style: 'background:var(--accent-soft)', text: 'عبّينا لك اللي نعرفه من «زبدة». راجعه وعدّل اللي يحتاج، وكمّل الناقص.' }) : null,
       h('div', { class: 'grid2' }, field('الاسم', F1.name), field('المدينة', F1.city), field('الإيميل', F1.email), field('الجوال', F1.phone), field('الجنسية', F1.nat), field('العمر', F1.age)),
-      h('div', { class: 'grid2' }, field('التخصص', F1.major), field('المؤهل', F1.edu), field('الجامعة أو المعهد', F1.uni, 'اختياري'), field('الخبرة', F1.expYears)),
+      h('div', { class: 'grid2' }, field('التخصص', F1.major), field('المؤهل', F1.edu), field('الجامعة أو الكلية', F1.uni, 'تتغير القائمة حسب المدينة'), field('الخبرة', F1.expYears)),
       field('المهارات', skills, 'اختر كل اللي تتقنه، وإذا ما لقيت مهارتك اضغط «غير ذلك»'), field('اللغات', langs),
       field('الشهادات والدورات', certs, 'اكتبها بنفسك، كل وحدة لحالها'),
       field('نبذة قصيرة', F1.about, 'اختياري، 600 حرف'), field('روابط', F1.links, 'اختياري'),
