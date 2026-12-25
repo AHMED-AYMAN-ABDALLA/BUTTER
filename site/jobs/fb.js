@@ -5,12 +5,15 @@
   const DB = 'https://footba-2993c-default-rtdb.firebaseio.com';
   const ID = 'https://identitytoolkit.googleapis.com/v1/accounts:';
   const ST = 'https://securetoken.googleapis.com/v1/token';
-  let KEY = '';
+  /* the project's public Web API key (safe to ship: access is decided by the database rules, not by this key).
+     The admin page can also set or replace it at study/siteFlags/jobs/apiKey without a new upload. */
+  const KEY0 = '';
+  let KEY = KEY0;
   const store = (remember) => remember ? localStorage : sessionStorage;
   const enc = p => p.split('/').map(encodeURIComponent).join('/');
 
   async function flags() {
-    try { const r = await fetch(`${DB}/study/siteFlags/jobs.json`, { cache: 'no-store' }); const j = r.ok ? await r.json() : null; if (j && typeof j.apiKey === 'string') KEY = j.apiKey; return j || {}; }
+    try { const r = await fetch(`${DB}/study/siteFlags/jobs.json`, { cache: 'no-store' }); const j = r.ok ? await r.json() : null; if (j && typeof j.apiKey === 'string' && j.apiKey) KEY = j.apiKey; return j || {}; }
     catch (e) { return {}; }
   }
   async function idt(path, body) {
