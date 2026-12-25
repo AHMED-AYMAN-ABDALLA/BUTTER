@@ -172,7 +172,7 @@
       list(j.skills).length ? sec('المهارات', h('div', { class: 'chips' }, list(j.skills).map(s => h('span', { class: 'tag', text: s })))) : null,
       list(j.perks).length ? sec('المزايا', ul(list(j.perks))) : null,
       profReady(S.prof) && !applied ? h('div', { class: 'note', style: 'background:var(--accent-soft)' }, 'بيوصل للجهة ملفك: ', h('b', { text: [S.prof.name, S.prof.major, S.prof.edu].filter(Boolean).join(' · ') }), S.prof.cv ? ' + سيرتك' : '', ' · ', h('button', { type: 'button', class: 'link', onclick: () => profileSheet(), text: 'عدّل ملفي' })) : null,
-      h('p', { class: 'note', text: 'تتواصل معك الجهة مباشرة. «زبدة» ما تطلب منك أي رسوم، وما توظّف بنفسها. إذا أحد طلب منك فلوس مقابل وظيفة، لا تدفع وبلّغنا.' }),
+      h('p', { class: 'note', text: 'تتواصل معك الجهة مباشرة. «زبدة» تعرض الوظيفة بس، وما توظّف ولا تطلب منك أي رسوم.' }), disclaimer(),
     ], [ap, sv, h('span', { class: 'sp' }), share]);
   }
 
@@ -195,7 +195,7 @@
     try { const me = await ensureMe(); if (S.saved[id]) { await F.del(`jobs/saved/${me.uid}/${id}`, 'a'); delete S.saved[id]; } else { await F.put(`jobs/saved/${me.uid}/${id}`, F.NOW, 'a'); S.saved[id] = Date.now(); } drawList(); if (S.tab === 'saved') drawSaved(); }
     catch (e) { toast('ما انحفظت. حاول مرة ثانية.'); }
   }
-  const profReady = p => p && p.name && (p.email || p.phone) && p.major && p.edu;
+  const profReady = p => p && p.name && (p.email || p.phone) && p.major && p.edu && p.nat && p.age;
 
   async function apply(id, btn) {
     const j = S.jobs[id]; if (!j) return;
@@ -204,7 +204,7 @@
       const me = await ensureMe();
       if (!S.prof) S.prof = await F.read(`jobs/profiles/${me.uid}`, 'a').catch(() => null);
       if (!profReady(S.prof)) { btn.disabled = false; return profileSheet(() => apply(id, btn), 'قبل أول تقديم، عبّ ملفك مرة وحدة. بعدها كل تقديم بضغطة.'); }
-      const snap = pick(S.prof, ['name', 'email', 'phone', 'city', 'major', 'edu', 'uni', 'expYears', 'skills', 'certs', 'langs', 'about', 'links']);
+      const snap = pick(S.prof, ['name', 'email', 'phone', 'city', 'major', 'edu', 'uni', 'nat', 'age', 'expYears', 'skills', 'certs', 'langs', 'about', 'links']);
       await F.put(`jobs/grant/${me.uid}/${j.org}`, true, 'a');
       await F.put(`jobs/apps/${id}/${me.uid}`, { st: 'new', at: F.NOW, p: snap, cv: !!(S.prof.cv && S.prof.cv.n) }, 'a');
       await F.put(`jobs/myApps/${me.uid}/${id}`, { at: F.NOW, t: j.title, on: j.on || '' }, 'a');
@@ -252,23 +252,53 @@
     Object.keys(k).forEach(x => { if (k[x] === '' || k[x] === undefined || (Array.isArray(k[x]) && !k[x].length)) delete k[x]; });
     return k;
   }
+  /* choices instead of typing: a select with «غير ذلك» that opens a text box, and chips to tick with «غير ذلك» to add your own */
+  const OTHER = 'غير ذلك';
+  function selOther(items, v, ph) {
+    const has = v && items.includes(v);
+    const s = h('select', { class: 'inp' }, h('option', { value: '', text: ph || 'اختر' }), items.map(x => h('option', { value: x, text: x })), h('option', { value: OTHER, text: OTHER + '…' }));
+    const t = inp(has ? '' : v || '', { maxlength: '60', placeholder: 'اكتب هنا' }); t.style.marginTop = '6px';
+    s.value = has ? v : v ? OTHER : ''; t.hidden = s.value !== OTHER;
+    s.addEventListener('change', () => { t.hidden = s.value !== OTHER; if (!t.hidden) t.focus(); });
+    const box = h('div', null, s, t); box.val = () => s.value === OTHER ? t.value.trim() : s.value; return box;
+  }
+  function pickChips(items, values, max) {
+    let on = new Set(list(values)); const extra = [...on].filter(x => !items.includes(x));
+    const box = h('div', { class: 'chips pick' }), add = inp('', { maxlength: '40', placeholder: 'اكتب واضغط Enter' }); add.hidden = true; add.style.marginTop = '6px';
+    const all = () => items.concat(extra);
+    const draw = () => fill(box, all().map(x => h('button', { type: 'button', class: 'tag pk' + (on.has(x) ? ' acc' : ''), 'aria-pressed': String(on.has(x)), onclick: () => { on.has(x) ? on.delete(x) : (on.size < (max || 30) && on.add(x)); draw(); }, text: (on.has(x) ? '✓ ' : '') + x })),
+      h('button', { type: 'button', class: 'tag pk', 'aria-expanded': String(!add.hidden), onclick: () => { add.hidden = !add.hidden; draw(); if (!add.hidden) add.focus(); }, text: OTHER + ' +' }));
+    const put = () => { const v = add.value.replace(/[,،]/g, '').trim().slice(0, 40); if (v && !all().includes(v)) extra.push(v); if (v) on.add(v); add.value = ''; draw(); };
+    add.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); put(); } });
+    add.addEventListener('blur', () => { if (add.value.trim()) put(); });
+    draw(); const wrap = h('div', null, box, add); wrap.val = () => { if (add.value.trim()) put(); return all().filter(x => on.has(x)); }; return wrap;
+  }
+  const SKILLS = ['Microsoft Excel', 'Microsoft Word', 'PowerPoint', 'تحليل البيانات', 'Power BI', 'SQL', 'Python', 'Java', 'JavaScript', 'HTML و CSS', 'الشبكات', 'الأمن السيبراني', 'الدعم الفني', 'التصميم الجرافيكي', 'Figma', 'Photoshop',
+    'التسويق الرقمي', 'إدارة المشاريع', 'المحاسبة', 'SAP أو ERP', 'إدخال البيانات', 'خدمة العملاء', 'المبيعات', 'التواصل', 'العمل الجماعي', 'حل المشكلات', 'إدارة الوقت', 'القيادة', 'العرض والتقديم', 'الكتابة', 'الترجمة'];
+  const LANGS = ['العربية', 'الإنجليزية', 'الفرنسية', 'الأوردو', 'الهندية', 'التركية', 'الصينية'];
+  const NATS = ['سعودي', 'مصري', 'يمني', 'سوداني', 'أردني', 'سوري', 'فلسطيني', 'لبناني', 'عراقي', 'مغربي', 'تونسي', 'جزائري', 'باكستاني', 'هندي', 'بنغلاديشي', 'فلبيني', 'إندونيسي'];
+  const AGES = ['أقل من 20', '20 إلى 24', '25 إلى 29', '30 إلى 34', '35 إلى 39', '40 إلى 49', '50 فأكثر'];
+  const EXPS = [['0', 'بدون خبرة'], ['1', 'سنة'], ['2', 'سنتين'], ['3', '3 سنوات'], ['4', '4 سنوات'], ['5', '5 سنوات'], ['7', '6 إلى 9 سنوات'], ['10', '10 سنوات فأكثر']];
   function profileSheet(after, lead, forced) {
     const kn = known(), p = Object.assign({}, kn, S.prof || {});
     const filled = !S.prof && Object.keys(kn).some(x => !['edu', 'langs'].includes(x));
     const F1 = { name: inp(p.name, { maxlength: '80', autocomplete: 'name' }), email: inp(p.email, { type: 'email', maxlength: '120', autocomplete: 'email', dir: 'ltr' }), phone: inp(p.phone, { type: 'tel', maxlength: '20', autocomplete: 'tel', dir: 'ltr', placeholder: '05xxxxxxxx' }),
-      city: sel(CFG.cities, p.city), major: inp(p.major, { maxlength: '60', list: 'zjMaj', placeholder: 'اختر أو اكتب تخصصك' }), edu: sel(EDUS, p.edu), uni: inp(p.uni, { maxlength: '80' }),
-      expYears: inp(p.expYears, { type: 'number', min: '0', max: '45', inputmode: 'numeric' }), about: h('textarea', { class: 'inp', maxlength: '600', rows: '3' }), links: inp(p.links, { maxlength: '200', dir: 'ltr', placeholder: 'LinkedIn أو GitHub' }) };
+      city: selOther(CFG.cities, p.city), major: selOther(CFG.majors.filter(m => m !== 'أي تخصص'), p.major), edu: sel(EDUS, p.edu), uni: inp(p.uni, { maxlength: '80' }),
+      nat: selOther(NATS, p.nat), age: sel(AGES, p.age),
+      expYears: h('select', { class: 'inp' }, EXPS.map(([v, t]) => h('option', { value: v, text: t }))),
+      about: h('textarea', { class: 'inp', maxlength: '600', rows: '3' }), links: inp(p.links, { maxlength: '200', dir: 'ltr', placeholder: 'LinkedIn أو GitHub' }) };
+    { const e = +p.expYears || 0; F1.expYears.value = String(EXPS.map(x => +x[0]).filter(x => x <= e).pop() || 0); }
     F1.about.value = p.about || '';
-    const skills = chipInput(p.skills, 'اكتب مهارة واضغط Enter'), certs = chipInput(p.certs, 'شهادة أو دورة'), langs = chipInput(p.langs || ['العربية'], 'لغة');
+    const skills = pickChips(SKILLS, p.skills), certs = chipInput(p.certs, 'اكتب الشهادة أو الدورة واضغط Enter'), langs = pickChips(LANGS, p.langs || ['العربية'], 10);
     let cvFile = null;
     const cvName = h('b', { text: p.cv && p.cv.n ? p.cv.n : 'ما رفعت سيرة للحين' });
     const cvIn = h('input', { type: 'file', accept: '.pdf,.docx,.png,.jpg,.jpeg,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/png,image/jpeg', hidden: true, onchange: e => { const f = e.target.files[0]; if (!f) return; if (f.size > 2 * 1024 * 1024) { toast('حجم الملف أكبر من 2MB.'); e.target.value = ''; return; } cvFile = f; cvName.textContent = f.name; } });
     const msg = h('p', { class: 'state', role: 'status' });
     const save = h('button', { type: 'button', class: 'btn', text: after ? 'احفظ وقدّم' : 'احفظ' });
     save.onclick = async () => {
-      const v = { name: F1.name.value.trim(), email: F1.email.value.trim(), phone: F1.phone.value.replace(/[^\d+]/g, ''), city: F1.city.value, major: F1.major.value, edu: F1.edu.value, uni: F1.uni.value.trim(),
-        expYears: Math.max(0, Math.min(45, parseInt(F1.expYears.value, 10) || 0)), about: F1.about.value.trim(), links: F1.links.value.trim(), skills: skills.val(), certs: certs.val(), langs: langs.val() };
-      if (!v.name || (!v.email && !v.phone) || !v.major || !v.edu) { msg.className = 'state err'; msg.textContent = 'الاسم، ووسيلة تواصل، والتخصص، والمؤهل مطلوبة.'; return; }
+      const v = { name: F1.name.value.trim(), email: F1.email.value.trim(), phone: F1.phone.value.replace(/[^\d+]/g, ''), city: F1.city.val(), major: F1.major.val(), edu: F1.edu.value, uni: F1.uni.value.trim(),
+        nat: F1.nat.val(), age: F1.age.value, expYears: +F1.expYears.value || 0, about: F1.about.value.trim(), links: F1.links.value.trim(), skills: skills.val(), certs: certs.val(), langs: langs.val() };
+      if (!v.name || (!v.email && !v.phone) || !v.major || !v.edu || !v.nat || !v.age) { msg.className = 'state err'; msg.textContent = 'الاسم، ووسيلة تواصل، والتخصص، والمؤهل، والجنسية، والعمر مطلوبة.'; return; }
       if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) { msg.className = 'state err'; msg.textContent = 'الإيميل غير صحيح.'; return; }
       save.disabled = true; msg.className = 'state'; msg.textContent = 'جاري الحفظ…';
       try {
@@ -283,17 +313,24 @@
       } catch (e) { save.disabled = false; msg.className = 'state err'; msg.textContent = 'ما انحفظ. تأكد من الاتصال وحاول مرة ثانية.'; }
     };
     const d = sheet(forced ? 'جهّز ملفك للتقديم' : 'ملفي', [
-      h('datalist', { id: 'zjMaj' }, CFG.majors.filter(m => m !== 'أي تخصص').map(m => h('option', { value: m }))),
       lead ? h('p', { class: 'note', text: lead }) : null,
       filled ? h('p', { class: 'note', style: 'background:var(--accent-soft)', text: 'عبّينا لك اللي نعرفه من «زبدة». راجعه وعدّل اللي يحتاج، وكمّل الناقص.' }) : null,
-      h('div', { class: 'grid2' }, field('الاسم', F1.name), field('المدينة', F1.city), field('الإيميل', F1.email), field('الجوال', F1.phone)),
-      h('div', { class: 'grid2' }, field('التخصص', F1.major), field('المؤهل', F1.edu), field('الجامعة أو المعهد', F1.uni, 'اختياري'), field('سنوات الخبرة', F1.expYears)),
-      field('المهارات', skills, 'مثل: Excel، Python، خدمة العملاء'), h('div', { class: 'grid2' }, field('الشهادات والدورات', certs), field('اللغات', langs)),
+      h('div', { class: 'grid2' }, field('الاسم', F1.name), field('المدينة', F1.city), field('الإيميل', F1.email), field('الجوال', F1.phone), field('الجنسية', F1.nat), field('العمر', F1.age)),
+      h('div', { class: 'grid2' }, field('التخصص', F1.major), field('المؤهل', F1.edu), field('الجامعة أو المعهد', F1.uni, 'اختياري'), field('الخبرة', F1.expYears)),
+      field('المهارات', skills, 'اختر كل اللي تتقنه، وإذا ما لقيت مهارتك اضغط «غير ذلك»'), field('اللغات', langs),
+      field('الشهادات والدورات', certs, 'اكتبها بنفسك، كل وحدة لحالها'),
       field('نبذة قصيرة', F1.about, 'اختياري، 600 حرف'), field('روابط', F1.links, 'اختياري'),
       h('div', { class: 'f' }, h('span', { text: 'السيرة الذاتية' }), h('div', { class: 'file' }, cvName, h('button', { type: 'button', class: 'btn ghost sm', onclick: () => cvIn.click(), text: p.cv ? 'استبدل' : 'ارفع' }), cvIn), h('small', { class: 'muted', text: 'PDF أو Word أو صورة، حتى 2MB. تشوفها بس الجهات اللي تقدّم لها.' })),
-      h('p', { class: 'note', text: 'ما نسألك عن العمر أو الجنس أو الجنسية أو الحالة الاجتماعية أو صورتك، ولا تكتبها في ملفك. الجهات تشوف ملفك وسيرتك بس إذا قدّمت لها.' }),
+      disclaimer(),
     ], [save, msg, forced ? h('button', { type: 'button', class: 'link', style: 'margin-inline-start:auto', onclick: () => { d.close(); orgLogin(); }, text: 'أنت جهة؟ دخول الجهات' }) : null], forced);
   }
+  /* legal notice: «زبدة» shows the openings, the organization owns the hiring */
+  const DISC = ['«زبدة» منصة تعليمية تعرض فرص عمل وتدريب تنشرها جهات مسجّلة، وما هي طرف في التوظيف ولا وكيل عن أي جهة.',
+    'الجهة الناشرة هي المسؤولة وحدها عن صحة الإعلان، وشروطه، والراتب، والمقابلات، وقرار القبول أو الرفض، وعقد العمل، وكل ما يترتب عليه. ونشر الإعلان ما يعني إن «زبدة» توصي بالجهة أو تضمنها.',
+    '«زبدة» غير مسؤولة عن أي ضرر أو خسارة أو تعامل يصير بين المتقدم والجهة، داخل المنصة أو خارجها.',
+    'لما تضغط «قدّم» توافق إن ملفك وسيرتك يوصلون للجهة اللي قدّمت لها فقط. تقدر تسحب طلبك أو تحذف بياناتك متى ما تبي من «ملفي».',
+    'التوظيف عبر «زبدة» مجاني. لا تدفع أي مبلغ لأي جهة أو شخص مقابل وظيفة، وإذا طلب منك أحد فلوس بلّغنا من صفحة التواصل.'];
+  const disclaimer = short => h('details', { class: 'note disc' }, h('summary', { text: 'إخلاء مسؤولية' }), (short ? DISC.slice(0, 3) : DISC).map(t => h('p', { text: t })));
   const b64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = no; r.readAsDataURL(f); });
 
   async function drawMe() {
@@ -303,7 +340,7 @@
     const p = S.prof || {};
     fill(box, h('div', { class: 'panel' },
       h('div', { class: 'row' }, h('h2', { style: 'flex:1', text: p.name || 'ملفك' }), h('button', { type: 'button', class: 'btn sm', onclick: () => profileSheet(), text: p.name ? 'عدّل' : 'عبّ ملفي' })),
-      p.name ? h('div', { class: 'kv' }, [['التخصص', p.major], ['المؤهل', p.edu], ['المدينة', p.city], ['الخبرة', p.expYears ? `${fmt.format(p.expYears)} سنة` : 'بدون'], ['السيرة', p.cv ? p.cv.n : 'ما رفعت']].map(([a, b]) => h('div', null, h('small', { text: a }), h('b', { text: b || '—' })))) : null,
+      p.name ? h('div', { class: 'kv' }, [['التخصص', p.major], ['المؤهل', p.edu], ['المدينة', p.city], ['الجنسية', p.nat], ['العمر', p.age], ['الخبرة', p.expYears ? `${fmt.format(p.expYears)} سنة` : 'بدون'], ['السيرة', p.cv ? p.cv.n : 'ما رفعت']].map(([a, b]) => h('div', null, h('small', { text: a }), h('b', { text: b || '—' })))) : null,
       list(p.skills).length ? h('div', { class: 'chips' }, list(p.skills).map(s => h('span', { class: 'tag', text: s }))) : null),
       h('div', { class: 'panel', style: 'margin-top:14px' }, h('h3', { text: 'حسابك على هالجهاز' }),
         h('p', { class: 'muted', text: 'ملفك محفوظ على هالمتصفح. إذا مسحت بيانات المتصفح أو غيّرت الجهاز، تعبّيه من جديد.' }),
@@ -509,7 +546,7 @@
       field('التخصصات المناسبة', majors), field('الوصف', desc), field('المهام والمتطلبات', reqs), field('المهارات المطلوبة', skills, 'تدخل في درجة المطابقة'),
       field('متطلبات أساسية', must, 'تظهر للمتقدم بوضوح، وتنعرض عندكم لحالها جنب كل متقدم. ما يُرفض أحد تلقائيًا.'), h('div', { class: 'grid2' }, field('شهادات مفضلة', certs), field('المزايا', perks)),
       h('div', { class: 'grid2' }, field('الراتب', sal), field('آخر موعد للتقديم', cl, 'اختياري')),
-      h('p', { class: 'note', text: 'لا تطلب في الإعلان عمرًا أو جنسًا أو جنسية أو حالة اجتماعية أو صورة. أي إعلان فيه رسوم على المتقدم يُحذف.' })], foot);
+      h('p', { class: 'note', text: 'الجهة مسؤولة عن صحة إعلانها وكل إجراءات التوظيف. أي إعلان فيه رسوم على المتقدم يُحذف.' })], foot);
   }
   async function savePost(id, v, status) {
     const isNew = !id; id = id || 'j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -540,7 +577,7 @@
       h('div', { class: 'orgtop' }, h('button', { type: 'button', class: 'btn ghost sm', onclick: () => { O.cur = ''; O.fil = 'all'; drawOrg(); }, text: '→ وظائفكم' }), h('h1', { text: p.title }),
         O.org.ai && A.length ? h('button', { type: 'button', class: 'btn', id: 'aiAll', onclick: () => analyzeAll(j), text: 'حلّل السير' }) : null),
       h('p', { class: 'state', id: 'ostate', role: 'status' }),
-      O.org.ai ? h('p', { class: 'note', text: 'درجة المطابقة تساعدكم ترتّبون، وما ترفض أحد. التحليل يصير في متصفحكم، والسيرة ما تطلع لأي خدمة خارجية. ما نقرأ ولا نستخدم العمر أو الجنس أو الصورة أو الجنسية أو الحالة الاجتماعية.' }) : null,
+      O.org.ai ? h('p', { class: 'note', text: 'درجة المطابقة تساعدكم ترتّبون، وما ترفض أحد. التحليل يصير في متصفحكم، والسيرة ما تطلع لأي خدمة خارجية. الدرجة ما تعتمد على العمر ولا الجنسية.' }) : null,
       h('div', { class: 'row', style: 'margin:10px 0' }, h('div', { class: 'seg', role: 'group', 'aria-label': 'تصفية حسب الحالة' }, segBtn('all', 'الكل'), segBtn('new', 'جديد'), segBtn('review', 'مراجعة'), segBtn('short', 'مختصرة'), segBtn('accepted', 'مقبول'), segBtn('rejected', 'مستبعد')),
         O.org.ai ? h('select', { class: 'inp', style: 'width:auto;min-height:38px', onchange: e => { O.sort = e.target.value; drawApplicants(j); } }, h('option', { value: 'score', text: 'الأعلى مطابقة', selected: O.sort === 'score' }), h('option', { value: 'new', text: 'الأحدث', selected: O.sort === 'new' })) : null,
         h('span', { style: 'flex:1' }), A.length ? h('button', { type: 'button', class: 'btn ghost sm', onclick: () => exportCsv(j), text: 'تنزيل CSV' }) : null),
@@ -594,7 +631,7 @@
       try { if (stSel.value !== O.apps[j][uid].st) await setStatus(j, uid, stSel.value); if (nt.value.trim() !== note) { await F.put(`jobs/od/${O.id}/notes/${j}/${uid}`, nt.value.trim() || null, 'o'); (O.notes[j] = O.notes[j] || {})[uid] = nt.value.trim(); } d.close(); drawApplicants(j); toast('انحفظ.'); }
       catch (e) { saveB.disabled = false; toast('ما انحفظ.'); } } });
     const d = sheet(P.name || 'متقدم', [
-      h('div', { class: 'kv' }, [['التخصص', P.major], ['المؤهل', P.edu], ['الجامعة', P.uni], ['الخبرة', P.expYears ? `${fmt.format(P.expYears)} سنة` : 'بدون'], ['المدينة', P.city], ['قدّم', ago(a.at)]].filter(x => x[1]).map(([k, v]) => h('div', null, h('small', { text: k }), h('b', { text: v })))),
+      h('div', { class: 'kv' }, [['التخصص', P.major], ['المؤهل', P.edu], ['الجامعة', P.uni], ['الجنسية', P.nat], ['العمر', P.age], ['الخبرة', P.expYears ? `${fmt.format(P.expYears)} سنة` : 'بدون'], ['المدينة', P.city], ['قدّم', ago(a.at)]].filter(x => x[1]).map(([k, v]) => h('div', null, h('small', { text: k }), h('b', { text: v })))),
       h('div', { class: 'kv' }, P.email ? h('div', null, h('small', { text: 'الإيميل' }), h('a', { class: 'en', href: 'mailto:' + P.email, text: P.email })) : null, P.phone ? h('div', null, h('small', { text: 'الجوال' }), h('a', { class: 'en', href: 'tel:' + P.phone, text: P.phone })) : null, P.links ? h('div', null, h('small', { text: 'روابط' }), h('span', { class: 'en', text: P.links })) : null),
       list(P.skills).length ? sec('المهارات', h('div', { class: 'chips' }, list(P.skills).map(s => h('span', { class: 'tag', text: s })))) : null,
       list(P.certs).length ? sec('الشهادات والدورات', ul(list(P.certs))) : null,
@@ -613,7 +650,7 @@
   function exportCsv(j) {
     const A = Object.entries(O.apps[j] || {}), ai = O.ai[j] || {};
     const esc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-    const rows = [['الاسم', 'الإيميل', 'الجوال', 'التخصص', 'المؤهل', 'الخبرة', 'المدينة', 'المهارات', 'الحالة', 'المطابقة', 'الأساسيات', 'تاريخ التقديم']].concat(A.map(([u, a]) => { const P = a.p || {}, r = ai[u]; return [P.name, P.email, P.phone, P.major, P.edu, P.expYears, P.city, list(P.skills).join('، '), ST[a.st], r ? r.score : '', r ? (r.mustOk ? 'تحقق' : 'ناقص') : '', a.at ? new Date(a.at).toISOString().slice(0, 10) : '']; }));
+    const rows = [['الاسم', 'الإيميل', 'الجوال', 'الجنسية', 'العمر', 'التخصص', 'المؤهل', 'الخبرة', 'المدينة', 'المهارات', 'الحالة', 'المطابقة', 'الأساسيات', 'تاريخ التقديم']].concat(A.map(([u, a]) => { const P = a.p || {}, r = ai[u]; return [P.name, P.email, P.phone, P.nat, P.age, P.major, P.edu, P.expYears, P.city, list(P.skills).join('، '), ST[a.st], r ? r.score : '', r ? (r.mustOk ? 'تحقق' : 'ناقص') : '', a.at ? new Date(a.at).toISOString().slice(0, 10) : '']; }));
     const blob = new Blob(['\ufeff' + rows.map(r => r.map(esc).join(',')).join('\n')], { type: 'text/csv;charset=utf-8' });
     const u = URL.createObjectURL(blob), x = h('a', { href: u, download: (O.posts[j].title || 'applicants') + '.csv' }); document.body.appendChild(x); x.click(); x.remove(); setTimeout(() => URL.revokeObjectURL(u), 6e4); audit('export', { j });
   }

@@ -163,3 +163,12 @@ table.t th{font-weight:600;color:var(--muted);font-size:.84rem}
 .soon{min-height:70vh;display:grid;place-items:center;text-align:center;padding:30px}
 .soon h1{font-size:2rem;margin-bottom:8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.chips.pick{gap:8px}
+.tag.pk{cursor:pointer;font:inherit;font-size:.88rem;padding:6px 12px;min-height:36px}
+.tag.pk.acc{font-weight:600}
+details.disc{padding:0}
+details.disc summary{cursor:pointer;padding:10px 12px;font-weight:600;color:var(--ink)}
+details.disc p{padding:0 12px 8px}
+.foot{margin-top:28px;padding:16px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
+.foot p{margin-bottom:6px}
