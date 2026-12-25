@@ -45,9 +45,9 @@
     const fl = await F.flags();
     const preview = /[?&]preview=1/.test(location.search);
     if (!fl.on && !preview) { $('soon').hidden = false; return; }
-    if (!F.key()) { $('soon').hidden = false; fill($('soonMsg'), 'القسم يتجهّز. ارجع لاحقًا.'); return; }
+    if (!F.key() && !preview) { $('soon').hidden = false; fill($('soonMsg'), 'القسم يتجهّز. ارجع لاحقًا.'); return; }
     $('app').hidden = false;
-    if (preview && !fl.on) $('pvw').hidden = false;
+    if (preview && !fl.on) { $('pvw').hidden = false; if (!F.key()) $('pvw').textContent = 'معاينة: القسم مخفي عن الطلاب. مفتاح Firebase ما انحط للحين، فتقدر تتصفح الشكل بس، والتقديم ودخول الجهات يشتغلون بعد ما تكمّل «جاهزية القسم» في الأدمن.'; }
     try { const c = await F.read('jobs/config'); if (c) CFG = Object.assign(CFG, c, { cities: list(c.cities).length ? list(c.cities) : DEF.cities, majors: list(c.majors).length ? list(c.majors) : DEF.majors }); } catch (e) {}
     fillFilters();
     wire();
@@ -355,6 +355,7 @@
     const go = async () => {
       const user = u.value.trim().toLowerCase();
       if (!USER_RE.test(user) || !p.value) { m.className = 'state err'; m.textContent = 'اكتب اسم المستخدم وكلمة المرور.'; return; }
+      if (!F.key()) { m.className = 'state err'; m.textContent = 'دخول الجهات يشتغل بعد إعداد القسم من الأدمن.'; return; }
       b.disabled = true; m.className = 'state'; m.textContent = 'جاري الدخول…';
       try {
         const email = await F.read(`jobs/logins/${user}`);
@@ -364,7 +365,7 @@
         d.close(); openOrg(true);
       } catch (e) {
         b.disabled = false; m.className = 'state err';
-        m.textContent = /TOO_MANY/.test(e.code || '') ? 'محاولات كثيرة. انتظر شوي وحاول.' : /DISABLED/.test(e.code || '') ? 'الحساب موقوف.' : 'اسم المستخدم أو كلمة المرور غير صحيحة.';
+        m.textContent = e.message === 'nokey' ? 'دخول الجهات يشتغل بعد إعداد القسم من الأدمن.' : /TOO_MANY/.test(e.code || '') ? 'محاولات كثيرة. انتظر شوي وحاول.' : /DISABLED/.test(e.code || '') ? 'الحساب موقوف.' : 'اسم المستخدم أو كلمة المرور غير صحيحة.';
       }
     };
     b.onclick = go; p.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
