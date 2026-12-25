@@ -262,18 +262,20 @@
   /* ---------- site switches from the admin page (study/siteFlags, read-only for everyone) ---------- */
   const FK = 'zb-flags-v1';
   /* Fail closed: collections stay hidden unless the admin page has explicitly set hidePast to false and the flag is readable. */
-  let FL = (() => { const o = load(FK); return { hidePast: !(o && o.hidePast === false) }; })();
+  let FL = (() => { const o = load(FK); return { hidePast: !(o && o.hidePast === false), jobs: !!(o && o.jobs) }; })();
   async function flagsLoad() {
     try {
       const r = await fetch(`${DB}/siteFlags.json`, { cache: 'no-store' });
-      const o = r.ok ? await r.json() : null, n = { hidePast: !(o && o.hidePast === false) };
-      if (n.hidePast !== FL.hidePast) { FL = n; try { localStorage.setItem(FK, JSON.stringify(FL)); } catch (e) {} try { window.dispatchEvent(new CustomEvent('zflags')); } catch (e) {} }
+      const o = r.ok ? await r.json() : null, n = { hidePast: !(o && o.hidePast === false), jobs: !!(o && o.jobs && o.jobs.on === true) };
+      if (n.hidePast !== FL.hidePast || n.jobs !== FL.jobs) { FL = n; try { localStorage.setItem(FK, JSON.stringify(FL)); } catch (e) {} try { window.dispatchEvent(new CustomEvent('zflags')); } catch (e) {} }
     } catch (e) {}
   }
   /* Controlled only from the private admin page (it alone can write study/siteFlags). */
   const hidePast = () => FL.hidePast;
+  /* «الوظائف» stays hidden until the admin page turns study/siteFlags/jobs/on to true */
+  const jobsOn = () => FL.jobs;
 
-  const ZScope = { KEY, hidePast, active, on, put, clear, revive, all: () => D, count, anyActive, open, toast, style, backup, restore, hook: null };
+  const ZScope = { KEY, hidePast, jobsOn, active, on, put, clear, revive, all: () => D, count, anyActive, open, toast, style, backup, restore, hook: null };
   window.ZScope = ZScope;
   setTimeout(restore, 1500);
   flagsLoad();
