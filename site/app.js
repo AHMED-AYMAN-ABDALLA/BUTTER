@@ -1875,7 +1875,7 @@ function openExt(view) {
     w.appendChild(ld); f.addEventListener('load', () => ld.remove(), { once: true });
     window.__extLoad(cid0).then(src => {
       if (document.getElementById('extframe') !== f) return;
-      extSyncPrefs(cid0); f.srcdoc = src; setTimeout(() => Plan.paintStrip(), 0);
+      extSyncPrefs(cid0); f.srcdoc = ziInject(src); setTimeout(() => Plan.paintStrip(), 0);
     }).catch(() => { ld.textContent = T('تعذّر تحميل المادة. تأكد من الاتصال وحدّث الصفحة.', 'Could not load the course. Check your connection and reload.'); });
     w.querySelector('[data-extback]').addEventListener('click', () => { const p = EXT[COURSE] && EXT[COURSE].parent; if (p) { closeExt(); selectCourse(p); } else toLanding(); });
   }
@@ -4405,6 +4405,11 @@ function datesBtn() {
 function careerPage() { try { const c = curMajor().col.id; return c === 'bus' ? 'career-bus.html' : c === 'soc' ? 'career-soc.html' : 'career.html'; } catch (e) { return 'career.html'; } }
 function careerBtn() {
   return `<button type="button" class="gear plbtn carbtn" onclick="location.href=careerPage()" aria-label="${T('مساري المهني', 'My career path')}" title="${T('مساري المهني', 'My career path')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h9"/><path d="m15.5 2.5 2.5 2.5-2.5 2.5"/></svg><span>${T('مساري المهني', 'My career')}</span></button>`;
+}
+/* the course frames get the same emoji-to-icon script as the pages */
+function ziInject(src) {
+  try { const el = document.querySelector('script[src^="zi.js"]'), u = el ? el.getAttribute('src') : 'zi.js', tag = `<script src="${u}"><\/script>`;
+    return /<\/head>/i.test(src) ? src.replace(/<\/head>/i, tag + '</head>') : tag + src; } catch (e) { return src; }
 }
 function jobsBtn() {
   if (!(window.ZScope && ZScope.jobsOn && ZScope.jobsOn())) return '';

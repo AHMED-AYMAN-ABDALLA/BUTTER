@@ -10,6 +10,7 @@
 (function () { var t = 'light'; try { var p = JSON.parse(localStorage.getItem('study-prefs') || 'null'); if (p && ['light', 'warm', 'dark'].indexOf(p.theme) >= 0) t = p.theme; } catch (e) {} document.documentElement.dataset.theme = t; })();
 </script>
 <link rel="stylesheet" href="jobs/jobs.css?v=1bee5dee16">
+<script src="zi.js?v=ec8acd7023"></script>
 </head>
 <body>
 <div class="soon" id="soon" hidden><div><h1>الوظائف</h1><p class="muted" id="soonMsg">قريبًا في «زبدة».</p><p style="margin-top:14px"><a class="btn ghost" href="index.html">ارجع إلى زبدة</a></p></div></div>
