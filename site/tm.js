@@ -10,7 +10,7 @@
   if (window.__TM) return; window.__TM = 1;
 
   const DATA_SRC = 'tm-data.js?v=2c81f8dc6c';
-  const DAY_START = 180;            // the adhkar day starts at 03:00, so a late witr counts for the same night
+  const DAY_START = 240;            // the adhkar day starts at 04:00, so a late witr still counts for the same night
   const TYPES = {
     morning: { label: 'أذكار الصباح', tab: 'morning', dur: 300 },
     evening: { label: 'أذكار المساء', tab: 'evening', dur: 240 },
@@ -44,7 +44,7 @@
   }
   const save = () => { try { localStorage.setItem(stKey, JSON.stringify(st)); } catch (e) {} };
   const pad = n => String(n).padStart(2, '0');
-  const mins = (d = new Date()) => (d.getHours() * 60 + d.getMinutes() - DAY_START + 1440) % 1440;   // minutes since 03:00
+  const mins = (d = new Date()) => (d.getHours() * 60 + d.getMinutes() - DAY_START + 1440) % 1440;   // minutes since 04:00
   const dayKey = () => { const d = new Date(Date.now() - DAY_START * 60000); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
   const tmin = s => { const m = /^(\d{1,2}):(\d{2})$/.exec(s || ''); return m ? (Number(m[1]) * 60 + Number(m[2]) - DAY_START + 1440) % 1440 : 0; };
   function rollDay() {
@@ -85,7 +85,7 @@
   const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 15.2A8.2 8.2 0 1 1 10.3 4.1a6.6 6.6 0 0 0 9.2 11.1z"/><path d="M17.2 3.2l.55 1.45 1.45.55-1.45.55-.55 1.45-.55-1.45-1.45-.55 1.45-.55z" fill="currentColor" stroke="none"/></svg>';
   const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-  const GEARI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M4.2 6.5l1.7 1.2M18.1 16.3l1.7 1.2M4.2 17.5l1.7-1.2M18.1 7.7l1.7-1.2"/></svg>';
+  const GEARI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
   const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   const BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>';
 
@@ -276,7 +276,7 @@
 
   /* ---------- the panel ---------- */
   let panel = null, back = null, tab = '', reader = false, prevFocus = null;
-  function nowTab() { const m = mins(); return m < 540 ? 'morning' : m < 720 ? 'tasbih' : m < 1020 ? 'evening' : 'night'; }
+  function nowTab() { const m = mins(); return m < 480 ? 'morning' : m < 660 ? 'tasbih' : m < 960 ? 'evening' : 'night'; }   // 04–12 morning, 12–15 dhikr, 15–20 evening, 20–04 night
   const TABS = [['now', 'الآن'], ['morning', 'الصباح'], ['evening', 'المساء'], ['night', 'الليل'], ['tasbih', 'المسبحة']];
   function openPanel(which) {
     load(); hideCard(true);
@@ -350,7 +350,7 @@
   function itemHTML(it) {
     const n = it.n || 1, c = Math.min(st.prog[it.id] || 0, n), done = isDone(it), long = (it.t || '').length > 230;
     const q = it.quran ? it.quran.map(x => x.v
-      ? `<div class="tm-q"><p class="tm-tx">${x.v.map((v, i) => `${esc(v)} <span class="tm-av">﴿${AR(i + 1)}﴾</span>`).join(' ')}</p><span class="tm-sn">سورة ${esc(x.s)}</span></div>`
+      ? `<div class="tm-q"><p class="tm-pre">${esc(D.mulk.basmala)}</p><p class="tm-tx">${x.v.map((v, i) => `${esc(v)} <span class="tm-av">﴿${AR(i + 1)}﴾</span>`).join(' ')}</p><span class="tm-sn">سورة ${esc(x.s)}</span></div>`
       : `<div class="tm-q"><p class="tm-tx">${esc(x.t)} <span class="tm-av">﴿${AR(x.a)}﴾</span></p><span class="tm-sn">سورة ${esc(x.s)}، الآية ${AR(x.a)}</span></div>`).join('') : '';
     const body = it.quran ? (it.pre ? `<p class="tm-pre">${esc(it.pre)}</p>` : '') + q : `<p class="tm-tx${long ? ' clip' : ''}">${esc(it.t)}</p>`;
     const cnt = n > 1 ? `${it.each ? 'كل سورة ' : ''}${done ? '✓ ' : ''}${c}/${n}` : (done ? '✓ تم' : 'مرة');
@@ -393,7 +393,7 @@
       <label><input type="checkbox" data-s="btn"${st.btn ? ' checked' : ''}><span>زر الهلال في الأعلى<small>لو أخفيته، ترجّعه من قائمة «المزيد».</small></span></label>
       <div class="tm-srow"><span>شكل التذكير</span><button type="button" class="tm-pill pri" data-a="demo">عرض مثال</button></div>
       <div class="tm-srow"><span>تقدّم اليوم</span><button type="button" class="tm-pill" data-a="reset">بدء من جديد</button></div>
-      <p class="tm-foot">تُحفظ إعداداتك وتقدّمك على هذا الجهاز لحسابك في زبدة، ويبدأ يوم الأذكار الجديد الساعة 3 الفجر. الأذكار كلها متاحة لك حتى لو أوقفت التذكيرات.</p></div>`;
+      <p class="tm-foot">تُحفظ إعداداتك وتقدّمك على هذا الجهاز لحسابك في زبدة، ويبدأ يوم الأذكار الجديد الساعة 4 الفجر. الأذكار كلها متاحة لك حتى لو أوقفت التذكيرات.</p></div>`;
   }
   function onPanelClick(e) {
     const tb = e.target.closest('[data-tab]'); if (tb) { tab = tb.dataset.tab; reader = false; render(); return; }
