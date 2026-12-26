@@ -170,7 +170,7 @@
 .gear.tm-btn{width:auto;padding:0 .7rem 0 .75rem;display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}
 .tm-btn svg{width:1.15rem;height:1.15rem;flex:none}.tm-btn .tm-lbl{font-size:.84rem;line-height:1;color:var(--ink-2)}.tm-btn .tm-lbl svg{width:.85rem;height:.85rem}
 .tm-btn.tm-due{color:var(--accent);border-color:var(--accent)}
-.tm-top{position:fixed;z-index:45;top:var(--tm-top,.75rem);inset-inline:0;display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:0 .75rem;pointer-events:none;direction:rtl}
+.tm-top{position:fixed;z-index:5;top:var(--tm-top,.75rem);inset-inline:0;display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:0 .75rem;pointer-events:none;direction:rtl}
 .tm-top.off{visibility:hidden}
 .tm-card{pointer-events:auto;width:min(30rem,100%);display:flex;gap:.75rem;align-items:flex-start;
  padding:.8rem .9rem .75rem 1rem;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:0 12px 30px -16px var(--shadow);direction:rtl;font-family:var(--font-ar,var(--font));
