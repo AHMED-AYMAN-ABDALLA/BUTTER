@@ -304,7 +304,7 @@
   /* ---------- the cards at the top of the page ---------- */
   let top = null;
   function stack() {
-    if (!top || !top.isConnected) { top = document.createElement('div'); top.className = 'tm-top'; top.setAttribute('role', 'region'); top.setAttribute('aria-label', NAME); document.body.appendChild(top); }
+    if (!top || !top.isConnected) { top = document.createElement('div'); top.className = 'tm-top'; top.dataset.v = '3'; top.setAttribute('role', 'region'); top.setAttribute('aria-label', NAME); document.body.appendChild(top); }
     // sit just under the site's top bar when it is on screen
     const bar = document.querySelector('#app .bar'); let y = 12;
     if (bar) { const r = bar.getBoundingClientRect(); if (r.bottom > 0 && r.bottom < innerHeight / 2) y = Math.round(r.bottom + 8); }
@@ -623,6 +623,9 @@
     setInterval(tick, 30000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(tick, 1500); });
     addEventListener('resize', () => { if (top) stack(); });
+    // a site menu or dialog can open without touching #app's children: look again after every tap and key
+    const later = () => setTimeout(() => { if (top) vis(); }, 60);
+    document.addEventListener('click', later, true); document.addEventListener('keyup', later, true);
     addEventListener('scroll', () => { if (top && top.children.length) stack(); }, { passive: true });
     window.addEventListener('storage', e => { if (e.key === stKey) { st = null; load(); paintButton(); } });
     if (demo) setTimeout(preview, 1500);    // ?tm=demo shows every card and the bar button, for a look
