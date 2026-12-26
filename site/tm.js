@@ -143,7 +143,7 @@
 .tm-row .tm-ok{border-color:var(--ok);color:var(--ok)}
 .tm-row .tm-link{border:0;padding-inline:.3rem;color:var(--muted);font-size:.8rem}
 .tm-src{font-size:.78rem;color:var(--muted);margin:.45rem 0 0;line-height:1.6}
-.tm-src a{color:var(--accent)}
+.tm-src a,.tm-foot a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
 .tm-reader .tm-tx{font-size:1.15rem;line-height:2.25}
 .tm-bas{text-align:center;font-size:1.1rem;margin:.3rem 0 .6rem;color:var(--ink-2)}
 .tm-tas{display:grid;justify-items:center;gap:.7rem;padding:.6rem 0 1rem}
@@ -312,7 +312,7 @@
   }
   function ringSVG(p, r = 16, w = 3.2) {
     const c = 2 * Math.PI * r;
-    return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="${r}" fill="none" stroke="var(--line)" stroke-width="${w}"/><circle cx="20" cy="20" r="${r}" fill="none" stroke="var(--accent)" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(c * p / 100).toFixed(2)} ${c.toFixed(2)}"/></svg>`;
+    return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="${r}" fill="none" stroke="var(--line)" stroke-width="${w}"/>${p > 0 ? `<circle cx="20" cy="20" r="${r}" fill="none" stroke="var(--accent)" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(c * p / 100).toFixed(2)} ${c.toFixed(2)}"/>` : ''}</svg>`;
   }
   function headHTML() {
     const p = progress(), set = tab === 'settings';
