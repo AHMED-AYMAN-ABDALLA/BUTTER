@@ -557,7 +557,8 @@ const Finals = (() => {
   const HMON = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
   const DAY_EN = { 'الأحد': 'Sunday', 'الاثنين': 'Monday', 'الإثنين': 'Monday', 'الثلاثاء': 'Tuesday', 'الأربعاء': 'Wednesday', 'الخميس': 'Thursday' };
   const st = () => { let s = null; try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} return s && typeof s === 'object' ? Object.assign({ pick: {} }, s) : { pick: {} }; };
-  const put = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+  const put = s => { const o = Object.assign({}, s); delete o.off; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
+  const OFF = {};   // «إزالة» hides the notice for this page view only: it comes back when the page is loaded again
   /* business courses come compact (r = [g, section, date, start, room]) and are picked by section, not by instructor */
   const ROOM = v => { const k = /^K:([AB]):?([\d,]*)$/.exec(v), c = /^C:(.+)$/.exec(v);
     if (k) { const n = k[2] ? k[2].split(',').map(Number) : [], run = n.length > 2 && n.every((x, i) => !i || x === n[i - 1] + 1);
@@ -591,7 +592,7 @@ const Finals = (() => {
     const same = pool.length && pool.every(r => r.date === first.date && r.time === first.time);
     const mine = g && code && p.doc ? pool.filter(r => r.doc === p.doc) : [];
     const head = mine.length ? mine[0] : same ? first : null;
-    if (s.off && s.off[cid]) return '';   // the student removed the notice for this course
+    if (OFF[cid]) return '';   // the student removed the notice for this course, until the page is reloaded
     const offBtn = `<button type="button" class="text fxoff" data-fx="off" title="${T('إزالة الإشعار', 'Remove this notice')}" aria-label="${T('إزالة الإشعار', 'Remove this notice')}">${T('إزالة', 'Remove')} ✕</button>`;
     if (s.hide) return `<section class="fxp mini" id="fxp" dir="${DIR()}"><span aria-hidden="true">📅</span><span>${T('الفاينل', 'Final')}${head ? `: ${esc(when(head).split(' · ')[0])}${s.nocd ? '' : ` · ${left(head)}`}` : ''}</span>${head && !s.nocd ? `<button type="button" class="text fxcdx" data-fx="nocd" title="${T('أخفِ كم باقي', 'Hide the countdown')}" aria-label="${T('أخفِ كم باقي', 'Hide the countdown')}">✕</button>` : ''}<button type="button" class="text" data-fx="show">${T('اعرض', 'Show')} ▾</button>${offBtn}</section>`;
     const seg = (k, v, label, on) => `<button type="button" class="fxs${on ? ' on' : ''}" data-fx="${k}" data-v="${esc(v)}" aria-pressed="${on}">${label}</button>`;
@@ -630,7 +631,7 @@ const Finals = (() => {
   }
   function act(k, v) {
     const s = st(), p = s.pick[COURSE] = s.pick[COURSE] || {};
-    if (k === 'off') { s.off = Object.assign({}, s.off, { [COURSE]: 1 }); put(s); return paint(); }
+    if (k === 'off') { OFF[COURSE] = 1; return paint(); }
     if (k === 'hide') s.hide = true; else if (k === 'show') s.hide = false; else if (k === 'nocd') s.nocd = true; else if (k === 'cd') s.nocd = false;
     else if (k === 'g') { s.g = v; p.doc = ''; } else if (k === 'code') { p.code = v; p.doc = ''; } else if (k === 'doc') p.doc = v;
     put(s); paint();
