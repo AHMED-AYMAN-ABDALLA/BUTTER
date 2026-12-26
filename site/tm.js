@@ -353,6 +353,9 @@
     want.forEach(t => addCard(t, periodHTML(t)));
   }
   const hideStack = on => { if (top) top.classList.toggle('off', on); };
+  // the site's own menus and dialogs come first: the cards step aside while one is open
+  const covered = () => document.documentElement.classList.contains('plmodal') || !!document.querySelector('#app [aria-expanded="true"], #app [role="dialog"], body > [role="dialog"]:not(.tm-pan), #app .modal, body > .modal');
+  const vis = () => hideStack(!!panel || covered() || (signedIn() && busy()));
 
   /* a short Prophetic dua, or on Friday the salawat, when the student comes in or leaves a lesson */
   function banner() {
@@ -396,8 +399,8 @@
       if (ok && st.notif && 'Notification' in window && Notification.permission === 'granted' && !b) due().filter(t => !st.notified.includes(t)).slice(0, 1).forEach(notify);
       return;
     }
-    if (!ok) { if (top && !demo) top.remove(); wasBusy = null; entered = false; return; }
-    hideStack(b || !!panel);
+    if (!ok) { if (top && !demo) top.remove(); else vis(); wasBusy = null; entered = false; return; }
+    vis();
     if (!b) syncCards();
     // coming into the platform, or out of a lesson, quiz, exam or focus timer
     if (!b && (!entered || wasBusy)) { entered = true; setTimeout(banner, 900); }
@@ -606,12 +609,12 @@
   function start() {
     injectCSS(); load();
     let qp = ''; try { qp = new URLSearchParams(location.search).get('tm') || ''; } catch (e) {}
-    demo = qp === 'demo';
+    demo = qp === 'demo' || qp === 'fri';
     const app = document.getElementById('app');
     let q = false, tq = 0;
     const kick = () => {
       if (q) return; q = true;
-      requestAnimationFrame(() => { q = false; paintButton(); paintMenu(); });
+      requestAnimationFrame(() => { q = false; paintButton(); paintMenu(); if (top) vis(); });
       clearTimeout(tq); tq = setTimeout(tick, 400);          // leaving a lesson re-renders #app: look again soon after
     };
     if (app) new MutationObserver(kick).observe(app, { childList: true, subtree: true });
