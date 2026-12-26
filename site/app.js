@@ -4858,6 +4858,17 @@ const Reviews = (() => {
   const rude = v => { v = String(v || '').trim(); if (!v) return false; if (/[<>{}\[\]\\]/.test(v)) return true; try { return NameCheck.rudeText(v); } catch (e) { return false; } };
   const done = () => { try { return !!localStorage.getItem(KEY); } catch (e) { return false; } };
   const skipped = () => { try { return sessionStorage.getItem(SKIP) === '1'; } catch (e) { return false; } };
+  const markDone = s => { try { localStorage.setItem(KEY, JSON.stringify({ s: s || 0, t: Date.now() })); } catch (e) {} };
+  /* a student who rated before (on another device, or before the device was put back on their account) is never asked again:
+     once per browser session the server is asked whether study/reviews/{uid} exists. If it can't be read, the device flag decides. */
+  let srv = 'idle';
+  function serverCheck() {
+    if (srv !== 'idle') return; srv = 'busy';
+    let id = ''; try { id = Stats.uid(); } catch (e) {}
+    if (!/^[A-Za-z0-9_-]{22}$/.test(id)) { srv = 'done'; return; }
+    fetch(`${STATS_DB}/reviews/${id}/s.json`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null)
+      .then(v => { if (typeof v === 'number' && v >= 1) markDone(v); }).catch(() => {}).then(() => { srv = 'done'; show(); });
+  }
   const css = `.rvov{position:fixed;inset:0;z-index:9999;background:rgba(15,15,25,.55);display:flex;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(3px)}
 .rvbox{background:var(--surface,#fff);color:var(--ink,#222);border-radius:18px;max-width:420px;width:100%;padding:1.4rem 1.3rem 1.2rem;box-shadow:0 20px 60px rgba(0,0,0,.25);text-align:center}
 .rvbox h2{margin:.1rem 0 .3rem;font-size:1.25rem}.rvbox p{margin:.2rem 0 .8rem;color:var(--muted,#666);line-height:1.6;font-size:.95rem}
@@ -4867,6 +4878,7 @@ const Reviews = (() => {
 .rvbox textarea.bad{border-color:var(--bad,#b91c1c);background:var(--bad-soft,#fef2f2)}.rvbad{font-weight:700}
 .rvcnt{font-size:.78rem;color:var(--muted,#888);text-align:left;margin:.2rem 0 .6rem}.rverr{color:var(--bad,#b91c1c);font-size:.88rem;margin:.3rem 0}
 .rvsend{width:100%;padding:.75rem;border:0;border-radius:12px;background:var(--accent,#c2410c);color:var(--on-accent,#fff);font:inherit;font-weight:700;font-size:1rem;cursor:pointer}.rvsend[disabled]{opacity:.45;cursor:not-allowed}
+.rvbox p.rvkind{margin:.1rem 0 .6rem;padding:.45rem .7rem;border-radius:10px;background:color-mix(in srgb,var(--accent,#c2410c) 9%,transparent);color:var(--ink,#222);font-weight:600}
 .rvlater{background:none;border:0;color:var(--muted,#888);font:inherit;font-size:.85rem;margin-top:.6rem;cursor:pointer;text-decoration:underline}
 .rvstrip{margin:.4rem 0 1.1rem;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .rvhead{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;margin:.2rem 0 .5rem}.rvhead h2{font-size:1.05rem;margin:0}.rvhead small{color:var(--muted,#888)}
@@ -4896,6 +4908,7 @@ const Reviews = (() => {
       <p>${T('رأيك يهمنا ويساعدنا نطوّر المنصة. اختر عدد النجوم، والتعليق اختياري.', 'Your opinion helps us improve. Pick the stars; the comment is optional.')}</p>
       <div class="rvstars" role="radiogroup" aria-label="${T('عدد النجوم', 'Stars')}">${[1, 2, 3, 4, 5].map(n => `<button type="button" role="radio" aria-checked="${stars === n}" aria-label="${n}" data-rvs="${n}" class="${n <= stars ? 'on' : ''}">★</button>`).join('')}</div>
       <div class="rvlbl">${LBL()[stars]}</div>
+      <p class="rvkind">${T('رسالتك الطيبة لها أثر إيجابي', 'Your kind words make a real difference')} <span dir="ltr">❤ :)</span></p>
       <textarea id="rvtxt" maxlength="${MAXC}" placeholder="${T('اكتب رأيك أو تجربتك (اختياري)', 'Your opinion or experience (optional)')}">${esc(txt)}</textarea>
       <p class="rverr rvbad" role="alert" ${rude(txt) ? '' : 'hidden'}>⛔ ${BADMSG()}</p>
       <div class="rvcnt"><span id="rvn">${txt.length}</span> / ${MAXC}</div>
@@ -4917,6 +4930,7 @@ const Reviews = (() => {
   }
   function show() {
     if (open || done() || skipped() || !Stats.name() || Stats.banned() || !document.querySelector('#app .lvnav') || S.screen === 'ext' || document.getElementById('extwrap') || !studied()) return;
+    if (srv !== 'done') return serverCheck();
     style(); open = true;
     const ov = document.createElement('div'); ov.id = 'rvov'; ov.className = 'rvov'; document.body.appendChild(ov); paintBox();
     ov.addEventListener('click', onClick); ov.addEventListener('input', e => { if (e.target.id !== 'rvtxt') return; const n = document.getElementById('rvn'); if (n) n.textContent = e.target.value.length;
@@ -4936,8 +4950,8 @@ const Reviews = (() => {
     const rec = { s: stars, n: String(Stats.name() || '').slice(0, 30), t: { '.sv': 'timestamp' } }; if (c) rec.c = c;
     let r = 'error'; try { r = await Stats.post({ [`reviews/${Stats.uid()}`]: rec }); } catch (x) {}
     busy = false;
-    if (r === 'ok') { try { localStorage.setItem(KEY, JSON.stringify({ s: stars, t: Date.now() })); } catch (x) {} close(); toast(T('شكرًا! وصل تقييمك 💛', 'Thank you! Your rating was sent.')); return; }
-    if (r === 'denied') { try { sessionStorage.setItem(SKIP, '1'); } catch (x) {} close(); toast(T('شكرًا لك 💛', 'Thank you!')); return; }
+    if (r === 'ok') { markDone(stars); close(); toast(T('شكرًا! وصل تقييمك 💛', 'Thank you! Your rating was sent.')); return; }
+    if (r === 'denied') { markDone(stars); close(); toast(T('شكرًا لك 💛', 'Thank you!')); return; }
     err = r === 'denied' ? T('ما قدرنا نستقبل التقييم الحين.', 'We could not take the rating right now.') : T('ما قدرنا نرسل، تأكد من الاتصال وجرّب مرة ثانية.', 'Could not send. Check your connection and try again.');
     paintBox();
   }
