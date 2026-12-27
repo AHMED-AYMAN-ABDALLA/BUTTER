@@ -644,6 +644,9 @@ const Finals = (() => {
 const CourseUpdates = (() => {
   const KEY = 'study-course-updates-seen-v1', DAYS = 30;
   const LIST = [
+    { id: 'sec-2026-12-27', course: 'sec', date: '2026-12-27',
+      ar: 'انضاف الفصل 10 (Intruders) والفصل 11 (Firewalls): 38 درس و190 سؤال، بنفس طريقة باقي الفصول.',
+      en: 'Chapter 10 (Intruders) and Chapter 11 (Firewalls) are now in the course: 38 lessons and 190 questions, in the same format as the other chapters.' },
     { id: 'g-uni-2026-12-21', course: 'g-uni', date: '2026-12-21',
       ar: 'صارت المادة 13 درساً كاملة حسب ملفات المقرر، من مدخل الدراسة الجامعية إلى إدارة الاختبار، مع 171 سؤالاً و3 نماذج تدريبية.',
       en: 'The course now has all 13 lessons from the course files, from starting university to managing exams, with 171 questions and 3 practice models.' },
