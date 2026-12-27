@@ -1973,7 +1973,7 @@ function openExt(view) {
     w.appendChild(ld); f.addEventListener('load', () => ld.remove(), { once: true });
     window.__extLoad(cid0).then(src => {
       if (document.getElementById('extframe') !== f) return;
-      extSyncPrefs(cid0); f.srcdoc = ziInject(src); setTimeout(() => Plan.paintStrip(), 0);
+      extSyncPrefs(cid0); f.srcdoc = ziInject(uiLangInject(cid0, src)); setTimeout(() => Plan.paintStrip(), 0);
     }).catch(() => { ld.textContent = T('تعذّر تحميل المادة. تأكد من الاتصال وحدّث الصفحة.', 'Could not load the course. Check your connection and reload.'); });
     w.querySelector('[data-extback]').addEventListener('click', () => { const p = EXT[COURSE] && EXT[COURSE].parent; if (p) { closeExt(); selectCourse(p); } else toLanding(); });
   }
@@ -2140,16 +2140,35 @@ function extMatchTheme(f, w) {
 function extKeys(cid) {
   const m = /LK='([^']+)',TK='([^']+)'/.exec((window.__EXT_SRC || {})[cid] || ''); return m ? { lk: m[1], tk: m[2] } : null;
 }
+/* College of Business and College of Social Sciences rooms (ids b-… and s-…) get the interface-language switch
+   (ext-lang.js): عربي + English, عربي or English for the buttons and headings, while the explanation stays in the
+   language of the course book. Information Technology rooms are left exactly as they were. */
+function UILANG_ROOM(cid) { return /^[bs]-/.test(String(cid || '')); }
+var EXT_LANG_SRC = 'ext-lang.js?v=db37fab0ce';
+function uiLangInject(cid, src) {
+  if (!UILANG_ROOM(cid)) return src;
+  try {
+    const m = COURSE_META.find(x => x.id === cid) || {}, k = extKeys(cid) || {};
+    const cfg = JSON.stringify({ id: cid, lk: k.lk || '', en: m.en || '' }).replace(/</g, '\\u003c');
+    const tag = `<script>window.__ZB_UI=${cfg};<\/script><script src="${EXT_LANG_SRC}"><\/script>`;
+    return /<\/head>/i.test(src) ? src.replace(/<\/head>/i, tag + '</head>') : tag + src;
+  } catch (e) { return src; }
+}
+window.__zbUiLang = (cid, v) => {
+  if (!UILANG_ROOM(cid) || !['mix', 'ar', 'en'].includes(v)) return;
+  PREFS.lang = v === 'mix' ? 'both' : v; savePrefs(); applyPrefs();
+};
 function extSyncPrefs(cid) {
   const k = extKeys(cid); if (!k) return;
-  try { localStorage.setItem(k.lk, PREFS.lang === 'en' ? 'en' : 'mix'); localStorage.setItem(k.tk, PREFS.theme === 'light' ? 'light' : 'dark'); } catch (e) {}
+  try { localStorage.setItem(k.lk, UILANG_ROOM(cid) ? (PREFS.lang === 'en' ? 'ui-en' : PREFS.lang === 'ar' ? 'ar' : 'mix') : PREFS.lang === 'en' ? 'en' : 'mix'); localStorage.setItem(k.tk, PREFS.theme === 'light' ? 'light' : 'dark'); } catch (e) {}
 }
 function extReadPrefs(cid) {
   const k = extKeys(cid); if (!k) return;
   let l = null, t = null; try { l = localStorage.getItem(k.lk); t = localStorage.getItem(k.tk); } catch (e) {}
   if (t === 'light' && PREFS.theme !== 'light') PREFS.theme = 'light';
   else if (t === 'dark' && PREFS.theme === 'light') PREFS.theme = 'dark';
-  if (l === 'en') PREFS.lang = 'en'; else if (l === 'mix' && PREFS.lang === 'en') PREFS.lang = 'both';
+  if (UILANG_ROOM(cid)) { if (l === 'ui-en' || l === 'en') PREFS.lang = 'en'; else if (l === 'ar') PREFS.lang = 'ar'; else if (l === 'mix') PREFS.lang = 'both'; }
+  else if (l === 'en') PREFS.lang = 'en'; else if (l === 'mix' && PREFS.lang === 'en') PREFS.lang = 'both';
   savePrefs(); applyPrefs();
 }
 function closeExt() {
