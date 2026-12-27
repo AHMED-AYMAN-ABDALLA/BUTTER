@@ -142,7 +142,7 @@ function render(keep) {
   if (Stats.banned() || !Stats.name()) closeExt();
   if (Stats.banned()) { app.innerHTML = bannedHTML(); return; }
   if (!Stats.name() || S.nameEdit) { app.innerHTML = gateHTML(); const i = $('#nm'); if (i && !keep) setTimeout(() => i.focus(), 60); return; }
-  app.innerHTML = S.screen === 'dates' ? Dates.pageHTML() : S.screen === 'profile' ? Profile.html() : S.screen === 'plan' ? Plan.html() : S.screen === 'landing' || S.screen === 'ext' || !COURSE ? landingHTML() : S.screen === 'chapters' ? chaptersHTML() : S.screen === 'review' ? reviewHTML() : S.screen === 'home' ? homeHTML() : S.screen === 'summary' ? slideHTML() : specialHTML();
+  app.innerHTML = S.screen === 'dates' ? Dates.pageHTML() : S.screen === 'profile' ? Profile.html() : S.screen === 'plan' ? Plan.html() : S.screen === 'landing' || S.screen === 'ext' || !COURSE ? landingHTML() : S.screen === 'chapters' ? chaptersHTML() : S.screen === 'review' ? reviewHTML() : S.screen === 'home' ? homeHTML() : S.screen === 'summary' ? slideHTML() : S.screen === 'model' ? modelHTML() : specialHTML();
   { const b = app.querySelector('.bar'); if (b && Plan.has()) b.insertAdjacentHTML('afterend', Plan.strip()); }
   Plan.paintOverlays();
   if (window.__RV) { window.__RV.paint(app); window.__RV.show(); }
@@ -168,7 +168,7 @@ function chaptersHTML() {
     ${scopeBarHTML(engScopeTree(COURSE))}
     ${helloHTML()}
     <h2 class="sec">${T('الشباترات', 'Chapters')}</h2>
-    <ul class="slides">${rows}${extChildRowsHTML()}<li><button class="revrow" data-act="review"><span class="n">★</span>
+    <ul class="slides">${rows}${extChildRowsHTML()}${modelRowsHTML()}<li><button class="revrow" data-act="review"><span class="n">★</span>
       <span><span class="t">${T('مراجعة الفاينل', 'Final review')}</span><span class="m">${T('كل نقاط المادة في صفحة وحدة، فصل فصل', 'Every key point of the course on one page, chapter by chapter')}</span></span>
       <span class="s"></span><span class="go" aria-hidden="true">&rsaquo;</span></button></li></ul>`;
 }
@@ -176,19 +176,95 @@ function chaptersHTML() {
 /* Final review: every chapter and slide on one page; the points marked important first in each slide */
 function reviewHTML() {
   const pt = it => `<li class="${it.hot ? 'hot' : ''}">${it.h ? `<b>${bold(it.h)}</b>${it.ar || it.en ? ': ' : ''}` : ''}${showAr() && it.ar ? `<span dir="rtl" lang="ar">${bold(it.ar)}</span>` : ''}${(!it.ar || !showAr()) && it.en ? ` <span class="en" dir="ltr" lang="en">${bold(it.en)}</span>` : ''}</li>`;
-  const chs = CHAPTERS.filter(c => engChOn(c)).map(c => `<section class="rvch" id="rvc-${c.id}"><h2 class="sec">${c.label ? esc(c.label) + ' · ' : `${T('الفصل', 'Chapter')} ${c.num} · `}${esc(c.title)}</h2>
+  const one = S.rvCh && CHAPTERS.find(c => c.id === S.rvCh);
+  const chs = (one ? [one] : CHAPTERS.filter(c => engChOn(c))).map(c => `<section class="rvch" id="rvc-${c.id}"><h2 class="sec">${c.label ? esc(c.label) + ' · ' : `${T('الفصل', 'Chapter')} ${c.num} · `}${esc(c.title)}</h2>
     ${c.slides.map((sl, i) => { if (!engOn(i, c)) return ''; const its = (sl.items || []).filter(it => (it.ar || it.en || it.h)).sort((a, b) => (b.hot ? 1 : 0) - (a.hot ? 1 : 0));
       return `<details class="rvsl"${i === 0 ? ' open' : ''}><summary><span class="n">${i + 1}</span>${esc(sl.title)}</summary>
       ${sl.tl ? `<div class="take">${showEn() || !sl.tl.ar ? `<div>${esc(sl.tl.en || '')}</div>` : ''}${showAr() && sl.tl.ar ? arabic(sl.tl.ar) : ''}</div>` : ''}
       <ul class="rvpts" dir="${DIR()}">${its.map(pt).join('')}</ul>
       <button class="text" data-chap="${c.id}">${T('افتح الفصل', 'Open the chapter')} &rsaquo;</button></details>`; }).join('')}</section>`).join('');
   const m = COURSE_META.find(x => x.id === COURSE);
+  if (one) return `${barHTML(`<button class="text" data-act="home">&larr; ${T('الفصل', 'Chapter')} ${esc(one.num)}</button>`)}
+    <div class="kick">${esc(m.en)} · ${T('مراجعة الشابتر', 'Chapter review')}</div>
+    <h1>${T('مراجعة الشابتر', 'Chapter review')}: ${esc(one.title)}</h1>
+    <p class="lead">${T('كل سلايدات الفصل في صفحة وحدة. النقاط المهمة (★) أول كل سلايد.', 'Every slide of this chapter on one page. The important points (★) come first in each slide.')}</p>
+    ${chs}`;
   return `${barHTML(`<button class="text" data-act="chapters">&larr; ${T('كل الشباترات', 'All chapters')}</button>`)}
     <div class="kick">${esc(m.en)} · ${T('مراجعة الفاينل', 'Final review')}</div>
     <h1>${T('مراجعة الفاينل', 'Final review')}</h1>
     <p class="lead">${T('كل سلايدات المادة في صفحة وحدة. النقاط المهمة (★) أول كل سلايد.', 'Every slide of the course on one page. The important points (★) come first in each slide.')}</p>
     <div class="rvjump">${CHAPTERS.filter(c => engChOn(c)).map(c => `<button class="btn" data-rvj="rvc-${c.id}">${c.label ? esc(c.label) : c.num}</button>`).join('')}</div>
     ${chs}`;
+}
+
+/* final models of a course (COURSE_MODELS in courses.js): 10 MCQ, 5 true/false, 10 matching, 5 fill in the blank, 30 marks.
+   Built for the courses that have them (Network Security); every question comes from the course slides. */
+const MODELS = () => (typeof COURSE_MODELS !== 'undefined' && COURSE_MODELS[COURSE]) || null;
+const MKEY = () => `models-${COURSE}-v1`;
+const mBest = () => { try { return JSON.parse(localStorage.getItem(MKEY()) || '{}') || {}; } catch (e) { return {}; } };
+const mSeed = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; };
+const mShuffle = (arr, key) => { const r = mSeed(key), a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const mNorm = x => String(x || '').toLowerCase().replace(/[\s\u200f\u200e]+/g, ' ').trim().replace(/\.$/, '');
+const mTotal = md => md.mc.length + md.tf.length + md.match.length + md.fill.length;
+function modelRowsHTML() {
+  const M = MODELS(); if (!M) return '';
+  const best = mBest();
+  return M.map((md, k) => `<li><button class="revrow" data-model="${k}"><span class="n">${k + 1}</span>
+      <span><span class="t">${T(md.ar, md.title)}</span><span class="m">${T(`${md.mc.length} اختيار · ${md.tf.length} صح وخطأ · ${md.match.length} توصيل · ${md.fill.length} أكمل الفراغ`, `${md.mc.length} MCQ, ${md.tf.length} true/false, ${md.match.length} matching, ${md.fill.length} fill in the blank`)}</span></span>
+      <span class="s">${best[k] !== undefined ? best[k] + '/' + mTotal(md) : ''}</span><span class="go" aria-hidden="true">&rsaquo;</span></button></li>`).join('');
+}
+function modelHTML() {
+  const M = MODELS(), md = M && M[S.model]; if (!md) return '';
+  const R = S.mres, V = S.mval || { mc: {}, tf: {}, m: {}, f: {} }, done = !!R, k = S.model;
+  const why = (ok, right, j) => done ? `<div class="mwhy ${ok ? 'ok' : 'no'}"><b>${ok ? T('✓ صح', '✓ Correct') : T('✗ غلط', '✗ Wrong')}</b>${ok ? '' : ` · ${T('الصحيح:', 'Answer:')} <span dir="ltr">${esc(right)}</span>`}${showAr() && j ? `<div dir="rtl" lang="ar">${esc(j)}</div>` : ''}</div>` : '';
+  const chTag = ch => `<span class="mch">${T('الفصل', 'Ch')} ${esc(ch)}</span>`;
+  const choice = (kind, q, i, opts) => {
+    const pick = V[kind][i];
+    return `<div class="mq" id="m${kind}${i}"><p class="mqt"><b>${i + 1}.</b> <span dir="ltr">${esc(q.q)}</span> ${chTag(q.ch)}</p><div class="mopts">${opts.map(o => {
+      const cls = done ? (o.i === q.a ? 'right' : (pick === o.i ? 'wrong' : 'dim')) : '';
+      return `<label class="mopt ${cls}"><input type="radio" name="m${kind}${i}" value="${o.i}" ${pick === o.i ? 'checked' : ''} ${done ? 'disabled' : ''}><span dir="ltr">${esc(o.t)}</span></label>`; }).join('')}</div>
+      ${why(pick === q.a, q.o[q.a], q.j)}</div>`;
+  };
+  const mcH = md.mc.map((q, i) => choice('mc', q, i, mShuffle(q.o.map((t, x) => ({ t, i: x })), `${COURSE}${k}mc${i}`))).join('');
+  const tfH = md.tf.map((q, i) => choice('tf', q, i, q.o.map((t, x) => ({ t, i: x })))).join('');
+  const L = 'ABCDEFGHIJKLMNOP', order = mShuffle(md.match.map((_, i) => i), `${COURSE}${k}match`);
+  const letterOf = i => L[order.indexOf(i)];
+  const mtH = `<div class="mmatch"><table><thead><tr><th>${T('المصطلح', 'Term')}</th><th>${T('الحرف', 'Letter')}</th></tr></thead><tbody>${md.match.map((p, i) => {
+      const v = V.m[i] || '', ok = v === letterOf(i);
+      return `<tr class="${done ? (ok ? 'ok' : 'no') : ''}"><td dir="ltr"><b>${i + 1}.</b> ${esc(p.l)} ${chTag(p.ch)}</td><td><select name="mm${i}" ${done ? 'disabled' : ''} aria-label="${T('اختر الحرف', 'Pick the letter')}"><option value="">-</option>${order.map((_, x) => `<option ${v === L[x] ? 'selected' : ''}>${L[x]}</option>`).join('')}</select>
+        ${done ? `<div class="mwhy ${ok ? 'ok' : 'no'}"><b>${ok ? T('✓ صح', '✓ Correct') : T('✗ غلط', '✗ Wrong') + ' · ' + T('الصحيح:', 'Answer:') + ' ' + letterOf(i)}</b>${showAr() ? `<div dir="rtl" lang="ar">${esc(p.j)}</div>` : ''}</div>` : ''}</td></tr>`; }).join('')}</tbody></table>
+    <ol class="mright" dir="ltr">${order.map((i, x) => `<li><b>${L[x]}.</b> ${esc(md.match[i].r)}</li>`).join('')}</ol></div>`;
+  const flH = md.fill.map((q, i) => { const v = V.f[i] || '', ok = q.a.some(a => mNorm(a) === mNorm(v));
+    return `<div class="mq"><p class="mqt"><b>${i + 1}.</b> <span dir="ltr">${esc(q.s)}</span> ${chTag(q.ch)}</p><input class="mfill ${done ? (ok ? 'ok' : 'no') : ''}" name="mf${i}" type="text" dir="ltr" autocomplete="off" spellcheck="false" value="${esc(v)}" ${done ? 'disabled' : ''} placeholder="${T('اكتب الإجابة', 'Type the answer')}">${why(ok, q.a[0], q.j)}</div>`; }).join('');
+  const total = mTotal(md);
+  const score = R ? `<div class="mscore"><b>${R.score}/${total}</b><span>${T(`اختيار ${R.p.mc}/${md.mc.length} · صح وخطأ ${R.p.tf}/${md.tf.length} · توصيل ${R.p.m}/${md.match.length} · أكمل ${R.p.f}/${md.fill.length}`, `MCQ ${R.p.mc}/${md.mc.length}, T/F ${R.p.tf}/${md.tf.length}, matching ${R.p.m}/${md.match.length}, fill ${R.p.f}/${md.fill.length}`)}</span></div>` : '';
+  const m = COURSE_META.find(x => x.id === COURSE);
+  return `${barHTML(`<button class="text" data-act="chapters">&larr; ${T('كل الشباترات', 'All chapters')}</button>`)}
+    <div class="kick">${esc(m.en)} · ${T('نماذج الفاينل', 'Final models')}</div>
+    <h1>${T(md.ar, md.title)}</h1>
+    <p class="lead">${T(`نموذج تدريبي من سلايدات المادة، يشمل كل الفصول: ${total} درجة. جاوب كل الأقسام وبعدها اضغط «صحّح».`, `A practice model from the course slides covering every chapter: ${total} marks. Answer every part, then press "Check".`)}</p>
+    ${score}
+    <form id="mform" class="mform" onsubmit="return false">
+    <h2 class="sec">${T('القسم الأول: اختيار من متعدد', 'Part 1: Multiple choice')} (${md.mc.length})</h2>${mcH}
+    <h2 class="sec">${T('القسم الثاني: صح أو خطأ', 'Part 2: True or false')} (${md.tf.length})</h2>${tfH}
+    <h2 class="sec">${T('القسم الثالث: التوصيل', 'Part 3: Matching')} (${md.match.length})</h2><p class="mhint">${T('اختر لكل مصطلح حرف تعريفه من القائمة.', 'For each term, pick the letter of its definition from the list.')}</p>${mtH}
+    <h2 class="sec">${T('القسم الرابع: أكمل الفراغ', 'Part 4: Fill in the blank')} (${md.fill.length})</h2>${flH}
+    </form>
+    <div class="actions">${done ? `<button class="btn pri" data-act="mretry">${T('حل النموذج من جديد', 'Try again')}</button>` : `<button class="btn pri" data-act="mcheck">${T('صحّح', 'Check')}</button>`}
+      ${S.model < M.length - 1 ? `<button class="btn" data-model="${S.model + 1}">${T('النموذج التالي', 'Next model')}</button>` : `<button class="btn" data-act="chapters">${T('كل الشباترات', 'All chapters')}</button>`}</div>`;
+}
+function modelCheck() {
+  const M = MODELS(), md = M && M[S.model], f = $('#mform'); if (!md || !f) return;
+  const V = { mc: {}, tf: {}, m: {}, f: {} }, p = { mc: 0, tf: 0, m: 0, f: 0 };
+  const radio = n => { const el = f.querySelector(`input[name="${n}"]:checked`); return el ? +el.value : undefined; };
+  md.mc.forEach((q, i) => { V.mc[i] = radio('mmc' + i); if (V.mc[i] === q.a) p.mc++; });
+  md.tf.forEach((q, i) => { V.tf[i] = radio('mtf' + i); if (V.tf[i] === q.a) p.tf++; });
+  const L = 'ABCDEFGHIJKLMNOP', order = mShuffle(md.match.map((_, i) => i), `${COURSE}${S.model}match`);
+  md.match.forEach((_, i) => { const el = f.querySelector(`select[name="mm${i}"]`); V.m[i] = el ? el.value : ''; if (V.m[i] === L[order.indexOf(i)]) p.m++; });
+  md.fill.forEach((q, i) => { const el = f.querySelector(`input[name="mf${i}"]`); V.f[i] = el ? el.value : ''; if (q.a.some(a => mNorm(a) === mNorm(V.f[i]))) p.f++; });
+  const score = p.mc + p.tf + p.m + p.f, best = mBest();
+  if (best[S.model] === undefined || score > best[S.model]) { best[S.model] = score; try { localStorage.setItem(MKEY(), JSON.stringify(best)); } catch (e) {} }
+  S.mval = V; S.mres = { score, p }; render(); window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function helloHTML() {
@@ -644,6 +720,9 @@ const Finals = (() => {
 const CourseUpdates = (() => {
   const KEY = 'study-course-updates-seen-v1', DAYS = 30;
   const LIST = [
+    { id: 'sec-2026-12-27b', course: 'sec', date: '2026-12-27',
+      ar: 'صار في نهاية كل فصل «مراجعة الشابتر» مع اختباره، وانضافت 3 نماذج فاينل تدريبية (10 اختيار، 5 صح وخطأ، 10 توصيل، 5 أكمل الفراغ) تشمل كل الفصول، ومراجعة الفاينل صارت فيها الفصول 1 إلى 11.',
+      en: 'Every chapter now ends with a chapter review beside its test, and there are 3 practice final models (10 MCQ, 5 true/false, 10 matching, 5 fill in the blank) covering every chapter. The final review now covers chapters 1 to 11.' },
     { id: 'sec-2026-12-27', course: 'sec', date: '2026-12-27',
       ar: 'انضاف الفصل 10 (Intruders) والفصل 11 (Firewalls): 38 درس و190 سؤال، بنفس طريقة باقي الفصول.',
       en: 'Chapter 10 (Intruders) and Chapter 11 (Firewalls) are now in the course: 38 lessons and 190 questions, in the same format as the other chapters.' },
@@ -908,6 +987,7 @@ function homeHTML() {
     <h2 class="sec">${T('اختبر نفسك', 'Test yourself')}</h2>
     <div class="tests">
       <button class="tcard pri" data-act="final"><b>${T('اختبار شامل', 'Full exam')}</b><span>${T(`${examSize()} أسئلة من الفصل، أولها أخطاءك والأصعب`, `${examSize()} questions: your mistakes and the hardest first`)}</span></button>
+      ${MODELS() ? `<button class="tcard" data-act="chrev"><b>${T('مراجعة الشابتر', 'Chapter review')}</b><span>${T('كل نقاط الفصل في صفحة وحدة، المهم (★) أول', 'Every key point of this chapter on one page, the important ones (★) first')}</span></button>` : ''}
       <button class="tcard" data-act="review" ${wc ? '' : 'disabled'}><b>${T('راجع أخطاءك', 'Review mistakes')}</b><span>${wc ? T(`${wc} ${wc === 1 ? 'سؤال' : 'أسئلة'} غلطت فيها`, wc + ' question' + (wc === 1 ? '' : 's') + ' you missed') : T('ما فيه شي تراجعه للحين', 'Nothing to review yet')}</span></button>
     </div>
     <div class="foot-note"><span></span><button class="text" data-act="reset">${S.resetArm ? T('اضغط مرة ثانية للتأكيد', 'Click again to reset') : T('صفّر التقدم', 'Reset progress')}</button></div>`;
@@ -1748,6 +1828,7 @@ document.addEventListener('click', e => {
   if (d.course) { NewCourses.seen(d.course); if (d.upd) CourseUpdates.seen(d.upd); return selectCourse(d.course); }
   if (d.rvj) { const el = document.getElementById(d.rvj); if (el) el.scrollIntoView({ behavior: 'smooth' }); return; }
   if (d.chap) { loadChapter(d.chap); return go('home'); }
+  if (d.model !== undefined) return go('model', { model: +d.model, mres: null, mval: null });
   if (d.open !== undefined) return go('summary', { slide: +d.open });
   if (d.go !== undefined) return go('summary', { slide: +d.go });
   if (d.ex !== undefined) return exSelect(+d.ex);
@@ -1759,7 +1840,10 @@ document.addEventListener('click', e => {
   switch (d.act) {
     case 'home': return go('home');
     case 'chapters': return go('chapters');
-    case 'review': return go('review');
+    case 'review': return go('review', { rvCh: null });
+    case 'chrev': return go('review', { rvCh: CH && CH.id });
+    case 'mcheck': return modelCheck();
+    case 'mretry': return go('model', { mres: null, mval: null });
     case 'landing': return toLanding();
     case 'badgesseen': return Stats.markBadgesSeen();
     case 'newseen': NewCourses.seen(); return render(true);
