@@ -61,7 +61,8 @@ function engScopeTree(cid) {
   const out = chs.map(c => ({ id: `${cid}:${c.id}`, course: cid, label: c.label || T(`الفصل ${c.num}`, `Chapter ${c.num}`), title: c.title, lessons: c.slides.map((sl, i) => ({ id: `${cid}:${c.id}:${i}`, title: sl.title })), tests: [] }));
   COURSE_META.filter(m => m.ext && EXT[m.id] && EXT[m.id].parent === cid && PE[m.id]).forEach(m => PE[m.id].chapters.forEach(c => out.push({
     id: `${m.id}:c${c.num}`, course: m.id, label: c.label || T(`الفصل ${c.num}`, `Chapter ${c.num}`), title: c.title, lessons: c.lessons.map((l, i) => ({ id: `${m.id}:${c.num}:${i + 1}`, title: l.title })), tests: [] })));
-  return { cid, chapters: out, models: [] };
+  const FM = typeof COURSE_MODELS !== 'undefined' && COURSE_MODELS[cid];
+  return { cid, chapters: out, models: FM ? [{ group: T('نماذج الفاينل', 'Final models'), items: FM.map((md, k) => ({ id: `${cid}:model${k + 1}`, title: T(md.ar, md.title) })) }] : [] };
 }
 function scopeBarHTML(tree) {
   const z = ZS(); if (!z) return '';
@@ -206,15 +207,36 @@ const mSeed = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++
 const mShuffle = (arr, key) => { const r = mSeed(key), a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const mNorm = x => String(x || '').toLowerCase().replace(/[\s\u200f\u200e]+/g, ' ').trim().replace(/\.$/, '');
 const mTotal = md => md.mc.length + md.tf.length + md.match.length + md.fill.length;
+const mOnModel = k => { const z = ZS(); return !z || z.on(COURSE, `${COURSE}:model${k + 1}`); };
+/* the chapters (and slides) in the student's «تحديد الاختبار»; null = everything, so the written models are used as they are */
+function mScope() {
+  const chs = ALL_COURSES[COURSE] || [], on = chs.filter(c => engChOn(c));
+  const full = on.length === chs.length && chs.every(c => c.slides.every((_, i) => engOn(i, c)));
+  return full ? null : on;
+}
+/* a model built from the selected chapters only: the same parts and counts as far as those chapters allow.
+   Multiple choice and true/false come from the quizzes of the selected slides; matching and fill in the blank
+   from the written models' items of the selected chapters. Model k takes every third item, so the 3 models differ. */
+function mBuild(k, on) {
+  const M = MODELS(), nums = new Set(on.map(c => String(c.num)));
+  const rr = lists => { const out = []; for (let r = 0; lists.some(l => r < l.length); r++) lists.forEach(l => { if (r < l.length) out.push(l[r]); }); return out; };
+  const pick = (pool, n) => { if (!pool.length) return []; const out = [], seen = new Set(); for (let j = 0; out.length < Math.min(n, pool.length) && j < pool.length * 3; j++) { const x = (k + j * 3) % pool.length; const y = seen.has(x) ? [...Array(pool.length).keys()].find(z => !seen.has(z)) : x; seen.add(y); out.push(pool[y]); } return out; };
+  const qOf = kind => rr(on.map(c => c.slides.flatMap((sl, i) => engOn(i, c) ? sl.qs.filter(q => kind === 'tf' ? q.tf : !q.tf).map(q => ({ ch: c.num, q: q.q, o: q.o, a: q.a, j: q.j || q.e })) : [])));
+  const items = part => { const L = M.flatMap(md => md[part]).filter(x => nums.has(String(x.ch))); const by = {}; L.forEach(x => (by[x.ch] = by[x.ch] || []).push(x)); return rr(Object.values(by)); };
+  const base = M[k];
+  return { title: base.title, ar: base.ar, scoped: true, mc: pick(qOf('mc'), base.mc.length), tf: pick(qOf('tf'), base.tf.length), match: pick(items('match'), base.match.length), fill: pick(items('fill'), base.fill.length) };
+}
+const mGet = k => { const M = MODELS(); if (!M || !M[k]) return null; const on = mScope(); return on ? mBuild(k, on) : M[k]; };
+const mSig = () => { const on = mScope(); return on ? on.map(c => c.num).join('.') : 'all'; };
 function modelRowsHTML() {
   const M = MODELS(); if (!M) return '';
-  const best = mBest();
-  return M.map((md, k) => `<li><button class="revrow" data-model="${k}"><span class="n">${k + 1}</span>
+  const best = mBest(), sig = mSig();
+  return M.map((_, k) => { if (!mOnModel(k)) return ''; const md = mGet(k); const b = best[sig === 'all' ? k : k + ':' + sig]; return `<li><button class="revrow" data-model="${k}"><span class="n">${k + 1}</span>
       <span><span class="t">${T(md.ar, md.title)}</span><span class="m">${T(`${md.mc.length} اختيار · ${md.tf.length} صح وخطأ · ${md.match.length} توصيل · ${md.fill.length} أكمل الفراغ`, `${md.mc.length} MCQ, ${md.tf.length} true/false, ${md.match.length} matching, ${md.fill.length} fill in the blank`)}</span></span>
-      <span class="s">${best[k] !== undefined ? best[k] + '/' + mTotal(md) : ''}</span><span class="go" aria-hidden="true">&rsaquo;</span></button></li>`).join('');
+      <span class="s">${b !== undefined ? b + '/' + mTotal(md) : ''}</span><span class="go" aria-hidden="true">&rsaquo;</span></button></li>`; }).join('');
 }
 function modelHTML() {
-  const M = MODELS(), md = M && M[S.model]; if (!md) return '';
+  const M = MODELS(), md = mGet(S.model); if (!md) return '';
   const R = S.mres, V = S.mval || { mc: {}, tf: {}, m: {}, f: {} }, done = !!R, k = S.model;
   const why = (ok, right, j) => done ? `<div class="mwhy ${ok ? 'ok' : 'no'}"><b>${ok ? T('✓ صح', '✓ Correct') : T('✗ غلط', '✗ Wrong')}</b>${ok ? '' : ` · ${T('الصحيح:', 'Answer:')} <span dir="ltr">${esc(right)}</span>`}${showAr() && j ? `<div dir="rtl" lang="ar">${esc(j)}</div>` : ''}</div>` : '';
   const chTag = ch => `<span class="mch">${T('الفصل', 'Ch')} ${esc(ch)}</span>`;
@@ -242,19 +264,19 @@ function modelHTML() {
   return `${barHTML(`<button class="text" data-act="chapters">&larr; ${T('كل الشباترات', 'All chapters')}</button>`)}
     <div class="kick">${esc(m.en)} · ${T('نماذج الفاينل', 'Final models')}</div>
     <h1>${T(md.ar, md.title)}</h1>
-    <p class="lead">${T(`نموذج تدريبي من سلايدات المادة، يشمل كل الفصول: ${total} درجة. جاوب كل الأقسام وبعدها اضغط «صحّح».`, `A practice model from the course slides covering every chapter: ${total} marks. Answer every part, then press "Check".`)}</p>
+    <p class="lead">${md.scoped ? T(`نموذج تدريبي من سلايدات المادة حسب «تحديد الاختبار»: الفصول ${mScope().map(c => c.num).join('، ')} فقط، ${total} درجة. جاوب كل الأقسام وبعدها اضغط «صحّح».`, `A practice model from the course slides for your exam scope: chapters ${mScope().map(c => c.num).join(', ')} only, ${total} marks. Answer every part, then press "Check".`) : T(`نموذج تدريبي من سلايدات المادة، يشمل كل الفصول: ${total} درجة. جاوب كل الأقسام وبعدها اضغط «صحّح».`, `A practice model from the course slides covering every chapter: ${total} marks. Answer every part, then press "Check".`)}</p>
     ${score}
     <form id="mform" class="mform" onsubmit="return false">
-    <h2 class="sec">${T('القسم الأول: اختيار من متعدد', 'Part 1: Multiple choice')} (${md.mc.length})</h2>${mcH}
-    <h2 class="sec">${T('القسم الثاني: صح أو خطأ', 'Part 2: True or false')} (${md.tf.length})</h2>${tfH}
-    <h2 class="sec">${T('القسم الثالث: التوصيل', 'Part 3: Matching')} (${md.match.length})</h2><p class="mhint">${T('اختر لكل مصطلح حرف تعريفه من القائمة.', 'For each term, pick the letter of its definition from the list.')}</p>${mtH}
-    <h2 class="sec">${T('القسم الرابع: أكمل الفراغ', 'Part 4: Fill in the blank')} (${md.fill.length})</h2>${flH}
+    ${md.mc.length ? `<h2 class="sec">${T('القسم الأول: اختيار من متعدد', 'Part 1: Multiple choice')} (${md.mc.length})</h2>${mcH}` : ''}
+    ${md.tf.length ? `<h2 class="sec">${T('القسم الثاني: صح أو خطأ', 'Part 2: True or false')} (${md.tf.length})</h2>${tfH}` : ''}
+    ${md.match.length ? `<h2 class="sec">${T('القسم الثالث: التوصيل', 'Part 3: Matching')} (${md.match.length})</h2><p class="mhint">${T('اختر لكل مصطلح حرف تعريفه من القائمة.', 'For each term, pick the letter of its definition from the list.')}</p>${mtH}` : ''}
+    ${md.fill.length ? `<h2 class="sec">${T('القسم الرابع: أكمل الفراغ', 'Part 4: Fill in the blank')} (${md.fill.length})</h2>${flH}` : ''}
     </form>
     <div class="actions">${done ? `<button class="btn pri" data-act="mretry">${T('حل النموذج من جديد', 'Try again')}</button>` : `<button class="btn pri" data-act="mcheck">${T('صحّح', 'Check')}</button>`}
-      ${S.model < M.length - 1 ? `<button class="btn" data-model="${S.model + 1}">${T('النموذج التالي', 'Next model')}</button>` : `<button class="btn" data-act="chapters">${T('كل الشباترات', 'All chapters')}</button>`}</div>`;
+      ${M.some((_, x) => x > S.model && mOnModel(x)) ? `<button class="btn" data-model="${M.findIndex((_, x) => x > S.model && mOnModel(x))}">${T('النموذج التالي', 'Next model')}</button>` : `<button class="btn" data-act="chapters">${T('كل الشباترات', 'All chapters')}</button>`}</div>`;
 }
 function modelCheck() {
-  const M = MODELS(), md = M && M[S.model], f = $('#mform'); if (!md || !f) return;
+  const md = mGet(S.model), f = $('#mform'); if (!md || !f) return;
   const V = { mc: {}, tf: {}, m: {}, f: {} }, p = { mc: 0, tf: 0, m: 0, f: 0 };
   const radio = n => { const el = f.querySelector(`input[name="${n}"]:checked`); return el ? +el.value : undefined; };
   md.mc.forEach((q, i) => { V.mc[i] = radio('mmc' + i); if (V.mc[i] === q.a) p.mc++; });
@@ -262,8 +284,8 @@ function modelCheck() {
   const L = 'ABCDEFGHIJKLMNOP', order = mShuffle(md.match.map((_, i) => i), `${COURSE}${S.model}match`);
   md.match.forEach((_, i) => { const el = f.querySelector(`select[name="mm${i}"]`); V.m[i] = el ? el.value : ''; if (V.m[i] === L[order.indexOf(i)]) p.m++; });
   md.fill.forEach((q, i) => { const el = f.querySelector(`input[name="mf${i}"]`); V.f[i] = el ? el.value : ''; if (q.a.some(a => mNorm(a) === mNorm(V.f[i]))) p.f++; });
-  const score = p.mc + p.tf + p.m + p.f, best = mBest();
-  if (best[S.model] === undefined || score > best[S.model]) { best[S.model] = score; try { localStorage.setItem(MKEY(), JSON.stringify(best)); } catch (e) {} }
+  const score = p.mc + p.tf + p.m + p.f, best = mBest(), sig = mSig(), bk = sig === 'all' ? S.model : S.model + ':' + sig;
+  if (best[bk] === undefined || score > best[bk]) { best[bk] = score; try { localStorage.setItem(MKEY(), JSON.stringify(best)); } catch (e) {} }
   S.mval = V; S.mres = { score, p }; render(); window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
