@@ -2087,7 +2087,9 @@ const XS = (() => {
     const pOn = p => on(`M|${cid}|${p.id}`) && !(HP && p.past);
     d.querySelectorAll('#app [data-set0]').forEach(b => { const x = X.find(y => y.id === b.dataset.set0); if (x) tog(b, !x.papers.some(pOn)); });
     d.querySelectorAll('#app [data-act="pq"]').forEach(b => tog(b, HP));
+    d.querySelectorAll('#app [data-act="fav"], #app .favb').forEach(b => tog(b, HP));
     if (S.screen === 'pq' && HP) return ev(w, "go('chapters')");
+    if (HP && (S.screen === 'fav' || (S.screen === 'model' && S.model && S.model.paper && S.model.paper.fav))) return ev(w, "go('chapters')");
     if (S.set && S.set.papers) d.querySelectorAll('#app [data-model]').forEach(b => { const p = S.set.papers[+b.dataset.model]; if (p) tog(b.closest('li') || b, !pOn(p)); });
     // never leave the student on a part outside the exam
     if ((S.screen === 'home' || S.screen === 'summary') && CH && !cOn(CH)) return ev(w, "go('chapters')");

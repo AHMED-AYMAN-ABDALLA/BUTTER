@@ -447,6 +447,8 @@ ol{padding-left:1.4rem}
 @media (max-width:760px){.qmatch:has(.qmwhy){display:block}.qmwhy{position:fixed;left:.6rem;right:.6rem;bottom:.6rem;top:auto;z-index:50;max-height:45vh;overflow:auto}}
 .qmatch td.qmb.used{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--ok,#15803d);opacity:.5}.qmatch td.qmb.used .qk{text-decoration:line-through}
 .wq .alab{display:block;margin:.9rem 0 -.5rem;font-size:.85rem;font-weight:600;color:var(--muted)}.wq textarea{min-height:7.5rem;overflow:hidden}.wrap:has(.wq){max-width:60rem}.wq{overflow-wrap:break-word;min-width:0}.wq pre,.wq .qcode{white-space:pre-wrap;word-break:break-word;max-width:100%}.wq .dtab{max-width:100%;overflow-x:auto}.wp .qrows table{width:auto;min-width:50%}.wp .qrows td,.wp .qrows th{text-align:center;padding:.3rem .7rem;font-family:var(--mono,monospace);font-size:.85rem}.wp .qbul{margin:.3rem 0 .6rem;padding-left:1.2rem}.wp .qbul li{margin:.2rem 0;line-height:1.55}.wp .qparth{margin:.9rem 0 .3rem;font-weight:700;color:var(--accent)}.wp .qterms li{padding:.35rem .7rem;margin:.25rem 0}.wp .qmatch td{vertical-align:top;line-height:1.5}.wp .qmatch td b{color:var(--accent);margin-right:.25rem}.wp .qcol{margin:.6rem 0 .1rem;font-size:.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}.wp .qmatch{margin:.5rem 0}.wp .qmatch table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.88rem}.wp .qmatch th{background:var(--blue-soft);padding:.35rem .5rem;text-align:left;border:1px solid var(--line)}.wp .qmatch td{border:1px solid var(--line);padding:.4rem .5rem;vertical-align:top;line-height:1.45;text-align:left}.wp .qmatch .qk{color:var(--accent);margin-right:.25rem}.wp .qmatch .qma{width:42%}.wp .qmsel{display:block;margin-top:.35rem;font:inherit;font-size:.85rem;padding:.15rem .3rem;border:1px solid var(--line);border-radius:6px;background:var(--surface)}.wp .qmatch td.ok{background:color-mix(in srgb,#16a34a 12%,transparent)}.wp .qmatch td.no{background:color-mix(in srgb,#dc2626 10%,transparent)}.wp .qmscore{font-weight:700;color:var(--ink)}.wp .qmhint{font-size:.85rem;color:var(--muted);margin:.2rem 0 .6rem}.qfig{margin:.7rem 0 .4rem}.qfig:has(.bt){overflow-x:auto}.qfig .bt{display:grid;gap:10px;margin:.3rem 0 .8rem;width:max-content;min-width:100%;justify-items:center}.qfig .bl{display:flex;gap:6px;flex-wrap:nowrap}@media (max-width:520px){.qfig .bn{font-size:.75rem;padding:.1rem .35rem}}.qfig .bn{font-family:var(--mono,monospace);font-size:.85rem;border:1.5px solid var(--accent);border-radius:6px;padding:.15rem .55rem;background:var(--surface,#fff);white-space:nowrap}.qfig .bl+.bl{position:relative}.qfig .dtab td{white-space:nowrap}.qfig .figcap{font-size:.8rem;font-weight:700;color:var(--muted);margin:.5rem 0 .2rem;text-transform:uppercase;letter-spacing:.03em}.qfig .dtab table{width:auto;min-width:60%}.qfig .dtab td,.qfig .dtab th{text-align:center;padding:.3rem .6rem}.qfig svg{display:block;max-width:100%;height:auto;margin:.2rem auto}.qfig .sched td{font-family:var(--mono,monospace);font-size:.8rem;text-align:left}.qfig .sched td.t{color:var(--muted);text-align:center}.qfig .sched td:empty{background:color-mix(in srgb,var(--line) 25%,transparent)}.pqfrom{margin:1.6rem 0 .4rem;font-size:1rem;color:var(--accent)}
+.favb{margin-left:auto;display:inline-flex;align-items:center;gap:.3rem;font:inherit;font-size:.8rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:border-color .15s,color .15s,background .15s}.favb svg{width:15px;height:15px;flex:none}.favb:hover{border-color:var(--accent);color:var(--accent-ink)}.favb.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}.favb.on svg{animation:favpop .35s ease}@keyframes favpop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}@media (prefers-reduced-motion:reduce){.favb.on svg{animation:none}}.qmeta .tags{display:inline-flex;flex-wrap:wrap;gap:.35rem;align-items:center}.qmeta .favb{margin-left:0}.favtop{display:inline-flex;align-items:center;gap:.3rem;font:inherit;font-size:.82rem;font-weight:600;padding:.25rem .7rem;border-radius:999px;border:1px solid var(--accent);color:var(--accent-ink);background:var(--surface);cursor:pointer;margin-right:.4rem}.favtop svg{width:14px;height:14px}.favtop b{font-weight:700}.tcard.favc{border-style:dashed;border-color:var(--accent)}.tcard.favc b{display:flex;align-items:center;gap:.35rem}.tcard.favc svg{width:16px;height:16px;color:var(--accent)}.favempty{border:1px dashed var(--line);border-radius:12px;padding:1.2rem;color:var(--muted);line-height:1.8}.bar .menuwrap{display:inline-flex;align-items:center;gap:.4rem}.favtop{margin-right:0}@media (max-width:520px){.favtop span{display:none}.favtop{padding:.3rem .55rem}}.favtools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:-.6rem 0 1.2rem}
+
 
 .numin small{color:var(--muted);font-weight:400}
 
@@ -11331,7 +11333,8 @@ ZB.examSets = [
         "prompt": "Student(Lname, Fname, StudId, Major), Grades(StudId, CrsId, Grade), Course(Cname, CrsId, Points, Dept). Optimize:\nπ StudId, Lname (σ s.StudId = g.StudId ∧ g.CrsId = c.CrsId ∧ Grade = ‘A+’ ∧ Major = ‘Math’ ∧ Dept = ‘Comp’ (Course × (Student × Grades))). Draw the initial and the optimized trees.",
         "sol": "1) Split the conjunctive selection (rule 1) and push each simple selection to its relation: σ Major=‘Math’(Student), σ Grade=‘A+’(Grades), σ Dept=‘Comp’(Course).\n2) Turn σ + × into joins (rule 4a): (σ Major=‘Math’(Student) ⋈ s.StudId=g.StudId σ Grade=‘A+’(Grades)) ⋈ g.CrsId=c.CrsId σ Dept=‘Comp’(Course).\n3) Push projections: keep only StudId, Lname from Student; StudId, CrsId from Grades; CrsId from Course.\nResult: π StudId, Lname ((π StudId,Lname σ Major=‘Math’(Student) ⋈ π StudId,CrsId σ Grade=‘A+’(Grades)) ⋈ π CrsId σ Dept=‘Comp’(Course))",
         "src": "Final",
-        "part": "Q5"
+        "part": "Q5",
+        "solFig": "<p class=\"figcap\">a) Initial tree (straight from the query)</p><svg viewBox=\"0 0 360 250\" width=\"360\" role=\"img\" aria-label=\"a) Initial tree (straight from the query)\" style=\"color:var(--ink,#222)\"><line x1=\"180\" y1=\"31.0\" x2=\"180\" y2=\"55.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".7\"/><line x1=\"180\" y1=\"97.0\" x2=\"180\" y2=\"125.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".7\"/><line x1=\"180\" y1=\"151.0\" x2=\"95\" y2=\"173.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".7\"/><line x1=\"180\" y1=\"151.0\" x2=\"265\" y2=\"173.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".7\"/><line x1=\"265\" y1=\"199.0\" x2=\"215\" y2=\"219.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".7\"/><line x1=\"265\" y1=\"199.0\" x2=\"315\" y2=\"219.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".7\"/><rect x=\"121.8\" y=\"5.0\" width=\"116.5\" height=\"26\" rx=\"7\" fill=\"var(--surface,#fff)\" stroke=\"var(--accent,#b9470f)\" stroke-width=\"1.6\"/><text x=\"180\" y=\"22.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\">π StudId, Lname</text><rect x=\"14.5\" y=\"55.0\" width=\"330.9\" height=\"42\" rx=\"7\" fill=\"var(--surface,#fff)\" stroke=\"var(--accent,#b9470f)\" stroke-width=\"1.6\"/><text x=\"180\" y=\"72.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\">σ s.StudId = g.StudId ∧ g.CrsId = c.CrsId</text><text x=\"180\" y=\"88.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\">∧ Grade = ‘A+’ ∧ Major = ‘Math’ ∧ Dept = ‘Comp’</text><rect x=\"168.7\" y=\"125.0\" width=\"22.7\" height=\"26\" rx=\"7\" fill=\"var(--surface,#fff)\" stroke=\"var(--accent,#b9470f)\" stroke-width=\"1.6\"/><text x=\"180\" y=\"142.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\">×</text><rect x=\"66.9\" y=\"173.0\" width=\"56.2\" height=\"26\" rx=\"7\" fill=\"var(--accent-soft,#fbeadf)\" stroke=\"var(--accent,#b9470f)\" stroke-width=\"1.6\"/><text x=\"95\" y=\"190.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\" font-weight=\"700\">Course</text><rect x=\"253.7\" y=\"173.0\" width=\"22.7\" height=\"26\" rx=\"7\" fill=\"var(--surface,#fff)\" stroke=\"var(--accent,#b9470f)\" stroke-width=\"1.6\"/><text x=\"265\" y=\"190.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\">×</text><rect x=\"183.6\" y=\"219.0\" width=\"62.9\" height=\"26\" rx=\"7\" fill=\"var(--accent-soft,#fbeadf)\" stroke=\"var(--accent,#b9470f)\" stroke-width=\"1.6\"/><text x=\"215\" y=\"236.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\" font-weight=\"700\">Student</text><rect x=\"286.9\" y=\"219.0\" width=\"56.2\" height=\"26\" rx=\"7\" fill=\"var(--accent-soft,#fbeadf)\" stroke=\"var(--accent,#b9470f)\" stroke-width=\"1.6\"/><text x=\"315\" y=\"236.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\" font-weight=\"700\">Grades</text></svg><p class=\"figcap\">b) Optimized tree (selections pushed down, × → ⋈, projections pushed down)</p><svg viewBox=\"0 0 372 300\" width=\"372\" role=\"img\" aria-label=\"b) Optimized tree (selections pushed down, × → ⋈, projections pushed down)\" style=\"color:var(--ink,#222)\"><line x1=\"186\" y1=\"31.0\" x2=\"186\" y2=\"53.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".7\"/><line x1=\"186\" y1=\"79.0\" x2=\"124\" y2=\"103.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".7\"/><line x1=\"186\" y1=\"79.0\" x2=\"310\" y2=\"103.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".7\"/><line x1=\"124\" y1=\"129.0\" x2=\"62\" y2=\"153.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".7\"/><line x1=\"124\" y1=\"129.0\" x2=\"186\" y2=\"153.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".7\"/><line x1=\"310\" y1=\"129.0\" x2=\"310\" y2=\"153.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".7\"/><line x1=\"310\" y1=\"179.0\" x2=\"310\" y2=\"203.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".7\"/><line x1=\"62\" y1=\"179.0\" x2=\"62\" y2=\"203.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".7\"/><line x1=\"62\" y1=\"229.0\" x2=\"62\" y2=\"253.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".7\"/><line x1=\"186\" y1=\"179.0\" x2=\"186\" y2=\"203.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".7\"/><line x1=\"186\" y1=\"229.0\" x2=\"186\" y2=\"253.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".7\"/><rect x=\"127.8\" y=\"5.0\" width=\"116.5\" height=\"26\" rx=\"7\" fill=\"var(--surface,#fff)\" stroke=\"var(--accent,#b9470f)\" stroke-width=\"1.6\"/><text x=\"186\" y=\"22.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\">π StudId, Lname</text><rect x=\"114.3\" y=\"53.0\" width=\"143.3\" height=\"26\" rx=\"7\" fill=\"var(--surface,#fff)\" stroke=\"var(--accent,#b9470f)\" stroke-width=\"1.6\"/><text x=\"186\" y=\"70.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\">⋈ g.CrsId = c.CrsId</text><rect x=\"45.6\" y=\"103.0\" width=\"156.7\" height=\"26\" rx=\"7\" fill=\"var(--surface,#fff)\" stroke=\"var(--accent,#b9470f)\" stroke-width=\"1.6\"/><text x=\"124\" y=\"120.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\">⋈ s.StudId = g.StudId</text><rect x=\"278.6\" y=\"103.0\" width=\"62.9\" height=\"26\" rx=\"7\" fill=\"var(--surface,#fff)\" stroke=\"var(--accent,#b9470f)\" stroke-width=\"1.6\"/><text x=\"310\" y=\"120.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\">π CrsId</text><rect x=\"3.8\" y=\"153.0\" width=\"116.5\" height=\"26\" rx=\"7\" fill=\"var(--surface,#fff)\" stroke=\"var(--accent,#b9470f)\" stroke-width=\"1.6\"/><text x=\"62\" y=\"170.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\">π StudId, Lname</text><rect x=\"127.8\" y=\"153.0\" width=\"116.5\" height=\"26\" rx=\"7\" fill=\"var(--surface,#fff)\" stroke=\"var(--accent,#b9470f)\" stroke-width=\"1.6\"/><text x=\"186\" y=\"170.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\">π StudId, CrsId</text><rect x=\"251.8\" y=\"153.0\" width=\"116.5\" height=\"26\" rx=\"7\" fill=\"var(--surface,#fff)\" stroke=\"var(--accent,#b9470f)\" stroke-width=\"1.6\"/><text x=\"310\" y=\"170.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\">σ Dept = ‘Comp’</text><rect x=\"0.4\" y=\"203.0\" width=\"123.2\" height=\"26\" rx=\"7\" fill=\"var(--surface,#fff)\" stroke=\"var(--accent,#b9470f)\" stroke-width=\"1.6\"/><text x=\"62\" y=\"220.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\">σ Major = ‘Math’</text><rect x=\"131.1\" y=\"203.0\" width=\"109.8\" height=\"26\" rx=\"7\" fill=\"var(--surface,#fff)\" stroke=\"var(--accent,#b9470f)\" stroke-width=\"1.6\"/><text x=\"186\" y=\"220.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\">σ Grade = ‘A+’</text><rect x=\"281.9\" y=\"203.0\" width=\"56.2\" height=\"26\" rx=\"7\" fill=\"var(--accent-soft,#fbeadf)\" stroke=\"var(--accent,#b9470f)\" stroke-width=\"1.6\"/><text x=\"310\" y=\"220.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\" font-weight=\"700\">Course</text><rect x=\"30.6\" y=\"253.0\" width=\"62.9\" height=\"26\" rx=\"7\" fill=\"var(--accent-soft,#fbeadf)\" stroke=\"var(--accent,#b9470f)\" stroke-width=\"1.6\"/><text x=\"62\" y=\"270.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\" font-weight=\"700\">Student</text><rect x=\"157.9\" y=\"253.0\" width=\"56.2\" height=\"26\" rx=\"7\" fill=\"var(--accent-soft,#fbeadf)\" stroke=\"var(--accent,#b9470f)\" stroke-width=\"1.6\"/><text x=\"186\" y=\"270.5\" text-anchor=\"middle\" font-size=\"11.5\" font-family=\"var(--mono,monospace)\" fill=\"currentColor\" font-weight=\"700\">Grades</text></svg>"
        }
       ]
      }
@@ -12240,7 +12243,7 @@ function menuHTML() {
   return `<div class="menu" id="menu" role="dialog" aria-label="Reading settings"><h4>Settings</h4>${row('theme', 'Theme')}${row('size', 'Text size')}${row('arabic', 'Arabic explanation')}</div>`;
 }
 const GEAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
-const barHTML = left => `<div class="bar">${left}<span class="menuwrap"><button class="gear" data-act="menu" aria-expanded="${S.menu}" aria-label="Reading settings" title="Settings">${GEAR}</button>${S.menu ? menuHTML() : ''}</span></div>`;
+const barHTML = left => `<div class="bar">${left}<span class="menuwrap">${['set', 'model', 'pq', 'chapters'].includes(S.screen) && !(S.model && S.model.paper && S.model.paper.fav && S.screen === 'model') ? favTop() : ''}<button class="gear" data-act="menu" aria-expanded="${S.menu}" aria-label="Reading settings" title="Settings">${GEAR}</button>${S.menu ? menuHTML() : ''}</span></div>`;
 function applySetting(key, val) {
   if (key === 'arabic') PREFS.arabic = val === 'on'; else PREFS[key] = val;
   savePrefs(); applyPrefs();
@@ -12253,7 +12256,7 @@ function applySetting(key, val) {
 function render(keep) {
   if (S.wctx) wSync();
   const app = $('#app'), y = window.scrollY;
-  app.innerHTML = S.screen === 'chapters' ? chaptersHTML() : S.screen === 'home' ? homeHTML() : S.screen === 'summary' ? slideHTML() : S.screen === 'set' ? setHTML() : S.screen === 'written' ? writtenHTML() : S.screen === 'review' ? reviewHTML() : S.screen === 'model' ? modelHTML() : S.screen === 'pq' ? pqHTML() : specialHTML();
+  app.innerHTML = S.screen === 'chapters' ? chaptersHTML() : S.screen === 'home' ? homeHTML() : S.screen === 'summary' ? slideHTML() : S.screen === 'set' ? setHTML() : S.screen === 'written' ? writtenHTML() : S.screen === 'review' ? reviewHTML() : S.screen === 'model' ? modelHTML() : S.screen === 'pq' ? pqHTML() : S.screen === 'fav' ? favEmptyHTML() : specialHTML();
   if (S.screen === 'summary' && finishedReading()) { buildExplore(); toolInit(SLIDES[S.slide]); if (!S.runs[S.slide]) S.runs[S.slide] = newRun(pick5(SLIDES[S.slide].qs)); renderQuiz(); }
   if (S.screen === 'special' || S.screen === 'model') renderQuiz();
   if (keep) window.scrollTo({ top: y, behavior: 'instant' });
@@ -12592,6 +12595,62 @@ function pqHTML() {
     ${items.map((w, i) => { const h = w.from !== last ? `<h3 class="pqfrom">${esc(w.from)}</h3>` : ''; last = w.from; return h + wHTML(w, i); }).join('')}`;
 }
 
+
+/* ---------- Favourite questions (الأسئلة المفضلة): star any past-exam question, objective or written, and solve the list as one paper ---------- */
+const FAV_KEY = COURSE.store + '-fav';
+let FAV = [];
+try { const o = JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); if (Array.isArray(o)) FAV = o.filter(f => f && f.key && f.item); } catch (e) {}
+const saveFav = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify(FAV)); } catch (e) {} };
+const FAVSEEN = {};
+const favHash = s => { s = String(s || '').replace(/\s+/g, ' ').trim(); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+const STAR = on => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>`;
+const isFav = key => FAV.some(f => f.key === key);
+const favInner = on => `${STAR(on)}<span>${on ? 'في المفضلة' : 'أضف للمفضلة'}</span>`;
+function favBtn(kind, item, from) {
+  const key = kind + favHash(kind === 'q' ? item.q + '|' + (item.o || []).join('|') : item.prompt), on = isFav(key);
+  FAVSEEN[key] = { kind, item, from };
+  return `<button type="button" class="favb ${on ? 'on' : ''}" data-fav="${key}" aria-pressed="${on}" title="${on ? 'شيله من الأسئلة المفضلة' : 'أضفه للأسئلة المفضلة'}">${favInner(on)}</button>`;
+}
+const favClean = (kind, x) => { const o = JSON.parse(JSON.stringify(x)); ['opts', 'chId', 'slide', 'p', 'id', 'from', 'tf'].forEach(k => delete o[k]); if (kind === 'q' && x.tf) o.t = 'tf'; return o; };
+function favToggle(key) {
+  const k = FAV.findIndex(f => f.key === key);
+  if (k >= 0) FAV.splice(k, 1);
+  else { const s = FAVSEEN[key]; if (!s) return; FAV.push({ key, kind: s.kind, from: s.from || '', item: favClean(s.kind, s.item), at: Date.now() }); }
+  saveFav();
+  const on = k < 0;
+  document.querySelectorAll(`[data-fav="${key}"]`).forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.title = on ? 'شيله من الأسئلة المفضلة' : 'أضفه للأسئلة المفضلة'; b.innerHTML = favInner(on); });
+  document.querySelectorAll('[data-favn]').forEach(el => { el.textContent = FAV.length; });
+}
+/* star only questions from past papers (and everything inside the past-exam screens) */
+const favOK = (w, inPast) => !!(inPast || (w && w.src));
+const favCount = () => { const q = FAV.filter(f => f.kind === 'q').length; return { q, w: FAV.length - q }; };
+function favCardHTML() {
+  const c = favCount();
+  return `<button class="tcard favc" data-act="fav"><b>${STAR(true)}Favorite questions · الأسئلة المفضلة</b><span>${FAV.length ? `${FAV.length} question${FAV.length > 1 ? 's' : ''} · ${c.q} objective · ${c.w} written · solve them as one paper` : 'Star any past-exam question, objective or written, to collect it here'}</span><span dir="rtl">اضغط «أضف للمفضلة» فوق أي سؤال من الاختبارات السابقة</span></button>`;
+}
+const favTop = () => `<button class="favtop" data-act="fav" title="الأسئلة المفضلة">${STAR(true)}<span>الأسئلة المفضلة</span><b data-favn>${FAV.length}</b></button>`;
+function favSet() {
+  const mc = FAV.filter(f => f.kind === 'q').map(f => f.item), wr = FAV.filter(f => f.kind === 'w').map(f => Object.assign({}, f.item, { src: f.item.src || f.from || '' }));
+  const sections = [];
+  if (mc.length) sections.push({ type: 'mcq', title: 'Question 1 · Objective questions', marks: mc.length, qs: mc });
+  if (wr.length) sections.push({ type: 'prob', title: `Question ${mc.length ? 2 : 1} · Written questions`, marks: wr.reduce((a, w) => a + (+w.marks || 0), 0), items: wr });
+  const paper = { id: 'fav', fav: true, past: true, label: 'My favorite questions', total: sections.reduce((a, x) => a + x.marks, 0), sections };
+  return { id: 'fav', title: 'Favorite questions', scope: 'الأسئلة المفضلة', papers: [paper] };
+}
+function openFav() {
+  if (!FAV.length) return go('fav');
+  const set = favSet(); S.favSet = set; openModel('fav', 0);
+}
+function favEmptyHTML() {
+  return `${barHTML('<button class="text" data-act="chapters">&larr; All chapters</button>')}<div class="kick">الأسئلة المفضلة</div><h1>Favorite questions</h1>
+    <div class="favempty" dir="rtl">ما عندك أسئلة مفضلة للحين.<br>افتح أي اختبار سابق (ميد أو فاينل) أو «Practice Questions»، واضغط زر <b>☆ أضف للمفضلة</b> فوق السؤال، خيارات أو مقالي.<br>الأسئلة اللي تختارها تنجمع هنا في اختبار واحد تحله وتشوف درجتك.</div>
+    <div class="row-btns" style="margin-top:1.2rem"><button class="btn pri" data-set0="fin">Open the final papers</button><button class="btn" data-act="pq">Practice Questions</button></div>`;
+}
+function favClear() {
+  if (!S.favArm) { S.favArm = true; const b = $('[data-act="favclear"]'); if (b) b.textContent = 'اضغط مرة ثانية للتأكيد'; setTimeout(() => { S.favArm = false; const b2 = $('[data-act="favclear"]'); if (b2) b2.textContent = 'امسح القائمة'; }, 3500); return; }
+  S.favArm = false; FAV = []; saveFav(); go('fav');
+}
+
 /* ---------- 3.7b Midterm and final papers ----------
    Data: ZB.examSets (data/exams.js). Every paper has the format of the real Midterm 2026 (term 2):
    Question 1 multiple choice (instant feedback) · Question 2 fill the blanks from a word bank · Question 3 written problems.
@@ -12630,7 +12689,7 @@ function examsCardsHTML() {
     <div class="tests">${EXAMS.map(x => {
       const P = x.papers.filter(p => !p.movedTo || p.movedTo === x.id), past = P.filter(p => p.past).length, done = P.filter(p => EXP.best[p.id]).length;
       return `<button class="tcard ${x.id === 'mid' ? 'pri' : ''}" data-set0="${x.id}"><b>${x.title}</b><span>${x.scope} · ${past ? past + ' past paper' + (past > 1 ? 's' : '') : ''}${P.length - past ? (past ? ' + ' : '') + (P.length - past) + ' practice models' : ''}${done ? ` · ${done} done` : ''}</span></button>`;
-    }).join('')}${pqCardHTML()}</div>`;
+    }).join('')}${pqCardHTML()}${favCardHTML()}</div>`;
 }
 function setHTML() {
   const x = S.set;
@@ -12651,7 +12710,7 @@ function setHTML() {
     <p class="srcnote">${x.srcnote ? esc(x.srcnote) + ' ' : ''}${past.length ? 'Past papers are typed from the real exam and show only the exam type and year. ' : `No past ${x.label.toLowerCase()} papers have been added yet. `}${prac.length ? `Practice models are built only from the slides, in the same format${x.id === 'fin' ? ' as the real midterm, scaled to a full final (the real final layout may differ)' : ''}.` : ''}</p>`;
 }
 function openModel(id, i) {
-  const set = EXAMS.find(x => x.id === id), paper = set.papers[i];
+  const set = id === 'fav' ? (S.favSet || favSet()) : EXAMS.find(x => x.id === id), paper = set.papers[i];
   const blank = paper.sections.find(s => s.type === 'blank'), prob = paper.sections.find(s => s.type === 'prob');
   const W = (prob ? prob.items : []).map(() => ({ checked: false, got: 0, shown: false }));
   const run0 = newRun(q1Of(set, i)); if (!run0.qs.length) run0.done = true;
@@ -12660,11 +12719,12 @@ function openModel(id, i) {
 const secOf = type => S.model.paper.sections.find(s => s.type === type);
 function modelHTML() {
   const x = S.set, m = S.model, p = m.paper, q1 = secOf('mcq'), q2 = secOf('blank'), q3 = secOf('prob');
-  return `${barHTML(`<button class="text" data-act="set">&larr; ${x.title}</button>`)}
-    <span class="slidetag">${p.past ? 'Past exam · ' : 'Practice model · '}${esc(x.scope)}</span>
+  return `${barHTML(p.fav ? '<button class="text" data-act="chapters">&larr; All chapters</button>' : `<button class="text" data-act="set">&larr; ${x.title}</button>`)}
+    <span class="slidetag">${p.fav ? 'Your list · ' : p.past ? 'Past exam · ' : 'Practice model · '}${esc(x.scope)}</span>
     <h2>${esc(p.label)}</h2>
     <p class="lead" style="margin:.3rem 0 1.4rem">${fmt(p.total)} marks${p.minutes ? ` · ${p.minutes} minutes` : ''}.${q1 ? ' Press 1 to 4 on the keyboard to answer the objective questions.' : ''}</p>
     ${p.note ? `<p class="srcnote" style="margin:-.6rem 0 1.2rem">${esc(p.note)}</p>` : ''}
+    ${p.fav ? `<div class="favtools" dir="rtl"><span class="hint">هذي الأسئلة اللي اخترتها من الاختبارات السابقة. شيل النجمة عن أي سؤال عشان يطلع من القائمة.</span><button class="text" data-act="favclear">امسح القائمة</button></div>` : ''}
     ${q1 ? `<section class="check" id="partA"><h3>${esc(q1.title)}</h3><p class="sub">${m.run.qs.length} questions · ${q1.marks} marks</p><div id="qbox"></div></section>` : ''}
     ${q2 ? `<section class="check" id="partB"><h3>${esc(q2.title)}</h3><p class="sub">Choose the correct term from the word bank for each blank · ${q2.marks} marks (1 per statement)</p><div id="bbox">${blankHTML(q2)}</div></section>` : ''}
     ${q3 ? `<section class="check" id="partC"><h3>${esc(q3.title)}</h3><p class="sub">${q3.items.length} problem${q3.items.length === 1 ? '' : 's'} · ${fmt(q3.marks)} marks. Solve on paper first, then type your answers to check them.</p>
@@ -12712,7 +12772,7 @@ function wHTML(w, i) {
   const btns = st.checked ? `<span class="wgot">${fmt(st.got)} / ${w.marks} marks</span>` : `<button class="btn sm pri" data-wcheck="${i}">Check my answer</button><button class="text" data-wshow="${i}">Show the solution</button>`;
   return `${wHead(w, i)}${nums}${lines}<div class="row-btns wb">${btns}</div>${st.checked ? wSol(w) : ''}</div>`;
 }
-const wHead = (w, i) => `<div class="wq" id="w-${i}"><div class="wh"><span class="pn">${i + 1}</span><b>${esc(w.title)}</b><span class="tag ty">${fmt(w.marks)} marks</span>${w.ch !== '' && w.ch !== undefined ? `<span class="tag src">Chapter ${esc(w.ch)}</span>` : ''}${w.src ? `<span class="tag src past">Past exam · ${esc(w.src)}</span>` : ''}${w.f >= 2 ? `<span class="tag rep">Repeated ×${w.f}</span>` : ''}</div>
+const wHead = (w, i) => `<div class="wq" id="w-${i}"><div class="wh"><span class="pn">${i + 1}</span><b>${esc(w.title)}</b><span class="tag ty">${fmt(w.marks)} marks</span>${w.ch !== '' && w.ch !== undefined ? `<span class="tag src">Chapter ${esc(w.ch)}</span>` : ''}${w.src ? `<span class="tag src past">Past exam · ${esc(w.src)}</span>` : ''}${w.f >= 2 ? `<span class="tag rep">Repeated ×${w.f}</span>` : ''}${favOK(w, (S.screen === 'model' && S.model && S.model.paper.past) || S.screen === 'pq') ? favBtn('w', w, w.from || (S.model && S.model.paper ? S.model.paper.label : '')) : ''}</div>
     <div class="wp">${fmtQ(w.prompt, w)}</div>${w.fig ? `<div class="qfig">${w.fig}</div>` : ''}`;
 const wSol = w => `<div class="wsol"><h4>Model answer</h4>${w.solFig ? `<div class="qfig">${w.solFig}</div>` : ''}${blockEn(fmtSol(w.sol))}${PREFS.arabic && (w.solAr || w.ar) ? `<div class="ar" dir="rtl">${blockAr(fmtSol(w.solAr || w.ar))}</div>` : ''}</div>`;
 function selfHTML(w, i, st) {
@@ -12754,7 +12814,7 @@ function modelTotals() {
 }
 function saveModel() {
   const t = modelTotals(), key = S.model.paper.id, prev = EXP.best[key];
-  if (!S.model.run.done) return;
+  if (!S.model.run.done || S.model.paper.fav) return;
   const score = half(t.tot), pct = Math.round(score / t.max * 100);
   if (!prev || score > prev.score) { EXP.best[key] = { score, pct }; saveEx(); }
 }
@@ -12762,12 +12822,12 @@ function finishB() {
   wSync();
   const t = modelTotals(), box = $('#total'); if (!box) return;
   const ready = S.model.run.done; if (ready) saveModel();
-  if (ready && !S.model.sent) { S.model.sent = true; emit('mid', { set: S.set.id, k: S.model.k, paper: S.model.paper, right: half(t.tot), total: t.max }); }
+  if (ready && !S.model.sent && !S.model.paper.fav) { S.model.sent = true; emit('mid', { set: S.set.id, k: S.model.k, paper: S.model.paper, right: half(t.tot), total: t.max }); }
   const pct = t.tot / t.max, msg = pct >= .9 ? 'Excellent.' : pct >= .75 ? 'Very good.' : pct >= .5 ? 'Good. Review the parts you missed.' : 'Review the chapters and try again.';
   box.innerHTML = `<div class="fbin totalbox">
     <div class="score">${fmt(t.tot)}<small>/${t.max}</small></div>
     <div class="msg">${msg} ${[t.an ? `Objective: ${t.a}/${t.an}` : '', t.bn ? `Fill the blanks: ${fmt(t.b)}/${t.bn}` : '', t.cn ? `Written: ${fmt(t.c)}/${fmt(t.cn)}` : ''].filter(Boolean).join(' · ')}${t.pending ? ` · ${t.pending} part${t.pending === 1 ? '' : 's'} not checked yet (counted as 0)` : ''}${ready ? '' : ' · finish Question 1 to save this score'}</div>
-    <div class="row-btns"><button class="btn pri" data-restart="1">Try this paper again</button><button class="btn" data-act="set">All papers</button></div></div>`;
+    <div class="row-btns"><button class="btn pri" data-restart="1">Try this paper again</button><button class="btn" data-act="${S.model.paper.fav ? 'chapters' : 'set'}">${S.model.paper.fav ? 'All chapters' : 'All papers'}</button></div></div>`;
   smoothTo(box, 120);
 }
 function modelResultHTML(run, s, n, msg, list) {
@@ -12808,8 +12868,8 @@ function questionHTML(run) {
     let cls = ''; if (answered) cls = o.i === q.a ? 'right' : (k === run.picked ? 'wrong' : 'dim');
     return `<button class="opt ${cls}" data-pick="${k}" ${answered ? 'disabled' : ''}><span class="l">${q.tf ? (o.t === 'True' ? 'T' : 'F') : LETTERS[k]}</span><span>${inEn(o.t)}</span></button>`;
   }).join('');
-  const src = q.src ? `<span class="tag src past">Past exam · ${esc(q.src)}</span>` : S.screen === 'model' ? `<span class="tag src">${esc(S.model.paper.label)}</span>` : q.src ? `<span class="tag src past">Past exam · ${esc(q.src)}</span>` : '<span class="tag src">Practice question</span>';
-  return `<div class="qmeta"><span>Question ${run.i + 1} of ${n}${S.screen === 'special' && q.slide >= 0 && q.slide < SLIDES.length ? ` · Slide ${q.slide + 1}` : S.screen === 'model' && q.chNum ? ` · Chapter ${q.chNum}` : ''}</span><span class="tags">${src}${q.f >= 2 ? `<span class="tag rep">Repeated ×${q.f}</span>` : ''}<span class="tag ty">${TYPES[q.t] || TYPES.mcq}</span></span></div>
+  const src = q.src ? `<span class="tag src past">Past exam · ${esc(q.src)}</span>` : S.screen === 'model' && !S.model.paper.fav ? `<span class="tag src">${esc(S.model.paper.label)}</span>` : q.src ? `<span class="tag src past">Past exam · ${esc(q.src)}</span>` : '<span class="tag src">Practice question</span>';
+  return `<div class="qmeta"><span>Question ${run.i + 1} of ${n}${S.screen === 'special' && q.slide >= 0 && q.slide < SLIDES.length ? ` · Slide ${q.slide + 1}` : S.screen === 'model' && q.chNum ? ` · Chapter ${q.chNum}` : ''}</span><span class="tags">${src}${q.f >= 2 ? `<span class="tag rep">Repeated ×${q.f}</span>` : ''}<span class="tag ty">${TYPES[q.t] || TYPES.mcq}</span>${favOK(q, S.screen === 'model' && S.model && S.model.paper.past) ? favBtn('q', q, q.src || (S.model && S.model.paper ? S.model.paper.label : '')) : ''}</span></div>
     <div class="track" aria-hidden="true"><i id="qfill" style="width:${pct}%"></i></div>
     ${qStem(q.q)}${q.img ? `<div class="qimg">${q.img}</div>` : ''}
     <div class="opts" role="group" aria-label="Answer options">${opts}</div>
@@ -12901,7 +12961,7 @@ function next() {
   if (S.screen === 'special') window.scrollTo({ top: 0, behavior: 'smooth' }); else if (S.screen === 'model') smoothTo($('#partA'), 40); else smoothTo($('#check'), 40);
 }
 function restart() {
-  if (S.screen === 'model') return openModel(S.set.id, S.model.k);
+  if (S.screen === 'model') return S.set.id === 'fav' ? openFav() : openModel(S.set.id, S.model.k);
   if (S.screen === 'special') return startSpecial(S.special.kind);
   S.runs[S.slide] = newRun(pick5(SLIDES[S.slide].qs)); renderQuiz(); smoothTo($('#check'), 40);
 }
@@ -12927,6 +12987,7 @@ document.addEventListener('click', e => {
   if (d.set0) return go('set', { set: EXAMS.find(x => x.id === d.set0) });
   if (d.model !== undefined) return openModel(S.set.id, +d.model);
   if (d.gochap) { const [c, sl, k] = d.gochap.split(':'); loadChapter(c); return goPoint(+sl, +k); }
+  if (d.fav) return favToggle(d.fav);
   if (d.pq) { S.pqMode = d.pq === 'x' ? null : d.pq; render(); return window.scrollTo({ top: 0, behavior: 'instant' }); }
   if (d.wcheck !== undefined) return wCheck(+d.wcheck);
   if (d.bcheck) return bCheck();
@@ -12954,6 +13015,8 @@ document.addEventListener('click', e => {
     case 'final': return startSpecial('full');
     case 'written': return go('written');
     case 'pq': S.pqMode = null; return go('pq');
+    case 'fav': return openFav();
+    case 'favclear': return favClear();
     case 'review': return startSpecial('review');
     case 'menu': S.menu = !S.menu; return render(true);
     case 'reset': return resetProgress();
