@@ -2144,7 +2144,55 @@ html[data-theme="dark"] .zteam .zbadge{background:rgba(20,18,15,.78);color:#ECC3
 .zteam .zjoin .zav{margin-top:0;border-color:transparent;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#22c3e6));color:#fff;font-size:2.4rem;font-weight:400}
 .zteam .zjoin .zli{border-color:var(--accent);color:var(--accent)}
 .zteam .zjoin:hover .zli{background:var(--accent);color:#fff}
-</style><script src="zi.js?v=ec8acd7023"></script></head>
+</style><script src="zi.js?v=ec8acd7023"></script><style id="xs-css">
+.tests{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.6rem 0 1.6rem}
+.tcard b svg{width:15px;height:15px;vertical-align:-2px;color:var(--accent)}
+.tcard.pri b svg{color:inherit}
+.qmeta{flex-wrap:wrap;font-style:normal}
+.qmeta .tags{display:inline-flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.tag{display:inline-block;font-size:.74rem;font-weight:600;font-style:normal;border-radius:6px;padding:.05rem .5rem;line-height:1.6;vertical-align:middle}
+.tag.src{background:var(--accent-soft);color:var(--accent-ink)}
+.tag.src.past{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.tag.ty{border:1px solid var(--line);color:var(--muted)}
+.slidetag{display:inline-block;font-size:.78rem;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);border-radius:6px;padding:.05rem .5rem;margin:1.2rem 0 .4rem}
+.srcnote{font-size:.85rem;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:.7rem .9rem;margin-top:1.2rem;font-style:normal;line-height:1.7}
+.favb{margin-inline-start:auto;display:inline-flex;align-items:center;gap:.3rem;font:inherit;font-size:.78rem;font-weight:600;font-style:normal;padding:.15rem .6rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.favb svg{width:14px;height:14px;flex:none}
+.favb:hover{border-color:var(--accent);color:var(--accent-ink)}
+.favb.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.favtools{text-align:end;margin:-.6rem 0 1rem}
+.bank{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;padding:.8rem 1rem;border:1px dashed var(--line);border-radius:12px;background:var(--surface);margin-bottom:1rem}
+.bank .k{font-size:.78rem;font-weight:600;color:var(--muted);margin-inline-end:.3rem}
+.bank span:not(.k){font-size:.86rem;font-weight:500;padding:.1rem .6rem;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink)}
+.blanks{padding-left:1.4rem;display:flex;flex-direction:column;gap:.7rem;margin:0}
+.blanks li{padding:.5rem .7rem;border-radius:10px;line-height:2.1;direction:ltr;text-align:left}
+.blanks .bfb .ar{direction:rtl;text-align:right}
+.blanks li.ok{background:var(--ok-soft)} .blanks li.no{background:var(--bad-soft)}
+.blanks .bs{text-align:left}
+.blanks select{font:inherit;font-size:.9rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-bottom:2px solid var(--accent);border-radius:6px;padding:.1rem .3rem;margin:0 .2rem;max-width:100%}
+.blanks select.ok{border-color:var(--ok);color:var(--ok);font-weight:600} .blanks select.no{border-color:var(--bad);color:var(--bad)}
+.blanks .favb{margin-inline-start:.4rem}
+.bfb{font-size:.88rem;font-weight:600;line-height:1.6;margin-top:.3rem}
+.blanks li.ok .bfb{color:var(--ok)} .blanks li.no .bfb{color:var(--bad)}
+.bfb .ar{font-weight:400;color:var(--ink-2);margin-top:.2rem}
+.wb{margin-top:.7rem!important;gap:.6rem}
+.wgot{margin-inline-start:auto;font-weight:600;font-size:.9rem;color:var(--accent-ink)}
+.hint{font-size:.88rem;color:var(--muted)}
+.wq{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem 1.1rem;margin-bottom:1.1rem;scroll-margin-top:5rem;overflow-wrap:break-word;min-width:0}
+.wh{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem}
+.wh .pn{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-ink);font-size:.8rem;font-weight:600}
+.wh b{font-weight:600}
+.wp{color:var(--ink-2);white-space:pre-wrap;line-height:1.65;text-align:left}
+.wq .alab{display:block;margin:.9rem 0 .3rem;font-size:.85rem;font-weight:600;color:var(--muted)}
+.wq textarea{width:100%;min-height:5.5rem;font:inherit;font-size:.95rem;line-height:1.6;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem;resize:vertical}
+.wq textarea:focus{outline:none;border-color:var(--accent)}
+.wsol{margin-top:.9rem;padding:.8rem 1rem;border-radius:10px;background:var(--accent-soft)}
+.wsol h4{font-size:.8rem;font-weight:600;margin-bottom:.2rem;color:var(--accent-ink)}
+.wsol .ar{white-space:pre-wrap;line-height:1.9;color:var(--ink)}
+.totalbox{margin-top:1.6rem;padding:1.2rem;border-radius:14px;border:1px solid var(--accent);background:var(--accent-soft)}
+@media (max-width:560px){.tests{grid-template-columns:1fr}}
+</style>
+</head>
 
 <body><noscript><div dir="rtl" lang="ar" style="max-width:720px;margin:2rem auto;padding:0 16px;font-family:system-ui"><h1>زبدة · منصة زبدة للمذاكرة</h1><p>زبدة (زبده) منصة مذاكرة طلابية مجانية لطلاب تقنية المعلومات: شرح المواد بالعربي مع المصطلحات بالإنجليزي، اختبار بعد كل درس، نماذج ميد وفاينل سابقة، خطتي للمذاكرة، المسار المهني والتدريب التعاوني.</p><ul><li><a href="coop.html">التدريب التعاوني</a></li><li><a href="career.html">مساري المهني</a></li><li><a href="general.html">المواد العامة</a></li><li><a href="iot.html">إنترنت الأشياء</a></li><li><a href="security.html">أمن الشبكات</a></li></ul><p>المنصة تحتاج تفعيل JavaScript في المتصفح.</p></div></noscript>
 <script>window.__EXT_SRC = {};
@@ -2155,11 +2203,11 @@ window.__extLoad = cid => window.__EXT_SRC[cid] ? Promise.resolve(window.__EXT_S
 
 <!-- ===================== 2. DATA ===================== -->
 <script src="finals.js?v=1dfcc723ef"></script>
-<script src="courses.js?v=cb1a8ebde2"></script>
+<script src="courses.js?v=277aaf6d2d"></script>
 
 <!-- ===================== 3. APP ===================== -->
 <script src="scope.js?v=023a687c28"></script>
-<script src="app.js?v=1edf166837"></script>
+<script src="app.js?v=4202c2c8b2"></script>
 <script src="tm.js?v=4e655b1af5"></script>
 </body>
 </html>

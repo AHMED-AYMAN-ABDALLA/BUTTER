@@ -143,7 +143,7 @@ function render(keep) {
   if (Stats.banned() || !Stats.name()) closeExt();
   if (Stats.banned()) { app.innerHTML = bannedHTML(); return; }
   if (!Stats.name() || S.nameEdit) { app.innerHTML = gateHTML(); const i = $('#nm'); if (i && !keep) setTimeout(() => i.focus(), 60); return; }
-  app.innerHTML = S.screen === 'dates' ? Dates.pageHTML() : S.screen === 'profile' ? Profile.html() : S.screen === 'plan' ? Plan.html() : S.screen === 'landing' || S.screen === 'ext' || !COURSE ? landingHTML() : S.screen === 'chapters' ? chaptersHTML() : S.screen === 'review' ? reviewHTML() : S.screen === 'home' ? homeHTML() : S.screen === 'summary' ? slideHTML() : S.screen === 'model' ? modelHTML() : specialHTML();
+  app.innerHTML = S.screen === 'dates' ? Dates.pageHTML() : S.screen === 'profile' ? Profile.html() : S.screen === 'plan' ? Plan.html() : S.screen === 'landing' || S.screen === 'ext' || !COURSE ? landingHTML() : S.screen === 'chapters' ? chaptersHTML() : S.screen === 'review' ? reviewHTML() : S.screen === 'home' ? homeHTML() : S.screen === 'summary' ? slideHTML() : S.screen === 'model' ? modelHTML() : S.screen === 'xset' ? SIMX.setHTML() : S.screen === 'xmodel' ? SIMX.modelHTML() : specialHTML();
   { const b = app.querySelector('.bar'); if (b && Plan.has()) b.insertAdjacentHTML('afterend', Plan.strip()); }
   Plan.paintOverlays();
   if (window.__RV) { window.__RV.paint(app); window.__RV.show(); }
@@ -169,9 +169,9 @@ function chaptersHTML() {
     ${scopeBarHTML(engScopeTree(COURSE))}
     ${helloHTML()}
     <h2 class="sec">${T('الشباترات', 'Chapters')}</h2>
-    <ul class="slides">${rows}${extChildRowsHTML()}${modelRowsHTML()}<li><button class="revrow" data-act="review"><span class="n">★</span>
+    <ul class="slides">${rows}${extChildRowsHTML()}${SIMX.has() ? '' : modelRowsHTML()}<li><button class="revrow" data-act="review"><span class="n">★</span>
       <span><span class="t">${T('مراجعة الفاينل', 'Final review')}</span><span class="m">${T('كل نقاط المادة في صفحة وحدة، فصل فصل', 'Every key point of the course on one page, chapter by chapter')}</span></span>
-      <span class="s"></span><span class="go" aria-hidden="true">&rsaquo;</span></button></li></ul>`;
+      <span class="s"></span><span class="go" aria-hidden="true">&rsaquo;</span></button></li></ul>${SIMX.cardsHTML()}`;
 }
 
 /* Final review: every chapter and slide on one page; the points marked important first in each slide */
@@ -292,6 +292,232 @@ function modelCheck() {
   if (best[bk] === undefined || score > best[bk]) { best[bk] = score; try { localStorage.setItem(MKEY(), JSON.stringify(best)); } catch (e) {} }
   S.mval = V; S.mres = { score, p }; render(); window.scrollTo({ top: 0, behavior: 'instant' });
 }
+
+/* ---------- Midterm and final simulator (same flow as the past-exam papers of «نظم قواعد البيانات») ----------
+   Built from COURSE_MODELS[COURSE]: past papers (past:true, set 'mid' | 'fin' | 'bank') and the practice models (no past).
+   A paper runs as: multiple choice one question at a time with instant feedback, true or false as its own part,
+   «retry my mistakes only» rounds (the first attempt stays the score), matching and fill in the blank from a word bank,
+   written questions checked by the student against the model answer, then the total. Past questions can be starred
+   into «الأسئلة المفضلة» and solved as one paper. Past papers follow the admin's hidePast switch. */
+const SIMX = (() => {
+  const HP = () => { const z = ZS(); return !!(z && z.hidePast && z.hidePast()); };
+  const MS = () => MODELS() || [];
+  const has = () => MS().some(m => m.past);
+  const BKEY = () => `xbest-${COURSE}-v1`, FKEY = () => `xfav-${COURSE}-v1`;
+  const rd = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const best = () => rd(BKEY()) || {};
+  let FAV = null; const fav = () => FAV || (FAV = (rd(FKEY()) || []).filter(f => f && f.key && f.item));
+  const saveFav = () => wr(FKEY(), FAV);
+  const fmt = v => (Math.round(v * 100) / 100).toString(), half = v => Math.round(v * 2) / 2;
+  const STAR = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.2l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
+  const SETS_ = () => [
+    { id: 'mid', title: T('الميد', 'Midterm'), scope: T('الفصول 1 إلى 5', 'Chapters 1 to 5') },
+    { id: 'fin', title: T('الفاينل', 'Final'), scope: T('كل المادة', 'The whole course') },
+    { id: 'bank', title: T('التجميعات', 'Collections'), scope: T('بنك أسئلة من تجميعات الطلاب', "Question banks from the students' collections") }];
+  const setOf = md => md.past ? (md.set || 'fin') : 'fin';
+  const papers = id => MS().map((md, k) => ({ md, k })).filter(({ md, k }) => setOf(md) === id && mOnModel(k) && !(md.past && HP()));
+  const total = md => md.mc.length + md.tf.length + md.match.length + md.fill.length + (md.wr || []).length * 2;
+  const srcT = md => md.set === 'bank' ? (md.extra ? T('من خارج المادة', 'Outside the course') : T('تجميعات', 'Collections')) : T('اختبار سابق', 'Past exam');
+  const label = md => T(md.ar.replace(/^تجميعات · /, ''), md.title);
+  const qKey = q => (q.q || q.s || q.l || '').slice(0, 160);
+  const isFav = key => fav().some(f => f.key === key);
+  const favBtn = (kind, item, from) => { const key = kind + ':' + qKey(item), on = isFav(key);
+    return `<button type="button" class="favb ${on ? 'on' : ''}" data-xfav="${esc(key)}" data-xfk="${kind}" aria-pressed="${on}" title="${on ? T('شيله من الأسئلة المفضلة', 'Remove from favorites') : T('أضفه للأسئلة المفضلة', 'Add to favorites')}">${STAR(on)}<span>${on ? T('في المفضلة', 'In favorites') : T('أضف للمفضلة', 'Add to favorites')}</span></button>`; };
+
+  /* ---- cards on the chapters screen ---- */
+  function cardsHTML() {
+    if (!has()) return '';
+    const b = best(), f = fav();
+    const card = s => { const P = papers(s.id); if (!P.length) return ''; const past = P.filter(x => x.md.past).length, done = P.filter(x => b['m' + x.k]).length;
+      return `<button class="tcard ${s.id === 'mid' ? 'pri' : ''}" data-xset="${s.id}"><b>${s.title}</b><span>${s.scope} · ${past ? (s.id === 'bank' ? T(`${past} مجموعة`, `${past} set${past > 1 ? 's' : ''}`) : T(`${past} اختبار سابق`, `${past} past paper${past > 1 ? 's' : ''}`)) : ''}${P.length - past ? (past ? ' + ' : '') + T(`${P.length - past} نماذج تدريبية`, `${P.length - past} practice models`) : ''}${done ? T(` · خلصت ${done}`, ` · ${done} done`) : ''}</span></button>`; };
+    const favC = HP() ? '' : `<button class="tcard favc" data-xfavopen="1" ${f.length ? '' : 'disabled'}><b>${STAR(true)} ${T('الأسئلة المفضلة', 'Favorite questions')}</b><span>${f.length ? T(`${f.length} سؤال · حلها كاختبار واحد`, `${f.length} question${f.length > 1 ? 's' : ''} · solve them as one paper`) : T('اضغط «أضف للمفضلة» فوق أي سؤال من الاختبارات السابقة', 'Star any past-exam question to collect it here')}</span></button>`;
+    const cs = SETS_().map(card).join('') + favC;
+    return cs ? `<h2 class="sec">${T('الميد والفاينل', 'Midterm and final')}</h2><div class="tests">${cs}</div>` : '';
+  }
+  /* ---- a set: past papers, then practice models ---- */
+  function setHTML() {
+    const s = SETS_().find(x => x.id === S.xset) || SETS[0], P = papers(s.id), b = best();
+    const old = mBest(), row = ({ md, k }, n) => { const o = old[md.past ? k : k + ':' + mSig()], r = b['m' + k] || (o !== undefined ? { score: o, pct: Math.round(o / total(md) * 100) } : null), parts = [[md.mc.length, 'اختيار', 'objective'], [md.tf.length, 'صح وخطأ', 'true/false'], [md.match.length, 'توصيل', 'matching'], [md.fill.length, 'أكمل الفراغ', 'fill the blanks'], [(md.wr || []).length, 'مقالي', 'written']].filter(x => x[0]).map(x => T(`${x[0]} ${x[1]}`, `${x[0]} ${x[2]}`)).join(' · ');
+      return `<li><button class="revrow ${r && r.pct >= 80 ? 'done' : ''}" data-xm="${k}"><span class="n">${md.past ? '★' : n}</span>
+        <span><span class="t">${esc(label(md))}${md.past ? ` <span class="tag src past">${srcT(md)}</span>` : ''}</span><span class="m">${parts} · ${T(`${total(md)} درجة`, `${total(md)} marks`)}</span></span>
+        <span class="s">${r ? fmt(r.score) + '/' + total(md) : ''}</span><span class="go" aria-hidden="true">&rsaquo;</span></button></li>`; };
+    const past = P.filter(x => x.md.past), prac = P.filter(x => !x.md.past);
+    return `${barHTML(`<button class="text" data-act="chapters">&larr; ${T('كل الشباترات', 'All chapters')}</button>`)}
+      <div class="kick">${esc(s.scope)}</div><h1>${s.title}</h1>
+      <p class="lead">${s.id === 'bank' ? T('أسئلة من تجميعات الطلاب مرتبة حسب الفصل. حل كل جزء وشوف درجتك.', "Questions from the students' collections, by chapter. Solve each part and see your score.") : T('كل ورقة بنفس طريقة الاختبار: اختيارات سؤال سؤال، صح وخطأ لحاله، توصيل وأكمل الفراغ، ثم المقالي. حل على ورقة وبعدها صحح إجاباتك.', 'Every paper runs like the real exam: multiple choice one question at a time, true or false on its own, matching and fill the blanks, then the written questions. Solve on paper, then check your answers.')}</p>
+      ${past.length ? `<h2 class="sec">${s.id === 'bank' ? T('التجميعات', 'Collections') : T('الاختبارات السابقة', 'Past papers')}</h2><ul class="slides">${past.map(row).join('')}</ul>` : ''}
+      ${prac.length ? `<h2 class="sec">${T('نماذج تدريبية', 'Practice models')}</h2><ul class="slides">${prac.map((x, i) => row(x, i + 1)).join('')}</ul>` : ''}
+      <p class="srcnote">${s.id === 'bank' ? T('الأسئلة مأخوذة من تجميعات الطلاب، والشرح العربي من كتابة زبدة. ', "Questions are taken from the students' collections; the Arabic explanations are written by Zobdah. ") : past.length ? T('الاختبارات السابقة مكتوبة من صور الأوراق وتذكّر الطلاب، وتظهر بنوع الاختبار وسنته فقط. ', 'Past papers are typed from photos of the papers and the students\' recall, and show only the exam type and year. ') : ''}${prac.length ? T('النماذج التدريبية مبنية من سلايدات المادة فقط.', 'Practice models are built only from the course slides.') : ''}</p>`;
+  }
+  /* ---- a paper ---- */
+  const prep = (q, kind, k, j) => { const o = q.o.map((t, i) => ({ t, i })); return Object.assign({}, q, { tf: kind === 'tf', kind, opts: kind === 'tf' ? o : mShuffle(o, `${COURSE}x${k}${kind}${j}`) }); };
+  const newRun = qs => ({ qs, i: 0, picked: null, log: [], score: 0, done: !qs.length });
+  function favPaper() {
+    const F = fav(); return { title: 'Favorite questions', ar: 'الأسئلة المفضلة', fav: true, past: true, note: T('هذي الأسئلة اللي اخترتها من الاختبارات السابقة. شيل النجمة عن أي سؤال عشان يطلع من القائمة.', 'The questions you starred in the past papers. Unstar a question to remove it.'),
+      mc: F.filter(f => f.kind === 'mc').map(f => f.item), tf: F.filter(f => f.kind === 'tf').map(f => f.item), match: [], fill: F.filter(f => f.kind === 'fill').map(f => f.item), wr: F.filter(f => f.kind === 'w').map(f => f.item) };
+  }
+  function open(k) {
+    const md = k === 'fav' ? favPaper() : mGet(k); if (!md) return;
+    const parts = {}, mk = (key, kind, qs) => { if (qs.length) parts[key] = { key, n: qs.length, run: newRun(qs.map((q, j) => prep(q, kind, k, j))), base: null }; };
+    mk('A', 'mc', md.mc); mk('T', 'tf', md.tf);
+    const Bs = [];
+    if (md.match.length) { const bank = mShuffle([...new Set(md.match.map(m => m.l))], `${COURSE}x${k}mb`); Bs.push({ key: 'M', title: T('التوصيل', 'Matching'), bank, items: md.match.map(m => ({ s: /_{3,}/.test(m.r) ? m.r.replace(/_{3,}/, '___') : m.r + ' = ___', a: m.l, j: m.j, ch: m.ch, src: m })) }); }
+    if (md.fill.length) { const bank = mShuffle([...new Set(md.fill.map(f => f.a[0]))], `${COURSE}x${k}fb`); Bs.push({ key: 'F', title: T('أكمل الفراغ', 'Fill the blanks'), bank, items: md.fill.map(f => ({ s: /_{3,}/.test(f.s) ? f.s.replace(/_{3,}/, '___') : f.s + ' ___', a: f.a[0], alt: f.a, j: f.j, ch: f.ch, src: f })) }); }
+    Bs.forEach(b => { b.sel = {}; b.checked = false; b.got = 0; });
+    go('xmodel', { xm: { k, md, parts, cur: parts.A ? 'A' : 'T', Bs, W: (md.wr || []).map(() => ({ shown: false, self: null, got: 0, val: '' })), sent: false } });
+  }
+  const X = () => S.xm, part = key => X().parts[key];
+  const tagCh = ch => ch ? `<span class="tag src">${T('الفصل', 'Chapter')} ${esc(ch)}</span>` : '';
+  function qHTML(p) {
+    const run = p.run, q = run.qs[run.i], n = run.qs.length, ans = run.picked !== null, md = X().md;
+    const pct = Math.round((run.i + (ans ? 1 : 0)) / n * 100);
+    const opts = q.opts.map((o, j) => { let c = ''; if (ans) c = o.i === q.a ? 'right' : (j === run.picked ? 'wrong' : 'dim');
+      return `<button class="opt ${c}" data-xpick="${p.key}:${j}" ${ans ? 'disabled' : ''}><span class="l">${q.tf ? (o.t === 'True' ? 'T' : 'F') : LETTERS[j]}</span><span dir="ltr">${esc(o.t)}</span></button>`; }).join('');
+    const src = md.past && !md.fav ? `<span class="tag src past">${srcT(md)} · ${esc(label(md))}</span>` : md.fav ? '' : `<span class="tag src">${esc(label(md))}</span>`;
+    return `<div class="qmeta"><span>${T(`سؤال ${run.i + 1} من ${n}`, `Question ${run.i + 1} of ${n}`)}${q.ch ? ` · ${T('الفصل', 'Chapter')} ${esc(q.ch)}` : ''}</span><span class="tags">${src}<span class="tag ty">${q.tf ? T('صح أو خطأ', 'True or false') : T('اختيار من متعدد', 'Multiple choice')}</span>${md.past && !HP() ? favBtn(q.kind, q, label(md)) : ''}</span></div>
+      <div class="track" aria-hidden="true"><i style="width:${pct}%"></i></div>
+      <div class="qtext" dir="ltr">${esc(q.q)}</div>
+      <div class="opts" role="group" aria-label="${T('الخيارات', 'Answer options')}">${opts}</div>
+      <div class="xfb">${ans ? fbHTML(p) : ''}</div>`;
+  }
+  function fbHTML(p) {
+    const run = p.run, q = run.qs[run.i], ok = run.log[run.i].ok, last = run.i === run.qs.length - 1;
+    return `<div class="fbin"><div class="verdict ${ok ? 'good' : 'bad'}" role="status">${ok ? T('صح', 'Correct') : T('مو صح', 'Not quite')}</div>
+      ${ok ? '' : `<div class="ans">${T('الإجابة الصحيحة:', 'Correct answer:')} <span dir="ltr">${esc(q.opts.find(o => o.i === q.a).t)}</span></div>`}
+      ${q.j ? `<div class="why"><h4>${ok ? T('الشرح', 'Explanation') : T('التبرير', 'Why')}</h4>${arabic(q.j)}</div>` : ''}
+      <div class="row-btns" style="margin-top:1.3rem"><button class="btn pri" data-xnext="${p.key}">${last ? T('شوف النتيجة', 'See results') : T('السؤال التالي', 'Next question')}</button></div></div>`;
+  }
+  function resHTML(p) {
+    const run = p.run, n = run.qs.length, s = run.score, r = s / n, wrong = n - s, x = X();
+    const msg = r === 1 ? T('كل إجاباتك صح.', 'Every answer was correct.') : r >= .8 ? T('ممتاز، قربت.', 'Very good, almost there.') : r >= .6 ? T('زين. راجع النقاط اللي فاتتك.', 'Good. Review the points you missed.') : T('راجع الفصول وحاول من جديد.', 'Review the chapters and try again.');
+    const head = run.retry ? `<p class="sub" dir="rtl">إعادة الأخطاء · المحاولة ${run.retry}${wrong ? '' : ': صححت كل أخطائك 👏'}</p>` : '';
+    const first = p.base && run.retry ? `<p class="sub">${T(`درجتك تبقى ${p.base.score}/${p.base.n} (المحاولة الأولى).`, `Your score stays ${p.base.score}/${p.base.n} (the first attempt).`)}</p>` : '';
+    const again = wrong ? `<button class="btn pri" data-xretry="${p.key}">${T(`أعد أخطائي فقط (${wrong})`, `Retry my ${wrong} mistake${wrong > 1 ? 's' : ''} only`)}</button>` : '';
+    const nextT = p.key === 'A' && x.parts.T, nextB = x.Bs.length ? 'B' + x.Bs[0].key : x.W.length ? 'C' : '';
+    const go2 = nextT ? `<button class="btn${wrong ? '' : ' pri'}" data-xgo="T">${T('روح للصح والخطأ', 'Go to the true or false')}</button>` : nextB ? `<button class="btn${wrong ? '' : ' pri'}" data-xgo="${nextB}">${x.Bs.length ? T(`روح لـ${x.Bs[0].title}`, `Go to ${x.Bs[0].title}`) : T('روح للأسئلة المقالية', 'Go to the written questions')}</button>` : '';
+    const missed = run.qs.filter((q, k) => !(run.log[k] && run.log[k].ok));
+    const list = missed.length ? `<div class="missed"><h3>${T('أسئلة تحتاج مراجعة', 'Questions to review')}</h3>${missed.map(q => `<div class="mi"><div class="q" dir="ltr">${esc(q.q)}</div><div class="a">${T('الإجابة الصحيحة:', 'Correct answer:')} <span dir="ltr">${esc(q.opts.find(o => o.i === q.a).t)}</span></div>${q.j ? arabic(q.j) : ''}</div>`).join('')}</div>` : '';
+    return `${head}<div class="score">${s}<small>/${n}</small></div><div class="msg">${msg}</div>${first}${again || go2 ? `<div class="row-btns">${again}${go2}</div>` : ''}${list}`;
+  }
+  const boxHTML = p => `<div class="swap">${p.run.done ? resHTML(p) : qHTML(p)}</div>`;
+  function bHTML(b) {
+    const bank = `<div class="bank"><span class="k">${T('بنك الكلمات', 'Word bank')}</span>${b.bank.map(w => `<span dir="ltr">${esc(w)}</span>`).join('')}</div>`;
+    const ok = (it, i) => (b.sel[i] || '') === it.a;
+    const items = b.items.map((it, i) => { const v = b.sel[i] || '', good = b.checked && ok(it, i);
+      const sel = `<select data-xb="${b.key}:${i}" ${b.checked ? 'disabled' : ''} class="${b.checked ? (good ? 'ok' : 'no') : ''}" aria-label="${T('اختر', 'Choose')}"><option value="">______</option>${b.bank.map(w => `<option ${w === v ? 'selected' : ''}>${esc(w)}</option>`).join('')}</select>`;
+      return `<li class="${b.checked ? (good ? 'ok' : 'no') : ''}"><span class="bs" dir="ltr">${esc(it.s).replace('___', sel)}</span> ${tagCh(it.ch)}${X().md.past && !HP() ? favBtn('fill', it.src, label(X().md)) : ''}${b.checked ? `<div class="bfb">${good ? T('✓ صح', '✓ Correct') : T('الإجابة: ', 'Answer: ') + `<span dir="ltr">${esc(it.a)}</span>`}${it.j ? `<div class="ar" dir="rtl">${esc(it.j)}</div>` : ''}</div>` : ''}</li>`; }).join('');
+    const btn = b.checked ? `<span class="wgot">${fmt(b.got)} / ${b.items.length} ${T('درجة', 'marks')}</span>` : `<button class="btn sm pri" data-xbcheck="${b.key}">${T(`صحّح ${b.title}`, `Check ${b.title}`)}</button>`;
+    return `${bank}<ol class="blanks">${items}</ol><div class="row-btns wb">${btn}</div>`;
+  }
+  function wHTML(w, i) {
+    const st = X().W[i];
+    const btns = !st.shown ? `<button class="btn sm pri" data-xwshow="${i}">${T('اعرض الحل النموذجي', 'Show the model answer')}</button>`
+      : st.self === null ? `<span class="hint">${T('قارن مع إجابتك:', 'Compare with your answer:')}</span><button class="btn sm" data-xwself="${i}:1">${T('جاوبتها صح', 'I got it right')}</button><button class="btn sm" data-xwself="${i}:0.5">${T('صح جزئيًا', 'Partly right')}</button><button class="btn sm" data-xwself="${i}:0">${T('فاتتني', 'I missed it')}</button>`
+      : `<span class="wgot">${fmt(st.got)} / 2 ${T('درجة', 'marks')}</span>`;
+    return `<div class="wq" id="xw-${i}"><div class="wh"><span class="pn">${i + 1}</span><b>${T('سؤال مقالي', 'Written question')}</b><span class="tag ty">2 ${T('درجة', 'marks')}</span>${tagCh(w.ch)}${X().md.past && !X().md.fav ? `<span class="tag src past">${srcT(X().md)} · ${esc(label(X().md))}</span>` : ''}${X().md.past && !HP() ? favBtn('w', w, label(X().md)) : ''}</div>
+      <div class="wp" dir="ltr">${esc(w.q)}</div>
+      <label class="alab">${T('إجابتك', 'Your answer')}</label><textarea rows="4" data-xwv="${i}" placeholder="${T('اكتب إجابتك هنا (اختياري)، وبعدها اعرض الحل النموذجي', 'Write your answer here (optional), then show the model answer')}">${esc(st.val || '')}</textarea>
+      <div class="row-btns wb">${btns}</div>${st.shown ? `<div class="wsol"><h4>${T('الإجابة النموذجية', 'Model answer')}</h4><div class="ar" dir="rtl">${esc(w.sol)}</div></div>` : ''}</div>`;
+  }
+  function modelHTML() {
+    const x = X(); if (!x) return '';
+    const md = x.md, m = COURSE_META.find(c => c.id === COURSE), set = SETS_().find(s => s.id === (md.fav ? '' : setOf(md)));
+    const P = Object.values(x.parts);
+    return `${barHTML(md.fav ? `<button class="text" data-act="chapters">&larr; ${T('كل الشباترات', 'All chapters')}</button>` : `<button class="text" data-xset="${setOf(md)}">&larr; ${set ? set.title : ''}</button>`)}
+      <span class="slidetag">${md.fav ? T('قائمتك · ', 'Your list · ') : md.past ? srcT(md) + ' · ' : T('نموذج تدريبي · ', 'Practice model · ')}${esc(m ? m.en : '')}</span>
+      <h2>${esc(md.fav ? T(md.ar, md.title) : label(md))}</h2>
+      <p class="lead" style="margin:.3rem 0 1.4rem">${T(`${total(md)} درجة.`, `${total(md)} marks.`)}${P.length ? T(' اضغط 1 إلى 4 في الكيبورد لاختيار الإجابة.', ' Press 1 to 4 on the keyboard to answer the objective questions.') : ''}</p>
+      ${md.note ? `<p class="srcnote" style="margin:-.6rem 0 1.2rem" dir="rtl">${esc(md.note)}</p>` : ''}
+      ${md.fav ? `<div class="favtools" dir="rtl"><button class="text" data-xfavclear="1">${T('امسح القائمة', 'Clear the list')}</button></div>` : ''}
+      ${P.map(p => `<section class="check" id="xpart${p.key}"><h3>${p.key === 'A' ? T('اختيار من متعدد', 'Multiple choice') : T('صح أو خطأ', 'True or false')}</h3><p class="sub">${T(`${p.n} سؤال · ${p.n} درجة`, `${p.n} questions · ${p.n} marks`)}</p><div id="xbox-${p.key}">${boxHTML(p)}</div></section>`).join('')}
+      ${x.Bs.map(b => `<section class="check" id="xpartB${b.key}"><h3>${b.title}</h3><p class="sub">${T(`اختر الكلمة الصحيحة من بنك الكلمات لكل فراغ · ${b.items.length} درجة`, `Choose the correct term from the word bank for each blank · ${b.items.length} marks`)}</p><div id="xbb-${b.key}">${bHTML(b)}</div></section>`).join('')}
+      ${x.W.length ? `<section class="check" id="xpartC"><h3>${T('الأسئلة المقالية', 'Written questions')}</h3><p class="sub">${T(`${x.W.length} سؤال · ${x.W.length * 2} درجة. حلها على ورقة، وبعدها اعرض الحل وقيّم إجابتك.`, `${x.W.length} question${x.W.length > 1 ? 's' : ''} · ${x.W.length * 2} marks. Solve on paper, then show the answer and rate yours.`)}</p>${md.wr.map(wHTML).join('')}</section>` : ''}
+      <div class="row-btns" style="margin-top:1.4rem"><button class="btn pri" data-xfinish="1">${T('خلصت، اعرض المجموع', 'Finish and see the total')}</button></div>
+      <div id="xtotal"></div>`;
+  }
+  const paint = key => { const p = part(key), b = $('#xbox-' + key); if (p && b) b.innerHTML = boxHTML(p); };
+  function pick(key, j) {
+    const p = part(key), run = p && p.run; if (!run || run.done || run.picked !== null) return;
+    const q = run.qs[run.i], ok = q.opts[j].i === q.a; run.picked = j; run.log[run.i] = { ok }; if (ok) run.score++;
+    $('#xbox-' + key).querySelectorAll('.opt').forEach((b, idx) => { b.disabled = true; b.classList.add(q.opts[idx].i === q.a ? 'right' : idx === j ? 'wrong' : 'dim'); });
+    const f = $('#xbox-' + key + ' .track i'); if (f) f.style.width = Math.round((run.i + 1) / run.qs.length * 100) + '%';
+    const fb = $('#xbox-' + key + ' .xfb'); if (fb) fb.innerHTML = fbHTML(p);
+    const nb = $('#xbox-' + key + ' [data-xnext]'); if (nb) nb.focus({ preventScroll: true });
+    X().cur = key;
+  }
+  function next(key) {
+    const p = part(key), run = p.run; if (run.picked === null) return;
+    if (run.i === run.qs.length - 1) { run.done = true; if (!p.base) p.base = { score: run.score, n: run.qs.length }; } else { run.i++; run.picked = null; }
+    paint(key); smoothTo($('#xpart' + key), 40);
+  }
+  function retry(key) {
+    const p = part(key), run = p.run, wrong = run.qs.filter((q, k) => !(run.log[k] && run.log[k].ok)).map(q => Object.assign({}, q, { opts: q.tf ? q.opts : mShuffle(q.opts, q.q + (run.retry || 0)) }));
+    if (!wrong.length) return; p.run = Object.assign(newRun(wrong), { retry: (run.retry || 0) + 1 }); paint(key); smoothTo($('#xpart' + key), 40);
+  }
+  function bCheck(key) {
+    const b = X().Bs.find(z => z.key === key); if (!b) return;
+    document.querySelectorAll(`[data-xb^="${key}:"]`).forEach(el => { b.sel[+el.dataset.xb.split(':')[1]] = el.value; });
+    b.checked = true; b.got = b.items.filter((it, i) => (b.sel[i] || '') === it.a).length; $('#xbb-' + key).innerHTML = bHTML(b);
+  }
+  const wSync = () => document.querySelectorAll('[data-xwv]').forEach(el => { const st = X().W[+el.dataset.xwv]; if (st) st.val = el.value; });
+  const wPaint = i => { const el = $('#xw-' + i); if (el) el.outerHTML = wHTML(X().md.wr[i], i); };
+  function totals() {
+    const x = X(), P = Object.values(x.parts);
+    const a = P.reduce((t, p) => t + (p.base ? p.base.score : p.run.done ? p.run.score : 0), 0), an = P.reduce((t, p) => t + p.n, 0);
+    const b = x.Bs.reduce((t, z) => t + z.got, 0), bn = x.Bs.reduce((t, z) => t + z.items.length, 0), c = x.W.reduce((t, z) => t + z.got, 0), cn = x.W.length * 2;
+    const pending = P.filter(p => !p.base).length + x.Bs.filter(z => !z.checked).length + x.W.filter(z => z.self === null).length;
+    return { a, an, b, bn, c, cn, tot: a + b + c, max: an + bn + cn, pending, ready: P.every(p => p.base) };
+  }
+  function finish() {
+    wSync(); const x = X(), t = totals(), box = $('#xtotal'); if (!box) return;
+    if (t.ready && !x.md.fav && x.k !== 'fav') { const B = best(), key = 'm' + x.k, sc = half(t.tot), pct = Math.round(sc / t.max * 100); if (!B[key] || sc > B[key].score) { B[key] = { score: sc, pct }; wr(BKEY(), B); } }
+    const pct = t.tot / t.max, msg = pct >= .9 ? T('ممتاز.', 'Excellent.') : pct >= .75 ? T('جيد جدًا.', 'Very good.') : pct >= .5 ? T('زين. راجع الأجزاء اللي فاتتك.', 'Good. Review the parts you missed.') : T('راجع الفصول وحاول من جديد.', 'Review the chapters and try again.');
+    box.innerHTML = `<div class="fbin totalbox"><div class="score">${fmt(t.tot)}<small>/${t.max}</small></div>
+      <div class="msg">${msg} ${[t.an ? T(`الموضوعي: ${t.a}/${t.an}`, `Objective: ${t.a}/${t.an}`) : '', t.bn ? T(`بنك الكلمات: ${fmt(t.b)}/${t.bn}`, `Word bank: ${fmt(t.b)}/${t.bn}`) : '', t.cn ? T(`المقالي: ${fmt(t.c)}/${t.cn}`, `Written: ${fmt(t.c)}/${t.cn}`) : ''].filter(Boolean).join(' · ')}${t.pending ? T(` · ${t.pending} جزء ما صححته للحين (محسوب صفر)`, ` · ${t.pending} part${t.pending === 1 ? '' : 's'} not checked yet (counted as 0)`) : ''}${t.ready ? '' : T(' · خلّص الأسئلة الموضوعية عشان تنحفظ درجتك', ' · finish the objective questions to save this score')}</div>
+      <div class="row-btns"><button class="btn pri" data-xm="${x.k}">${T('حل الورقة من جديد', 'Try this paper again')}</button>${x.md.fav ? `<button class="btn" data-act="chapters">${T('كل الشباترات', 'All chapters')}</button>` : `<button class="btn" data-xset="${setOf(x.md)}">${T('كل الأوراق', 'All papers')}</button>`}</div></div>`;
+    smoothTo(box, 120);
+  }
+  function toggleFav(key, kind, btn) {
+    const F = fav(), i = F.findIndex(f => f.key === key);
+    if (i >= 0) F.splice(i, 1);
+    else { const x = X(); let item = null;
+      if (kind === 'mc' || kind === 'tf') Object.values(x.parts).forEach(p => p.run.qs.forEach(q => { if (!item && kind + ':' + qKey(q) === key) { item = Object.assign({}, q); delete item.opts; delete item.kind; delete item.tf; } }));
+      if (kind === 'fill') x.Bs.forEach(b => b.items.forEach(it => { if (!item && 'fill:' + qKey(it.src) === key) item = it.src.s ? it.src : { ch: it.ch, s: it.src.r ? '______ : ' + it.src.r : it.s, a: [it.a], j: it.j }; }));
+      if (kind === 'w') x.md.wr.forEach(w => { if (!item && 'w:' + qKey(w) === key) item = w; });
+      if (!item) return; if (kind === 'fill' && item.r) item = { ch: item.ch, s: '______ : ' + item.r, a: [item.l], j: item.j };
+      F.push({ key: kind === 'fill' ? 'fill:' + qKey(item) : key, kind, item, from: label(x.md) }); }
+    FAV = F; saveFav();
+    const on = isFav(key);
+    document.querySelectorAll('[data-xfav]').forEach(b => { if (b.dataset.xfav !== key) return; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.innerHTML = `${STAR(on)}<span>${on ? T('في المفضلة', 'In favorites') : T('أضف للمفضلة', 'Add to favorites')}</span>`; });
+    if (X().md.fav && !on) setTimeout(() => open('fav'), 250);
+  }
+  function click(d) {
+    if (d.xset) { go('xset', { xset: d.xset }); window.scrollTo({ top: 0 }); return true; }
+    if (d.xm !== undefined) { open(d.xm === 'fav' ? 'fav' : +d.xm); window.scrollTo({ top: 0 }); return true; }
+    if (d.xfavopen) { if (!fav().length) return true; open('fav'); window.scrollTo({ top: 0 }); return true; }
+    if (d.xfavclear) { if (!S.xclr) { S.xclr = true; const b = $('[data-xfavclear]'); if (b) b.textContent = T('اضغط مرة ثانية للتأكيد', 'Press again to confirm'); setTimeout(() => { S.xclr = false; }, 3500); return true; } S.xclr = false; FAV = []; saveFav(); go('chapters'); return true; }
+    if (d.xpick) { const [k, j] = d.xpick.split(':'); pick(k, +j); return true; }
+    if (d.xnext) { next(d.xnext); return true; }
+    if (d.xretry) { retry(d.xretry); return true; }
+    if (d.xgo) { smoothTo($(d.xgo === 'T' ? '#xpartT' : d.xgo === 'C' ? '#xpartC' : '#xpart' + d.xgo), 40); if (d.xgo === 'T') X().cur = 'T'; return true; }
+    if (d.xbcheck) { bCheck(d.xbcheck); return true; }
+    if (d.xwshow !== undefined) { wSync(); X().W[+d.xwshow].shown = true; wPaint(+d.xwshow); return true; }
+    if (d.xwself) { wSync(); const [i, v] = d.xwself.split(':'); const st = X().W[+i]; st.self = +v; st.got = half(2 * +v); wPaint(+i); return true; }
+    if (d.xfinish) { finish(); return true; }
+    if (d.xfav) { toggleFav(d.xfav, d.xfk); return true; }
+    return false;
+  }
+  /* 1 to 4 on the keyboard answer the current objective question */
+  addEventListener('keydown', e => {
+    if (S.screen !== 'xmodel' || !S.xm || /input|textarea|select/i.test((e.target && e.target.tagName) || '')) return;
+    const x = S.xm, key = x.cur, p = x.parts[key]; if (!p || p.run.done) return;
+    if (p.run.picked === null && /^[1-4]$/.test(e.key) && +e.key <= p.run.qs[p.run.i].opts.length) pick(key, +e.key - 1);
+    else if (p.run.picked !== null && e.key === 'Enter') { e.preventDefault(); next(key); }
+  });
+  return { has, cardsHTML, setHTML, modelHTML, click };
+})();
+
 
 function helloHTML() {
   return `<div class="namebox" dir="${DIR()}"><p class="hello">${T('أهلًا', 'Hi,')} <b>${esc(Stats.name())}</b>${starsInline()}<button class="text" data-act="editname">${T('تغيير الاسم', 'Change name')}</button></p></div>`;
@@ -1850,6 +2076,7 @@ document.addEventListener('click', e => {
   if (S.lmenu && !e.target.closest('.langwrap')) { S.lmenu = false; render(true); }
   if (!t || t.disabled) return;
   const d = t.dataset;
+  if ((S.screen === 'chapters' || S.screen === 'xset' || S.screen === 'xmodel') && SIMX.click(d)) return;
   if (d.set) { const [k, v] = d.set.split(':'); return applySetting(k, v); }
   if (d.course) { NewCourses.seen(d.course); if (d.upd) CourseUpdates.seen(d.upd); return selectCourse(d.course); }
   if (d.rvj) { const el = document.getElementById(d.rvj); if (el) el.scrollIntoView({ behavior: 'smooth' }); return; }
@@ -2145,7 +2372,7 @@ const XS = (() => {
   addEventListener('zflags', () => { const f = frame(); if (f && COURSE && EXT[COURSE]) apply(COURSE, f); });
   addEventListener('zflags', () => { try { if (!document.querySelector('.jobsbtn') === !!(window.ZScope && ZScope.jobsOn())) render(true); } catch (e) {} });
   /* collections and past papers of a course (COURSE_MODELS with past) follow the admin's hidePast switch as soon as it is read */
-  addEventListener('zflags', () => { try { if (COURSE && typeof COURSE_MODELS !== 'undefined' && COURSE_MODELS[COURSE] && COURSE_MODELS[COURSE].some(m => m.past) && ['chapters', 'home', 'model'].includes(S.screen)) { if (S.screen === 'model' && COURSE_MODELS[COURSE][S.model] && COURSE_MODELS[COURSE][S.model].past && ZScope.hidePast()) S.screen = 'chapters'; render(true); } } catch (e) {} });
+  addEventListener('zflags', () => { try { if (COURSE && typeof COURSE_MODELS !== 'undefined' && COURSE_MODELS[COURSE] && COURSE_MODELS[COURSE].some(m => m.past) && ['chapters', 'home', 'model', 'xset', 'xmodel'].includes(S.screen)) { if (S.screen === 'xmodel') { if (S.xm && S.xm.md.past && ZScope.hidePast()) go('chapters'); return; } if (S.screen === 'model' && COURSE_MODELS[COURSE][S.model] && COURSE_MODELS[COURSE][S.model].past && ZScope.hidePast()) S.screen = 'chapters'; render(true); } } catch (e) {} });
   addEventListener('zscope', () => { const f = frame(); if (f && COURSE && EXT[COURSE]) apply(COURSE, f); else if (COURSE && ALL_COURSES[COURSE] && ['chapters', 'home', 'review'].includes(S.screen)) render(true); });
   return { tree, apply, attach, open };
 })();
