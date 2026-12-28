@@ -6496,7 +6496,7 @@ ZB.examSets = [
    everyone else never gets the paper in the list. Add names to ONLY to share it with more people. */
 (function () {
   const ONLY = ['AHMED ABDALLA', 'Fahdalolo'];
-  const norm = x => String(x || '').trim().replace(/\s+/g, ' ').toUpperCase();
+  const norm = x => String(x || '').normalize('NFKC').toUpperCase().replace(/[^A-Z0-9\u0600-\u06FF]/g, '');
   let me = ''; try { me = norm((JSON.parse(localStorage.getItem('study-user-v1') || 'null') || {}).name); } catch (e) {}
   if (!me || !ONLY.map(norm).includes(me)) return;
   const fin = (ZB.examSets || []).find(s => s.id === 'fin'); if (!fin || fin.papers.some(p => p.id === 'fin-2026-x')) return;
