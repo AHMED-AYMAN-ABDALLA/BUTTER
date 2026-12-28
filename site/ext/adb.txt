@@ -9435,7 +9435,7 @@ ZB.examSets = [
     "label": "2026 + 2018",
     "past": true,
     "src": "2026 + 2018",
-    "note": "",
+    "note": "A mix of questions from the 2026 and 2018 finals. The full Final 2026 paper (10 multiple choice, 10 true or false, Q3 to Q6) is «Final 2026 · Term 2», the first paper in this list.",
     "noteAr": "",
     "sections": [
      {
