@@ -62,7 +62,7 @@ function engScopeTree(cid) {
   COURSE_META.filter(m => m.ext && EXT[m.id] && EXT[m.id].parent === cid && PE[m.id]).forEach(m => PE[m.id].chapters.forEach(c => out.push({
     id: `${m.id}:c${c.num}`, course: m.id, label: c.label || T(`الفصل ${c.num}`, `Chapter ${c.num}`), title: c.title, lessons: c.lessons.map((l, i) => ({ id: `${m.id}:${c.num}:${i + 1}`, title: l.title })), tests: [] })));
   const FM = typeof COURSE_MODELS !== 'undefined' && COURSE_MODELS[cid];
-  return { cid, chapters: out, models: FM ? [{ group: T('نماذج الفاينل', 'Final models'), items: FM.map((md, k) => ({ id: `${cid}:model${k + 1}`, title: T(md.ar, md.title) })) }] : [] };
+  return { cid, chapters: out, models: FM ? [{ group: T('نماذج الفاينل', 'Final models'), items: FM.map((md, k) => ({ id: `${cid}:model${k + 1}`, title: T(md.ar, md.title), past: !!md.past })).filter(x => !x.past) }, { group: T('التجميعات والاختبارات السابقة', 'Collections and past exams'), items: FM.map((md, k) => ({ id: `${cid}:model${k + 1}`, title: T(md.ar, md.title), past: !!md.past })).filter(x => x.past && !(ZS() && ZS().hidePast && ZS().hidePast())) }].filter(g => g.items.length) : [] };
 }
 function scopeBarHTML(tree) {
   const z = ZS(); if (!z) return '';
@@ -207,7 +207,9 @@ const mSeed = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++
 const mShuffle = (arr, key) => { const r = mSeed(key), a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const mNorm = x => String(x || '').toLowerCase().replace(/[\s\u200f\u200e]+/g, ' ').trim().replace(/\.$/, '');
 const mTotal = md => md.mc.length + md.tf.length + md.match.length + md.fill.length;
-const mOnModel = k => { const z = ZS(); return !z || z.on(COURSE, `${COURSE}:model${k + 1}`); };
+const mOnModel = k => { const z = ZS(), M = MODELS(); if (M && M[k] && M[k].past && z && z.hidePast && z.hidePast()) return false; return !z || z.on(COURSE, `${COURSE}:model${k + 1}`); };
+/* parts of a model, for its row: only the parts it has (past papers also carry written questions, wr) */
+const mMeta = md => [[md.mc.length, 'اختيار', 'MCQ'], [md.tf.length, 'صح وخطأ', 'true/false'], [md.match.length, 'توصيل', 'matching'], [md.fill.length, 'أكمل الفراغ', 'fill in the blank'], [(md.wr || []).length, 'مقالي', 'written']].filter(x => x[0]).map(x => T(`${x[0]} ${x[1]}`, `${x[0]} ${x[2]}`)).join(T(' · ', ', '));
 /* the chapters (and slides) in the student's «تحديد الاختبار»; null = everything, so the written models are used as they are */
 function mScope() {
   const chs = ALL_COURSES[COURSE] || [], on = chs.filter(c => engChOn(c));
@@ -222,18 +224,19 @@ function mBuild(k, on) {
   const rr = lists => { const out = []; for (let r = 0; lists.some(l => r < l.length); r++) lists.forEach(l => { if (r < l.length) out.push(l[r]); }); return out; };
   const pick = (pool, n) => { if (!pool.length) return []; const out = [], seen = new Set(); for (let j = 0; out.length < Math.min(n, pool.length) && j < pool.length * 3; j++) { const x = (k + j * 3) % pool.length; const y = seen.has(x) ? [...Array(pool.length).keys()].find(z => !seen.has(z)) : x; seen.add(y); out.push(pool[y]); } return out; };
   const qOf = kind => rr(on.map(c => c.slides.flatMap((sl, i) => engOn(i, c) ? sl.qs.filter(q => kind === 'tf' ? q.tf : !q.tf).map(q => ({ ch: c.num, q: q.q, o: q.o, a: q.a, j: q.j || q.e })) : [])));
-  const items = part => { const L = M.flatMap(md => md[part]).filter(x => nums.has(String(x.ch))); const by = {}; L.forEach(x => (by[x.ch] = by[x.ch] || []).push(x)); return rr(Object.values(by)); };
+  const items = part => { const L = M.filter(md => !md.past).flatMap(md => md[part]).filter(x => nums.has(String(x.ch))); const by = {}; L.forEach(x => (by[x.ch] = by[x.ch] || []).push(x)); return rr(Object.values(by)); };
   const base = M[k];
   return { title: base.title, ar: base.ar, scoped: true, mc: pick(qOf('mc'), base.mc.length), tf: pick(qOf('tf'), base.tf.length), match: pick(items('match'), base.match.length), fill: pick(items('fill'), base.fill.length) };
 }
-const mGet = k => { const M = MODELS(); if (!M || !M[k]) return null; const on = mScope(); return on ? mBuild(k, on) : M[k]; };
+const mGet = k => { const M = MODELS(); if (!M || !M[k]) return null; if (M[k].past) return M[k]; const on = mScope(); return on ? mBuild(k, on) : M[k]; };
+const mSigK = k => { const M = MODELS(); return M && M[k] && M[k].past ? 'all' : mSig(); };
 const mSig = () => { const on = mScope(); return on ? on.map(c => c.num).join('.') : 'all'; };
 function modelRowsHTML() {
   const M = MODELS(); if (!M) return '';
-  const best = mBest(), sig = mSig();
-  return M.map((_, k) => { if (!mOnModel(k)) return ''; const md = mGet(k); const b = best[sig === 'all' ? k : k + ':' + sig]; return `<li><button class="revrow" data-model="${k}"><span class="n">${k + 1}</span>
-      <span><span class="t">${T(md.ar, md.title)}</span><span class="m">${T(`${md.mc.length} اختيار · ${md.tf.length} صح وخطأ · ${md.match.length} توصيل · ${md.fill.length} أكمل الفراغ`, `${md.mc.length} MCQ, ${md.tf.length} true/false, ${md.match.length} matching, ${md.fill.length} fill in the blank`)}</span></span>
-      <span class="s">${b !== undefined ? b + '/' + mTotal(md) : ''}</span><span class="go" aria-hidden="true">&rsaquo;</span></button></li>`; }).join('');
+  const best = mBest();
+  return M.map((_, k) => { if (!mOnModel(k)) return ''; const md = mGet(k), sig = mSigK(k); const b = best[sig === 'all' ? k : k + ':' + sig]; return `<li><button class="revrow" data-model="${k}"><span class="n">${md.past ? '📁' : k + 1}</span>
+      <span><span class="t">${T(md.ar, md.title)}</span><span class="m">${mMeta(md)}</span></span>
+      <span class="s">${b !== undefined && mTotal(md) ? b + '/' + mTotal(md) : ''}</span><span class="go" aria-hidden="true">&rsaquo;</span></button></li>`; }).join('');
 }
 function modelHTML() {
   const M = MODELS(), md = mGet(S.model); if (!md) return '';
@@ -262,17 +265,18 @@ function modelHTML() {
   const score = R ? `<div class="mscore"><b>${R.score}/${total}</b><span>${T(`اختيار ${R.p.mc}/${md.mc.length} · صح وخطأ ${R.p.tf}/${md.tf.length} · توصيل ${R.p.m}/${md.match.length} · أكمل ${R.p.f}/${md.fill.length}`, `MCQ ${R.p.mc}/${md.mc.length}, T/F ${R.p.tf}/${md.tf.length}, matching ${R.p.m}/${md.match.length}, fill ${R.p.f}/${md.fill.length}`)}</span></div>` : '';
   const m = COURSE_META.find(x => x.id === COURSE);
   return `${barHTML(`<button class="text" data-act="chapters">&larr; ${T('كل الشباترات', 'All chapters')}</button>`)}
-    <div class="kick">${esc(m.en)} · ${T('نماذج الفاينل', 'Final models')}</div>
+    <div class="kick">${esc(m.en)} · ${md.past ? T('التجميعات والاختبارات السابقة', 'Collections and past exams') : T('نماذج الفاينل', 'Final models')}</div>
     <h1>${T(md.ar, md.title)}</h1>
-    <p class="lead">${md.scoped ? T(`نموذج تدريبي من سلايدات المادة حسب «تحديد الاختبار»: الفصول ${mScope().map(c => c.num).join('، ')} فقط، ${total} درجة. جاوب كل الأقسام وبعدها اضغط «صحّح».`, `A practice model from the course slides for your exam scope: chapters ${mScope().map(c => c.num).join(', ')} only, ${total} marks. Answer every part, then press "Check".`) : T(`نموذج تدريبي من سلايدات المادة، يشمل كل الفصول: ${total} درجة. جاوب كل الأقسام وبعدها اضغط «صحّح».`, `A practice model from the course slides covering every chapter: ${total} marks. Answer every part, then press "Check".`)}</p>
+    <p class="lead">${md.past ? `${esc(md.note || '')} ${total ? T(`الأقسام المصححة ${total} درجة: جاوبها واضغط «صحّح». الأسئلة المقالية حلّها بنفسك وبعدها افتح الحل.`, `The marked parts are ${total} marks: answer them and press "Check". Try the written questions yourself, then open the answer.`) : T('حلّ كل سؤال بنفسك وبعدها افتح الحل.', 'Try each question yourself, then open the answer.')}` : md.scoped ? T(`نموذج تدريبي من سلايدات المادة حسب «تحديد الاختبار»: الفصول ${mScope().map(c => c.num).join('، ')} فقط، ${total} درجة. جاوب كل الأقسام وبعدها اضغط «صحّح».`, `A practice model from the course slides for your exam scope: chapters ${mScope().map(c => c.num).join(', ')} only, ${total} marks. Answer every part, then press "Check".`) : T(`نموذج تدريبي من سلايدات المادة، يشمل كل الفصول: ${total} درجة. جاوب كل الأقسام وبعدها اضغط «صحّح».`, `A practice model from the course slides covering every chapter: ${total} marks. Answer every part, then press "Check".`)}</p>
     ${score}
     <form id="mform" class="mform" onsubmit="return false">
     ${md.mc.length ? `<h2 class="sec">${T('القسم الأول: اختيار من متعدد', 'Part 1: Multiple choice')} (${md.mc.length})</h2>${mcH}` : ''}
     ${md.tf.length ? `<h2 class="sec">${T('القسم الثاني: صح أو خطأ', 'Part 2: True or false')} (${md.tf.length})</h2>${tfH}` : ''}
     ${md.match.length ? `<h2 class="sec">${T('القسم الثالث: التوصيل', 'Part 3: Matching')} (${md.match.length})</h2><p class="mhint">${T('اختر لكل مصطلح حرف تعريفه من القائمة.', 'For each term, pick the letter of its definition from the list.')}</p>${mtH}` : ''}
     ${md.fill.length ? `<h2 class="sec">${T('القسم الرابع: أكمل الفراغ', 'Part 4: Fill in the blank')} (${md.fill.length})</h2>${flH}` : ''}
+    ${(md.wr || []).length ? `<h2 class="sec">${T('الأسئلة المقالية', 'Written questions')} (${md.wr.length})</h2>${md.wr.map((w, i) => `<div class="mq"><p class="mqt"><b>${i + 1}.</b> <span dir="ltr">${esc(w.q)}</span> ${chTag(w.ch)}</p><details class="mwr"><summary>${T('اعرض الحل', 'Show the answer')}</summary><div class="mwhy ok" dir="rtl" lang="ar">${esc(w.sol)}</div></details></div>`).join('')}` : ''}
     </form>
-    <div class="actions">${done ? `<button class="btn pri" data-act="mretry">${T('حل النموذج من جديد', 'Try again')}</button>` : `<button class="btn pri" data-act="mcheck">${T('صحّح', 'Check')}</button>`}
+    <div class="actions">${!total ? '' : done ? `<button class="btn pri" data-act="mretry">${T('حل النموذج من جديد', 'Try again')}</button>` : `<button class="btn pri" data-act="mcheck">${T('صحّح', 'Check')}</button>`}
       ${M.some((_, x) => x > S.model && mOnModel(x)) ? `<button class="btn" data-model="${M.findIndex((_, x) => x > S.model && mOnModel(x))}">${T('النموذج التالي', 'Next model')}</button>` : `<button class="btn" data-act="chapters">${T('كل الشباترات', 'All chapters')}</button>`}</div>`;
 }
 function modelCheck() {
@@ -284,7 +288,7 @@ function modelCheck() {
   const L = 'ABCDEFGHIJKLMNOP', order = mShuffle(md.match.map((_, i) => i), `${COURSE}${S.model}match`);
   md.match.forEach((_, i) => { const el = f.querySelector(`select[name="mm${i}"]`); V.m[i] = el ? el.value : ''; if (V.m[i] === L[order.indexOf(i)]) p.m++; });
   md.fill.forEach((q, i) => { const el = f.querySelector(`input[name="mf${i}"]`); V.f[i] = el ? el.value : ''; if (q.a.some(a => mNorm(a) === mNorm(V.f[i]))) p.f++; });
-  const score = p.mc + p.tf + p.m + p.f, best = mBest(), sig = mSig(), bk = sig === 'all' ? S.model : S.model + ':' + sig;
+  const score = p.mc + p.tf + p.m + p.f, best = mBest(), sig = mSigK(S.model), bk = sig === 'all' ? S.model : S.model + ':' + sig;
   if (best[bk] === undefined || score > best[bk]) { best[bk] = score; try { localStorage.setItem(MKEY(), JSON.stringify(best)); } catch (e) {} }
   S.mval = V; S.mres = { score, p }; render(); window.scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -2140,6 +2144,8 @@ const XS = (() => {
   }
   addEventListener('zflags', () => { const f = frame(); if (f && COURSE && EXT[COURSE]) apply(COURSE, f); });
   addEventListener('zflags', () => { try { if (!document.querySelector('.jobsbtn') === !!(window.ZScope && ZScope.jobsOn())) render(true); } catch (e) {} });
+  /* collections and past papers of a course (COURSE_MODELS with past) follow the admin's hidePast switch as soon as it is read */
+  addEventListener('zflags', () => { try { if (COURSE && typeof COURSE_MODELS !== 'undefined' && COURSE_MODELS[COURSE] && COURSE_MODELS[COURSE].some(m => m.past) && ['chapters', 'home', 'model'].includes(S.screen)) { if (S.screen === 'model' && COURSE_MODELS[COURSE][S.model] && COURSE_MODELS[COURSE][S.model].past && ZScope.hidePast()) S.screen = 'chapters'; render(true); } } catch (e) {} });
   addEventListener('zscope', () => { const f = frame(); if (f && COURSE && EXT[COURSE]) apply(COURSE, f); else if (COURSE && ALL_COURSES[COURSE] && ['chapters', 'home', 'review'].includes(S.screen)) render(true); });
   return { tree, apply, attach, open };
 })();
