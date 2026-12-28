@@ -2824,6 +2824,266 @@ qs:[
 ]});
 
 ZB.chapters.push({
+id:'c9',num:9,title:'Recommendation Systems',titleAr:'أنظمة التوصية',
+intro:'وش هو محرك التوصية (recommendation engine) والدالة F: U × I → R، وأمثلة من LinkedIn و Coursera و Amazon و Netflix، وليش نستخدمه، وأنواعه الثلاثة: Collaborative filtering و Content-based filtering و Hybrid، مع حدود كل نوع، وطرق قياس التشابه بين المستخدمين (Euclidean distance و Pearson correlation).',
+introEn:'What a recommendation engine is and its objective function F: U × I → R, examples from LinkedIn, Coursera, Amazon and Netflix, why we use recommendation engines, the three types (collaborative, content-based and hybrid filtering) with their limitations, and how similarity between users is measured (Euclidean distance and Pearson correlation).',
+units:[
+
+/* ---------------------------------------------------------------- 1 */
+{slides:'2–3',title:'What is a recommendation engine?',titleAr:'وش هو محرك التوصية؟',
+points:[
+ {h:'How computers know what we want',hAr:'كيف الكمبيوتر يعرف وش نبي',
+  en:`How computers know what we really want?
+By using **AI, Big Data or Data Science**!`,
+  ar:`الأنظمة تعرف وش يعجبك باستخدام **الذكاء الاصطناعي (AI)** و **البيانات الضخمة (Big Data)** و **علم البيانات (Data Science)**: تجمع سلوكك (وش اشتريت، وش شفت، وش قيّمت) وتحلله عشان تتوقع وش بيعجبك بعدين.`,
+  ex:`تتفرج على مسلسل وثائقي عن الفضاء، فيطلع لك بعدها وثائقيات علمية ثانية. النظام تعلم من سلوكك.`,
+  z:[{t:'Recommendation',d:'Computers know what we want **by using AI, Big Data or Data Science**.',ar:'التوصية تعتمد على الذكاء الاصطناعي والبيانات الضخمة وعلم البيانات.',k:['AI','Big Data','Data Science']}]},
+ {h:'The recommendation engine problem',hAr:'مشكلة محرك التوصية',
+  en:`In technical terms, a recommendation engine problem is to develop a **mathematical model or objective function** which can **predict how much a user will like an item**.
+If **U = {users}**, **I = {items}** then **F = Objective function** and measures the **usefulness of item I to user U**, given by: **F: U × I → R**
+Where **R = {recommended items}**.
+For each user u, we want to choose the item "I" that **maximizes the objective function**.`,
+  ar:`محرك التوصية تقنيًا = نبني **نموذج رياضي أو دالة هدف (objective function)** **تتوقع قد إيش المستخدم بيحب العنصر**.
+- **U** = مجموعة المستخدمين (users).
+- **I** = مجموعة العناصر (items): منتجات، أفلام، وظائف، كورسات.
+- **F** = دالة الهدف، تقيس **فائدة العنصر للمستخدم (usefulness)**.
+- **F: U × I → R**: تاخذ (مستخدم، عنصر) وتطلع النتيجة، و **R** = مجموعة العناصر الموصى بها.
+- لكل مستخدم u نختار العنصر اللي يعطي **أعلى قيمة** للدالة (maximizes).`,
+  ex:`المستخدم أحمد والعناصر ثلاثة كتب. الدالة تعطي: كتاب البرمجة 0.9، كتاب الطبخ 0.2، كتاب التاريخ 0.5. النظام يوصيه بكتاب البرمجة لأنه أعلى قيمة.`,
+  z:[{t:'Recommendation engine problem',d:'Develop a **mathematical model or objective function** that **predicts how much a user will like an item**.',ar:'نبني دالة تتوقع قد إيش المستخدم بيحب العنصر.',k:['mathematical model','objective function','predict','like an item']},
+     {t:'F: U × I → R',d:'**U = users**, **I = items**, **F** measures the **usefulness of item I to user U**, **R = recommended items**; for each user choose the item that **maximizes F**.',ar:'الدالة تاخذ مستخدم وعنصر وتقيس الفائدة، ونختار العنصر الأعلى.',k:['U = users','I = items','usefulness','R = recommended items','maximizes']}]}
+],
+sum:{rel:`محرك التوصية يعتمد على **AI و Big Data و Data Science**، وتقنيًا هو **دالة هدف F: U × I → R** تتوقع قد إيش المستخدم بيحب العنصر، ونختار لكل مستخدم العنصر اللي **يعطي أعلى قيمة**.`,
+ diff:['**U** = المستخدمين · **I** = العناصر · **R** = العناصر الموصى بها · **F** = دالة الهدف (تقيس الفائدة).'],
+ exam:['تعريف مشكلة محرك التوصية.','معنى F: U × I → R وكل رمز فيها.','نختار العنصر اللي يعطي أعلى قيمة (maximizes).']},
+qs:[
+ {t:'def',q:'In technical terms, a recommendation engine problem is to develop a mathematical model or objective function which can:',o:['predict how much a user will like an item','store the items in a distributed file system','sort the users by their names','remove the duplicate items'],a:0,p:1,e:'تعريف السلايد: دالة تتوقع قد إيش المستخدم بيحب العنصر.',w:{1:'هذا شغل التخزين مثل HDFS.',2:'الترتيب بالأسماء ما يتوقع شي.',3:'حذف التكرار تنظيف بيانات.'}},
+ {t:'mcq',q:'In F: U × I → R, the set R is:',o:['the recommended items','the users','the ratings of all users','the reducers'],a:0,p:1,e:'R = {recommended items}.',w:{1:'المستخدمين هم U.',2:'التقييمات مو هي R في السلايد.',3:'ما لها علاقة بـ MapReduce.'}},
+ {t:'concept',q:'The objective function F measures:',o:['the usefulness of item I to user U','the size of the item file','the number of users in the system','the time the user spent online'],a:0,p:1,e:'F تقيس فائدة العنصر للمستخدم.',w:{1:'حجم الملف ما يهم الدالة.',2:'عدد المستخدمين مو هو الناتج.',3:'الوقت ممكن يكون مدخل، بس F تقيس الفائدة.'}},
+ {t:'mcq',q:'For each user u, the engine chooses the item that:',o:['maximizes the objective function','minimizes the objective function','was added most recently','has the longest description'],a:0,p:1,e:'نختار العنصر اللي يعطي أعلى قيمة للدالة.',w:{1:'العكس: نبي الأعلى فائدة.',2:'الأحدث مو بالضرورة الأنسب.',3:'طول الوصف ما له علاقة.'}},
+ {t:'tf',q:'According to the slides, computers know what we really want by using AI, Big Data or Data Science.',o:['True','False'],a:0,p:0,e:'صحيح، هذا نص السلايد.'}
+]},
+
+/* ---------------------------------------------------------------- 2 */
+{slides:'4–10',title:'The world of recommendation systems and why we use them',titleAr:'أنظمة التوصية حولنا وليش نستخدمها',
+points:[
+ {h:'Recommendation systems around us',hAr:'أمثلة من حولنا',
+  en:`The World of Recommendation Systems:
+• **LinkedIn**: "Jobs you may be interested in"
+• **Coursera**: "Your Recommendations From Coursera"
+• **Amazon** Recommendation Engine
+• **Netflix** Recommendation Engine`,
+  ar:`أمثلة السلايدات:
+- **LinkedIn**: يقترح وظائف «Jobs you may be interested in» حسب ملفك.
+- **Coursera**: يقترح كورسات «Your Recommendations».
+- **Amazon**: يقترح منتجات (اللي اشتروا هذا اشتروا كمان…).
+- **Netflix**: يقترح أفلام ومسلسلات.`,
+  ex:`تشتري سماعة من متجر إلكتروني، فيطلع لك تحتها «يشترون معها غالبًا: كفر وشاحن». هذا محرك توصية.`,
+  z:[{t:'Examples',d:'**LinkedIn** (jobs you may be interested in), **Coursera** (your recommendations), **Amazon** and **Netflix** recommendation engines.',ar:'أمثلة: لينكدإن للوظائف، كورسيرا للكورسات، أمازون للمنتجات، نتفلكس للأفلام.',k:['LinkedIn','Coursera','Amazon','Netflix']}]},
+ {h:'Why should we use recommendation engines?',hAr:'ليش نستخدم محركات التوصية؟',
+  en:`Why Should We Use Recommendation Engines?
+1. **38%** of click-through rates on **Google News** are recommended links
+2. **35%** of sales at **Amazon** arise from recommended products
+3. **Two-thirds** of movies watched by **Netflix** customers are recommended movies`,
+  ar:`الأرقام اللي في السلايد (احفظها، تجي اختيارات):
+- **38%** من النقرات (click-through rates) في **Google News** على روابط موصى بها.
+- **35%** من مبيعات **Amazon** من منتجات موصى بها.
+- **ثلثين (two-thirds)** الأفلام اللي يشوفها عملاء **Netflix** موصى بها.`,
+  ex:`لو عندك 3 أفلام شفتها في نتفلكس هالأسبوع، غالبًا اثنين منها جوك من التوصيات.`,
+  z:[{t:'Why use recommendation engines',d:'**38%** of Google News click-throughs are recommended links; **35%** of Amazon sales come from recommendations; **two-thirds** of Netflix movies watched are recommended.',ar:'جوجل نيوز 38%، أمازون 35%، نتفلكس الثلثين.',k:['38% Google News','35% Amazon','two-thirds Netflix']}]},
+ {h:'Benefits to marketers',hAr:'الفوائد للمسوّقين',
+  en:`Beneficial features of the product recommendation engine to marketers:
+1. **Retain user loyalty**
+2. **Builds the volume of user traffic**
+3. **Give your business a wider marketplace**`,
+  ar:`فوائد محرك التوصية للمسوّقين (3):
+1. **يحافظ على ولاء المستخدم (retain user loyalty)**: يرجع لأنه يلقى اللي يبيه.
+2. **يزيد حجم الزيارات (user traffic)**.
+3. **يوسع سوق الشركة (wider marketplace)**: منتجات ما كان العميل بيلقاها بنفسه.`,
+  ex:`متجر يقترح عليك منتجات تناسبك، فترجع له كل مرة بدل ما تروح لمتجر ثاني. هذا ولاء.`,
+  z:[{t:'Benefits to marketers',d:'**Retain user loyalty**, **build the volume of user traffic**, **give the business a wider marketplace**.',ar:'الولاء، زيادة الزيارات، سوق أوسع.',k:['user loyalty','user traffic','wider marketplace']}]}
+],
+sum:{rel:`أنظمة التوصية حولنا: **LinkedIn و Coursera و Amazon و Netflix**. والأرقام: **38%** نقرات Google News، **35%** مبيعات Amazon، **ثلثين** أفلام Netflix. والفوائد للمسوّقين: **الولاء، الزيارات، سوق أوسع**.`,
+ diff:['**38%** = Google News · **35%** = Amazon · **two-thirds** = Netflix.'],
+ exam:['أمثلة على أنظمة التوصية.','الأرقام الثلاثة وكل رقم لأي شركة.','الفوائد الثلاث للمسوّقين.']},
+qs:[
+ {t:'mcq',q:'What percentage of sales at Amazon arise from recommended products?',o:['35%','38%','two-thirds','50%'],a:0,p:1,e:'35% من مبيعات أمازون من التوصيات.',w:{1:'38% هي نقرات Google News.',2:'الثلثين لأفلام Netflix.',3:'50% مو مذكورة.'}},
+ {t:'mcq',q:'Two-thirds of the movies watched by the customers of which service are recommended movies?',o:['Netflix','Amazon','Google News','LinkedIn'],a:0,p:1,e:'الثلثين لـ Netflix.',w:{1:'أمازون 35% من المبيعات.',2:'Google News 38% من النقرات.',3:'LinkedIn مثال وظائف بدون رقم.'}},
+ {t:'concept',q:'Which of the following is NOT one of the benefits of a product recommendation engine to marketers?',o:['Reduce the size of the database','Retain user loyalty','Build the volume of user traffic','Give the business a wider marketplace'],a:0,p:2,e:'الفوائد الثلاث: الولاء، الزيارات، سوق أوسع.',w:{1:'هذي من الفوائد.',2:'هذي من الفوائد.',3:'هذي من الفوائد.'}},
+ {t:'tf',q:'38% of the click-through rates on Google News are recommended links.',o:['True','False'],a:0,p:1,e:'صحيح، 38% لـ Google News.'},
+ {t:'def',q:'"Jobs you may be interested in" is a recommendation example from:',o:['LinkedIn','Netflix','Coursera','Amazon'],a:0,p:0,e:'هذا مثال LinkedIn في السلايدات.',w:{1:'Netflix للأفلام.',2:'Coursera للكورسات.',3:'Amazon للمنتجات.'}}
+]},
+
+/* ---------------------------------------------------------------- 3 */
+{slides:'11–14',title:'Types of recommendation systems and user-based collaborative filtering',titleAr:'أنواع أنظمة التوصية والـ User-based collaborative filtering',
+points:[
+ {h:'Three types of recommendation systems',hAr:'الأنواع الثلاثة',
+  en:`There are **three types** of recommendation system:
+1. **Collaborative Filtering**
+2. **Content-Based Filtering**
+3. **Hybrid Recommendation Systems**`,
+  ar:`أنظمة التوصية **3 أنواع**:
+1. **Collaborative filtering**: يعتمد على **تشابه المستخدمين** وسلوكهم.
+2. **Content-based filtering**: يعتمد على **وصف العنصر** وملف تفضيلات المستخدم.
+3. **Hybrid**: **يجمع** النوعين.`,
+  ex:`صديقك ذوقه مثل ذوقك وشاف فيلم عجبه، فيقترحه عليك: collaborative. أنت تحب أفلام الأكشن، فيقترح عليك أكشن ثاني: content-based.`,
+  z:[{t:'Types of recommendation systems',d:'**Collaborative filtering**, **content-based filtering** and **hybrid recommendation systems**.',ar:'ثلاثة: التعاوني، المبني على المحتوى، والهجين.',k:['collaborative','content-based','hybrid']}]},
+ {h:'User-based collaborative filtering',hAr:'User-based collaborative filtering',
+  en:`**User-Based Collaborative Filtering**
+Collaborative filtering methods are based on **collecting and analyzing a large amount of information on users' behaviors, activities or preferences** and **predicting what users will like based on their similarity to other users**.
+Drawing: two **similar** users; the first bought pizza and salad, the second bought pizza, salad and a drink → **recommend** the drink to the first user ("likely buy").
+Similarity (cosine): **similarity = cos(θ) = A·B / (‖A‖ ‖B‖) = Σ AᵢBᵢ / (√ΣAᵢ² · √ΣBᵢ²)**`,
+  ar:`**User-based collaborative filtering**:
+- نجمع ونحلل **كمية كبيرة من سلوك المستخدمين** (نشاطاتهم وتفضيلاتهم).
+- نتوقع وش بيعجب المستخدم **حسب تشابهه مع مستخدمين ثانيين**.
+فكرة الرسمة: مستخدمين **متشابهين (similar)**. الثاني اشترى شي الأول ما اشتراه، فنوصي فيه للأول («likely buy»).
+التشابه يقاس مثلًا بـ **cosine similarity**:
+- **cos(θ) = A·B / (‖A‖‖B‖)**: نضرب التقييمات المتقابلة ونجمعها، ونقسم على حاصل ضرب طول المتجهين.
+- كل ما قرب من **1** كان المستخدمين أشبه.`,
+  ex:`أنت وزميلك اشتريتوا نفس الكتب الثلاثة، وهو اشترى كتاب رابع. النظام يقترح لك الكتاب الرابع لأنكم متشابهين.`,
+  z:[{t:'User-based collaborative filtering',d:'Based on **collecting and analyzing a large amount of information on users\' behaviors, activities or preferences**, and **predicting what users will like based on their similarity to other users**.',ar:'نوصي حسب تشابه المستخدم مع مستخدمين ثانيين.',k:['users\' behaviors','preferences','similarity to other users']},
+     {t:'Cosine similarity',d:'**cos(θ) = A·B / (‖A‖‖B‖) = ΣAᵢBᵢ / (√ΣAᵢ² √ΣBᵢ²)**; closer to 1 = more similar.',ar:'جيب تمام الزاوية بين متجهي التقييمات، وكل ما قرب من 1 زاد التشابه.',k:['A·B','‖A‖‖B‖','cos(θ)']}]},
+ {h:'Limitations of user-based filtering',hAr:'حدود الـ User-based filtering',
+  en:`Limitations of user based filtering:
+1. **Different users might use different scales.** Possible solution: **weighted ratings**, i.e. **deviations from average rating**
+2. **Finding similar users/user groups isn't very easy**
+3. **New user: No preferences available**
+4. **New item: No ratings available**`,
+  ar:`عيوب الـ user-based (4):
+1. **كل مستخدم يقيّم بمقياس مختلف**: واحد يعطي 5 لأي شي عاجبه، وواحد ما يعطي فوق 3. الحل: **weighted ratings** يعني نحسب **الفرق عن متوسط تقييمه (deviation from average)**.
+2. **صعب نلقى المستخدمين أو المجموعات المتشابهة**.
+3. **مستخدم جديد**: ما عنده تفضيلات (preferences).
+4. **عنصر جديد**: ما عليه تقييمات (ratings).
+3 و 4 هي مشكلة **cold start**.`,
+  ex:`سارة متوسط تقييمها 4.5 فلما تعطي 4 يعني ما عجبها كثير، وخالد متوسطه 2 فلما يعطي 4 يعني عجبه جدًا. لذلك نقارن الفرق عن المتوسط مو الرقم نفسه.`,
+  z:[{t:'Limitations of user-based filtering',d:'**Different scales** (solution: **weighted ratings = deviations from average rating**); **finding similar users isn\'t easy**; **new user: no preferences**; **new item: no ratings**.',ar:'مقاييس مختلفة، صعوبة إيجاد المتشابهين، مستخدم جديد، عنصر جديد.',k:['different scales','deviations from average','similar users','new user','new item']}]}
+],
+sum:{rel:`الأنواع **3**: collaborative و content-based و hybrid. الـ **user-based collaborative filtering** يوصي حسب **تشابه المستخدم مع غيره** (مثل cosine similarity). عيوبه 4: **مقاييس مختلفة** (الحل: الفرق عن المتوسط)، **صعوبة إيجاد المتشابهين**، **مستخدم جديد بدون تفضيلات**، **عنصر جديد بدون تقييمات**.`,
+ diff:['**New user** = ما عنده preferences · **New item** = ما عليه ratings.'],
+ exam:['الأنواع الثلاثة لأنظمة التوصية.','تعريف user-based collaborative filtering.','قانون cosine similarity.','عيوب الـ user-based الأربعة، وحل مشكلة المقاييس المختلفة.']},
+qs:[
+ {t:'mcq',q:'Which of the following is NOT one of the three types of recommendation systems?',o:['Association filtering','Collaborative filtering','Content-based filtering','Hybrid recommendation systems'],a:0,p:0,e:'الأنواع: collaborative و content-based و hybrid.',w:{1:'من الأنواع.',2:'من الأنواع.',3:'من الأنواع.'}},
+ {t:'def',q:'Methods that collect and analyze a large amount of information on users\' behaviors and predict what users will like based on their similarity to other users are:',o:['user-based collaborative filtering','content-based filtering','MapReduce','data stream mining'],a:0,p:1,e:'هذا تعريف الـ collaborative filtering.',w:{1:'الـ content-based يعتمد على وصف العنصر.',2:'MapReduce إطار معالجة.',3:'Data streams شابتر ثاني.'}},
+ {t:'concept',q:'A possible solution when different users use different rating scales is:',o:['weighted ratings (deviations from the average rating)','deleting the users with low ratings','using only new users','giving every item the same rating'],a:0,p:2,e:'الحل في السلايد: weighted ratings يعني الفرق عن متوسط التقييم.',w:{1:'نخسر بيانات ولا نحل المشكلة.',2:'المستخدم الجديد نفسه مشكلة.',3:'يضيّع الفرق بين العناصر.'}},
+ {t:'mcq',q:'In user-based filtering, a new item is a problem because:',o:['no ratings are available for it','it has no description','it is too similar to other items','the user has no history'],a:0,p:2,e:'New item: No ratings available.',w:{1:'الوصف يهم الـ content-based.',2:'هذا من عيوب الـ content-based.',3:'هذي مشكلة المستخدم الجديد.'}},
+ {t:'tf',q:'In cosine similarity, cos(θ) = A·B / (‖A‖ ‖B‖).',o:['True','False'],a:0,p:1,e:'صحيح، هذا القانون في السلايد.'}
+]},
+
+/* ---------------------------------------------------------------- 4 */
+{slides:'15–18',title:'Content-based filtering, hybrid systems, user-based vs item-based',titleAr:'الـ Content-based والـ Hybrid والفرق بين User-based و Item-based',
+points:[
+ {h:'Content-based filtering',hAr:'Content-based filtering',
+  en:`**Content Based Filtering (Item Based Collaborative Filtering)**
+Content-based filtering methods are based on a **description of the item** and a **profile of the user's preference**. In a content-based recommendation system, **keywords are used to describe the items**; beside, **a user profile is built to indicate the type of item this user likes**.
+Drawing: the user bought a drink → a **similar** drink is recommended.`,
+  ar:`**Content-based filtering**:
+- يعتمد على **وصف العنصر (description)** و **ملف تفضيلات المستخدم (profile)**.
+- العناصر **توصف بكلمات مفتاحية (keywords)**.
+- نبني **ملف للمستخدم** يبين نوع العناصر اللي يحبها.
+فكرة الرسمة: اشترى مشروب، فنوصيه بمشروب **يشبهه**.
+ملاحظة: السلايد كاتب العنوان «(Item Based Collaborative Filtering)»، والأدق إن الـ content-based يقارن **صفات العنصر**، أما الـ item-based collaborative filtering فيقارن العناصر حسب **تقييمات المستخدمين** لها. احفظ العنوان مثل ما هو لأنه ممكن يجي كذا.`,
+  ex:`تحب روايات الخيال العلمي، فكل رواية موصوفة بكلمات (خيال علمي، فضاء، مستقبل) يوصيك فيها النظام حتى لو ما أحد قيّمها.`,
+  z:[{t:'Content-based filtering',d:'Based on a **description of the item** and a **profile of the user\'s preference**; **keywords describe the items** and a **user profile** shows the type of item the user likes.',ar:'وصف العنصر بكلمات مفتاحية وملف لتفضيلات المستخدم.',k:['description of the item','user profile','keywords']}]},
+ {h:'Limitations of content-based filtering',hAr:'حدود الـ Content-based',
+  en:`Limitations of content based filtering:
+1. **Not all content is well represented by keywords**, e.g. **images**
+2. **Items represented by same set of features are indistinguishable**
+3. **Overspecialization**: unrated items not shown
+4. **Users with thousands of purchases** is a problem
+5. **New user: No history available**
+6. **Shouldn't show items that are too different, or too similar**`,
+  ar:`عيوب الـ content-based (6):
+1. **مو كل محتوى ينوصف بكلمات** مثل **الصور**.
+2. العناصر اللي لها **نفس الصفات ما نقدر نفرق بينها**.
+3. **Overspecialization (تخصص زايد)**: العناصر اللي ما قيّمها ما تطلع له، فيظل يشوف نفس النوع.
+4. المستخدم اللي عنده **آلاف المشتريات** مشكلة (ملفه صعب يتحدد).
+5. **مستخدم جديد**: ما عنده سجل (history).
+6. **لا نعرض عناصر مختلفة جدًا ولا متشابهة جدًا**.`,
+  ex:`اشتريت جوال، والنظام يقترح عليك 10 جوالات ثانية بنفس المواصفات. هذا «too similar»، والأفضل يقترح كفر أو شاحن.`,
+  z:[{t:'Limitations of content-based filtering',d:'Not all content fits **keywords** (images); **same features → indistinguishable**; **overspecialization**; **thousands of purchases**; **new user: no history**; items **too different or too similar**.',ar:'الصور، نفس الصفات، التخصص الزايد، كثرة المشتريات، مستخدم جديد، مختلف جدًا أو متشابه جدًا.',k:['keywords','images','indistinguishable','overspecialization','new user','too similar']}]},
+ {h:'Hybrid recommendation system',hAr:'Hybrid recommendation system',
+  en:`**Hybrid Recommendation System**
+Drawing: Input → **CF Based Recommender**, Input → **Content Based Recommender**, both → **Combiner** → **Reco** (recommendation).
+These methods can also be used to **overcome some of the common problems** in recommendation systems such as **cold start** and the **sparsity problem**.`,
+  ar:`**Hybrid** = يجمع النوعين:
+- المدخل يروح لـ **CF based recommender** ولـ **content based recommender**.
+- الناتجين يدخلون **Combiner** يدمجهم، ويطلع **التوصية (Reco)**.
+فايدته: يحل مشاكل مشهورة مثل:
+- **Cold start**: مستخدم أو عنصر جديد ما له بيانات.
+- **Sparsity**: أغلب خانات جدول التقييمات فاضية لأن كل مستخدم قيّم عناصر قليلة.`,
+  ex:`فيلم جديد ما أحد قيّمه (cold start): الـ collaborative ما يقدر يوصي فيه، لكن الـ content-based يقدر من وصفه. الـ hybrid ياخذ الاثنين.`,
+  z:[{t:'Hybrid recommendation system',d:'Combines a **CF based recommender** and a **content based recommender** through a **combiner**; helps overcome **cold start** and the **sparsity problem**.',ar:'يجمع النوعين بـ combiner، ويحل cold start و sparsity.',k:['CF based','content based','combiner','cold start','sparsity']}]},
+ {h:'User-based vs item-based filtering',hAr:'User-based مقابل Item-based',
+  en:`**User Based VS Item Based**
+Drawing: **User-based filtering**: arrows between **similar users**; an item liked by a similar user is recommended.
+**Item-based filtering**: arrows between **similar items**; an item similar to one the user liked is recommended.`,
+  ar:`الرسمة فيها جهتين:
+- **User-based**: نبحث عن **مستخدمين يشبهون** المستخدم، ونوصيه باللي عجبهم. (الأسهم المنحنية بين المستخدمين)
+- **Item-based**: نبحث عن **عناصر تشبه** العنصر اللي عجبه، ونوصيه فيها. (الأسهم المنحنية بين الفواكه)`,
+  ex:`User-based: «ناس يشبهونك عجبهم العنب». Item-based: «عجبك الفراولة، والعنب يشبه الفراولة».`,
+  z:[{t:'User-based vs item-based',d:'**User-based**: find **similar users** and recommend what they liked. **Item-based**: find **items similar** to what the user liked.',ar:'User-based يقارن المستخدمين، و item-based يقارن العناصر.',k:['similar users','similar items']}]}
+],
+sum:{rel:`**Content-based** يعتمد على **وصف العنصر (keywords)** و **ملف المستخدم**، وعيوبه 6 (الصور، نفس الصفات، overspecialization، آلاف المشتريات، مستخدم جديد، مختلف جدًا أو متشابه جدًا). **Hybrid** يجمع الـ CF والـ content بـ **combiner** ويحل **cold start** و **sparsity**. **User-based** يقارن **المستخدمين**، و **item-based** يقارن **العناصر**.`,
+ diff:['**Collaborative** = تشابه المستخدمين · **Content-based** = وصف العنصر.','**New user** في الـ content-based = ما عنده history · في الـ user-based = ما عنده preferences.'],
+ exam:['تعريف content-based filtering.','عيوب الـ content-based الست.','مكونات الـ hybrid والمشاكل اللي يحلها.','الفرق بين user-based و item-based.']},
+qs:[
+ {t:'def',q:'Methods based on a description of the item and a profile of the user\'s preference, where keywords describe the items, are:',o:['content-based filtering','user-based collaborative filtering','hybrid filtering','Euclidean filtering'],a:0,p:0,e:'هذا تعريف الـ content-based.',w:{1:'الـ collaborative يعتمد على تشابه المستخدمين.',2:'الـ hybrid يجمع النوعين.',3:'Euclidean مقياس تشابه، مو نوع.'}},
+ {t:'mcq',q:'"Not all content is well represented by keywords, e.g. images" is a limitation of:',o:['content-based filtering','user-based filtering','MapReduce','the perceptron'],a:0,p:1,e:'من عيوب الـ content-based لأنه يعتمد على الكلمات المفتاحية.',w:{1:'الـ user-based ما يعتمد على وصف العنصر.',2:'MapReduce ما له علاقة.',3:'شابتر الشبكات العصبية.'}},
+ {t:'concept',q:'Hybrid recommendation systems can be used to overcome common problems such as:',o:['cold start and the sparsity problem','overfitting and underfitting','deadlock and starvation','noise and outliers'],a:0,p:2,e:'السلايد: cold start و sparsity.',w:{1:'مشاكل نماذج التعلم.',2:'مشاكل قواعد البيانات.',3:'مشاكل جودة البيانات.'}},
+ {t:'mcq',q:'In a hybrid recommender, the outputs of the CF based and the content based recommenders go into a:',o:['combiner','partitioner','reducer','classifier'],a:0,p:2,e:'الـ Combiner يدمج الناتجين ويطلع التوصية.',w:{1:'مصطلح MapReduce.',2:'مصطلح MapReduce.',3:'مو في الرسمة.'}},
+ {t:'tf',q:'Overspecialization (unrated items are not shown) is a limitation of content-based filtering.',o:['True','False'],a:0,p:1,e:'صحيح، من عيوبه الست.'}
+]},
+
+/* ---------------------------------------------------------------- 5 */
+{slides:'19–21',title:'Measuring similarity: Euclidean distance and Pearson correlation',titleAr:'قياس التشابه: Euclidean distance و Pearson correlation',
+points:[
+ {h:'How collaborative filtering finds similar people',hAr:'كيف يلقى المتشابهين',
+  en:`**User-Based Collaborative Filtering**
+• A collaborative filtering algorithm works by **finding a set of people with preferences or tastes similar to the target user**.
+• We're **not going to use attributes or descriptors of an item** to recommend it.
+• If a person has **never ranked the item**, **C[i, j], is null**.
+• The most common approaches to the similarity problem are:
+I. **Euclidean Distance**
+II. **Pearson Correlation Coefficient**`,
+  ar:`- الخوارزمية **تلقى مجموعة ناس ذوقهم يشبه المستخدم المستهدف (target user)**.
+- **ما نستخدم صفات العنصر ولا وصفه** (هذا الفرق عن content-based).
+- لو الشخص **ما قيّم العنصر**، الخانة **C[i, j] = null** (فاضية).
+- أشهر طريقتين لقياس التشابه:
+1. **Euclidean distance**
+2. **Pearson correlation coefficient**`,
+  ex:`جدول التقييمات: الصفوف أشخاص والأعمدة مواد. خانة «أحمد × قواعد البيانات» فاضية لأنه ما قيّمها، يعني C[أحمد، قواعد البيانات] = null.`,
+  z:[{t:'Collaborative filtering algorithm',d:'Finds **a set of people with preferences similar to the target user**; does **not use item attributes**; **C[i, j] is null** when a person never ranked the item.',ar:'يلقى ناس ذوقهم يشبه المستخدم، بدون صفات العنصر، والخانة فاضية لو ما قيّم.',k:['similar preferences','target user','no item attributes','C[i, j] null']},
+     {t:'Similarity approaches',d:'**Euclidean distance** and **Pearson correlation coefficient**.',ar:'المسافة الإقليدية ومعامل ارتباط بيرسون.',k:['Euclidean distance','Pearson correlation']}]},
+ {h:'Euclidean distance',hAr:'Euclidean distance',
+  en:`**I. Euclidean Distance**
+Data: each person rates subjects from 1 to 5, e.g. 'Donald Knuth': {'Programming language theory': 4.33, 'Systems programming': 3.57, …}, 'John Backus': {'Programming language theory': 4.58, 'Systems programming': 4.43, …}, 'Robert Floyd': {'Programming language theory': 4.24, 'Systems programming': 2.17, …}.
+The chart plots each person by **Systems programming (x)** and **Programming language theory (y)**.
+Formula: **d(Personᵢ, Personⱼ) = √((X₁ − X₂)² + (Y₁ − Y₂)²)**`,
+  ar:`**Euclidean distance** = المسافة العادية بين نقطتين:
+- كل شخص نقطة: x = تقييمه لـ **Systems programming**، و y = تقييمه لـ **Programming language theory**.
+- **d = √((X₁ − X₂)² + (Y₁ − Y₂)²)**.
+- **مسافة أقل = تشابه أكثر.** (عكس cosine: هناك الأكبر أشبه)
+ملاحظة: السلايد كاتب في القانون «Y2»، والمقصود Y₂.`,
+  ex:`Donald Knuth (3.57، 4.33) و John Backus (4.43، 4.58):
+d = √((3.57 − 4.43)² + (4.33 − 4.58)²) = √(0.7396 + 0.0625) = √0.8021 ≈ 0.90
+Donald Knuth و Robert Floyd (2.17، 4.24):
+d = √((3.57 − 2.17)² + (4.33 − 4.24)²) = √(1.96 + 0.0081) ≈ 1.40
+إذن John Backus **أقرب** لـ Donald Knuth من Robert Floyd.`,
+  z:[{t:'Euclidean distance',d:'**d(Personᵢ, Personⱼ) = √((X₁ − X₂)² + (Y₁ − Y₂)²)**; a **smaller distance means more similar** people.',ar:'جذر مجموع مربعات الفروق، والمسافة الأقل تعني تشابه أكثر.',k:['square root','(X₁ − X₂)²','(Y₁ − Y₂)²','smaller = more similar']}]}
+],
+sum:{rel:`الـ collaborative filtering **يلقى ناس ذوقهم يشبه المستخدم** بدون صفات العنصر، والخانة اللي ما انقيّمت **C[i, j] = null**. التشابه يقاس بـ **Euclidean distance** (أقل = أشبه) أو **Pearson correlation**. القانون: **d = √((X₁ − X₂)² + (Y₁ − Y₂)²)**.`,
+ diff:['**Euclidean**: المسافة الأقل = أشبه · **Cosine**: القيمة الأقرب لـ 1 = أشبه.'],
+ exam:['فكرة خوارزمية الـ collaborative filtering.','معنى C[i, j] = null.','أشهر طريقتين للتشابه.','حساب Euclidean distance بين شخصين.']},
+qs:[
+ {t:'mcq',q:'The two most common approaches to the similarity problem in user-based collaborative filtering are:',o:['Euclidean distance and Pearson correlation coefficient','Manhattan distance and Jaccard index','K-Means and DBSCAN','map and reduce'],a:0,p:0,e:'السلايد: Euclidean Distance و Pearson Correlation Coefficient.',w:{1:'مو المذكورين في السلايد.',2:'خوارزميات clustering.',3:'مراحل MapReduce.'}},
+ {t:'concept',q:'In the ratings table, C[i, j] is null when:',o:['person i has never ranked item j','person i gave item j the rating 0','item j has the highest rating','person i is the target user'],a:0,p:0,e:'If a person has never ranked the item, C[i, j] is null.',w:{1:'التقييم 0 قيمة موجودة، مو null.',2:'ما له علاقة.',3:'ما له علاقة.'}},
+ {t:'mcq',q:'Using the slide data (x = Systems programming, y = Programming language theory), Donald Knuth is (3.57, 4.33) and John Backus is (4.43, 4.58). Their Euclidean distance is about:',o:['0.90','0.80','1.40','0.25'],a:0,p:1,e:'√((3.57 − 4.43)² + (4.33 − 4.58)²) = √(0.7396 + 0.0625) = √0.8021 ≈ 0.90.',w:{1:'0.80 هو ما تحت الجذر تقريبًا، لازم ناخذ الجذر.',2:'هذي المسافة بين Knuth و Floyd.',3:'هذا فرق y بس.'}},
+ {t:'tf',q:'With Euclidean distance, a larger distance between two people means they are more similar.',o:['True','False'],a:1,p:1,e:'خطأ: المسافة الأقل تعني تشابه أكثر.'},
+ {t:'def',q:'A collaborative filtering algorithm recommends items without using:',o:['the attributes or descriptors of the item','the ratings of other users','the preferences of the target user','the similarity between users'],a:0,p:0,e:'We are not going to use attributes or descriptors of an item.',w:{1:'هذي أساسه.',2:'هذي أساسه.',3:'هذي أساسه.'}}
+]}
+]});
+
+ZB.chapters.push({
 id:'c10',num:10,title:'Hadoop and MapReduce',titleAr:'Hadoop و MapReduce',
 intro:'إطار Hadoop لتخزين ومعالجة البيانات الضخمة، وأنواع أحمال المعالجة (Batch و Transactional) و OLAP و OLTP، ومراحل MapReduce: Map و Combine و Partition و Shuffle and Sort و Reduce، مع مثال المبيعات ومثال WordCount.',
 introEn:'Hadoop for big data storage and processing, processing workloads (batch and transactional) with OLAP and OLTP, and the MapReduce stages (map, combine, partition, shuffle and sort, reduce), with the sales example and WordCount.',
