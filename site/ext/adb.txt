@@ -12793,10 +12793,25 @@ function openModel(id, i) {
   const set = id === 'fav' ? (S.favSet || favSet()) : EXAMS.find(x => x.id === id), paper = set.papers[i];
   const blank = paper.sections.find(s => s.type === 'blank'), prob = paper.sections.find(s => s.type === 'prob');
   const W = (prob ? prob.items : []).map(() => ({ checked: false, got: 0, shown: false }));
-  const run0 = newRun(q1Of(set, i)); if (!run0.qs.length) run0.done = true;
-  go('model', { set, model: { k: i, paper, run: run0, B: { sel: {}, checked: false, got: 0 }, W }, wctx: { items: prob ? prob.items : [], st: W } });
+  const all = q1Of(set, i), parts = {}, mk = (key, qs) => { if (qs.length) parts[key] = { key, n: qs.length, run: newRun(qs), base: null }; };
+  mk('A', all.filter(q => !q.tf)); mk('T', all.filter(q => q.tf));
+  const cur = parts.A ? 'A' : parts.T ? 'T' : 'A', run0 = parts[cur] ? parts[cur].run : Object.assign(newRun([]), { done: true });
+  go('model', { set, model: { k: i, paper, parts, cur, run: run0, B: { sel: {}, checked: false, got: 0 }, W }, wctx: { items: prob ? prob.items : [], st: W } });
 }
 const secOf = type => S.model.paper.sections.find(s => s.type === type);
+/* objective parts of a paper: A multiple choice, T true or false (own section). The first attempt is the score;
+   «retry my mistakes» rounds replay only the wrong questions and never change it. */
+const mParts = () => S.model && S.model.parts ? Object.values(S.model.parts) : [];
+const mUse = key => { if (S.model && S.model.parts && S.model.parts[key]) { S.model.cur = key; S.model.run = S.model.parts[key].run; } };
+const mReady = () => mParts().every(p => p.base || p.run.done);
+const qRoot = () => (S.screen === 'model' ? $('#qbox-' + S.model.cur) : $('#qbox')) || document;
+function retryWrong() {
+  const p = S.model.parts[S.model.cur], run = p.run;
+  const wrong = run.qs.filter((q, k) => !(run.log[k] && run.log[k].ok)).map(q => { const o = Object.assign({}, q); delete o.opts; return o; });
+  if (!wrong.length) return;
+  p.run = Object.assign(newRun(wrong), { retry: (run.retry || 0) + 1 }); S.model.run = p.run;
+  renderQuiz(); smoothTo($('#part' + p.key), 40);
+}
 function modelHTML() {
   const x = S.set, m = S.model, p = m.paper, q1 = secOf('mcq'), q2 = secOf('blank'), q3 = secOf('prob');
   return `${barHTML(p.fav ? '<button class="text" data-act="chapters">&larr; All chapters</button>' : `<button class="text" data-act="set">&larr; ${x.title}</button>`)}
@@ -12805,7 +12820,7 @@ function modelHTML() {
     <p class="lead" style="margin:.3rem 0 1.4rem">${fmt(p.total)} marks${p.minutes ? ` · ${p.minutes} minutes` : ''}.${q1 ? ' Press 1 to 4 on the keyboard to answer the objective questions.' : ''}</p>
     ${p.note ? `<p class="srcnote" style="margin:-.6rem 0 1.2rem">${esc(p.note)}</p>` : ''}
     ${p.fav ? `<div class="favtools" dir="rtl"><span class="hint">هذي الأسئلة اللي اخترتها من الاختبارات السابقة. شيل النجمة عن أي سؤال عشان يطلع من القائمة.</span><button class="text" data-act="favclear">امسح القائمة</button></div>` : ''}
-    ${q1 ? `<section class="check" id="partA"><h3>${esc(q1.title)}</h3><p class="sub">${m.run.qs.length} questions · ${q1.marks} marks</p><div id="qbox"></div></section>` : ''}
+    ${q1 ? mParts().map(pt => `<section class="check" id="part${pt.key}" data-part="${pt.key}"><h3>${m.parts.A && m.parts.T ? (pt.key === 'A' ? 'Multiple choice' : 'True or false') : esc(q1.title)}</h3><p class="sub">${pt.n} questions · ${pt.n} mark${pt.n === 1 ? '' : 's'}${pt.key === 'T' ? ' · <span dir="rtl">صح أو خطأ</span>' : ''}</p><div id="qbox-${pt.key}" data-part="${pt.key}"></div></section>`).join('') : ''}
     ${q2 ? `<section class="check" id="partB"><h3>${esc(q2.title)}</h3><p class="sub">Choose the correct term from the word bank for each blank · ${q2.marks} marks (1 per statement)</p><div id="bbox">${blankHTML(q2)}</div></section>` : ''}
     ${q3 ? `<section class="check" id="partC"><h3>${esc(q3.title)}</h3><p class="sub">${q3.items.length} problem${q3.items.length === 1 ? '' : 's'} · ${fmt(q3.marks)} marks. Solve on paper first, then type your answers to check them.</p>
       ${q3.items.map((w, i) => wHTML(w, i)).join('')}</section>` : ''}
@@ -12888,37 +12903,43 @@ function wCheck(i, giveUp) {
 const wShow = i => wCheck(i, true);
 function modelTotals() {
   const m = S.model, q2 = secOf('blank'), q3 = secOf('prob');
-  const a = m.run.score, an = m.run.qs.length, b = m.B.got || 0, bn = q2 ? q2.marks : 0, c = m.W.reduce((s, x) => s + (x.got || 0), 0), cn = q3 ? q3.marks : 0;
+  const a = mParts().reduce((t, p) => t + (p.base ? p.base.score : p.run.score), 0), an = mParts().reduce((t, p) => t + p.n, 0), b = m.B.got || 0, bn = q2 ? q2.marks : 0, c = m.W.reduce((s, x) => s + (x.got || 0), 0), cn = q3 ? q3.marks : 0;
   const pending = (q2 && !m.B.checked ? 1 : 0) + m.W.filter(x => !x.checked).length;
   return { a, an, b, bn, c, cn, tot: a + b + c, max: an + bn + cn, pending };
 }
 function saveModel() {
   const t = modelTotals(), key = S.model.paper.id, prev = EXP.best[key];
-  if (!S.model.run.done || S.model.paper.fav) return;
+  if (!mReady() || S.model.paper.fav) return;
   const score = half(t.tot), pct = Math.round(score / t.max * 100);
   if (!prev || score > prev.score) { EXP.best[key] = { score, pct }; saveEx(); }
 }
 function finishB() {
   wSync();
   const t = modelTotals(), box = $('#total'); if (!box) return;
-  const ready = S.model.run.done; if (ready) saveModel();
+  const ready = mReady(); if (ready) saveModel();
   if (ready && !S.model.sent && !S.model.paper.fav) { S.model.sent = true; emit('mid', { set: S.set.id, k: S.model.k, paper: S.model.paper, right: half(t.tot), total: t.max }); }
   const pct = t.tot / t.max, msg = pct >= .9 ? 'Excellent.' : pct >= .75 ? 'Very good.' : pct >= .5 ? 'Good. Review the parts you missed.' : 'Review the chapters and try again.';
   box.innerHTML = `<div class="fbin totalbox">
     <div class="score">${fmt(t.tot)}<small>/${t.max}</small></div>
-    <div class="msg">${msg} ${[t.an ? `Objective: ${t.a}/${t.an}` : '', t.bn ? `Fill the blanks: ${fmt(t.b)}/${t.bn}` : '', t.cn ? `Written: ${fmt(t.c)}/${fmt(t.cn)}` : ''].filter(Boolean).join(' · ')}${t.pending ? ` · ${t.pending} part${t.pending === 1 ? '' : 's'} not checked yet (counted as 0)` : ''}${ready ? '' : ' · finish Question 1 to save this score'}</div>
+    <div class="msg">${msg} ${[t.an ? `Objective: ${t.a}/${t.an}` : '', t.bn ? `Fill the blanks: ${fmt(t.b)}/${t.bn}` : '', t.cn ? `Written: ${fmt(t.c)}/${fmt(t.cn)}` : ''].filter(Boolean).join(' · ')}${t.pending ? ` · ${t.pending} part${t.pending === 1 ? '' : 's'} not checked yet (counted as 0)` : ''}${ready ? '' : ' · finish the objective questions to save this score'}</div>
     <div class="row-btns"><button class="btn pri" data-restart="1">Try this paper again</button><button class="btn" data-act="${S.model.paper.fav ? 'chapters' : 'set'}">${S.model.paper.fav ? 'All chapters' : 'All papers'}</button></div></div>`;
   smoothTo(box, 120);
 }
 function modelResultHTML(run, s, n, msg, list) {
   const by = {}; run.qs.forEach((q, k) => { const b = by[q.chNum] = by[q.chNum] || { ok: 0, n: 0 }; b.n++; if (run.log[k] && run.log[k].ok) b.ok++; });
   const bk = !run.qs.some(q => q.chNum) ? '' : `<div class="bk"><h3>Question 1 by chapter</h3>${Object.keys(by).map(c => { const b = by[c], ch = chByNum(+c); return `<div class="r"><span>${c}</span><span>${esc(ch ? ch.title : '')}</span><span class="${b.ok === b.n ? 'top' : b.ok / b.n < .5 ? 'low' : ''}">${b.ok}/${b.n}</span></div>`; }).join('')}</div>`;
-  return `<div class="score">${s}<small>/${n}</small></div><div class="msg">${msg}</div>
-    ${secOf('blank') || secOf('prob') ? `<div class="row-btns"><button class="btn pri" data-gob="1">${secOf('blank') ? 'Go to Question 2' : 'Go to the written questions'}</button></div>` : ''}${bk}${list}`;
+  const pt = S.model.parts[S.model.cur], wrong = n - s, nextT = pt && pt.key === 'A' && S.model.parts.T;
+  const head = run.retry ? `<p class="sub" dir="rtl">إعادة الأخطاء · المحاولة ${run.retry}${wrong ? '' : ': صححت كل أخطائك 👏'}</p>` : '';
+  const first = pt && pt.base && run.retry ? `<p class="sub">Your score stays ${pt.base.score}/${pt.base.n} (the first attempt).</p>` : '';
+  const again = wrong ? `<button class="btn pri" data-retrywrong="1">Retry my ${wrong} mistake${wrong > 1 ? 's' : ''} only</button>` : '';
+  const go2 = nextT ? `<button class="btn${wrong ? '' : ' pri'}" data-gopart="T">Go to the true or false</button>` : secOf('blank') || secOf('prob') ? `<button class="btn${wrong ? '' : ' pri'}" data-gob="1">${secOf('blank') ? 'Go to Question 2' : 'Go to the written questions'}</button>` : '';
+  return `${head}<div class="score">${s}<small>/${n}</small></div><div class="msg">${msg}</div>${first}
+    ${again || go2 ? `<div class="row-btns">${again}${go2}</div>` : ''}${run.retry ? '' : bk}${list}`;
 }
 
 /* ---------- 3.8 Quiz (feedback is added in place, so nothing flickers) ---------- */
 function renderQuiz() {
+  if (S.screen === 'model' && S.model.parts) { const keep = S.model.cur; mParts().forEach(p => { const b = $('#qbox-' + p.key); if (!b) return; mUse(p.key); b.innerHTML = `<div class="swap">${p.run.done ? resultHTML(p.run) : questionHTML(p.run)}</div>`; }); mUse(keep); return; }
   const run = activeRun(), box = $('#qbox'); if (!run || !box) return;
   box.innerHTML = `<div class="swap">${run.done ? resultHTML(run) : questionHTML(run)}</div>`;
 }
@@ -13023,22 +13044,22 @@ function pick(k) {
   if (ok) run.score++;
   if (S.screen !== 'model') { if (ok) delete P.wrong[q.id]; else P.wrong[q.id] = 1; save(); }
   if (S.screen === 'summary') emit('answer', { ch: CH, u: S.slide, n: run.i + 1, ok, total: run.qs.length });
-  document.querySelectorAll('#qbox .opt').forEach((b, idx) => { b.disabled = true; b.classList.add(q.opts[idx].i === q.a ? 'right' : idx === k ? 'wrong' : 'dim'); });
-  const fill = $('#qfill'); if (fill) fill.style.width = Math.round((run.i + 1) / run.qs.length * 100) + '%';
-  const fb = $('#fb'); if (fb) fb.innerHTML = `<div class="fbin">${feedbackHTML(run)}</div>`;
-  const nb = $('#nextbtn'); if (nb) nb.focus({ preventScroll: true });
+  const R0 = qRoot(); R0.querySelectorAll('.opt').forEach((b, idx) => { b.disabled = true; b.classList.add(q.opts[idx].i === q.a ? 'right' : idx === k ? 'wrong' : 'dim'); });
+  const fill = R0.querySelector('#qfill'); if (fill) fill.style.width = Math.round((run.i + 1) / run.qs.length * 100) + '%';
+  const fb = R0.querySelector('#fb'); if (fb) fb.innerHTML = `<div class="fbin">${feedbackHTML(run)}</div>`;
+  const nb = R0.querySelector('#nextbtn'); if (nb) nb.focus({ preventScroll: true });
 }
 function next() {
   const run = activeRun(); if (!run || run.picked === null) return;
   if (run.i === run.qs.length - 1) {
     run.done = true;
     if (S.screen === 'summary') { P.best[S.slide] = Math.max(P.best[S.slide] || 0, run.score); emit('end', { kind: 'lesson', ch: CH, u: S.slide, right: run.score, total: run.qs.length }); }
-    else if (S.screen === 'model') saveModel();
+    else if (S.screen === 'model') { const pt = S.model.parts && S.model.parts[S.model.cur]; if (pt && !run.retry && !pt.base) pt.base = { score: run.score, n: run.qs.length }; saveModel(); }
     else if (S.special.kind === 'full') { P.exam10 = Math.max(P.exam10 || 0, run.score); P.examN = run.qs.length; emit('end', { kind: 'test', ch: CH, right: run.score, total: run.qs.length }); }
     save();
   } else { run.i++; run.picked = null; }
   renderQuiz();
-  if (S.screen === 'special') window.scrollTo({ top: 0, behavior: 'smooth' }); else if (S.screen === 'model') smoothTo($('#partA'), 40); else smoothTo($('#check'), 40);
+  if (S.screen === 'special') window.scrollTo({ top: 0, behavior: 'smooth' }); else if (S.screen === 'model') smoothTo($('#part' + S.model.cur), 40); else smoothTo($('#check'), 40);
 }
 function restart() {
   if (S.screen === 'model') return S.set.id === 'fav' ? openFav() : openModel(S.set.id, S.model.k);
@@ -13081,6 +13102,9 @@ document.addEventListener('click', e => {
   if (d.ex !== undefined) return exSelect(+d.ex);
   if (d.review !== undefined) return reviewPoint(+d.review);
   if (d.gopoint) { const [s, k] = d.gopoint.split(':').map(Number); return goPoint(s, k); }
+  if (S.screen === 'model' && (d.pick !== undefined || d.next || d.retrywrong)) { const pp = t.closest('[data-part]'); if (pp) mUse(pp.dataset.part); }
+  if (d.retrywrong) return retryWrong();
+  if (d.gopart) return smoothTo($('#part' + d.gopart), 40);
   if (d.pick !== undefined) return pick(+d.pick);
   if (d.next) return next();
   if (d.restart) return restart();
