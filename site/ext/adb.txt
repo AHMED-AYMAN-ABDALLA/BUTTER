@@ -12803,7 +12803,8 @@ function docPaper(p) {
 const DOC_NOTE = `The doctor's final scope: chapters 2 to 7, and from chapter 2 only slides 24 to 68. Every final paper shows only its questions inside it, and each question says its chapter and slides. <span dir="rtl">تحديد الدكتور للفاينل: الفصول 2 إلى 7، والفصل 2 من سلايد 24 إلى 68 بس. كل فاينل يطلع لك فيه بس أسئلة هالتحديد، وفوق كل سؤال فصله وسلايداته.</span>`;
 function docPopup() {
   if (!docOn()) return;
-  try { if (localStorage.getItem('adb-docscope-seen-v1')) return; localStorage.setItem('adb-docscope-seen-v1', '1'); } catch (e) { return; }
+  let seen = false; try { seen = !!localStorage.getItem('adb-docscope-seen-v2'); } catch (e) {}
+  if (seen || document.getElementById('docpop')) return;
   const d = document.createElement('div');
   d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'تحديد الدكتور');
   d.style.cssText = 'position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(0,0,0,.45);padding:1rem';
@@ -12812,7 +12813,8 @@ function docPopup() {
     <b style="font-size:1.15rem">لا تشيل هم، ذاكر على طول</b>
     <p style="margin:.6rem 0 1rem">الفاينلات اللي هنا مضبوطة على تحديد الدكتور: <b>الفصول 2 إلى 7</b>، والفصل 2 من <b>سلايد 24 إلى 68</b> بس. وفوق كل سؤال مكتوب فصله وسلايداته.</p>
     <button type="button" class="btn pri" style="min-width:8rem">تمام</button></div>`;
-  const close = () => d.remove();
+  d.id = 'docpop';
+  const close = () => { d.remove(); try { localStorage.setItem('adb-docscope-seen-v2', '1'); } catch (e) {} };
   d.addEventListener('click', e => { if (e.target === d || e.target.closest('button')) close(); });
   document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', k); } });
   document.body.appendChild(d); const b = d.querySelector('button'); if (b) b.focus();
@@ -12888,6 +12890,7 @@ function setHTML() {
     <p class="srcnote">${x.srcnote ? esc(x.srcnote) + ' ' : ''}${past.length ? 'Past papers are typed from the real exam and show only the exam type and year. ' : `No past ${x.label.toLowerCase()} papers have been added yet. `}${prac.length ? `Practice models are built only from the slides, in the same format${x.id === 'fin' ? ' as the real midterm, scaled to a full final (the real final layout may differ)' : ''}.` : ''}</p>`;
 }
 function openModel(id, i) {
+  if (id === 'fin' && docOn()) setTimeout(docPopup, 0);
   const set = id === 'fav' ? (S.favSet || favSet()) : EXAMS.find(x => x.id === id), paper = scopePaper(set.papers[i]);
   const blank = paper.sections.find(s => s.type === 'blank'), prob = paper.sections.find(s => s.type === 'prob');
   const W = (prob ? prob.items : []).map(() => ({ checked: false, got: 0, shown: false }));
