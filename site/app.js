@@ -1712,6 +1712,22 @@ const Stats = (() => {
   if (typeof st.name !== 'string' || !NameCheck.check(st.name).ok) st.name = '';
   st.banned = st.banned === true;
   const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} saveCookie(st.id); };
+  /* where the person first came from (for the owner's statistics only): a short code, worked out once on the very first visit.
+     Only the kind of place is kept (Telegram, WhatsApp, search…), never the address or anything about the person.
+     Someone who had visited before this was added stays unknown ('-'). */
+  const srcNow = () => {
+    try {
+      const q = (new URLSearchParams(location.search).get('utm_source') || new URLSearchParams(location.search).get('src') || '').toLowerCase();
+      const r = (document.referrer || '').toLowerCase(), host = r ? (new URL(r).hostname || '') : '';
+      const of = t => /(^|\.)(t\.me|telegram\.(org|me))$|^tg$|telegram/.test(t) ? 'tg' : /whatsapp|(^|\.)wa\.me$|^wa$/.test(t) ? 'wa' : /(^|\.)(x\.com|twitter\.com|t\.co)$|^x$|twitter/.test(t) ? 'x'
+        : /snapchat|^sn$/.test(t) ? 'sn' : /instagram|^ig$/.test(t) ? 'ig' : /tiktok|^tt$/.test(t) ? 'tt' : /linkedin|lnkd\.in|^li$/.test(t) ? 'li'
+        : /(^|\.)(google|bing|yahoo|duckduckgo|yandex|baidu|ecosia)\.|^(google|bing|search)$/.test(t) ? 'se' : '';
+      if (q) return of(q) || 'lk';
+      if (!host || host === location.hostname) return 'd';
+      return of(host) || 'lk';
+    } catch (e) { return 'd'; }
+  };
+  if (typeof st.sr !== 'string' || !/^(tg|wa|x|sn|ig|tt|li|se|lk|d|-)$/.test(st.sr)) st.sr = (st.f.v || st.rs) ? '-' : srcNow();
   persist();
   const me = k => `people/${st.id}/${k}`;
   /* the database only takes course keys of letters and digits, so a business course id loses its hyphen there
@@ -1867,7 +1883,10 @@ const Stats = (() => {
       }
       await send({ [me('last')]: NOW, [me('visits')]: INC, [me('dev')]: device(), ...(Ident.key() ? { [me('d')]: Ident.key() } : {}) });
     });
+    sendSrc();
   }
+  /* sent on its own, so the visit is still counted while the database has no rule for it yet; tried again next visit until it is saved */
+  function sendSrc() { if (st.banned || st.f.s || !st.sr || st.sr === '-') return; queue(async () => { if (await send({ [me('src')]: st.sr }) === 'ok') { st.f.s = 1; persist(); } }); }
   // called when the person opens a course (once per course per browser session)
   function enterCourse() {
     if (!COURSE || st.banned || !once('study-session-' + COURSE)) return;
