@@ -14610,5 +14610,86 @@ render();
 enter();
 
 </script>
+<script>
+/* ===== the chapter of every past-exam question + «تحديد الاختبار» inside the papers (added 2026-12-29) =====
+   1) Each past question gets its chapter: the chapter whose slides hold the same question, otherwise the chapter whose
+      slides share the most terms with it (only when one chapter is clearly ahead). Questions that stay unsure get none
+      and always show. 2) With an exam scope set on the platform, a paper keeps only its questions from the chosen
+      chapters, its marks follow, and its best score is kept apart from the full paper's. The engine is wrapped, not changed. */
+(function () {
+  if (typeof EXAMS === 'undefined' || typeof openModel !== 'function' || typeof q1Of !== 'function') return;
+  const CHMAP = {"wherecreditlimit10000andcreditlimit12000vswherecreditlimitbetween10000and12000sameoutput":"3","whichisadrawbackoffilebasedsystemsthatadbmssolves":"1","attributevaluesarenormallyrequiredtobe":"2","isacollectionofoperationsthatperformsasinglefunctioninadatabaseapplication":"1","thebuffermanagerisresponsibleforfetchingdatafromdiskstorageintomainmemoryanddecidingwhatdatatocacheinmainmemory":"1","updateordersetcustomerid202whereorderid1002withcustomer202existingis":"3","adbmsshouldprovideanenvironmentthatisbothconvenientandefficienttouse":"1","aschemaisanalogoustoinaprogram":"1","toremoveduplicatesfromtheresultwewrite":"3","infilesystemsintegrityconstraintssuchasbalance0are":"1","comparisonsinwherecanbeappliedtotheresultsofarithmeticexpressions":"3","selectdistinctssupervisortsupervisorfromempsupersempsupertwheressupervisortpersonforbobthepairis":"3","thekeywordasininstructorastis":"3","theoutputofarelationalalgebraqueryisalwaysatable":"2","whydoweneedinstructorastinstructorass":"3","whichapproachformalizeswhatdesignsarebadandtestsforthem":"1","magnetictapesprovided":"1","salarybetween90000and100000isthesameas":"3","arelationcanhaveaprimarykeymadeofseveralattributes":"3","withtwoupdatestatements3for1000005fortherestwhyistheorderimportant":"3","foreachagentshowtheagentnumberandthetotalbalanceofallcustomerstheymanage":"3","listeachcustomersfirstnameandbalanceonlyifthebalanceisgreaterthantheiragentstotalcommission":"3","whichofthefollowingisnotadrawbackofusingafilesystemtostoredata":"1","thekeywordcreateisanexampleofainsql":"1","isusedformaintainingreferentialintegritybetweentworelationsieavalueinonerelationmustexistintheother":"2","whatisthedifferencebetweenhavingandwhereinsql":"3","howmanybasicoperationsdoesrelationalalgebraconsistofasintheslides":"2","whichstatementdeletesawholetable":"3","objectrelationalmodelsallowattributestohave":"1","allisequivalentto":"3","whendidsqlbecomeanindustrialstandard":"1","selectmeans":"3","insertintotable1selectfromtable1worksbecause":"3","whichoperationletsusrefertoarelationbymorethanonename":"2","xmlwasoriginallyintendedas":"1","tofindinstructorswhosesalaryisnullwewrite":"3","whichconstraintenforcesreferentialintegritybetweentables":"3","whichoperatorconcatenatesstringsinsql":"3","relationalalgebraisturingmachineequivalent":"2","whichcomponentcontrolstheinteractionamongconcurrenttransactions":"1","physicaldataindependencemeans":"1","theoftherelationreferstoitscontentsatapointintime":"1","thetransactionmanagerisresponsiblefordespitesystemfailure":"1","patternsinstringoperationsarecasesensitive":"3","theofadatabasedescribesitsoverallstructure":"1","writesqltodeletethetuplewithpno102fromproperty":"3","rscanbewrittenas":"2","5all056is":"3","inarelationrowsarecalled":"2","googlebigtableisanexampleof":"1","tochooseagoodevaluationplanthesystemneeds":"1","thedatetypeformatis":"3","orderbydeptnamenamesortsby":"3","whichoftheseisstoredinthedatadictionary":"1","thekeywordallafterselectmeans":"3","instructoridnamedeptnamesalaryisa":"2","adatamodelisacollectionoftoolsfordescribing":"1","inrsanattributebthatappearsinbothrelationsisshownasrbandsb":"2","matchesanystringof":"3","whichoftheseisadatabasearchitecturelistedinthechapter":"1","givenarelationstudentiddeptsexnameaddresswhichoptionissuitableasaprimarykey":"2","increasethesalaryofallstaffby500":"3","asuperkeykisacandidatekeywhen":"2","whichofthefollowingisanexampleofascalarsubquery":"3","droptableorderonatablethatnothingreferencesis":"3","whichlinedefinesnotwobookscanhavethesamebookid":"3","nullnullevaluatesto":"3","ifawherepredicateevaluatestounknownthetupleistreatedassatisfyingit":"3","desccanbespecifiedseparatelyforeachattributeinorderby":"3","thedatadictionarycontains":"1","thevaluesingendermustbemorfonlyiswrittenwith":"3","falseandunknownevaluatesto":"3","storingdepartmentbuildingandbudgetwitheveryinstructorrepeatsinformation":"1","whichstatementaboutprimarykeysiscorrect":"3","whatattributesshouldwerecordinthedatabaseisa":"1","theresultofansqlqueryis":"3","someisequivalentto":"3","renamecanbeappliedtoattributesaswellasrelations":"3","hidinganemployeessalaryfromsomeusersisdoneatthe":"1","inacorrelatedsubquerytheinnerquery":"3","theexistconstructtestswhetherasubqueryhasanyduplicatetuplesinitsresult":"3","correctselectstateavgbalancefromcustomergroupbycitytoshowtheaveragebalancepercitywhereitisabove11000":"3","thelowestlevelofdataabstractioninarelationaldbmsis":"1","scalarsubqueryisonewhichisusedwhereasinglevalueisexpected":"3","whichrelationalalgebraoperationisequivalenttosqlswhereclause":"2","whichofthefollowingisthemainfunctionofarelationaldatabasemanagementsystem":"1","unknownortrueevaluatesto":"3","whichtypeisafixedlengthcharacterstring":"3","whichconstructtestsfortheabsenceofduplicatetuples":"3","varcharnstoresstringsofvariablelengthwithamaximumlengthn":"3","sqlnamesarecasesensitive":"3","whichaggregatedoesnotignorenulls":"3","intherelationalmodelallthedataisstoredinvarioustables":"1","intheearlydaysdatabaseapplicationswerebuilt":"1","unionintersectandexceptautomaticallyeliminateduplicates":"3","decidingonthedatabaseschemaiscalled":"1","adbmscontains":"1","salary85000instructorreturns":"2","ininstructoridnamedeptnamesalarydeptnamereferencingdepartmentmakesinstructorthe":"2","whatarethethreestepsofqueryprocessing":"1","thedefaultvalueofthepropertyroomsis1iswrittenas":"9","oneofthecandidatekeysisselectedtobethe":"2","canprovidefastaccesstodataitems":"1","datamanipulationlanguagedmlenablesusersto":"1","instructorandsecretaryanemployeeisoneortheotherare":"7","selectfromstudentjointakesusingidisequivalentto":"4","whogeneratesthetabletemplatesstoredinthedatadictionary":"1","intakeswhycouldsecidbedroppedfromtheprimarykey":"3","whichstatementincreasesthesalaryofallstaffby500":"9","acompositeattributenamefirstnamelastnamebecomes":"7","whenaqueryreturnsalargeobjectapointerisreturnedratherthantheobjectitself":"4","theschemaofrsis":"2","specializationandgeneralizationarerepresentedinanerdiagraminthesameway":"7","numeric31canstoreexactly":"3","whichpatternmatchesnamesthatcontaindar":"3","thethreebasicconceptsoftheermodelare":"7","inthecourseprereqexamplewhichcoursehasnoprereqinformation":"4","aggregationallows":"7","instructoradvisorstudentwithsinglelineseverystudententitypartiallyparticipatesintheadvisorrelationshipset":"7","anarrowfromadvisortoinstructorplainlinetostudenttherelationshipbetweeninstructorandstudentis":"7","inrelationalalgebratheoutputofoperationisasetofrowsbasedonthecommonattributesfromthetwoinputrelationsthathavethesamevalue":"2","istheprocessofdefiningasuperclassforasetofsubclasses":"7","thelabelscourseidandprereqidinprereqarecalled":"7","databasesystemsoffersolutionstoallthedrawbacksoffilesystems":"1","employeeworksonbranchwithanarrowtojobmid2025isarelationshipofdegree":"7","whichprivilegeisneededtocreateaforeignkey":"4","selecttypecountfrompropertygroupbytypereturns":"9","nullisamemberofeverydomain":"2","oneviewmaybeusedintheexpressiondefininganotherview":"4","translatingrequirementsusingachosendatamodelproduces":"7","anaturaljoinisequivalenttoanaturalinnerjoin":"4","selectnamefromfacultywheredeptnamebiologyusestheviewas":"4","integrityconstraintsguardagainstaccidentaldamagetothedatabase":"4","aviewcanhideinformationforsecuritypurposes":"4","inliketheunderscorematches":"3","aviewrelationvissaidtoberecursiveif":"4","eachamapstomanybbuteachbmapstoatmostonea":"7","showthefirstnameandcityofallcustomerslivinginlansing":"3","grantingaprivilegeonaviewimpliesgrantingthesameprivilegesontheunderlyingrelations":"4","returnallthebranchesinformationtheirstaffandproperties":"4","inanerdiagramrectanglesrepresent":"7","atransactionisendedbycommitworkwhenasequenceofqueriesisfullyexecuted":"4","anatomictransactionis":"4","anattributewritteninbracesa3is":"7","definingaview":"4","thesetofallpersonsisanexampleof":"7","everystudentmusthaveanassociatedinstructormeansstudentparticipationinadvisoris":"7","projectremovesduplicatetuplesfromitsoutput":"2","formallyarelationisasubsetof":"2","aviewis":"4","applicationprogramscansendsqlqueriestoadatabasethrough":"1","withthesamerandsrsis":"2","thewhereclausecorrespondsto":"3","alargecollectionofuninterpretedbinarydataisstoredas":"4","whichisanalternativeactiontocascade":"4","decidingonthephysicallayoutofthedatabaseis":"1","takesnaturalrightouterjoinstudentkeepsallrowsof":"4","sametuplehowmanytimesinrexceptalls":"3","retrievethenumberofpropertiesundereachtype":"3","intheapplicationprogramshidedetailsofdatatypes":"1","toavoidredundancyininstructoridnamesalaryphonewhatdesignoptionisbestifmultiplephonenumbersarerequired":"7","whichjoinreturnsbothcs315andcs347":"4","selectcountfromcoursereturnsthenumberoftuplesincourse":"3","theselectclausecorrespondstowhichrelationalalgebraoperation":"3","theschemaevalforintheaggregationexampleis":"7","notexistsxexceptyistruewhen":"3","arelationshipsetcanhaveitsownattributes":"7","courseinstructorreturnshowmanyrows":"9","inthelibraryerdmid2024whichentityisweak":"7","whichoftheseisajoincondition":"4","insertintofacultyvalues30765greenmusicinsertsintoinstructorwithsalary":"4","sametuplehowmanytimesinrintersectalls":"3","innerjoinsreturnrows":"4","insertintoordervalues1004mouse50205withnocustomer205is":"9","theprimarykeyofsectionis":"7","inthecourseprereqexamplecs347appearsonlyin":"4","whenapkisdeletedalltuplesrelatedtoitmustbedeletedaswelliswrittenwith":"4","thestoragemanagerisresponsiblefor":"1","bydefaultifyouuseorderbywithoutspecifyingadirectiontheitemsarelistedin":"3","isalevelofabstractionthatdescribesdatastoredinthedatabaseandtherelationshipsamongthedata":"1","inthelibraryerdcopycopyidcovertypeisweakandownedbylibrarybooklibiditsschemais":"7","student11inadvisormeansastudent":"7","cartesianproductcombinedwithaselectionconditiongives":"2","whichconstraintensuresvaluesinacolumnsatisfyaspecificcondition":"3","insertintostudentvalues3003greenfinancenullsetstotcredto":"3","abinaryrelationshiphasdegree":"7","whyisinsertingintoinstructorinfoaproblem":"4","mostrelationshipsetsinadatabasesystemare":"7","viewexpansionreplaces":"4","participationofinstructorinadvisorintheslideis":"7","thethreepurequerylanguagesare":"2","sqlisaturingmachineequivalentlanguage":"1","droptableorderisacceptedbecausenoothertablereferencesorder":"9","instudentnaturaljointakessnownocourses":"4","coursecoursenamecredithours4coursereturns":"9"};
+  const key = t => String(t || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 160);
+  EXAMS.forEach(x => x.papers.forEach(p => p.sections.forEach(se => {
+    (se.qs || []).forEach(q => { if (q.chNum == null || q.chNum === '') { const c = CHMAP[key(q.q)]; if (c != null) q.chNum = c; } });
+    (se.items || []).forEach(w => { if (w.ch == null || w.ch === '') { const c = CHMAP[key(se.type === 'blank' ? w.s : w.prompt)]; if (c != null) w.ch = c; } });
+  })));
+  const SCID = window.__LX_COURSE || '';
+  const ZSC = () => { try { return window.parent && window.parent !== window && window.parent.ZScope ? window.parent.ZScope : null; } catch (e) { return null; } };
+  function scopeChs() {
+    const z = ZSC(); if (!z || !SCID || !z.active || !z.active(SCID)) return null;
+    const on = CHAPTERS.filter(c => (c.units || []).some((u, i) => z.on(SCID, `${SCID}:${c.num}:${i + 1}`, `${SCID}:c${c.num}`))).map(c => String(c.num));
+    return on.length === CHAPTERS.length ? null : on;
+  }
+  const inS = (chs, n) => !chs || n == null || n === '' || String(n).split(/\s*,\s*/).some(x => chs.includes(String(x).trim()));
+  const _q1 = q1Of, _om = openModel, _set = setHTML, _cards = examsCardsHTML, _mh = modelHTML;
+  const CACHE = new Map();
+  function scopeFor(set, i, chs) {
+    const p0 = set.papers[i]; if (chs === undefined) chs = scopeChs();
+    if (!chs || !p0 || p0.fav || p0.scoped) return p0;
+    const ck = p0.id + '@' + chs.join('.'); if (CACHE.has(ck)) return CACHE.get(ck);
+    const sections = p0.sections.map(se => {
+      if (se.type === 'mcq' && !se.qs) { const all = _q1(set, i), d = all.filter(q => inS(chs, q.chNum)); return Object.assign({}, se, { __drawn: d, marks: all.length ? Math.round(se.marks * d.length / all.length * 100) / 100 : 0 }); }
+      if (se.qs) { const qs = se.qs.filter(q => inS(chs, q.chNum)); return Object.assign({}, se, { qs, marks: se.qs.length ? Math.round(se.marks * qs.length / se.qs.length * 100) / 100 : 0 }); }
+      if (se.items && se.type === 'prob') { const items = se.items.filter(w => inS(chs, w.ch)); return Object.assign({}, se, { items, marks: items.reduce((t, w) => t + (w.marks || 0), 0) }); }
+      if (se.items) { const items = se.items.filter(w => inS(chs, w.ch)); return Object.assign({}, se, { items, marks: se.items.length ? Math.round(se.marks * items.length / se.items.length * 100) / 100 : 0 }); }
+      return se;
+    }).filter(se => se.__drawn ? se.__drawn.length : se.qs ? se.qs.length : se.items ? se.items.length : true);
+    const p = Object.assign({}, p0, { sections, total: Math.round(sections.reduce((t, se) => t + (se.marks || 0), 0) * 100) / 100, id: p0.id + '@' + chs.join('.'), baseId: p0.id, scoped: chs, __orig: p0 });
+    CACHE.set(ck, p); return p;
+  }
+  q1Of = function (set, i) {
+    const P = set.papers[i];
+    if (!P || !P.scoped) return _q1.apply(this, arguments);
+    const se = P.sections.find(s => s.type === 'mcq'); if (!se) return [];
+    if (se.__drawn) return se.__drawn;
+    const O = ((P.__orig.sections.find(s => s.type === 'mcq') || {}).qs) || [];
+    return se.qs.map((q, j) => Object.assign({}, q, { tf: q.t === 'tf', id: P.baseId + 'q' + ((O.indexOf(q) + 1) || (j + 1)), slide: -1 }));
+  };
+  openModel = function (id, i) {
+    const set = EXAMS.find(x => x.id === id); if (!set) return _om.apply(this, arguments);
+    const p0 = set.papers[i], p = scopeFor(set, i); if (p === p0) return _om.apply(this, arguments);
+    set.papers[i] = p; try { return _om.apply(this, arguments); } finally { set.papers[i] = p0; }
+  };
+  const chTxt = chs => (chs.length === 1 ? 'chapter ' : 'chapters ') + chs.join(', ');
+  setHTML = function () {
+    const x = S.set, chs = scopeChs(); if (!chs || !x || !x.papers || x.fav) return _set.apply(this, arguments);
+    const p0 = x.papers, sp = p0.map((p, i) => scopeFor(x, i, chs)); x.papers = sp; let h;
+    try { h = _set.apply(this, arguments); } finally { x.papers = p0; }
+    sp.forEach((p, i) => { if (!p || p.total > 0) return; h = h.replace(new RegExp(`<li><button[^>]*data-model="${i}"[\\s\\S]*?</button></li>`), ''); });
+    return h.replace('</h1>', `</h1><p class="srcnote" style="margin:.2rem 0 1rem">Your exam scope: ${chTxt(chs)}. Every paper shows only its questions from ${chs.length === 1 ? 'this chapter' : 'these chapters'}, and each question says its chapter. <span dir="rtl">حسب «تحديد الاختبار»: تطلع لك بس أسئلة ${chs.length === 1 ? 'الفصل' : 'الفصول'} ${chs.join('، ')} من كل ورقة، وتقدر تغيّره من زر «تحديد الاختبار» فوق.</span></p>`);
+  };
+  examsCardsHTML = function () {
+    const chs = scopeChs(); if (!chs) return _cards.apply(this, arguments);
+    const keep = EXAMS.map(x => x.papers); let h;
+    EXAMS.forEach(x => { x.papers = x.papers.map((p, i) => scopeFor(Object.assign({}, x, { papers: keep[EXAMS.indexOf(x)] }), i, chs)).filter(p => p.total > 0); });
+    try { h = _cards.apply(this, arguments); } finally { EXAMS.forEach((x, k) => { x.papers = keep[k]; }); }
+    EXAMS.forEach((x, k) => { if (!keep[k].some((p, i) => scopeFor(x, i, chs).total > 0)) h = h.replace(new RegExp(`<button class="tcard[^"]*" data-set0="${x.id}">[\\s\\S]*?</button>`), ''); });
+    return h;
+  };
+  modelHTML = function () {
+    const h = _mh.apply(this, arguments), p = S.model && S.model.paper;
+    if (!p || !p.scoped) return h;
+    return h.replace('</h2>', `</h2><p class="srcnote" style="margin:.4rem 0 1rem">Your exam scope: ${chTxt(p.scoped)} · only the questions of this paper from ${p.scoped.length === 1 ? 'this chapter' : 'these chapters'} (${p.total} marks). <span dir="rtl">حسب «تحديد الاختبار»، وكل سؤال مكتوب عليه فصله.</span></p>`);
+  };
+  window.__zbScope = { scopeChs, scopeFor };
+  const again = () => { try {
+    if (S.screen === 'model' && S.model && S.set && !S.set.fav && S.model.paper && !S.model.paper.fav) { const want = scopeFor(S.set, S.model.k); if ((want.id || '') !== (S.model.paper.id || '')) return openModel(S.set.id, S.model.k); }
+    if (['set', 'chapters'].includes(S.screen)) render();
+  } catch (e) {} };
+  try { window.parent.addEventListener('zscope', () => setTimeout(again, 0)); } catch (e) {}
+  again();
+})();
+</script>
 </body>
 </html>

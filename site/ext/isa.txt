@@ -10426,5 +10426,86 @@ render();
 enter();
 
 </script>
+<script>
+/* ===== the chapter of every past-exam question + «تحديد الاختبار» inside the papers (added 2026-12-29) =====
+   1) Each past question gets its chapter: the chapter whose slides hold the same question, otherwise the chapter whose
+      slides share the most terms with it (only when one chapter is clearly ahead). Questions that stay unsure get none
+      and always show. 2) With an exam scope set on the platform, a paper keeps only its questions from the chosen
+      chapters, its marks follow, and its best score is kept apart from the full paper's. The engine is wrapped, not changed. */
+(function () {
+  if (typeof EXAMS === 'undefined' || typeof openModel !== 'function' || typeof q1Of !== 'function') return;
+  const CHMAP = {"thekeychallengeofintegrationis":"1","whichofthefollowingdescribesmodernsystemsaccordingtotheslides":"1","whichofthefollowingisanonfunctionalrequirement":"2","duringimplementationthedesignmaychangesoimplementationanddesignactivitiesare":"2","inntiereachtierisindependentofallothertiersexcept":"3","communicationbetweentiersistypicallyasynchronousinordertosupportbetter":"3","whichisagoalofdataclasses":"4","inthedataaccessserviceadatabasewith10tableswouldhave":"4","businessrulevalidationshouldbehandledbythe":"5","forlooselycoupledcommunicationbetweenpresentationcomponentsconsider":"5","integrationcanoccurinsideasinglechip":"1","intherepositorypatterncomponentsinteractdirectlywitheachotherratherthanthroughtherepository":"2","inatwotierarchitecturethesystemisimplementedasasinglelogicalserverplusanindefinitenumberofclients":"3","withcarefuldesignthebusinessrulesmiddletiercanactuallyincreasethescalabilityofanapplication":"4","inaspnetviewstateshouldbeusedcautiouslybecauseitincreasesthedataineachroundtrip":"5","anintegratedsystemisbestdefinedas":"1","softwarecomponentsusuallycommunicatethrough":"1","whentransformationsaresequentialthepipeandfiltervariantiscalled":"2","thepipeandfilterpatternisnotreallysuitablefor":"2","whichisnotoneofthemainbenefitsofthentierstyle":"3","inthethinclientmodeltheclientimplements":"3","whichisadisadvantageofseparatingservices":"4","thefirststeptoachieventieristo":"4","avoidinghardcodedstringshelpswhentheapplicationwillbe":"5","inawebfarmdeploymentyoushouldavoid":"5","moderncomputingislargelyaboutintegratingexistingcomponentsefficientlysecurelyandreliably":"1","thereisalwaysonesinglecorrectarchitectureforasystem":"2","communicationanddistributioninntierisusuallyhandledbythirdpartymiddlewaresuchascorbaejbanddcom":"3","abenefitofdataclassesisadivisionoflaborbetweentheclassdesignerandtheformdesigner":"4","onceafileiscacheditisdeliveredfromthecacheuntilitexpiresorthecacheispurged":"5","aplatformthatintegratesprocessorsmemoryinterfacesperipheralsandacceleratorsonasinglechipis":"1","whatisthethirdstepofthetypicalsystemintegrationprocess":"1","architecturaldesignisthestageinthesoftwaredesignprocess":"2","adisadvantageoftherepositoryarchitectureisthat":"2","whichlayerimplementsthecorefunctionalityofthesystemandencapsulatesthebusinesslogic":"3","separatingthedbmsandthepersistencemanagerintotwotiersgivesa":"3","thelogmanagementserviceistypicallycalledby":"4","whichservicepublishesexceptionsbywritingthemtoadatabaseorfileorsendinganemail":"4","whichtechnologybuildsapplicationsdownloadedfromawebserverthatexecuteonawindowsclient":"5","inputvalidationshouldbehandledbythe":"5","integrationislimitedtoenterpriseplatformsandcloudsystems":"1","architecturalpatternsaffectteamstructureandtheworkbreakdownstructurewbs":"2","inafinancialwebapplicationthebusinesslayermustbedeployedbehindafirewallwhichforcesthepresentationlayerontoaseparatetier":"3","withabusinessrulescomponentthedatabaseservernolongerneedstomaintaindataintegrity":"4","forabusinesserrortheguidelineistodisplayafriendlymessageandallowtheusertoretry":"5","whichisnotoneoftheintegrationlayers":"1","whichisanexampleofsoftwareintegration":"1","softwaredesignisaniterativeprocessthroughwhichrequirementsaretranslatedintoa":"2","whichdefinitionsaysarchitectureisthefundamentalorganizationofasystemembodiedinitscomponentstheirrelationshipstoeachotherandtotheenvironment":"2","amajordisadvantageofthethinclientmodelis":"3","layersareaseparationwhiletiersareaseparation":"3","intherecommendedtechniquealldataaccessforonetablestoredprocedureorviewisperformedin":"4","aserviceis":"4","makingmanysmallerrequeststoaremotesourceiscalled":"5","whichisnotoneofthespecificdesignissuesofthepresentationlayer":"5","thegoalsofheterogeneouscomputingareperformanceoptimizationenergyefficiencyandworkloadspecialization":"1","designbydecompositionstartswithahighleveldescriptionofthesystemskeyelementstheniterativelyrefinesthem":"2","identifycrosscuttingconcernsisoneofthedesignstepsforalayeredstructure":"3","puttingasmuchlogicaspossibleonthedatabaseserverleadstoalotofnetworktraffic":"4","youshoulduseexceptionstocontrolapplicationlogicflow":"5","inthepipeandfilterpatternthecomponentthatcollectsdataandterminatesthepipelineisthe":"2","thefirstdesignstepforalayeredstructureis":"3","whichisacommonconcurrencyandtransactionsmistake":"6","ingeneralconnectionsshouldbe":"7","ensuringthattheservicecandetectandmanagerepeatedmessagesiscalled":"8","whichpartofasoapmessagecontainstheprimaryinformationforthereceiver":"9","dtdisdescribedas":"10","inaccessrecorduserid101useridisan":"11","usingexceptionsforapplicationlogicislistedasacommonmistake":"6","youshouldperformtransactionsonlongrunningbatchcommands":"7","restcanuseformatssuchasjsonatomandplainoldxmlpox":"8","nonrestfulwebservicesareimplementedwithwsdlandsoaptechnologies":"9","xpathselectsthedataandxslttransformsit":"10","useridinaccesslogsisaforeignkeyreferencingusers":"11","whichisagoalofbankingsystemintegration":"1","thedatalayerusesapatternsoadifferentdatabaseprovidercanbechosenbyswappingoneclass":"4","tomaximizepresentationperformanceyoushouldalwaysuse":"5","whichisacommonmistakeinbusinesslayervalidation":"6","comparedwithdynamicsqlstoredproceduresare":"7","aserviceshouldneverexpose":"8","restfulwebservicesarenotsuitablefor":"9","whichvalidationmethoddefinesboththestructureandthedatatypesofanxmldocument":"10","beforeexternalsystemsacceptxmlthereceivervalidatesrequiredelementsorderand":"11","businessentitiesmaybeimplementedasdatasetsxmlstreamsorcustomobjectorientedclasses":"6","formaximumbenefitbatchonlysimilarqueries":"7","restisstatelessmeaningeachrequestmustcontainalltheinformationneededtounderstandit":"8","anonrestfultechnologycancallarestfultechnology":"9","designpatternsareappliedattheclasscomponentlevel":"10","inthepipelinetransformationwithxslthappensbeforevalidationwithdtd":"11","whichservicewrapsupallthecallstoadonet":"4","toavoidblockingtheuiduringlongrunningactionsinaspnetconsiderusing":"5","whichisacommondataaccessmistakeinthebusinesslayer":"6","dataaccesscomponentsinteractwithwhileserviceagentsinteractwith":"7","ensuringthattheservicecanmanagemessagesarrivingoutoforderiscalled":"8","whichisalowlevelcommunicationtechnology":"9","whichpatternallowsselectingonealgorithmfrommultipleoptionsatruntime":"10","runningthequerywithwhereastatusdeniedoraccesslevel3ontheslidetablesreturnshowmanyrows":"11","businessworkflowsdefineandcoordinatelongrunningmultistepbusinessprocesses":"6","transactionsshouldbekeptasshortaspossibletominimizethetimelocksareheld":"7","servicesshouldbedesignedtobecomponentscopedratherthanapplicationscoped":"8","soaisnotawebservicesoadefinesanarchitecturethatmakeswebservicesworkbetter":"9","modernsystemsarestandaloneanddonotneedtoconnecttoexternalapis":"10","eachrelationalcolumnisrepresentedasanxmlelementorattribute":"11"};
+  const key = t => String(t || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 160);
+  EXAMS.forEach(x => x.papers.forEach(p => p.sections.forEach(se => {
+    (se.qs || []).forEach(q => { if (q.chNum == null || q.chNum === '') { const c = CHMAP[key(q.q)]; if (c != null) q.chNum = c; } });
+    (se.items || []).forEach(w => { if (w.ch == null || w.ch === '') { const c = CHMAP[key(se.type === 'blank' ? w.s : w.prompt)]; if (c != null) w.ch = c; } });
+  })));
+  const SCID = window.__LX_COURSE || '';
+  const ZSC = () => { try { return window.parent && window.parent !== window && window.parent.ZScope ? window.parent.ZScope : null; } catch (e) { return null; } };
+  function scopeChs() {
+    const z = ZSC(); if (!z || !SCID || !z.active || !z.active(SCID)) return null;
+    const on = CHAPTERS.filter(c => (c.units || []).some((u, i) => z.on(SCID, `${SCID}:${c.num}:${i + 1}`, `${SCID}:c${c.num}`))).map(c => String(c.num));
+    return on.length === CHAPTERS.length ? null : on;
+  }
+  const inS = (chs, n) => !chs || n == null || n === '' || String(n).split(/\s*,\s*/).some(x => chs.includes(String(x).trim()));
+  const _q1 = q1Of, _om = openModel, _set = setHTML, _cards = examsCardsHTML, _mh = modelHTML;
+  const CACHE = new Map();
+  function scopeFor(set, i, chs) {
+    const p0 = set.papers[i]; if (chs === undefined) chs = scopeChs();
+    if (!chs || !p0 || p0.fav || p0.scoped) return p0;
+    const ck = p0.id + '@' + chs.join('.'); if (CACHE.has(ck)) return CACHE.get(ck);
+    const sections = p0.sections.map(se => {
+      if (se.type === 'mcq' && !se.qs) { const all = _q1(set, i), d = all.filter(q => inS(chs, q.chNum)); return Object.assign({}, se, { __drawn: d, marks: all.length ? Math.round(se.marks * d.length / all.length * 100) / 100 : 0 }); }
+      if (se.qs) { const qs = se.qs.filter(q => inS(chs, q.chNum)); return Object.assign({}, se, { qs, marks: se.qs.length ? Math.round(se.marks * qs.length / se.qs.length * 100) / 100 : 0 }); }
+      if (se.items && se.type === 'prob') { const items = se.items.filter(w => inS(chs, w.ch)); return Object.assign({}, se, { items, marks: items.reduce((t, w) => t + (w.marks || 0), 0) }); }
+      if (se.items) { const items = se.items.filter(w => inS(chs, w.ch)); return Object.assign({}, se, { items, marks: se.items.length ? Math.round(se.marks * items.length / se.items.length * 100) / 100 : 0 }); }
+      return se;
+    }).filter(se => se.__drawn ? se.__drawn.length : se.qs ? se.qs.length : se.items ? se.items.length : true);
+    const p = Object.assign({}, p0, { sections, total: Math.round(sections.reduce((t, se) => t + (se.marks || 0), 0) * 100) / 100, id: p0.id + '@' + chs.join('.'), baseId: p0.id, scoped: chs, __orig: p0 });
+    CACHE.set(ck, p); return p;
+  }
+  q1Of = function (set, i) {
+    const P = set.papers[i];
+    if (!P || !P.scoped) return _q1.apply(this, arguments);
+    const se = P.sections.find(s => s.type === 'mcq'); if (!se) return [];
+    if (se.__drawn) return se.__drawn;
+    const O = ((P.__orig.sections.find(s => s.type === 'mcq') || {}).qs) || [];
+    return se.qs.map((q, j) => Object.assign({}, q, { tf: q.t === 'tf', id: P.baseId + 'q' + ((O.indexOf(q) + 1) || (j + 1)), slide: -1 }));
+  };
+  openModel = function (id, i) {
+    const set = EXAMS.find(x => x.id === id); if (!set) return _om.apply(this, arguments);
+    const p0 = set.papers[i], p = scopeFor(set, i); if (p === p0) return _om.apply(this, arguments);
+    set.papers[i] = p; try { return _om.apply(this, arguments); } finally { set.papers[i] = p0; }
+  };
+  const chTxt = chs => (chs.length === 1 ? 'chapter ' : 'chapters ') + chs.join(', ');
+  setHTML = function () {
+    const x = S.set, chs = scopeChs(); if (!chs || !x || !x.papers || x.fav) return _set.apply(this, arguments);
+    const p0 = x.papers, sp = p0.map((p, i) => scopeFor(x, i, chs)); x.papers = sp; let h;
+    try { h = _set.apply(this, arguments); } finally { x.papers = p0; }
+    sp.forEach((p, i) => { if (!p || p.total > 0) return; h = h.replace(new RegExp(`<li><button[^>]*data-model="${i}"[\\s\\S]*?</button></li>`), ''); });
+    return h.replace('</h1>', `</h1><p class="srcnote" style="margin:.2rem 0 1rem">Your exam scope: ${chTxt(chs)}. Every paper shows only its questions from ${chs.length === 1 ? 'this chapter' : 'these chapters'}, and each question says its chapter. <span dir="rtl">حسب «تحديد الاختبار»: تطلع لك بس أسئلة ${chs.length === 1 ? 'الفصل' : 'الفصول'} ${chs.join('، ')} من كل ورقة، وتقدر تغيّره من زر «تحديد الاختبار» فوق.</span></p>`);
+  };
+  examsCardsHTML = function () {
+    const chs = scopeChs(); if (!chs) return _cards.apply(this, arguments);
+    const keep = EXAMS.map(x => x.papers); let h;
+    EXAMS.forEach(x => { x.papers = x.papers.map((p, i) => scopeFor(Object.assign({}, x, { papers: keep[EXAMS.indexOf(x)] }), i, chs)).filter(p => p.total > 0); });
+    try { h = _cards.apply(this, arguments); } finally { EXAMS.forEach((x, k) => { x.papers = keep[k]; }); }
+    EXAMS.forEach((x, k) => { if (!keep[k].some((p, i) => scopeFor(x, i, chs).total > 0)) h = h.replace(new RegExp(`<button class="tcard[^"]*" data-set0="${x.id}">[\\s\\S]*?</button>`), ''); });
+    return h;
+  };
+  modelHTML = function () {
+    const h = _mh.apply(this, arguments), p = S.model && S.model.paper;
+    if (!p || !p.scoped) return h;
+    return h.replace('</h2>', `</h2><p class="srcnote" style="margin:.4rem 0 1rem">Your exam scope: ${chTxt(p.scoped)} · only the questions of this paper from ${p.scoped.length === 1 ? 'this chapter' : 'these chapters'} (${p.total} marks). <span dir="rtl">حسب «تحديد الاختبار»، وكل سؤال مكتوب عليه فصله.</span></p>`);
+  };
+  window.__zbScope = { scopeChs, scopeFor };
+  const again = () => { try {
+    if (S.screen === 'model' && S.model && S.set && !S.set.fav && S.model.paper && !S.model.paper.fav) { const want = scopeFor(S.set, S.model.k); if ((want.id || '') !== (S.model.paper.id || '')) return openModel(S.set.id, S.model.k); }
+    if (['set', 'chapters'].includes(S.screen)) render();
+  } catch (e) {} };
+  try { window.parent.addEventListener('zscope', () => setTimeout(again, 0)); } catch (e) {}
+  again();
+})();
+</script>
 </body>
 </html>

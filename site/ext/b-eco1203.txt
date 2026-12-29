@@ -3273,6 +3273,32 @@ function initMid(m,n){
   m.written.forEach((w,k)=>taskBox(document.getElementById(`mw${n}-${k}`),w,`mwa${n}-${k}`,()=>!!state.ex['m'+n+'-'+k],()=>{state.ex['m'+n+'-'+k]=1;save()},w.title||'سؤال كتابي'));
 }
 
+/* ---------- «تحديد الاختبار» inside the papers (added 2026-12-29) ----------
+   With an exam scope set on the platform, each paper keeps only its questions from the chosen chapters (every question
+   carries its chapter), says so at its top, and is hidden when none is left. A question without a chapter always stays. */
+{const ZC=window.__LX_COURSE||'',ZEN=window.__LANG==='en',_zmH=midHTML,_ziM=initMid,ZREG={};
+ const zsc=()=>{try{return window.parent&&window.parent!==window&&window.parent.ZScope?window.parent.ZScope:null}catch(e){return null}};
+ const zChs=()=>{const z=zsc();if(!z||!ZC||!z.active||!z.active(ZC))return null;
+  const on=CHAPTERS.filter(ch=>{const c=ch.num,ce=`${ZC}:c${c}`,L=ch.lessons||[];return L.some((l,k)=>z.on(ZC,`${ZC}:${c}:${k+1}`,ce))||(!L.length&&z.on(ZC,`T|${ZC}:c${c}`,ce))}).map(ch=>String(ch.num));
+  return on.length===CHAPTERS.length?null:on};
+ const zNums=v=>{const out=[];String(v).split(/\s*[,،]\s*/).forEach(t=>{const r=/^(\d+)\s*[–-]\s*(\d+)$/.exec(t.trim());if(r){for(let i=+r[1];i<=+r[2];i++)out.push(String(i))}else{const m=/^(\d+)/.exec(t.trim());out.push(m?m[1]:t.trim())}});return out};
+ const zIn=(chs,v)=>v==null||v===''||zNums(v).some(x=>chs.includes(x));
+ const zk=t=>String(t||'').toLowerCase().replace(/<[^>]+>/g,' ').replace(/[^a-z0-9]/g,'').slice(0,160);
+ const zFill=m=>{if(!m||m.__zf)return;Object.defineProperty(m,'__zf',{value:1,enumerable:false});const M=window.__lxChMap;if(!M)return;
+  [...(m.mc||[]),...(m.tf||[])].forEach(x=>{if(x[6]==null||x[6]===''){const c=M[zk(x[0])];if(c!=null)x[6]=c}});(m.written||[]).forEach(w=>{if(w.ch==null||w.ch===''){const c=M[zk(w.prompt)];if(c!=null)w.ch=c}})};
+ const zLab=c=>`<span class="chp" style="display:inline-block;font-size:.78rem;font-weight:600;padding:.05rem .5rem;border-radius:6px;background:rgba(127,127,127,.14);margin-inline-end:.35rem">${ZEN||!/[\u0600-\u06ff]/.test(document.documentElement.innerHTML.slice(0,4000))?'Chapter ':'الفصل '}${c}</span>`;
+ const zTag=(h,s,n)=>{h=h.replace(/<li class="mq" data-sec="(mc|tf)" data-k="(\d+)"><div class="mqh">(?!<span class="chp)/g,(a,sec,k)=>{const x=(s[sec]||[])[+k];return x&&x[6]!=null&&x[6]!==''?a+zLab(x[6]):a});
+  return h.replace(new RegExp(`(<div class="box task" id="mw${n}-(\\d+)")`,'g'),(a,b,k,off,all)=>{const w=(s.written||[])[+k];return w&&w.ch!=null&&w.ch!==''&&all.slice(Math.max(0,off-260),off).indexOf('class="chp"')<0?`<p style="margin:.2rem 0">${zLab(w.ch)}</p>`+a:a})};
+ const zSc=m=>{m=m&&m.__zbase||m;zFill(m);const chs=zChs();if(!chs||!m)return m;const k=chs.join('.');if(!m.__zs)Object.defineProperty(m,'__zs',{value:{},enumerable:false});if(m.__zs[k])return m.__zs[k];
+  const s=Object.assign({},m,{mc:(m.mc||[]).filter(x=>zIn(chs,x[6])),tf:(m.tf||[]).filter(x=>zIn(chs,x[6])),written:(m.written||[]).filter(w=>zIn(chs,w.ch)),__zbase:m,__zchs:chs,__zall:(m.mc||[]).length+(m.tf||[]).length+(m.written||[]).length});return m.__zs[k]=s};
+ midHTML=function(m,n){ZREG[n]=m&&m.__zbase||m;const s=zSc(m),h=zTag(_zmH(s,n),s,n);if(!s||!s.__zchs)return h;const cnt=s.mc.length+s.tf.length+s.written.length,pl=s.__zchs.length>1;
+  const note=`<p class="pnote zsnote" dir="auto">${ZEN?`Your exam scope: ${pl?'chapters':'chapter'} ${s.__zchs.join(', ')}. This paper shows only its ${cnt} of ${s.__zall} questions from ${pl?'these chapters':'this chapter'}, and each question says its chapter.`:`حسب «تحديد الاختبار»: يطلع لك من هالنموذج بس أسئلة ${pl?'الفصول':'الفصل'} ${s.__zchs.join('، ')} (${cnt} من ${s.__zall} سؤال)، وكل سؤال مكتوب عليه فصله.`}</p>`;
+  let o=h.indexOf('<div class="paper">')>=0?h.replace('<div class="paper">','<div class="paper">'+note):h.replace('<div class="lbody"','<div class="lbody"').replace(/(<div class="lbody"[^>]*>)/,'$1'+note);
+  if(!cnt)o=o.replace('<section class="lesson mid"','<section data-zempty="1" class="lesson mid"');return o};
+ initMid=function(m,n){return _ziM(zSc(m),n)};
+ window.__lxScope=window.__lxScope||[];window.__lxScope.push({zChs,zSc,ZREG,CH:CHAPTERS});
+ try{window.parent.addEventListener('zscope',()=>setTimeout(()=>{Object.keys(ZREG).forEach(n=>{const sec=document.getElementById('mid'+n);if(!sec)return;const cls=sec.className,hid=sec.hidden;sec.outerHTML=midHTML(ZREG[n],+n);const ns=document.getElementById('mid'+n);if(!ns)return;ns.className=cls;ns.hidden=hid;if(typeof wireLesson==='function')wireLesson(ns);initMid(ZREG[n],+n)});try{window.parent.dispatchEvent(new window.parent.Event('zscope-frame'))}catch(e){}},0))}catch(e){}
+}
 /* ---------- page assembly ---------- */
 const app=document.getElementById('app');
 const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:CNAME(ch.num),sub:ch.short})),...EXAMSETS.map(st=>({id:st.id,label:st.label,sub:st.models.length+' نماذج',cls:' extab'}))];

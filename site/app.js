@@ -2316,7 +2316,7 @@ const XS = (() => {
     d.querySelectorAll('#app .view').forEach(v => {
       if (/^v-c/.test(v.id)) return;
       const ms = [...v.querySelectorAll('section.mid')]; if (!ms.length) return;
-      let any = false; ms.forEach(s => { const o = on(`M|${cid}|${s.id}`) && !(HP && isPast(s)); tog(s, !o); if (o) any = true; });
+      let any = false; ms.forEach(s => { const o = on(`M|${cid}|${s.id}`) && !(HP && isPast(s)) && !s.hasAttribute('data-zempty'); tog(s, !o); if (o) any = true; });
       tog(v, !any); d.querySelectorAll(`#app .tab[data-view="${v.id.slice(2)}"]`).forEach(t => tog(t, !any));
     });
     const cur = [...d.querySelectorAll('#app .view')].find(v => !v.hidden);
@@ -2396,6 +2396,8 @@ const XS = (() => {
   /* collections and past papers of a course (COURSE_MODELS with past) follow the admin's hidePast switch as soon as it is read */
   addEventListener('zflags', () => { try { if (COURSE && typeof COURSE_MODELS !== 'undefined' && COURSE_MODELS[COURSE] && COURSE_MODELS[COURSE].some(m => m.past) && ['chapters', 'home', 'model', 'xset', 'xmodel'].includes(S.screen)) { if (S.screen === 'xmodel') { if (S.xm && S.xm.md.past && ZScope.hidePast()) go('chapters'); return; } if (S.screen === 'model' && COURSE_MODELS[COURSE][S.model] && COURSE_MODELS[COURSE][S.model].past && ZScope.hidePast()) S.screen = 'chapters'; render(true); } } catch (e) {} });
   addEventListener('zscope', () => { const f = frame(); if (f && COURSE && EXT[COURSE]) apply(COURSE, f); else if (COURSE && ALL_COURSES[COURSE] && ['chapters', 'home', 'review'].includes(S.screen)) render(true); });
+  /* a course page re-drew its papers for a new scope (papers with no question left are marked data-zempty): apply again */
+  addEventListener('zscope-frame', () => { const f = frame(); if (f && COURSE && EXT[COURSE]) apply(COURSE, f); });
   return { tree, apply, attach, open };
 })();
 
