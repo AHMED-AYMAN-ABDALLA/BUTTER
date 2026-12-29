@@ -12815,7 +12815,7 @@ function docPopup() {
     <button type="button" class="btn pri" style="min-width:8rem">تمام</button></div>`;
   d.id = 'docpop';
   const close = () => { d.remove(); try { localStorage.setItem('adb-docscope-seen-v2', '1'); } catch (e) {} };
-  d.addEventListener('click', e => { if (e.target === d || e.target.closest('button')) close(); });
+  d.addEventListener('click', close);   /* any tap closes it */
   document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', k); } });
   document.body.appendChild(d); const b = d.querySelector('button'); if (b) b.focus();
 }
