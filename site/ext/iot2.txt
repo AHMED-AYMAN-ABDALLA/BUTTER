@@ -4669,7 +4669,7 @@ const M=[
    answer:'HIGH\nLOW\nHIGH\nHIGH',sol:'HIGH\nLOW\nHIGH\nHIGH',solNote:A('13 = 1101: 13&1 = 1 · 13&2 = 0 · 13&4 = 4 · 13&8 = 8.','13 = 1101: 13&1 = 1 · 13&2 = 0 · 13&4 = 4 · 13&8 = 8.')},
   {part:'Machine Learning',marks:3,kind:'self',title:A('عدّد','List'),prompt:'List the four steps of designing a learning system, and explain what i.i.d means.',
    sol:'1. Choose the training experience.\n2. Choose exactly what is to be learned (the target function).\n3. Choose how to represent the target function.\n4. Choose a learning algorithm to infer the target function from the experience.\n\ni.i.d = independent and identically distributed: we assume training and test examples are independently drawn from the same overall distribution of data.'}]},
-{tag:A('النموذج 4 · الفصول 8 و 9 و 10','Model 4 · Chapters 8, 9 and 10'),title:A('نموذج اختبار 4','Mock exam 4'),
+{tag:A('النموذج 4 · الفصول 8 و 9 و 10','Model 4 · Chapters 8, 9 and 10'),title:A('نموذج اختبار 4','Mock exam 4'),hide:1,
  note:A('نموذج للفصول الجديدة: مصادر نصوص IoT وتطبيقاتها، والـ CIA و AAA، والقضايا الأخلاقية والقانونية، مع مسألة حجم بيانات.','A model for the new chapters: IoT text sources and applications, CIA and AAA, ethical and legal issues, with a data-size problem.'),
  mc:[
   G('Which source of IoT text data is generated automatically and records device status and conditions?',['Customer feedback','Sensor logs','Social media data','Surveys'],1,'Sensor logs.'),
@@ -4698,7 +4698,7 @@ const M=[
    sol:'Authentication: verifying identity (passwords, secret keys, biometrics, MFA), e.g. password + one-time code + fingerprint to unlock a smart lock.\nAuthorization: granting permissions with ACLs, e.g. city staff read-only, supervisors can edit.\nAudit trails: recording user actions for accountability; logs detect unauthorized or suspicious activities.'},
   {part:'Ethics',marks:2,kind:'output',title:A('احسب','Calculate'),prompt:'A smart city has 2000 sensors; each generates 5 MB per hour. Write, one per line: total data in 24 hours in MB, then in GB rounded to 2 decimals (use 1024). Numbers only, no commas.',
    answer:'240000\n234.38',sol:'240000\n234.38',solNote:A('2000 × 5 = 10000 MB/h · × 24 = 240000 MB · ÷ 1024 ≈ 234.38 GB.','2000 × 5 = 10000 MB/h · × 24 = 240000 MB · ÷ 1024 ≈ 234.38 GB.')}]},
-{tag:A('النموذج 5 · الفصول 8 و 9 و 10','Model 5 · Chapters 8, 9 and 10'),title:A('نموذج اختبار 5','Mock exam 5'),
+{tag:A('النموذج 5 · الفصول 8 و 9 و 10','Model 5 · Chapters 8, 9 and 10'),title:A('نموذج اختبار 5','Mock exam 5'),hide:1,
  note:A('نموذج أصعب شوي: منصة التحليل والتصوير، وتهديدات الـ VMs وحمايتها، والـ big data، والأجهزة، و PKI، والتوسع والموارد، ومسألة 60/40.','A slightly harder model: the analytics platform and visualization, VM threats and mitigations, big data, devices, PKI, scaling and resources, and the 60/40 problem.'),
  mc:[
   G('In the smart thermostat scenario, NLP finds keywords that reveal a repeated ______ problem.',['energy theft','overheating','market','DDoS'],1,'Product defect detection.'),
@@ -5258,7 +5258,7 @@ function initMid(m,n){
 }
 /* ---------- page assembly ---------- */
 const app=document.getElementById('app');
-const FINX=MIDTERMS.map((m,k)=>m.final?k:-1).filter(k=>k>=0),MIDX=MIDTERMS.map((m,k)=>m.final?-1:k).filter(k=>k>=0);/* «الميد» and «الفاينل» tabs: same papers and ids, split by the final flag */
+const FINX=MIDTERMS.map((m,k)=>m.final&&!m.hide?k:-1).filter(k=>k>=0),MIDX=MIDTERMS.map((m,k)=>m.final||m.hide?-1:k).filter(k=>k>=0);/* hide:1 = kept in the file, not shown (mock exams 4 and 5, chapters 8-10, hidden 2026-12-30 at Ahmad's ask) *//* «الميد» and «الفاينل» tabs: same papers and ids, split by the final flag */
 const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`الفصل ${ch.num}`,sub:ch.short})),{id:'mid',label:'الميد',sub:MIDX.length+' نماذج'},{id:'fin',label:'الفاينل',sub:FINX.length+' نماذج'}];
 app.innerHTML=`<nav class="tabs" aria-label="الفصول"><div class="tabin">${tabs.map(t=>`<button type="button" class="tab" data-view="${t.id}"><b>${t.label}</b><small>${t.sub}</small></button>`).join('')}</div></nav>
  ${CHAPTERS.map(chapterHTML).join('')}
@@ -5429,7 +5429,7 @@ function refresh(){
       const s=document.getElementById(`l${c}-${i}`);s.classList.toggle('done',d);s.querySelector('.badge').textContent=d?'✓ مكتمل':'';document.getElementById(`p${c}-${i}`).hidden=!d});
     const f=document.getElementById('lf'+c),fd=!!state.test[c];f.classList.toggle('done',fd);f.querySelector('.badge').textContent=fd?'مكتمل':'';
     const cnt=ch.lessons.filter((_,k)=>done(c,k+1)).length,tb=document.querySelector(`.tab[data-view="c${c}"] small`);tb.textContent=`${ch.short} · ${cnt}/${ch.lessons.length}`});
-  MIDTERMS.forEach((m,k)=>{const s=state.mid[k+1],b=document.querySelector(`#mid${k+1} .badge`);b.textContent=s!==undefined?`أفضل نتيجة ${s}/${m.mc.length+m.tf.length}`:''});
+  MIDTERMS.forEach((m,k)=>{const s=state.mid[k+1],b=document.querySelector(`#mid${k+1} .badge`);if(b)b.textContent=s!==undefined?`أفضل نتيجة ${s}/${m.mc.length+m.tf.length}`:''});
   const v=state.view||'c6',rs=document.getElementById('reset');
   if(v==='rev'){if(window.__rvInit)window.__rvInit();document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent=(window.__LANG==='en'?'Final review: ':'المراجعة: ')+CHAPTERS.length+(window.__LANG==='en'?' chapters':' فصول');rs.textContent=window.__LANG==='en'?'Start from the beginning':'ابدأ من جديد';return}
   if(v==='mid'||v==='fin'){const IX=v==='mid'?MIDX:FINX,tried=IX.filter(k=>state.mid[k+1]!==undefined).length;
@@ -5469,7 +5469,7 @@ function init(){
     if(ch.test.written.length){const host=document.getElementById('ew'+c);host.innerHTML=ch.test.written.map((_,k)=>`<div class="box task" id="ew${c}-${k}"></div>`).join('');
       ch.test.written.forEach((t,k)=>taskBox(document.getElementById(`ew${c}-${k}`),t,`eta${c}-${k}`,()=>!!state.ex[c+'-'+k],()=>{state.ex[c+'-'+k]=1;save()},`سؤال كتابي ${k+1} من ${ch.test.written.length}`))}
   });
-  MIDTERMS.forEach((m,k)=>initMid(m,k+1));
+  MIDTERMS.forEach((m,k)=>{if(document.getElementById('mid'+(k+1)))initMid(m,k+1)});
   refresh();
 }
 document.querySelectorAll('.lesson').forEach(wireLesson);
@@ -8662,7 +8662,7 @@ const M=[
    answer:'HIGH\nLOW\nHIGH\nHIGH',sol:'HIGH\nLOW\nHIGH\nHIGH',solNote:A('13 = 1101: 13&1 = 1 · 13&2 = 0 · 13&4 = 4 · 13&8 = 8.','13 = 1101: 13&1 = 1 · 13&2 = 0 · 13&4 = 4 · 13&8 = 8.')},
   {part:'Machine Learning',marks:3,kind:'self',title:A('عدّد','List'),prompt:'List the four steps of designing a learning system, and explain what i.i.d means.',
    sol:'1. Choose the training experience.\n2. Choose exactly what is to be learned (the target function).\n3. Choose how to represent the target function.\n4. Choose a learning algorithm to infer the target function from the experience.\n\ni.i.d = independent and identically distributed: we assume training and test examples are independently drawn from the same overall distribution of data.'}]},
-{tag:A('النموذج 4 · الفصول 8 و 9 و 10','Model 4 · Chapters 8, 9 and 10'),title:A('نموذج اختبار 4','Mock exam 4'),
+{tag:A('النموذج 4 · الفصول 8 و 9 و 10','Model 4 · Chapters 8, 9 and 10'),title:A('نموذج اختبار 4','Mock exam 4'),hide:1,
  note:A('نموذج للفصول الجديدة: مصادر نصوص IoT وتطبيقاتها، والـ CIA و AAA، والقضايا الأخلاقية والقانونية، مع مسألة حجم بيانات.','A model for the new chapters: IoT text sources and applications, CIA and AAA, ethical and legal issues, with a data-size problem.'),
  mc:[
   G('Which source of IoT text data is generated automatically and records device status and conditions?',['Customer feedback','Sensor logs','Social media data','Surveys'],1,'Sensor logs.'),
@@ -8691,7 +8691,7 @@ const M=[
    sol:'Authentication: verifying identity (passwords, secret keys, biometrics, MFA), e.g. password + one-time code + fingerprint to unlock a smart lock.\nAuthorization: granting permissions with ACLs, e.g. city staff read-only, supervisors can edit.\nAudit trails: recording user actions for accountability; logs detect unauthorized or suspicious activities.'},
   {part:'Ethics',marks:2,kind:'output',title:A('احسب','Calculate'),prompt:'A smart city has 2000 sensors; each generates 5 MB per hour. Write, one per line: total data in 24 hours in MB, then in GB rounded to 2 decimals (use 1024). Numbers only, no commas.',
    answer:'240000\n234.38',sol:'240000\n234.38',solNote:A('2000 × 5 = 10000 MB/h · × 24 = 240000 MB · ÷ 1024 ≈ 234.38 GB.','2000 × 5 = 10000 MB/h · × 24 = 240000 MB · ÷ 1024 ≈ 234.38 GB.')}]},
-{tag:A('النموذج 5 · الفصول 8 و 9 و 10','Model 5 · Chapters 8, 9 and 10'),title:A('نموذج اختبار 5','Mock exam 5'),
+{tag:A('النموذج 5 · الفصول 8 و 9 و 10','Model 5 · Chapters 8, 9 and 10'),title:A('نموذج اختبار 5','Mock exam 5'),hide:1,
  note:A('نموذج أصعب شوي: منصة التحليل والتصوير، وتهديدات الـ VMs وحمايتها، والـ big data، والأجهزة، و PKI، والتوسع والموارد، ومسألة 60/40.','A slightly harder model: the analytics platform and visualization, VM threats and mitigations, big data, devices, PKI, scaling and resources, and the 60/40 problem.'),
  mc:[
   G('In the smart thermostat scenario, NLP finds keywords that reveal a repeated ______ problem.',['energy theft','overheating','market','DDoS'],1,'Product defect detection.'),
@@ -9251,7 +9251,7 @@ function initMid(m,n){
 }
 /* ---------- page assembly ---------- */
 const app=document.getElementById('app');
-const FINX=MIDTERMS.map((m,k)=>m.final?k:-1).filter(k=>k>=0),MIDX=MIDTERMS.map((m,k)=>m.final?-1:k).filter(k=>k>=0);/* «الميد» and «الفاينل» tabs: same papers and ids, split by the final flag */
+const FINX=MIDTERMS.map((m,k)=>m.final&&!m.hide?k:-1).filter(k=>k>=0),MIDX=MIDTERMS.map((m,k)=>m.final||m.hide?-1:k).filter(k=>k>=0);/* hide:1 = kept in the file, not shown (mock exams 4 and 5, chapters 8-10, hidden 2026-12-30 at Ahmad's ask) *//* «الميد» and «الفاينل» tabs: same papers and ids, split by the final flag */
 const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`Chapter ${ch.num}`,sub:ch.short})),{id:'mid',label:'Midterm',sub:MIDX.length+' models'},{id:'fin',label:'Final',sub:FINX.length+' models'}];
 app.innerHTML=`<nav class="tabs" aria-label="Chapters"><div class="tabin">${tabs.map(t=>`<button type="button" class="tab" data-view="${t.id}"><b>${t.label}</b><small>${t.sub}</small></button>`).join('')}</div></nav>
  ${CHAPTERS.map(chapterHTML).join('')}
@@ -9422,7 +9422,7 @@ function refresh(){
       const s=document.getElementById(`l${c}-${i}`);s.classList.toggle('done',d);s.querySelector('.badge').textContent=d?'✓ Complete':'';document.getElementById(`p${c}-${i}`).hidden=!d});
     const f=document.getElementById('lf'+c),fd=!!state.test[c];f.classList.toggle('done',fd);f.querySelector('.badge').textContent=fd?'Complete':'';
     const cnt=ch.lessons.filter((_,k)=>done(c,k+1)).length,tb=document.querySelector(`.tab[data-view="c${c}"] small`);tb.textContent=`${ch.short} · ${cnt}/${ch.lessons.length}`});
-  MIDTERMS.forEach((m,k)=>{const s=state.mid[k+1],b=document.querySelector(`#mid${k+1} .badge`);b.textContent=s!==undefined?`Best score ${s}/${m.mc.length+m.tf.length}`:''});
+  MIDTERMS.forEach((m,k)=>{const s=state.mid[k+1],b=document.querySelector(`#mid${k+1} .badge`);if(b)b.textContent=s!==undefined?`Best score ${s}/${m.mc.length+m.tf.length}`:''});
   const v=state.view||'c6',rs=document.getElementById('reset');
   if(v==='rev'){if(window.__rvInit)window.__rvInit();document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent=(window.__LANG==='en'?'Final review: ':'المراجعة: ')+CHAPTERS.length+(window.__LANG==='en'?' chapters':' فصول');rs.textContent=window.__LANG==='en'?'Start from the beginning':'ابدأ من جديد';return}
   if(v==='mid'||v==='fin'){const IX=v==='mid'?MIDX:FINX,tried=IX.filter(k=>state.mid[k+1]!==undefined).length;
@@ -9462,7 +9462,7 @@ function init(){
     if(ch.test.written.length){const host=document.getElementById('ew'+c);host.innerHTML=ch.test.written.map((_,k)=>`<div class="box task" id="ew${c}-${k}"></div>`).join('');
       ch.test.written.forEach((t,k)=>taskBox(document.getElementById(`ew${c}-${k}`),t,`eta${c}-${k}`,()=>!!state.ex[c+'-'+k],()=>{state.ex[c+'-'+k]=1;save()},`Written question ${k+1} of ${ch.test.written.length}`))}
   });
-  MIDTERMS.forEach((m,k)=>initMid(m,k+1));
+  MIDTERMS.forEach((m,k)=>{if(document.getElementById('mid'+(k+1)))initMid(m,k+1)});
   refresh();
 }
 document.querySelectorAll('.lesson').forEach(wireLesson);
