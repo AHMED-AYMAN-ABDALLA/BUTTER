@@ -346,8 +346,10 @@
     if (c === 'x') { if (!preview && !st.closed.includes(k)) { st.closed.push(k); save(); } dropCard(k); paintButton(); return; }
     if (c === 'read') openPanel(TYPES[k].tab, TYPES[k].jump);       // the card stays until it is closed or its part is done
   }
+  const dropPreview = () => { if (top) [...top.querySelectorAll('.tm-card[data-preview]')].forEach(c => dropCard(c.dataset.k)); };
   // show the due period cards, take away the ones that are no longer due
   function syncCards() {
+    if (top) [...top.querySelectorAll('.tm-card[data-pt]')].forEach(c => { if (Date.now() - +c.dataset.pt > 10000) dropCard(c.dataset.k); });
     const want = due();
     if (top) [...top.querySelectorAll('.tm-card')].forEach(c => { const k = c.dataset.k; if (ORDER.includes(k) && !want.includes(k) && !c.dataset.preview) dropCard(k); });
     want.forEach(t => addCard(t, periodHTML(t)));
@@ -600,8 +602,10 @@
   function preview() {
     data().then(() => {
       const t = stack(); t.classList.remove('off');
-      ORDER.forEach(k => { dropCard(k, true); addCard(k, periodHTML(k), { preview: true }); });
+      ORDER.forEach(k => { dropCard(k, true); const c = addCard(k, periodHTML(k).replace('<b>', '<b><span class="tm-cs">مثال · </span>'), { preview: true }); c.dataset.pt = Date.now(); });
       showDua(D.duas[0], true);
+      // an example is only a look: the sample cards go by themselves, so only the real ones stay
+      setTimeout(() => { dropPreview(); setTimeout(tick, 450); }, 10000);
     }).catch(() => {});
   }
 
