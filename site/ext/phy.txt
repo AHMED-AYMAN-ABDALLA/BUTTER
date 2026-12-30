@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <script>window.__LX_COURSE="phy";</script>
-<script>/* the chapter of each question of the papers (added 2026-12-29): the chapter whose lessons hold the same question, otherwise the chapter whose lessons share the most terms with it */window.__lxChMap={"a32mandb2mif2a3b2c0thenc":"1","a64andb38usingcomponentsc4a3b":"1","samevectorscanditsdirectionfromthexaxisforc3340are":"1","a3msandb27msthenc2a3b":"1","samevectorsda2banditsmagnitudeare":"1","twoforcesf13nandf22nf1f2andtheanglebetweenthemare":"1","themagnitudeofthescalarproductoftwovectorsiszerowhentheanglebetweenthemis90":"1","xrcosandyrsin":"1","twoforcesactonaballf13nandf22nadeterminef1f2bfindtheanglebetweenthemwritef1f2f1f2":"1","a32mandb2mfindcxandcyif2a3b2c0":"1","q18cat04mq22cat02mq34cat30mfindthenetelectricfieldat00mexeyande":"2","q14cat00mq22cat0040mafindthetotalelectricpotentialatp0060mbfindtheelectricpotentialenergyofthesystemofcharges":"3","a64andb38theanglebetweenaandbdotproductis":"1","thescalarproductoftwovectorsaandbis":"1","a3andb27theanglebetweenaandbis":"1","q140cis006mfrompandq220cis002mfrompthetotalpotentialatpis":"3","thesamechargesare004mapartthepotentialenergyofthepairis":"3","q15candq23careseparatedby1mthepotentialenergyofthepairis":"3","thecalculatorvalueoftanyxisalwaysthecorrectdirectionofthepoint":"1","vectoradditioniscommutativeabba":"1","a64andb38findababandtheanglebetweenaandb":"1","a25mandb46mfindcxandcyifab2c0":"1","q110cat10mq220cat00mq330cat20mfindtheresultantelectricforceonq1fxfyandf":"2","q15cat00mq23cat10mafindthetotalelectricpotentialatp050mbfindtheelectricpotentialenergyofthesystemofcharges":"3","forthesamepairthepotentialatthemidpointpis":"3","q19candq22025care05maparttheelectricenergyofthesystemis":"3","objectaisrepelledbyobjectbifobjectbisknowntobenegativelychargedobjectais":"2","whichofthefollowingstatementsiscorrect":"2","twoprotonsinamoleculeareseparatedby38010mtheelectricforceexertedbyoneprotonontheotheris":"2","themagnitudeoftherepulsiveforcebetweentwoprotonsis60nthedistancebetweenthemis":"2","twovectorswithequalmagnitudesarealwaysequalvectors":"1","if225axisnegativeandayispositive":"1","a3andb27findababandtheanglebetweenaandb":"1","a6mandb37mfindcxandcyifab4c0":"1","q125cat00050mq26cat00050mfindthenetelectricfieldat00mexeyande":"2","q12cat00mq26cat03mafindthepotentialatp40mbfinduwhena3cchargeisbroughtfrominfinitytop":"3","theelectricforcebetweentwostationarychargedparticlesis":"2","theelectricforcebetweentwopointchargesis1natadistancerifthedistanceisreducedtor2theforcewillbe":"2","q110catx1mq220cattheoriginandq330catx2mtheresultantforceonq1is":"2","q19catx02mandq22025catx03mtheforceonq2is":"2","q18cat04mq22cat02mandq34cat3m0thenetfieldattheoriginis":"2","q19catx02mandq2atx03mthefieldattheoriginiszerosoq2is":"2","0andkk1":"1","electricchargeisconservedinanisolatedsystem":"2","a324kandb4kfindababandtheanglebetweenaandb":"1","apointhascartesiancoordinates34mfinditspolarcoordinatesr":"1","q16cat002mq24cat040mq32cat00mfindtheresultantelectricforceonq3fxfyandf":"2","q110cat00mq23cat002mafindthepotentialatp0302mbfinduwhena5cchargeisbroughtfrominfinitytop":"3","foranegativepointchargetheelectricfieldlines":"2","electricfieldlinesaroundapositivepointchargearedirected":"2","iftheelectricpotentialenergyofchargeq7810cisu750jtheelectricpotentialis":"3","whichpairrepresentsscalarquantities":"1","thesiunitofelectricpotentialdifferenceis":"1","apointhascartesiancoordinates34mitspolarcoordinatesrare":"1","therearethreetypesofelectriccharge":"2","insemiconductorsthenumberoffreeelectronscanbechangedbyaddingcertainatoms":"2","a25andb43findababandtheanglebetweenaandb":"1","a4mandb23mfindcxandcyif3a2bc0":"1","q13cat02mq25cat40mfindthenetelectricfieldat00mexeyande":"2","q14cat00mq26cat030mafindthetotalelectricpotentialatp004mbfindtheelectricpotentialenergyofthesystemofcharges":"3","c16fandc23finseriesbothinparallelwithc38fceq":"4","theequivalentcapacitanceof300fand600finseriesinparallelwith200fand400finseriesis":"4","30fand60finseriesinparallelwith20fceq":"4","cx4finserieswithcy6fcz2fceq":"4","threecapacitorsc13fc26fandc3inparallelgiveceq20fc3":"4","four6fcapacitorsinseriesallinparallelwithanother6fcapacitorceq":"4","40f60fand70finserieswith50fallbetweenaandbinparallelceq":"4","theenergystoredina3fcapacitorconnectedtoa12vbatteryis":"4","theequivalentcapacitanceofaparallelcombinationislessthananyindividualcapacitanceinthecircuit":"4","acapacitorconsistsoftwoconductorscarryingchargesofequalmagnitudeandoppositesign":"4","thecapacitanceofacapacitordependsonthebatteryconnectedtoit":"4","a64andb38usingthecomponentmethodfindac4a3bcxcybcanditsdirectionfromthexaxisctheanglebetweenaandb":"1","twochargesareseparatedby05mq19catx02mandq2atx03mtheelectricfieldattheoriginiszeroafindq2withsignincbfindtheforceonq2xcomponentwithsignncfindtheelectricpotential":"2","aparallelplatecapacitorhasplateareaa004mandseparationd2mmconnectedtov250vfindacbthechargeoneachplatecthefieldbetweentheplatesdthestoredenergy":"4","c16fandc23fareinseriesandbothareinparallelwithc38fthecombinationisconnectedto12vfindceqfthetotalchargeqcandthetotalenergyujthenthechargeandvoltageofc1andc3netwo":"4","acylindricalwirehasa25106ml08mandr4apotentialdifferenceof12visappliedfindathecurrentbtheresistivityctheelectricfieldinsidethewiredthepowerdelivered":"5","twoidenticalcapacitorsareconnectedtogetherifyouwantthelargeststoredenergysamebatterytheyshouldbeconnected":"4","ceq4fconnectedtov10vtheenergystoredis":"4","ceq4fconnectedtov10vthechargestoredis":"4","3fand6finseries2fon8vthevoltageacrossthe3fcapacitoris":"4","ceq75fconnectedto8vstores":"4","ceq20fconnectedto8vstores":"4","c16fandc23finseriesc38fon12vthechargesare":"4","theenergydensityinacapacitorsfieldisuee":"4","amobilechargecarriercanbepositiveornegative":"5","theinstantaneouscurrentisidqdt":"5","resistivityisapropertyofthematerialwhileresistancedependsontheobjectsgeometry":"5","considertwovelocityvectorsa3msandb27msfindac2a3bwritecxcybda2banditsmagnitudedxdydctheanglebetweenaandb":"1","aprotonmoves05malongauniformfieldof8104vmfindvuandk":"3","aparallelplatecapacitorhasplateareaa0004mandseparationd2mmconnectedtov12vfindacbthechargeoneachplatecthefieldbetweentheplatesdthestoredenergy":"4","c13fandc26fareinseriesandbothareinparallelwithc32fthecombinationisconnectedto8vfindceqfthetotalchargeqcandthetotalenergyujthenthechargeandvoltageofc1andc2networ":"4","a09vpotentialdifferenceismaintainedacross15mofwirewithcrosssectionalarea06mmandresistivity56108mfindrthecurrentiandthepowerp":"5","pivirvr":"5","1kwhisaunitofpower":"5","a23andb4usingthecomponentmethodfindac3a2bcxcybcanditsdirectionfromthexaxisctheanglebetweenaandb":"1","q14cat03mq28cat00mfindthenetelectricfieldat40mexeyande":"2","q16cat00mq23cat30mafindthepotentialatp04mbfinduwhena3cchargeisbroughtfrominfinitytop":"3","aparallelplatecapacitorhasplateareaa00002mandseparationd1mmconnectedtov20vfindacbthechargeoneachplatecthefieldbetweentheplatesdthestoredenergy":"4","cx4fisinserieswiththeparallelpaircy6fandcz2fthecombinationisconnectedto12vfindceqfthetotalchargeqcandthetotalenergyujthenthechargeandvoltageofcynetworkscx4pcy6c":"4","a15vpotentialdifferenceismaintainedacross23mofwirewithcrosssectionalarea08mmandresistivity56108mfindrthecurrentiandthepowerp":"5","iftheplateareaofaparallelplatecapacitorisincreasedwhilethedistanceiskeptconstantthecapacitancewill":"4","ifthedistancebetweentheparallelplatecapacitorplatesisincreasedthecapacitancewill":"4","twoparallelconductingplateseachofarea0004mareseparatedby0002mthecapacitanceis":"4","a52andb43usingthecomponentmethodfindac2a1bcxcybcanditsdirectionfromthexaxisctheanglebetweenaandb":"1","q15cat00mq22cat001mq35cat0101mfindtheresultantelectricforceonq3fxfyandf":"2","aparallelplatecapacitorhasplateareaa000076mandseparationd18mmconnectedtov20vfindacbthechargeoneachplatecthefieldbetweentheplatesdthestoredenergy":"4","betweenaandb40f60fand70finserieswith50fareallinparallelthecombinationisconnectedto12vfindceqfthetotalchargeqcandthetotalenergyujnetworkpc14sc27c35c46":"4","acylindricalwirehasa1106ml2mandr6apotentialdifferenceof24visappliedfindathecurrentbtheresistivityctheelectricfieldinsidethewiredthepowerdelivered":"5","aparallelplatecapacitora0040md20mmconnectedto250vitscapacitanceis":"4","ifthecrosssectionalareaofawireisdoubledwhileitslengthandmaterialremainunchangedtheresistancewill":"5","abatteryisconnectedtoaresistorincreasingtheresistanceoftheresistorwill":"5","theappliedpotentialdifferenceacrossa30lampis60vthecurrentis":"5","acopperwirea2510ml080mr40v12vthecurrentis":"5","samewiretheresistivityis":"5","samewiretheelectricfieldinsideitis":"5","a9vbatteryisconnectedtoa100resistorthepowerdeliveredtotheresistoris":"5","ininsulatorsalmostallelectronsarefreetomove":"2","a7andb32usingthecomponentmethodfindac2a3bcxcybcanditsdirectionfromthexaxisctheanglebetweenaandb":"1","q16cat003mq25cat040mfindthenetelectricfieldat00mexeyande":"2","anelectronmoves002malongauniformfieldof5000vmfindvuandk":"3","aparallelplatecapacitorhasplateareaa001mandseparationd05mmconnectedtov100vfindacbthechargeoneachplatecthefieldbetweentheplatesdthestoredenergy":"4","15fand3finseriesthatpairisinparallelwith6fthegroupisinserieswith20fthecombinationisconnectedto15vfindceqfthetotalchargeqcandthetotalenergyujthenthechargeandvolt":"4","acylindricalwirehasa3106ml12mandr25apotentialdifferenceof10visappliedfindathecurrentbtheresistivityctheelectricfieldinsidethewiredthepowerdelivered":"5"};</script><style>details.revl{border:1px solid var(--line,#e3e6ee);border-radius:12px;margin:8px 0;padding:0 14px}details.revl>summary{cursor:pointer;font-weight:700;padding:11px 0}details.revl[open]>summary{border-bottom:1px solid var(--line,#e3e6ee);margin-bottom:6px}details.revl .exam{margin:6px 0 12px}.revjump{gap:6px;flex-wrap:wrap}</style>
+<script>/* the chapter of each question of the papers (added 2026-12-29): the chapter whose lessons hold the same question, otherwise the chapter whose lessons share the most terms with it */window.__lxChMap={"a32mandb2mif2a3b2c0thenc":"1","a64andb38usingcomponentsc4a3b":"1","samevectorscanditsdirectionfromthexaxisforc3340are":"1","a3msandb27msthenc2a3b":"1","samevectorsda2banditsmagnitudeare":"1","twoforcesf13nandf22nf1f2andtheanglebetweenthemare":"1","themagnitudeofthescalarproductoftwovectorsiszerowhentheanglebetweenthemis90":"1","xrcosandyrsin":"1","twoforcesactonaballf13nandf22nadeterminef1f2bfindtheanglebetweenthemwritef1f2f1f2":"1","a32mandb2mfindcxandcyif2a3b2c0":"1","q18cat04mq22cat02mq34cat30mfindthenetelectricfieldat00mexeyande":"2","q14cat00mq22cat0040mafindthetotalelectricpotentialatp0060mbfindtheelectricpotentialenergyofthesystemofcharges":"3","a64andb38theanglebetweenaandbdotproductis":"1","thescalarproductoftwovectorsaandbis":"1","a3andb27theanglebetweenaandbis":"1","q140cis006mfrompandq220cis002mfrompthetotalpotentialatpis":"3","thesamechargesare004mapartthepotentialenergyofthepairis":"3","q15candq23careseparatedby1mthepotentialenergyofthepairis":"3","thecalculatorvalueoftanyxisalwaysthecorrectdirectionofthepoint":"1","vectoradditioniscommutativeabba":"1","a64andb38findababandtheanglebetweenaandb":"1","a25mandb46mfindcxandcyifab2c0":"1","q110cat10mq220cat00mq330cat20mfindtheresultantelectricforceonq1fxfyandf":"2","q15cat00mq23cat10mafindthetotalelectricpotentialatp050mbfindtheelectricpotentialenergyofthesystemofcharges":"3","forthesamepairthepotentialatthemidpointpis":"3","q19candq22025care05maparttheelectricenergyofthesystemis":"3","objectaisrepelledbyobjectbifobjectbisknowntobenegativelychargedobjectais":"2","whichofthefollowingstatementsiscorrect":"2","twoprotonsinamoleculeareseparatedby38010mtheelectricforceexertedbyoneprotonontheotheris":"2","themagnitudeoftherepulsiveforcebetweentwoprotonsis60nthedistancebetweenthemis":"2","twovectorswithequalmagnitudesarealwaysequalvectors":"1","if225axisnegativeandayispositive":"1","a3andb27findababandtheanglebetweenaandb":"1","a6mandb37mfindcxandcyifab4c0":"1","q125cat00050mq26cat00050mfindthenetelectricfieldat00mexeyande":"2","q12cat00mq26cat03mafindthepotentialatp40mbfinduwhena3cchargeisbroughtfrominfinitytop":"3","theelectricforcebetweentwostationarychargedparticlesis":"2","theelectricforcebetweentwopointchargesis1natadistancerifthedistanceisreducedtor2theforcewillbe":"2","q110catx1mq220cattheoriginandq330catx2mtheresultantforceonq1is":"2","q19catx02mandq22025catx03mtheforceonq2is":"2","q18cat04mq22cat02mandq34cat3m0thenetfieldattheoriginis":"2","q19catx02mandq2atx03mthefieldattheoriginiszerosoq2is":"2","0andkk1":"1","electricchargeisconservedinanisolatedsystem":"2","a324kandb4kfindababandtheanglebetweenaandb":"1","apointhascartesiancoordinates34mfinditspolarcoordinatesr":"1","q16cat002mq24cat040mq32cat00mfindtheresultantelectricforceonq3fxfyandf":"2","q110cat00mq23cat002mafindthepotentialatp0302mbfinduwhena5cchargeisbroughtfrominfinitytop":"3","foranegativepointchargetheelectricfieldlines":"2","electricfieldlinesaroundapositivepointchargearedirected":"2","iftheelectricpotentialenergyofchargeq7810cisu750jtheelectricpotentialis":"3","whichpairrepresentsscalarquantities":"1","thesiunitofelectricpotentialdifferenceis":"1","apointhascartesiancoordinates34mitspolarcoordinatesrare":"1","therearethreetypesofelectriccharge":"2","insemiconductorsthenumberoffreeelectronscanbechangedbyaddingcertainatoms":"2","a25andb43findababandtheanglebetweenaandb":"1","a4mandb23mfindcxandcyif3a2bc0":"1","q13cat02mq25cat40mfindthenetelectricfieldat00mexeyande":"2","q14cat00mq26cat030mafindthetotalelectricpotentialatp004mbfindtheelectricpotentialenergyofthesystemofcharges":"3","c16fandc23finseriesbothinparallelwithc38fceq":"4","theequivalentcapacitanceof300fand600finseriesinparallelwith200fand400finseriesis":"4","30fand60finseriesinparallelwith20fceq":"4","cx4finserieswithcy6fcz2fceq":"4","threecapacitorsc13fc26fandc3inparallelgiveceq20fc3":"4","four6fcapacitorsinseriesallinparallelwithanother6fcapacitorceq":"4","40f60fand70finserieswith50fallbetweenaandbinparallelceq":"4","theenergystoredina3fcapacitorconnectedtoa12vbatteryis":"4","theequivalentcapacitanceofaparallelcombinationislessthananyindividualcapacitanceinthecircuit":"4","acapacitorconsistsoftwoconductorscarryingchargesofequalmagnitudeandoppositesign":"4","thecapacitanceofacapacitordependsonthebatteryconnectedtoit":"4","a64andb38usingthecomponentmethodfindac4a3bcxcybcanditsdirectionfromthexaxisctheanglebetweenaandb":"1","twochargesareseparatedby05mq19catx02mandq2atx03mtheelectricfieldattheoriginiszeroafindq2withsignincbfindtheforceonq2xcomponentwithsignncfindtheelectricpotential":"2","aparallelplatecapacitorhasplateareaa004mandseparationd2mmconnectedtov250vfindacbthechargeoneachplatecthefieldbetweentheplatesdthestoredenergy":"4","c16fandc23fareinseriesandbothareinparallelwithc38fthecombinationisconnectedto12vfindceqfthetotalchargeqcandthetotalenergyujthenthechargeandvoltageofc1andc3netwo":"4","acylindricalwirehasa25106ml08mandr4apotentialdifferenceof12visappliedfindathecurrentbtheresistivityctheelectricfieldinsidethewiredthepowerdelivered":"5","twoidenticalcapacitorsareconnectedtogetherifyouwantthelargeststoredenergysamebatterytheyshouldbeconnected":"4","ceq4fconnectedtov10vtheenergystoredis":"4","ceq4fconnectedtov10vthechargestoredis":"4","3fand6finseries2fon8vthevoltageacrossthe3fcapacitoris":"4","ceq75fconnectedto8vstores":"4","ceq20fconnectedto8vstores":"4","c16fandc23finseriesc38fon12vthechargesare":"4","theenergydensityinacapacitorsfieldisuee":"4","amobilechargecarriercanbepositiveornegative":"5","theinstantaneouscurrentisidqdt":"5","resistivityisapropertyofthematerialwhileresistancedependsontheobjectsgeometry":"5","considertwovelocityvectorsa3msandb27msfindac2a3bwritecxcybda2banditsmagnitudedxdydctheanglebetweenaandb":"1","aprotonmoves05malongauniformfieldof8104vmfindvuandk":"3","aparallelplatecapacitorhasplateareaa0004mandseparationd2mmconnectedtov12vfindacbthechargeoneachplatecthefieldbetweentheplatesdthestoredenergy":"4","c13fandc26fareinseriesandbothareinparallelwithc32fthecombinationisconnectedto8vfindceqfthetotalchargeqcandthetotalenergyujthenthechargeandvoltageofc1andc2networ":"4","a09vpotentialdifferenceismaintainedacross15mofwirewithcrosssectionalarea06mmandresistivity56108mfindrthecurrentiandthepowerp":"5","pivirvr":"5","1kwhisaunitofpower":"5","a23andb4usingthecomponentmethodfindac3a2bcxcybcanditsdirectionfromthexaxisctheanglebetweenaandb":"1","q14cat03mq28cat00mfindthenetelectricfieldat40mexeyande":"2","q16cat00mq23cat30mafindthepotentialatp04mbfinduwhena3cchargeisbroughtfrominfinitytop":"3","aparallelplatecapacitorhasplateareaa00002mandseparationd1mmconnectedtov20vfindacbthechargeoneachplatecthefieldbetweentheplatesdthestoredenergy":"4","cx4fisinserieswiththeparallelpaircy6fandcz2fthecombinationisconnectedto12vfindceqfthetotalchargeqcandthetotalenergyujthenthechargeandvoltageofcynetworkscx4pcy6c":"4","a15vpotentialdifferenceismaintainedacross23mofwirewithcrosssectionalarea08mmandresistivity56108mfindrthecurrentiandthepowerp":"5","iftheplateareaofaparallelplatecapacitorisincreasedwhilethedistanceiskeptconstantthecapacitancewill":"4","ifthedistancebetweentheparallelplatecapacitorplatesisincreasedthecapacitancewill":"4","twoparallelconductingplateseachofarea0004mareseparatedby0002mthecapacitanceis":"4","a52andb43usingthecomponentmethodfindac2a1bcxcybcanditsdirectionfromthexaxisctheanglebetweenaandb":"1","q15cat00mq22cat001mq35cat0101mfindtheresultantelectricforceonq3fxfyandf":"2","aparallelplatecapacitorhasplateareaa000076mandseparationd18mmconnectedtov20vfindacbthechargeoneachplatecthefieldbetweentheplatesdthestoredenergy":"4","betweenaandb40f60fand70finserieswith50fareallinparallelthecombinationisconnectedto12vfindceqfthetotalchargeqcandthetotalenergyujnetworkpc14sc27c35c46":"4","acylindricalwirehasa1106ml2mandr6apotentialdifferenceof24visappliedfindathecurrentbtheresistivityctheelectricfieldinsidethewiredthepowerdelivered":"5","aparallelplatecapacitora0040md20mmconnectedto250vitscapacitanceis":"4","ifthecrosssectionalareaofawireisdoubledwhileitslengthandmaterialremainunchangedtheresistancewill":"5","abatteryisconnectedtoaresistorincreasingtheresistanceoftheresistorwill":"5","theappliedpotentialdifferenceacrossa30lampis60vthecurrentis":"5","acopperwirea2510ml080mr40v12vthecurrentis":"5","samewiretheresistivityis":"5","samewiretheelectricfieldinsideitis":"5","a9vbatteryisconnectedtoa100resistorthepowerdeliveredtotheresistoris":"5","ininsulatorsalmostallelectronsarefreetomove":"2","a7andb32usingthecomponentmethodfindac2a3bcxcybcanditsdirectionfromthexaxisctheanglebetweenaandb":"1","q16cat003mq25cat040mfindthenetelectricfieldat00mexeyande":"2","anelectronmoves002malongauniformfieldof5000vmfindvuandk":"3","aparallelplatecapacitorhasplateareaa001mandseparationd05mmconnectedtov100vfindacbthechargeoneachplatecthefieldbetweentheplatesdthestoredenergy":"4","15fand3finseriesthatpairisinparallelwith6fthegroupisinserieswith20fthecombinationisconnectedto15vfindceqfthetotalchargeqcandthetotalenergyujthenthechargeandvolt":"4","acylindricalwirehasa3106ml12mandr25apotentialdifferenceof10visappliedfindathecurrentbtheresistivityctheelectricfieldinsidethewiredthepowerdelivered":"5","aconstantcurrentcanbemaintainedinaclosedcircuitthroughtheuseofasourceofenergycalled":"6","anidealbatteryisabatterythat":"6","forarealbatterywithinternalresistancertheterminalvoltageis":"6","forarealbatteryconnectedtoaloadrthecurrentis":"6","abatteryhas120vandr005connectedtoa30loadthecurrentis":"6","samebatterytheterminalvoltageis":"6","samebatterythepowerdeliveredbythebatteryis":"6","a150vbatteryhasaterminalvoltageof116vwhiledelivering200wtoaloadrthevalueofris":"6","foranidealbatteryconnectedtoaresistortheterminalvoltageequalstheemfofthebattery":"6","whenarealbatterydeliversacurrentitsterminalvoltageisgreaterthanitsemf":"6","foraseriescombinationofresistorsthecurrentintheresistorsis":"6","foraparallelcombinationofresistorsthepotentialdifferenceacrosstheresistorsis":"6","theequivalentresistanceofaserialcombinationisalways":"6","theequivalentresistanceofaparallelcombinationisalways":"6","80and40areinseriesandthispairisinserieswith30and60inparalleltheequivalentresistanceofthewholecombinationis":"6","3060and90areinparallelwith18vacrossthemthecurrentinthe30resistoris":"6","samecircuittheequivalentresistanceis":"6","samecircuitthetotalpowerdeliveredbythebatteryis":"6","fornidenticalresistorsinseriesreqnr":"6","fornidenticalresistorsinparallelreqnr":"6","thejunctionrulestatesthat":"6","thelooprulestatesthat":"6","atajunctionientersandiandileavethen":"6","aresistoriscrossedfromatobinthedirectionofthecurrentvvbvais":"6","abatteryiscrossedfromitsterminaltoitsterminalvis":"6","singleloop60v12vr80r10withirir0thecurrentis":"6","anegativevalueofthecurrentfoundfromkirchhoffsrulesmeans":"6","samecircuitthepowerdeliveredbythe12vbatteryis":"6","whensolvingwithkirchhoffsrulesthenumberofequationsmustequalthenumberofunknowns":"6","inthesingleloopexampleallthepowerdeliveredbythe12vbatterygoestothetworesistors":"6","whichofthefollowingareemfsources":"6","anemfsourceisdescribedasa":"6","anidealbatteryofemfisconnectedtoaresistorrthecurrentis":"6","30and60areconnectedinparalleltheirequivalentresistanceis":"6","formorethantworesistorsinparalleltheequivalentresistanceisgivenby":"6","youmustassignadirectiontothecurrentineachbranchofthecircuitbeforeapplyingkirchhoffsrules":"6","theequivalentresistanceofaserialcombinationisalwayslessthananyindividualresistance":"6","inaparallelcombinationthetotalcurrentisdividedbetweentheresistors":"6"};</script><style>details.revl{border:1px solid var(--line,#e3e6ee);border-radius:12px;margin:8px 0;padding:0 14px}details.revl>summary{cursor:pointer;font-weight:700;padding:11px 0}details.revl[open]>summary{border-bottom:1px solid var(--line,#e3e6ee);margin-bottom:6px}details.revl .exam{margin:6px 0 12px}.revjump{gap:6px;flex-wrap:wrap}</style>
 <link rel="stylesheet" href="/vendor/katex/katex.min.css"><script src="/vendor/katex/katex.min.js"></script><style>/* «زبدة» math problems: one problem at a time, its solution step by step */
 .zm{--zm-eq:var(--accent-soft);font-size:15.5px;line-height:1.75}
 .zm .katex{font-size:1.08em;direction:ltr;unicode-bidi:isolate}
@@ -569,6 +569,107 @@ P: [
 S: [ { n: 'القدرة', f: R`P=IV=I^2R=V^2/R`, sym: '', when: '', ex: '', note: '' } ]
 };
 
+ZMD['6-1'] = {
+P: [
+{ src: 'ex', from: 'مثال من السلايدات · سلايد 5',
+  q: R`A battery has an emf of $12.0$ V and an internal resistance of $0.05\ \Omega$. Its terminals are connected to a load resistance of $3.0\ \Omega$. (a) Find the current in the circuit and the terminal voltage of the battery. (b) Calculate the power delivered to the load resistor, to the internal resistance and by the battery.`,
+  ar: 'بطارية حقيقية (لها مقاومة داخلية): نحسب التيار من المقاومة الكلية R + r، بعدها جهد الأطراف، بعدها القدرة على كل مقاومة.',
+  g: [R`$\varepsilon=12.0\ \text{V}$`, R`$r=0.05\ \Omega$`, R`$R=3.0\ \Omega$`], r: R`$I,\ \Delta V,\ P_R,\ P_r,\ P$`, todo: 'التيار أول، وكل شي بعده يعتمد عليه.',
+  t: [['emf', 'القوة الدافعة الكهربائية ε'], ['internal resistance', 'المقاومة الداخلية r'], ['terminal voltage', 'جهد أطراف البطارية']],
+  law: { f: R`$$I=\frac{\varepsilon}{R+r},\qquad \Delta V=\varepsilon-Ir,\qquad P_R=I^2R,\ P_r=I^2r$$`, why: 'البطارية لها مقاومة داخلية، يعني بطارية حقيقية.', know: 'السؤال أعطى r.', when: 'أي بطارية معطاة مقاومتها الداخلية.' },
+  s: [
+    { o: 'I', e: R`I=\frac{\varepsilon}{r+R}=\frac{12}{0.05+3}=3.93\ \text{A}`, x: '', n: 'نعوض التيار في جهد الأطراف.' },
+    { o: 'ΔV', e: R`\Delta V=\varepsilon-Ir=12-3.93\times0.05=11.8\ \text{V}`, x: '', n: '' },
+    { o: 'P_R', e: R`P_R=I^2R=(3.93)^2\times3=46.3\ \text{W}`, x: '' },
+    { o: 'P_r', e: R`P_r=I^2r=(3.93)^2\times0.05=0.772\ \text{W}`, x: '' },
+    { o: 'P', e: R`P=P_R+P_r=47.072\ \text{W}`, x: '' }
+  ],
+  ans: R`I=3.93\ \text{A},\ \Delta V=11.8\ \text{V},\ P_R=46.3\ \text{W},\ P_r=0.772\ \text{W},\ P=47.072\ \text{W}`, chk: 'جهد الأطراف أقل من ε شوي لأن r صغيرة.',
+  zb: { law: R`$I=\varepsilon/(R+r)$`, when: '', key: 'اجمع R + r قبل القسمة.', trap: R`لا تكتب $I=\varepsilon/R$ للبطارية الحقيقية.`, spot: 'كلمة internal resistance.' },
+  pr: { q: R`A battery of emf $9.0$ V and internal resistance $0.5\ \Omega$ is connected to a $4.0\ \Omega$ load. Find $I$ and the terminal voltage $\Delta V$.`,
+    in: [ { k: 'I (A)', v: 2, tol: 0.01, st: 'I = ε/(R + r)', h: R`$9/(4+0.5)$.`, w: 'اجمع R و r أول.' }, { k: 'ΔV (V)', v: 8, tol: 0.01, st: 'ΔV = ε − Ir', h: R`$9-2\times0.5$.`, w: 'اطرح Ir من ε.' } ],
+    s: [[R`I=\frac{9}{4.5}=2\ \text{A}`, ''], [R`\Delta V=9-2(0.5)=8\ \text{V}`, '']], ans: R`$I=2$ A, $\Delta V=8$ V` } },
+{ src: 'ex', from: 'مثال من السلايدات · سلايد 6',
+  q: R`A battery has an emf of $15.0$ V. The terminal voltage of the battery is $11.6$ V when it is delivering $20.0$ W of power to an external load resistor $R$. (a) What is the value of $R$? (b) What is the internal resistance of the battery?`,
+  ar: 'القدرة وجهد الأطراف معطاة، فنطلع R من القدرة، بعدها التيار، بعدها r من معادلة الـ emf.',
+  g: [R`$\varepsilon=15.0\ \text{V}$`, R`$\Delta V=11.6\ \text{V}$`, R`$P=20.0\ \text{W}$`], r: R`$R,\ r$`, todo: '',
+  t: [['terminal voltage', 'جهد الأطراف ΔV'], ['load resistor', 'مقاومة الحمل R']],
+  law: { f: R`$$P=\frac{(\Delta V)^2}{R},\qquad \Delta V=IR,\qquad \varepsilon=IR+Ir$$`, why: '', know: 'عندنا ΔV و P على الحمل.', when: '' },
+  s: [
+    { o: 'R', e: R`20.0=\frac{(11.6)^2}{R}\ \Rightarrow\ R=6.73\ \Omega`, x: '' },
+    { o: 'I', e: R`11.6=I(6.73)\ \Rightarrow\ I=1.72\ \text{A}`, x: '' },
+    { o: 'r', e: R`15.0=11.6+(1.72)\,r\ \Rightarrow\ r=1.97\ \Omega`, x: '' }
+  ],
+  ans: R`R=6.73\ \Omega,\ r=1.97\ \Omega`, chk: '',
+  zb: { law: R`$\varepsilon=\Delta V+Ir$`, when: '', key: 'استخدم ΔV (جهد الأطراف) في قدرة الحمل، مو ε.', trap: '', spot: '' },
+  pr: { q: R`A battery of emf $12$ V has a terminal voltage of $10$ V while delivering $20$ W to a load $R$. Find $R$ and the internal resistance $r$.`,
+    in: [ { k: 'R (Ω)', v: 5, tol: 0.01, st: 'P = (ΔV)²/R', h: R`$100/20$.`, w: 'استخدم 10 V مو 12 V.' }, { k: 'r (Ω)', v: 1, tol: 0.01, st: 'ε = ΔV + Ir', h: R`$I=10/5=2$ A.`, w: 'التيار أول من ΔV = IR.' } ],
+    s: [[R`R=\frac{10^2}{20}=5\ \Omega`, ''], [R`I=\frac{10}{5}=2\ \text{A},\ 12=10+2r\Rightarrow r=1\ \Omega`, '']], ans: R`$R=5\ \Omega$, $r=1\ \Omega$` } }
+],
+S: [ { n: 'البطارية', f: R`\Delta V=\varepsilon-Ir,\ I=\varepsilon/(R+r)`, sym: '', when: '', ex: '', note: 'المثالية: r = 0 فجهد الأطراف = ε.' } ]
+};
+
+ZMD['6-2'] = {
+P: [
+{ src: 'ex', from: 'مثال من السلايدات · سلايد 11',
+  q: R`Four resistors are connected as shown: $8.0\ \Omega$ and $4.0\ \Omega$ in series between a and b, then $6.0\ \Omega$ and $3.0\ \Omega$ in parallel between b and c. Find the equivalent resistance of the combination.`,
+  ar: 'نختصر الدائرة خطوة خطوة: التوالي، بعدها التوازي، بعدها التوالي مرة ثانية.',
+  g: [R`$8\ \Omega,\ 4\ \Omega$ (series)`, R`$3\ \Omega,\ 6\ \Omega$ (parallel)`], r: R`$R_{eq}$`, todo: '',
+  t: [['series', 'توالي'], ['parallel', 'توازي'], ['equivalent resistance', 'المقاومة المكافئة']],
+  law: { f: R`$$R_{eq}=R_1+R_2,\qquad \frac{1}{R_{eq}}=\frac1{R_1}+\frac1{R_2}$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'R_ab', e: R`R_{ab}=8+4=12\ \Omega`, x: 'توالي' },
+    { o: 'R_bc', e: R`\frac1{R_{bc}}=\frac13+\frac16=\frac12\ \Rightarrow\ R_{bc}=2\ \Omega`, x: 'توازي' },
+    { o: 'R_ac', e: R`R_{ac}=R_{ab}+R_{bc}=12+2=14\ \Omega`, x: 'توالي مرة ثانية' }
+  ],
+  ans: R`R_{eq}=14\ \Omega`, chk: '',
+  zb: { law: '', when: '', key: 'بعد ما تجمع المقلوبات اقلب الناتج.', trap: '', spot: '' },
+  pr: { q: R`$6\ \Omega$ and $2\ \Omega$ are in series between a and b; two $4\ \Omega$ resistors are in parallel between b and c. Find $R_{ab}$, $R_{bc}$ and $R_{ac}$.`,
+    in: [ { k: 'R_ab (Ω)', v: 8, tol: 0.01, st: 'series', h: '$6+2$.', w: 'اجمع.' }, { k: 'R_bc (Ω)', v: 2, tol: 0.01, st: 'parallel', h: R`$1/4+1/4=1/2$.`, w: 'اقلب المجموع.' }, { k: 'R_ac (Ω)', v: 10, tol: 0.01, st: 'series again', h: '$8+2$.', w: 'اجمع الاثنين.' } ],
+    s: [[R`R_{ab}=8\ \Omega,\ R_{bc}=2\ \Omega`, ''], [R`R_{ac}=10\ \Omega`, '']], ans: R`$10\ \Omega$` } },
+{ src: 'ex', from: 'مثال من السلايدات · سلايد 12',
+  q: R`Three resistors ($3.0\ \Omega$, $6.0\ \Omega$, $9.0\ \Omega$) are connected in parallel. A potential difference of $18$ V is maintained between points a and b. (a) Find the current in each resistor. (b) Calculate the equivalent resistance. (c) Use $R_{eq}$ to calculate the total power delivered by the battery.`,
+  ar: 'في التوازي الجهد نفسه على كل مقاومة، فالتيار لكل وحدة ΔV/R.',
+  g: [R`$\Delta V_{ab}=18\ \text{V}$`], r: R`$I_1,\ I_2,\ I_3,\ R_{eq},\ P$`, todo: '',
+  t: [['parallel', 'توازي: نفس الجهد']],
+  law: { f: R`$$I=\frac{\Delta V}{R},\quad \frac1{R_{eq}}=\frac1{R_1}+\frac1{R_2}+\frac1{R_3},\quad P=\frac{(\Delta V)^2}{R_{eq}}$$`, why: '', know: '', when: '' },
+  s: [
+    { o: 'I', e: R`I_1=\frac{18}{3}=6\ \text{A},\ I_2=\frac{18}{6}=3\ \text{A},\ I_3=\frac{18}{9}=2\ \text{A}`, x: '' },
+    { o: 'R_eq', e: R`\frac1{R_{eq}}=\frac13+\frac16+\frac19\ \Rightarrow\ R_{eq}=\frac{18}{11}=1.636\ \Omega`, x: '' },
+    { o: 'P', e: R`P=\frac{(18)^2}{1.636}=198\ \text{W}`, x: '' }
+  ],
+  ans: R`6,\ 3,\ 2\ \text{A};\ R_{eq}=1.636\ \Omega;\ P=198\ \text{W}`, chk: 'Req أقل من أصغر مقاومة (3 Ω).',
+  zb: { law: '', when: '', key: '', trap: 'Req في التوازي أقل من أصغر مقاومة.', spot: '' },
+  pr: { q: R`$4\ \Omega$, $6\ \Omega$ and $12\ \Omega$ in parallel across $24$ V. Find $R_{eq}$ and the total power $P$.`,
+    in: [ { k: 'R_eq (Ω)', v: 2, tol: 0.01, st: '1/Req', h: R`$1/4+1/6+1/12=1/2$.`, w: 'اقلب المجموع.' }, { k: 'P (W)', v: 288, tol: 0.01, st: 'P = ΔV²/Req', h: R`$576/2$.`, w: '' } ],
+    s: [[R`R_{eq}=2\ \Omega`, ''], [R`P=\frac{24^2}{2}=288\ \text{W}`, '']], ans: R`$2\ \Omega$, $288$ W` } }
+],
+S: [ { n: 'التوالي والتوازي', f: R`R_{eq}=R_1+R_2,\ \ 1/R_{eq}=1/R_1+1/R_2`, sym: '', when: '', ex: '', note: 'التوالي: نفس التيار. التوازي: نفس الجهد.' } ]
+};
+
+ZMD['6-3'] = {
+P: [
+{ src: 'ex', from: 'مثال من السلايدات · سلايد 16 و 17',
+  q: R`A single-loop circuit consists of two resistors ($R_1=8.0\ \Omega$, $R_2=10\ \Omega$) and two batteries ($\varepsilon_1=6.0$ V, $\varepsilon_2=12$ V). (a) Find the current in the circuit. (b) What power is delivered to each resistor? What power is delivered by the 12 V battery?`,
+  ar: 'ما فيه وصلات، فالتيار نفسه في كل العناصر. نطبق قاعدة الحلقة على abcda.',
+  g: [R`$\varepsilon_1=6\ \text{V},\ \varepsilon_2=12\ \text{V}$`, R`$R_1=8\ \Omega,\ R_2=10\ \Omega$`], r: R`$I,\ P_1,\ P_2,\ P$`, todo: '',
+  t: [['loop rule', 'قاعدة الحلقة ΣΔV = 0'], ['junction rule', 'قاعدة الوصلة']],
+  law: { f: R`$$\sum_{\text{closed loop}}\Delta V=0,\qquad P=I^2R,\qquad P=I\varepsilon$$`, why: 'حلقة وحدة بدون وصلات.', know: '', when: '' },
+  s: [
+    { o: 'loop abcda', e: R`\varepsilon_1-IR_1-\varepsilon_2-IR_2=0\ \Rightarrow\ 6-8I-12-10I=0`, x: '' },
+    { o: 'I', e: R`-6-18I=0\ \Rightarrow\ I=-\frac{6}{18}=-0.33\ \text{A}`, x: 'الإشارة السالبة: الاتجاه عكس المفترض.' },
+    { o: 'P₁, P₂', e: R`P_1=(0.333)^2\times8=0.89\ \text{W},\ \ P_2=(0.333)^2\times10=1.11\ \text{W}`, x: '' },
+    { o: 'P (12 V)', e: R`P=I\varepsilon=(0.33)(12)=4\ \text{W}`, x: 'نصفها للمقاومات (2 W) ونصفها يشحن بطارية 6 V.' }
+  ],
+  ans: R`I=-0.33\ \text{A},\ P_1=0.89\ \text{W},\ P_2=1.11\ \text{W},\ P=4\ \text{W}`, chk: 'P₁ + P₂ = 2 W = نص قدرة بطارية 12 V.',
+  zb: { law: R`$\sum\Delta V=0$`, when: '', key: 'مقاومة مع التيار −IR، وبطارية من + إلى − تعطي −ε.', trap: 'التيار السالب مو غلط، بس الاتجاه معكوس.', spot: 'دائرة فيها بطاريتين وما فيها وصلات.' },
+  pr: { q: R`Same layout with $\varepsilon_1=4$ V, $\varepsilon_2=10$ V, $R_1=2\ \Omega$, $R_2=4\ \Omega$: $\varepsilon_1-IR_1-\varepsilon_2-IR_2=0$. Find $I$ and the power delivered by the $10$ V battery.`,
+    in: [ { k: 'I (A)', v: -1, tol: 0.01, st: 'loop rule', h: R`$4-2I-10-4I=0$.`, w: 'اجمع المعادلة وانتبه للإشارة.' }, { k: 'P (W)', v: 10, tol: 0.01, st: 'P = Iε', h: R`$1\times10$.`, w: 'استخدم مقدار التيار.' } ],
+    s: [[R`-6-6I=0\Rightarrow I=-1\ \text{A}`, ''], [R`P=(1)(10)=10\ \text{W}`, '']], ans: R`$I=-1$ A, $P=10$ W` } }
+],
+S: [ { n: 'قاعدتا كيرشوف', f: R`\sum I_{in}=\sum I_{out},\ \ \sum\Delta V=0`, sym: '', when: '', ex: '', note: 'مقاومة مع التيار −IR وعكسه +IR، وبطارية من − إلى + تعطي +ε.' } ]
+};
+
 (function(){var T={};
 T["1-1"]=[{"src": "px", "q": "Which pair represents scalar quantities?", "o": ["Force and velocity", "Displacement and acceleration", "Mass and energy", "Electric field and force"], "a": 2, "s": [["", "Mass and energy have no direction."]], "from": "اختبار سابق 2026"}, {"src": "px", "q": "The SI unit of electric potential difference is:", "o": ["Ampere", "Coulomb", "Volt", "Ohm"], "a": 2, "s": [["", "1 V = 1 J/C."]], "from": "اختبار سابق 2026"}, {"src": "nt", "q": "Which of the following quantities is scalar?", "o": ["Weight", "Time", "Force", "None"], "a": 1, "s": [["", "Time has magnitude only."]]}, {"src": "nt", "q": "Which of the following quantities is a vector?", "o": ["Force", "Time", "Mass", "Temperature"], "a": 0, "s": [["", "Force has a direction. (Mass is scalar.)"]]}, {"src": "nt", "q": "From the International System of Units (SI) base units:", "o": ["cm", "m", "km", "None"], "a": 1, "s": [["", "The metre is the SI base unit of length."]]}];
 T["1-2"]=[{"src": "px", "q": "A point has Cartesian coordinates (−3, −4) m. Its polar coordinates (r, θ) are:", "o": ["(5 m, 233.1°)", "(5 m, 53.1°)", "(7 m, 233.1°)", "(5 m, 126.9°)"], "a": 0, "s": [["", "r = 5, tan⁻¹(4/3) = 53.1° + 180°."]], "from": "اختبار سابق (أ)"}, {"src": "nt", "q": "The Cartesian coordinates of a point are (−3.50, −2.50) m. Its polar coordinates are:", "o": ["(4.30 m, 215.5°)", "(4.30 m, 35.5°)", "(6.00 m, 215.5°)", "(4.30 m, 144.5°)"], "a": 0, "s": [["", "3rd quadrant: +180°."]]}, {"src": "nt", "q": "If (x, y) = (3, 7), then (r, θ) =", "o": ["(7.62, 66.8°)", "(10, 66.8°)", "(7.62, 23.2°)", "(58, 66.8°)"], "a": 0, "s": [["", "√58 = 7.62; tan⁻¹(7/3) = 66.8°."]]}, {"src": "nt", "q": "If (r, θ) = (5, 70°), then (x, y) =", "o": ["(1.71, 4.70)", "(4.70, 1.71)", "(3.50, 3.50)", "(5, 70)"], "a": 0, "s": [["", "x = 5 cos 70°, y = 5 sin 70°."]]}, {"src": "nt", "q": "The angle θ in polar coordinates is measured from:", "o": ["the positive x-axis, counterclockwise", "the positive y-axis, clockwise", "the negative x-axis", "any axis"], "a": 0, "s": [["", "Slide 3."]]}];
@@ -591,6 +692,9 @@ T["4-3"]=[{"src": "px", "q": "The energy stored in a 3 μF capacitor connected t
 T["5-1"]=[{"src": "px", "q": "The SI unit of current is the ampere (A), where", "o": ["1 A = 1 C/s", "1 A = 1 J/s", "1 A = 1 W/s", "1 A = 1 C/m"], "a": 0, "s": [["", "Charge per time."]], "from": "اختبار سابق (ز)"}, {"src": "nt", "q": "The conventional direction of current in a copper wire is:", "o": ["opposite to the motion of the electrons", "the same as the motion of the electrons", "perpendicular to the wire", "undefined"], "a": 0, "s": [["", "Slide 17."]]}, {"src": "nt", "q": "q = 4t³ + 5t + 6 (coulombs, t in s). The current at t = 1 s is:", "o": ["17 A", "15 A", "12 A", "5 A"], "a": 0, "s": [["", "I = 12t² + 5."]]}, {"src": "nt", "q": "Same current (17 A) through 2 cm². The current density is:", "o": ["8.5 × 10⁴ A/m²", "8.5 A/m²", "3.4 × 10⁻³ A/m²", "34 A/m²"], "a": 0, "s": [["", "J = I/A."]]}, {"src": "nt", "q": "A cathode-ray tube beam of 30.0 μA. How many electrons strike the screen in 40.0 s?", "o": ["7.5 × 10¹⁵", "7.5 × 10⁹", "1.2 × 10⁻³", "4.8 × 10¹⁴"], "a": 0, "s": [["", "N = IΔt / e."]]}];
 T["5-2"]=[{"src": "px", "q": "If the cross-sectional area of a wire is doubled while its length and material remain unchanged, the resistance will:", "o": ["be doubled", "be reduced to half", "stay the same", "become zero"], "a": 1, "s": [["", "R = ρl/A."]], "from": "اختبار سابق 2026"}, {"src": "px", "q": "A battery is connected to a resistor. Increasing the resistance of the resistor will:", "o": ["increase the current", "decrease the current", "not affect the current"], "a": 1, "s": [["", "I = V/R."]], "from": "اختبار سابق (ز)"}, {"src": "px", "q": "The applied potential difference across a 30 Ω lamp is 60 V. The current is:", "o": ["6 A", "3 A", "2 A", "4 A"], "a": 2, "s": [["", "I = V/R."]], "from": "اختبار سابق (ز)"}, {"src": "px", "q": "A copper wire: A = 2.5 × 10⁻⁶ m², L = 0.80 m, R = 4.0 Ω, V = 12 V. The current is:", "o": ["3 A", "48 A", "0.33 A", "15 A"], "a": 0, "s": [["", "12 / 4."]], "from": "اختبار سابق 2026"}, {"src": "px", "q": "Same wire: the resistivity is:", "o": ["1.25 × 10⁻⁵ Ω·m", "1.28 × 10⁶ Ω·m", "8 × 10⁻⁷ Ω·m", "5 Ω·m"], "a": 0, "s": [["", "ρ = RA/L."]], "from": "اختبار سابق 2026"}];
 T["5-3"]=[{"src": "px", "q": "A 9 V battery is connected to a 100 Ω resistor. The power delivered to the resistor is:", "o": ["0.81 W", "1.20 W", "1200 W", "200 W"], "a": 0, "s": [["", "V²/R."]], "from": "اختبار سابق (ز)"}, {"src": "px", "q": "A copper wire with R = 4.0 Ω on 12 V carries 3 A. The power delivered by the battery is:", "o": ["36 W", "4 W", "144 W", "48 W"], "a": 0, "s": [["", "P = IV."]], "from": "اختبار سابق 2026"}, {"src": "nt", "q": "An electric heater: 120 V across 8.00 Ω. The current and power are:", "o": ["15.0 A, 1.80 kW", "15.0 A, 960 W", "0.067 A, 8 W", "960 A, 115 kW"], "a": 0, "s": [["", "I = V/R; P = I²R."]]}, {"src": "nt", "q": "An oven at 20 A and 240 V runs for 4 h. The energy used is:", "o": ["19.2 kWh", "4.8 kWh", "1.2 kWh", "19 200 kWh"], "a": 0, "s": [["", "4.8 kW × 4 h."]]}, {"src": "nt", "q": "A toaster is rated at 600 W on 120 V. Its current and resistance are:", "o": ["5 A, 24 Ω", "5 A, 0.04 Ω", "72 000 A, 0.0017 Ω", "0.2 A, 600 Ω"], "a": 0, "s": [["", "I = P/V; R = V/I."]]}];
+T["6-1"]=[{"src": "ex", "from": "من السلايدات", "q": "For a real battery connected to a load R, the current is:", "o": ["I = ε / (R + r)", "I = ε / R", "I = ε (R + r)", "I = (R + r) / ε"], "a": 0, "s": [["", "ε = I (R + r)."]]}, {"src": "ex", "from": "من السلايدات", "q": "A battery has ε = 12.0 V and r = 0.05 Ω, connected to a 3.0 Ω load. The current is:", "o": ["3.93 A", "4.00 A", "240 A", "0.25 A"], "a": 0, "s": [["", "I = 12 / (0.05 + 3)."]]}, {"src": "ex", "from": "من السلايدات", "q": "Same battery: the terminal voltage is:", "o": ["11.8 V", "12.0 V", "0.197 V", "11.0 V"], "a": 0, "s": [["", "ΔV = 12 − 3.93 × 0.05."]]}, {"src": "ex", "from": "من السلايدات", "q": "Same battery: the power delivered by the battery is:", "o": ["47.1 W", "46.3 W", "0.772 W", "144 W"], "a": 0, "s": [["", "P = P_R + P_r = 46.3 + 0.772."]]}, {"src": "ex", "from": "من السلايدات", "q": "A 15.0 V battery has a terminal voltage of 11.6 V while delivering 20.0 W to a load R. The value of R is:", "o": ["6.73 Ω", "0.75 Ω", "11.25 Ω", "1.97 Ω"], "a": 0, "s": [["", "R = (11.6)² / 20.0."]]}];
+T["6-2"]=[{"src": "ex", "from": "من السلايدات", "q": "8.0 Ω and 4.0 Ω are in series, and this pair is in series with 3.0 Ω and 6.0 Ω in parallel. The equivalent resistance of the whole combination is:", "o": ["14 Ω", "21 Ω", "12 Ω", "2 Ω"], "a": 0, "s": [["", "12 + 2."]]}, {"src": "ex", "from": "من السلايدات", "q": "3.0 Ω, 6.0 Ω and 9.0 Ω are in parallel with 18 V across them. The current in the 3.0 Ω resistor is:", "o": ["6 A", "2 A", "3 A", "54 A"], "a": 0, "s": [["", "I = 18 / 3."]]}, {"src": "ex", "from": "من السلايدات", "q": "Same circuit: the equivalent resistance is:", "o": ["1.636 Ω", "18 Ω", "0.611 Ω", "11 Ω"], "a": 0, "s": [["", "1/Req = 1/3 + 1/6 + 1/9 = 11/18."]]}, {"src": "ex", "from": "من السلايدات", "q": "Same circuit: the total power delivered by the battery is:", "o": ["198 W", "18 W", "324 W", "108 W"], "a": 0, "s": [["", "P = (18)² / 1.636."]]}, {"src": "ex", "from": "من السلايدات", "q": "The equivalent resistance of a serial combination is always:", "o": ["greater than any individual resistance", "less than the least resistance", "equal to the least resistance", "zero"], "a": 0, "s": [["", "Slide 8."]]}];
+T["6-3"]=[{"src": "ex", "from": "من السلايدات", "q": "At a junction, I₁ enters and I₂ and I₃ leave. Then:", "o": ["I₁ = I₂ + I₃", "I₂ = I₁ + I₃", "I₁ + I₂ + I₃ = 0", "I₁ = I₂ − I₃"], "a": 0, "s": [["", "ΣI_in = ΣI_out."]]}, {"src": "ex", "from": "من السلايدات", "q": "A resistor is crossed from a to b in the direction of the current. ΔV = V_b − V_a is:", "o": ["−IR", "+IR", "+ε", "zero"], "a": 0, "s": [["", "Slide 14 (a)."]]}, {"src": "ex", "from": "من السلايدات", "q": "Single loop: ε₁ = 6.0 V, ε₂ = 12 V, R₁ = 8.0 Ω, R₂ = 10 Ω, with ε₁ − IR₁ − ε₂ − IR₂ = 0. The current is:", "o": ["−0.33 A", "+1.0 A", "−1.0 A", "+0.33 A"], "a": 0, "s": [["", "−6 − 18I = 0."]]}, {"src": "ex", "from": "من السلايدات", "q": "A negative value of the current found from Kirchhoff’s rules means:", "o": ["the direction of the current is opposite to the assigned direction", "the circuit has no current", "the loop rule was not used", "the battery is ideal"], "a": 0, "s": [["", "Slide 16."]]}, {"src": "ex", "from": "من السلايدات", "q": "Same circuit: the power delivered by the 12 V battery is:", "o": ["4 W", "2 W", "0.89 W", "1.11 W"], "a": 0, "s": [["", "P = Iε = (0.33)(12)."]]}];
 for(var k in T){if(ZMD[k])ZMD[k].T=T[k];}})();
 
 })();</script><script>/* «زبدة» math problems (ZM): replaces a lesson's text with its problems, each solved step by step.
@@ -2397,7 +2501,7 @@ span.lx-flow{display:inline-flex;margin:.25rem .1rem}
     </div>
   </header>
   <div id="app" class="wrap" style="gap:18px"></div>
-  <footer>PHYS 1103 · Vectors · Electric fields · Electric potential · Capacitance · Current</footer>
+  <footer>PHYS 1103 · Vectors · Electric fields · Electric potential · Capacitance · Current · DC circuits</footer>
 </div>
 
 <script>
@@ -2621,7 +2725,25 @@ const UI={
   form:(id,p)=>fld(id+'-V',A('الجهد V (فولت)، اتركه فاضي لو مجهول','Voltage V (volts), leave empty if unknown'),inp(id+'-V',p.V!==undefined?p.V:9))+fld(id+'-I',A('التيار I (أمبير)','Current I (A)'),inp(id+'-I',p.I!==undefined?p.I:''))+fld(id+'-R',A('المقاومة R (أوم)','Resistance R (Ω)'),inp(id+'-R',p.R!==undefined?p.R:100)),
   run:id=>{let V=PNUM($(id+'-V').value),I=PNUM($(id+'-I').value),R=PNUM($(id+'-R').value);const known=[V,I,R].filter(x=>!isNaN(x)).length;if(known<2)return err(A('اكتب أي قيمتين من الثلاث.','Fill any two of the three.'));
    let how='';if(isNaN(I)){I=V/R;how=`I = V / R = ${f3(V)} / ${f3(R)} = ${f3(I)} A`}else if(isNaN(V)){V=I*R;how=`V = I R = ${f3(I)} × ${f3(R)} = ${f3(V)} V`}else if(isNaN(R)){R=V/I;how=`R = V / I = ${f3(V)} / ${f3(I)} = ${f3(R)} Ω`}else how=A('القيم الثلاث مكتوبة؛ استخدمت V و R.','All three given; using V and R.');
-   return `<pre class="calcout" dir="ltr">${how}\nP = I V = ${f3(I*V)} W\nP = I² R = ${f3(I*I*R)} W\nP = V² / R = ${f3(V*V/R)} W</pre>`}}
+   return `<pre class="calcout" dir="ltr">${how}\nP = I V = ${f3(I*V)} W\nP = I² R = ${f3(I*I*R)} W\nP = V² / R = ${f3(V*V/R)} W</pre>`}},
+ bat:{
+  form:(id,p)=>fld(id+'-e',A('القوة الدافعة ε (فولت)','emf ε (V)'),inp(id+'-e',p.e!==undefined?p.e:12))+fld(id+'-r',A('المقاومة الداخلية r (أوم)، 0 للبطارية المثالية','Internal resistance r (Ω), 0 for an ideal battery'),inp(id+'-r',p.r!==undefined?p.r:0.05))+fld(id+'-R',A('مقاومة الحمل R (أوم)','Load resistance R (Ω)'),inp(id+'-R',p.R!==undefined?p.R:3)),
+  run:id=>{const e=PNUM($(id+'-e').value),r=PNUM($(id+'-r').value),R=PNUM($(id+'-R').value);if([e,r,R].some(isNaN)||!(R+r>0))return err(A('اكتب ثلاث أرقام، و R + r أكبر من صفر.','Enter three numbers, with R + r above zero.'));
+   const I=e/(R+r),V=e-I*r,PR=I*I*R,Pr=I*I*r;
+   return `<pre class="calcout" dir="ltr">I = ε / (R + r) = ${f3(e)} / (${f3(R)} + ${f3(r)}) = ${f3(I)} A\nΔV = ε − Ir = ${f3(e)} − ${f3(I)} × ${f3(r)} = ${f3(V)} V\nP_R = I²R = ${f3(PR)} W\nP_r = I²r = ${f3(Pr)} W\nP = P_R + P_r = ${f3(PR+Pr)} W</pre>`
+    +(r===0?`<p class="note">${A('r = 0: بطارية مثالية، فجهد الأطراف = ε.','r = 0: an ideal battery, so the terminal voltage equals ε.')}</p>`:'')}},
+ res:{
+  form:(id,p)=>fld(id+'-n',A('الشبكة: s( ) توالي و p( ) توازي، القيم بالأوم. مثال: s(8,4,p(3,6))','Network: s( ) series and p( ) parallel, values in Ω. Example: s(8,4,p(3,6))'),inp(id+'-n',p.n||'s(R1=8,R2=4,p(R3=3,R4=6))'),true)
+   +fld(id+'-v',A('فرق الجهد ΔV (فولت)، اختياري','Potential difference ΔV (volts), optional'),inp(id+'-v',p.v!==undefined?p.v:'')),
+  run:id=>{let n;try{n=PH.parseNet($(id+'-n').value)}catch(e){return err(A('الصيغة فيها خطأ: ','The expression has an error: ')+esc(e.message))}
+   const rq=x=>x.kind==='c'?x.C:x.kind==='s'?x.kids.reduce((a,k)=>a+rq(k),0):1/x.kids.reduce((a,k)=>a+1/rq(k),0);
+   const Req=rq(n),V=PNUM($(id+'-v').value),out=[];
+   let o=`Req = ${f3(Req)} Ω`;
+   if(!isNaN(V)){(function go(x,v){if(x.kind==='c'){out.push({name:x.name,R:x.C,V:v,I:v/x.C});return}
+     if(x.kind==='p')x.kids.forEach(k=>go(k,v));else{const I=v/rq(x);x.kids.forEach(k=>go(k,I*rq(k)))}})(n,V);
+    o+=`\nI = ΔV / Req = ${f3(V)} / ${f3(Req)} = ${f3(V/Req)} A\nP = (ΔV)² / Req = ${f3(V*V/Req)} W`}
+   return `<pre class="calcout" dir="ltr">${o}</pre>`+(out.length?tbl([A('المقاومة','Resistor'),'R (Ω)','ΔV (V)','I (A)','P = I²R (W)'],out.map(c=>[esc(c.name),f3(c.R),f3(c.V),f3(c.I),f3(c.I*c.I*c.R)])):'')
+    +`<p class="note">${A('التوالي: نفس التيار والجهد يتقسم. التوازي: نفس الجهد والتيار يتقسم.','Series: same current, the voltage divides. Parallel: same voltage, the current divides.')}</p>`}}
 };
 function html(id,l){const d=l.demo,u=UI[d.fn];
  return `<div class="lab sim" id="${id}-sim"><p class="tip">${l.demoTip}</p><div class="sform">${u.form(id+'s',d.preset||{})}</div>
@@ -3796,6 +3918,197 @@ return {num:'5',short:A('التيار والمقاومة','Current & resistance'
  <tr><td>J = σE · E = ΔV/l</td><td>Ohm’s law</td></tr><tr><td>P = IV = I²R = V²/R</td><td>W = J/s</td></tr><tr><td>Energy = P × t</td><td>kWh</td></tr></tbody></table></div>`)};
 })();
 
+/* ---------- Chapter 6: Direct Current Circuits ---------- */
+const CH6=(()=>{
+const L=[
+
+/* 1 ---------------------------------------------------------------- */
+{slide:A('سلايد 2 إلى 6','Slides 2 to 6'),title:A('القوة الدافعة الكهربائية (emf) والبطارية المثالية والحقيقية','Electromotive force (emf), the ideal and the real battery'),lang:'text',
+ idea:A('التيار الثابت في دائرة مغلقة يحتاج مصدر طاقة اسمه emf (بطارية أو مولد)، وهو مثل "مضخة شحنات". البطارية المثالية ما لها مقاومة داخلية فجهد أطرافها = ε، والحقيقية لها مقاومة داخلية r فجهد أطرافها ΔV = ε − Ir.',
+        'A constant current in a closed circuit needs a source of energy called an emf (a battery or a generator), a "charge pump". An ideal battery has no internal resistance, so its terminal voltage equals ε; a real battery has an internal resistance r, so ΔV = ε − Ir.'),
+ what:A(`<ul><li><b>القوة الدافعة الكهربائية emf (ε)</b>: مصدر طاقة نقدر فيه نحافظ على <b>تيار ثابت</b> في دائرة <b>مغلقة</b>.</li>
+  <li><b>مصادر الـ emf</b>: <b>البطارية Battery</b> و <b>المولد Generator</b>. ومصدر الـ emf يوصف بأنه <b>"مضخة شحنات" Charge Pump</b>.</li>
+  <li><b>البطارية المثالية Ideal battery</b>: بطارية <b>ما لها مقاومة داخلية</b>. لو وصلناها بمقاومة R: جهد الأطراف terminal voltage = ε، يعني <b>ΔV = IR = ε</b>، والتيار <b>I = ε / R</b>.</li>
+  <li><b>البطارية الحقيقية Real battery</b>: لها <b>مقاومة داخلية r</b> (internal resistance).</li>
+  <li>معادلة الـ emf تصير: <b>ε = Ir + ΔV = Ir + IR</b> يعني <b>ε = I (R + r)</b>.</li>
+  <li><b>جهد الأطراف</b>: <b>ΔV = ε − Ir</b>. و<b>التيار</b>: <b>I = ε / (R + r)</b>.</li>
+  <li><b>القدرة</b>: على مقاومة الحمل <b>P_R = I²R</b>، وعلى المقاومة الداخلية <b>P_r = I²r</b>، واللي تعطيه البطارية <b>P = P_R + P_r</b>.</li></ul>
+ <h4>مثال السلايد 5: جهد أطراف البطارية</h4><p>ε = 12.0 V و r = 0.05 Ω و R = 3.0 Ω:</p><ul><li>I = 12 / (0.05 + 3) = <b>3.93 A</b></li><li>ΔV = 12 − 3.93 × 0.05 = <b>11.8 V</b></li><li>P_R = (3.93)² × 3 = <b>46.3 W</b> ، P_r = (3.93)² × 0.05 = <b>0.772 W</b> ، P = P_R + P_r = <b>47.072 W</b></li></ul>
+ <h4>مثال السلايد 6</h4><p>بطارية ε = 15.0 V، جهد أطرافها 11.6 V وهي تعطي 20.0 W لمقاومة حمل R:</p><ul><li>(a) P = (ΔV)² / R ← 20.0 = (11.6)² / R ← <b>R = 6.73 Ω</b></li><li>(b) ΔV = IR ← 11.6 = I (6.73) ← I = 1.72 A. ومن ε = IR + Ir ← 15.0 = 11.6 + (1.72) r ← <b>r = 1.97 Ω</b></li></ul>`,
+ `<ul><li><b>Electromotive force emf (ε)</b>: a source of energy through which a <b>constant current</b> can be maintained in a <b>closed</b> circuit.</li>
+  <li><b>emf sources</b>: the <b>battery</b> and the <b>generator</b>. An emf source is a <b>"charge pump"</b>.</li>
+  <li><b>Ideal battery</b>: a battery that has <b>no internal resistance</b>. Connected to a resistor R, its terminal voltage equals ε: <b>ΔV = IR = ε</b>, and <b>I = ε / R</b>.</li>
+  <li><b>Real battery</b>: a battery that has an <b>internal resistance r</b>.</li>
+  <li>The emf equation becomes <b>ε = Ir + ΔV = Ir + IR</b>, so <b>ε = I (R + r)</b>.</li>
+  <li><b>Terminal voltage</b>: <b>ΔV = ε − Ir</b>. <b>Current</b>: <b>I = ε / (R + r)</b>.</li>
+  <li><b>Power</b>: to the load <b>P_R = I²R</b>, to the internal resistance <b>P_r = I²r</b>, delivered by the battery <b>P = P_R + P_r</b>.</li></ul>
+ <h4>Slide 5 example: terminal voltage of a battery</h4><p>ε = 12.0 V, r = 0.05 Ω, R = 3.0 Ω:</p><ul><li>I = 12 / (0.05 + 3) = <b>3.93 A</b></li><li>ΔV = 12 − 3.93 × 0.05 = <b>11.8 V</b></li><li>P_R = (3.93)² × 3 = <b>46.3 W</b>, P_r = (3.93)² × 0.05 = <b>0.772 W</b>, P = P_R + P_r = <b>47.072 W</b></li></ul>
+ <h4>Slide 6 example</h4><p>A battery of emf 15.0 V has a terminal voltage of 11.6 V while delivering 20.0 W to a load resistor R:</p><ul><li>(a) P = (ΔV)² / R → 20.0 = (11.6)² / R → <b>R = 6.73 Ω</b></li><li>(b) ΔV = IR → 11.6 = I (6.73) → I = 1.72 A; ε = IR + Ir → 15.0 = 11.6 + (1.72) r → <b>r = 1.97 Ω</b></li></ul>`),
+ how:A(`<h4>مثالية ولا حقيقية؟</h4><p>لو السؤال ما ذكر مقاومة داخلية ← مثالية: ΔV = ε و I = ε/R. لو فيه r ← حقيقية: I = ε/(R + r) أول، بعدها ΔV = ε − Ir.</p><h4>القدرة</h4><p>قدرة البطارية = قدرة الحمل + قدرة المقاومة الداخلية.</p>`,
+        `<h4>Ideal or real?</h4><p>No internal resistance given → ideal: ΔV = ε and I = ε/R. With r → real: first I = ε/(R + r), then ΔV = ε − Ir.</p><h4>Power</h4><p>Battery power = load power + internal-resistance power.</p>`),
+ code:`ideal:  ΔV = IR = ε        I = ε / R
+real:   ε = I (R + r)      ΔV = ε − Ir      I = ε / (R + r)
+ε = 12.0 V, r = 0.05 Ω, R = 3.0 Ω  →  I = 3.93 A ,  ΔV = 11.8 V
+P_R = I²R = 46.3 W ,  P_r = I²r = 0.772 W ,  P = 47.072 W`,
+ fmt:[['ideal','ΔV = ε'],['real','ΔV = ε − Ir'],['I','ε / (R + r)'],['P','P_R + P_r']],
+ demoTip:A('اكتب ε و r و R (مثال السلايد 5). خل r = 0 للبطارية المثالية.','Enter ε, r and R (the slide 5 example). Set r = 0 for an ideal battery.'),
+ demo:{type:'sim',fn:'bat',preset:{e:12,r:0.05,R:3}},
+ errIntro:A('أخطاء مشهورة:','Classic mistakes:'),
+ errs:[['ΔV = ε + Ir',A('ΔV = ε − Ir','ΔV = ε − Ir')],[A('I = ε / R للبطارية الحقيقية','I = ε / R for a real battery'),'I = ε / (R + r)'],[A('قدرة البطارية = I²R بس','battery power = I²R only'),A('P = P_R + P_r = I²R + I²r','P = P_R + P_r = I²R + I²r')]],
+ exam:[A('مصدر الـ emf: مصدر طاقة يحافظ على تيار ثابت في دائرة مغلقة، مثل البطارية والمولد، ويوصف بأنه "مضخة شحنات" `charge pump`','An emf source keeps a constant current in a closed circuit; batteries and generators are emf sources; it is a "charge pump"'),A('البطارية المثالية: ما لها مقاومة داخلية، فجهد أطرافها `ΔV = IR = ε` والتيار `I = ε / R`','Ideal battery: no internal resistance, so `ΔV = IR = ε` and `I = ε / R`'),A('البطارية الحقيقية: لها مقاومة داخلية r، و `ε = I (R + r)`','Real battery: internal resistance r, and `ε = I (R + r)`'),A('جهد الأطراف `ΔV = ε − Ir`، والتيار `I = ε / (R + r)`','Terminal voltage `ΔV = ε − Ir`; current `I = ε / (R + r)`'),A('القدرة: `P_R = I²R` للحمل و `P_r = I²r` للمقاومة الداخلية، وقدرة البطارية `P = P_R + P_r`','Power: `P_R = I²R` to the load, `P_r = I²r` to the internal resistance, battery `P = P_R + P_r`'),A('مثال: ε = 12 V و r = 0.05 Ω و R = 3 Ω يعطي `I = 3.93 A` و `ΔV = 11.8 V`','Example: ε = 12 V, r = 0.05 Ω, R = 3 Ω gives `I = 3.93 A` and `ΔV = 11.8 V`')],
+ quiz:[
+  ['A constant current can be maintained in a closed circuit through the use of a source of energy called:',['an emf','a resistor','a junction','a load'],0,'Slide 2.','sl'],
+  ['An ideal battery is a battery that:',['has no internal resistance','has a large internal resistance','has no emf','gives no current'],0,'Slide 3.','sl'],
+  ['For a real battery with internal resistance r, the terminal voltage is:',['ΔV = ε − Ir','ΔV = ε + Ir','ΔV = Ir','ΔV = ε / R'],0,'Slide 4.','sl'],
+  ['For a real battery connected to a load R, the current is:',['I = ε / (R + r)','I = ε / R','I = ε (R + r)','I = (R + r) / ε'],0,'ε = I (R + r).','sl'],
+  ['A battery has ε = 12.0 V and r = 0.05 Ω, connected to a 3.0 Ω load. The current is:',['3.93 A','4.00 A','240 A','0.25 A'],0,'I = 12 / (0.05 + 3).','sl'],
+  ['Same battery: the terminal voltage is:',['11.8 V','12.0 V','0.197 V','11.0 V'],0,'ΔV = 12 − 3.93 × 0.05.','sl'],
+  ['Same battery: the power delivered by the battery is:',['47.1 W','46.3 W','0.772 W','144 W'],0,'P = P_R + P_r = 46.3 + 0.772.','sl'],
+  ['A 15.0 V battery has a terminal voltage of 11.6 V while delivering 20.0 W to a load R. The value of R is:',['6.73 Ω','0.75 Ω','11.25 Ω','1.97 Ω'],0,'R = (11.6)² / 20.0.','sl'],
+  ['For an ideal battery connected to a resistor, the terminal voltage equals the emf of the battery.',TF,0,'Slide 3: ΔV = IR = ε.','sl'],
+  ['When a real battery delivers a current, its terminal voltage is greater than its emf.',TF,1,'ΔV = ε − Ir, so the terminal voltage is less than ε.','sl']],
+ task:{kind:'num',src:'sl',prompt:A('مثال السلايد 6: بطارية ε = 15.0 V، جهد أطرافها 11.6 V وهي تعطي 20.0 W لمقاومة حمل R.\nاكتب: R ثم التيار I ثم المقاومة الداخلية r.','Slide 6 example: a battery of emf 15.0 V has a terminal voltage of 11.6 V while delivering 20.0 W to a load R.\nWrite R, then the current I, then the internal resistance r.'),
+  nums:[['R',6.73,'Ω'],['I',1.72,'A'],['r',1.97,'Ω']],ph:'R\nI\nr',sol:'P = (ΔV)² / R → R = (11.6)² / 20.0 = 6.73 Ω\nΔV = IR → I = 11.6 / 6.73 = 1.72 A\nε = IR + Ir → 15.0 = 11.6 + 1.72 r → r = 1.97 Ω'}},
+
+/* 2 ---------------------------------------------------------------- */
+{slide:A('سلايد 7 إلى 12','Slides 7 to 12'),title:A('المقاومات على التوالي وعلى التوازي','Resistors in series and in parallel'),lang:'text',
+ idea:A('التوالي: نفس التيار في كل المقاومات والجهد يتقسم، و Req = R1 + R2 (أكبر من أي مقاومة). التوازي: نفس الجهد على كل المقاومات والتيار يتقسم، و 1/Req = 1/R1 + 1/R2 (أصغر من أصغر مقاومة).',
+        'Series: the same current in every resistor and the voltage divides; Req = R1 + R2 (greater than any resistor). Parallel: the same voltage across every resistor and the current divides; 1/Req = 1/R1 + 1/R2 (less than the least resistor).'),
+ what:A(`<div class="tblwrap"><table><thead><tr><th></th><th>التوالي Series</th><th>التوازي Parallel</th></tr></thead><tbody>
+ <tr><td>التيار</td><td dir="ltr">I = I₁ = I₂ (نفسه)</td><td dir="ltr">I = I₁ + I₂ (يتقسم)</td></tr>
+ <tr><td>الجهد</td><td dir="ltr">ΔV = ΔV₁ + ΔV₂ (يتقسم)</td><td dir="ltr">ΔV = ΔV₁ = ΔV₂ (نفسه)</td></tr>
+ <tr><td>المقاومة المكافئة</td><td dir="ltr">Req = R₁ + R₂ + … + Rₙ</td><td dir="ltr">1/Req = 1/R₁ + 1/R₂ + … + 1/Rₙ</td></tr>
+ <tr><td>مقارنة</td><td>دايماً <b>أكبر</b> من أي مقاومة فيها</td><td>دايماً <b>أقل</b> من أصغر مقاومة فيها</td></tr>
+ <tr><td>n مقاومات متساوية</td><td dir="ltr">Req = nR</td><td dir="ltr">1/Req = n/R</td></tr></tbody></table></div>
+ <ul><li><b>التوالي Serial combination</b>: التيار في المقاومتين <b>نفسه</b>، وفرق جهد البطارية <b>يتقسم</b> بينهم: ΔV = I₁R₁ + I₂R₂ = I (R₁ + R₂). نقدر نبدلهم بمقاومة وحدة مكافئة <b>Req</b> بحيث <b>ΔV = I Req</b> و <b>Req = R₁ + R₂</b>.</li>
+  <li><b>التوازي Parallel combination</b>: فرق الجهد على المقاومتين <b>نفسه</b>، والتيار الكلي <b>يتقسم</b> بينهم: I = ΔV₁/R₁ + ΔV₂/R₂ = ΔV (1/R₁ + 1/R₂). ومع ΔV = I Req ← <b>1/Req = 1/R₁ + 1/R₂</b>.</li></ul>
+ <h4>مثال السلايد 11: أوجد المقاومة المكافئة</h4><ul><li>توالي: R_ab = 8 + 4 = <b>12 Ω</b></li><li>توازي: 1/R_bc = 1/3 + 1/6 = 1/2 ← <b>R_bc = 2 Ω</b></li><li>توالي مرة ثانية: R_ac = R_ab + R_bc = 12 + 2 = <b>14 Ω</b></li></ul>
+ <h4>مثال السلايد 12: ثلاث مقاومات على التوازي</h4><p>3.0 Ω و 6.0 Ω و 9.0 Ω على التوازي، وفرق الجهد بين a و b = 18 V:</p><ul><li>(a) I₁ = 18/3 = <b>6 A</b> ، I₂ = 18/6 = <b>3 A</b> ، I₃ = 18/9 = <b>2 A</b></li><li>(b) 1/Req = 1/3 + 1/6 + 1/9 ← <b>Req = 18/11 = 1.636 Ω</b></li><li>(c) القدرة الكلية P = (ΔV)² / Req = (18)² / 1.636 = <b>198 W</b></li></ul>`,
+ `<div class="tblwrap"><table><thead><tr><th></th><th>Series</th><th>Parallel</th></tr></thead><tbody>
+ <tr><td>Current</td><td>I = I₁ = I₂ (the same)</td><td>I = I₁ + I₂ (divided)</td></tr>
+ <tr><td>Voltage</td><td>ΔV = ΔV₁ + ΔV₂ (divided)</td><td>ΔV = ΔV₁ = ΔV₂ (the same)</td></tr>
+ <tr><td>Equivalent resistance</td><td>Req = R₁ + R₂ + … + Rₙ</td><td>1/Req = 1/R₁ + 1/R₂ + … + 1/Rₙ</td></tr>
+ <tr><td>Comparison</td><td>always <b>greater</b> than any individual resistance</td><td>always <b>less</b> than the least resistance in the group</td></tr>
+ <tr><td>n identical resistors</td><td>Req = nR</td><td>1/Req = n/R</td></tr></tbody></table></div>
+ <ul><li><b>Serial combination</b>: the current in the two resistors is <b>the same</b>, and the potential difference across the battery is <b>divided</b> between them: ΔV = I₁R₁ + I₂R₂ = I (R₁ + R₂). We can replace them with a single equivalent resistance <b>Req</b>: <b>ΔV = I Req</b>, <b>Req = R₁ + R₂</b>.</li>
+  <li><b>Parallel combination</b>: the potential difference across the two resistors is <b>the same</b>, and the total current is <b>divided</b> between them: I = ΔV₁/R₁ + ΔV₂/R₂ = ΔV (1/R₁ + 1/R₂). With ΔV = I Req: <b>1/Req = 1/R₁ + 1/R₂</b>.</li></ul>
+ <h4>Slide 11 example: find the equivalent resistance</h4><ul><li>Series: R_ab = 8 + 4 = <b>12 Ω</b></li><li>Parallel: 1/R_bc = 1/3 + 1/6 = 1/2 → <b>R_bc = 2 Ω</b></li><li>Series again: R_ac = R_ab + R_bc = 12 + 2 = <b>14 Ω</b></li></ul>
+ <h4>Slide 12 example: three resistors in parallel</h4><p>3.0 Ω, 6.0 Ω and 9.0 Ω in parallel with 18 V between a and b:</p><ul><li>(a) I₁ = 18/3 = <b>6 A</b>, I₂ = 18/6 = <b>3 A</b>, I₃ = 18/9 = <b>2 A</b></li><li>(b) 1/Req = 1/3 + 1/6 + 1/9 → <b>Req = 18/11 = 1.636 Ω</b></li><li>(c) Total power P = (ΔV)² / Req = (18)² / 1.636 = <b>198 W</b></li></ul>`),
+ warn:A('<b>ملاحظة:</b> في مثال السلايد 11 السؤال مكتوب "بين النقطتين a و b"، والحل والرسم للمجموعة كاملة من a إلى c، وآخر سطر مكتوب R_ac = R_ab + R_ac. <b>والأدق</b> R_ac = R_ab + R_bc = 12 + 2 = 14 Ω، وهو نفس الجواب النهائي في السلايد.',
+        '<b>Note:</b> in the slide 11 example the question says "between points a and b", while the solution and the figure are for the whole combination from a to c, and the last line reads R_ac = R_ab + R_ac. <b>More precisely</b> R_ac = R_ab + R_bc = 12 + 2 = 14 Ω, which is the slide’s final answer.'),
+ how:A(`<h4>اختصر خطوة خطوة</h4><p>مثل مثال السلايد 11: اجمع اللي على التوالي، بعدها احسب اللي على التوازي، بعدها اجمع على التوالي مرة ثانية.</p><h4>مقاومتين على التوازي بس</h4><p>1/Req = 1/R₁ + 1/R₂ وبعدها اقلب: Req = 1 ÷ (المجموع). لا تنسى تقلب!</p>`,
+        `<h4>Reduce step by step</h4><p>Like the slide 11 example: add the series ones, then work out the parallel ones, then add in series again.</p><h4>Two resistors in parallel</h4><p>1/Req = 1/R₁ + 1/R₂, then invert: Req = 1 ÷ (the sum). Do not forget to invert!</p>`),
+ code:`series:    I = I₁ = I₂     ΔV = ΔV₁ + ΔV₂     Req = R₁ + R₂ + … + Rₙ     n identical: Req = nR
+parallel:  ΔV = ΔV₁ = ΔV₂   I = I₁ + I₂       1/Req = 1/R₁ + 1/R₂ + …     n identical: 1/Req = n/R
+8 + 4 = 12 Ω ;  1/3 + 1/6 = 1/2 → 2 Ω ;  12 + 2 = 14 Ω
+3 ∥ 6 ∥ 9 on 18 V: 6 A, 3 A, 2 A ;  Req = 18/11 = 1.636 Ω ;  P = 18² / 1.636 = 198 W`,
+ fmt:[['series','Req = R₁ + R₂'],['parallel','1/Req = 1/R₁ + 1/R₂'],['n series','nR'],['n parallel','R/n']],
+ demoTip:A('الشبكة: s( ) توالي و p( ) توازي. هذا مثال السلايد 11، واكتب ΔV لو تبي التيار في كل مقاومة.','Network: s( ) series and p( ) parallel. This is the slide 11 example; enter ΔV to get the current in each resistor.'),
+ demo:{type:'sim',fn:'res',preset:{n:'s(R1=8,R2=4,p(R3=3,R4=6))',v:''}},
+ errIntro:A('أخطاء مشهورة:','Classic mistakes:'),
+ errs:[[A('1/Req = 1/3 + 1/6 = 1/2 ← Req = 1/2 Ω','1/Req = 1/3 + 1/6 = 1/2 → Req = 1/2 Ω'),A('اقلب: Req = 2 Ω','Invert: Req = 2 Ω')],[A('التوازي: التيار نفسه في كل مقاومة','parallel: the same current in each resistor'),A('الجهد نفسه والتيار يتقسم','The voltage is the same; the current divides')],[A('مقاومة التوالي المكافئة أصغر من أي مقاومة','the series Req is less than any resistor'),A('أكبر من أي مقاومة (الأصغر هي التوازي)','Greater than any resistor (parallel is the smaller one)')]],
+ exam:[A('التوالي: نفس التيار `I = I₁ = I₂`، والجهد يتقسم `ΔV = ΔV₁ + ΔV₂`','Series: the same current `I = I₁ = I₂`; the voltage divides `ΔV = ΔV₁ + ΔV₂`'),A('مقاومة التوالي: `Req = R₁ + R₂ + … + Rₙ`، ودايماً أكبر من أي مقاومة، و n متساوية `Req = nR`','Series: `Req = R₁ + R₂ + … + Rₙ`, always greater than any resistor; n identical `Req = nR`'),A('التوازي: نفس الجهد `ΔV = ΔV₁ = ΔV₂`، والتيار يتقسم `I = I₁ + I₂`','Parallel: the same voltage `ΔV = ΔV₁ = ΔV₂`; the current divides `I = I₁ + I₂`'),A('مقاومة التوازي: `1/Req = 1/R₁ + 1/R₂ + … + 1/Rₙ`، ودايماً أقل من أصغر مقاومة، و n متساوية `1/Req = n/R`','Parallel: `1/Req = 1/R₁ + 1/R₂ + … + 1/Rₙ`, always less than the least resistor; n identical `1/Req = n/R`'),A('مثال: 8 و 4 توالي = `12 Ω`، و 3 و 6 توازي = `2 Ω`، والكل `14 Ω`','Example: 8 and 4 in series = `12 Ω`; 3 and 6 in parallel = `2 Ω`; the whole `14 Ω`'),A('3 و 6 و 9 توازي على 18 V: التيارات `6 A` و `3 A` و `2 A`، و `Req = 1.636 Ω`، و `P = (ΔV)²/Req = 198 W`','3, 6 and 9 Ω in parallel on 18 V: `6 A`, `3 A`, `2 A`; `Req = 1.636 Ω`; `P = (ΔV)²/Req = 198 W`')],
+ quiz:[
+  ['For a series combination of resistors, the current in the resistors is:',['the same','divided between them','zero','larger in the larger resistor'],0,'Slide 7.','sl'],
+  ['For a parallel combination of resistors, the potential difference across the resistors is:',['the same','divided between them','zero','larger across the larger resistor'],0,'Slide 9.','sl'],
+  ['The equivalent resistance of a serial combination is always:',['greater than any individual resistance','less than the least resistance','equal to the least resistance','zero'],0,'Slide 8.','sl'],
+  ['The equivalent resistance of a parallel combination is always:',['less than the least resistance in the group','greater than any individual resistance','equal to the largest resistance','the sum of the resistances'],0,'Slide 10.','sl'],
+  ['8.0 Ω and 4.0 Ω are in series, and this pair is in series with 3.0 Ω and 6.0 Ω in parallel. The equivalent resistance of the whole combination is:',['14 Ω','21 Ω','12 Ω','2 Ω'],0,'12 + 2.','sl'],
+  ['3.0 Ω, 6.0 Ω and 9.0 Ω are in parallel with 18 V across them. The current in the 3.0 Ω resistor is:',['6 A','2 A','3 A','54 A'],0,'I = 18 / 3.','sl'],
+  ['Same circuit: the equivalent resistance is:',['1.636 Ω','18 Ω','0.611 Ω','11 Ω'],0,'1/Req = 1/3 + 1/6 + 1/9 = 11/18.','sl'],
+  ['Same circuit: the total power delivered by the battery is:',['198 W','18 W','324 W','108 W'],0,'P = (18)² / 1.636.','sl'],
+  ['For n identical resistors in series, Req = nR.',TF,0,'Slide 8.','sl'],
+  ['For n identical resistors in parallel, Req = nR.',TF,1,'For parallel: 1/Req = n/R, so Req = R/n.','sl']],
+ task:{kind:'num',src:'sl',prompt:A('مثال السلايد 12: 3.0 Ω و 6.0 Ω و 9.0 Ω على التوازي، وفرق الجهد بين a و b = 18 V.\nاكتب: I₁ ثم I₂ ثم I₃ ثم Req ثم القدرة الكلية P.','Slide 12 example: 3.0 Ω, 6.0 Ω and 9.0 Ω in parallel, 18 V between a and b.\nWrite I₁, I₂, I₃, then Req, then the total power P.'),
+  nums:[['I₁',6,'A'],['I₂',3,'A'],['I₃',2,'A'],['Req',1.636,'Ω'],['P',198,'W']],ph:'6\n3\n...',sol:'I₁ = 18/3 = 6 A ; I₂ = 18/6 = 3 A ; I₃ = 18/9 = 2 A\n1/Req = 1/3 + 1/6 + 1/9 = 11/18 → Req = 1.636 Ω\nP = (ΔV)² / Req = 324 / 1.636 = 198 W'}},
+
+/* 3 ---------------------------------------------------------------- */
+{slide:A('سلايد 13 إلى 17','Slides 13 to 17'),title:A('قاعدتا كيرشوف ومثال الدائرة ذات الحلقة الواحدة','Kirchhoff’s rules and the single-loop example'),lang:'text',
+ idea:A('قاعدة الوصلة: مجموع التيارات الداخلة لأي وصلة = مجموع الخارجة. قاعدة الحلقة: مجموع فروق الجهد حول أي حلقة مغلقة = صفر. وإذا طلع التيار سالب فاتجاهه عكس اللي افترضناه.',
+        'Junction rule: the currents entering any junction equal the currents leaving it. Loop rule: the potential differences around any closed loop add to zero. A negative current means its direction is opposite to the assigned one.'),
+ what:A(`<ul><li><b>القاعدة الأولى: قاعدة الوصلة Junction Rule</b>: مجموع التيارات <b>الداخلة</b> لأي وصلة junction في الدائرة لازم يساوي مجموع التيارات <b>الخارجة</b> منها: <b>ΣI_in = ΣI_out</b>. مثال السلايد: <b>I₁ = I₂ + I₃</b>.</li>
+  <li><b>القاعدة الثانية: قاعدة الحلقة Loop Rule</b>: مجموع فروق الجهد عبر كل العناصر حول أي <b>حلقة مغلقة</b> closed loop لازم يساوي <b>صفر</b>: <b>ΣΔV = 0</b>، و <b>ΔV = V_b − V_a</b> (من a إلى b).</li></ul>
+ <div class="tblwrap"><table><thead><tr><th>العنصر واتجاه المرور من a إلى b</th><th>ΔV</th></tr></thead><tbody>
+ <tr><td>(a) مقاومة، نمشي <b>مع</b> اتجاه التيار</td><td dir="ltr">ΔV = −IR</td></tr>
+ <tr><td>(b) مقاومة، نمشي <b>عكس</b> اتجاه التيار</td><td dir="ltr">ΔV = +IR</td></tr>
+ <tr><td>(c) بطارية، من القطب <b>السالب إلى الموجب</b></td><td dir="ltr">ΔV = +ε</td></tr>
+ <tr><td>(d) بطارية، من القطب <b>الموجب إلى السالب</b></td><td dir="ltr">ΔV = −ε</td></tr></tbody></table></div>
+ <h4>خطوات الحل Problem-Solving Hints</h4><ol><li>ارسم الدائرة، واكتب عليها كل الكميات المعلومة والمجهولة.</li><li>لازم تحدد اتجاه للتيار في كل فرع branch من الدائرة.</li><li>طبّق قاعدة الوصلة على أي وصلة تعطيك معادلة جديدة.</li><li>طبّق قاعدة الحلقة على عدد الحلقات اللي تحتاجه عشان تحل المجاهيل.</li><li>عدد المعادلات لازم يساوي عدد المجاهيل.</li><li>حل المعادلات مع بعض (simultaneously) وطلّع المجاهيل.</li></ol>
+ <h4>مثال السلايد 16 و 17: دائرة بحلقة وحدة</h4><p>ε₁ = 6.0 V و ε₂ = 12 V و R₁ = 8.0 Ω و R₂ = 10 Ω في حلقة وحدة abcda:</p><ul><li>قاعدة الوصلة: <b>ما فيه وصلات</b>، فالتيار نفسه في كل العناصر.</li><li>قاعدة الحلقة abcda: ε₁ − IR₁ − ε₂ − IR₂ = 0 ← 6 − 8I − 12 − 10I = 0 ← −6 − 18I = 0 ← <b>I = −6/18 = −0.33 A</b>.</li><li>الإشارة السالبة معناها إن <b>اتجاه التيار عكس الاتجاه اللي افترضناه</b>.</li><li>القدرة: P₁ = I²R₁ = (0.333)² × 8 = <b>0.89 W</b> ، P₂ = I²R₂ = (0.333)² × 10 = <b>1.11 W</b> ، والمجموع P = 0.89 + 1.11 = <b>2 W</b>.</li><li>قدرة بطارية 12 V: <b>P = Iε = (0.33)(12) = 4 W</b>. <b>نصفها</b> يروح للمقاومات، و<b>النص الثاني</b> يشحن بطارية 6 V.</li></ul>`,
+ `<ul><li><b>First rule: Junction Rule</b>: the sum of the currents <b>entering</b> any junction in a circuit must equal the sum of the currents <b>leaving</b> that junction: <b>ΣI_in = ΣI_out</b>. Slide example: <b>I₁ = I₂ + I₃</b>.</li>
+  <li><b>Second rule: Loop Rule</b>: the sum of the potential differences across all elements around any <b>closed</b> circuit loop must be <b>zero</b>: <b>ΣΔV = 0</b>, with <b>ΔV = V_b − V_a</b> (from a to b).</li></ul>
+ <div class="tblwrap"><table><thead><tr><th>Element, crossed from a to b</th><th>ΔV</th></tr></thead><tbody>
+ <tr><td>(a) resistor, moving <b>with</b> the current</td><td>ΔV = −IR</td></tr>
+ <tr><td>(b) resistor, moving <b>against</b> the current</td><td>ΔV = +IR</td></tr>
+ <tr><td>(c) battery, from the <b>− to the +</b> terminal</td><td>ΔV = +ε</td></tr>
+ <tr><td>(d) battery, from the <b>+ to the −</b> terminal</td><td>ΔV = −ε</td></tr></tbody></table></div>
+ <h4>Problem-Solving Hints</h4><ol><li>Draw a circuit diagram, and label all the known and unknown quantities.</li><li>You must assign a direction to the current in each branch in the circuit.</li><li>Apply the Junction Rule to any junction in the circuit that provides a new equation.</li><li>Apply the Loop Rule to as many loops in the circuit as are needed to solve for the unknowns.</li><li>The number of equations must equal the number of unknowns.</li><li>Solve the equations simultaneously for the unknown quantities.</li></ol>
+ <h4>Slides 16 and 17: a single-loop circuit</h4><p>ε₁ = 6.0 V, ε₂ = 12 V, R₁ = 8.0 Ω and R₂ = 10 Ω in one loop abcda:</p><ul><li>Junction rule: <b>no junctions</b>, so the current is the same in all elements.</li><li>Loop rule abcda: ε₁ − IR₁ − ε₂ − IR₂ = 0 → 6 − 8I − 12 − 10I = 0 → −6 − 18I = 0 → <b>I = −6/18 = −0.33 A</b>.</li><li>The negative sign means the <b>direction of the current is opposite to the assigned direction</b>.</li><li>Power: P₁ = I²R₁ = (0.333)² × 8 = <b>0.89 W</b>, P₂ = I²R₂ = (0.333)² × 10 = <b>1.11 W</b>, total P = 0.89 + 1.11 = <b>2 W</b>.</li><li>The 12 V battery: <b>P = Iε = (0.33)(12) = 4 W</b>. <b>Half</b> of it goes to the resistors and the <b>other half</b> charges the 6 V battery.</li></ul>`),
+ warn:A('<b>ملاحظة:</b> في السلايد 17 السطر الثاني مكتوب P₁ = 1.11 W. <b>والأدق</b> P₂ = 1.11 W (قدرة المقاومة R₂ = 10 Ω)، و P₁ = 0.89 W.',
+        '<b>Note:</b> on slide 17 the second line reads P₁ = 1.11 W. <b>More precisely</b> it is P₂ = 1.11 W (the power in R₂ = 10 Ω), while P₁ = 0.89 W.'),
+ how:A(`<h4>إشارات قاعدة الحلقة</h4><p>مقاومة مع التيار ← −IR، وعكسه ← +IR. بطارية من − إلى + ← +ε، ومن + إلى − ← −ε.</p><h4>التيار طلع سالب؟</h4><p>الحل صحيح، بس اتجاه التيار الحقيقي عكس اللي افترضته. وفي القدرة استخدم المقدار (I² ما تفرق معه الإشارة).</p>`,
+        `<h4>Loop-rule signs</h4><p>Resistor with the current → −IR; against it → +IR. Battery from − to + → +ε; from + to − → −ε.</p><h4>A negative current?</h4><p>The solution is right; the real current is opposite to the assigned direction. For power use the magnitude (I² ignores the sign).</p>`),
+ code:`junction:  ΣI_in = ΣI_out        I₁ = I₂ + I₃
+loop:      ΣΔV = 0 (closed loop)   ΔV = V_b − V_a
+resistor with I: −IR   against I: +IR   battery − → +: +ε   + → −: −ε
+abcda: ε₁ − IR₁ − ε₂ − IR₂ = 0 → 6 − 8I − 12 − 10I = 0 → I = −0.33 A
+P₁ = 0.89 W , P₂ = 1.11 W , P (12 V) = Iε = 4 W`,
+ fmt:[['junction','ΣI_in = ΣI_out'],['loop','ΣΔV = 0'],['R with I','−IR'],['− → +','+ε']],
+ demoTip:A('حدد ΔV لكل عنصر وأنت ماشي من a إلى b (السلايد 14).','Choose ΔV for each element as you move from a to b (slide 14).'),
+ demo:{type:'sort',opts:['ΔV = −IR','ΔV = +IR','ΔV = +ε','ΔV = −ε'],items:[
+  [A('مقاومة، وأنت ماشي مع اتجاه التيار','A resistor, moving with the current'),0,''],[A('مقاومة، وأنت ماشي عكس اتجاه التيار','A resistor, moving against the current'),1,''],
+  [A('بطارية، من القطب السالب إلى الموجب','A battery, from the − to the + terminal'),2,''],[A('بطارية، من القطب الموجب إلى السالب','A battery, from the + to the − terminal'),3,'']]},
+ errIntro:A('أخطاء مشهورة:','Classic mistakes:'),
+ errs:[[A('مقاومة مع اتجاه التيار ← +IR','resistor with the current → +IR'),'−IR'],[A('التيار طلع سالب ← الحل غلط','a negative current → the solution is wrong'),A('الاتجاه عكس المفترض بس','Only the direction is opposite to the assigned one')],[A('كل قدرة بطارية 12 V تروح للمقاومات','all the 12 V battery power goes to the resistors'),A('نصفها للمقاومات (2 W) ونصفها يشحن بطارية 6 V','Half to the resistors (2 W), half charges the 6 V battery')]],
+ exam:[A('قاعدة الوصلة: مجموع التيارات الداخلة لأي وصلة = مجموع الخارجة `ΣI_in = ΣI_out`، مثل `I₁ = I₂ + I₃`','Junction rule: currents entering a junction equal those leaving `ΣI_in = ΣI_out`, e.g. `I₁ = I₂ + I₃`'),A('قاعدة الحلقة: مجموع فروق الجهد حول أي حلقة مغلقة = صفر `ΣΔV = 0`، و `ΔV = V_b − V_a`','Loop rule: the potential differences around any closed loop add to zero `ΣΔV = 0`, with `ΔV = V_b − V_a`'),A('الإشارات: مقاومة مع التيار `−IR` وعكسه `+IR`، وبطارية من − إلى + `+ε` ومن + إلى − `−ε`','Signs: resistor with the current `−IR`, against it `+IR`; battery − to + `+ε`, + to − `−ε`'),A('خطوات الحل: ارسم وسمّ الكميات، حدد اتجاه التيار في كل فرع، طبّق الوصلة ثم الحلقة، عدد المعادلات = عدد المجاهيل، وحلها مع بعض','Steps: draw and label, assign a current direction in each branch, apply the junction then the loop rule, equations = unknowns, solve simultaneously'),A('التيار السالب: اتجاهه عكس اللي افترضناه، مثل `I = −0.33 A` في مثال الحلقة الوحدة','A negative current is opposite to the assigned direction, like `I = −0.33 A` in the single-loop example'),A('مثال الحلقة: `P₁ = 0.89 W` و `P₂ = 1.11 W` (المجموع `2 W`)، وبطارية 12 V تعطي `P = Iε = 4 W`، نصفها للمقاومات ونصفها يشحن بطارية 6 V','Single loop: `P₁ = 0.89 W`, `P₂ = 1.11 W` (total `2 W`); the 12 V battery gives `P = Iε = 4 W`, half to the resistors and half charging the 6 V battery')],
+ quiz:[
+  ['The junction rule states that:',['the sum of the currents entering any junction must equal the sum of the currents leaving that junction','the sum of the potential differences around any closed loop must be zero','the current is the same in all branches','the potential is the same at every junction'],0,'Slide 13.','sl'],
+  ['The loop rule states that:',['the sum of the potential differences across all elements around any closed circuit loop must be zero','the sum of the currents entering a junction is zero','the current in a loop is always positive','the emf equals the terminal voltage'],0,'Slide 14.','sl'],
+  ['At a junction, I₁ enters and I₂ and I₃ leave. Then:',['I₁ = I₂ + I₃','I₂ = I₁ + I₃','I₁ + I₂ + I₃ = 0','I₁ = I₂ − I₃'],0,'ΣI_in = ΣI_out.','sl'],
+  ['A resistor is crossed from a to b in the direction of the current. ΔV = V_b − V_a is:',['−IR','+IR','+ε','zero'],0,'Slide 14 (a).','sl'],
+  ['A battery is crossed from its − terminal to its + terminal. ΔV is:',['+ε','−ε','−IR','zero'],0,'Slide 14 (c).','sl'],
+  ['Single loop: ε₁ = 6.0 V, ε₂ = 12 V, R₁ = 8.0 Ω, R₂ = 10 Ω, with ε₁ − IR₁ − ε₂ − IR₂ = 0. The current is:',['−0.33 A','+1.0 A','−1.0 A','+0.33 A'],0,'−6 − 18I = 0.','sl'],
+  ['A negative value of the current found from Kirchhoff’s rules means:',['the direction of the current is opposite to the assigned direction','the circuit has no current','the loop rule was not used','the battery is ideal'],0,'Slide 16.','sl'],
+  ['Same circuit: the power delivered by the 12 V battery is:',['4 W','2 W','0.89 W','1.11 W'],0,'P = Iε = (0.33)(12).','sl'],
+  ['When solving with Kirchhoff’s rules, the number of equations must equal the number of unknowns.',TF,0,'Slide 15, hint 5.','sl'],
+  ['In the single-loop example, all the power delivered by the 12 V battery goes to the two resistors.',TF,1,'Only half (2 W) goes to the resistors; the other half charges the 6 V battery.','sl']],
+ task:{kind:'num',src:'sl',prompt:A('مثال السلايد 16 و 17: ε₁ = 6.0 V و ε₂ = 12 V و R₁ = 8.0 Ω و R₂ = 10 Ω في حلقة وحدة، ومعادلة الحلقة ε₁ − IR₁ − ε₂ − IR₂ = 0.\nاكتب: I (بإشارتها) ثم P₁ ثم P₂ ثم القدرة من بطارية 12 V.','Slides 16 and 17: ε₁ = 6.0 V, ε₂ = 12 V, R₁ = 8.0 Ω, R₂ = 10 Ω in one loop, with ε₁ − IR₁ − ε₂ − IR₂ = 0.\nWrite I (with its sign), P₁, P₂, then the power delivered by the 12 V battery.'),
+  nums:[['I',-0.3333,'A'],['P₁',0.889,'W'],['P₂',1.111,'W'],['P (12 V)',4,'W']],ph:'-0.33\n...',sol:'6 − 8I − 12 − 10I = 0 → −6 − 18I = 0 → I = −0.33 A (opposite to the assigned direction)\nP₁ = I²R₁ = (0.333)² × 8 = 0.89 W\nP₂ = I²R₂ = (0.333)² × 10 = 1.11 W\nP = Iε = (0.33)(12) = 4 W'}}
+];
+
+const TEST={mc:[
+ ['A constant current can be maintained in a closed circuit through the use of a source of energy called:',['an emf','a resistor','a junction','a load'],0,'','sl'],
+ ['Which of the following are emf sources?',['a battery and a generator','a resistor and a capacitor','a junction and a loop','a voltmeter and an ammeter'],0,'','sl'],
+ ['An emf source is described as a:',['charge pump','charge store','current divider','junction'],0,'','sl'],
+ ['An ideal battery of emf ε is connected to a resistor R. The current is:',['I = ε / R','I = εR','I = ε / (R + r)','I = R / ε'],0,'','sl'],
+ ['A battery has ε = 12.0 V and r = 0.05 Ω, connected to a 3.0 Ω load. The current is:',['3.93 A','4.00 A','240 A','0.25 A'],0,'','sl'],
+ ['3.0 Ω and 6.0 Ω are connected in parallel. Their equivalent resistance is:',['2 Ω','9 Ω','0.5 Ω','18 Ω'],0,'','sl'],
+ ['For more than two resistors in parallel, the equivalent resistance is given by:',['1/Req = 1/R₁ + 1/R₂ + … + 1/Rₙ','Req = R₁ + R₂ + … + Rₙ','Req = nR','Req = R₁R₂ … Rₙ'],0,'','sl'],
+ ['At a junction, I₁ enters and I₂ and I₃ leave. Then:',['I₁ = I₂ + I₃','I₂ = I₁ + I₃','I₁ + I₂ + I₃ = 0','I₁ = I₂ − I₃'],0,'','sl'],
+ ['A battery is crossed from its + terminal to its − terminal. ΔV is:',['−ε','+ε','+IR','zero'],0,'','sl'],
+ ['You must assign a direction to the current in each branch of the circuit before applying Kirchhoff’s rules.',TF,0,'','sl'],
+ ['The equivalent resistance of a serial combination is always less than any individual resistance.',TF,1,'','sl'],
+ ['In a parallel combination, the total current is divided between the resistors.',TF,0,'','sl']],
+ written:[
+ {kind:'num',src:'sl',head:'Example: terminal voltage of a battery (slide 5)',prompt:'A battery has an emf of 12.0 V and an internal resistance of 0.05 Ω. Its terminals are connected to a load resistance of 3.0 Ω.\na) the current  b) the terminal voltage  c) the power delivered to the load  d) the power delivered to the internal resistance  e) the power delivered by the battery',nums:[['I',3.93,'A'],['ΔV',11.8,'V'],['P_R',46.3,'W'],['P_r',0.772,'W'],['P',47.07,'W']],ph:'I\nΔV\nP_R\nP_r\nP',sol:'a) I = ε / (r + R) = 12 / 3.05 = 3.93 A\nb) ΔV = ε − Ir = 12 − 3.93 × 0.05 = 11.8 V\nc) P_R = I²R = (3.93)² × 3 = 46.3 W\nd) P_r = I²r = (3.93)² × 0.05 = 0.772 W\ne) P = P_R + P_r = 47.072 W'},
+ {kind:'num',src:'sl',head:'Example (slide 6)',prompt:'A battery has an emf of 15.0 V. The terminal voltage of the battery is 11.6 V when it is delivering 20.0 W of power to an external load resistor R.\na) the value of R  b) the current  c) the internal resistance of the battery',nums:[['R',6.73,'Ω'],['I',1.72,'A'],['r',1.97,'Ω']],ph:'R\nI\nr',sol:'a) P = (ΔV)² / R → R = (11.6)² / 20.0 = 6.73 Ω\nb) ΔV = IR → I = 11.6 / 6.73 = 1.72 A\nc) ε = IR + Ir → 15.0 = 11.6 + 1.72 r → r = 1.97 Ω'},
+ {kind:'num',src:'sl',head:'Example: three resistors in parallel (slide 12)',prompt:'Three resistors (3.0 Ω, 6.0 Ω, 9.0 Ω) are connected in parallel. A potential difference of 18 V is maintained between points a and b.\na) the current in each resistor  b) the equivalent resistance  c) the total power delivered by the battery',nums:[['I₁',6,'A'],['I₂',3,'A'],['I₃',2,'A'],['Req',1.636,'Ω'],['P',198,'W']],ph:'I₁\nI₂\nI₃\nReq\nP',sol:'a) I₁ = 18/3 = 6 A, I₂ = 18/6 = 3 A, I₃ = 18/9 = 2 A\nb) 1/Req = 1/3 + 1/6 + 1/9 → Req = 18/11 = 1.636 Ω\nc) P = (ΔV)² / Req = (18)² / 1.636 = 198 W'},
+ {kind:'num',src:'sl',head:'Example: a single-loop circuit (slides 16–17)',prompt:'A single-loop circuit: ε₁ = 6.0 V, ε₂ = 12 V, R₁ = 8.0 Ω and R₂ = 10 Ω. Around abcda: ε₁ − IR₁ − ε₂ − IR₂ = 0.\na) the current I (with its sign)  b) the power delivered to R₁  c) the power delivered to R₂  d) the power delivered by the 12 V battery',nums:[['I',-0.3333,'A'],['P₁',0.889,'W'],['P₂',1.111,'W'],['P',4,'W']],ph:'I\nP₁\nP₂\nP',sol:'a) 6 − 8I − 12 − 10I = 0 → I = −6/18 = −0.33 A (opposite to the assigned direction)\nb) P₁ = I²R₁ = (0.333)² × 8 = 0.89 W\nc) P₂ = I²R₂ = (0.333)² × 10 = 1.11 W\nd) P = Iε = (0.33)(12) = 4 W (half to the resistors, half charges the 6 V battery)'}
+]};
+
+return {num:'6',short:A('دوائر التيار المستمر','DC circuits'),title:A('دوائر التيار المستمر (Direct Current Circuits)','Direct Current Circuits'),
+ sub:A('القوة الدافعة الكهربائية والبطارية المثالية والحقيقية، المقاومات على التوالي والتوازي، وقاعدتا كيرشوف. 3 دروس.','Electromotive force, the ideal and the real battery, resistors in series and in parallel, and Kirchhoff’s rules. 3 lessons.'),
+ lessons:L,test:TEST,testNote:A('أسئلة من سلايدات الفصل 6 وأمثلتها.','Questions from the Chapter 6 slides and their examples.'),
+ ref:A(`<div class="tblwrap"><table><thead><tr><th>القانون</th><th>ملاحظة</th></tr></thead><tbody>
+ <tr><td dir="ltr">ΔV = IR = ε · I = ε/R</td><td>بطارية مثالية</td></tr><tr><td dir="ltr">ε = I(R + r) · ΔV = ε − Ir · I = ε/(R + r)</td><td>بطارية حقيقية</td></tr>
+ <tr><td dir="ltr">P_R = I²R · P_r = I²r · P = P_R + P_r</td><td>القدرة</td></tr><tr><td dir="ltr">Req = R₁ + R₂ + … · Req = nR</td><td>توالي: نفس التيار</td></tr>
+ <tr><td dir="ltr">1/Req = 1/R₁ + 1/R₂ + … · 1/Req = n/R</td><td>توازي: نفس الجهد</td></tr><tr><td dir="ltr">ΣI_in = ΣI_out · ΣΔV = 0</td><td>كيرشوف</td></tr></tbody></table></div>`,
+ `<div class="tblwrap"><table><thead><tr><th>Formula</th><th>Note</th></tr></thead><tbody>
+ <tr><td>ΔV = IR = ε · I = ε/R</td><td>Ideal battery</td></tr><tr><td>ε = I(R + r) · ΔV = ε − Ir · I = ε/(R + r)</td><td>Real battery</td></tr>
+ <tr><td>P_R = I²R · P_r = I²r · P = P_R + P_r</td><td>Power</td></tr><tr><td>Req = R₁ + R₂ + … · Req = nR</td><td>Series: same current</td></tr>
+ <tr><td>1/Req = 1/R₁ + 1/R₂ + … · 1/Req = n/R</td><td>Parallel: same voltage</td></tr><tr><td>ΣI_in = ΣI_out · ΣΔV = 0</td><td>Kirchhoff</td></tr></tbody></table></div>`)};
+})();
+
 /* ---------- exam models: Midterm (Ch 1–3) and Final (whole course) ----------
    Every model is different: past-exam questions are used once each, ordered by how often their topic
    appeared; then slide/notes examples; then exam-style review questions. Written problems: the past
@@ -3805,7 +4118,7 @@ const f3=SIMUI.f3;
 const PAST=['m47','f26','mA','eB','eC','eD','eE','eF','eG','eH'];
 /* how many different past papers asked about each lesson's topic */
 const lessonFreq=new Map();
-[CH1,CH2,CH3,CH4,CH5].forEach(ch=>ch.lessons.forEach(l=>{const s=new Set(l.quiz.map(q=>q[4]).filter(x=>PAST.includes(x)));lessonFreq.set(l,s.size)}));
+[CH1,CH2,CH3,CH4,CH5,CH6].forEach(ch=>ch.lessons.forEach(l=>{const s=new Set(l.quiz.map(q=>q[4]).filter(x=>PAST.includes(x)));lessonFreq.set(l,s.size)}));
 function pool(chs){const out=[],seen=new Set();
  chs.forEach(ch=>{ch.lessons.forEach(l=>l.quiz.forEach(q=>{if(seen.has(q[0]))return;seen.add(q[0]);const past=PAST.includes(q[4]);
    out.push({q:[q[0],q[1],q[2],q[3],q[4],past?Math.max(1,lessonFreq.get(l)):q[4]?undefined:0],rank:past?100+lessonFreq.get(l):q[4]?50:0,tf:q[1]===TF})}))});
@@ -3852,6 +4165,12 @@ function wWire(A,L,R,Vv,src){const I=Vv/R,rho=R*A/L,E=Vv/L,P=I*Vv;return {kind:'
   sol:`I = V/R = ${f3(I)} A\nρ = RA/L = ${f3(rho)} Ω·m\nE = V/L = ${f3(E)} V/m\nP = IV = ${f3(P)} W`}}
 function wRes(rho,L,Amm,Vv,src){const R=rho*L/(Amm*1e-6),I=Vv/R;return {kind:'num',src,head:'Resistance',prompt:`A ${Vv} V potential difference is maintained across ${L} m of wire with cross-sectional area ${Amm} mm² and resistivity ${f3(rho)} Ω·m. Find R, the current I and the power P.`,nums:[['R',R,'Ω'],['I',I,'A'],['P',I*Vv,'W']],ph:'R\nI\nP',
   sol:`R = ρL/A = ${f3(rho)} × ${L} / ${Amm}×10⁻⁶ = ${f3(R)} Ω\nI = V/R = ${f3(I)} A\nP = IV = ${f3(I*Vv)} W`}}
+function wBat(e,r,R,src){const I=e/(R+r),V=e-I*r,PR=I*I*R,Pr=I*I*r;return {kind:'num',src,ch:'6',head:'Battery with internal resistance',prompt:`A battery has an emf of ${e} V and an internal resistance of ${r} Ω. Its terminals are connected to a load resistance of ${R} Ω. Find:\na) the current  b) the terminal voltage  c) the power delivered to the load  d) the power delivered by the battery`,nums:[['I',I,'A'],['ΔV',V,'V'],['P_R',PR,'W'],['P',PR+Pr,'W']],ph:'I\nΔV\nP_R\nP',
+  sol:`I = ε / (R + r) = ${e} / (${R} + ${r}) = ${f3(I)} A\nΔV = ε − Ir = ${e} − ${f3(I)} × ${r} = ${f3(V)} V\nP_R = I²R = ${f3(PR)} W\nP = P_R + P_r = ${f3(PR)} + ${f3(Pr)} = ${f3(PR+Pr)} W`}}
+function wPar(Vv,Rs,src){const I=Rs.map(r=>Vv/r),Req=1/Rs.reduce((a,r)=>a+1/r,0),P=Vv*Vv/Req;return {kind:'num',src,ch:'6',head:'Resistors in parallel',prompt:`Resistors of ${Rs.map(r=>r+' Ω').join(', ')} are connected in parallel with ${Vv} V across them. Find:\na) the current in each resistor  b) the equivalent resistance  c) the total power delivered by the battery`,nums:[...I.map((x,k)=>['I'+(k+1),x,'A']),['Req',Req,'Ω'],['P',P,'W']],ph:[...I.map((x,k)=>'I'+(k+1)),'Req','P'].join('\n'),
+  sol:I.map((x,k)=>`I${k+1} = ${Vv} / ${Rs[k]} = ${f3(x)} A`).join('\n')+`\n1/Req = ${Rs.map(r=>'1/'+r).join(' + ')} → Req = ${f3(Req)} Ω\nP = (ΔV)² / Req = ${f3(P)} W`}}
+function wLoop(e1,e2,R1,R2,src){const I=(e1-e2)/(R1+R2),P1=I*I*R1,P2=I*I*R2;return {kind:'num',src,ch:'6',head:'Kirchhoff: a single-loop circuit',prompt:`A single-loop circuit has ε₁ = ${e1} V, ε₂ = ${e2} V, R₁ = ${R1} Ω and R₂ = ${R2} Ω. Around the loop abcda (assigned current direction): ε₁ − IR₁ − ε₂ − IR₂ = 0. Find:\na) the current I (with its sign)  b) the power delivered to R₁  c) the power delivered to R₂  d) the power delivered by the ${e2} V battery`,nums:[['I',I,'A'],['P₁',P1,'W'],['P₂',P2,'W'],['P',Math.abs(I)*e2,'W']],ph:'I\nP₁\nP₂\nP',
+  sol:`${e1} − ${R1}I − ${e2} − ${R2}I = 0 → I = ${f3(e1-e2)} / ${R1+R2} = ${f3(I)} A${I<0?' (opposite to the assigned direction)':''}\nP₁ = I²R₁ = ${f3(P1)} W\nP₂ = I²R₂ = ${f3(P2)} W\nP = |I| ε₂ = ${f3(Math.abs(I))} × ${e2} = ${f3(Math.abs(I)*e2)} W`}}
 const fromTest=(ch,head,src)=>{const w=ch.test.written.find(x=>x.head===head&&(!src||x.src===src));if(!w)throw new Error('missing written '+head);return Object.assign({},w)};
 
 /* ---------- MIDTERM (Ch 1–3), 20 marks: 6 MC + 2 TF + 4 written ---------- */
@@ -3871,6 +4190,9 @@ const midW=[
 /* ---------- FINAL (whole course), 40 marks: 8 MC + 4 TF + 6 written ---------- */
 const finPool=pool([CH4,CH5,CH1,CH2,CH3]).sort((a,b)=>b.rank-a.rank);
 const fMC=tiered(finPool.filter(x=>!x.tf),5,8),fTF=tiered(finPool.filter(x=>x.tf),5,4);
+/* Chapter 6 (DC circuits, added 2026-12-30): every final model also gets 2 MC + 1 TF from its lessons, lessons taken in turn */
+{const z6=tf=>{const per=CH6.lessons.map(l=>l.quiz.filter(q=>(q[1]===TF)===tf)),out=[];for(let i=0;i<10;i++)per.forEach(a=>{const q=a[i];if(q)out.push([q[0],q[1],q[2],q[3],q[4],q[4]?undefined:0])});return out};
+ const m6=z6(false),t6=z6(true);fMC.forEach((m,k)=>m.push(...m6.slice(k*2,k*2+2)));fTF.forEach((m,k)=>m.push(...t6.slice(k,k+1)))}
 const finW=[
  {part:'Vectors',marks:6,title:A('المتجهات','Vectors'),v:[wComb([6,-4],[-3,8],4,3,'f26'),fromTest(CH1,'Question 2 (6 points)'),wComb([2,3],[-1,4],3,2),wComb([-5,2],[4,-3],2,1),wComb([1,7],[3,-2],2,3)]},
  {part:'Electric charges',marks:6,title:A('الشحنات والمجال','Charges and field'),v:[fromTest(CH2,'Question 3 [6 marks]','f26'),wForce('q1 10 -1 0\nq2 20 0 0\nq3 -30 2 0','q1','mA'),wField('q1 4 0 3\nq2 -8 0 0',4,0,'nt'),wForce('q1 5 0 0\nq2 -2 0 0.1\nq3 5 0.1 0.1','q3','nt'),wField('q1 -6 0 0.3\nq2 5 0.4 0',0,0)]},
@@ -3882,7 +4204,8 @@ const finW=[
    wNet('s(Cx=4,p(Cy=6,Cz=2))',12,'Cx = 4 μF is in series with the parallel pair Cy = 6 μF and Cz = 2 μF.','eH',['Cy']),
    wNet('p(C1=4,s(C2=7,C3=5),C4=6)',12,'Between a and b: 4.0 μF, 6.0 μF and (7.0 μF in series with 5.0 μF) are all in parallel.','eE'),
    wNet('s(p(s(C1=15,C2=3),C3=6),C4=20)',15,'15 μF and 3 μF in series; that pair is in parallel with 6 μF; the group is in series with 20 μF.','sl',['C3'])]},
- {part:'Current, resistance and power',marks:6,title:A('التيار والمقاومة','Current and resistance'),v:[wWire(2.5e-6,0.8,4,12,'f26'),wRes(5.6e-8,1.5,0.6,0.9,'sl'),wRes(5.6e-8,2.3,0.8,1.5,'nt'),wWire(1.0e-6,2.0,6,24),wWire(3.0e-6,1.2,2.5,10)]}];
+ {part:'Current, resistance and power',marks:6,title:A('التيار والمقاومة','Current and resistance'),v:[wWire(2.5e-6,0.8,4,12,'f26'),wRes(5.6e-8,1.5,0.6,0.9,'sl'),wRes(5.6e-8,2.3,0.8,1.5,'nt'),wWire(1.0e-6,2.0,6,24),wWire(3.0e-6,1.2,2.5,10)]},
+ {part:'Direct current circuits',marks:6,title:A('دوائر التيار المستمر','DC circuits'),v:[wBat(12,0.05,3,'sl'),wPar(18,[3,6,9],'sl'),wLoop(6,12,8,10,'sl'),wBat(9,0.5,4),wLoop(4,10,2,4)]}];
 
 function models(id,mc,tf,W,label){return [0,1,2,3,4].map(k=>({set:id,no:k+1,
  tag:A(`${label[0]} · النموذج ${k+1}`,`${label[1]} · Model ${k+1}`),
@@ -3896,7 +4219,7 @@ return [
   intro:A('يغطي <b>الفصل 1 (المتجهات) و 2 (المجال الكهربائي) و 3 (الجهد)</b> مثل ميد 1/1447. خمس نماذج مختلفة: أسئلة <b>الاختبارات السابقة بنصها</b> أول ومرتبة من الأكثر تكراراً، بعدها أمثلة السلايدات، بعدها مراجعة عامة. فوق كل سؤال كم مرة تكرر موضوعه ومن أي اختبار.','Covers <b>Chapter 1 (vectors), 2 (electric fields) and 3 (potential)</b>, like Midterm 1/1447. Five different models: <b>past-exam questions word for word</b> first, ordered by frequency, then slide examples, then general review. Above each question: how often its topic appeared and in which exam.'),
   models:models('mid',mMC,mTF,midW,['الميد','Midterm'])},
  {id:'fin',label:A('الفاينل','Final'),course:'Final · whole course',title:A('الاختبار النهائي · 40 درجة','Final exam · 40 marks'),
-  intro:A('يغطي <b>المنهج كامل</b> بنفس شكل اختبار 2026: 8 اختيار، صح وخطأ، ومسائل (متجهات، شحنات، جهد، مكثف لوحين، شبكة مكثفات، تيار ومقاومة). المكثفات أكثر شي تكرر (8 أوراق) فتجي أول.','Covers <b>the whole course</b> in the format of the 2026 paper: 8 MCQ, true/false, and problems (vectors, charges, potential, parallel plates, a capacitor network, current and resistance). Capacitors are the most repeated topic (8 papers), so they come first.'),
+  intro:A('يغطي <b>المنهج كامل</b> بنفس شكل اختبار 2026: 8 اختيار، صح وخطأ، ومسائل (متجهات، شحنات، جهد، مكثف لوحين، شبكة مكثفات، تيار ومقاومة). المكثفات أكثر شي تكرر (8 أوراق) فتجي أول. وانضاف لكل نموذج من <b>الفصل 6 (دوائر التيار المستمر)</b>: سؤالين اختيار، وسؤال صح وخطأ، ومسألة.','Covers <b>the whole course</b> in the format of the 2026 paper: 8 MCQ, true/false, and problems (vectors, charges, potential, parallel plates, a capacitor network, current and resistance). Capacitors are the most repeated topic (8 papers), so they come first. Each model also has <b>Chapter 6 (DC circuits)</b>: 2 MCQ, 1 true/false and one problem.'),
   models:models('fin',fMC,fTF,finW,['الفاينل','Final'])}];
 })();
 const MIDTERMS=EXAMSETS.flatMap(s=>s.models);
@@ -3909,7 +4232,7 @@ let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 if(state.mv!==2){state.mid={};Object.keys(state.ex).filter(x=>x[0]==='m').forEach(x=>delete state.ex[x]);state.mv=2;}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};window.__zmMark=(k,kind)=>{try{if(!state[kind][k]){state[kind][k]=1;save();refresh()}}catch(e){}};
-const CHAPTERS=[CH1,CH2,CH3,CH4,CH5];
+const CHAPTERS=[CH1,CH2,CH3,CH4,CH5,CH6];
 const CNAME=c=>{const ch=CHAPTERS.find(x=>String(x.num)===String(c));return ch&&ch.label?ch.label:A('الفصل ','Chapter ')+c};
 const lessonKey=(c,i)=>c+'-'+i;
 const done=(c,i)=>{const k=lessonKey(c,i);return !!(state.code[k]||state.quiz[k]||state.read[k])};
@@ -4480,7 +4803,25 @@ const UI={
   form:(id,p)=>fld(id+'-V',A('الجهد V (فولت)، اتركه فاضي لو مجهول','Voltage V (volts), leave empty if unknown'),inp(id+'-V',p.V!==undefined?p.V:9))+fld(id+'-I',A('التيار I (أمبير)','Current I (A)'),inp(id+'-I',p.I!==undefined?p.I:''))+fld(id+'-R',A('المقاومة R (أوم)','Resistance R (Ω)'),inp(id+'-R',p.R!==undefined?p.R:100)),
   run:id=>{let V=PNUM($(id+'-V').value),I=PNUM($(id+'-I').value),R=PNUM($(id+'-R').value);const known=[V,I,R].filter(x=>!isNaN(x)).length;if(known<2)return err(A('اكتب أي قيمتين من الثلاث.','Fill any two of the three.'));
    let how='';if(isNaN(I)){I=V/R;how=`I = V / R = ${f3(V)} / ${f3(R)} = ${f3(I)} A`}else if(isNaN(V)){V=I*R;how=`V = I R = ${f3(I)} × ${f3(R)} = ${f3(V)} V`}else if(isNaN(R)){R=V/I;how=`R = V / I = ${f3(V)} / ${f3(I)} = ${f3(R)} Ω`}else how=A('القيم الثلاث مكتوبة؛ استخدمت V و R.','All three given; using V and R.');
-   return `<pre class="calcout" dir="ltr">${how}\nP = I V = ${f3(I*V)} W\nP = I² R = ${f3(I*I*R)} W\nP = V² / R = ${f3(V*V/R)} W</pre>`}}
+   return `<pre class="calcout" dir="ltr">${how}\nP = I V = ${f3(I*V)} W\nP = I² R = ${f3(I*I*R)} W\nP = V² / R = ${f3(V*V/R)} W</pre>`}},
+ bat:{
+  form:(id,p)=>fld(id+'-e',A('القوة الدافعة ε (فولت)','emf ε (V)'),inp(id+'-e',p.e!==undefined?p.e:12))+fld(id+'-r',A('المقاومة الداخلية r (أوم)، 0 للبطارية المثالية','Internal resistance r (Ω), 0 for an ideal battery'),inp(id+'-r',p.r!==undefined?p.r:0.05))+fld(id+'-R',A('مقاومة الحمل R (أوم)','Load resistance R (Ω)'),inp(id+'-R',p.R!==undefined?p.R:3)),
+  run:id=>{const e=PNUM($(id+'-e').value),r=PNUM($(id+'-r').value),R=PNUM($(id+'-R').value);if([e,r,R].some(isNaN)||!(R+r>0))return err(A('اكتب ثلاث أرقام، و R + r أكبر من صفر.','Enter three numbers, with R + r above zero.'));
+   const I=e/(R+r),V=e-I*r,PR=I*I*R,Pr=I*I*r;
+   return `<pre class="calcout" dir="ltr">I = ε / (R + r) = ${f3(e)} / (${f3(R)} + ${f3(r)}) = ${f3(I)} A\nΔV = ε − Ir = ${f3(e)} − ${f3(I)} × ${f3(r)} = ${f3(V)} V\nP_R = I²R = ${f3(PR)} W\nP_r = I²r = ${f3(Pr)} W\nP = P_R + P_r = ${f3(PR+Pr)} W</pre>`
+    +(r===0?`<p class="note">${A('r = 0: بطارية مثالية، فجهد الأطراف = ε.','r = 0: an ideal battery, so the terminal voltage equals ε.')}</p>`:'')}},
+ res:{
+  form:(id,p)=>fld(id+'-n',A('الشبكة: s( ) توالي و p( ) توازي، القيم بالأوم. مثال: s(8,4,p(3,6))','Network: s( ) series and p( ) parallel, values in Ω. Example: s(8,4,p(3,6))'),inp(id+'-n',p.n||'s(R1=8,R2=4,p(R3=3,R4=6))'),true)
+   +fld(id+'-v',A('فرق الجهد ΔV (فولت)، اختياري','Potential difference ΔV (volts), optional'),inp(id+'-v',p.v!==undefined?p.v:'')),
+  run:id=>{let n;try{n=PH.parseNet($(id+'-n').value)}catch(e){return err(A('الصيغة فيها خطأ: ','The expression has an error: ')+esc(e.message))}
+   const rq=x=>x.kind==='c'?x.C:x.kind==='s'?x.kids.reduce((a,k)=>a+rq(k),0):1/x.kids.reduce((a,k)=>a+1/rq(k),0);
+   const Req=rq(n),V=PNUM($(id+'-v').value),out=[];
+   let o=`Req = ${f3(Req)} Ω`;
+   if(!isNaN(V)){(function go(x,v){if(x.kind==='c'){out.push({name:x.name,R:x.C,V:v,I:v/x.C});return}
+     if(x.kind==='p')x.kids.forEach(k=>go(k,v));else{const I=v/rq(x);x.kids.forEach(k=>go(k,I*rq(k)))}})(n,V);
+    o+=`\nI = ΔV / Req = ${f3(V)} / ${f3(Req)} = ${f3(V/Req)} A\nP = (ΔV)² / Req = ${f3(V*V/Req)} W`}
+   return `<pre class="calcout" dir="ltr">${o}</pre>`+(out.length?tbl([A('المقاومة','Resistor'),'R (Ω)','ΔV (V)','I (A)','P = I²R (W)'],out.map(c=>[esc(c.name),f3(c.R),f3(c.V),f3(c.I),f3(c.I*c.I*c.R)])):'')
+    +`<p class="note">${A('التوالي: نفس التيار والجهد يتقسم. التوازي: نفس الجهد والتيار يتقسم.','Series: same current, the voltage divides. Parallel: same voltage, the current divides.')}</p>`}}
 };
 function html(id,l){const d=l.demo,u=UI[d.fn];
  return `<div class="lab sim" id="${id}-sim"><p class="tip">${l.demoTip}</p><div class="sform">${u.form(id+'s',d.preset||{})}</div>
@@ -5655,6 +5996,197 @@ return {num:'5',short:A('التيار والمقاومة','Current & resistance'
  <tr><td>J = σE · E = ΔV/l</td><td>Ohm’s law</td></tr><tr><td>P = IV = I²R = V²/R</td><td>W = J/s</td></tr><tr><td>Energy = P × t</td><td>kWh</td></tr></tbody></table></div>`)};
 })();
 
+/* ---------- Chapter 6: Direct Current Circuits ---------- */
+const CH6=(()=>{
+const L=[
+
+/* 1 ---------------------------------------------------------------- */
+{slide:A('سلايد 2 إلى 6','Slides 2 to 6'),title:A('القوة الدافعة الكهربائية (emf) والبطارية المثالية والحقيقية','Electromotive force (emf), the ideal and the real battery'),lang:'text',
+ idea:A('التيار الثابت في دائرة مغلقة يحتاج مصدر طاقة اسمه emf (بطارية أو مولد)، وهو مثل "مضخة شحنات". البطارية المثالية ما لها مقاومة داخلية فجهد أطرافها = ε، والحقيقية لها مقاومة داخلية r فجهد أطرافها ΔV = ε − Ir.',
+        'A constant current in a closed circuit needs a source of energy called an emf (a battery or a generator), a "charge pump". An ideal battery has no internal resistance, so its terminal voltage equals ε; a real battery has an internal resistance r, so ΔV = ε − Ir.'),
+ what:A(`<ul><li><b>القوة الدافعة الكهربائية emf (ε)</b>: مصدر طاقة نقدر فيه نحافظ على <b>تيار ثابت</b> في دائرة <b>مغلقة</b>.</li>
+  <li><b>مصادر الـ emf</b>: <b>البطارية Battery</b> و <b>المولد Generator</b>. ومصدر الـ emf يوصف بأنه <b>"مضخة شحنات" Charge Pump</b>.</li>
+  <li><b>البطارية المثالية Ideal battery</b>: بطارية <b>ما لها مقاومة داخلية</b>. لو وصلناها بمقاومة R: جهد الأطراف terminal voltage = ε، يعني <b>ΔV = IR = ε</b>، والتيار <b>I = ε / R</b>.</li>
+  <li><b>البطارية الحقيقية Real battery</b>: لها <b>مقاومة داخلية r</b> (internal resistance).</li>
+  <li>معادلة الـ emf تصير: <b>ε = Ir + ΔV = Ir + IR</b> يعني <b>ε = I (R + r)</b>.</li>
+  <li><b>جهد الأطراف</b>: <b>ΔV = ε − Ir</b>. و<b>التيار</b>: <b>I = ε / (R + r)</b>.</li>
+  <li><b>القدرة</b>: على مقاومة الحمل <b>P_R = I²R</b>، وعلى المقاومة الداخلية <b>P_r = I²r</b>، واللي تعطيه البطارية <b>P = P_R + P_r</b>.</li></ul>
+ <h4>مثال السلايد 5: جهد أطراف البطارية</h4><p>ε = 12.0 V و r = 0.05 Ω و R = 3.0 Ω:</p><ul><li>I = 12 / (0.05 + 3) = <b>3.93 A</b></li><li>ΔV = 12 − 3.93 × 0.05 = <b>11.8 V</b></li><li>P_R = (3.93)² × 3 = <b>46.3 W</b> ، P_r = (3.93)² × 0.05 = <b>0.772 W</b> ، P = P_R + P_r = <b>47.072 W</b></li></ul>
+ <h4>مثال السلايد 6</h4><p>بطارية ε = 15.0 V، جهد أطرافها 11.6 V وهي تعطي 20.0 W لمقاومة حمل R:</p><ul><li>(a) P = (ΔV)² / R ← 20.0 = (11.6)² / R ← <b>R = 6.73 Ω</b></li><li>(b) ΔV = IR ← 11.6 = I (6.73) ← I = 1.72 A. ومن ε = IR + Ir ← 15.0 = 11.6 + (1.72) r ← <b>r = 1.97 Ω</b></li></ul>`,
+ `<ul><li><b>Electromotive force emf (ε)</b>: a source of energy through which a <b>constant current</b> can be maintained in a <b>closed</b> circuit.</li>
+  <li><b>emf sources</b>: the <b>battery</b> and the <b>generator</b>. An emf source is a <b>"charge pump"</b>.</li>
+  <li><b>Ideal battery</b>: a battery that has <b>no internal resistance</b>. Connected to a resistor R, its terminal voltage equals ε: <b>ΔV = IR = ε</b>, and <b>I = ε / R</b>.</li>
+  <li><b>Real battery</b>: a battery that has an <b>internal resistance r</b>.</li>
+  <li>The emf equation becomes <b>ε = Ir + ΔV = Ir + IR</b>, so <b>ε = I (R + r)</b>.</li>
+  <li><b>Terminal voltage</b>: <b>ΔV = ε − Ir</b>. <b>Current</b>: <b>I = ε / (R + r)</b>.</li>
+  <li><b>Power</b>: to the load <b>P_R = I²R</b>, to the internal resistance <b>P_r = I²r</b>, delivered by the battery <b>P = P_R + P_r</b>.</li></ul>
+ <h4>Slide 5 example: terminal voltage of a battery</h4><p>ε = 12.0 V, r = 0.05 Ω, R = 3.0 Ω:</p><ul><li>I = 12 / (0.05 + 3) = <b>3.93 A</b></li><li>ΔV = 12 − 3.93 × 0.05 = <b>11.8 V</b></li><li>P_R = (3.93)² × 3 = <b>46.3 W</b>, P_r = (3.93)² × 0.05 = <b>0.772 W</b>, P = P_R + P_r = <b>47.072 W</b></li></ul>
+ <h4>Slide 6 example</h4><p>A battery of emf 15.0 V has a terminal voltage of 11.6 V while delivering 20.0 W to a load resistor R:</p><ul><li>(a) P = (ΔV)² / R → 20.0 = (11.6)² / R → <b>R = 6.73 Ω</b></li><li>(b) ΔV = IR → 11.6 = I (6.73) → I = 1.72 A; ε = IR + Ir → 15.0 = 11.6 + (1.72) r → <b>r = 1.97 Ω</b></li></ul>`),
+ how:A(`<h4>مثالية ولا حقيقية؟</h4><p>لو السؤال ما ذكر مقاومة داخلية ← مثالية: ΔV = ε و I = ε/R. لو فيه r ← حقيقية: I = ε/(R + r) أول، بعدها ΔV = ε − Ir.</p><h4>القدرة</h4><p>قدرة البطارية = قدرة الحمل + قدرة المقاومة الداخلية.</p>`,
+        `<h4>Ideal or real?</h4><p>No internal resistance given → ideal: ΔV = ε and I = ε/R. With r → real: first I = ε/(R + r), then ΔV = ε − Ir.</p><h4>Power</h4><p>Battery power = load power + internal-resistance power.</p>`),
+ code:`ideal:  ΔV = IR = ε        I = ε / R
+real:   ε = I (R + r)      ΔV = ε − Ir      I = ε / (R + r)
+ε = 12.0 V, r = 0.05 Ω, R = 3.0 Ω  →  I = 3.93 A ,  ΔV = 11.8 V
+P_R = I²R = 46.3 W ,  P_r = I²r = 0.772 W ,  P = 47.072 W`,
+ fmt:[['ideal','ΔV = ε'],['real','ΔV = ε − Ir'],['I','ε / (R + r)'],['P','P_R + P_r']],
+ demoTip:A('اكتب ε و r و R (مثال السلايد 5). خل r = 0 للبطارية المثالية.','Enter ε, r and R (the slide 5 example). Set r = 0 for an ideal battery.'),
+ demo:{type:'sim',fn:'bat',preset:{e:12,r:0.05,R:3}},
+ errIntro:A('أخطاء مشهورة:','Classic mistakes:'),
+ errs:[['ΔV = ε + Ir',A('ΔV = ε − Ir','ΔV = ε − Ir')],[A('I = ε / R للبطارية الحقيقية','I = ε / R for a real battery'),'I = ε / (R + r)'],[A('قدرة البطارية = I²R بس','battery power = I²R only'),A('P = P_R + P_r = I²R + I²r','P = P_R + P_r = I²R + I²r')]],
+ exam:[A('مصدر الـ emf: مصدر طاقة يحافظ على تيار ثابت في دائرة مغلقة، مثل البطارية والمولد، ويوصف بأنه "مضخة شحنات" `charge pump`','An emf source keeps a constant current in a closed circuit; batteries and generators are emf sources; it is a "charge pump"'),A('البطارية المثالية: ما لها مقاومة داخلية، فجهد أطرافها `ΔV = IR = ε` والتيار `I = ε / R`','Ideal battery: no internal resistance, so `ΔV = IR = ε` and `I = ε / R`'),A('البطارية الحقيقية: لها مقاومة داخلية r، و `ε = I (R + r)`','Real battery: internal resistance r, and `ε = I (R + r)`'),A('جهد الأطراف `ΔV = ε − Ir`، والتيار `I = ε / (R + r)`','Terminal voltage `ΔV = ε − Ir`; current `I = ε / (R + r)`'),A('القدرة: `P_R = I²R` للحمل و `P_r = I²r` للمقاومة الداخلية، وقدرة البطارية `P = P_R + P_r`','Power: `P_R = I²R` to the load, `P_r = I²r` to the internal resistance, battery `P = P_R + P_r`'),A('مثال: ε = 12 V و r = 0.05 Ω و R = 3 Ω يعطي `I = 3.93 A` و `ΔV = 11.8 V`','Example: ε = 12 V, r = 0.05 Ω, R = 3 Ω gives `I = 3.93 A` and `ΔV = 11.8 V`')],
+ quiz:[
+  ['A constant current can be maintained in a closed circuit through the use of a source of energy called:',['an emf','a resistor','a junction','a load'],0,'Slide 2.','sl'],
+  ['An ideal battery is a battery that:',['has no internal resistance','has a large internal resistance','has no emf','gives no current'],0,'Slide 3.','sl'],
+  ['For a real battery with internal resistance r, the terminal voltage is:',['ΔV = ε − Ir','ΔV = ε + Ir','ΔV = Ir','ΔV = ε / R'],0,'Slide 4.','sl'],
+  ['For a real battery connected to a load R, the current is:',['I = ε / (R + r)','I = ε / R','I = ε (R + r)','I = (R + r) / ε'],0,'ε = I (R + r).','sl'],
+  ['A battery has ε = 12.0 V and r = 0.05 Ω, connected to a 3.0 Ω load. The current is:',['3.93 A','4.00 A','240 A','0.25 A'],0,'I = 12 / (0.05 + 3).','sl'],
+  ['Same battery: the terminal voltage is:',['11.8 V','12.0 V','0.197 V','11.0 V'],0,'ΔV = 12 − 3.93 × 0.05.','sl'],
+  ['Same battery: the power delivered by the battery is:',['47.1 W','46.3 W','0.772 W','144 W'],0,'P = P_R + P_r = 46.3 + 0.772.','sl'],
+  ['A 15.0 V battery has a terminal voltage of 11.6 V while delivering 20.0 W to a load R. The value of R is:',['6.73 Ω','0.75 Ω','11.25 Ω','1.97 Ω'],0,'R = (11.6)² / 20.0.','sl'],
+  ['For an ideal battery connected to a resistor, the terminal voltage equals the emf of the battery.',TF,0,'Slide 3: ΔV = IR = ε.','sl'],
+  ['When a real battery delivers a current, its terminal voltage is greater than its emf.',TF,1,'ΔV = ε − Ir, so the terminal voltage is less than ε.','sl']],
+ task:{kind:'num',src:'sl',prompt:A('مثال السلايد 6: بطارية ε = 15.0 V، جهد أطرافها 11.6 V وهي تعطي 20.0 W لمقاومة حمل R.\nاكتب: R ثم التيار I ثم المقاومة الداخلية r.','Slide 6 example: a battery of emf 15.0 V has a terminal voltage of 11.6 V while delivering 20.0 W to a load R.\nWrite R, then the current I, then the internal resistance r.'),
+  nums:[['R',6.73,'Ω'],['I',1.72,'A'],['r',1.97,'Ω']],ph:'R\nI\nr',sol:'P = (ΔV)² / R → R = (11.6)² / 20.0 = 6.73 Ω\nΔV = IR → I = 11.6 / 6.73 = 1.72 A\nε = IR + Ir → 15.0 = 11.6 + 1.72 r → r = 1.97 Ω'}},
+
+/* 2 ---------------------------------------------------------------- */
+{slide:A('سلايد 7 إلى 12','Slides 7 to 12'),title:A('المقاومات على التوالي وعلى التوازي','Resistors in series and in parallel'),lang:'text',
+ idea:A('التوالي: نفس التيار في كل المقاومات والجهد يتقسم، و Req = R1 + R2 (أكبر من أي مقاومة). التوازي: نفس الجهد على كل المقاومات والتيار يتقسم، و 1/Req = 1/R1 + 1/R2 (أصغر من أصغر مقاومة).',
+        'Series: the same current in every resistor and the voltage divides; Req = R1 + R2 (greater than any resistor). Parallel: the same voltage across every resistor and the current divides; 1/Req = 1/R1 + 1/R2 (less than the least resistor).'),
+ what:A(`<div class="tblwrap"><table><thead><tr><th></th><th>التوالي Series</th><th>التوازي Parallel</th></tr></thead><tbody>
+ <tr><td>التيار</td><td dir="ltr">I = I₁ = I₂ (نفسه)</td><td dir="ltr">I = I₁ + I₂ (يتقسم)</td></tr>
+ <tr><td>الجهد</td><td dir="ltr">ΔV = ΔV₁ + ΔV₂ (يتقسم)</td><td dir="ltr">ΔV = ΔV₁ = ΔV₂ (نفسه)</td></tr>
+ <tr><td>المقاومة المكافئة</td><td dir="ltr">Req = R₁ + R₂ + … + Rₙ</td><td dir="ltr">1/Req = 1/R₁ + 1/R₂ + … + 1/Rₙ</td></tr>
+ <tr><td>مقارنة</td><td>دايماً <b>أكبر</b> من أي مقاومة فيها</td><td>دايماً <b>أقل</b> من أصغر مقاومة فيها</td></tr>
+ <tr><td>n مقاومات متساوية</td><td dir="ltr">Req = nR</td><td dir="ltr">1/Req = n/R</td></tr></tbody></table></div>
+ <ul><li><b>التوالي Serial combination</b>: التيار في المقاومتين <b>نفسه</b>، وفرق جهد البطارية <b>يتقسم</b> بينهم: ΔV = I₁R₁ + I₂R₂ = I (R₁ + R₂). نقدر نبدلهم بمقاومة وحدة مكافئة <b>Req</b> بحيث <b>ΔV = I Req</b> و <b>Req = R₁ + R₂</b>.</li>
+  <li><b>التوازي Parallel combination</b>: فرق الجهد على المقاومتين <b>نفسه</b>، والتيار الكلي <b>يتقسم</b> بينهم: I = ΔV₁/R₁ + ΔV₂/R₂ = ΔV (1/R₁ + 1/R₂). ومع ΔV = I Req ← <b>1/Req = 1/R₁ + 1/R₂</b>.</li></ul>
+ <h4>مثال السلايد 11: أوجد المقاومة المكافئة</h4><ul><li>توالي: R_ab = 8 + 4 = <b>12 Ω</b></li><li>توازي: 1/R_bc = 1/3 + 1/6 = 1/2 ← <b>R_bc = 2 Ω</b></li><li>توالي مرة ثانية: R_ac = R_ab + R_bc = 12 + 2 = <b>14 Ω</b></li></ul>
+ <h4>مثال السلايد 12: ثلاث مقاومات على التوازي</h4><p>3.0 Ω و 6.0 Ω و 9.0 Ω على التوازي، وفرق الجهد بين a و b = 18 V:</p><ul><li>(a) I₁ = 18/3 = <b>6 A</b> ، I₂ = 18/6 = <b>3 A</b> ، I₃ = 18/9 = <b>2 A</b></li><li>(b) 1/Req = 1/3 + 1/6 + 1/9 ← <b>Req = 18/11 = 1.636 Ω</b></li><li>(c) القدرة الكلية P = (ΔV)² / Req = (18)² / 1.636 = <b>198 W</b></li></ul>`,
+ `<div class="tblwrap"><table><thead><tr><th></th><th>Series</th><th>Parallel</th></tr></thead><tbody>
+ <tr><td>Current</td><td>I = I₁ = I₂ (the same)</td><td>I = I₁ + I₂ (divided)</td></tr>
+ <tr><td>Voltage</td><td>ΔV = ΔV₁ + ΔV₂ (divided)</td><td>ΔV = ΔV₁ = ΔV₂ (the same)</td></tr>
+ <tr><td>Equivalent resistance</td><td>Req = R₁ + R₂ + … + Rₙ</td><td>1/Req = 1/R₁ + 1/R₂ + … + 1/Rₙ</td></tr>
+ <tr><td>Comparison</td><td>always <b>greater</b> than any individual resistance</td><td>always <b>less</b> than the least resistance in the group</td></tr>
+ <tr><td>n identical resistors</td><td>Req = nR</td><td>1/Req = n/R</td></tr></tbody></table></div>
+ <ul><li><b>Serial combination</b>: the current in the two resistors is <b>the same</b>, and the potential difference across the battery is <b>divided</b> between them: ΔV = I₁R₁ + I₂R₂ = I (R₁ + R₂). We can replace them with a single equivalent resistance <b>Req</b>: <b>ΔV = I Req</b>, <b>Req = R₁ + R₂</b>.</li>
+  <li><b>Parallel combination</b>: the potential difference across the two resistors is <b>the same</b>, and the total current is <b>divided</b> between them: I = ΔV₁/R₁ + ΔV₂/R₂ = ΔV (1/R₁ + 1/R₂). With ΔV = I Req: <b>1/Req = 1/R₁ + 1/R₂</b>.</li></ul>
+ <h4>Slide 11 example: find the equivalent resistance</h4><ul><li>Series: R_ab = 8 + 4 = <b>12 Ω</b></li><li>Parallel: 1/R_bc = 1/3 + 1/6 = 1/2 → <b>R_bc = 2 Ω</b></li><li>Series again: R_ac = R_ab + R_bc = 12 + 2 = <b>14 Ω</b></li></ul>
+ <h4>Slide 12 example: three resistors in parallel</h4><p>3.0 Ω, 6.0 Ω and 9.0 Ω in parallel with 18 V between a and b:</p><ul><li>(a) I₁ = 18/3 = <b>6 A</b>, I₂ = 18/6 = <b>3 A</b>, I₃ = 18/9 = <b>2 A</b></li><li>(b) 1/Req = 1/3 + 1/6 + 1/9 → <b>Req = 18/11 = 1.636 Ω</b></li><li>(c) Total power P = (ΔV)² / Req = (18)² / 1.636 = <b>198 W</b></li></ul>`),
+ warn:A('<b>ملاحظة:</b> في مثال السلايد 11 السؤال مكتوب "بين النقطتين a و b"، والحل والرسم للمجموعة كاملة من a إلى c، وآخر سطر مكتوب R_ac = R_ab + R_ac. <b>والأدق</b> R_ac = R_ab + R_bc = 12 + 2 = 14 Ω، وهو نفس الجواب النهائي في السلايد.',
+        '<b>Note:</b> in the slide 11 example the question says "between points a and b", while the solution and the figure are for the whole combination from a to c, and the last line reads R_ac = R_ab + R_ac. <b>More precisely</b> R_ac = R_ab + R_bc = 12 + 2 = 14 Ω, which is the slide’s final answer.'),
+ how:A(`<h4>اختصر خطوة خطوة</h4><p>مثل مثال السلايد 11: اجمع اللي على التوالي، بعدها احسب اللي على التوازي، بعدها اجمع على التوالي مرة ثانية.</p><h4>مقاومتين على التوازي بس</h4><p>1/Req = 1/R₁ + 1/R₂ وبعدها اقلب: Req = 1 ÷ (المجموع). لا تنسى تقلب!</p>`,
+        `<h4>Reduce step by step</h4><p>Like the slide 11 example: add the series ones, then work out the parallel ones, then add in series again.</p><h4>Two resistors in parallel</h4><p>1/Req = 1/R₁ + 1/R₂, then invert: Req = 1 ÷ (the sum). Do not forget to invert!</p>`),
+ code:`series:    I = I₁ = I₂     ΔV = ΔV₁ + ΔV₂     Req = R₁ + R₂ + … + Rₙ     n identical: Req = nR
+parallel:  ΔV = ΔV₁ = ΔV₂   I = I₁ + I₂       1/Req = 1/R₁ + 1/R₂ + …     n identical: 1/Req = n/R
+8 + 4 = 12 Ω ;  1/3 + 1/6 = 1/2 → 2 Ω ;  12 + 2 = 14 Ω
+3 ∥ 6 ∥ 9 on 18 V: 6 A, 3 A, 2 A ;  Req = 18/11 = 1.636 Ω ;  P = 18² / 1.636 = 198 W`,
+ fmt:[['series','Req = R₁ + R₂'],['parallel','1/Req = 1/R₁ + 1/R₂'],['n series','nR'],['n parallel','R/n']],
+ demoTip:A('الشبكة: s( ) توالي و p( ) توازي. هذا مثال السلايد 11، واكتب ΔV لو تبي التيار في كل مقاومة.','Network: s( ) series and p( ) parallel. This is the slide 11 example; enter ΔV to get the current in each resistor.'),
+ demo:{type:'sim',fn:'res',preset:{n:'s(R1=8,R2=4,p(R3=3,R4=6))',v:''}},
+ errIntro:A('أخطاء مشهورة:','Classic mistakes:'),
+ errs:[[A('1/Req = 1/3 + 1/6 = 1/2 ← Req = 1/2 Ω','1/Req = 1/3 + 1/6 = 1/2 → Req = 1/2 Ω'),A('اقلب: Req = 2 Ω','Invert: Req = 2 Ω')],[A('التوازي: التيار نفسه في كل مقاومة','parallel: the same current in each resistor'),A('الجهد نفسه والتيار يتقسم','The voltage is the same; the current divides')],[A('مقاومة التوالي المكافئة أصغر من أي مقاومة','the series Req is less than any resistor'),A('أكبر من أي مقاومة (الأصغر هي التوازي)','Greater than any resistor (parallel is the smaller one)')]],
+ exam:[A('التوالي: نفس التيار `I = I₁ = I₂`، والجهد يتقسم `ΔV = ΔV₁ + ΔV₂`','Series: the same current `I = I₁ = I₂`; the voltage divides `ΔV = ΔV₁ + ΔV₂`'),A('مقاومة التوالي: `Req = R₁ + R₂ + … + Rₙ`، ودايماً أكبر من أي مقاومة، و n متساوية `Req = nR`','Series: `Req = R₁ + R₂ + … + Rₙ`, always greater than any resistor; n identical `Req = nR`'),A('التوازي: نفس الجهد `ΔV = ΔV₁ = ΔV₂`، والتيار يتقسم `I = I₁ + I₂`','Parallel: the same voltage `ΔV = ΔV₁ = ΔV₂`; the current divides `I = I₁ + I₂`'),A('مقاومة التوازي: `1/Req = 1/R₁ + 1/R₂ + … + 1/Rₙ`، ودايماً أقل من أصغر مقاومة، و n متساوية `1/Req = n/R`','Parallel: `1/Req = 1/R₁ + 1/R₂ + … + 1/Rₙ`, always less than the least resistor; n identical `1/Req = n/R`'),A('مثال: 8 و 4 توالي = `12 Ω`، و 3 و 6 توازي = `2 Ω`، والكل `14 Ω`','Example: 8 and 4 in series = `12 Ω`; 3 and 6 in parallel = `2 Ω`; the whole `14 Ω`'),A('3 و 6 و 9 توازي على 18 V: التيارات `6 A` و `3 A` و `2 A`، و `Req = 1.636 Ω`، و `P = (ΔV)²/Req = 198 W`','3, 6 and 9 Ω in parallel on 18 V: `6 A`, `3 A`, `2 A`; `Req = 1.636 Ω`; `P = (ΔV)²/Req = 198 W`')],
+ quiz:[
+  ['For a series combination of resistors, the current in the resistors is:',['the same','divided between them','zero','larger in the larger resistor'],0,'Slide 7.','sl'],
+  ['For a parallel combination of resistors, the potential difference across the resistors is:',['the same','divided between them','zero','larger across the larger resistor'],0,'Slide 9.','sl'],
+  ['The equivalent resistance of a serial combination is always:',['greater than any individual resistance','less than the least resistance','equal to the least resistance','zero'],0,'Slide 8.','sl'],
+  ['The equivalent resistance of a parallel combination is always:',['less than the least resistance in the group','greater than any individual resistance','equal to the largest resistance','the sum of the resistances'],0,'Slide 10.','sl'],
+  ['8.0 Ω and 4.0 Ω are in series, and this pair is in series with 3.0 Ω and 6.0 Ω in parallel. The equivalent resistance of the whole combination is:',['14 Ω','21 Ω','12 Ω','2 Ω'],0,'12 + 2.','sl'],
+  ['3.0 Ω, 6.0 Ω and 9.0 Ω are in parallel with 18 V across them. The current in the 3.0 Ω resistor is:',['6 A','2 A','3 A','54 A'],0,'I = 18 / 3.','sl'],
+  ['Same circuit: the equivalent resistance is:',['1.636 Ω','18 Ω','0.611 Ω','11 Ω'],0,'1/Req = 1/3 + 1/6 + 1/9 = 11/18.','sl'],
+  ['Same circuit: the total power delivered by the battery is:',['198 W','18 W','324 W','108 W'],0,'P = (18)² / 1.636.','sl'],
+  ['For n identical resistors in series, Req = nR.',TF,0,'Slide 8.','sl'],
+  ['For n identical resistors in parallel, Req = nR.',TF,1,'For parallel: 1/Req = n/R, so Req = R/n.','sl']],
+ task:{kind:'num',src:'sl',prompt:A('مثال السلايد 12: 3.0 Ω و 6.0 Ω و 9.0 Ω على التوازي، وفرق الجهد بين a و b = 18 V.\nاكتب: I₁ ثم I₂ ثم I₃ ثم Req ثم القدرة الكلية P.','Slide 12 example: 3.0 Ω, 6.0 Ω and 9.0 Ω in parallel, 18 V between a and b.\nWrite I₁, I₂, I₃, then Req, then the total power P.'),
+  nums:[['I₁',6,'A'],['I₂',3,'A'],['I₃',2,'A'],['Req',1.636,'Ω'],['P',198,'W']],ph:'6\n3\n...',sol:'I₁ = 18/3 = 6 A ; I₂ = 18/6 = 3 A ; I₃ = 18/9 = 2 A\n1/Req = 1/3 + 1/6 + 1/9 = 11/18 → Req = 1.636 Ω\nP = (ΔV)² / Req = 324 / 1.636 = 198 W'}},
+
+/* 3 ---------------------------------------------------------------- */
+{slide:A('سلايد 13 إلى 17','Slides 13 to 17'),title:A('قاعدتا كيرشوف ومثال الدائرة ذات الحلقة الواحدة','Kirchhoff’s rules and the single-loop example'),lang:'text',
+ idea:A('قاعدة الوصلة: مجموع التيارات الداخلة لأي وصلة = مجموع الخارجة. قاعدة الحلقة: مجموع فروق الجهد حول أي حلقة مغلقة = صفر. وإذا طلع التيار سالب فاتجاهه عكس اللي افترضناه.',
+        'Junction rule: the currents entering any junction equal the currents leaving it. Loop rule: the potential differences around any closed loop add to zero. A negative current means its direction is opposite to the assigned one.'),
+ what:A(`<ul><li><b>القاعدة الأولى: قاعدة الوصلة Junction Rule</b>: مجموع التيارات <b>الداخلة</b> لأي وصلة junction في الدائرة لازم يساوي مجموع التيارات <b>الخارجة</b> منها: <b>ΣI_in = ΣI_out</b>. مثال السلايد: <b>I₁ = I₂ + I₃</b>.</li>
+  <li><b>القاعدة الثانية: قاعدة الحلقة Loop Rule</b>: مجموع فروق الجهد عبر كل العناصر حول أي <b>حلقة مغلقة</b> closed loop لازم يساوي <b>صفر</b>: <b>ΣΔV = 0</b>، و <b>ΔV = V_b − V_a</b> (من a إلى b).</li></ul>
+ <div class="tblwrap"><table><thead><tr><th>العنصر واتجاه المرور من a إلى b</th><th>ΔV</th></tr></thead><tbody>
+ <tr><td>(a) مقاومة، نمشي <b>مع</b> اتجاه التيار</td><td dir="ltr">ΔV = −IR</td></tr>
+ <tr><td>(b) مقاومة، نمشي <b>عكس</b> اتجاه التيار</td><td dir="ltr">ΔV = +IR</td></tr>
+ <tr><td>(c) بطارية، من القطب <b>السالب إلى الموجب</b></td><td dir="ltr">ΔV = +ε</td></tr>
+ <tr><td>(d) بطارية، من القطب <b>الموجب إلى السالب</b></td><td dir="ltr">ΔV = −ε</td></tr></tbody></table></div>
+ <h4>خطوات الحل Problem-Solving Hints</h4><ol><li>ارسم الدائرة، واكتب عليها كل الكميات المعلومة والمجهولة.</li><li>لازم تحدد اتجاه للتيار في كل فرع branch من الدائرة.</li><li>طبّق قاعدة الوصلة على أي وصلة تعطيك معادلة جديدة.</li><li>طبّق قاعدة الحلقة على عدد الحلقات اللي تحتاجه عشان تحل المجاهيل.</li><li>عدد المعادلات لازم يساوي عدد المجاهيل.</li><li>حل المعادلات مع بعض (simultaneously) وطلّع المجاهيل.</li></ol>
+ <h4>مثال السلايد 16 و 17: دائرة بحلقة وحدة</h4><p>ε₁ = 6.0 V و ε₂ = 12 V و R₁ = 8.0 Ω و R₂ = 10 Ω في حلقة وحدة abcda:</p><ul><li>قاعدة الوصلة: <b>ما فيه وصلات</b>، فالتيار نفسه في كل العناصر.</li><li>قاعدة الحلقة abcda: ε₁ − IR₁ − ε₂ − IR₂ = 0 ← 6 − 8I − 12 − 10I = 0 ← −6 − 18I = 0 ← <b>I = −6/18 = −0.33 A</b>.</li><li>الإشارة السالبة معناها إن <b>اتجاه التيار عكس الاتجاه اللي افترضناه</b>.</li><li>القدرة: P₁ = I²R₁ = (0.333)² × 8 = <b>0.89 W</b> ، P₂ = I²R₂ = (0.333)² × 10 = <b>1.11 W</b> ، والمجموع P = 0.89 + 1.11 = <b>2 W</b>.</li><li>قدرة بطارية 12 V: <b>P = Iε = (0.33)(12) = 4 W</b>. <b>نصفها</b> يروح للمقاومات، و<b>النص الثاني</b> يشحن بطارية 6 V.</li></ul>`,
+ `<ul><li><b>First rule: Junction Rule</b>: the sum of the currents <b>entering</b> any junction in a circuit must equal the sum of the currents <b>leaving</b> that junction: <b>ΣI_in = ΣI_out</b>. Slide example: <b>I₁ = I₂ + I₃</b>.</li>
+  <li><b>Second rule: Loop Rule</b>: the sum of the potential differences across all elements around any <b>closed</b> circuit loop must be <b>zero</b>: <b>ΣΔV = 0</b>, with <b>ΔV = V_b − V_a</b> (from a to b).</li></ul>
+ <div class="tblwrap"><table><thead><tr><th>Element, crossed from a to b</th><th>ΔV</th></tr></thead><tbody>
+ <tr><td>(a) resistor, moving <b>with</b> the current</td><td>ΔV = −IR</td></tr>
+ <tr><td>(b) resistor, moving <b>against</b> the current</td><td>ΔV = +IR</td></tr>
+ <tr><td>(c) battery, from the <b>− to the +</b> terminal</td><td>ΔV = +ε</td></tr>
+ <tr><td>(d) battery, from the <b>+ to the −</b> terminal</td><td>ΔV = −ε</td></tr></tbody></table></div>
+ <h4>Problem-Solving Hints</h4><ol><li>Draw a circuit diagram, and label all the known and unknown quantities.</li><li>You must assign a direction to the current in each branch in the circuit.</li><li>Apply the Junction Rule to any junction in the circuit that provides a new equation.</li><li>Apply the Loop Rule to as many loops in the circuit as are needed to solve for the unknowns.</li><li>The number of equations must equal the number of unknowns.</li><li>Solve the equations simultaneously for the unknown quantities.</li></ol>
+ <h4>Slides 16 and 17: a single-loop circuit</h4><p>ε₁ = 6.0 V, ε₂ = 12 V, R₁ = 8.0 Ω and R₂ = 10 Ω in one loop abcda:</p><ul><li>Junction rule: <b>no junctions</b>, so the current is the same in all elements.</li><li>Loop rule abcda: ε₁ − IR₁ − ε₂ − IR₂ = 0 → 6 − 8I − 12 − 10I = 0 → −6 − 18I = 0 → <b>I = −6/18 = −0.33 A</b>.</li><li>The negative sign means the <b>direction of the current is opposite to the assigned direction</b>.</li><li>Power: P₁ = I²R₁ = (0.333)² × 8 = <b>0.89 W</b>, P₂ = I²R₂ = (0.333)² × 10 = <b>1.11 W</b>, total P = 0.89 + 1.11 = <b>2 W</b>.</li><li>The 12 V battery: <b>P = Iε = (0.33)(12) = 4 W</b>. <b>Half</b> of it goes to the resistors and the <b>other half</b> charges the 6 V battery.</li></ul>`),
+ warn:A('<b>ملاحظة:</b> في السلايد 17 السطر الثاني مكتوب P₁ = 1.11 W. <b>والأدق</b> P₂ = 1.11 W (قدرة المقاومة R₂ = 10 Ω)، و P₁ = 0.89 W.',
+        '<b>Note:</b> on slide 17 the second line reads P₁ = 1.11 W. <b>More precisely</b> it is P₂ = 1.11 W (the power in R₂ = 10 Ω), while P₁ = 0.89 W.'),
+ how:A(`<h4>إشارات قاعدة الحلقة</h4><p>مقاومة مع التيار ← −IR، وعكسه ← +IR. بطارية من − إلى + ← +ε، ومن + إلى − ← −ε.</p><h4>التيار طلع سالب؟</h4><p>الحل صحيح، بس اتجاه التيار الحقيقي عكس اللي افترضته. وفي القدرة استخدم المقدار (I² ما تفرق معه الإشارة).</p>`,
+        `<h4>Loop-rule signs</h4><p>Resistor with the current → −IR; against it → +IR. Battery from − to + → +ε; from + to − → −ε.</p><h4>A negative current?</h4><p>The solution is right; the real current is opposite to the assigned direction. For power use the magnitude (I² ignores the sign).</p>`),
+ code:`junction:  ΣI_in = ΣI_out        I₁ = I₂ + I₃
+loop:      ΣΔV = 0 (closed loop)   ΔV = V_b − V_a
+resistor with I: −IR   against I: +IR   battery − → +: +ε   + → −: −ε
+abcda: ε₁ − IR₁ − ε₂ − IR₂ = 0 → 6 − 8I − 12 − 10I = 0 → I = −0.33 A
+P₁ = 0.89 W , P₂ = 1.11 W , P (12 V) = Iε = 4 W`,
+ fmt:[['junction','ΣI_in = ΣI_out'],['loop','ΣΔV = 0'],['R with I','−IR'],['− → +','+ε']],
+ demoTip:A('حدد ΔV لكل عنصر وأنت ماشي من a إلى b (السلايد 14).','Choose ΔV for each element as you move from a to b (slide 14).'),
+ demo:{type:'sort',opts:['ΔV = −IR','ΔV = +IR','ΔV = +ε','ΔV = −ε'],items:[
+  [A('مقاومة، وأنت ماشي مع اتجاه التيار','A resistor, moving with the current'),0,''],[A('مقاومة، وأنت ماشي عكس اتجاه التيار','A resistor, moving against the current'),1,''],
+  [A('بطارية، من القطب السالب إلى الموجب','A battery, from the − to the + terminal'),2,''],[A('بطارية، من القطب الموجب إلى السالب','A battery, from the + to the − terminal'),3,'']]},
+ errIntro:A('أخطاء مشهورة:','Classic mistakes:'),
+ errs:[[A('مقاومة مع اتجاه التيار ← +IR','resistor with the current → +IR'),'−IR'],[A('التيار طلع سالب ← الحل غلط','a negative current → the solution is wrong'),A('الاتجاه عكس المفترض بس','Only the direction is opposite to the assigned one')],[A('كل قدرة بطارية 12 V تروح للمقاومات','all the 12 V battery power goes to the resistors'),A('نصفها للمقاومات (2 W) ونصفها يشحن بطارية 6 V','Half to the resistors (2 W), half charges the 6 V battery')]],
+ exam:[A('قاعدة الوصلة: مجموع التيارات الداخلة لأي وصلة = مجموع الخارجة `ΣI_in = ΣI_out`، مثل `I₁ = I₂ + I₃`','Junction rule: currents entering a junction equal those leaving `ΣI_in = ΣI_out`, e.g. `I₁ = I₂ + I₃`'),A('قاعدة الحلقة: مجموع فروق الجهد حول أي حلقة مغلقة = صفر `ΣΔV = 0`، و `ΔV = V_b − V_a`','Loop rule: the potential differences around any closed loop add to zero `ΣΔV = 0`, with `ΔV = V_b − V_a`'),A('الإشارات: مقاومة مع التيار `−IR` وعكسه `+IR`، وبطارية من − إلى + `+ε` ومن + إلى − `−ε`','Signs: resistor with the current `−IR`, against it `+IR`; battery − to + `+ε`, + to − `−ε`'),A('خطوات الحل: ارسم وسمّ الكميات، حدد اتجاه التيار في كل فرع، طبّق الوصلة ثم الحلقة، عدد المعادلات = عدد المجاهيل، وحلها مع بعض','Steps: draw and label, assign a current direction in each branch, apply the junction then the loop rule, equations = unknowns, solve simultaneously'),A('التيار السالب: اتجاهه عكس اللي افترضناه، مثل `I = −0.33 A` في مثال الحلقة الوحدة','A negative current is opposite to the assigned direction, like `I = −0.33 A` in the single-loop example'),A('مثال الحلقة: `P₁ = 0.89 W` و `P₂ = 1.11 W` (المجموع `2 W`)، وبطارية 12 V تعطي `P = Iε = 4 W`، نصفها للمقاومات ونصفها يشحن بطارية 6 V','Single loop: `P₁ = 0.89 W`, `P₂ = 1.11 W` (total `2 W`); the 12 V battery gives `P = Iε = 4 W`, half to the resistors and half charging the 6 V battery')],
+ quiz:[
+  ['The junction rule states that:',['the sum of the currents entering any junction must equal the sum of the currents leaving that junction','the sum of the potential differences around any closed loop must be zero','the current is the same in all branches','the potential is the same at every junction'],0,'Slide 13.','sl'],
+  ['The loop rule states that:',['the sum of the potential differences across all elements around any closed circuit loop must be zero','the sum of the currents entering a junction is zero','the current in a loop is always positive','the emf equals the terminal voltage'],0,'Slide 14.','sl'],
+  ['At a junction, I₁ enters and I₂ and I₃ leave. Then:',['I₁ = I₂ + I₃','I₂ = I₁ + I₃','I₁ + I₂ + I₃ = 0','I₁ = I₂ − I₃'],0,'ΣI_in = ΣI_out.','sl'],
+  ['A resistor is crossed from a to b in the direction of the current. ΔV = V_b − V_a is:',['−IR','+IR','+ε','zero'],0,'Slide 14 (a).','sl'],
+  ['A battery is crossed from its − terminal to its + terminal. ΔV is:',['+ε','−ε','−IR','zero'],0,'Slide 14 (c).','sl'],
+  ['Single loop: ε₁ = 6.0 V, ε₂ = 12 V, R₁ = 8.0 Ω, R₂ = 10 Ω, with ε₁ − IR₁ − ε₂ − IR₂ = 0. The current is:',['−0.33 A','+1.0 A','−1.0 A','+0.33 A'],0,'−6 − 18I = 0.','sl'],
+  ['A negative value of the current found from Kirchhoff’s rules means:',['the direction of the current is opposite to the assigned direction','the circuit has no current','the loop rule was not used','the battery is ideal'],0,'Slide 16.','sl'],
+  ['Same circuit: the power delivered by the 12 V battery is:',['4 W','2 W','0.89 W','1.11 W'],0,'P = Iε = (0.33)(12).','sl'],
+  ['When solving with Kirchhoff’s rules, the number of equations must equal the number of unknowns.',TF,0,'Slide 15, hint 5.','sl'],
+  ['In the single-loop example, all the power delivered by the 12 V battery goes to the two resistors.',TF,1,'Only half (2 W) goes to the resistors; the other half charges the 6 V battery.','sl']],
+ task:{kind:'num',src:'sl',prompt:A('مثال السلايد 16 و 17: ε₁ = 6.0 V و ε₂ = 12 V و R₁ = 8.0 Ω و R₂ = 10 Ω في حلقة وحدة، ومعادلة الحلقة ε₁ − IR₁ − ε₂ − IR₂ = 0.\nاكتب: I (بإشارتها) ثم P₁ ثم P₂ ثم القدرة من بطارية 12 V.','Slides 16 and 17: ε₁ = 6.0 V, ε₂ = 12 V, R₁ = 8.0 Ω, R₂ = 10 Ω in one loop, with ε₁ − IR₁ − ε₂ − IR₂ = 0.\nWrite I (with its sign), P₁, P₂, then the power delivered by the 12 V battery.'),
+  nums:[['I',-0.3333,'A'],['P₁',0.889,'W'],['P₂',1.111,'W'],['P (12 V)',4,'W']],ph:'-0.33\n...',sol:'6 − 8I − 12 − 10I = 0 → −6 − 18I = 0 → I = −0.33 A (opposite to the assigned direction)\nP₁ = I²R₁ = (0.333)² × 8 = 0.89 W\nP₂ = I²R₂ = (0.333)² × 10 = 1.11 W\nP = Iε = (0.33)(12) = 4 W'}}
+];
+
+const TEST={mc:[
+ ['A constant current can be maintained in a closed circuit through the use of a source of energy called:',['an emf','a resistor','a junction','a load'],0,'','sl'],
+ ['Which of the following are emf sources?',['a battery and a generator','a resistor and a capacitor','a junction and a loop','a voltmeter and an ammeter'],0,'','sl'],
+ ['An emf source is described as a:',['charge pump','charge store','current divider','junction'],0,'','sl'],
+ ['An ideal battery of emf ε is connected to a resistor R. The current is:',['I = ε / R','I = εR','I = ε / (R + r)','I = R / ε'],0,'','sl'],
+ ['A battery has ε = 12.0 V and r = 0.05 Ω, connected to a 3.0 Ω load. The current is:',['3.93 A','4.00 A','240 A','0.25 A'],0,'','sl'],
+ ['3.0 Ω and 6.0 Ω are connected in parallel. Their equivalent resistance is:',['2 Ω','9 Ω','0.5 Ω','18 Ω'],0,'','sl'],
+ ['For more than two resistors in parallel, the equivalent resistance is given by:',['1/Req = 1/R₁ + 1/R₂ + … + 1/Rₙ','Req = R₁ + R₂ + … + Rₙ','Req = nR','Req = R₁R₂ … Rₙ'],0,'','sl'],
+ ['At a junction, I₁ enters and I₂ and I₃ leave. Then:',['I₁ = I₂ + I₃','I₂ = I₁ + I₃','I₁ + I₂ + I₃ = 0','I₁ = I₂ − I₃'],0,'','sl'],
+ ['A battery is crossed from its + terminal to its − terminal. ΔV is:',['−ε','+ε','+IR','zero'],0,'','sl'],
+ ['You must assign a direction to the current in each branch of the circuit before applying Kirchhoff’s rules.',TF,0,'','sl'],
+ ['The equivalent resistance of a serial combination is always less than any individual resistance.',TF,1,'','sl'],
+ ['In a parallel combination, the total current is divided between the resistors.',TF,0,'','sl']],
+ written:[
+ {kind:'num',src:'sl',head:'Example: terminal voltage of a battery (slide 5)',prompt:'A battery has an emf of 12.0 V and an internal resistance of 0.05 Ω. Its terminals are connected to a load resistance of 3.0 Ω.\na) the current  b) the terminal voltage  c) the power delivered to the load  d) the power delivered to the internal resistance  e) the power delivered by the battery',nums:[['I',3.93,'A'],['ΔV',11.8,'V'],['P_R',46.3,'W'],['P_r',0.772,'W'],['P',47.07,'W']],ph:'I\nΔV\nP_R\nP_r\nP',sol:'a) I = ε / (r + R) = 12 / 3.05 = 3.93 A\nb) ΔV = ε − Ir = 12 − 3.93 × 0.05 = 11.8 V\nc) P_R = I²R = (3.93)² × 3 = 46.3 W\nd) P_r = I²r = (3.93)² × 0.05 = 0.772 W\ne) P = P_R + P_r = 47.072 W'},
+ {kind:'num',src:'sl',head:'Example (slide 6)',prompt:'A battery has an emf of 15.0 V. The terminal voltage of the battery is 11.6 V when it is delivering 20.0 W of power to an external load resistor R.\na) the value of R  b) the current  c) the internal resistance of the battery',nums:[['R',6.73,'Ω'],['I',1.72,'A'],['r',1.97,'Ω']],ph:'R\nI\nr',sol:'a) P = (ΔV)² / R → R = (11.6)² / 20.0 = 6.73 Ω\nb) ΔV = IR → I = 11.6 / 6.73 = 1.72 A\nc) ε = IR + Ir → 15.0 = 11.6 + 1.72 r → r = 1.97 Ω'},
+ {kind:'num',src:'sl',head:'Example: three resistors in parallel (slide 12)',prompt:'Three resistors (3.0 Ω, 6.0 Ω, 9.0 Ω) are connected in parallel. A potential difference of 18 V is maintained between points a and b.\na) the current in each resistor  b) the equivalent resistance  c) the total power delivered by the battery',nums:[['I₁',6,'A'],['I₂',3,'A'],['I₃',2,'A'],['Req',1.636,'Ω'],['P',198,'W']],ph:'I₁\nI₂\nI₃\nReq\nP',sol:'a) I₁ = 18/3 = 6 A, I₂ = 18/6 = 3 A, I₃ = 18/9 = 2 A\nb) 1/Req = 1/3 + 1/6 + 1/9 → Req = 18/11 = 1.636 Ω\nc) P = (ΔV)² / Req = (18)² / 1.636 = 198 W'},
+ {kind:'num',src:'sl',head:'Example: a single-loop circuit (slides 16–17)',prompt:'A single-loop circuit: ε₁ = 6.0 V, ε₂ = 12 V, R₁ = 8.0 Ω and R₂ = 10 Ω. Around abcda: ε₁ − IR₁ − ε₂ − IR₂ = 0.\na) the current I (with its sign)  b) the power delivered to R₁  c) the power delivered to R₂  d) the power delivered by the 12 V battery',nums:[['I',-0.3333,'A'],['P₁',0.889,'W'],['P₂',1.111,'W'],['P',4,'W']],ph:'I\nP₁\nP₂\nP',sol:'a) 6 − 8I − 12 − 10I = 0 → I = −6/18 = −0.33 A (opposite to the assigned direction)\nb) P₁ = I²R₁ = (0.333)² × 8 = 0.89 W\nc) P₂ = I²R₂ = (0.333)² × 10 = 1.11 W\nd) P = Iε = (0.33)(12) = 4 W (half to the resistors, half charges the 6 V battery)'}
+]};
+
+return {num:'6',short:A('دوائر التيار المستمر','DC circuits'),title:A('دوائر التيار المستمر (Direct Current Circuits)','Direct Current Circuits'),
+ sub:A('القوة الدافعة الكهربائية والبطارية المثالية والحقيقية، المقاومات على التوالي والتوازي، وقاعدتا كيرشوف. 3 دروس.','Electromotive force, the ideal and the real battery, resistors in series and in parallel, and Kirchhoff’s rules. 3 lessons.'),
+ lessons:L,test:TEST,testNote:A('أسئلة من سلايدات الفصل 6 وأمثلتها.','Questions from the Chapter 6 slides and their examples.'),
+ ref:A(`<div class="tblwrap"><table><thead><tr><th>القانون</th><th>ملاحظة</th></tr></thead><tbody>
+ <tr><td dir="ltr">ΔV = IR = ε · I = ε/R</td><td>بطارية مثالية</td></tr><tr><td dir="ltr">ε = I(R + r) · ΔV = ε − Ir · I = ε/(R + r)</td><td>بطارية حقيقية</td></tr>
+ <tr><td dir="ltr">P_R = I²R · P_r = I²r · P = P_R + P_r</td><td>القدرة</td></tr><tr><td dir="ltr">Req = R₁ + R₂ + … · Req = nR</td><td>توالي: نفس التيار</td></tr>
+ <tr><td dir="ltr">1/Req = 1/R₁ + 1/R₂ + … · 1/Req = n/R</td><td>توازي: نفس الجهد</td></tr><tr><td dir="ltr">ΣI_in = ΣI_out · ΣΔV = 0</td><td>كيرشوف</td></tr></tbody></table></div>`,
+ `<div class="tblwrap"><table><thead><tr><th>Formula</th><th>Note</th></tr></thead><tbody>
+ <tr><td>ΔV = IR = ε · I = ε/R</td><td>Ideal battery</td></tr><tr><td>ε = I(R + r) · ΔV = ε − Ir · I = ε/(R + r)</td><td>Real battery</td></tr>
+ <tr><td>P_R = I²R · P_r = I²r · P = P_R + P_r</td><td>Power</td></tr><tr><td>Req = R₁ + R₂ + … · Req = nR</td><td>Series: same current</td></tr>
+ <tr><td>1/Req = 1/R₁ + 1/R₂ + … · 1/Req = n/R</td><td>Parallel: same voltage</td></tr><tr><td>ΣI_in = ΣI_out · ΣΔV = 0</td><td>Kirchhoff</td></tr></tbody></table></div>`)};
+})();
+
 /* ---------- exam models: Midterm (Ch 1–3) and Final (whole course) ----------
    Every model is different: past-exam questions are used once each, ordered by how often their topic
    appeared; then slide/notes examples; then exam-style review questions. Written problems: the past
@@ -5664,7 +6196,7 @@ const f3=SIMUI.f3;
 const PAST=['m47','f26','mA','eB','eC','eD','eE','eF','eG','eH'];
 /* how many different past papers asked about each lesson's topic */
 const lessonFreq=new Map();
-[CH1,CH2,CH3,CH4,CH5].forEach(ch=>ch.lessons.forEach(l=>{const s=new Set(l.quiz.map(q=>q[4]).filter(x=>PAST.includes(x)));lessonFreq.set(l,s.size)}));
+[CH1,CH2,CH3,CH4,CH5,CH6].forEach(ch=>ch.lessons.forEach(l=>{const s=new Set(l.quiz.map(q=>q[4]).filter(x=>PAST.includes(x)));lessonFreq.set(l,s.size)}));
 function pool(chs){const out=[],seen=new Set();
  chs.forEach(ch=>{ch.lessons.forEach(l=>l.quiz.forEach(q=>{if(seen.has(q[0]))return;seen.add(q[0]);const past=PAST.includes(q[4]);
    out.push({q:[q[0],q[1],q[2],q[3],q[4],past?Math.max(1,lessonFreq.get(l)):q[4]?undefined:0],rank:past?100+lessonFreq.get(l):q[4]?50:0,tf:q[1]===TF})}))});
@@ -5711,6 +6243,12 @@ function wWire(A,L,R,Vv,src){const I=Vv/R,rho=R*A/L,E=Vv/L,P=I*Vv;return {kind:'
   sol:`I = V/R = ${f3(I)} A\nρ = RA/L = ${f3(rho)} Ω·m\nE = V/L = ${f3(E)} V/m\nP = IV = ${f3(P)} W`}}
 function wRes(rho,L,Amm,Vv,src){const R=rho*L/(Amm*1e-6),I=Vv/R;return {kind:'num',src,head:'Resistance',prompt:`A ${Vv} V potential difference is maintained across ${L} m of wire with cross-sectional area ${Amm} mm² and resistivity ${f3(rho)} Ω·m. Find R, the current I and the power P.`,nums:[['R',R,'Ω'],['I',I,'A'],['P',I*Vv,'W']],ph:'R\nI\nP',
   sol:`R = ρL/A = ${f3(rho)} × ${L} / ${Amm}×10⁻⁶ = ${f3(R)} Ω\nI = V/R = ${f3(I)} A\nP = IV = ${f3(I*Vv)} W`}}
+function wBat(e,r,R,src){const I=e/(R+r),V=e-I*r,PR=I*I*R,Pr=I*I*r;return {kind:'num',src,ch:'6',head:'Battery with internal resistance',prompt:`A battery has an emf of ${e} V and an internal resistance of ${r} Ω. Its terminals are connected to a load resistance of ${R} Ω. Find:\na) the current  b) the terminal voltage  c) the power delivered to the load  d) the power delivered by the battery`,nums:[['I',I,'A'],['ΔV',V,'V'],['P_R',PR,'W'],['P',PR+Pr,'W']],ph:'I\nΔV\nP_R\nP',
+  sol:`I = ε / (R + r) = ${e} / (${R} + ${r}) = ${f3(I)} A\nΔV = ε − Ir = ${e} − ${f3(I)} × ${r} = ${f3(V)} V\nP_R = I²R = ${f3(PR)} W\nP = P_R + P_r = ${f3(PR)} + ${f3(Pr)} = ${f3(PR+Pr)} W`}}
+function wPar(Vv,Rs,src){const I=Rs.map(r=>Vv/r),Req=1/Rs.reduce((a,r)=>a+1/r,0),P=Vv*Vv/Req;return {kind:'num',src,ch:'6',head:'Resistors in parallel',prompt:`Resistors of ${Rs.map(r=>r+' Ω').join(', ')} are connected in parallel with ${Vv} V across them. Find:\na) the current in each resistor  b) the equivalent resistance  c) the total power delivered by the battery`,nums:[...I.map((x,k)=>['I'+(k+1),x,'A']),['Req',Req,'Ω'],['P',P,'W']],ph:[...I.map((x,k)=>'I'+(k+1)),'Req','P'].join('\n'),
+  sol:I.map((x,k)=>`I${k+1} = ${Vv} / ${Rs[k]} = ${f3(x)} A`).join('\n')+`\n1/Req = ${Rs.map(r=>'1/'+r).join(' + ')} → Req = ${f3(Req)} Ω\nP = (ΔV)² / Req = ${f3(P)} W`}}
+function wLoop(e1,e2,R1,R2,src){const I=(e1-e2)/(R1+R2),P1=I*I*R1,P2=I*I*R2;return {kind:'num',src,ch:'6',head:'Kirchhoff: a single-loop circuit',prompt:`A single-loop circuit has ε₁ = ${e1} V, ε₂ = ${e2} V, R₁ = ${R1} Ω and R₂ = ${R2} Ω. Around the loop abcda (assigned current direction): ε₁ − IR₁ − ε₂ − IR₂ = 0. Find:\na) the current I (with its sign)  b) the power delivered to R₁  c) the power delivered to R₂  d) the power delivered by the ${e2} V battery`,nums:[['I',I,'A'],['P₁',P1,'W'],['P₂',P2,'W'],['P',Math.abs(I)*e2,'W']],ph:'I\nP₁\nP₂\nP',
+  sol:`${e1} − ${R1}I − ${e2} − ${R2}I = 0 → I = ${f3(e1-e2)} / ${R1+R2} = ${f3(I)} A${I<0?' (opposite to the assigned direction)':''}\nP₁ = I²R₁ = ${f3(P1)} W\nP₂ = I²R₂ = ${f3(P2)} W\nP = |I| ε₂ = ${f3(Math.abs(I))} × ${e2} = ${f3(Math.abs(I)*e2)} W`}}
 const fromTest=(ch,head,src)=>{const w=ch.test.written.find(x=>x.head===head&&(!src||x.src===src));if(!w)throw new Error('missing written '+head);return Object.assign({},w)};
 
 /* ---------- MIDTERM (Ch 1–3), 20 marks: 6 MC + 2 TF + 4 written ---------- */
@@ -5730,6 +6268,9 @@ const midW=[
 /* ---------- FINAL (whole course), 40 marks: 8 MC + 4 TF + 6 written ---------- */
 const finPool=pool([CH4,CH5,CH1,CH2,CH3]).sort((a,b)=>b.rank-a.rank);
 const fMC=tiered(finPool.filter(x=>!x.tf),5,8),fTF=tiered(finPool.filter(x=>x.tf),5,4);
+/* Chapter 6 (DC circuits, added 2026-12-30): every final model also gets 2 MC + 1 TF from its lessons, lessons taken in turn */
+{const z6=tf=>{const per=CH6.lessons.map(l=>l.quiz.filter(q=>(q[1]===TF)===tf)),out=[];for(let i=0;i<10;i++)per.forEach(a=>{const q=a[i];if(q)out.push([q[0],q[1],q[2],q[3],q[4],q[4]?undefined:0])});return out};
+ const m6=z6(false),t6=z6(true);fMC.forEach((m,k)=>m.push(...m6.slice(k*2,k*2+2)));fTF.forEach((m,k)=>m.push(...t6.slice(k,k+1)))}
 const finW=[
  {part:'Vectors',marks:6,title:A('المتجهات','Vectors'),v:[wComb([6,-4],[-3,8],4,3,'f26'),fromTest(CH1,'Question 2 (6 points)'),wComb([2,3],[-1,4],3,2),wComb([-5,2],[4,-3],2,1),wComb([1,7],[3,-2],2,3)]},
  {part:'Electric charges',marks:6,title:A('الشحنات والمجال','Charges and field'),v:[fromTest(CH2,'Question 3 [6 marks]','f26'),wForce('q1 10 -1 0\nq2 20 0 0\nq3 -30 2 0','q1','mA'),wField('q1 4 0 3\nq2 -8 0 0',4,0,'nt'),wForce('q1 5 0 0\nq2 -2 0 0.1\nq3 5 0.1 0.1','q3','nt'),wField('q1 -6 0 0.3\nq2 5 0.4 0',0,0)]},
@@ -5741,7 +6282,8 @@ const finW=[
    wNet('s(Cx=4,p(Cy=6,Cz=2))',12,'Cx = 4 μF is in series with the parallel pair Cy = 6 μF and Cz = 2 μF.','eH',['Cy']),
    wNet('p(C1=4,s(C2=7,C3=5),C4=6)',12,'Between a and b: 4.0 μF, 6.0 μF and (7.0 μF in series with 5.0 μF) are all in parallel.','eE'),
    wNet('s(p(s(C1=15,C2=3),C3=6),C4=20)',15,'15 μF and 3 μF in series; that pair is in parallel with 6 μF; the group is in series with 20 μF.','sl',['C3'])]},
- {part:'Current, resistance and power',marks:6,title:A('التيار والمقاومة','Current and resistance'),v:[wWire(2.5e-6,0.8,4,12,'f26'),wRes(5.6e-8,1.5,0.6,0.9,'sl'),wRes(5.6e-8,2.3,0.8,1.5,'nt'),wWire(1.0e-6,2.0,6,24),wWire(3.0e-6,1.2,2.5,10)]}];
+ {part:'Current, resistance and power',marks:6,title:A('التيار والمقاومة','Current and resistance'),v:[wWire(2.5e-6,0.8,4,12,'f26'),wRes(5.6e-8,1.5,0.6,0.9,'sl'),wRes(5.6e-8,2.3,0.8,1.5,'nt'),wWire(1.0e-6,2.0,6,24),wWire(3.0e-6,1.2,2.5,10)]},
+ {part:'Direct current circuits',marks:6,title:A('دوائر التيار المستمر','DC circuits'),v:[wBat(12,0.05,3,'sl'),wPar(18,[3,6,9],'sl'),wLoop(6,12,8,10,'sl'),wBat(9,0.5,4),wLoop(4,10,2,4)]}];
 
 function models(id,mc,tf,W,label){return [0,1,2,3,4].map(k=>({set:id,no:k+1,
  tag:A(`${label[0]} · النموذج ${k+1}`,`${label[1]} · Model ${k+1}`),
@@ -5755,7 +6297,7 @@ return [
   intro:A('يغطي <b>الفصل 1 (المتجهات) و 2 (المجال الكهربائي) و 3 (الجهد)</b> مثل ميد 1/1447. خمس نماذج مختلفة: أسئلة <b>الاختبارات السابقة بنصها</b> أول ومرتبة من الأكثر تكراراً، بعدها أمثلة السلايدات، بعدها مراجعة عامة. فوق كل سؤال كم مرة تكرر موضوعه ومن أي اختبار.','Covers <b>Chapter 1 (vectors), 2 (electric fields) and 3 (potential)</b>, like Midterm 1/1447. Five different models: <b>past-exam questions word for word</b> first, ordered by frequency, then slide examples, then general review. Above each question: how often its topic appeared and in which exam.'),
   models:models('mid',mMC,mTF,midW,['الميد','Midterm'])},
  {id:'fin',label:A('الفاينل','Final'),course:'Final · whole course',title:A('الاختبار النهائي · 40 درجة','Final exam · 40 marks'),
-  intro:A('يغطي <b>المنهج كامل</b> بنفس شكل اختبار 2026: 8 اختيار، صح وخطأ، ومسائل (متجهات، شحنات، جهد، مكثف لوحين، شبكة مكثفات، تيار ومقاومة). المكثفات أكثر شي تكرر (8 أوراق) فتجي أول.','Covers <b>the whole course</b> in the format of the 2026 paper: 8 MCQ, true/false, and problems (vectors, charges, potential, parallel plates, a capacitor network, current and resistance). Capacitors are the most repeated topic (8 papers), so they come first.'),
+  intro:A('يغطي <b>المنهج كامل</b> بنفس شكل اختبار 2026: 8 اختيار، صح وخطأ، ومسائل (متجهات، شحنات، جهد، مكثف لوحين، شبكة مكثفات، تيار ومقاومة). المكثفات أكثر شي تكرر (8 أوراق) فتجي أول. وانضاف لكل نموذج من <b>الفصل 6 (دوائر التيار المستمر)</b>: سؤالين اختيار، وسؤال صح وخطأ، ومسألة.','Covers <b>the whole course</b> in the format of the 2026 paper: 8 MCQ, true/false, and problems (vectors, charges, potential, parallel plates, a capacitor network, current and resistance). Capacitors are the most repeated topic (8 papers), so they come first. Each model also has <b>Chapter 6 (DC circuits)</b>: 2 MCQ, 1 true/false and one problem.'),
   models:models('fin',fMC,fTF,finW,['الفاينل','Final'])}];
 })();
 const MIDTERMS=EXAMSETS.flatMap(s=>s.models);
@@ -5768,7 +6310,7 @@ let state=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Object.assign(blank(),s)}catch(e){}
 if(state.mv!==2){state.mid={};Object.keys(state.ex).filter(x=>x[0]==='m').forEach(x=>delete state.ex[x]);state.mv=2;}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};window.__zmMark=(k,kind)=>{try{if(!state[kind][k]){state[kind][k]=1;save();refresh()}}catch(e){}};
-const CHAPTERS=[CH1,CH2,CH3,CH4,CH5];
+const CHAPTERS=[CH1,CH2,CH3,CH4,CH5,CH6];
 const CNAME=c=>{const ch=CHAPTERS.find(x=>String(x.num)===String(c));return ch&&ch.label?ch.label:'Chapter '+c};
 const lessonKey=(c,i)=>c+'-'+i;
 const done=(c,i)=>{const k=lessonKey(c,i);return !!(state.code[k]||state.quiz[k]||state.read[k])};
