@@ -10049,11 +10049,20 @@ show(/^#(c([6-9]|10)|mid)$/.test(location.hash)?location.hash.slice(1):state.vie
    '.zfav.on{color:#b7791f;border-color:#e2b04a;background:rgba(226,176,74,.12)}.mqh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}'+
    '.zhint{background:none;border:1px dashed var(--line,#ccc);border-radius:8px;padding:3px 10px;font:inherit;font-size:.85rem;cursor:pointer;margin:6px 0 0;color:var(--muted,#666)}'+
    '.zhtxt{margin:6px 0 0;padding:7px 10px;border-radius:8px;background:rgba(226,176,74,.12);font-size:.92rem;direction:rtl;text-align:right}'+
-   '.mq.graded .zhint,.mq.graded .zhtxt{display:none}.qhead .zfav{margin-inline-start:8px}'+
+   '.mq.graded .zhint,.mq.graded .zhtxt,.mq.zdone .zhint,.mq.zdone .zhtxt{display:none}.mq.zdone .opt{cursor:default}.qhead .zfav{margin-inline-start:8px}'+
    '.zfbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.zfbar button{font:inherit;border:1px solid var(--line,#ddd);background:var(--card,#fff);border-radius:999px;padding:6px 14px;cursor:pointer}'+
    '.zfbar button.on{border-color:#e2b04a;background:rgba(226,176,74,.15)}.zfbar span{color:var(--muted,#666);font-size:.88rem}'+
    '.zfonly .mq:not(.zisfav),.zfonly .zwq:not(.zisfav),.zfonly section.mid:not(.zhasfav){display:none!important}';
   (document.head||document.documentElement).appendChild(st);
+  /* the answer shows right or wrong as soon as it is picked; the pick is then locked (grading the paper still works) */
+  function instant(li,sec){
+    li.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.opt');if(!b||!li.contains(b))return;
+      if(li.classList.contains('zdone')||li.classList.contains('graded')){if(li.classList.contains('zdone')&&!li.classList.contains('graded')){e.stopPropagation();e.preventDefault()}return}
+      var n=+sec.id.slice(3),S=(window.__lxScope||[])[0];if(!S||!S.ZREG||!S.ZREG[n])return;
+      var m=S.zSc(S.ZREG[n]),x=(m[li.dataset.sec]||[])[li.dataset.k];if(!x)return;
+      var j=+b.dataset.j,R=function(k){return Array.isArray(x[2])?x[2].indexOf(k)>=0:k===x[2]},ok=R(j);
+      setTimeout(function(){li.classList.add('zdone');li.querySelectorAll('.opt').forEach(function(o){var k=+o.dataset.j;if(R(k))o.classList.add('right');else if(k===j)o.classList.add('wrong')});
+        var w=li.querySelector('.why');if(w){w.hidden=false;w.className='why '+(ok?'ok':'bad');w.textContent=(ok?T('صح ✓ ','Correct. '):T('خطأ ✗ ','Wrong. '))+x[3]}},0)},true)}
   function stemOf(li){var c=li.cloneNode(true);c.querySelectorAll('.mqh,.opts,.why,.zhint,.zhtxt').forEach(function(x){x.remove()});return c.textContent}
   function count(){return Object.keys(fav).length}
   function star(on){return on?'★ '+T('بالمفضلة','Saved'):'☆ '+T('مفضلة','Save')}
@@ -10069,7 +10078,7 @@ show(/^#(c([6-9]|10)|mid)$/.test(location.hash)?location.hash.slice(1):state.vie
       var bar=document.createElement('div');bar.className='zfbar';bar.dir='rtl';bar.innerHTML='<button type="button"></button><span></span>';
       bar.querySelector('button').onclick=function(){setOnly(!only);if(only){var f=view.querySelector('section.mid.zhasfav');if(f)f.scrollIntoView({block:'start'})}};
       var first=view.querySelector('section.lesson.mid');if(first)first.parentNode.insertBefore(bar,first);bars()}
-    sec.querySelectorAll('.mq').forEach(function(li){if(li.__zf)return;li.__zf=1;var st0=stemOf(li),k=sec.id+':'+norm(st0),h=li.querySelector('.mqh');
+    sec.querySelectorAll('.mq').forEach(function(li){if(li.__zf)return;li.__zf=1;instant(li,sec);var st0=stemOf(li),k=sec.id+':'+norm(st0),h=li.querySelector('.mqh');
       if(h)h.appendChild(btn(k,li,sec));
       var ht=HINTS[norm(st0)];if(ht){var hb=document.createElement('button');hb.type='button';hb.className='zhint';hb.textContent='💡 '+T('تلميح','Hint');
         hb.onclick=function(){var p=li.querySelector('.zhtxt');if(p){p.remove();return}p=document.createElement('p');p.className='zhtxt';p.textContent=ht;hb.after(p)};
