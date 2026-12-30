@@ -10052,8 +10052,20 @@ show(/^#(c([6-9]|10)|mid)$/.test(location.hash)?location.hash.slice(1):state.vie
    '.mq.graded .zhint,.mq.graded .zhtxt,.mq.zdone .zhint,.mq.zdone .zhtxt{display:none}.mq.zdone .opt{cursor:default}.qhead .zfav{margin-inline-start:8px}'+
    '.zfbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.zfbar button{font:inherit;border:1px solid var(--line,#ddd);background:var(--card,#fff);border-radius:999px;padding:6px 14px;cursor:pointer}'+
    '.zfbar button.on{border-color:#e2b04a;background:rgba(226,176,74,.15)}.zfbar span{color:var(--muted,#666);font-size:.88rem}'+
-   '.zfonly .mq:not(.zisfav),.zfonly .zwq:not(.zisfav),.zfonly section.mid:not(.zhasfav){display:none!important}';
+   '.zback{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:50;font:inherit;font-size:.92rem;border:1px solid var(--line,#ddd);background:var(--card,#fff);color:var(--ink,#222);border-radius:999px;padding:9px 18px;box-shadow:0 4px 14px rgba(0,0,0,.15);transition:opacity .2s,transform .2s}'+'.zback.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}@media (prefers-reduced-motion:reduce){.zback{transition:none}}'+'.zfonly .mq:not(.zisfav),.zfonly .zwq:not(.zisfav),.zfonly section.mid:not(.zhasfav){display:none!important}';
   (document.head||document.documentElement).appendChild(st);
+  /* after an answer the page moves to the next question by itself; «رجوع» brings back the one just answered */
+  var AKEY='iot2-auto-v1',auto=true;try{auto=localStorage.getItem(AKEY)!=='0'}catch(e){}
+  var back=null,last=null,bt=0,mt=0;
+  function backBtn(){if(back)return back;back=document.createElement('button');back.type='button';back.className='zback';back.dir='rtl';
+    back.onclick=function(){clearTimeout(mt);if(last)last.scrollIntoView({behavior:'smooth',block:'center'});back.classList.remove('show')};document.body.appendChild(back);return back}
+  function goNext(li,sec){if(!auto)return;clearTimeout(mt);last=li;
+    mt=setTimeout(function(){var all=[].slice.call(sec.querySelectorAll('.mq')),i=all.indexOf(li),nx=null;
+      for(var k=i+1;k<all.length;k++){var q=all[k];if(q.offsetParent&&!q.classList.contains('zdone')&&!q.classList.contains('graded')){nx=q;break}}
+      if(!nx)nx=sec.querySelector('.row.grade');if(!nx)return;
+      nx.scrollIntoView({behavior:'smooth',block:'center'});
+      var b=backBtn();b.textContent='↩ '+T('رجوع للسؤال السابق','Back to the last question');b.classList.add('show');clearTimeout(bt);bt=setTimeout(function(){b.classList.remove('show')},4000)},900)}
+  function autoBtns(){document.querySelectorAll('.zfbar .zauto').forEach(function(a){a.classList.toggle('on',auto);a.textContent=(auto?'✓ ':'')+T('انتقل للسؤال اللي بعده تلقائياً','Move to the next question automatically')})}
   /* the answer shows right or wrong as soon as it is picked; the pick is then locked (grading the paper still works) */
   function instant(li,sec){
     li.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.opt');if(!b||!li.contains(b))return;
@@ -10062,7 +10074,7 @@ show(/^#(c([6-9]|10)|mid)$/.test(location.hash)?location.hash.slice(1):state.vie
       var m=S.zSc(S.ZREG[n]),x=(m[li.dataset.sec]||[])[li.dataset.k];if(!x)return;
       var j=+b.dataset.j,R=function(k){return Array.isArray(x[2])?x[2].indexOf(k)>=0:k===x[2]},ok=R(j);
       setTimeout(function(){li.classList.add('zdone');li.querySelectorAll('.opt').forEach(function(o){var k=+o.dataset.j;if(R(k))o.classList.add('right');else if(k===j)o.classList.add('wrong')});
-        var w=li.querySelector('.why');if(w){w.hidden=false;w.className='why '+(ok?'ok':'bad');w.textContent=(ok?T('صح ✓ ','Correct. '):T('خطأ ✗ ','Wrong. '))+x[3]}},0)},true)}
+        var w=li.querySelector('.why');if(w){w.hidden=false;w.className='why '+(ok?'ok':'bad');w.textContent=(ok?T('صح ✓ ','Correct. '):T('خطأ ✗ ','Wrong. '))+x[3]}goNext(li,sec)},0)},true)}
   function stemOf(li){var c=li.cloneNode(true);c.querySelectorAll('.mqh,.opts,.why,.zhint,.zhtxt').forEach(function(x){x.remove()});return c.textContent}
   function count(){return Object.keys(fav).length}
   function star(on){return on?'★ '+T('بالمفضلة','Saved'):'☆ '+T('مفضلة','Save')}
@@ -10076,8 +10088,9 @@ show(/^#(c([6-9]|10)|mid)$/.test(location.hash)?location.hash.slice(1):state.vie
     if(!sec.id||!/^mid\d+$/.test(sec.id))return;
     var view=sec.closest('.view');if(view&&!view.classList.contains('zfview')){view.classList.add('zfview');if(only)view.classList.add('zfonly');
       var bar=document.createElement('div');bar.className='zfbar';bar.dir='rtl';bar.innerHTML='<button type="button"></button><span></span>';
+      var ab=document.createElement('button');ab.type='button';ab.className='zauto';ab.onclick=function(){auto=!auto;try{localStorage.setItem(AKEY,auto?'1':'0')}catch(e){}autoBtns()};bar.appendChild(ab);
       bar.querySelector('button').onclick=function(){setOnly(!only);if(only){var f=view.querySelector('section.mid.zhasfav');if(f)f.scrollIntoView({block:'start'})}};
-      var first=view.querySelector('section.lesson.mid');if(first)first.parentNode.insertBefore(bar,first);bars()}
+      var first=view.querySelector('section.lesson.mid');if(first)first.parentNode.insertBefore(bar,first);bars();autoBtns()}
     sec.querySelectorAll('.mq').forEach(function(li){if(li.__zf)return;li.__zf=1;instant(li,sec);var st0=stemOf(li),k=sec.id+':'+norm(st0),h=li.querySelector('.mqh');
       if(h)h.appendChild(btn(k,li,sec));
       var ht=HINTS[norm(st0)];if(ht){var hb=document.createElement('button');hb.type='button';hb.className='zhint';hb.textContent='💡 '+T('تلميح','Hint');
