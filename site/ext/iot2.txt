@@ -681,7 +681,7 @@
   // the scope line of each exam tab (everything else in the old intro is dropped)
   var SCOPE = {
     web: { mid: ['الفصول 3 إلى 7', 'Chapters 3 to 7'], q2c6: ['الفصل 6 (PHP)', 'Chapter 6 (PHP)'], q2c7: ['الفصل 7 (JavaScript)', 'Chapter 7 (JavaScript)'] },
-    iot2: { mid: ['الفصول 1 إلى 7', 'Chapters 1 to 7'] },
+    iot2: { mid: ['الفصول 1 إلى 7', 'Chapters 1 to 7'], fin: ['الفصول 5 إلى 10', 'Chapters 5 to 10'] },
     os: { mid: ['الأربعاء 11 نوفمبر، 12:00–1:00 · الفصول 1 إلى 3', 'Wednesday 11 November, 12:00–1:00 · Chapters 1 to 3'],
       lab: ['أوامر Linux و shell scripting', 'Linux commands and shell scripting'], fin: ['المنهج كامل (الفصول 1 إلى 5 والـ Shell)', 'Whole course (chapters 1 to 5 and the shell)'],
       cs: ['أسئلة هذا الجزء تتكرر في الاختبارات النهائية.', 'Questions on this part come up in past finals.'] },
@@ -5258,10 +5258,12 @@ function initMid(m,n){
 }
 /* ---------- page assembly ---------- */
 const app=document.getElementById('app');
-const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`الفصل ${ch.num}`,sub:ch.short})),{id:'mid',label:'نماذج الاختبار',sub:MIDTERMS.length+' نماذج'}];
+const FINX=MIDTERMS.map((m,k)=>m.final?k:-1).filter(k=>k>=0),MIDX=MIDTERMS.map((m,k)=>m.final?-1:k).filter(k=>k>=0);/* «الميد» and «الفاينل» tabs: same papers and ids, split by the final flag */
+const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`الفصل ${ch.num}`,sub:ch.short})),{id:'mid',label:'الميد',sub:MIDX.length+' نماذج'},{id:'fin',label:'الفاينل',sub:FINX.length+' نماذج'}];
 app.innerHTML=`<nav class="tabs" aria-label="الفصول"><div class="tabin">${tabs.map(t=>`<button type="button" class="tab" data-view="${t.id}"><b>${t.label}</b><small>${t.sub}</small></button>`).join('')}</div></nav>
  ${CHAPTERS.map(chapterHTML).join('')}
- <div class="view" id="v-mid" hidden><header class="chead"><p class="course">IoT · Mock exams</p><h1>نماذج الاختبار</h1><p class="lead">${MIDTERMS_INTRO}</p></header>${MIDTERMS.map((m,k)=>midHTML(m,k+1)).join('')}</div>`;
+ <div class="view" id="v-mid" hidden><header class="chead"><p class="course">IoT · Midterm</p><h1>الميد</h1><p class="lead">${MIDTERMS_INTRO}</p></header>${MIDX.map(k=>midHTML(MIDTERMS[k],k+1)).join('')}</div>
+ <div class="view" id="v-fin" hidden><header class="chead"><p class="course">IoT · Final</p><h1>الفاينل</h1><p class="lead">${MIDTERMS_INTRO}</p></header>${FINX.map(k=>midHTML(MIDTERMS[k],k+1)).join('')}</div>`;
 
 /* ---------- final review (added): the whole course on one page ---------- */
 (function(){try{
@@ -5430,9 +5432,9 @@ function refresh(){
   MIDTERMS.forEach((m,k)=>{const s=state.mid[k+1],b=document.querySelector(`#mid${k+1} .badge`);b.textContent=s!==undefined?`أفضل نتيجة ${s}/${m.mc.length+m.tf.length}`:''});
   const v=state.view||'c6',rs=document.getElementById('reset');
   if(v==='rev'){if(window.__rvInit)window.__rvInit();document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent=(window.__LANG==='en'?'Final review: ':'المراجعة: ')+CHAPTERS.length+(window.__LANG==='en'?' chapters':' فصول');rs.textContent=window.__LANG==='en'?'Start from the beginning':'ابدأ من جديد';return}
-  if(v==='mid'){const tried=MIDTERMS.filter((_,k)=>state.mid[k+1]!==undefined).length;
-    document.getElementById('dots').innerHTML=MIDTERMS.map((_,k)=>`<span class="dot ${state.mid[k+1]!==undefined?'on':''}" title="النموذج ${k+1}"></span>`).join('');
-    document.getElementById('ptext').textContent=`${tried} من ${MIDTERMS.length} نماذج`;rs.textContent='ابدأ النماذج من جديد';}
+  if(v==='mid'||v==='fin'){const IX=v==='mid'?MIDX:FINX,tried=IX.filter(k=>state.mid[k+1]!==undefined).length;
+    document.getElementById('dots').innerHTML=IX.map((k,j)=>`<span class="dot ${state.mid[k+1]!==undefined?'on':''}" title="النموذج ${j+1}"></span>`).join('');
+    document.getElementById('ptext').textContent=`${tried} من ${IX.length} نماذج`;rs.textContent='ابدأ النماذج من جديد';}
   else{const ch=CHAPTERS.find(x=>'c'+x.num===v)||CHAPTERS[0],c=ch.num,cnt=ch.lessons.filter((_,k)=>done(c,k+1)).length;
     document.getElementById('dots').innerHTML=ch.lessons.map((_,k)=>`<span class="dot ${done(c,k+1)?'on':''}" title="الدرس ${k+1}"></span>`).join('');
     document.getElementById('ptext').textContent=`الفصل ${c}: ${cnt} من ${ch.lessons.length} دروس`;rs.textContent='ابدأ الفصل من جديد';}
@@ -5494,7 +5496,7 @@ document.querySelectorAll('form.demo').forEach(f=>{
   b.textContent='المتصفح رفض: '+why+' · '+e.target.validationMessage},true);
 });
 document.getElementById('reset').onclick=()=>{const v=state.view;
-  if(v==='mid'){state.mid={};Object.keys(state.ex).filter(k=>k[0]==='m').forEach(k=>delete state.ex[k]);}
+  if(v==='mid'||v==='fin'){const NS=(v==='mid'?MIDX:FINX).map(k=>k+1);NS.forEach(n=>delete state.mid[n]);Object.keys(state.ex).filter(k=>k[0]==='m'&&NS.includes(+k.slice(1).split('-')[0])).forEach(k=>delete state.ex[k]);}
   else{const c=v.slice(1);['quiz','code','seen','read'].forEach(g=>Object.keys(state[g]).filter(k=>k.split('-')[0]===c).forEach(k=>delete state[g][k]));delete state.test[c];Object.keys(state.ex).filter(k=>k.split('-')[0]===c).forEach(k=>delete state.ex[k]);}
   save();init();scrollTo(0,0)};
 init();
@@ -9249,10 +9251,12 @@ function initMid(m,n){
 }
 /* ---------- page assembly ---------- */
 const app=document.getElementById('app');
-const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`Chapter ${ch.num}`,sub:ch.short})),{id:'mid',label:'Mock exams',sub:MIDTERMS.length+' models'}];
+const FINX=MIDTERMS.map((m,k)=>m.final?k:-1).filter(k=>k>=0),MIDX=MIDTERMS.map((m,k)=>m.final?-1:k).filter(k=>k>=0);/* «الميد» and «الفاينل» tabs: same papers and ids, split by the final flag */
+const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`Chapter ${ch.num}`,sub:ch.short})),{id:'mid',label:'Midterm',sub:MIDX.length+' models'},{id:'fin',label:'Final',sub:FINX.length+' models'}];
 app.innerHTML=`<nav class="tabs" aria-label="Chapters"><div class="tabin">${tabs.map(t=>`<button type="button" class="tab" data-view="${t.id}"><b>${t.label}</b><small>${t.sub}</small></button>`).join('')}</div></nav>
  ${CHAPTERS.map(chapterHTML).join('')}
- <div class="view" id="v-mid" hidden><header class="chead"><p class="course">IoT · Mock exams</p><h1>Mock exams</h1><p class="lead">${MIDTERMS_INTRO}</p></header>${MIDTERMS.map((m,k)=>midHTML(m,k+1)).join('')}</div>`;
+ <div class="view" id="v-mid" hidden><header class="chead"><p class="course">IoT · Midterm</p><h1>Midterm</h1><p class="lead">${MIDTERMS_INTRO}</p></header>${MIDX.map(k=>midHTML(MIDTERMS[k],k+1)).join('')}</div>
+ <div class="view" id="v-fin" hidden><header class="chead"><p class="course">IoT · Final</p><h1>Final</h1><p class="lead">${MIDTERMS_INTRO}</p></header>${FINX.map(k=>midHTML(MIDTERMS[k],k+1)).join('')}</div>`;
 
 /* ---------- final review (added): the whole course on one page ---------- */
 (function(){try{
@@ -9421,9 +9425,9 @@ function refresh(){
   MIDTERMS.forEach((m,k)=>{const s=state.mid[k+1],b=document.querySelector(`#mid${k+1} .badge`);b.textContent=s!==undefined?`Best score ${s}/${m.mc.length+m.tf.length}`:''});
   const v=state.view||'c6',rs=document.getElementById('reset');
   if(v==='rev'){if(window.__rvInit)window.__rvInit();document.getElementById('dots').innerHTML='';document.getElementById('ptext').textContent=(window.__LANG==='en'?'Final review: ':'المراجعة: ')+CHAPTERS.length+(window.__LANG==='en'?' chapters':' فصول');rs.textContent=window.__LANG==='en'?'Start from the beginning':'ابدأ من جديد';return}
-  if(v==='mid'){const tried=MIDTERMS.filter((_,k)=>state.mid[k+1]!==undefined).length;
-    document.getElementById('dots').innerHTML=MIDTERMS.map((_,k)=>`<span class="dot ${state.mid[k+1]!==undefined?'on':''}" title="Model ${k+1}"></span>`).join('');
-    document.getElementById('ptext').textContent=`${tried} of ${MIDTERMS.length} models`;rs.textContent='Restart the models';}
+  if(v==='mid'||v==='fin'){const IX=v==='mid'?MIDX:FINX,tried=IX.filter(k=>state.mid[k+1]!==undefined).length;
+    document.getElementById('dots').innerHTML=IX.map((k,j)=>`<span class="dot ${state.mid[k+1]!==undefined?'on':''}" title="Model ${j+1}"></span>`).join('');
+    document.getElementById('ptext').textContent=`${tried} of ${IX.length} models`;rs.textContent='Restart the models';}
   else{const ch=CHAPTERS.find(x=>'c'+x.num===v)||CHAPTERS[0],c=ch.num,cnt=ch.lessons.filter((_,k)=>done(c,k+1)).length;
     document.getElementById('dots').innerHTML=ch.lessons.map((_,k)=>`<span class="dot ${done(c,k+1)?'on':''}" title="Lesson ${k+1}"></span>`).join('');
     document.getElementById('ptext').textContent=`Chapter ${c}: ${cnt} of ${ch.lessons.length} lessons`;rs.textContent='Restart the chapter';}
@@ -9485,7 +9489,7 @@ document.querySelectorAll('form.demo').forEach(f=>{
   b.textContent='The browser rejected it: '+why+' · '+e.target.validationMessage},true);
 });
 document.getElementById('reset').onclick=()=>{const v=state.view;
-  if(v==='mid'){state.mid={};Object.keys(state.ex).filter(k=>k[0]==='m').forEach(k=>delete state.ex[k]);}
+  if(v==='mid'||v==='fin'){const NS=(v==='mid'?MIDX:FINX).map(k=>k+1);NS.forEach(n=>delete state.mid[n]);Object.keys(state.ex).filter(k=>k[0]==='m'&&NS.includes(+k.slice(1).split('-')[0])).forEach(k=>delete state.ex[k]);}
   else{const c=v.slice(1);['quiz','code','seen','read'].forEach(g=>Object.keys(state[g]).filter(k=>k.split('-')[0]===c).forEach(k=>delete state[g][k]));delete state.test[c];Object.keys(state.ex).filter(k=>k.split('-')[0]===c).forEach(k=>delete state.ex[k]);}
   save();init();scrollTo(0,0)};
 init();
