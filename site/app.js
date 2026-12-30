@@ -5286,7 +5286,7 @@ const Reviews = (() => {
 .rvst{position:relative;max-height:88vh;overflow-y:auto;text-align:start}.rvst h2{text-align:center;padding:0 1.6rem}.rvst h3{font-size:.95rem;margin:1rem 0 .5rem}
 .rvx{position:absolute;top:.55rem;inset-inline-end:.6rem;width:2rem;height:2rem;border-radius:50%;border:1px solid var(--line,#ddd);background:var(--bg,#fafafa);color:var(--ink,#222);font-size:1.2rem;line-height:1;cursor:pointer}
 .rvsum{display:flex;align-items:center;justify-content:center;gap:.8rem;margin:.6rem 0 .9rem}.rvsum>b{font-size:2.6rem;line-height:1}.rvsum .rvbs{font-size:1.25rem}.rvsum small{color:var(--muted,#888);font-size:.82rem}
-.rvdist{display:flex;flex-direction:column;gap:.4rem}.rvrow{display:grid;grid-template-columns:2.6rem 1fr 4.6rem;align-items:center;gap:.5rem;font-size:.85rem}.rvrow>span{white-space:nowrap;font-weight:700}
+.rvdist{display:flex;flex-direction:column;gap:.4rem}.rvrow{display:grid;grid-template-columns:2.6rem 1fr 4.6rem;align-items:center;gap:.5rem;font-size:.85rem;width:100%;border:0;background:none;font-family:inherit;color:inherit;cursor:pointer;border-radius:8px;padding:.2rem .3rem;text-align:start}.rvrow:hover,.rvrow.on{background:rgba(212,160,23,.15)}.rvrow:focus-visible{outline:2px solid #d4a017}.rvchips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.2rem 0 .6rem}.rvchip{border:1px solid rgba(127,127,127,.35);background:none;color:inherit;font:inherit;font-size:.8rem;padding:.3rem .65rem;border-radius:99px;cursor:pointer}.rvchip.on{background:#d4a017;border-color:#d4a017;color:#fff}.rvnone{opacity:.7;font-size:.85rem;text-align:center}.rvrow>span{white-space:nowrap;font-weight:700}
 .rvrow i{display:block;height:.55rem;border-radius:99px;background:var(--line,#eee);overflow:hidden}.rvrow em{display:block;height:100%;border-radius:99px;background:#f5b301}.rvrow small{color:var(--muted,#888);font-size:.76rem;white-space:nowrap}
 .rvkpi{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.9rem}.rvkpi>div{border:1px solid var(--line,#e5e5e5);border-radius:12px;padding:.55rem .6rem;text-align:center;display:flex;flex-direction:column;gap:.1rem}.rvkpi b{font-size:1.2rem}.rvkpi small{font-size:.76rem;color:var(--muted,#888)}
 .rvlist{display:flex;flex-direction:column;gap:.55rem}.rvlist .rvcard{width:auto}`;
@@ -5370,6 +5370,7 @@ const Reviews = (() => {
     const a = avgOf();
     slot.innerHTML = `<button type="button" class="rvbtn" data-rvstats="1" aria-haspopup="dialog"><span class="rvbs" dir="ltr" aria-hidden="true">${starLine(a)}</span><span class="rvbt"><b>${T('تقييمات الطلاب', 'Student ratings')}</b><small><span dir="ltr">${a.toFixed(1)} / 5</span> · ${cntT(pub.length)}</small></span><span class="rvbgo" aria-hidden="true">${T('‹', '›')}</span></button>`;
   }
+  let fk = 0;   // star filter in the statistics window (0 = all)
   function statsHTML() {
     const n = pub.length, a = avgOf(), by = [5, 4, 3, 2, 1].map(k => [k, pub.filter(x => x.s === k).length]);
     const withC = pub.filter(x => x.c), good = pub.filter(x => x.s >= 4).length;
@@ -5377,18 +5378,26 @@ const Reviews = (() => {
       <button type="button" class="rvx" data-rvclose="1" aria-label="${T('إغلاق', 'Close')}">×</button>
       <h2 id="rvst">${T('إحصائيات التقييم', 'Rating statistics')}</h2>
       <div class="rvsum"><b dir="ltr">${a.toFixed(1)}</b><div><div class="rvbs" dir="ltr" aria-label="${a.toFixed(1)} / 5">${starLine(a)}</div><small>${T(`من ${cntT(n)}`, `from ${cntT(n)}`)}</small></div></div>
-      <div class="rvdist">${by.map(([k, c]) => `<div class="rvrow"><span dir="ltr">${k} ★</span><i><em style="width:${Math.round(c / n * 100)}%"></em></i><small dir="ltr">${c} · ${Math.round(c / n * 100)}%</small></div>`).join('')}</div>
+      <div class="rvdist">${by.map(([k, c]) => `<button type="button" class="rvrow${fk === k ? ' on' : ''}" data-rvk="${k}" aria-pressed="${fk === k}" title="${T(`اقرأ تعليقات ${k} نجوم`, `Read the ${k}-star comments`)}"><span dir="ltr">${k} ★</span><i><em style="width:${Math.round(c / n * 100)}%"></em></i><small dir="ltr">${c} · ${Math.round(c / n * 100)}%</small></button>`).join('')}</div>
       <div class="rvkpi"><div><b dir="ltr">${Math.round(good / n * 100)}%</b><small>${T('قيّموا 4 نجوم أو أكثر', 'gave 4 stars or more')}</small></div><div><b dir="ltr">${withC.length}</b><small>${T('كتبوا رأيهم', 'wrote a comment')}</small></div></div>
-      ${withC.length ? `<h3>${T('آراء الطلاب وتجربتهم', 'What students say')}</h3><div class="rvlist">${withC.map(card).join('')}</div>` : ''}
+      ${withC.length ? `<h3>${T('آراء الطلاب وتجربتهم', 'What students say')}</h3>
+      <div class="rvchips" role="group" aria-label="${T('حسب التقييم', 'By rating')}"><button type="button" class="rvchip${fk ? '' : ' on'}" data-rvk="0" aria-pressed="${!fk}">${T('الكل', 'All')} (${withC.length})</button>${[5, 4, 3, 2, 1].map(k => [k, withC.filter(x => x.s === k).length]).filter(([, c]) => c).map(([k, c]) => `<button type="button" class="rvchip${fk === k ? ' on' : ''}" data-rvk="${k}" aria-pressed="${fk === k}"><span dir="ltr">${k} ★</span> (${c})</button>`).join('')}</div>
+      ${(fk ? withC.filter(x => x.s === fk) : withC).length ? `<div class="rvlist">${(fk ? withC.filter(x => x.s === fk) : withC).map(card).join('')}</div>` : `<p class="rvnone">${T(`ما فيه تعليقات ${fk} نجوم للحين.`, `No ${fk}-star comments yet.`)}</p>`}` : ''}
     </div>`;
   }
   function openStats() {
     if (!pub || !pub.length || document.getElementById('rvsov')) return;
+    fk = 0;
     style();
     const ov = document.createElement('div'); ov.id = 'rvsov'; ov.className = 'rvov'; ov.innerHTML = statsHTML(); document.body.appendChild(ov);
     const shut = () => { ov.remove(); document.removeEventListener('keydown', esc1); const b = document.querySelector('[data-rvstats]'); if (b) b.focus(); };
     const esc1 = e => { if (e.key === 'Escape') shut(); };
-    ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-rvclose]')) shut(); });
+    ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-rvclose]')) return shut();
+      const k = e.target.closest('[data-rvk]'); if (!k) return;
+      const v = +k.dataset.rvk; fk = k.classList.contains('rvrow') && fk === v ? 0 : v;
+      const top = (ov.querySelector('.rvbox') || {}).scrollTop || 0; ov.innerHTML = statsHTML();
+      const bx = ov.querySelector('.rvbox'); if (bx) bx.scrollTop = top;
+      const f = ov.querySelector(`[data-rvk="${fk}"].rvchip`) || ov.querySelector('.rvchip'); if (f) f.focus({ preventScroll: true }); });
     document.addEventListener('keydown', esc1);
     setTimeout(() => { const x = ov.querySelector('.rvx'); if (x) x.focus(); }, 30);
   }
