@@ -5338,7 +5338,7 @@ const Reviews = (() => {
     const c = ((document.getElementById('rvtxt') || {}).value || '').replace(/\s+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, MAXC);
     if (rude(c)) { paintBox(); return; }
     busy = true; paintBox();
-    const rec = { s: stars, n: String(Stats.name() || '').slice(0, 30), t: { '.sv': 'timestamp' } }; if (c) rec.c = c;
+    const rec = { s: stars, n: String(Stats.name() || '').slice(0, 30), t: { '.sv': 'timestamp' } }; if (/[\p{L}\p{N}]/u.test(c)) rec.c = c;
     let r = 'error'; try { r = await Stats.post({ [`reviews/${Stats.uid()}`]: rec }); } catch (x) {}
     busy = false;
     if (r === 'ok') { markDone(stars); close(); toast(T('شكرًا! وصل تقييمك 💛', 'Thank you! Your rating was sent.')); return; }
@@ -5356,7 +5356,7 @@ const Reviews = (() => {
       pub = Object.values(o && typeof o === 'object' ? o : {}).filter(x => x && x.s >= 1 && x.s <= 5).sort((a, b) => (a.o || 0) - (b.o || 0)); } catch (e) { pub = []; }
     loading = false; if (pub.length) paint();
   }
-  const card = x => `<div class="rvcard"><div class="st" aria-label="${x.s} / 5">${'★'.repeat(x.s)}${'☆'.repeat(5 - x.s)}</div>${x.c ? `<q dir="auto">${esc(String(x.c).slice(0, 300))}</q>` : ''}<b>${x.n ? esc(String(x.n).slice(0, 30)) : T('طالب في زُبدة', 'A Zobdah student')}</b></div>`;
+  const card = x => `<div class="rvcard"><div class="st" aria-label="${x.s} / 5">${'★'.repeat(x.s)}${'☆'.repeat(5 - x.s)}</div>${realC(x.c) ? `<q dir="auto">${esc(String(x.c).slice(0, 300))}</q>` : ''}<b>${x.n ? esc(String(x.n).slice(0, 30)) : T('طالب في زُبدة', 'A Zobdah student')}</b></div>`;
   const avgOf = () => pub.reduce((a, x) => a + x.s, 0) / pub.length;
   const starLine = v => { const f = Math.round(v); return `${'★'.repeat(f)}${'☆'.repeat(5 - f)}`; };
   const cntT = n => UI_EN() ? (n === 1 ? '1 rating' : `${n} ratings`) : (n === 1 ? 'تقييم واحد' : n === 2 ? 'تقييمين' : n <= 10 ? `${n} تقييمات` : `${n} تقييم`);
@@ -5370,10 +5370,12 @@ const Reviews = (() => {
     const a = avgOf();
     slot.innerHTML = `<button type="button" class="rvbtn" data-rvstats="1" aria-haspopup="dialog"><span class="rvbs" dir="ltr" aria-hidden="true">${starLine(a)}</span><span class="rvbt"><b>${T('تقييمات الطلاب', 'Student ratings')}</b><small><span dir="ltr">${a.toFixed(1)} / 5</span> · ${cntT(pub.length)}</small></span><span class="rvbgo" aria-hidden="true">${T('‹', '›')}</span></button>`;
   }
+  /* a comment counts only if it has a letter or a digit: «.» or «...» alone is dropped */
+  const realC = c => typeof c === 'string' && /[\p{L}\p{N}]/u.test(c);
   let fk = 0;   // star filter in the statistics window (0 = all)
   function statsHTML() {
     const n = pub.length, a = avgOf(), by = [5, 4, 3, 2, 1].map(k => [k, pub.filter(x => x.s === k).length]);
-    const withC = pub.filter(x => x.c), good = pub.filter(x => x.s >= 4).length;
+    const withC = pub.filter(x => realC(x.c)), good = pub.filter(x => x.s >= 4).length;
     return `<div class="rvbox rvst" role="dialog" aria-modal="true" aria-labelledby="rvst" dir="${DIR()}">
       <button type="button" class="rvx" data-rvclose="1" aria-label="${T('إغلاق', 'Close')}">×</button>
       <h2 id="rvst">${T('إحصائيات التقييم', 'Rating statistics')}</h2>
