@@ -4849,9 +4849,17 @@ const M=[
           'الـ Machine Learning يكتشف العلاقات بين البيانات عشان نطلع بـ insights وقرارات أفضل.',
           'الـ Predictive Analytics يتوقع المشاكل قبل ما تصير، مثل تقدير كم يعيش محرك الشاحنة قبل ما يخرب.',
           'الـ Structured data لها شكل وترتيب محدد يسهل تخزينها والبحث فيها ومعالجتها، مثل قواعد البيانات العلائقية.']}]}]},
-{tag:A('فاينل · نموذج تدريبي · الفصل 9','Final · practice paper · Chapter 9'),title:A('نموذج تدريبي · الفصل 9 (أمن IoT)','Practice paper · Chapter 9 (IoT security)'),final:1,
- note:A('نموذج تدريبي على الفصل 9 بنفس شكل ميد الجامعة: اختيار من متعدد (10)، وصح وخطأ (6)، وأسئلة مقالية. جاوب الاختيار والصح والخطأ واضغط صحّح، والمقالي اكتبه وقارنه بالإجابة النموذجية.','A Chapter 9 practice paper in the university midterm format: multiple choice (10), true/false (6) and essay questions. Answer the MCQ and true/false and press grade; write the essays and compare with the model answers.'),
+{tag:A('فاينل · نموذج تدريبي · الفصول 8 و 9 و 10','Final · practice paper · Chapters 8, 9 and 10'),title:A('نموذج تدريبي · الفصول 8 و 9 و 10','Practice paper · Chapters 8, 9 and 10'),final:1,
+ note:A('نموذج تدريبي على الفصول 8 و 9 و 10 بنفس شكل ميد الجامعة: اختيار من متعدد، وصح وخطأ، ومسائل حسابية لها مربعات جواب، وأسئلة مقالية. جاوب الاختيار والصح والخطأ واضغط صحّح، واكتب أرقام المسائل واضغط صحّح وبيطلع لك الحل بالتفصيل، والمقالي اكتبه وقارنه بالإجابة النموذجية.','A practice paper on Chapters 8, 9 and 10 in the university midterm format: multiple choice, true/false, calculation problems with answer boxes, and essays. Grade the MCQ and true/false; type the numbers in the problems and press check to see the worked solution; write the essays and compare.'),
  mc:[
+  ['A smart camera still uses the default password "1234", so a hacker can log in and control it. This is an example of ______.',['Security weaknesses','Lack of standardization','Data management','Scaling'],0,A('الجواب Security weaknesses: أجهزة كثير أمنها بسيط جدًا، وكلمة المرور الافتراضية مثال عليه.','Security weaknesses: many devices ship with minimal security.'),undefined,0,'10'],
+  ['A smart bulb from one company cannot connect to a smart home app from another company. This is ______.',['Lack of standardization','Security weaknesses','Reliability','Data management'],0,A('الجواب Lack of standardization: الشركات تستخدم بروتوكولات ما تتوافق.','Lack of standardization: incompatible protocols.'),undefined,0,'10'],
+  ['A smart city with thousands of sensors collecting traffic and pollution data every second mainly faces a challenge of ______.',['Data management','Default passwords','Lack of standardization','Consent'],0,A('الجواب Data management: بيانات ضخمة تحتاج تخزين وتحليل قوي.','Data management: huge data needs strong storage and analysis.'),undefined,0,'10'],
+  ['A smart farm grows from 10 to 1,000 sensors and the system still works smoothly. The system is ______.',['scalable','reliable only','standardized','encrypted'],0,A('الجواب scalable: كبر وهو شغال بسلاسة.','Scalable: it grew and still works smoothly.'),undefined,0,'10'],
+  ['A smart security system sends an alert every time motion is detected, without failure. The system is ______.',['reliable','scalable','fragmented','anonymous'],0,A('الجواب reliable: يشتغل صح كل مرة.','Reliable: it works correctly every time.'),undefined,0,'10'],
+  ['The absence of unified protocols and inconsistent updates and patches create ______.',['security gaps','higher reliability','better interoperability','smaller data'],0,A('الجواب security gaps: بدون بروتوكول موحد تطلع ثغرات.','Security gaps.'),undefined,0,'10'],
+  ['Which type of analytics answers "What should we do?"',['Prescriptive','Descriptive','Diagnostic','Predictive'],0,A('الجواب Prescriptive: يوصي وش لازم نسوي.','Prescriptive recommends what to do.'),undefined,0,'8'],
+  ['Which chart shows the relationship between two variables and reveals outliers?',['Scatter plot','Line chart','Bar chart','Heat map'],0,A('الجواب Scatter plot: العلاقة بين متغيرين والقيم الشاذة.','Scatter plot: relationship and outliers.'),undefined,0,'8'],
   ['Which authentication method requires more than one independent proof of identity, such as a password + one-time code + fingerprint?',['Access control list','Multi-factor authentication (MFA)','Audit trail','Digital signature'],1,A('الصح MFA: أكثر من إثبات مستقل (مثل قفل ذكي بكلمة مرور + كود لمرة وحدة + بصمة). الـ ACL للصلاحيات، والـ audit trail سجلات للمساءلة.','MFA uses more than one independent proof, e.g. password + one-time code + fingerprint.'),undefined,0,'9'],
   ['Permissions such as "employee: read only, supervisor: edit" are managed using ______.',['ACLs (authorization)','PGP','RAID','Hyperjacking'],0,A('الصح ACLs: الـ Authorization يحدد الصلاحيات بـ Access Control Lists.','Authorization assigns permissions with ACLs.'),undefined,0,'9'],
   ['Logs kept to provide accountability for actions in an IoT system are called ______.',['an audit trail','a TCB','a heat map','a VM image'],0,A('الصح audit trail: سجلات (logs) للمساءلة.','An audit trail is a set of logs for accountability.'),undefined,0,'9'],
@@ -4863,6 +4871,10 @@ const M=[
   ['An attacker installs a rogue hypervisor that takes control of the physical server. This threat is ______.',['Hyperjacking','VM escape','VM theft','Instant-on gaps'],0,A('الصح Hyperjacking، وحمايته Hardware-assisted security. الـ VM escape كسر عزل الـ VM، والـ VM theft نسخ أو نقل VM بدون إذن.','Hyperjacking = a rogue hypervisor; protected by hardware-assisted security.'),undefined,0,'9'],
   ['Which protection fixes Instant-On Gaps (VMs that missed security updates while powered off)?',['A dedicated security VM that updates all VMs with the latest patches','Restricting VM copy and movement','Encrypting VM images','Bot mitigation policies'],0,A('الصح dedicated security VM: VM أمنية تحدّث كل الـ VMs بآخر الـ patches.','A dedicated security VM keeps all VMs patched.'),undefined,0,'9']],
  tf:[
+  ['Fragmented communication protocols limit interoperability between devices from different vendors.',TF,0,A('صح: المعايير غير المتوافقة تصعّب الربط بين الأجهزة.','True: incompatible standards limit interoperability.'),undefined,0,'10'],
+  ['Dependence on internet connectivity and power supply can cause failures in IoT systems.',TF,0,A('صح: لو طاح الإنترنت أو الكهرباء ممكن تتوقف الخدمة.','True.'),undefined,0,'10'],
+  ['Backup mechanisms are not needed for system resilience.',TF,1,A('غلط: النسخ الاحتياطي ضروري عشان العمليات تكمل وقت الاضطرابات.','False: backups keep operations running.'),undefined,0,'10'],
+  ['Scaling means the system slows down when more devices are added.',TF,1,A('غلط: الـ scaling يعني يتعامل مع أجهزة أكثر بدون ما يبطأ.','False: scaling means handling more without slowing down.'),undefined,0,'10'],
   ['Resilience is the ability of a system to continue operating correctly even during attacks, failures or disruptions.',TF,0,A('صح: هذا تعريف الـ Resilience.','True: this is the definition of resilience.'),undefined,0,'9'],
   ['A breach inside the TCB affects only noncritical components.',TF,1,A('خطأ: أي اختراق داخل الـ TCB ممكن يكشف نظام IoT كله. المكونات غير الحرجة هي اللي خارج الـ TCB.','False: a breach within the TCB can compromise the entire IoT ecosystem.'),undefined,0,'9'],
   ['In Defense-in-Depth, if one layer is compromised, the other layers continue to protect.',TF,0,A('صح: Resilience Against Breaches.','True: resilience against breaches.'),undefined,0,'9'],
@@ -4870,6 +4882,28 @@ const M=[
   ['Encrypting VM images is essential during migration and when the VM is powered off.',TF,0,A('صح: هذي الحماية من Unauthorized Alteration of VM Images.','True: protection against unauthorized alteration of VM images.'),undefined,0,'9'],
   ['An IoT firewall only filters standard protocols and cannot handle proprietary ones.',TF,1,A('خطأ: الـ firewall مفصّل (tailored) يفهم ويفلتر البروتوكولات الـ proprietary وغير القياسية.','False: the firewall is tailored to understand and filter proprietary protocols.'),undefined,0,'9']],
  written:[
+  {part:'Privacy: necessary and extra data',marks:2,kind:'num',ch:'10',title:A('مسألة حسابية','Calculation'),prompt:'A smart home system collects 5000 records per day. 60% of the records are necessary for the system to work, and the rest is extra personal data that can cause privacy risks.\na) How many records are necessary?\nb) How many records are a privacy risk?',
+   nums:[{label:'a) Necessary records',a:3000,tol:0},{label:'b) Privacy-risk records',a:2000,tol:0}],
+   sol:'Rule: amount = percent ÷ 100 × total\na) 60 ÷ 100 × 5000 = 0.6 × 5000 = 3000 records\nb) 100% − 60% = 40% → 40 ÷ 100 × 5000 = 0.4 × 5000 = 2000 records',
+   solNote:A('الضروري 60% = 3000، والباقي 40% = 2000 سجل ممكن يسبب خطر على الخصوصية.','Necessary 60% = 3000; the other 40% = 2000 records are a privacy risk.')},
+  {part:'Data volume of one sensor',marks:2,kind:'num',ch:'10',title:A('مسألة حسابية','Calculation'),prompt:'A temperature sensor sends 1 KB of data every second.\na) How many KB does it generate in 1 hour?\nb) Convert it to MB (as in the slides, 1 MB = 1024 KB).',
+   nums:[{label:'a) Data in 1 hour',a:3600,tol:0,unit:'KB'},{label:'b) In MB',a:3.52,tol:0.01,unit:'MB'}],
+   sol:'Rule: data = rate × number of devices × time (1 hour = 3600 seconds)\na) 1 KB × 1 × 3600 s = 3600 KB\nb) 3600 ÷ 1024 ≈ 3.52 MB',
+   solNote:A('الساعة 3600 ثانية، فـ 1 KB × 3600 = 3600 KB، ونقسم على 1024 فيطلع تقريبًا 3.52 MB.','3600 KB ÷ 1024 ≈ 3.52 MB.')},
+  {part:'Data volume of many sensors',marks:3,kind:'num',ch:'10',title:A('مسألة حسابية','Calculation'),prompt:'A factory has 2000 sensors. Each sensor generates 5 MB of data per hour.\na) Total data per hour (MB)?\nb) Total data in 24 hours (MB)?\nc) Convert the 24-hour total to GB (1 GB = 1024 MB).',
+   nums:[{label:'a) Per hour',a:10000,tol:0,unit:'MB'},{label:'b) In 24 hours',a:240000,tol:0,unit:'MB'},{label:'c) In GB',a:234.38,tol:0.01,unit:'GB'}],
+   sol:'Rule: data = rate × number of devices × time\na) 5 MB × 2000 = 10,000 MB per hour\nb) 10,000 × 24 = 240,000 MB per day\nc) 240,000 ÷ 1024 ≈ 234.38 GB',
+   solNote:A('نضرب المعدل في عدد الأجهزة في الوقت، وبعدين نقسم على 1024.','Multiply rate × devices × time, then divide by 1024.')},
+  {part:'Percentage of a dataset',marks:1,kind:'num',ch:'10',title:A('مسألة حسابية','Calculation'),prompt:'A healthcare IoT dataset is 1 TB. 35% of it is semi-structured data (logs). How many TB of semi-structured data are there?',
+   nums:[{label:'Semi-structured data',a:0.35,tol:0.001,unit:'TB'}],
+   sol:'amount = percent ÷ 100 × total = 35 ÷ 100 × 1 TB = 0.35 TB',
+   solNote:A('35% من 1 TB = 0.35 TB.','35% of 1 TB = 0.35 TB.')},
+  {part:'IoT challenges',marks:3,kind:'self',ch:'10',title:A('سؤال مقالي','Essay question'),prompt:'Explain three challenges of IoT (security weaknesses, lack of standardization, data management) with an example of each. (3 Marks)',
+   sol:'Security weaknesses: many devices are built with minimal security, so they are open to attack. Example: a smart camera with the default password "1234"; if it is not changed, a hacker can log in and control it.\nLack of standardization: manufacturers use incompatible protocols, so integration is hard (fragmented protocols limit interoperability; inconsistent updates and patches create security gaps). Example: a smart bulb from one company does not connect to a smart home app from another company.\nData management: huge amounts of data need strong storage and analysis solutions. Example: a smart city with thousands of sensors collecting traffic and pollution data every second.',
+   solNote:A('أمن بسيط (كلمة مرور 1234)، وبروتوكولات ما تتوافق (لمبة ما تتصل بتطبيق شركة ثانية)، وبيانات ضخمة (مدينة ذكية).','Minimal security, incompatible protocols, huge data.')},
+  {part:'Scaling, reliability and resilience',marks:3,kind:'self',ch:'10',title:A('سؤال مقالي','Essay question'),prompt:'Explain the difference between scaling and reliability with an example of each, and explain how system resilience is ensured. (3 Marks)',
+   sol:'Scaling: the system can handle more devices and data without slowing down or failing. Example: a smart farm starts with 10 sensors and grows to 1,000; if it still works smoothly it is scalable. (More devices increase complexity and data traffic.)\nReliability: the system works correctly all the time without failure. Example: a smart security system must send an alert every time motion is detected; if it does every time it is reliable. (Dependence on internet and power can cause failures.)\nResilience: backup mechanisms keep operations running during disruptions, with a robust design.',
+   solNote:A('Scaling = يكبر بدون ما يبطأ، Reliability = يشتغل صح دايم، و Resilience بالـ backup.','Scaling = grows without slowing; reliability = always works; resilience = backups.')},
   {part:'Authentication, authorization and MFA',marks:3,kind:'self',ch:'9',title:A('سؤال مقالي','Essay question'),prompt:'Explain authentication methods, authorization and audit trails in IoT, and give an example of multi-factor authentication (MFA). (3 Marks)',
    sol:'Authentication: verifying identity with passwords, secret keys or biometrics; MFA strengthens it.\nAuthorization: assigning permissions with ACLs (e.g. an employee can only read, a supervisor can edit).\nAudit trail: logs that provide accountability.\nMFA example: a smart lock that needs a password + a one-time code + a fingerprint.',
    solNote:A('Authentication = تثبت مين أنت، Authorization = وش مسموح لك، Audit trail = سجلات للمساءلة.','Authentication = who you are; authorization = what you may do; audit trail = accountability.')},
@@ -5177,6 +5211,26 @@ function checkTask(t,code){
   if(!el||!String(code).trim())return {empty:`ما لقيت كود. ابدأ بـ <code>${esc(tag==='body'?'<input ... />':'<'+tag+' ...>')}</code>`};
   return {res:t.rules.map(([fn,label,hint])=>{const r=fn(el,doc);return [r,label,!r&&hint?hint(el,doc):null]})};
 }
+/* number question (like the database course): one answer box per part, checked with a small tolerance, then the worked solution */
+function numBox(box,t,taId,isDone,onDone,title){
+ const AR=true,L=AR?{h:'مسألة حسابية',done:'مكتمل',chk:'صحّح',show:'شوف الحل',sol:'الحل بالتفصيل:',empty:'اكتب رقم',ok:'صح',no:'الصح'}:{h:'Calculation',done:'Done',chk:'Check',show:'Show solution',sol:'Worked solution:',empty:'enter a number',ok:'Correct',no:'Answer'};
+ const ok0=isDone(),parts=t.nums||[];
+ box.innerHTML=`<div class="boxh"><h3>${title}</h3><span>${ok0?L.done:L.h}</span></div>
+  ${freqTag(t.freq)}${t.src?srcTag(t.src):'<p class="src gen">بأسلوب الاختبار · Exam-style</p>'}
+  <p class="qtext pre" dir="auto">${esc(t.prompt)}</p>
+  <div class="nums">${parts.map((p,k)=>`<label class="numrow" dir="ltr" style="display:flex;align-items:center;gap:.5rem;margin:.45rem 0;flex-wrap:wrap"><span style="min-width:9rem;font-weight:600">${esc(p.label)}</span><input id="${taId}-n${k}" type="text" inputmode="decimal" autocomplete="off" style="width:8rem;padding:.45rem .6rem;border:1px solid var(--line,#ccd);border-radius:8px;font:inherit" aria-label="${esc(p.label)}" placeholder="${L.empty}"><span>${esc(p.unit||'')}</span><span class="nres" aria-live="polite"></span></label>`).join('')}</div>
+  <div class="row"><button type="button" class="btn chk">${L.chk}</button><button type="button" class="btn ghost sol">${L.show}</button></div>
+  <div class="note solv" hidden></div>`;
+ const showSol=()=>{const p=box.querySelector('.solv');p.hidden=false;p.innerHTML=L.sol+`<pre dir="ltr" style="white-space:pre-wrap;word-break:break-word;font-family:inherit">${esc(t.sol)}</pre>`+(t.solNote?`<p>${t.solNote}</p>`:'')};
+ box.querySelector('.sol').onclick=showSol;
+ box.querySelector('.chk').onclick=()=>{let all=true;
+  parts.forEach((p,k)=>{const inp=box.querySelector(`#${taId}-n${k}`),r=inp.parentElement.querySelector('.nres');
+   const v=parseFloat(String(inp.value).replace(/[,\s]/g,'').replace('٫','.'));
+   const good=!isNaN(v)&&Math.abs(v-p.a)<=(p.tol!=null?p.tol:Math.max(0.01,Math.abs(p.a)*0.005));
+   if(!good)all=false;inp.style.borderColor=good?'#1a9b5b':'#d64545';
+   r.innerHTML=good?`<span style="color:#1a9b5b">✓ ${L.ok}</span>`:`<span style="color:#d64545">✗ ${L.no}: ${p.a}</span>`});
+  showSol();if(all&&!isDone()){onDone();box.querySelector('.boxh span').textContent=L.done}};
+}
 /* match question (Column A / Column B): each pick is checked at once, a correct Column B answer is crossed out, and an Arabic why shows on every pick */
 function matchBox(box,t,taId,isDone,onDone,title){
  const parts=t.parts,total=parts.reduce((s,p)=>s+p.a.length,0);
@@ -5208,6 +5262,7 @@ function matchBox(box,t,taId,isDone,onDone,title){
 }
 function taskBox(box,t,taId,isDone,onDone,title){
  if(t.kind==='match')return matchBox(box,t,taId,isDone,onDone,title);
+ if(t.kind==='num')return numBox(box,t,taId,isDone,onDone,title);
  let tries=0;const ok=isDone(),kind=t.kind||'html',self=kind==='self';
  const ph=t.ph||({css:'p { color: navy; }',js:'document.writeln( "..." );',output:'اكتب الناتج سطر بسطر',php:'void setup() { ... }',self:'اكتب إجابتك هنا'}[kind]||'<input ... />');
  box.innerHTML=`<div class="boxh"><h3>${title}</h3><span>${ok?'مكتمل':self?'سؤال مقالي':'اكتب الكود'}</span></div>
@@ -8878,9 +8933,17 @@ const M=[
           'الـ Machine Learning يكتشف العلاقات بين البيانات عشان نطلع بـ insights وقرارات أفضل.',
           'الـ Predictive Analytics يتوقع المشاكل قبل ما تصير، مثل تقدير كم يعيش محرك الشاحنة قبل ما يخرب.',
           'الـ Structured data لها شكل وترتيب محدد يسهل تخزينها والبحث فيها ومعالجتها، مثل قواعد البيانات العلائقية.']}]}]},
-{tag:A('فاينل · نموذج تدريبي · الفصل 9','Final · practice paper · Chapter 9'),title:A('نموذج تدريبي · الفصل 9 (أمن IoT)','Practice paper · Chapter 9 (IoT security)'),final:1,
- note:A('نموذج تدريبي على الفصل 9 بنفس شكل ميد الجامعة: اختيار من متعدد (10)، وصح وخطأ (6)، وأسئلة مقالية. جاوب الاختيار والصح والخطأ واضغط صحّح، والمقالي اكتبه وقارنه بالإجابة النموذجية.','A Chapter 9 practice paper in the university midterm format: multiple choice (10), true/false (6) and essay questions. Answer the MCQ and true/false and press grade; write the essays and compare with the model answers.'),
+{tag:A('فاينل · نموذج تدريبي · الفصول 8 و 9 و 10','Final · practice paper · Chapters 8, 9 and 10'),title:A('نموذج تدريبي · الفصول 8 و 9 و 10','Practice paper · Chapters 8, 9 and 10'),final:1,
+ note:A('نموذج تدريبي على الفصول 8 و 9 و 10 بنفس شكل ميد الجامعة: اختيار من متعدد، وصح وخطأ، ومسائل حسابية لها مربعات جواب، وأسئلة مقالية. جاوب الاختيار والصح والخطأ واضغط صحّح، واكتب أرقام المسائل واضغط صحّح وبيطلع لك الحل بالتفصيل، والمقالي اكتبه وقارنه بالإجابة النموذجية.','A practice paper on Chapters 8, 9 and 10 in the university midterm format: multiple choice, true/false, calculation problems with answer boxes, and essays. Grade the MCQ and true/false; type the numbers in the problems and press check to see the worked solution; write the essays and compare.'),
  mc:[
+  ['A smart camera still uses the default password "1234", so a hacker can log in and control it. This is an example of ______.',['Security weaknesses','Lack of standardization','Data management','Scaling'],0,A('الجواب Security weaknesses: أجهزة كثير أمنها بسيط جدًا، وكلمة المرور الافتراضية مثال عليه.','Security weaknesses: many devices ship with minimal security.'),undefined,0,'10'],
+  ['A smart bulb from one company cannot connect to a smart home app from another company. This is ______.',['Lack of standardization','Security weaknesses','Reliability','Data management'],0,A('الجواب Lack of standardization: الشركات تستخدم بروتوكولات ما تتوافق.','Lack of standardization: incompatible protocols.'),undefined,0,'10'],
+  ['A smart city with thousands of sensors collecting traffic and pollution data every second mainly faces a challenge of ______.',['Data management','Default passwords','Lack of standardization','Consent'],0,A('الجواب Data management: بيانات ضخمة تحتاج تخزين وتحليل قوي.','Data management: huge data needs strong storage and analysis.'),undefined,0,'10'],
+  ['A smart farm grows from 10 to 1,000 sensors and the system still works smoothly. The system is ______.',['scalable','reliable only','standardized','encrypted'],0,A('الجواب scalable: كبر وهو شغال بسلاسة.','Scalable: it grew and still works smoothly.'),undefined,0,'10'],
+  ['A smart security system sends an alert every time motion is detected, without failure. The system is ______.',['reliable','scalable','fragmented','anonymous'],0,A('الجواب reliable: يشتغل صح كل مرة.','Reliable: it works correctly every time.'),undefined,0,'10'],
+  ['The absence of unified protocols and inconsistent updates and patches create ______.',['security gaps','higher reliability','better interoperability','smaller data'],0,A('الجواب security gaps: بدون بروتوكول موحد تطلع ثغرات.','Security gaps.'),undefined,0,'10'],
+  ['Which type of analytics answers "What should we do?"',['Prescriptive','Descriptive','Diagnostic','Predictive'],0,A('الجواب Prescriptive: يوصي وش لازم نسوي.','Prescriptive recommends what to do.'),undefined,0,'8'],
+  ['Which chart shows the relationship between two variables and reveals outliers?',['Scatter plot','Line chart','Bar chart','Heat map'],0,A('الجواب Scatter plot: العلاقة بين متغيرين والقيم الشاذة.','Scatter plot: relationship and outliers.'),undefined,0,'8'],
   ['Which authentication method requires more than one independent proof of identity, such as a password + one-time code + fingerprint?',['Access control list','Multi-factor authentication (MFA)','Audit trail','Digital signature'],1,A('الصح MFA: أكثر من إثبات مستقل (مثل قفل ذكي بكلمة مرور + كود لمرة وحدة + بصمة). الـ ACL للصلاحيات، والـ audit trail سجلات للمساءلة.','MFA uses more than one independent proof, e.g. password + one-time code + fingerprint.'),undefined,0,'9'],
   ['Permissions such as "employee: read only, supervisor: edit" are managed using ______.',['ACLs (authorization)','PGP','RAID','Hyperjacking'],0,A('الصح ACLs: الـ Authorization يحدد الصلاحيات بـ Access Control Lists.','Authorization assigns permissions with ACLs.'),undefined,0,'9'],
   ['Logs kept to provide accountability for actions in an IoT system are called ______.',['an audit trail','a TCB','a heat map','a VM image'],0,A('الصح audit trail: سجلات (logs) للمساءلة.','An audit trail is a set of logs for accountability.'),undefined,0,'9'],
@@ -8892,6 +8955,10 @@ const M=[
   ['An attacker installs a rogue hypervisor that takes control of the physical server. This threat is ______.',['Hyperjacking','VM escape','VM theft','Instant-on gaps'],0,A('الصح Hyperjacking، وحمايته Hardware-assisted security. الـ VM escape كسر عزل الـ VM، والـ VM theft نسخ أو نقل VM بدون إذن.','Hyperjacking = a rogue hypervisor; protected by hardware-assisted security.'),undefined,0,'9'],
   ['Which protection fixes Instant-On Gaps (VMs that missed security updates while powered off)?',['A dedicated security VM that updates all VMs with the latest patches','Restricting VM copy and movement','Encrypting VM images','Bot mitigation policies'],0,A('الصح dedicated security VM: VM أمنية تحدّث كل الـ VMs بآخر الـ patches.','A dedicated security VM keeps all VMs patched.'),undefined,0,'9']],
  tf:[
+  ['Fragmented communication protocols limit interoperability between devices from different vendors.',TF,0,A('صح: المعايير غير المتوافقة تصعّب الربط بين الأجهزة.','True: incompatible standards limit interoperability.'),undefined,0,'10'],
+  ['Dependence on internet connectivity and power supply can cause failures in IoT systems.',TF,0,A('صح: لو طاح الإنترنت أو الكهرباء ممكن تتوقف الخدمة.','True.'),undefined,0,'10'],
+  ['Backup mechanisms are not needed for system resilience.',TF,1,A('غلط: النسخ الاحتياطي ضروري عشان العمليات تكمل وقت الاضطرابات.','False: backups keep operations running.'),undefined,0,'10'],
+  ['Scaling means the system slows down when more devices are added.',TF,1,A('غلط: الـ scaling يعني يتعامل مع أجهزة أكثر بدون ما يبطأ.','False: scaling means handling more without slowing down.'),undefined,0,'10'],
   ['Resilience is the ability of a system to continue operating correctly even during attacks, failures or disruptions.',TF,0,A('صح: هذا تعريف الـ Resilience.','True: this is the definition of resilience.'),undefined,0,'9'],
   ['A breach inside the TCB affects only noncritical components.',TF,1,A('خطأ: أي اختراق داخل الـ TCB ممكن يكشف نظام IoT كله. المكونات غير الحرجة هي اللي خارج الـ TCB.','False: a breach within the TCB can compromise the entire IoT ecosystem.'),undefined,0,'9'],
   ['In Defense-in-Depth, if one layer is compromised, the other layers continue to protect.',TF,0,A('صح: Resilience Against Breaches.','True: resilience against breaches.'),undefined,0,'9'],
@@ -8899,6 +8966,28 @@ const M=[
   ['Encrypting VM images is essential during migration and when the VM is powered off.',TF,0,A('صح: هذي الحماية من Unauthorized Alteration of VM Images.','True: protection against unauthorized alteration of VM images.'),undefined,0,'9'],
   ['An IoT firewall only filters standard protocols and cannot handle proprietary ones.',TF,1,A('خطأ: الـ firewall مفصّل (tailored) يفهم ويفلتر البروتوكولات الـ proprietary وغير القياسية.','False: the firewall is tailored to understand and filter proprietary protocols.'),undefined,0,'9']],
  written:[
+  {part:'Privacy: necessary and extra data',marks:2,kind:'num',ch:'10',title:A('مسألة حسابية','Calculation'),prompt:'A smart home system collects 5000 records per day. 60% of the records are necessary for the system to work, and the rest is extra personal data that can cause privacy risks.\na) How many records are necessary?\nb) How many records are a privacy risk?',
+   nums:[{label:'a) Necessary records',a:3000,tol:0},{label:'b) Privacy-risk records',a:2000,tol:0}],
+   sol:'Rule: amount = percent ÷ 100 × total\na) 60 ÷ 100 × 5000 = 0.6 × 5000 = 3000 records\nb) 100% − 60% = 40% → 40 ÷ 100 × 5000 = 0.4 × 5000 = 2000 records',
+   solNote:A('الضروري 60% = 3000، والباقي 40% = 2000 سجل ممكن يسبب خطر على الخصوصية.','Necessary 60% = 3000; the other 40% = 2000 records are a privacy risk.')},
+  {part:'Data volume of one sensor',marks:2,kind:'num',ch:'10',title:A('مسألة حسابية','Calculation'),prompt:'A temperature sensor sends 1 KB of data every second.\na) How many KB does it generate in 1 hour?\nb) Convert it to MB (as in the slides, 1 MB = 1024 KB).',
+   nums:[{label:'a) Data in 1 hour',a:3600,tol:0,unit:'KB'},{label:'b) In MB',a:3.52,tol:0.01,unit:'MB'}],
+   sol:'Rule: data = rate × number of devices × time (1 hour = 3600 seconds)\na) 1 KB × 1 × 3600 s = 3600 KB\nb) 3600 ÷ 1024 ≈ 3.52 MB',
+   solNote:A('الساعة 3600 ثانية، فـ 1 KB × 3600 = 3600 KB، ونقسم على 1024 فيطلع تقريبًا 3.52 MB.','3600 KB ÷ 1024 ≈ 3.52 MB.')},
+  {part:'Data volume of many sensors',marks:3,kind:'num',ch:'10',title:A('مسألة حسابية','Calculation'),prompt:'A factory has 2000 sensors. Each sensor generates 5 MB of data per hour.\na) Total data per hour (MB)?\nb) Total data in 24 hours (MB)?\nc) Convert the 24-hour total to GB (1 GB = 1024 MB).',
+   nums:[{label:'a) Per hour',a:10000,tol:0,unit:'MB'},{label:'b) In 24 hours',a:240000,tol:0,unit:'MB'},{label:'c) In GB',a:234.38,tol:0.01,unit:'GB'}],
+   sol:'Rule: data = rate × number of devices × time\na) 5 MB × 2000 = 10,000 MB per hour\nb) 10,000 × 24 = 240,000 MB per day\nc) 240,000 ÷ 1024 ≈ 234.38 GB',
+   solNote:A('نضرب المعدل في عدد الأجهزة في الوقت، وبعدين نقسم على 1024.','Multiply rate × devices × time, then divide by 1024.')},
+  {part:'Percentage of a dataset',marks:1,kind:'num',ch:'10',title:A('مسألة حسابية','Calculation'),prompt:'A healthcare IoT dataset is 1 TB. 35% of it is semi-structured data (logs). How many TB of semi-structured data are there?',
+   nums:[{label:'Semi-structured data',a:0.35,tol:0.001,unit:'TB'}],
+   sol:'amount = percent ÷ 100 × total = 35 ÷ 100 × 1 TB = 0.35 TB',
+   solNote:A('35% من 1 TB = 0.35 TB.','35% of 1 TB = 0.35 TB.')},
+  {part:'IoT challenges',marks:3,kind:'self',ch:'10',title:A('سؤال مقالي','Essay question'),prompt:'Explain three challenges of IoT (security weaknesses, lack of standardization, data management) with an example of each. (3 Marks)',
+   sol:'Security weaknesses: many devices are built with minimal security, so they are open to attack. Example: a smart camera with the default password "1234"; if it is not changed, a hacker can log in and control it.\nLack of standardization: manufacturers use incompatible protocols, so integration is hard (fragmented protocols limit interoperability; inconsistent updates and patches create security gaps). Example: a smart bulb from one company does not connect to a smart home app from another company.\nData management: huge amounts of data need strong storage and analysis solutions. Example: a smart city with thousands of sensors collecting traffic and pollution data every second.',
+   solNote:A('أمن بسيط (كلمة مرور 1234)، وبروتوكولات ما تتوافق (لمبة ما تتصل بتطبيق شركة ثانية)، وبيانات ضخمة (مدينة ذكية).','Minimal security, incompatible protocols, huge data.')},
+  {part:'Scaling, reliability and resilience',marks:3,kind:'self',ch:'10',title:A('سؤال مقالي','Essay question'),prompt:'Explain the difference between scaling and reliability with an example of each, and explain how system resilience is ensured. (3 Marks)',
+   sol:'Scaling: the system can handle more devices and data without slowing down or failing. Example: a smart farm starts with 10 sensors and grows to 1,000; if it still works smoothly it is scalable. (More devices increase complexity and data traffic.)\nReliability: the system works correctly all the time without failure. Example: a smart security system must send an alert every time motion is detected; if it does every time it is reliable. (Dependence on internet and power can cause failures.)\nResilience: backup mechanisms keep operations running during disruptions, with a robust design.',
+   solNote:A('Scaling = يكبر بدون ما يبطأ، Reliability = يشتغل صح دايم، و Resilience بالـ backup.','Scaling = grows without slowing; reliability = always works; resilience = backups.')},
   {part:'Authentication, authorization and MFA',marks:3,kind:'self',ch:'9',title:A('سؤال مقالي','Essay question'),prompt:'Explain authentication methods, authorization and audit trails in IoT, and give an example of multi-factor authentication (MFA). (3 Marks)',
    sol:'Authentication: verifying identity with passwords, secret keys or biometrics; MFA strengthens it.\nAuthorization: assigning permissions with ACLs (e.g. an employee can only read, a supervisor can edit).\nAudit trail: logs that provide accountability.\nMFA example: a smart lock that needs a password + a one-time code + a fingerprint.',
    solNote:A('Authentication = تثبت مين أنت، Authorization = وش مسموح لك، Audit trail = سجلات للمساءلة.','Authentication = who you are; authorization = what you may do; audit trail = accountability.')},
@@ -9206,6 +9295,26 @@ function checkTask(t,code){
   if(!el||!String(code).trim())return {empty:`No code found. Start with <code>${esc(tag==='body'?'<input ... />':'<'+tag+' ...>')}</code>`};
   return {res:t.rules.map(([fn,label,hint])=>{const r=fn(el,doc);return [r,label,!r&&hint?hint(el,doc):null]})};
 }
+/* number question (like the database course): one answer box per part, checked with a small tolerance, then the worked solution */
+function numBox(box,t,taId,isDone,onDone,title){
+ const AR=false,L=AR?{h:'مسألة حسابية',done:'مكتمل',chk:'صحّح',show:'شوف الحل',sol:'الحل بالتفصيل:',empty:'اكتب رقم',ok:'صح',no:'الصح'}:{h:'Calculation',done:'Done',chk:'Check',show:'Show solution',sol:'Worked solution:',empty:'enter a number',ok:'Correct',no:'Answer'};
+ const ok0=isDone(),parts=t.nums||[];
+ box.innerHTML=`<div class="boxh"><h3>${title}</h3><span>${ok0?L.done:L.h}</span></div>
+  ${freqTag(t.freq)}${t.src?srcTag(t.src):'<p class="src gen">بأسلوب الاختبار · Exam-style</p>'}
+  <p class="qtext pre" dir="auto">${esc(t.prompt)}</p>
+  <div class="nums">${parts.map((p,k)=>`<label class="numrow" dir="ltr" style="display:flex;align-items:center;gap:.5rem;margin:.45rem 0;flex-wrap:wrap"><span style="min-width:9rem;font-weight:600">${esc(p.label)}</span><input id="${taId}-n${k}" type="text" inputmode="decimal" autocomplete="off" style="width:8rem;padding:.45rem .6rem;border:1px solid var(--line,#ccd);border-radius:8px;font:inherit" aria-label="${esc(p.label)}" placeholder="${L.empty}"><span>${esc(p.unit||'')}</span><span class="nres" aria-live="polite"></span></label>`).join('')}</div>
+  <div class="row"><button type="button" class="btn chk">${L.chk}</button><button type="button" class="btn ghost sol">${L.show}</button></div>
+  <div class="note solv" hidden></div>`;
+ const showSol=()=>{const p=box.querySelector('.solv');p.hidden=false;p.innerHTML=L.sol+`<pre dir="ltr" style="white-space:pre-wrap;word-break:break-word;font-family:inherit">${esc(t.sol)}</pre>`+(t.solNote?`<p>${t.solNote}</p>`:'')};
+ box.querySelector('.sol').onclick=showSol;
+ box.querySelector('.chk').onclick=()=>{let all=true;
+  parts.forEach((p,k)=>{const inp=box.querySelector(`#${taId}-n${k}`),r=inp.parentElement.querySelector('.nres');
+   const v=parseFloat(String(inp.value).replace(/[,\s]/g,'').replace('٫','.'));
+   const good=!isNaN(v)&&Math.abs(v-p.a)<=(p.tol!=null?p.tol:Math.max(0.01,Math.abs(p.a)*0.005));
+   if(!good)all=false;inp.style.borderColor=good?'#1a9b5b':'#d64545';
+   r.innerHTML=good?`<span style="color:#1a9b5b">✓ ${L.ok}</span>`:`<span style="color:#d64545">✗ ${L.no}: ${p.a}</span>`});
+  showSol();if(all&&!isDone()){onDone();box.querySelector('.boxh span').textContent=L.done}};
+}
 /* match question (Column A / Column B): each pick is checked at once, a correct Column B answer is crossed out, and an Arabic why shows on every pick */
 function matchBox(box,t,taId,isDone,onDone,title){
  const parts=t.parts,total=parts.reduce((s,p)=>s+p.a.length,0);
@@ -9237,6 +9346,7 @@ function matchBox(box,t,taId,isDone,onDone,title){
 }
 function taskBox(box,t,taId,isDone,onDone,title){
  if(t.kind==='match')return matchBox(box,t,taId,isDone,onDone,title);
+ if(t.kind==='num')return numBox(box,t,taId,isDone,onDone,title);
  let tries=0;const ok=isDone(),kind=t.kind||'html',self=kind==='self';
  const ph=t.ph||({css:'p { color: navy; }',js:'document.writeln( "..." );',output:'Write the output line by line',php:'void setup() { ... }',self:'Write your answer here'}[kind]||'<input ... />');
  box.innerHTML=`<div class="boxh"><h3>${title}</h3><span>${ok?'Complete':self?'Written answer':'Write the code'}</span></div>
