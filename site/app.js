@@ -4864,6 +4864,9 @@ const Inbox = (() => {
     const name = Stats.name(), list = sent(), mine = list.filter(x => x.k === S2.k);
     // one section per button: «تواصل» shows only the contact form, «اطلب مادة» only the course request
     const tabs = `<h2 class="cthead">${S2.k === 'req' ? IC.book + T('اطلب مادة', 'Request a course') : IC.chat + T('تواصل معي', 'Contact me')}</h2>`;
+    if (S2.ok && S2.k === 'req') return `${tabs}<div class="ctok"><span>${IC.ok}</span><b>${T('تم تسجيل طلبك في المنصة', 'Your request is saved on the platform')}</b>
+      <p>${T('تبي تواصل أسرع؟ أرسل تلجرام ونضبط أمورك 🙂', 'Want a faster reply? Message us on Telegram and we will sort you out 🙂')}</p>
+      <div class="ctacts"><a class="btn pri ctg" href="${GROUP}" target="_blank" rel="noopener noreferrer">${IC.send} ${T('أرسل تلجرام', 'Message on Telegram')}</a><button type="button" class="btn" data-ct="again">${T('اطلب مادة ثانية', 'Request another course')}</button></div></div>`;
     if (S2.ok) return `${tabs}<div class="ctok"><span>${IC.ok}</span><b>${T('وصلت رسالتك لفريق زبدة', 'Your message reached the Zubda team')}</b>
       <p>${T('بيوصلك الرد هنا في المنصة. وللنقاش والإعلانات انضم لقروب المنصة على تلجرام.', 'The reply will reach you here on the platform. For discussion and announcements, join the platform\'s Telegram group.')}</p>
       <div class="ctacts"><a class="btn pri ctg" href="${GROUP}" target="_blank" rel="noopener noreferrer">${T('افتح قروب المنصة', 'Open the platform group')}</a><button type="button" class="btn" data-ct="copy">${T('انسخ الرسالة', 'Copy the message')}</button><button type="button" class="btn" data-ct="again">${T('أرسل شي ثاني', 'Send another')}</button></div></div>`;
@@ -4881,7 +4884,7 @@ const Inbox = (() => {
       <label class="ctf">${T('ملاحظة (اختياري)', 'Note (optional)')}<textarea name="note" rows="3" maxlength="${MAX.note}" placeholder="${T('مثال: عندي السلايدات ونماذج سابقة، أو الفصول اللي تهمني', 'e.g. I have the slides and past exams, or the chapters that matter to me')}"></textarea></label>
       ${contactIn}`;
     // the platform's public Telegram group (a link only: nothing is sent from the site)
-    const group = S2.k === 'contact' ? `<a class="ctgrp" href="${GROUP}" target="_blank" rel="noopener noreferrer"><span class="cti">${IC.send}</span><span><b>${T('قروب المنصة العام على تلجرام', 'The platform\'s public Telegram group')}</b><small>${T('القروب العام لطلاب المنصة', 'The public group for the platform\'s students')}</small></span><em>${T('انضم', 'Join')}</em></a>` : '';
+    const group = S2.k === 'req' ? `<a class="ctgrp" href="${GROUP}" target="_blank" rel="noopener noreferrer"><span class="cti">${IC.send}</span><span><b>${T('طلبك يتسجل في المنصة', 'Your request is saved on the platform')}</b><small>${T('تبي تواصل أسرع؟ أرسل تلجرام ونضبط أمورك 🙂', 'Want a faster reply? Message us on Telegram and we will sort you out 🙂')}</small></span><em>${T('تلجرام', 'Telegram')}</em></a>` : S2.k === 'contact' ? `<a class="ctgrp" href="${GROUP}" target="_blank" rel="noopener noreferrer"><span class="cti">${IC.send}</span><span><b>${T('قروب المنصة العام على تلجرام', 'The platform\'s public Telegram group')}</b><small>${T('القروب العام لطلاب المنصة', 'The public group for the platform\'s students')}</small></span><em>${T('انضم', 'Join')}</em></a>` : '';
     return `${tabs}${group}<form class="ctform" novalidate>
       <p class="ctwho">${name ? T(`ترسل باسم <b>${esc(name)}</b>`, `Sending as <b>${esc(name)}</b>`) : ''}</p>
       ${body}
@@ -5060,9 +5063,9 @@ const Majors = (() => {
         <p>${T('قبل ما تطلب تخصصك لازم تنضم للقروب. فيه نعلن المواد الجديدة ونتواصل مع اللي طلبوا تخصصاتهم.', 'Join the group before asking for your major: new courses are announced there and we follow up with requests there.')}</p>
         <div class="ctacts"><a class="btn pri" href="${GROUP}" target="_blank" rel="noopener noreferrer" data-mj="join">${T('انضم للقروب وكمّل', 'Join the group and continue')}</a><button type="button" class="btn" data-mj="close">${T('إلغاء', 'Cancel')}</button></div>
         <small>${T('بعد ما تنضم ارجع هنا وكمّل طلبك.', 'After joining, come back here and continue.')}</small></div>`;
-    if (M.ok) return `<h2 class="cthead">${T('طلب تخصص جديد', 'Request a new major')}</h2><div class="ctok"><span>${IC.send}</span><b>${T('وصل طلبك لفريق زبدة', 'Your request reached the Zubda team')}</b>
-      <p>${T('بيوصلك الرد هنا في المنصة، ونعلن التخصصات الجديدة في قروب المنصة على تلجرام.', 'The reply will reach you here on the platform; new majors are announced in the platform\'s Telegram group.')}</p>
-      <div class="ctacts"><a class="btn pri ctg" href="${GROUP}" target="_blank" rel="noopener noreferrer">${T('افتح قروب المنصة', 'Open the platform group')}</a><button type="button" class="btn" data-mj="close">${T('تم', 'Done')}</button></div></div>`;
+    if (M.ok) return `<h2 class="cthead">${T('طلب تخصص جديد', 'Request a new major')}</h2><div class="ctok"><span>${IC.send}</span><b>${T('تم تسجيل طلبك في المنصة', 'Your request is saved on the platform')}</b>
+      <p>${T('تبي تواصل أسرع؟ أرسل تلجرام ونضبط أمورك 🙂', 'Want a faster reply? Message us on Telegram and we will sort you out 🙂')}</p>
+      <div class="ctacts"><a class="btn pri ctg" href="${GROUP}" target="_blank" rel="noopener noreferrer">${IC.send} ${T('أرسل تلجرام', 'Message on Telegram')}</a><button type="button" class="btn" data-mj="close">${T('تم', 'Done')}</button></div></div>`;
     return `<h2 class="cthead">${T('طلب تخصص جديد', 'Request a new major')}</h2>
       <p class="mjlead">${T('من تخصص ثاني؟ اختر كليتك وتخصصك، وقل لي وش المواد اللي تبيها تنضاف للمنصة.', 'From another major? Pick your college and major, and tell me which courses you want on the platform.')}</p>
       <div class="mjdegs" role="tablist" aria-label="${T('الدرجة', 'Degree')}">${tabBtn('ba', IC.cap)}${tabBtn('dip', IC.book)}${tabBtn('ms', IC.pen)}</div>
