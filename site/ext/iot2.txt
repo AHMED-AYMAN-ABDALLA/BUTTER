@@ -4783,7 +4783,23 @@ const M=[
   {part:'Problems',marks:2,kind:'output',title:A('مسألة','Problem'),prompt:'A smart building has 80 sensors; each produces 1.5 MB per minute. Edge analytics keeps only 20% of the data. Write, one per line: the total data per minute (MB), the data sent per minute (MB), and the reduction percentage. Numbers only.',
    answer:'120\n24\n80',sol:'120\n24\n80',solNote:A('الكلي = 80 × 1.5 = 120 MB · المرسل = 20% من 120 = 24 MB · التقليل = 80%.','Total = 80 × 1.5 = 120 MB · sent = 20% of 120 = 24 MB · reduction = 80%.')},
   {part:'Problems',marks:2,kind:'output',title:A('مسألة','Problem'),prompt:'A 10-bit ADC with Vref = 5 V reads 818. Write the voltage rounded to 2 decimals (use 1023), then the PWM value you get with map(818, 0, 1023, 0, 255). One per line, numbers only.',
-   answer:'4.00\n203',sol:'4.00\n203',solNote:A('V = 818 × 5 ÷ 1023 ≈ 4.00 V · map: 818 × 255 ÷ 1023 = 203.9 → 203 (map يقرّب للأسفل).','V = 818 × 5 ÷ 1023 ≈ 4.00 V · map: 818 × 255 ÷ 1023 = 203.9 → 203 (map truncates).')}]}
+   answer:'4.00\n203',sol:'4.00\n203',solNote:A('V = 818 × 5 ÷ 1023 ≈ 4.00 V · map: 818 × 255 ÷ 1023 = 203.9 → 203 (map يقرّب للأسفل).','V = 818 × 5 ÷ 1023 ≈ 4.00 V · map: 818 × 255 ÷ 1023 = 203.9 → 203 (map truncates).')}]},
+{tag:A('فاينل · أسئلة مقالية من اختبارات سابقة · الفصل 8','Final · essay questions from past exams · Chapter 8'),title:A('نموذج 1','Model 1'),final:1,
+ note:A('أسئلة مقالية جات في اختبارات سابقة من الفصل 8 (بيانات IoT النصية وتحليلها). اكتب جوابك في كل سؤال وبعدها افتح الحل وقارن. بنضيف أسئلة الفصول الثانية أول ما توصل.','Essay questions from past exams on Chapter 8 (IoT textual data and analytics). Write your answer to each question, then open the solution and compare. Questions from the other chapters will be added as they arrive.'),
+ mc:[],tf:[],
+ written:[
+  {part:'Compliance and Regulations',src:'fx',marks:3,kind:'self',ch:'8',title:A('سؤال مقالي','Essay question'),prompt:'Compliance and Regulations: explain how industry standards mandate strong encryption for IoT text data, and what happens with non-compliance. (3 Marks)',
+   sol:'Industry data security standards: many sectors mandate strong encryption for IoT text data.\nLegal liabilities and penalties: non-compliance can result in fines or legal action.\nDemonstrating compliance: builds customer trust, supports reputation and avoids penalties.',
+   solNote:A('الأنظمة في قطاعات كثيرة تفرض تشفير قوي لنصوص IoT، واللي ما يلتزم ممكن يتعرض لغرامات أو قضايا، والالتزام يبني ثقة العملاء ويحمي السمعة.','Many sectors require strong encryption; non-compliance brings fines or legal action; compliance builds trust and protects reputation.')},
+  {part:'Encryption and integrity',src:'fx',marks:3,kind:'self',ch:'8',title:A('سؤال مقالي','Essay question'),prompt:'Explain the two types of encryption in IoT, and name two measures that maintain the integrity of IoT text logs. (3 Marks)',
+   sol:'At rest: data stored on devices or servers is encrypted to prevent unauthorized access.\nIn transit: data moving between devices and networks is encrypted to secure communication.\nIntegrity measures: digital signatures and hash functions validate IoT text logs.',
+   solNote:A('At rest = البيانات المخزنة، وIn transit = البيانات المتنقلة. والسلامة (integrity) نحافظ عليها بـ digital signatures وhash functions.','At rest = stored data; in transit = moving data. Integrity: digital signatures and hash functions.')},
+  {part:'Types of data analytics',src:'fx',marks:4,kind:'self',ch:'8',title:A('سؤال مقالي','Essay question'),prompt:'Explain the four types of IoT data analytics and the question each one answers. Which types are used most today, and what is streaming analytics? (4 Marks)',
+   sol:'Descriptive: What is happening now?\nDiagnostic: Why did it happen?\nPredictive: What may happen?\nPrescriptive: What should we do?\nMost IoT data analytics today is descriptive and diagnostic.\nStreaming analytics: analysing the data as soon as it arrives (real time).',
+   solNote:A('Descriptive يوصف وش يصير الحين · Diagnostic يشرح ليش صار الشي · Predictive يتوقع وش ممكن يصير في المستقبل · Prescriptive يوصي وش لازم نسوي. وأغلب تحليل بيانات IoT اليوم Descriptive وDiagnostic، والـ Streaming analytics = تحليل البيانات أول ما توصل (real time).','Descriptive = now; diagnostic = why; predictive = what may happen; prescriptive = what to do. Most IoT analytics today is descriptive and diagnostic; streaming analytics works in real time.')},
+  {part:'Data visualization',src:'fx',marks:4,kind:'self',ch:'8',title:A('سؤال مقالي','Essay question'),prompt:'Describe four types of data visualization used for IoT data (line chart, bar chart, scatter plot, heat map), with what each shows and an example. (4 Marks)',
+   sol:'Line chart: sensor readings over time; reveals performance changes, recurring problems and unusual values. Example: tracking temperature or humidity to detect anomalies and improve maintenance.\nBar chart: comparing performance across multiple devices; which device is best on a measure. Example: comparing 5 sensors by number of failures.\nScatter plot: the relationship between two variables (e.g. temperature and humidity), correlations, and outliers that may indicate a malfunction. Example: a point far from the rest = a device that needs checking.\nHeat map: a color-coded representation of data distribution, where activity is high or low. Example: home sensors show the busiest room; industrial IoT identifies machines that need attention.',
+   solNote:A('Line chart = قراءات عبر الزمن · Bar chart = مقارنة بين أجهزة كثيرة · Scatter plot = العلاقة بين متغيرين والقيم الشاذة (outliers) · Heat map = تمثيل بالألوان لوين النشاط عالي أو قليل.','Line = over time · bar = comparing devices · scatter = relationship and outliers · heat map = color-coded activity.')}]}
 ];
 return M;
 })();
@@ -5122,7 +5138,7 @@ function taskBox(box,t,taId,isDone,onDone,title){
   <div class="row">${self?`<button type="button" class="btn sol">شوف الإجابة النموذجية</button>`:`<button type="button" class="btn chk">${kind==='output'?'صحّح الناتج':'تحقق من الكود'}</button><button type="button" class="btn ghost sol" hidden>شوف الحل</button>`}</div>
   <ul class="checks" hidden></ul><pre class="jsout" hidden dir="ltr"></pre><div class="note solv" hidden></div>`;
  const sol=box.querySelector('.sol');
- sol.onclick=()=>{const p=box.querySelector('.solv');p.hidden=false;p.innerHTML=(self?'الإجابة النموذجية:':'الحل:')+`<pre dir="ltr">${esc(t.sol)}</pre>`+(t.solNote?`<p>${t.solNote}</p>`:'')+(self?'<div class="row"><button type="button" class="btn ghost selfok">جاوبت صح</button></div>':'اكتبه بنفسك في الصندوق.');
+ sol.onclick=()=>{const p=box.querySelector('.solv');p.hidden=false;p.innerHTML=(self?'الإجابة النموذجية:':'الحل:')+`<pre dir="ltr"${self?' style="white-space:pre-wrap;word-break:break-word;font-family:inherit"':''}>${esc(t.sol)}</pre>`+(t.solNote?`<p>${t.solNote}</p>`:'')+(self?'<div class="row"><button type="button" class="btn ghost selfok">جاوبت صح</button></div>':'اكتبه بنفسك في الصندوق.');
   const so=p.querySelector('.selfok');if(so)so.onclick=()=>{if(!isDone())onDone();box.querySelector('.boxh span').textContent='مكتمل';so.disabled=true;so.textContent='تم التسجيل'}};
  if(self)return;
  box.querySelector('.chk').onclick=()=>{
@@ -5145,12 +5161,12 @@ function midHTML(m,n){
    <div class="lbody" dir="ltr" lang="en">
     <div class="paper">
      <p class="pnote" dir="rtl">${m.note}</p>
-     <div class="qhead"><h3>Question 1: Multiple choice</h3><span>[ ${m.mc.length} Marks ]</span></div><p class="qinst">Question: Choose the correct answer:</p>
+     ${(m.mc.length||m.tf.length)?`<div class="qhead"><h3>Question 1: Multiple choice</h3><span>[ ${m.mc.length} Marks ]</span></div><p class="qinst">Question: Choose the correct answer:</p>
      <ol class="mqs">${m.mc.map((x,k)=>q(x,k,'mc')).join('')}</ol>
      <div class="qhead"><h3>Question 2: True or False</h3><span>[ ${m.tf.length} Marks ]</span></div><p class="qinst">Question: Which of the following sentences is True or False?</p>
      <ol class="mqs">${m.tf.map((x,k)=>q(x,k,'tf')).join('')}</ol>
-     <div class="row grade"><button type="button" class="btn" data-grade="${n}">صحّح الاختيار والصح والخطأ</button><span class="score" id="ms${n}"></span></div>
-     ${m.written.map((w,k)=>`<div class="qhead"><h3>Question ${k+3}: ${esc(w.part)}</h3><span>[ ${w.marks||3} Marks ]</span></div><div class="box task" id="mw${n}-${k}" dir="rtl"></div>`).join('')}
+     <div class="row grade"><button type="button" class="btn" data-grade="${n}">صحّح الاختيار والصح والخطأ</button><span class="score" id="ms${n}"></span></div>`:''}
+     ${m.written.map((w,k)=>`<div class="qhead"><h3>Question ${k+((m.mc.length||m.tf.length)?3:1)}: ${esc(w.part)}</h3><span>[ ${w.marks||3} Marks ]</span></div><div class="box task" id="mw${n}-${k}" dir="rtl"></div>`).join('')}
     </div>
    </div></section>`;
 }
@@ -5159,7 +5175,7 @@ function initMid(m,n){
   sec.querySelectorAll('.mq').forEach(li=>li.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     if(li.classList.contains('graded'))return;
     li.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');picked[li.dataset.sec][li.dataset.k]=+b.dataset.j}));
-  sec.querySelector('[data-grade]').onclick=()=>{
+  const gb0=sec.querySelector('[data-grade]');if(gb0)gb0.onclick=()=>{
     let right=0,total=m.mc.length+m.tf.length;
     sec.querySelectorAll('.mq').forEach(li=>{
       const x=m[li.dataset.sec][li.dataset.k],p=picked[li.dataset.sec][li.dataset.k],ok=p!==undefined&&isRight(x,p);if(ok)right++;
@@ -8715,7 +8731,23 @@ const M=[
   {part:'Problems',marks:2,kind:'output',title:A('مسألة','Problem'),prompt:'A smart building has 80 sensors; each produces 1.5 MB per minute. Edge analytics keeps only 20% of the data. Write, one per line: the total data per minute (MB), the data sent per minute (MB), and the reduction percentage. Numbers only.',
    answer:'120\n24\n80',sol:'120\n24\n80',solNote:A('الكلي = 80 × 1.5 = 120 MB · المرسل = 20% من 120 = 24 MB · التقليل = 80%.','Total = 80 × 1.5 = 120 MB · sent = 20% of 120 = 24 MB · reduction = 80%.')},
   {part:'Problems',marks:2,kind:'output',title:A('مسألة','Problem'),prompt:'A 10-bit ADC with Vref = 5 V reads 818. Write the voltage rounded to 2 decimals (use 1023), then the PWM value you get with map(818, 0, 1023, 0, 255). One per line, numbers only.',
-   answer:'4.00\n203',sol:'4.00\n203',solNote:A('V = 818 × 5 ÷ 1023 ≈ 4.00 V · map: 818 × 255 ÷ 1023 = 203.9 → 203 (map يقرّب للأسفل).','V = 818 × 5 ÷ 1023 ≈ 4.00 V · map: 818 × 255 ÷ 1023 = 203.9 → 203 (map truncates).')}]}
+   answer:'4.00\n203',sol:'4.00\n203',solNote:A('V = 818 × 5 ÷ 1023 ≈ 4.00 V · map: 818 × 255 ÷ 1023 = 203.9 → 203 (map يقرّب للأسفل).','V = 818 × 5 ÷ 1023 ≈ 4.00 V · map: 818 × 255 ÷ 1023 = 203.9 → 203 (map truncates).')}]},
+{tag:A('فاينل · أسئلة مقالية من اختبارات سابقة · الفصل 8','Final · essay questions from past exams · Chapter 8'),title:A('نموذج 1','Model 1'),final:1,
+ note:A('أسئلة مقالية جات في اختبارات سابقة من الفصل 8 (بيانات IoT النصية وتحليلها). اكتب جوابك في كل سؤال وبعدها افتح الحل وقارن. بنضيف أسئلة الفصول الثانية أول ما توصل.','Essay questions from past exams on Chapter 8 (IoT textual data and analytics). Write your answer to each question, then open the solution and compare. Questions from the other chapters will be added as they arrive.'),
+ mc:[],tf:[],
+ written:[
+  {part:'Compliance and Regulations',src:'fx',marks:3,kind:'self',ch:'8',title:A('سؤال مقالي','Essay question'),prompt:'Compliance and Regulations: explain how industry standards mandate strong encryption for IoT text data, and what happens with non-compliance. (3 Marks)',
+   sol:'Industry data security standards: many sectors mandate strong encryption for IoT text data.\nLegal liabilities and penalties: non-compliance can result in fines or legal action.\nDemonstrating compliance: builds customer trust, supports reputation and avoids penalties.',
+   solNote:A('الأنظمة في قطاعات كثيرة تفرض تشفير قوي لنصوص IoT، واللي ما يلتزم ممكن يتعرض لغرامات أو قضايا، والالتزام يبني ثقة العملاء ويحمي السمعة.','Many sectors require strong encryption; non-compliance brings fines or legal action; compliance builds trust and protects reputation.')},
+  {part:'Encryption and integrity',src:'fx',marks:3,kind:'self',ch:'8',title:A('سؤال مقالي','Essay question'),prompt:'Explain the two types of encryption in IoT, and name two measures that maintain the integrity of IoT text logs. (3 Marks)',
+   sol:'At rest: data stored on devices or servers is encrypted to prevent unauthorized access.\nIn transit: data moving between devices and networks is encrypted to secure communication.\nIntegrity measures: digital signatures and hash functions validate IoT text logs.',
+   solNote:A('At rest = البيانات المخزنة، وIn transit = البيانات المتنقلة. والسلامة (integrity) نحافظ عليها بـ digital signatures وhash functions.','At rest = stored data; in transit = moving data. Integrity: digital signatures and hash functions.')},
+  {part:'Types of data analytics',src:'fx',marks:4,kind:'self',ch:'8',title:A('سؤال مقالي','Essay question'),prompt:'Explain the four types of IoT data analytics and the question each one answers. Which types are used most today, and what is streaming analytics? (4 Marks)',
+   sol:'Descriptive: What is happening now?\nDiagnostic: Why did it happen?\nPredictive: What may happen?\nPrescriptive: What should we do?\nMost IoT data analytics today is descriptive and diagnostic.\nStreaming analytics: analysing the data as soon as it arrives (real time).',
+   solNote:A('Descriptive يوصف وش يصير الحين · Diagnostic يشرح ليش صار الشي · Predictive يتوقع وش ممكن يصير في المستقبل · Prescriptive يوصي وش لازم نسوي. وأغلب تحليل بيانات IoT اليوم Descriptive وDiagnostic، والـ Streaming analytics = تحليل البيانات أول ما توصل (real time).','Descriptive = now; diagnostic = why; predictive = what may happen; prescriptive = what to do. Most IoT analytics today is descriptive and diagnostic; streaming analytics works in real time.')},
+  {part:'Data visualization',src:'fx',marks:4,kind:'self',ch:'8',title:A('سؤال مقالي','Essay question'),prompt:'Describe four types of data visualization used for IoT data (line chart, bar chart, scatter plot, heat map), with what each shows and an example. (4 Marks)',
+   sol:'Line chart: sensor readings over time; reveals performance changes, recurring problems and unusual values. Example: tracking temperature or humidity to detect anomalies and improve maintenance.\nBar chart: comparing performance across multiple devices; which device is best on a measure. Example: comparing 5 sensors by number of failures.\nScatter plot: the relationship between two variables (e.g. temperature and humidity), correlations, and outliers that may indicate a malfunction. Example: a point far from the rest = a device that needs checking.\nHeat map: a color-coded representation of data distribution, where activity is high or low. Example: home sensors show the busiest room; industrial IoT identifies machines that need attention.',
+   solNote:A('Line chart = قراءات عبر الزمن · Bar chart = مقارنة بين أجهزة كثيرة · Scatter plot = العلاقة بين متغيرين والقيم الشاذة (outliers) · Heat map = تمثيل بالألوان لوين النشاط عالي أو قليل.','Line = over time · bar = comparing devices · scatter = relationship and outliers · heat map = color-coded activity.')}]}
 ];
 return M;
 })();
@@ -9054,7 +9086,7 @@ function taskBox(box,t,taId,isDone,onDone,title){
   <div class="row">${self?`<button type="button" class="btn sol">Show the model answer</button>`:`<button type="button" class="btn chk">${kind==='output'?'Check the output':'Check the code'}</button><button type="button" class="btn ghost sol" hidden>Show the solution</button>`}</div>
   <ul class="checks" hidden></ul><pre class="jsout" hidden dir="ltr"></pre><div class="note solv" hidden></div>`;
  const sol=box.querySelector('.sol');
- sol.onclick=()=>{const p=box.querySelector('.solv');p.hidden=false;p.innerHTML=(self?'Model answer:':'Solution:')+`<pre dir="ltr">${esc(t.sol)}</pre>`+(t.solNote?`<p>${t.solNote}</p>`:'')+(self?'<div class="row"><button type="button" class="btn ghost selfok">I got it right</button></div>':'Type it yourself in the box.');
+ sol.onclick=()=>{const p=box.querySelector('.solv');p.hidden=false;p.innerHTML=(self?'Model answer:':'Solution:')+`<pre dir="ltr"${self?' style="white-space:pre-wrap;word-break:break-word;font-family:inherit"':''}>${esc(t.sol)}</pre>`+(t.solNote?`<p>${t.solNote}</p>`:'')+(self?'<div class="row"><button type="button" class="btn ghost selfok">I got it right</button></div>':'Type it yourself in the box.');
   const so=p.querySelector('.selfok');if(so)so.onclick=()=>{if(!isDone())onDone();box.querySelector('.boxh span').textContent='Complete';so.disabled=true;so.textContent='Recorded'}};
  if(self)return;
  box.querySelector('.chk').onclick=()=>{
@@ -9077,12 +9109,12 @@ function midHTML(m,n){
    <div class="lbody" dir="ltr" lang="en">
     <div class="paper">
      <p class="pnote" dir="rtl">${m.note}</p>
-     <div class="qhead"><h3>Question 1: Multiple choice</h3><span>[ ${m.mc.length} Marks ]</span></div><p class="qinst">Question: Choose the correct answer:</p>
+     ${(m.mc.length||m.tf.length)?`<div class="qhead"><h3>Question 1: Multiple choice</h3><span>[ ${m.mc.length} Marks ]</span></div><p class="qinst">Question: Choose the correct answer:</p>
      <ol class="mqs">${m.mc.map((x,k)=>q(x,k,'mc')).join('')}</ol>
      <div class="qhead"><h3>Question 2: True or False</h3><span>[ ${m.tf.length} Marks ]</span></div><p class="qinst">Question: Which of the following sentences is True or False?</p>
      <ol class="mqs">${m.tf.map((x,k)=>q(x,k,'tf')).join('')}</ol>
-     <div class="row grade"><button type="button" class="btn" data-grade="${n}">Check multiple choice and true/false</button><span class="score" id="ms${n}"></span></div>
-     ${m.written.map((w,k)=>`<div class="qhead"><h3>Question ${k+3}: ${esc(w.part)}</h3><span>[ ${w.marks||3} Marks ]</span></div><div class="box task" id="mw${n}-${k}" dir="rtl"></div>`).join('')}
+     <div class="row grade"><button type="button" class="btn" data-grade="${n}">Check multiple choice and true/false</button><span class="score" id="ms${n}"></span></div>`:''}
+     ${m.written.map((w,k)=>`<div class="qhead"><h3>Question ${k+((m.mc.length||m.tf.length)?3:1)}: ${esc(w.part)}</h3><span>[ ${w.marks||3} Marks ]</span></div><div class="box task" id="mw${n}-${k}" dir="rtl"></div>`).join('')}
     </div>
    </div></section>`;
 }
@@ -9091,7 +9123,7 @@ function initMid(m,n){
   sec.querySelectorAll('.mq').forEach(li=>li.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     if(li.classList.contains('graded'))return;
     li.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');picked[li.dataset.sec][li.dataset.k]=+b.dataset.j}));
-  sec.querySelector('[data-grade]').onclick=()=>{
+  const gb0=sec.querySelector('[data-grade]');if(gb0)gb0.onclick=()=>{
     let right=0,total=m.mc.length+m.tf.length;
     sec.querySelectorAll('.mq').forEach(li=>{
       const x=m[li.dataset.sec][li.dataset.k],p=picked[li.dataset.sec][li.dataset.k],ok=p!==undefined&&isRight(x,p);if(ok)right++;
