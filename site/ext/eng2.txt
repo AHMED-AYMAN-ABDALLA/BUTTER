@@ -5620,7 +5620,7 @@ window.__PHY={CHAPTERS,EXAMSETS,MIDTERMS,PNUM};
 /* ===== exam scope note (added 2026-12-30, ends 2027-01-06): shown once, closes on any tap ===== */
 (function () {
   if (Date.now() >= Date.parse('2027-01-06T00:00:00+03:00')) return;
-  var K = 'eng2-docscope-seen-v1';
+  var K = 'eng2-docscope-seen-v2';
   try { if (localStorage.getItem(K)) return; } catch (e) {}
   function show() {
     if (document.getElementById('docpop')) return;
@@ -5631,7 +5631,7 @@ window.__PHY={CHAPTERS,EXAMSETS,MIDTERMS,PNUM};
       + '<div style="font-size:1.8rem;margin-bottom:.3rem">👌</div>'
       + '<b style="font-size:1.15rem">لا تشيل هم ع التحديد، ذاكر على طول</b>'
       + '<p style="margin:.6rem 0 .4rem">تحديد الاختبار الموحد:<br><b dir="ltr" style="unicode-bidi:isolate">Units 1.1–1.8, 1.10–1.12, 2.1, 3.7</b></p>'
-      + '<p style="margin:0 0 1rem">و<b dir="ltr" style="unicode-bidi:isolate">Unit 1.9</b> مو داخل ❌. كل الدروس الموجودة هنا داخل التحديد.</p>'
+      + '<p style="margin:0 0 1rem">و<b dir="ltr" style="unicode-bidi:isolate">Unit 1.9</b> مو داخل ❌.</p><p style="margin:0 0 1rem">✅ كل وحدات التحديد صارت موجودة هنا، ونموذج الفاينل 4 و5 يغطونها كلها.</p>'
       + '<button type="button" class="btn pri" style="min-width:8rem">تمام</button></div>';
     var close = function () { d.remove(); try { localStorage.setItem(K, '1'); } catch (e) {} };
     d.addEventListener('click', close);
