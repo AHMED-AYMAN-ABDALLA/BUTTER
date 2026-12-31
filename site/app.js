@@ -1252,6 +1252,7 @@ function homeHTML() {
       ${MODELS() ? `<button class="tcard" data-act="chrev"><b>${T('مراجعة الشابتر', 'Chapter review')}</b><span>${T('كل نقاط الفصل في صفحة وحدة، المهم (★) أول', 'Every key point of this chapter on one page, the important ones (★) first')}</span></button>` : ''}
       <button class="tcard" data-act="review" ${wc ? '' : 'disabled'}><b>${T('راجع أخطاءك', 'Review mistakes')}</b><span>${wc ? T(`${wc} ${wc === 1 ? 'سؤال' : 'أسئلة'} غلطت فيها`, wc + ' question' + (wc === 1 ? '' : 's') + ' you missed') : T('ما فيه شي تراجعه للحين', 'Nothing to review yet')}</span></button>
     </div>
+    ${window.ZPDF ? ZPDF.btns('home') : ''}
     <div class="foot-note"><span></span><button class="text" data-act="reset">${S.resetArm ? T('اضغط مرة ثانية للتأكيد', 'Click again to reset') : T('صفّر التقدم', 'Reset progress')}</button></div>`;
 }
 
@@ -1277,7 +1278,7 @@ function slideHTML() {
     <div class="row-btns" style="margin-top:2.1rem;gap:1.4rem">
       <button class="text" data-go="${S.slide - 1}" ${S.slide === 0 ? 'hidden' : ''}>&larr; ${T('السلايد السابق', 'Previous slide')}</button>
       <button class="text" data-go="${S.slide + 1}" ${S.slide === SLIDES.length - 1 ? 'hidden' : ''}>${T('السلايد التالي', 'Next slide')} &rarr;</button>
-    </div>` : '';
+    </div>${window.ZPDF ? ZPDF.btns('slide') : ''}` : '';
   return `${barHTML(`<button class="text" data-act="home">&larr; ${T('كل السلايدات', 'All slides')}</button>`)}
     <h2>${esc(sl.title)}</h2>
     <div class="pos"><span>${T(`سلايد ${S.slide + 1} من ${SLIDES.length} · الجزء ${n} من ${total}`, `Slide ${S.slide + 1} of ${SLIDES.length}. Part ${n} of ${total}`)}</span><div class="tr"><i style="width:${Math.round(n / total * 100)}%"></i></div></div>
@@ -1417,7 +1418,7 @@ function resultHTML(run) {
     : `<button class="btn pri" data-restart="1">${T('أعد الأسئلة', 'Retry these questions')}</button>
        ${S.slide < SLIDES.length - 1 ? `<button class="btn" data-go="${S.slide + 1}">${T('السلايد التالي', 'Next slide')}</button>` : `<button class="btn" data-act="home">${T('كل السلايدات', 'All slides')}</button>`}`;
   return `<div class="score">${s}<small>/${n}</small></div><div class="msg">${msg}</div>
-    <div class="row-btns">${acts}</div>${breakdown}${list}`;
+    <div class="row-btns">${acts}</div>${S.screen !== 'special' && window.ZPDF ? ZPDF.btns('slide') : ''}${breakdown}${list}`;
 }
 
 /* ---------- 3.9 Actions ---------- */
