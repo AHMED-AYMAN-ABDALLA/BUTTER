@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-label="An example e-mail asking the user to verify a password through a link">
+  <rect width="640" height="520" rx="18" fill="#F3F5FA"/>
+  <rect x="20" y="20" width="600" height="480" rx="14" fill="#FFFFFF" stroke="#D5DBE8"/>
+  <rect x="20" y="20" width="600" height="44" rx="14" fill="#E9EDF6"/>
+  <rect x="20" y="50" width="600" height="14" fill="#E9EDF6"/>
+  <circle cx="44" cy="42" r="6" fill="#E06C5A"/><circle cx="64" cy="42" r="6" fill="#E8B443"/><circle cx="84" cy="42" r="6" fill="#62B26F"/>
+  <text x="320" y="47" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#56607A">Inbox</text>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#1E2640">
+    <text x="44" y="98" font-size="13" fill="#6A7390">From:</text>
+    <text x="96" y="98" font-size="14" font-weight="bold">Student Services Team</text>
+    <text x="96" y="117" font-size="13" fill="#6A7390">&lt;support@unlversity-portal-verify.co&gt;</text>
+    <text x="44" y="142" font-size="13" fill="#6A7390">To:</text>
+    <text x="96" y="142" font-size="13" fill="#6A7390">undisclosed-recipients</text>
+    <text x="44" y="167" font-size="13" fill="#6A7390">Subject:</text>
+    <text x="108" y="167" font-size="15" font-weight="bold" fill="#B4231A">URGENT!! Your acount will be suspended in 24 hours</text>
+    <line x1="44" y1="185" x2="596" y2="185" stroke="#E3E7F0"/>
+    <text x="44" y="215" font-size="15">Dear user,</text>
+    <text x="44" y="245" font-size="15">We detected unusual activity on your acount. To avoid</text>
+    <text x="44" y="267" font-size="15">suspension you must verify your username and password</text>
+    <text x="44" y="289" font-size="15">imediately by clicking the button below.</text>
+    <rect x="44" y="310" width="170" height="44" rx="8" fill="#2257D6"/>
+    <text x="129" y="338" text-anchor="middle" font-size="16" font-weight="bold" fill="#FFFFFF">Verify Now</text>
+    <rect x="228" y="318" width="300" height="28" rx="6" fill="#2B2F3A"/>
+    <text x="240" y="337" font-size="13" fill="#FFFFFF">http://193.24.77.15/login/verify.php</text>
+    <path d="M220 332 L228 327 L228 337 Z" fill="#2B2F3A"/>
+    <text x="44" y="388" font-size="15">If you do not verify, your acount and all your files</text>
+    <text x="44" y="410" font-size="15">will be deleted permanently.</text>
+    <text x="44" y="446" font-size="15">Thanks,</text>
+    <text x="44" y="468" font-size="15">IT Securty Departement</text>
+  </g>
+</svg>
