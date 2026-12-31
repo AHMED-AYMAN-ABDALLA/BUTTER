@@ -1373,7 +1373,7 @@ function feedbackHTML(run) {
   const next = `<div class="row-btns" style="margin-top:1.3rem"><button class="btn pri" id="nextbtn" data-next="1">${last ? T('شوف النتيجة', 'See results') : T('السؤال التالي', 'Next question')}</button></div>`;
   if (ok) {
     return `<div class="verdict good" role="status">${T('صح', 'Correct')}</div>
-      ${run.showExp ? `<div class="why"><h4>${T('الشرح', 'Explanation')}</h4>${arabic(q.e)}</div>` : `<button class="text" data-exp="1">${T('اعرض الشرح', 'Show explanation')}</button>`}${next}`;
+      <div class="why"><h4>${T('التبرير', 'Why')}</h4>${arabic(q.j || q.e)}</div>${next}`;
   }
   const mine = q.opts[run.picked].i;
   const note = '';   // «ليش إجابتك غلط» notes are not shown (removed on request)
@@ -1403,7 +1403,7 @@ function resultHTML(run) {
   const missed = run.qs.map((q, k) => ({ q, k })).filter(x => !(run.log[x.k] && run.log[x.k].ok));
   const list = missed.length ? `<div class="missed"><h3>${T('أسئلة تحتاج مراجعة', 'Questions to review')}</h3>${missed.map(({ q }) => `
       <div class="mi"><div class="q">${esc(q.q)}</div>
-      <div class="a">${T('الإجابة الصحيحة:', 'Correct answer:')} ${esc(q.opts.find(o => o.i === q.a).t)}</div>${arabic(q.e)}</div>`).join('')}</div>` : '';
+      <div class="a">${T('الإجابة الصحيحة:', 'Correct answer:')} ${esc(q.opts.find(o => o.i === q.a).t)}</div>${arabic(q.j || q.e)}</div>`).join('')}</div>` : '';
   let breakdown = '';
   if (S.screen === 'special' && S.special.kind === 'full') {
     const by = SLIDES.map(() => ({ ok: 0, n: 0 }));
