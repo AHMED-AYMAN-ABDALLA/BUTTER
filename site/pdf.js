@@ -5,7 +5,7 @@
    COURSE_META, esc, bold, showEn, showAr, T. */
 (function () {
   'use strict';
-  var COURSES = ['sec'];
+  var COURSES = ['sec', 'iot'];
   var BRAND = '#4B4BF0', BRAND2 = '#18A9D6', INK = '#141842', MUTED = '#5B6394', LINE = '#E3E6F2';
 
   function on() { try { return COURSES.indexOf(COURSE) >= 0 && !!CH && SLIDES && SLIDES.length; } catch (e) { return false; } }
@@ -38,12 +38,12 @@
   }
   function qsHTML(qs) {
     if (!qs || !qs.length) return '';
-    return '<div class="qs"><div class="qsh">أسئلة للمراجعة مع الحل</div><ol dir="ltr">' + qs.map(function (q) {
-      var ord = order((q.o || []).length, q.q), opts = ord.map(function (k) { return q.o[k]; }), ca = ord.indexOf(q.a), ans = q.o ? q.o[q.a] : '';
+    return '<div class="qs"><div class="qsh">أسئلة للمراجعة مع الحل</div><ol dir="' + dirOf(qs[0].q) + '">' + qs.map(function (q) {
+      var ord = orderOpts(q.o || [], q.q), opts = ord.map(function (k) { return q.o[k]; }), ca = ord.indexOf(q.a), ans = q.o ? q.o[q.a] : '';
       if (q.tf) { opts = q.o || []; ca = q.a; }
       return '<li><div class="qq" dir="ltr">' + esc(q.q) + '</div>' +
-        (q.tf ? '' : '<ul class="opts" dir="ltr">' + opts.map(function (o, i) { return '<li class="' + (i === ca ? 'ok' : '') + '">' + String.fromCharCode(97 + i) + ') ' + esc(o) + '</li>'; }).join('') + '</ul>') +
-        '<div class="qa" dir="ltr"><b>Answer:</b> ' + esc(ans === undefined ? '' : ans) + '</div>' +
+        (q.tf ? '' : '<ul class="opts" dir="' + dirOf(q.q) + '">' + opts.map(function (o, i) { return '<li class="' + (i === ca ? 'ok' : '') + '">' + (dirOf(q.q) === 'rtl' ? 'أبجدهوزحطي'.charAt(i) : String.fromCharCode(97 + i)) + ') ' + esc(o) + '</li>'; }).join('') + '</ul>') +
+        '<div class="qa" dir="' + dirOf(ans) + '"><b>' + (dirOf(ans) === 'ltr' ? 'Answer:' : 'الجواب:') + '</b> ' + esc(ans === undefined ? '' : ans) + '</div>' +
         ((q.j || q.e) ? '<div class="qj" dir="rtl">' + esc(q.j || q.e) + '</div>' : '') + '</li>';
     }).join('') + '</ol></div>';
   }
@@ -54,15 +54,55 @@
     for (k = n - 1; k > 0; k--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; var j = h % (k + 1), t = a[k]; a[k] = a[j]; a[j] = t; }
     return a;
   }
-  function lessonHTML(i, inChapter) {
-    var sl = SLIDES[i];
-    return '<section class="lesson' + (inChapter ? ' brk' : '') + '" id="l' + i + '">' +
-      '<div class="lhead"><span class="ln">' + (i + 1) + '</span><div><div class="lk">' + esc(chLabel()) + ' · الدرس ' + (i + 1) + ' من ' + SLIDES.length + (sl.sec ? ' · ' + esc(sl.sec) : '') + '</div>' +
-      '<h2 dir="' + (/^[\x00-\x7F]*$/.test(sl.title) ? 'ltr' : 'rtl') + '" style="text-align:right">' + esc(sl.title) + '</h2></div></div>' +
-      sl.items.map(itemHTML).join('') +
-      (sl.figs || []).map(function (f) { return '<figure><img src="' + f.src + '" alt="' + esc(f.alt || '') + '" style="max-width:' + Math.min(f.w || 520, 560) + 'px"><figcaption dir="ltr">' + esc(f.alt || '') + '</figcaption></figure>'; }).join('') +
-      (sl.tl ? '<div class="box take"><div class="boxh">الخلاصة</div>' + (wantEn() || !sl.tl.ar ? '<p class="en" dir="ltr">' + esc(sl.tl.en || '') + '</p>' : '') + (wantAr() && sl.tl.ar ? '<p class="ar" dir="rtl">' + esc(sl.tl.ar) + '</p>' : '') + '</div>' : '') +
-      exploreHTML(sl.explore) + qsHTML(sl.qs) + '</section>';
+  function orderOpts(o, seed) {
+    var ord = order(o.length, seed), last = [];
+    ord = ord.filter(function (k) { if (/^(all|none|both) of (the )?(above|these)|^كل ما سبق|^جميع ما سبق|^لا شيء مما سبق|^ليس مما سبق/i.test(String(o[k]).trim())) { last.push(k); return false; } return true; });
+    return ord.concat(last);
+  }
+  function dirOf(t) { return /^[\x00-\x7F]*$/.test(String(t || '')) ? 'ltr' : 'rtl'; }
+  /* a lesson as {n, total, kick, title, body, qs:[{q, o, a, e, tf}]} */
+  function lessonHTML(L, inChapter) {
+    return '<section class="lesson' + (inChapter ? ' brk' : '') + '">' +
+      '<div class="lhead"><span class="ln">' + L.n + '</span><div><div class="lk">' + esc(L.kick) + '</div>' +
+      '<h2 dir="' + dirOf(L.title) + '" style="text-align:right">' + esc(L.title) + '</h2></div></div>' +
+      L.body + qsHTML(L.qs) + '</section>';
+  }
+  /* network security style courses (ALL_COURSES): slides with items */
+  function secModel() {
+    var c = courseName();
+    return {
+      course: c, chLabel: chLabel(), chTitle: CH.title,
+      lessons: SLIDES.map(function (sl, i) {
+        return {
+          n: i + 1, total: SLIDES.length, title: sl.title, qs: sl.qs || [],
+          kick: chLabel() + ' · الدرس ' + (i + 1) + ' من ' + SLIDES.length + (sl.sec ? ' · ' + sl.sec : ''),
+          body: sl.items.map(itemHTML).join('') +
+            (sl.figs || []).map(function (f) { return '<figure><img src="' + f.src + '" alt="' + esc(f.alt || '') + '" style="max-width:' + Math.min(f.w || 520, 560) + 'px"><figcaption dir="ltr">' + esc(f.alt || '') + '</figcaption></figure>'; }).join('') +
+            (sl.tl ? '<div class="box take"><div class="boxh">الخلاصة</div>' + (wantEn() || !sl.tl.ar ? '<p class="en" dir="ltr">' + esc(sl.tl.en || '') + '</p>' : '') + (wantAr() && sl.tl.ar ? '<p class="ar" dir="rtl">' + esc(sl.tl.ar) + '</p>' : '') + '</div>' : '') +
+            exploreHTML(sl.explore)
+        };
+      })
+    };
+  }
+  /* lesson-page courses inside the course frame (lessons with idea / what / how / fmt / errs / exam / quiz) */
+  function extModel(w, ch) {
+    var c = courseName(), label = ch.label || ('الفصل ' + ch.num), clean = function (h) { return String(h || '').replace(/<script[\s\S]*?<\/script>/gi, '').replace(/\son\w+="[^"]*"/gi, ''); };
+    return {
+      course: c, chLabel: label, chTitle: ch.title,
+      lessons: ch.lessons.map(function (l, k) {
+        var fmt = l.fmt && l.fmt.length ? '<div class="box zfmt"><div class="boxh">الزبدة للحفظ</div><table>' + l.fmt.map(function (p) { return '<tr><th>' + clean(p[0]) + '</th><td>' + esc(p[1]) + '</td></tr>'; }).join('') + '</table></div>' : '';
+        var errs = l.errs && l.errs.length ? '<div class="box zerr"><div class="boxh">أخطاء شائعة</div><table><tr><th>الخطأ</th><th>الصحيح</th></tr>' + l.errs.map(function (p) { return '<tr><td class="bad">' + esc(p[0]) + '</td><td class="good">' + esc(p[1]) + '</td></tr>'; }).join('') + '</table></div>' : '';
+        var exam = l.exam && l.exam.length ? '<div class="box take"><div class="boxh">احفظ للاختبار</div><ol>' + l.exam.map(function (x) { return '<li>' + clean(x) + '</li>'; }).join('') + '</ol></div>' : '';
+        return {
+          n: k + 1, total: ch.lessons.length, title: String(l.title || '').replace(/<[^>]+>/g, ''),
+          kick: label + ' · الدرس ' + (k + 1) + ' من ' + ch.lessons.length + (l.slide ? ' · ' + String(l.slide).replace(/<[^>]+>/g, '') : ''),
+          qs: (l.quiz || []).map(function (q) { return { q: String(q[0]).replace(/<[^>]+>/g, ''), o: (q[1] || []).map(function (o) { return String(o).replace(/<[^>]+>/g, ''); }), a: Array.isArray(q[2]) ? q[2][0] : q[2], e: q[3] || '' }; }),
+          body: '<div class="idea">' + clean(l.idea) + '</div><div class="what">' + clean(l.what) + '</div>' +
+            (l.warn ? '<div class="box zwarn">' + clean(l.warn) + '</div>' : '') + (l.how ? '<div class="zhow">' + clean(l.how) + '</div>' : '') +
+            (l.code && l.lang !== 'text' ? '<pre class="code" dir="ltr">' + esc(l.code) + '</pre>' : '') + fmt + errs + exam
+        };
+      })
+    };
   }
 
   /* ---------- document ---------- */
@@ -89,18 +129,22 @@
       '.concepts table{width:100%;border-collapse:collapse}.concepts th{text-align:left;vertical-align:top;width:28%;padding:5px 8px;font-size:9.5pt;background:#F6F7FC;border-bottom:1px solid ' + LINE + '}.concepts td{padding:5px 8px;border-bottom:1px solid ' + LINE + ';font-size:9.5pt}.concepts tr{break-inside:avoid}' +
       '.qs{margin:14px 0 6px}.qsh{font-weight:700;font-size:11pt;color:' + BRAND + ';border-bottom:2px solid ' + LINE + ';padding-bottom:4px;margin-bottom:8px;break-after:avoid}.qs ol{margin:0;padding-inline-start:20px}.qs>ol>li{margin:0 0 8px;break-inside:avoid;font-size:9.5pt}.qq{font-weight:600;text-align:left}' +
       '.opts{list-style:none;margin:2px 0;padding:0;text-align:left;color:' + MUTED + '}.opts li.ok{color:#0F7B4B;font-weight:700}.qa{font-size:9.5pt}.qj{color:#2A2F63;background:#F6F7FC;border-radius:8px;padding:4px 8px;margin-top:3px;text-align:right}.qa{text-align:left}' +
+      '.idea{font-size:11pt;font-weight:600;background:#F1F5FF;border:1px solid #D6E0FF;border-radius:10px;padding:8px 12px;margin:0 0 8px}.what h4{font-size:11pt;margin:10px 0 3px;color:' + BRAND + '}.what ul,.what ol{margin:2px 0 6px;padding-inline-start:20px}.what li{margin:1px 0}.tblwrap{overflow:visible}.what table,.zfmt table,.zerr table{width:100%;border-collapse:collapse;margin:6px 0;font-size:9.5pt}.what th,.what td,.zfmt th,.zfmt td,.zerr th,.zerr td{border:1px solid ' + LINE + ';padding:4px 7px;vertical-align:top;text-align:right}.what th,.zfmt th,.zerr th{background:#F6F7FC}.what tr,.zfmt tr,.zerr tr{break-inside:avoid}.kwb{display:inline}.kw{font-family:Inter,sans-serif;font-weight:700;margin:0 4px}.kwar{font-weight:600}.trap{background:#FFF8E1;border:1px solid #F3DD94;border-radius:8px;padding:5px 10px;margin:4px 0;break-inside:avoid}.trap:before{content:"⚠ فخ اختبار: ";font-weight:700;color:#9A6B00}.zwarn{background:#FFF1F0;border-color:#F5C2BD}.zerr .bad{color:#A52A1F}.zerr .good{color:#0F7B4B}.zfmt th{width:34%}' +
+      '.what p,.what li,.what td,.what th,.idea,.trap,.zfmt td,.zfmt th,.zerr td,.exam li,.take li{unicode-bidi:plaintext;text-align:start}' +
+      '.ex{font-size:9.5pt;color:#2A2F63;background:#F6F7FC;border-radius:8px;padding:4px 8px;margin:4px 0 0}' +
       '.endnote{margin-top:14px;font-size:8.5pt;color:' + MUTED + ';text-align:center}' +
       '.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff;border-bottom:1px solid ' + LINE + ';font-size:10pt}' +
       '.bar button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 16px;color:#fff;background:' + BRAND + ';cursor:pointer}' +
       '.wrap{max-width:820px;margin:0 auto;padding:16px}@media print{.bar{display:none}.wrap{padding:0;max-width:none}}';
   }
-  function docHTML(kind, idx) {
-    var c = courseName(), isCh = kind === 'chapter';
-    var title = isCh ? CH.title : SLIDES[idx].title;
-    var fileTitle = 'زبدة - ' + c.ar + ' - ' + (isCh ? 'ملخص ' + chLabel() : 'ملخص الدرس ' + (idx + 1));
-    var body = isCh ? SLIDES.map(function (s, i) { return lessonHTML(i, i > 0); }).join('') : lessonHTML(idx, false);
-    var toc = isCh ? '<div class="toc"><h3>محتوى الفصل</h3><ol dir="ltr">' + SLIDES.map(function (s) { return '<li>' + esc(s.title) + '</li>'; }).join('') + '</ol></div>' : '';
-    var nq = (isCh ? SLIDES : [SLIDES[idx]]).reduce(function (a, s) { return a + (s.qs || []).length; }, 0);
+  function docHTML(M, idx) {
+    var c = M.course, isCh = idx === undefined || idx === null;
+    var Ls = isCh ? M.lessons : [M.lessons[idx]];
+    var title = isCh ? M.chTitle : Ls[0].title;
+    var fileTitle = 'زبدة - ' + c.ar + ' - ' + (isCh ? 'ملخص ' + M.chLabel : 'ملخص ' + M.chLabel + ' الدرس ' + (idx + 1));
+    var body = Ls.map(function (L, i) { return lessonHTML(L, i > 0); }).join('');
+    var toc = isCh ? '<div class="toc"><h3>محتوى ' + esc(M.chLabel) + '</h3><ol dir="' + dirOf(M.lessons[0] && M.lessons[0].title) + '">' + M.lessons.map(function (L) { return '<li>' + esc(L.title) + '</li>'; }).join('') + '</ol></div>' : '';
+    var nq = Ls.reduce(function (a, L) { return a + (L.qs || []).length; }, 0);
     var base = location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '');
     return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><base href="' + esc(base) + '">' +
       '<meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(fileTitle) + '</title>' +
@@ -109,9 +153,9 @@
       '<style>' + css(c) + '</style></head><body>' +
       '<div class="bar"><span>جاهز. اختر «حفظ كـ PDF» من نافذة الطباعة.</span><button type="button" onclick="print()">حفظ PDF</button></div>' +
       '<div class="wrap"><header class="cover"><div class="brand"><i></i>زبدة</div>' +
-      '<div class="kind">' + (isCh ? 'ملخص ' + esc(chLabel()) + ' كامل' : 'ملخص الدرس') + ' · ' + esc(c.ar) + (c.en ? ' <span dir="ltr">(' + esc(c.en) + ')</span>' : '') + '</div>' +
-      '<h1 dir="' + (/^[\x00-\x7F]*$/.test(title) ? 'ltr' : 'rtl') + '" style="text-align:right">' + esc(title) + '</h1><div class="meta"><span>' + esc(chLabel()) + ' · ' + esc(CH.title) + '</span>' +
-      (isCh ? '<span>' + SLIDES.length + ' دروس</span>' : '<span>الدرس ' + (idx + 1) + ' من ' + SLIDES.length + '</span>') +
+      '<div class="kind">' + (isCh ? 'ملخص ' + esc(M.chLabel) + ' كامل' : 'ملخص الدرس') + ' · ' + esc(c.ar) + (c.en ? ' <span dir="ltr">(' + esc(c.en) + ')</span>' : '') + '</div>' +
+      '<h1 dir="' + dirOf(title) + '" style="text-align:right">' + esc(title) + '</h1><div class="meta"><span>' + esc(M.chLabel) + ' · ' + esc(M.chTitle) + '</span>' +
+      (isCh ? '<span>' + M.lessons.length + ' دروس</span>' : '<span>الدرس ' + (idx + 1) + ' من ' + M.lessons.length + '</span>') +
       '<span>' + nq + ' سؤال مع الحل</span><span>' + esc(today()) + '</span></div></header>' + toc + body +
       '<div class="endnote">ملخص من منصة زبدة للمذاكرة. النقاط المعلّمة بـ ★ مهمة للاختبار.</div></div></body></html>';
   }
@@ -127,10 +171,10 @@
   }
   function isIOS() { return /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
   function inApp() { return /Instagram|FBAN|FBAV|Snapchat|TikTok|Line\/|Twitter/i.test(navigator.userAgent); }
-  function make(kind, idx) {
-    if (busy || !on()) return; busy = true; setTimeout(function () { busy = false; }, 1500);
+  function make(model, idx) {
+    if (busy) return; busy = true; setTimeout(function () { busy = false; }, 1500);
     var html;
-    try { html = docHTML(kind, idx); } catch (e) { toast('صار خطأ في تجهيز الملف، جرّب مرة ثانية.'); return; }
+    try { html = docHTML(typeof model === 'function' ? model() : model, idx); } catch (e) { toast('صار خطأ في تجهيز الملف، جرّب مرة ثانية.'); return; }
     if (inApp()) toast('إذا ما طلعت نافذة الحفظ، افتح الموقع في متصفح Safari أو Chrome.');
     if (isIOS()) {
       var w = window.open('', '_blank');
@@ -178,8 +222,109 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-zpdf]'); if (!b) return;
     e.preventDefault(); e.stopPropagation();
-    if (b.dataset.zpdf === 'chapter') make('chapter'); else make('slide', S.slide);
+    if (!on()) return;
+    if (b.dataset.zpdf === 'chapter') make(secModel()); else make(secModel(), S.slide);
   }, true);
 
-  window.ZPDF = { on: on, btns: btns, make: make, html: docHTML, COURSES: COURSES };
+  /* ---------- lesson-page courses (inside the course frame) ---------- */
+  var EXT_COURSES = ['b-bus1307', 'b-bus1308',
+    /* the IT major (study plan levels and tracks) */
+    'cs', 'ts', 'calc', 'phy', 'eng', 'dis', 'java', 'its', 'calc2', 'oop', 'dl', 'sta', 'pm', 'eng2', 'ds', 'hci', 'db', 'mat', 'os', 'web', 'adb', 'net', 'sem', 'isa', 'mad', 'bda', 'iot2', 'cyb', 'cloud', 'rs'];
+  var FCSS = '.zpdf{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}.zpdf-b{flex:1 1 220px;display:flex;align-items:center;gap:12px;text-align:start;font:inherit;color:inherit;background:transparent;border:1px solid rgba(127,127,160,.35);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:56px}.zpdf-b:hover{border-color:#8E8BF7}.zpdf-b:focus-visible{outline:3px solid #8E8BF7;outline-offset:2px}.zpdf-b b{display:block;font-size:.98rem}.zpdf-b small{display:block;opacity:.75;font-size:.82rem;margin-top:1px}.zpdf-i{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(120deg,#6A4BFF,#2F8CFF 55%,#18C9E6)}.zpdf-ch .zpdf-i{background:#141842}';
+  function extChapters(w) {
+    try {
+      var sc = w.__lxScope || [];
+      for (var i = sc.length - 1; i >= 0; i--) if (sc[i] && Array.isArray(sc[i].CH) && sc[i].CH[0] && sc[i].CH[0].lessons) return sc[i].CH;
+    } catch (e) {}
+    return null;
+  }
+  function bBtn(kind, sub) {
+    var ch = kind === 'chapter';
+    return '<button type="button" class="zpdf-b' + (ch ? ' zpdf-ch' : '') + '" data-zpdfx="' + kind + '"><span class="zpdf-i">' + ICON + '</span><span><b>' + (ch ? 'ملخص الفصل كامل PDF' : 'ملخص الدرس PDF') + '</b><small>' + sub + '</small></span></button>';
+  }
+  function decorate(f) {
+    var w = f.contentWindow, d; try { d = w.document; } catch (e) { return; }
+    if (!d || d.__zpdf) return;
+    var CHS = extChapters(w); if (!CHS) return;
+    d.__zpdf = 1;
+    var st2 = d.createElement('style'); st2.textContent = FCSS; (d.head || d.documentElement).appendChild(st2);
+    var byNum = {}; CHS.forEach(function (ch) { byNum[String(ch.num)] = ch; });
+    d.querySelectorAll('section.lesson[data-c]').forEach(function (sec) {
+      var ch = byNum[sec.dataset.c]; if (!ch) return;
+      var body = sec.querySelector('.lbody') || sec, box = d.createElement('div'); box.className = 'zpdf';
+      if (sec.dataset.i) box.innerHTML = bBtn('lesson', 'الشرح والزبدة والأخطاء الشائعة والأسئلة مع الحل') + (+sec.dataset.i === ch.lessons.length ? bBtn('chapter', ch.lessons.length + ' دروس في ملف واحد') : '');
+      else box.innerHTML = bBtn('chapter', ch.lessons.length + ' دروس في ملف واحد');
+      var anchor = sec.dataset.i ? body.querySelector('.skipq') : null;
+      if (anchor) anchor.parentNode.insertBefore(box, anchor); else body.appendChild(box);
+    });
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-zpdfx]'); if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      var sec = b.closest('section.lesson[data-c]'), ch = sec && byNum[sec.dataset.c]; if (!ch) return;
+      var M = extModel(w, ch);
+      if (b.dataset.zpdfx === 'chapter') make(M); else make(M, +sec.dataset.i - 1);
+    }, true);
+  }
+
+  /* slide-room courses inside the course frame (window.ZB: CH / SLIDES / S of the frame) */
+  function zbModel(w) {
+    var c = courseName(), CHx = w.eval('CH'), SL = w.eval('SLIDES'), PR = w.eval('PREFS') || {}, ar = PR.arabic !== false;
+    var label = 'الفصل ' + (CHx.disp || CHx.num);
+    return {
+      course: c, chLabel: label, chTitle: CHx.title + (ar && CHx.titleAr ? ' · ' + CHx.titleAr : ''),
+      lessons: SL.map(function (sl, i) {
+        var sm = sl.sum || {};
+        var pts = (sl.points || []).map(function (p) {
+          return '<div class="item">' + (p.h ? '<h4 dir="' + dirOf(p.h) + '">' + esc(p.h) + '</h4>' : '') +
+            (p.en ? '<p class="en" dir="ltr">' + bold(p.en) + '</p>' : '') + (ar && p.ar ? '<p class="ar" dir="rtl">' + bold(p.ar) + '</p>' : '') +
+            (ar && p.ex ? '<p class="ex" dir="rtl"><b>مثال:</b> ' + bold(p.ex) + '</p>' : '') +
+            (p.code ? '<pre class="code" dir="ltr">' + esc(typeof p.code === 'string' ? p.code : (p.code.raw || '')) + '</pre>' : '') + '</div>';
+        }).join('');
+        var sum = ar && (sm.rel || (sm.diff && sm.diff.length) || (sm.exam && sm.exam.length)) ? '<div class="box take"><div class="boxh">ملخص السلايد</div>' +
+          (sm.rel ? '<p class="ar" dir="rtl"><b>العلاقة بين المفاهيم:</b> ' + bold(sm.rel) + '</p>' : '') +
+          (sm.diff && sm.diff.length ? '<p class="ar" dir="rtl"><b>فروقات مهمة:</b></p><ul>' + sm.diff.map(function (d) { return '<li dir="rtl">' + bold(d) + '</li>'; }).join('') + '</ul>' : '') +
+          (sm.exam && sm.exam.length ? '<p class="ar" dir="rtl"><b>متوقع في الاختبار:</b></p><ul>' + sm.exam.map(function (d) { return '<li dir="rtl">' + bold(d) + '</li>'; }).join('') + '</ul>' : '') + '</div>' : '';
+        return {
+          n: i + 1, total: SL.length, title: sl.title + (ar && sl.titleAr ? ' · ' + sl.titleAr : ''),
+          kick: label + ' · الدرس ' + (i + 1) + ' من ' + SL.length + (sl.slides ? ' · Slides ' + sl.slides : ''),
+          qs: (sl.qs || []).map(function (q) { return { q: q.q, o: q.o || ['True', 'False'], a: q.a, e: q.j || q.e || '', tf: q.t === 'tf' }; }),
+          body: pts + sum
+        };
+      })
+    };
+  }
+  function decorateZB(f) {
+    var w = f.contentWindow, d; try { d = w.document; } catch (e) { return; }
+    if (!d || d.__zpdfzb) return;
+    var ok = false; try { ok = !!(w.ZB && w.eval('typeof SLIDES!=="undefined"&&typeof S!=="undefined"')); } catch (e) {}
+    if (!ok) return;
+    d.__zpdfzb = 1;
+    var st2 = d.createElement('style'); st2.textContent = FCSS; (d.head || d.documentElement).appendChild(st2);
+    var paint = function () {
+      try {
+        var SL = w.eval('SLIDES'), Sx = w.eval('S'); if (!SL || !SL.length) return;
+        var rb = d.querySelector('#check') && d.querySelector('.row-btns');
+        if (rb && !d.querySelector('.zpdf')) {
+          var box = d.createElement('div'); box.className = 'zpdf';
+          box.innerHTML = bBtn('lesson', 'الشرح والملخص والأسئلة مع الحل') + (Sx.slide === SL.length - 1 ? bBtn('chapter', SL.length + ' دروس في ملف واحد') : '');
+          rb.parentNode.insertBefore(box, rb);
+        }
+        var tests = d.querySelector('.tests'); var fin = tests && tests.querySelector('[data-act="final"]');
+        if (fin && !d.querySelector('.zpdf')) { var b2 = d.createElement('div'); b2.className = 'zpdf'; b2.innerHTML = bBtn('chapter', SL.length + ' دروس في ملف واحد'); tests.parentNode.insertBefore(b2, tests.nextSibling); }
+      } catch (e) {}
+    };
+    var t = 0; new w.MutationObserver(function () { clearTimeout(t); t = setTimeout(paint, 60); }).observe(d.body, { childList: true, subtree: true }); paint();
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-zpdfx]'); if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      var M = zbModel(w);
+      if (b.dataset.zpdfx === 'chapter') make(M); else make(M, w.eval('S').slide);
+    }, true);
+  }
+  new MutationObserver(function () {
+    var f = document.getElementById('extframe');
+    if (f && !f.__zpdfw) { f.__zpdfw = 1; f.addEventListener('load', function () { setTimeout(function () { if (EXT_COURSES.indexOf(COURSE) < 0) return; decorate(f); decorateZB(f); }, 300); }); }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+
+  window.ZPDF = { on: on, btns: btns, make: make, html: docHTML, secModel: secModel, extModel: extModel, zbModel: zbModel, COURSES: COURSES, EXT: EXT_COURSES };
 })();
