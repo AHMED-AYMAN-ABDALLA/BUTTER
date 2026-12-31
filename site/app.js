@@ -642,7 +642,7 @@ function majorGateHTML() {
     <div class="mjmajs mjgmajs">${COLLEGES[ci].majors.map(m => `<button type="button" class="mjmaj${cur === m.id ? ' on' : ''}" data-act="mjpick" data-id="${m.id}" aria-pressed="${cur === m.id}">${esc(T(m.ar, m.en))}</button>`).join('')}</div>`;
   return `${barHTML('<span class="crumb zlogo" role="img" aria-label="زبدة"></span>')}
     <h1 dir="${DIR()}">${T('أهلًا', 'Hi,')} ${esc(Stats.name())}</h1>
-    <p class="lead" dir="${DIR()}">${T('عشان نعرض لك مواد خطتك، اختر كليتك وبعدها تخصصك.', 'To show the courses of your study plan, choose your college, then your major.')}</p>
+    <p class="lead" dir="${DIR()}">${T('عشان نعرض لك مواد خطتك، اختر كليتك وبعدها تخصصك.', 'To show the courses of your study plan, choose your college, then your major.')}</p>${Replies.directHTML()}
     <section class="mjgate" dir="${DIR()}" lang="${UI_EN() ? 'en' : 'ar'}"><p class="mjstep"><span>1</span>${T('اختر الكلية', 'Choose the college')}</p>
       <div class="mjcols mjgcols">${cols}</div>${majs}<div class="rvslot"></div>
       <p class="gatehint">${cur ? `<button type="button" class="text" data-act="mjcancel">${T('رجوع بدون تغيير', 'Back without changes')}</button>` : T('تقدر تغيّر تخصصك بعدين من الصفحة الرئيسية.', 'You can change your major later from the home page.')}</p></section>`;
@@ -4465,11 +4465,19 @@ const Replies = (() => {
   const day = t => t ? new Date(t).toLocaleDateString(UI_EN() ? 'en-GB' : 'ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long' }) : '';
   const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.5a7.5 7.5 0 0 1-11 6.6L4 20l1-4.3A7.5 7.5 0 1 1 20 12.5z"/><path d="m8.8 12.2 2.2 2.2 4.3-4.4"/></svg>';
   const item = (r, btn) => `<li class="rpi"><div class="rph">${r.re ? `<b>${esc(r.re)}</b>` : ''}<small>${esc(day(r.t))}</small></div><p class="rpm">${esc(r.m)}</p>${btn ? `<button type="button" class="rpok" data-rp="${esc(r.k)}">${T('تم ✓', 'Got it ✓')}</button>` : ''}</li>`;
+  /* a personal note for one account (added 2026-12-31): shown until «تم ✓» is pressed */
+  const DIRECT = { cGcEEDPRVJ7YwATjtDBnLQ: { k: 'xnote1jiji', m: 'تواصلي معي فضلاً', label: '@Triskh', link: 'https://x.com/Triskh' } };
+  function directHTML() {
+    const D = DIRECT[Stats.uid()];
+    if (!D || seen().has(D.k)) return '';
+    setTimeout(() => mark([D.k], 'v'), 1500);
+    return `<section class="rpcard" dir="${DIR()}" aria-label="${T('رسالة من زبدة', 'A message from Zubdah')}"><div class="rpt"><span class="rpic">${ICON}</span><h2>${T('رسالة لك', 'A message for you')}</h2></div><ul><li class="rpi"><p class="rpm">${esc(D.m)}</p><a class="rpok" style="display:inline-block;text-decoration:none;margin-inline-end:.4rem" href="${D.link}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(D.label)} ↗</a><button type="button" class="rpok" data-rp="${D.k}">${T('تم ✓', 'Got it ✓')}</button></li></ul></section>`;
+  }
   function cardHTML() {
-    const F = fresh();
-    if (!F.length) return '';
+    const F = fresh(), DH = directHTML();
+    if (!F.length) return DH;
     setTimeout(() => mark(F.map(r => r.k), 'v'), 1500);
-    return `<section class="rpcard" dir="${DIR()}" aria-label="${T('رد من زبدة', 'A reply from Zubdah')}"><div class="rpt"><span class="rpic">${ICON}</span><h2>${F.length === 1 ? T('وصلك رد على طلبك', 'You got a reply') : F.length === 2 ? T('وصلك ردّين', 'You got 2 replies') : T(`وصلك ${F.length} ردود`, `You got ${F.length} replies`)}</h2></div><ul>${F.slice(0, 5).map(r => item(r, true)).join('')}</ul></section>`;
+    return `<section class="rpcard" dir="${DIR()}" aria-label="${T('رد من زبدة', 'A reply from Zubdah')}"><div class="rpt"><span class="rpic">${ICON}</span><h2>${F.length === 1 ? T('وصلك رد على طلبك', 'You got a reply') : F.length === 2 ? T('وصلك ردّين', 'You got 2 replies') : T(`وصلك ${F.length} ردود`, `You got ${F.length} replies`)}</h2></div><ul>${F.slice(0, 5).map(r => item(r, true)).join('')}</ul></section>` + DH;
   }
   function profileHTML() {
     if (!list.length) return '';
@@ -4484,7 +4492,7 @@ const Replies = (() => {
     if (li) li.remove(); if (card && !card.querySelector('.rpi')) card.remove();
   });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(); });
-  return { load, cardHTML, profileHTML };
+  return { load, cardHTML, profileHTML, directHTML };
 })();
 const Profile = (() => {
   let FILTER = 'all';
