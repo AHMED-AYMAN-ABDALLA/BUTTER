@@ -3759,6 +3759,7 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.code)state=Obj
 if(state.mv!==2){state.mid={};Object.keys(state.ex).filter(x=>x[0]==='m').forEach(x=>delete state.ex[x]);state.mv=2;}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 const CHAPTERS=[C1,C2,C3,C4,C5,C6,C7,C8,C9,C10];
+;(window.__lxScope=window.__lxScope||[]).push({CH:CHAPTERS}); /* lets the PDF summaries read the lessons */
 const CNAME=c=>{const ch=CHAPTERS.find(x=>String(x.num)===String(c));return ch&&ch.label?ch.label:A('الفصل ','Chapter ')+c};
 const lessonKey=(c,i)=>c+'-'+i;
 const done=(c,i)=>{const k=lessonKey(c,i);return !!(state.code[k]||state.quiz[k]||state.read[k])};

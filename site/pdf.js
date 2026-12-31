@@ -231,6 +231,9 @@
     /* the IT major (study plan levels and tracks) */
     'cs', 'ts', 'calc', 'phy', 'eng', 'dis', 'java', 'its', 'calc2', 'oop', 'dl', 'sta', 'pm', 'eng2', 'ds', 'hci', 'db', 'mat', 'os', 'web', 'adb', 'net', 'sem', 'isa', 'mad', 'bda', 'iot2', 'cyb', 'cloud', 'rs'];
   var FCSS = '.zpdf{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}.zpdf-b{flex:1 1 220px;display:flex;align-items:center;gap:12px;text-align:start;font:inherit;color:inherit;background:transparent;border:1px solid rgba(127,127,160,.35);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:56px}.zpdf-b:hover{border-color:#8E8BF7}.zpdf-b:focus-visible{outline:3px solid #8E8BF7;outline-offset:2px}.zpdf-b b{display:block;font-size:.98rem}.zpdf-b small{display:block;opacity:.75;font-size:.82rem;margin-top:1px}.zpdf-i{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(120deg,#6A4BFF,#2F8CFF 55%,#18C9E6)}.zpdf-ch .zpdf-i{background:#141842}';
+  /* every course page with lessons gets the buttons (the frame's engine decides which kind); OFF lists any to leave out */
+  var OFF = [];
+  function extOn() { try { return OFF.indexOf(COURSE) < 0; } catch (e) { return false; } }
   function extChapters(w) {
     try {
       var sc = w.__lxScope || [];
@@ -323,7 +326,7 @@
   }
   new MutationObserver(function () {
     var f = document.getElementById('extframe');
-    if (f && !f.__zpdfw) { f.__zpdfw = 1; f.addEventListener('load', function () { setTimeout(function () { if (EXT_COURSES.indexOf(COURSE) < 0) return; decorate(f); decorateZB(f); }, 300); }); }
+    if (f && !f.__zpdfw) { f.__zpdfw = 1; f.addEventListener('load', function () { setTimeout(function () { if (!extOn()) return; decorate(f); decorateZB(f); }, 300); }); }
   }).observe(document.documentElement, { childList: true, subtree: true });
 
   window.ZPDF = { on: on, btns: btns, make: make, html: docHTML, secModel: secModel, extModel: extModel, zbModel: zbModel, COURSES: COURSES, EXT: EXT_COURSES };
