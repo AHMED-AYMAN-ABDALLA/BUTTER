@@ -6687,7 +6687,9 @@ function pqInit(){PQ.keys.forEach(s=>PQ.G[s].forEach((it,k)=>{const el=document.
  const ask=document.getElementById('pqask');if(ask&&!ask.dataset.on){ask.dataset.on=1;ask.addEventListener('click',e=>{const b=e.target.closest('[data-pq]');if(b){PQMODE=b.dataset.pq;pqApply();}else if(e.target.closest('[data-pqre]')){PQMODE=null;pqApply();}})}
  document.querySelectorAll('#v-pq .pqsec').forEach(sec=>{if(!sec.dataset.w){sec.dataset.w=1;wireLesson(sec)}})}
 const app=document.getElementById('app');
-const PASTFIN=MIDTERMS.map((m,k)=>/^Final/.test(m.title)?k:-1).filter(k=>k>=0);
+const PASTFIN=MIDTERMS.map((m,k)=>/^Final/.test(m.title)?k:-1).filter(k=>k>=0)
+ /* newest first: Final 2026, 2025, 2023, 2022, then the undated one (the order of MIDTERMS and its progress keys stays) */
+ .map(k=>[k,+((/(20\d\d)/.exec(MIDTERMS[k].title)||[])[1]||0)]).sort((x,y)=>y[1]-x[1]||x[0]-y[0]).map(x=>x[0]);
 const GENMID=MIDTERMS.map((m,k)=>/^Mock Midterm [34]$/.test(m.title)?k:-1).filter(k=>k>=0);
 const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`الفصل ${ch.num}`,sub:ch.short})),{id:'rev',label:'المراجعة',sub:'ليلة الفاينل'},{id:'fin',label:'نماذج الفاينل',sub:`${FINALS.length+PASTFIN.length} نماذج`},{id:'pq',label:'Practice Questions',sub:`${PQ.n.all} ${QA('سؤال مقالي','written')}`},{id:'mid',label:'نماذج الميد',sub:`${MIDTERMS.length-PASTFIN.length-GENMID.length} نماذج`},{id:'code',label:'تجميعات الأكواد',sub:`${CXN.all} سؤال`}];
 app.innerHTML=`<nav class="tabs" aria-label="الفصول"><div class="tabin">${tabs.map(t=>`<button type="button" class="tab" data-view="${t.id}"><b>${t.label}</b><small>${t.sub}</small></button>`).join('')}</div></nav>
@@ -9566,7 +9568,9 @@ function pqInit(){PQ.keys.forEach(s=>PQ.G[s].forEach((it,k)=>{const el=document.
  const ask=document.getElementById('pqask');if(ask&&!ask.dataset.on){ask.dataset.on=1;ask.addEventListener('click',e=>{const b=e.target.closest('[data-pq]');if(b){PQMODE=b.dataset.pq;pqApply();}else if(e.target.closest('[data-pqre]')){PQMODE=null;pqApply();}})}
  document.querySelectorAll('#v-pq .pqsec').forEach(sec=>{if(!sec.dataset.w){sec.dataset.w=1;wireLesson(sec)}})}
 const app=document.getElementById('app');
-const PASTFIN=MIDTERMS.map((m,k)=>/^Final/.test(m.title)?k:-1).filter(k=>k>=0);
+const PASTFIN=MIDTERMS.map((m,k)=>/^Final/.test(m.title)?k:-1).filter(k=>k>=0)
+ /* newest first: Final 2026, 2025, 2023, 2022, then the undated one (the order of MIDTERMS and its progress keys stays) */
+ .map(k=>[k,+((/(20\d\d)/.exec(MIDTERMS[k].title)||[])[1]||0)]).sort((x,y)=>y[1]-x[1]||x[0]-y[0]).map(x=>x[0]);
 const GENMID=MIDTERMS.map((m,k)=>/^Mock Midterm [34]$/.test(m.title)?k:-1).filter(k=>k>=0);
 const tabs=[...CHAPTERS.map(ch=>({id:'c'+ch.num,label:`Chapter ${ch.num}`,sub:ch.short})),{id:'rev',label:'Final review',sub:'Night before the final'},{id:'fin',label:'Mock finals',sub:`${FINALS.length+PASTFIN.length} models`},{id:'pq',label:'Practice Questions',sub:`${PQ.n.all} ${QA('سؤال مقالي','written')}`},{id:'mid',label:'Mock midterms',sub:`${MIDTERMS.length-PASTFIN.length-GENMID.length} models`},{id:'code',label:'Code collection',sub:`${CXN.all} questions`}];
 app.innerHTML=`<nav class="tabs" aria-label="Chapters"><div class="tabin">${tabs.map(t=>`<button type="button" class="tab" data-view="${t.id}"><b>${t.label}</b><small>${t.sub}</small></button>`).join('')}</div></nav>
