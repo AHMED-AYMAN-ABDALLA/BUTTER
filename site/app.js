@@ -1169,28 +1169,77 @@ function holders(b) {
 /* the student can hide the «إنجازاتك» card from the home page; badges and points keep counting, and the choice stays on this device */
 const BADGES_HIDE_KEY = 'study-badges-hidden-v1';
 const badgesOn = () => { try { return localStorage.getItem(BADGES_HIDE_KEY) !== '1'; } catch (e) { return true; } };
-const badgesToggleHTML = () => Stats.badges().length ? `<div class="dttogw" dir="${DIR()}"><label class="dthome dttog"><input type="checkbox" data-bdh="home" ${badgesOn() ? 'checked' : ''}><span></span>${T('اعرض إنجازاتك', 'Show your achievements')}</label></div>` : '';
+const badgesToggleHTML = () => Stats.name() ? `<div class="dttogw" dir="${DIR()}"><label class="dthome dttog"><input type="checkbox" data-bdh="home" ${badgesOn() ? 'checked' : ''}><span></span>${T('اعرض ساعاتك وترتيبك', 'Show your hours and rank')}</label></div>` : '';
 document.addEventListener('change', e => {
   if (!e.target.dataset || e.target.dataset.bdh !== 'home') return;
   const on = e.target.checked; try { if (on) localStorage.removeItem(BADGES_HIDE_KEY); else localStorage.setItem(BADGES_HIDE_KEY, '1'); } catch (err) {}
   const old = document.querySelector('.bwrap'); if (old) old.remove();
   const row = e.target.closest('.togrow'); if (on && row) row.insertAdjacentHTML('beforebegin', badgesHTML());
 });
+/* ===== study hours and the student's rank on the platform (added 2027-01-01), shown on the home page instead of the
+   achievements card. Each student publishes only their own total seconds under a hashed key (the real id stays private),
+   at study/hrs/<key> = {s, t}; the rank is 1 + the number of students with more seconds. ===== */
+const StudyRank = (() => {
+  let key = null, all = null, askedAt = 0, sentAt = 0, sentSec = -1, busy = false, redraw = null;
+  const SALT = 'zbd-hrs-v1:';
+  async function myKey() {
+    if (key) return key;
+    const id = Stats.uid(); if (!/^[A-Za-z0-9_-]{22}$/.test(id || '')) return null;
+    try {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(SALT + id));
+      const b64 = btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_');
+      key = b64.slice(0, 22); return key;
+    } catch (e) { return null; }
+  }
+  async function publish(sec) {
+    const k = await myKey(); if (!k || Stats.banned() || !Stats.name()) return;
+    if (sec <= 0 || sec === sentSec || Date.now() - sentAt < 5 * 60000) return;
+    sentAt = Date.now();
+    try {
+      const r = await fetch(`${STATS_DB}/hrs/${k}.json`, { method: 'PUT', body: JSON.stringify({ s: Math.floor(sec), t: { '.sv': 'timestamp' } }) });
+      if (r.ok) { sentSec = sec; if (all) { all[k] = Math.floor(sec); } }
+    } catch (e) {}
+  }
+  async function load() {
+    if (busy || Date.now() - askedAt < 3 * 60000) return; busy = true; askedAt = Date.now();
+    try {
+      const r = await fetch(`${STATS_DB}/hrs.json`, { cache: 'no-store' });
+      const o = r.ok ? await r.json() : null;
+      if (o && typeof o === 'object') { const m = {}; Object.keys(o).forEach(k => { const v = o[k]; const s = v && typeof v.s === 'number' ? v.s : 0; if (s > 0) m[k] = s; }); all = m; if (redraw) redraw(); }
+    } catch (e) {}
+    busy = false;
+  }
+  /* { sec, rank, total } — rank is null until the list has loaded */
+  function info(onChange) {
+    redraw = onChange || redraw;
+    const sec = Stats.studySec(() => { publish(Stats.studySec()); if (redraw) redraw(); });
+    publish(sec); load();
+    if (!all || !key) { myKey().then(() => { if (all && redraw) redraw(); }); return { sec, rank: null, total: 0 }; }
+    const mine = Math.max(sec, all[key] || 0); let above = 0, total = 0;
+    Object.keys(all).forEach(k => { if (k === key) return; total++; if (all[k] > mine) above++; });
+    return { sec, rank: mine > 0 ? above + 1 : null, total: total + (mine > 0 ? 1 : 0) };
+  }
+  return { info };
+})();
+const arCount = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : n >= 3 && n <= 10 ? `${n} ${few}` : `${n} ${many}`;
+const fmtHours = sec => {
+  const hh = Math.floor(sec / 3600), mm = Math.floor(sec % 3600 / 60);
+  const H = arCount(hh, 'ساعة', 'ساعتين', 'ساعات', 'ساعة'), M = arCount(mm, 'دقيقة', 'دقيقتين', 'دقائق', 'دقيقة');
+  return !hh ? T(mm ? M : 'أقل من دقيقة', `${mm} min`) : !mm ? T(H, `${hh} h`) : T(`${H} و${M}`, `${hh} h ${mm} min`);
+};
 function badgesHTML() {
-  const all = Stats.badges(); if (!all.length) return '';
-  const fresh = Stats.newBadges(), pts = all.reduce((a, b) => a + b.p, 0);
-  const news = fresh.length ? `<div class="bnew" role="status">${fresh.slice(0, 3).map(b => `<div class="bnewi" style="--bc:${badgeDef(b.t).color}">
-      <span class="bmedal">${badgeIcon(b, 34)}</span>
-      <div><p class="bcongr">${T('مبروك! حصلت على شارة', 'Congratulations! You earned a badge')}</p><h3>${esc(badgeName(b))}</h3>${starRow(badgeStars(b), 'stars')}
-      ${b.c ? `<p class="bcourse">${esc(courseAr(b.c))}</p>` : ''}${b.m ? `<p class="bmsg">${esc(b.m)}</p>` : ''}${holders(b) ? `<p class="bhold">${holders(b)}</p>` : ''}</div></div>`).join('')}
-      <button class="btn pri" data-act="badgesseen">${T('شكرًا', 'Thanks')}</button></div>` : '';
-  return `<section class="bwrap" dir="${DIR()}">${news}
-    <div class="bbox"><div class="bhead"><h2>${T('إنجازاتك', 'Your achievements')}</h2><span class="bpts">${starRow(totalStars(), 'stars')}<b>${pts}</b> ${T('نقطة', 'points')}</span></div>
-    <div class="bgrid">${all.map(b => `<div class="bcard" style="--bc:${badgeDef(b.t).color}" title="${esc(b.m || T(badgeDef(b.t).desc, BADGE_EN[b.t] || ''))}">
-      <span class="bico">${badgeIcon(b, 22)}</span>
-      <div><b>${esc(badgeName(b))}</b>${starRow(badgeStars(b), 'stars sm')}
-      <small>${[b.c ? esc(courseAr(b.c)) : '', holders(b)].filter(Boolean).join(' · ')}</small></div></div>`).join('')}</div>
-    <p class="bnote">${T('كل شارة لها نجوم ونقاط، وتتجمع لين نهاية الترم. وكل 5 ساعات مذاكرة تعطيك شارة جديدة و10 نقاط (لين 70 ساعة). كمّل!', 'Every badge adds stars and points until the end of the term. Every 5 study hours earn a new badge and 10 points (up to 70 hours). Keep going!')}</p></div></section>`;
+  if (!Stats.name() || Stats.banned()) return '';
+  const r = StudyRank.info(() => { const old = document.querySelector('.bwrap'); if (old && badgesOn()) old.outerHTML = badgesHTML(); });
+  if (!r.sec) return '';
+  const top = r.rank === 1;
+  const rankLine = r.rank == null ? T('جاري حساب ترتيبك…', 'Working out your rank…')
+    : top ? T('أنت الأول في المنصة بساعات الدراسة 🏆', 'You are first on the platform in study hours 🏆')
+    : T(`ترتيبك في المنصة: ${r.rank} من ${r.total >= 3 && r.total <= 10 ? r.total + ' طلاب' : r.total + ' طالب'}`, `Your rank on the platform: ${r.rank} of ${r.total} students`);
+  return `<section class="bwrap" dir="${DIR()}">
+    <div class="bbox"><div class="bhead"><h2>${T('ساعات دراستك', 'Your study hours')}</h2><span class="bpts"><b>${r.rank == null ? '—' : '#' + r.rank}</b> ${T('ترتيبك', 'rank')}</span></div>
+    <p style="font-size:1.6rem;font-weight:800;margin:.2rem 0 .3rem">${fmtHours(r.sec)}</p>
+    <p class="bnote" style="margin-top:0${top ? ';font-weight:700' : ''}">${rankLine}</p>
+    <p class="bnote">${T('الترتيب حسب ساعات الدراسة على المنصة، ويتحدث تلقائيًا. إذا أحد تجاوزك ينزل ترتيبك، وإذا ذاكرت أكثر يطلع.', 'The rank is by study hours on the platform and updates by itself: if someone passes you, your rank drops; study more and it goes up.')}</p></div></section>`;
 }
 
 function selectCourse(cid, fromHash, view) {
