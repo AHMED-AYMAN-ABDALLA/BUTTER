@@ -160,6 +160,18 @@
       '<div class="endnote">ملخص من منصة زبدة للمذاكرة. النقاط المعلّمة بـ ★ مهمة للاختبار.</div></div></body></html>';
   }
 
+  /* ---------- count the downloads for the admin page: study/pdfDl/<id>/<course>_<l|c> (a number, +1 each time) ---------- */
+  function track(kind) {
+    try {
+      var id = (typeof Stats !== 'undefined' && Stats.uid) ? Stats.uid() : '', c = String(COURSE || '').toLowerCase();
+      if (!/^[A-Za-z0-9_-]{22}$/.test(id) || !/^[a-z0-9-]{1,14}$/.test(c) || (Stats.banned && Stats.banned())) return;
+      var url = STATS_DB + '/pdfDl/' + id + '/' + c + '_' + kind + '.json';
+      fetch(url, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (n) {
+        return fetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify((typeof n === 'number' ? n : 0) + 1), keepalive: true, cache: 'no-store' });
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   /* ---------- open the save dialog ---------- */
   var busy = false;
   function toast(msg) {
@@ -175,6 +187,7 @@
     if (busy) return; busy = true; setTimeout(function () { busy = false; }, 1500);
     var html;
     try { html = docHTML(typeof model === 'function' ? model() : model, idx); } catch (e) { toast('صار خطأ في تجهيز الملف، جرّب مرة ثانية.'); return; }
+    track(idx === undefined || idx === null ? 'c' : 'l');
     if (inApp()) toast('إذا ما طلعت نافذة الحفظ، افتح الموقع في متصفح Safari أو Chrome.');
     if (isIOS()) {
       var w = window.open('', '_blank');
