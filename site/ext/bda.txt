@@ -426,8 +426,8 @@ qs:[
  {t:'def',q:'Datasets whose size is beyond the ability of typical database software tools to capture, store, manage, and analyze are called:',o:['Big Data','Data warehouse','Metadata','Sample data'],a:0,p:2,e:'هذا التعريف الرسمي لـ Big Data بالعمليات الأربع.'},
  {t:'mcq',q:'From the traditional computer science point of view, Big Data is data that:',o:['will not fit in main memory','has more than 300 subjects','cannot be analyzed in Excel','has many features only'],a:0,p:0,e:'علوم الحاسب تعرّفها بالذاكرة الرئيسية: بيانات ما تكفيها الـ main memory.',w:{1:'هذا منظور «المجالات الثانية» (حجم العينة).',2:'هذا أيضًا من منظور المجالات الثانية.',3:'كثرة الـ features من منظور الإحصاء.'}},
  {t:'tf',q:'The definition of Big Data is the same in every sector, regardless of the available tools.',o:['True','False'],a:1,p:2,e:'خطأ. التعريف **يختلف حسب القطاع** حسب الأدوات المتاحة وأحجام البيانات في كل صناعة.'},
- {t:'mcq',q:'In statistics, Big Data means data with a large number of:',o:['observations and/or features','petabytes only','web pages','database tools'],a:0,p:1,e:'الإحصاء يهتم بعدد الملاحظات (الصفوف) والخصائص (الأعمدة).'},
- {t:'concept',q:'Today, Big Data in many sectors ranges from:',o:['a few dozen terabytes to multiple petabytes','a few megabytes to a gigabyte','one gigabyte to ten gigabytes','exactly one petabyte'],a:0,p:2,e:'السلايد يقول: من عشرات الـ terabytes إلى عدة petabytes (آلاف الـ terabytes).'}
+ {t:'mcq',q:'In statistics, Big Data means data with a large number of:',o:['observations and/or features','petabytes of storage only','web pages and online documents','database tools and servers'],a:0,p:1,e:'الإحصاء يهتم بعدد الملاحظات (الصفوف) والخصائص (الأعمدة).'},
+ {t:'concept',q:'Today, Big Data in many sectors ranges from:',o:['a few dozen terabytes to multiple petabytes','a few megabytes to a single gigabyte only','one gigabyte to ten gigabytes per sector','exactly one petabyte in every sector today'],a:0,p:2,e:'السلايد يقول: من عشرات الـ terabytes إلى عدة petabytes (آلاف الـ terabytes).'}
 ]},
 
 /* ---------------------------------------------------------------- 2 */
@@ -456,9 +456,9 @@ sum:{rel:`**Data** (قيم خام) ← بالتنظيم تصير **Information**
 qs:[
  {t:'def',q:'"Meaningful or organized data" is the definition of:',o:['Information','Data','Metadata','Big Data'],a:0,p:0,e:'المعلومات = بيانات منظمة أو لها معنى.',w:{1:'Data هي القيم الخام قبل التنظيم.'}},
  {t:'def',q:'The process of examining data in order to draw and communicate useful conclusions is:',o:['Data Analytics','Data storage','Data capture','Data entry'],a:0,p:1,e:'هذا تعريف Data Analytics.'},
- {t:'mcq',q:'Data is a set of values of:',o:['qualitative or quantitative variables','only numeric variables','only organized facts','only text documents'],a:0,p:0,e:'البيانات قد تكون وصفية (qualitative) أو رقمية (quantitative).'},
+ {t:'mcq',q:'Data is a set of values of:',o:['qualitative or quantitative variables','only numeric variables measured on a scale','only organized facts with a given meaning','only text documents stored in files'],a:0,p:0,e:'البيانات قد تكون وصفية (qualitative) أو رقمية (quantitative).'},
  {t:'tf',q:'According to the definition, data analytics includes communicating the conclusions, not only drawing them.',o:['True','False'],a:0,p:1,e:'صحيح. التعريف يقول draw **and communicate** useful conclusions.'},
- {t:'concept',q:'A list of numbers 38, 39, 40, 41 becomes information when:',o:['it is organized and given meaning (e.g. hourly patient temperatures)','it is stored in a larger file','it is converted to text','it is deleted'],a:0,p:0,e:'المعلومات = بيانات بعد التنظيم والسياق.'}
+ {t:'concept',q:'A list of numbers 38, 39, 40, 41 becomes information when:',o:['it is organized and given meaning (e.g. hourly patient temperatures)','it is stored in a larger file together with other lists of numbers','it is converted to text (e.g. thirty-eight, thirty-nine, forty)','it is deleted from the list after being copied into a database'],a:0,p:0,e:'المعلومات = بيانات بعد التنظيم والسياق.'}
 ]},
 
 /* ---------------------------------------------------------------- 3 */
@@ -691,7 +691,7 @@ sum:{rel:`البيانات = objects (صفوف) × attributes (أعمدة). نو
  exam:['مرادفات attribute ومرادفات object.','تصنيف أمثلة على أنواع الـ attributes.','تعريف sparsity.']},
 qs:[
  {t:'mcq',q:'Which of the following is NOT another name for an attribute?',o:['Instance','Variable','Field','Feature'],a:0,p:1,e:'Instance من أسماء الـ object، أما الـ attribute فأسماؤه variable, field, characteristic, feature.'},
- {t:'def',q:'The number of attributes in a dataset is called its:',o:['Dimensionality','Size','Sparsity','Volume'],a:0,p:2,e:'Dimensionality = عدد الـ attributes.',w:{1:'Size = عدد الـ objects.'}},
+ {t:'def',q:'The number of attributes in a dataset is called its:',o:['Dimensionality','Sample size','Data sparsity','Data volume'],a:0,p:2,e:'Dimensionality = عدد الـ attributes.',w:{1:'Size = عدد الـ objects.'}},
  {t:'concept',q:'Rankings such as {good, fair, bad} are an example of which attribute type?',o:['Ordinal','Nominal','Continuous','Discrete'],a:0,p:3,e:'لها ترتيب لكن الفرق بينها غير قابل للقياس، فهي Ordinal.',w:{1:'Nominal بدون ترتيب مثل لون العين.'}},
  {t:'tf',q:'Temperature is an example of a continuous numeric attribute.',o:['True','False'],a:0,p:3,e:'صحيح. السلايد يذكر temperature مثالًا على Continuous.'},
  {t:'mcq',q:'"Number of populated object-attribute pairs" defines:',o:['Sparsity','Size','Dimensionality','Variety'],a:0,p:2,e:'هذا تعريف Sparsity.'}
@@ -749,10 +749,10 @@ sum:{rel:`كل نوع بيانات له تمثيل يناسبه: الرقمي �
  diff:['**Document data** قيمها عدد التكرار · **Transaction data** قيمها 1/0 (موجود أو لا).','**Genomic sequence** حروف مرتبة · **Time series** أرقام مرتبة زمنيًا.'],
  exam:['معنى n و d في الـ data matrix.','قيمة كل عنصر في term vector.','تمثيل المعاملات كـ binary vector.']},
 qs:[
- {t:'mcq',q:'In an n-by-d data matrix, d represents:',o:['the number of attributes (dimensions)','the number of objects','the number of documents','the number of transactions'],a:0,p:0,e:'d بعد لكل attribute، و n صف لكل object.'},
- {t:'def',q:'In document data, the value of each component of the term vector is:',o:['the number of times the term occurs in the document','1 if the document is long','the position of the term','the length of the document'],a:0,p:1,e:'القيمة = عدد مرات تكرار الكلمة في المستند.'},
+ {t:'mcq',q:'In an n-by-d data matrix, d represents:',o:['the number of attributes (dimensions)','the number of objects (data rows)','the number of documents (records)','the number of transactions (samples)'],a:0,p:0,e:'d بعد لكل attribute، و n صف لكل object.'},
+ {t:'def',q:'In document data, the value of each component of the term vector is:',o:['the number of times the term occurs in the document','1 if the document is long and 0 if it is short','the position of the term inside the document text','the length of the document in number of words'],a:0,p:1,e:'القيمة = عدد مرات تكرار الكلمة في المستند.'},
  {t:'mcq',q:'In transaction data, each record is:',o:['a set of items','a long ordered string','a time series','a web graph'],a:0,p:2,e:'كل transaction مجموعة أصناف.'},
- {t:'concept',q:'Daily stock prices recorded every minute are an example of:',o:['Time series (ordered data)','Transaction data','Document data','Categorical data'],a:0,p:3,e:'قيم رقمية مرتبة حسب الوقت = time series.'},
+ {t:'concept',q:'Daily stock prices recorded every minute are an example of:',o:['Time series (ordered data)','Transaction data (record data)','Document data (term vectors)','Categorical data (nominal)'],a:0,p:3,e:'قيم رقمية مرتبة حسب الوقت = time series.'},
  {t:'tf',q:'A set of items in transaction data can be represented as a binary vector where each attribute is an item.',o:['True','False'],a:0,p:2,e:'صحيح.'}
 ]},
 
@@ -798,9 +798,9 @@ sum:{rel:`مهمتين رئيسيتين: **Predictive analytics** (تصنيف ل
  diff:['**Predictive/Classification**: فئات معروفة مسبقًا · **Clustering**: ما فيه فئات جاهزة.','**intra-cluster** (داخل) = أقل · **inter-cluster** (بين) = أكبر.'],
  exam:['أمثلة predictive analytics الأربعة.','تعريف clustering مع intra/inter.']},
 qs:[
- {t:'mcq',q:'In good clustering:',o:['intra-cluster distances are minimized and inter-cluster distances are maximized','intra-cluster distances are maximized','inter-cluster distances are minimized','all distances are equal'],a:0,p:1,e:'داخل المجموعة أقل مسافة، وبين المجموعات أكبر مسافة.'},
+ {t:'mcq',q:'In good clustering:',o:['intra-cluster distances are minimized and inter-cluster distances are maximized','intra-cluster distances are maximized and inter-cluster distances are minimized','inter-cluster distances are minimized and intra-cluster distances are also minimized','all distances are equal, both inside the clusters and between different clusters'],a:0,p:1,e:'داخل المجموعة أقل مسافة، وبين المجموعات أكبر مسافة.'},
  {t:'concept',q:'Classifying credit card transactions as fraudulent is an example of:',o:['Predictive analytics','Clustering','Document clustering','Data storage'],a:0,p:0,e:'تصنيف لفئات محددة مسبقًا (احتيال/سليم) = predictive analytics.'},
- {t:'mcq',q:'The goal of document clustering is to find groups of documents that are similar based on:',o:['the important terms appearing in them','their file sizes','their authors only','their creation dates'],a:0,p:2,e:'التشابه حسب الكلمات المهمة في المستندات.'},
+ {t:'mcq',q:'The goal of document clustering is to find groups of documents that are similar based on:',o:['the important terms appearing in them','their file sizes and storage formats','their authors only, not their content','their creation dates and modification times'],a:0,p:2,e:'التشابه حسب الكلمات المهمة في المستندات.'},
  {t:'tf',q:'Categorizing news stories as finance, weather or sports is an example of predictive analytics.',o:['True','False'],a:0,p:0,e:'صحيح، فئات معروفة مسبقًا.'},
  {t:'concept',q:'What mainly distinguishes clustering from predictive analytics (classification)?',o:['Clustering has no predefined classes','Clustering always uses images','Clustering needs labeled data','Clustering cannot use distances'],a:0,p:1,e:'التجميع يكتشف المجموعات بنفسه بدون فئات جاهزة.',w:{2:'العكس: التصنيف هو اللي يحتاج بيانات معروفة الفئات.'}}
 ]}
@@ -839,8 +839,8 @@ sum:{rel:`نحول العناصر إلى **feature vectors** ← ثم نحسب *
  diff:['**Similarity** يزيد كل ما قلّت الـ **distance**.'],
  exam:['تعريف similarity: real-value score.','أول خطوة: التحويل إلى feature vectors.']},
 qs:[
- {t:'def',q:'Similarity between two data items is:',o:['a real-value score that provides how similar the items are','the number of attributes they share','always either 0 or 1','the size of the dataset'],a:0,p:0,e:'التعريف: real-value score يوضح درجة التشابه.'},
- {t:'mcq',q:'What is the first step in measuring similarity between data items?',o:['Convert the data items into feature vectors','Delete missing values','Draw a box plot','Build a decision tree'],a:0,p:1,e:'السلايد: First convert the data items in feature vectors.'},
+ {t:'def',q:'Similarity between two data items is:',o:['a real-value score that provides how similar the items are','the number of attributes they share in the same data matrix','always either 0 or 1, showing only whether the items match','the size of the dataset that contains both of the items'],a:0,p:0,e:'التعريف: real-value score يوضح درجة التشابه.'},
+ {t:'mcq',q:'What is the first step in measuring similarity between data items?',o:['Convert the data items into feature vectors','Delete missing values from the data items','Draw a box plot of each attribute in the data','Build a decision tree on the data items'],a:0,p:1,e:'السلايد: First convert the data items in feature vectors.'},
  {t:'tf',q:'Calculating similarity is an essential task before machine learning and data analytics tasks.',o:['True','False'],a:0,p:0,e:'صحيح، هو مهمة أساسية قبلها.'},
  {t:'concept',q:'For documents, a feature vector such as <0, 1, 0, 3, 0, 0> contains:',o:['term frequencies','employee salaries','pixel colors','class labels'],a:0,p:1,e:'قيم المتجه هي عدد تكرار كل كلمة في المستند.'},
  {t:'concept',q:'If the distance between two items increases, their similarity:',o:['decreases','increases','stays the same','becomes negative always'],a:0,p:0,e:'العلاقة عكسية: مسافة أكبر = تشابه أقل.'}
@@ -982,7 +982,7 @@ sum:{rel:`البيانات غير المنظمة ← متجهات **sparse** ب�
  diff:['**Distance**: صغيرة = متشابه · **Cosine**: قريب من 1 = متشابه.','cosine ≈ −1 = عكس تمامًا · ≈ 1 = مرتبط جدًا.'],
  exam:['حساب cosine لمتجهين (مثال A و B = 0.86).','ليش نستخدم الزاوية بدل المسافة مع النصوص.']},
 qs:[
- {t:'mcq',q:'Why is cosine similarity preferred for unstructured data such as documents?',o:['Feature vectors have huge dimensions and are mostly sparse, so the angle works better than distance','Documents always have the same length','Cosine ignores all words','Euclidean distance cannot be computed for text'],a:0,p:0,e:'المتجهات ضخمة الأبعاد ومتناثرة، فالزاوية أدق من المسافة.'},
+ {t:'mcq',q:'Why is cosine similarity preferred for unstructured data such as documents?',o:['Feature vectors have huge dimensions and are mostly sparse, so the angle works better than distance','Documents always have the same length and the same words, so no distance is needed between them','Cosine ignores all words and compares only the number of documents in the whole collection','Euclidean distance cannot be computed for text because text vectors contain no numbers at all'],a:0,p:0,e:'المتجهات ضخمة الأبعاد ومتناثرة، فالزاوية أدق من المسافة.'},
  {t:'mcq',q:'For A = (3, 8, 7, 5, 2, 9) and B = (10, 8, 6, 6, 4, 5), the dot product A·B equals:',o:['219','232','277','253.5'],a:0,p:2,e:'30 + 64 + 42 + 30 + 8 + 45 = 219.',w:{1:'232 هو مجموع مربعات A.',2:'277 مجموع مربعات B.'}},
  {t:'concept',q:'A cosine similarity value close to 1 means the two items are:',o:['highly related','totally opposite','unrelated','identical in length'],a:0,p:1,e:'قريب من 1 = مرتبطين جدًا.'},
  {t:'tf',q:'In the documents example, common words such as "in" and "of" have idf = 0.',o:['True','False'],a:0,p:2,e:'صحيح، لأنها موجودة في كل المستندات.'},
@@ -1051,7 +1051,7 @@ sum:{rel:`أمامك خيارين للقيم المفقودة: **الحذف** (�
 qs:[
  {t:'mcq',q:'For a categorical attribute, missing values are best imputed using the:',o:['mode','mean','median','standard deviation'],a:0,p:1,e:'الفئوي يعوض بالمنوال (mode).'},
  {t:'concept',q:'Why is the median preferred over the mean when the data contains noise?',o:['The median is not pulled by extreme values','The median is always larger','The median uses the mode','The mean cannot be computed for numbers'],a:0,p:1,e:'القيمة الشاذة تسحب المتوسط لكن الوسيط ثابت تقريبًا.'},
- {t:'mcq',q:'Which is one of the two "ignore and discard" techniques?',o:['Discard only those attributes that have a high level of missing values','Replace values with the mean','Normalize all attributes','Discretize the attribute'],a:0,p:0,e:'الطريقتين: حذف الصفوف الناقصة، أو حذف الأعمدة كثيرة النقص.',w:{1:'هذا imputation مو discard.'}},
+ {t:'mcq',q:'Which is one of the two "ignore and discard" techniques?',o:['Discard only those attributes that have a high level of missing values','Replace values with the mean of each attribute that has missing data','Normalize all attributes that have a high level of missing values','Discretize the attribute into bins and fill the missing values in them'],a:0,p:0,e:'الطريقتين: حذف الصفوف الناقصة، أو حذف الأعمدة كثيرة النقص.',w:{1:'هذا imputation مو discard.'}},
  {t:'tf',q:'For numeric attributes, the mean or the median are useful for imputing missing values.',o:['True','False'],a:0,p:1,e:'صحيح.'},
  {t:'concept',q:'A dataset\'s "income" column is missing in 70% of records. The most reasonable discard option is to:',o:['discard the income attribute','discard 70% of the records','set all incomes to 0','duplicate the records'],a:0,p:0,e:'العمود نسبة الفقد فيه عالية، فنحذف العمود بدل خسارة أغلب الصفوف.'}
 ]},
@@ -1100,8 +1100,8 @@ sum:{rel:`المديات المختلفة تخرب المسافة ← نطبّع
  exam:['حساب min-max (مثال 73,000 ← 0.716).','متى نستخدم z-score.','ليش التطبيع مهم للـ clustering والخوارزميات المبنية على المسافة.']},
 qs:[
  {t:'mcq',q:'Income has min = 12,000 and max = 98,000. Using min-max normalization to [0, 1], 73,000 becomes:',o:['0.716','0.849','0.613','73'],a:0,p:1,e:'(73,000 − 12,000)/(98,000 − 12,000) = 61/86 ≈ 0.716.'},
- {t:'concept',q:'Z-score normalization is preferred when:',o:['the actual min and max are unknown or outliers dominate min-max','all values are already between 0 and 1','the attribute is categorical','there are no numeric attributes'],a:0,p:2,e:'هذي الحالتين المذكورة في السلايد.'},
- {t:'mcq',q:'Why is normalization needed before distance-based algorithms?',o:['An attribute with a higher range can drift the similarity measure','It converts numbers to categories','It removes missing values','It increases the number of attributes'],a:0,p:0,e:'المدى الأكبر يطغى على المسافة.',w:{1:'هذا discretization.'}},
+ {t:'concept',q:'Z-score normalization is preferred when:',o:['the actual min and max are unknown or outliers dominate min-max','all values are already between 0 and 1 and no outliers are present','the attribute is categorical and its values have no min or max','there are no numeric attributes in the dataset to be normalized'],a:0,p:2,e:'هذي الحالتين المذكورة في السلايد.'},
+ {t:'mcq',q:'Why is normalization needed before distance-based algorithms?',o:['An attribute with a higher range can drift the similarity measure','It converts numbers to categories so the distance can be computed','It removes missing values from every attribute before the distance','It increases the number of attributes to improve the distance result'],a:0,p:0,e:'المدى الأكبر يطغى على المسافة.',w:{1:'هذا discretization.'}},
  {t:'tf',q:'Normalization is useful for clustering and distance-based learning algorithms.',o:['True','False'],a:0,p:0,e:'صحيح.'},
  {t:'def',q:'Which normalization uses the mean and the standard deviation of the attribute?',o:['z-score normalization','min-max normalization','decimal scaling only','discretization'],a:0,p:2,e:'z-score = (v − mean)/std.'}
 ]},
@@ -1161,11 +1161,11 @@ sum:{rel:`نفس فكرة الـ similarity: **المسافة**. النقطة ا
  diff:['**dense neighborhood** = طبيعية · **less dense** = شاذة.'],
  exam:['الفكرة العامة والفرضية الأساسية بكلماتها.']},
 qs:[
- {t:'mcq',q:'The basic assumption of distance-based outlier detection is that:',o:['normal points have a dense neighborhood and outliers are far from their neighbors','outliers have the densest neighborhood','all points have equal density','outliers always have missing values'],a:0,p:0,e:'الطبيعي كثيف، والشاذ بعيد عن جيرانه.'},
- {t:'def',q:'In the distance-based approach, a point is evaluated on the basis of:',o:['its distance to its neighbors','its class label','its attribute names','its file size'],a:0,p:0,e:'General idea: evaluate a point on the basis of its distance to neighbors.'},
+ {t:'mcq',q:'The basic assumption of distance-based outlier detection is that:',o:['normal points have a dense neighborhood and outliers are far from their neighbors','outliers have the densest neighborhood and normal points are far from their neighbors','all points have equal density, so outliers are found by their class labels only','outliers always have missing values, so they are far from the normal points'],a:0,p:0,e:'الطبيعي كثيف، والشاذ بعيد عن جيرانه.'},
+ {t:'def',q:'In the distance-based approach, a point is evaluated on the basis of:',o:['its distance to its neighbors','its class label in the dataset','its attribute names and types','its file size on the storage disk'],a:0,p:0,e:'General idea: evaluate a point on the basis of its distance to neighbors.'},
  {t:'tf',q:'Outliers have a less dense neighborhood than normal data points.',o:['True','False'],a:0,p:0,e:'صحيح.'},
  {t:'concept',q:'A customer location 200 km away from all other customers is detected by the distance approach because:',o:['it has very few neighbors nearby','it has the highest income','it appears in every cluster','it has a contextual timestamp'],a:0,p:0,e:'ما حوله جيران قريبين، فكثافة جواره قليلة.'},
- {t:'concept',q:'Which concept from earlier in this chapter does distance-based outlier detection directly rely on?',o:['Distance / similarity between data points','Discretization','Mode imputation','Term frequency only'],a:0,p:0,e:'تعتمد على حساب المسافة بين النقاط.'}
+ {t:'concept',q:'Which concept from earlier in this chapter does distance-based outlier detection directly rely on?',o:['Distance / similarity between data points','Discretization of numeric attributes into bins','Mode imputation of missing attribute values','Term frequency only in document vectors'],a:0,p:0,e:'تعتمد على حساب المسافة بين النقاط.'}
 ]}
 ]});
 
@@ -1207,11 +1207,11 @@ sum:{rel:`الهدف من التصوير **اكتشاف المعرفة** (patter
  diff:['التصوير هدفه **اكتشاف** المعرفة، مو مجرد تزيين.'],
  exam:['تعريف data visualization.','التقنيات الخمس.']},
 qs:[
- {t:'def',q:'The aim of data visualization is to:',o:['discover useful knowledge from large data sets using visualization techniques','store data in less space','remove outliers automatically','convert numeric data to categories'],a:0,p:0,e:'التعريف في السلايد.'},
- {t:'mcq',q:'Data visualization helps in visualizing:',o:['patterns, trends, and relationships among data points','only missing values','only the file size','only class labels'],a:0,p:0,e:'patterns و trends و relationships.'},
+ {t:'def',q:'The aim of data visualization is to:',o:['discover useful knowledge from large data sets using visualization techniques','store data in less space by compressing large data sets into small charts','remove outliers automatically from large data sets before any analysis','convert numeric data to categories using visualization techniques and bins'],a:0,p:0,e:'التعريف في السلايد.'},
+ {t:'mcq',q:'Data visualization helps in visualizing:',o:['patterns, trends, and relationships among data points','only missing values in each attribute of the data points','only the file size and the storage space of the dataset','only class labels without the values of the attributes'],a:0,p:0,e:'patterns و trends و relationships.'},
  {t:'mcq',q:'Which of the following is NOT listed as a technique for multidimensional data?',o:['Min-max normalization','Pairs-plot matrix','Parallel coordinates','Icon-based techniques'],a:0,p:1,e:'Min-max تقنية تطبيع مو تصوير.'},
  {t:'tf',q:'Graph-based techniques are one of the visualization techniques for multidimensional data.',o:['True','False'],a:0,p:1,e:'صحيح.'},
- {t:'concept',q:'Why do we need special techniques such as parallel coordinates?',o:['Big data is usually multidimensional and a normal chart shows only two axes','Charts cannot show numbers','Data is always categorical','To compute cosine similarity'],a:0,p:1,e:'الرسم العادي محورين بس، والبيانات أبعادها كثيرة.'}
+ {t:'concept',q:'Why do we need special techniques such as parallel coordinates?',o:['Big data is usually multidimensional and a normal chart shows only two axes','Charts cannot show numbers, so every value must be converted to a category','Data is always categorical and normal charts work only with numeric values','To compute cosine similarity between all data samples in the multidimensional space'],a:0,p:1,e:'الرسم العادي محورين بس، والبيانات أبعادها كثيرة.'}
 ]},
 
 /* ---------------------------------------------------------------- 2 */
@@ -1291,9 +1291,9 @@ sum:{rel:`الـ histogram يقسم القيم إلى **bins** (نفس فكرة 
  diff:['**histogram** = خاصية وحدة · **2D histogram** = خاصيتين (joint distribution).'],
  exam:['معنى ارتفاع العمود.','تعريف 2D histogram.']},
 qs:[
- {t:'mcq',q:'In a histogram, the height of each bar indicates:',o:['the number of data points within each bin','the mean of the feature','the bin width','the correlation between features'],a:0,p:0,e:'الارتفاع = عدد النقاط في الـ bin.'},
+ {t:'mcq',q:'In a histogram, the height of each bar indicates:',o:['the number of data points within each bin','the mean of the feature values within each bin','the bin width chosen for the feature','the correlation between features in each bin'],a:0,p:0,e:'الارتفاع = عدد النقاط في الـ bin.'},
  {t:'def',q:'A histogram shows the distribution of values of:',o:['a single feature','two features jointly','all features at once','class labels only'],a:0,p:0,e:'الـ histogram العادي لخاصية وحدة.'},
- {t:'def',q:'Which visualization shows the joint distribution of the values of two attributes?',o:['Two-dimensional histogram','Box plot','Single histogram','Parallel coordinates'],a:0,p:1,e:'2D histogram.'},
+ {t:'def',q:'Which visualization shows the joint distribution of the values of two attributes?',o:['Two-dimensional histogram','Box plot of two attributes','Single histogram of values','Parallel coordinates chart'],a:0,p:1,e:'2D histogram.'},
  {t:'tf',q:'A histogram divides the values of a feature into bins.',o:['True','False'],a:0,p:0,e:'صحيح.'},
  {t:'concept',q:'Dividing values into bins for a histogram is closely related to which preprocessing idea?',o:['Discretization','Imputation','Cosine similarity','Z-score'],a:0,p:0,e:'التقسيم إلى فترات هو نفس فكرة discretization.'}
 ]},
@@ -1327,11 +1327,11 @@ sum:{rel:`الـ **pairs-plot** يجمع scatter plots لكل الأزواج، �
  diff:['**positive** يزيدان معًا · **negative** عكس بعض · **uncorrelated** بدون نمط.','الارتباط ≠ السببية.'],
  exam:['وظيفة الـ pairs-plot.','التعرف على نوع الارتباط من وصف الرسمة.']},
 qs:[
- {t:'mcq',q:'A pairs-plot matrix is mainly used to identify:',o:['correlation between multiple attributes','the median of one attribute','missing values','the number of clusters'],a:0,p:0,e:'الـ pairs-plot لاكتشاف الارتباط بين الخصائص.'},
+ {t:'mcq',q:'A pairs-plot matrix is mainly used to identify:',o:['correlation between multiple attributes','the median of one attribute in the dataset','missing values in the multiple attributes','the number of clusters in the dataset'],a:0,p:0,e:'الـ pairs-plot لاكتشاف الارتباط بين الخصائص.'},
  {t:'concept',q:'When one attribute increases and the other decreases, the data is:',o:['negatively correlated','positively correlated','uncorrelated','normalized'],a:0,p:1,e:'عكس بعض = ارتباط سالب.'},
  {t:'concept',q:'Study hours and exam score both increasing together shows:',o:['positive correlation','negative correlation','no correlation','a collective outlier'],a:0,p:1,e:'يزيدان معًا = موجب.'},
  {t:'tf',q:'In uncorrelated data, the scatter plot points show no clear pattern.',o:['True','False'],a:0,p:1,e:'صحيح.'},
- {t:'mcq',q:'Each cell of a pairs-plot matrix shows:',o:['a scatter plot of one pair of attributes','a histogram of all attributes','a box plot of the class','a decision tree'],a:0,p:0,e:'كل خانة scatter بين زوج خصائص.'}
+ {t:'mcq',q:'Each cell of a pairs-plot matrix shows:',o:['a scatter plot of one pair of attributes','a histogram of all attributes together','a box plot of the class for one attribute','a decision tree built on a pair of attributes'],a:0,p:0,e:'كل خانة scatter بين زوج خصائص.'}
 ]},
 
 /* ---------------------------------------------------------------- 5 */
@@ -1356,8 +1356,8 @@ sum:{rel:`الـ parallel coordinates تجمع فكرتين: **normalization** (
  exam:['النقاط الثلاث في تعريف parallel coordinates.','ليش نطبّع القيم على المحاور.']},
 qs:[
  {t:'mcq',q:'In parallel coordinates, each data sample is represented as:',o:['a polygonal line','a single point','a bar','a box'],a:0,p:0,e:'كل عنصر خط متعرج عبر المحاور.'},
- {t:'mcq',q:'In parallel coordinates, the N attributes are:',o:['placed parallel on the X-axis','placed on a circle','combined into one axis','ignored except two'],a:0,p:0,e:'N attributes are placed parallel on X-axis.'},
- {t:'concept',q:'Why are attribute values normalized in parallel coordinates?',o:['So all axes share a similar [min, max] range and can be compared','To remove missing values','To compute entropy','To create bins'],a:0,p:0,e:'التطبيع يخلي المحاور متقاربة في المدى.'},
+ {t:'mcq',q:'In parallel coordinates, the N attributes are:',o:['placed parallel on the X-axis','placed on a circle around the center','combined into one single axis','ignored except two on X and Y axes'],a:0,p:0,e:'N attributes are placed parallel on X-axis.'},
+ {t:'concept',q:'Why are attribute values normalized in parallel coordinates?',o:['So all axes share a similar [min, max] range and can be compared','To remove missing values from the axes so the lines can be drawn','To compute entropy of each attribute before drawing the lines','To create bins on each axis with a similar number of samples'],a:0,p:0,e:'التطبيع يخلي المحاور متقاربة في المدى.'},
  {t:'tf',q:'Parallel coordinates can display data with many attributes in a single chart.',o:['True','False'],a:0,p:0,e:'صحيح، كل خاصية محور.'},
  {t:'concept',q:'In a parallel coordinates chart, one line that behaves very differently from all the others may indicate:',o:['an outlier','a perfect cluster center','a missing attribute','a positive correlation'],a:0,p:0,e:'الخط الشاذ عن الباقي ممكن يكون outlier.'}
 ]}
@@ -1415,7 +1415,7 @@ qs:[
  {t:'def',q:'An itemset whose support is at least the minimum threshold k is called:',o:['a frequent itemset','a candidate transaction','a cluster','an outlier'],a:0,p:0,e:'هذا تعريف frequent itemset.'},
  {t:'mcq',q:'In Example #1, what is the support of {Shoes, Jacket}?',o:['2','3','1','4'],a:0,p:1,e:'موجودة كاملة عند العميل 1 والعميل 2.',w:{1:'3 هو support لـ {Shoes} وحدها.'}},
  {t:'mcq',q:'In Example #2 (threshold = 3), which itemset is NOT frequent?',o:['{m, c}','{m, b}','{b, c}','{c, j}'],a:0,p:1,e:'{m, c} موجودة في T1 و T6 فقط، support = 2 < 3.'},
- {t:'concept',q:'In the documents table, why does Doc4 NOT count toward the support of {Text, Retrieval, Method}?',o:['Doc4 does not contain Retrieval, so it does not contain the whole itemset','Doc4 has too many terms','Doc4 is the last document','Support counts only the first three documents'],a:0,p:0,e:'الـ support يحتاج المجموعة كاملة، و Doc4 ما فيه Retrieval.'},
+ {t:'concept',q:'In the documents table, why does Doc4 NOT count toward the support of {Text, Retrieval, Method}?',o:['Doc4 does not contain Retrieval, so it does not contain the whole itemset','Doc4 has too many terms, so its support is divided among the other itemsets','Doc4 is the last document, so it is not included when the support is counted','Support counts only the first three documents in the table of transactions'],a:0,p:0,e:'الـ support يحتاج المجموعة كاملة، و Doc4 ما فيه Retrieval.'},
  {t:'tf',q:'In Example #2, the single item p (pepsi) is a frequent itemset with threshold 3.',o:['True','False'],a:1,p:1,e:'خطأ. p موجود في T2 و T5 فقط، support = 2.'}
 ]},
 
@@ -1466,10 +1466,10 @@ sum:{rel:`نعرّف **D** و **I** و **itemset** ← الـ **brute force** ي
  exam:['حساب 2^I − 1.','خطوات brute force الثلاث.','الميزة والعيبين.']},
 qs:[
  {t:'mcq',q:'With 5 items, how many possible itemset combinations does the brute force method consider?',o:['31','32','25','10'],a:0,p:2,e:'2⁵ − 1 = 31.',w:{1:'32 = 2⁵ وتشمل المجموعة الفارغة.'}},
- {t:'mcq',q:'The main advantage of the brute force method is that it is:',o:['very efficient when the dataset has a small number of items','fast for 5,000 items','memory-free','able to skip all combinations'],a:0,p:2,e:'الميزة الوحيدة: فعال مع الأصناف القليلة.'},
+ {t:'mcq',q:'The main advantage of the brute force method is that it is:',o:['very efficient when the dataset has a small number of items','fast for 5,000 items because it skips the candidate itemsets','memory-free, since it never stores the candidate itemsets','able to skip all combinations that do not reach minimum support'],a:0,p:2,e:'الميزة الوحيدة: فعال مع الأصناف القليلة.'},
  {t:'def',q:'An itemset is defined as:',o:['a subset of I','a set of transactions','the dataset D','the support threshold'],a:0,p:0,e:'Itemset = A subset of I.'},
  {t:'tf',q:'A disadvantage of brute force is that many itemset combinations will not be present in a dataset with thousands of items.',o:['True','False'],a:0,p:2,e:'صحيح، وهذا العيب الثاني.'},
- {t:'concept',q:'In the slide dataset (each pair appears 3 times), with minimum support ≥ 3 the frequent 2-itemsets are:',o:['all ten pairs (ab, ac, …, de)','only ab and cd','no pairs','only the triples'],a:0,p:1,e:'كل زوج support = 3، فكلها frequent.'}
+ {t:'concept',q:'In the slide dataset (each pair appears 3 times), with minimum support ≥ 3 the frequent 2-itemsets are:',o:['all ten pairs (ab, ac, …, de)','only ab and cd, with support 3','no pairs, since 3 is not enough','only the triples (abc, abd, …)'],a:0,p:1,e:'كل زوج support = 3، فكلها frequent.'}
 ]},
 
 /* ---------------------------------------------------------------- 3 */
@@ -1564,8 +1564,8 @@ sum:{rel:`التجميع **unsupervised**: يكتشف مجموعات **متشا�
  exam:['تعريف clustering مع intra/inter.','ليش هو unsupervised.','تطبيقي document و image clustering.']},
 qs:[
  {t:'def',q:'In clustering, high similarity between data-samples of the same cluster is called:',o:['intra-similarity','inter-similarity','support','entropy'],a:0,p:0,e:'intra = داخل المجموعة.',w:{1:'inter-similarity تخص المجموعات المختلفة.'}},
- {t:'mcq',q:'Clustering is an unsupervised process because:',o:['nothing is known about how many clusters the dataset contains','it always uses labels','it needs a decision tree','it predicts a numeric value'],a:0,p:1,e:'ما نعرف عدد المجموعات ولا عندنا labels.'},
- {t:'mcq',q:'Document clustering is helpful for:',o:['analyzing what the big topics are in the collection','predicting house prices','computing RMSE','finding the root node'],a:0,p:2,e:'من السلايد: helpful for analyzing what are big topics.'},
+ {t:'mcq',q:'Clustering is an unsupervised process because:',o:['nothing is known about how many clusters the dataset contains','it always uses labels that show which cluster each object belongs to','it needs a decision tree to assign the objects to the clusters','it predicts a numeric value for each object in the dataset'],a:0,p:1,e:'ما نعرف عدد المجموعات ولا عندنا labels.'},
+ {t:'mcq',q:'Document clustering is helpful for:',o:['analyzing what the big topics are in the collection','predicting house prices from the terms in the collection','computing RMSE between the documents in the collection','finding the root node of a decision tree for documents'],a:0,p:2,e:'من السلايد: helpful for analyzing what are big topics.'},
  {t:'tf',q:'In good clustering, samples in different clusters should be dissimilar.',o:['True','False'],a:0,p:0,e:'صحيح، هذا شرط inter-similarity.'},
  {t:'concept',q:'Grouping photos with similar visual content is an example of:',o:['Image clustering','Document clustering','Regression','Frequent itemset mining'],a:0,p:2,e:'تجميع الصور حسب المحتوى البصري.'}
 ]},
@@ -1602,8 +1602,8 @@ sum:{rel:`لأن التجميع unsupervised تظهر **3 تحديات** (الع
  exam:['التحديات الثلاث.','تعريف good clustering.']},
 qs:[
  {t:'mcq',q:'A good clustering method produces clusters with:',o:['high intra-class similarity and low inter-class similarity','low intra-class similarity and high inter-class similarity','high similarity everywhere','no similarity at all'],a:0,p:1,e:'داخلي عالي، وبين المجموعات منخفض.'},
- {t:'mcq',q:'Which is NOT one of the challenges for constructing clusters on the slides?',o:['Computing the regression slope','Number of clusters','Quality of clusters','Cluster visualization'],a:0,p:0,e:'التحديات: العدد والجودة والتصوير.'},
- {t:'concept',q:'Why is evaluating cluster quality a challenge?',o:['We do not have domain knowledge or labels to compare with','Clusters always have labels','There is only one cluster','Distances cannot be computed'],a:0,p:0,e:'التجميع unsupervised وما عندنا معرفة بالمجال.'},
+ {t:'mcq',q:'Which is NOT one of the challenges for constructing clusters on the slides?',o:['Computing the regression slope','Number of clusters to construct','Quality of the constructed clusters','Cluster visualization of the data'],a:0,p:0,e:'التحديات: العدد والجودة والتصوير.'},
+ {t:'concept',q:'Why is evaluating cluster quality a challenge?',o:['We do not have domain knowledge or labels to compare with','Clusters always have labels that are hard to read and compare','There is only one cluster, so there is nothing to compare with','Distances cannot be computed between objects of different clusters'],a:0,p:0,e:'التجميع unsupervised وما عندنا معرفة بالمجال.'},
  {t:'tf',q:'Knowing how many clusters a dataset contains is one of the challenges of clustering.',o:['True','False'],a:0,p:0,e:'صحيح.'},
  {t:'concept',q:'A cluster whose points are spread far apart from each other has:',o:['low intra-class similarity','high intra-class similarity','high support','perfect quality'],a:0,p:1,e:'تباعد النقاط داخل المجموعة = تشابه داخلي منخفض.'}
 ]},
@@ -1674,10 +1674,10 @@ sum:{rel:`الطرق التقسيمية تقسم إلى **k** مجموعات: **
  diff:['**centroid** (K-Means) = متوسط، ممكن نقطة وهمية · **medoid** (K-Medoids) = عنصر حقيقي.','في K-Means: **المستخدم** يحدد K، والمراكز الأولى **عشوائية**.'],
  exam:['خطوات K-Means بالترتيب.','الفرق بين K-Means و K-Medoids.','تطبيق تكرار واحد يدويًا.']},
 qs:[
- {t:'mcq',q:'In K-Means, after all samples are assigned, the centroids are updated using:',o:['the mean value of the samples in each cluster','the median of all data','a random new sample','the largest sample'],a:0,p:1,e:'الخطوة 4: updates the centroids with the mean value.'},
+ {t:'mcq',q:'In K-Means, after all samples are assigned, the centroids are updated using:',o:['the mean value of the samples in each cluster','the median of all data samples in the dataset','a random new sample chosen from each cluster','the largest sample value assigned to each cluster'],a:0,p:1,e:'الخطوة 4: updates the centroids with the mean value.'},
  {t:'mcq',q:'In K-Medoids (PAM), each cluster is represented by:',o:['one of the objects of the cluster','the mean of the cluster','a random point outside the data','the largest distance'],a:0,p:0,e:'الـ medoid عنصر حقيقي من المجموعة.',w:{1:'هذا تمثيل K-Means.'}},
  {t:'mcq',q:'Who provides the number of clusters K in K-Means?',o:['The user','The algorithm discovers it automatically','The dendrogram','The support threshold'],a:0,p:1,e:'الخطوة 1: The user input Number of Clusters (K).'},
- {t:'concept',q:'Each data sample in K-Means is assigned to:',o:['the centroid with the highest similarity (closest)','the farthest centroid','all centroids equally','a random centroid every time'],a:0,p:1,e:'يتبع المركز الأكثر تشابهًا.'},
+ {t:'concept',q:'Each data sample in K-Means is assigned to:',o:['the centroid with the highest similarity (closest)','the farthest centroid with the lowest similarity','all centroids equally, with the same similarity','a random centroid every time the algorithm repeats'],a:0,p:1,e:'يتبع المركز الأكثر تشابهًا.'},
  {t:'tf',q:'In K-Means, the initial K centroids are selected randomly from the data-samples.',o:['True','False'],a:0,p:1,e:'صحيح، الخطوة 2.'}
 ]},
 
@@ -1871,8 +1871,8 @@ sum:{rel:`**Classification** = supervised، يتعلم من بيانات labeled
  diff:['**binary** = فئتين · **multiclass** = أكثر من فئتين.','**classification (supervised)** ≠ **clustering (unsupervised)**.','regression يتوقع **رقم** · classification يتوقع **فئة**.'],
  exam:['تعريف predictive analytics بكلمة supervised و predefined class.','أمثلة binary و multiclass.','التقنيات الست.']},
 qs:[
- {t:'def',q:'Predictive data analytics (classification) is a:',o:['supervised machine learning technique used to predict labels or categories','unsupervised technique for grouping data','method for normalizing attributes','visualization technique'],a:0,p:0,e:'Classification = supervised لتوقع الفئات.'},
- {t:'concept',q:'An image recognition system that sorts animal pictures into cat, dog and bird is an example of:',o:['Multiclass classification','Binary classification','Clustering','Regression'],a:0,p:1,e:'ثلاث فئات = أكثر من فئتين = multiclass.'},
+ {t:'def',q:'Predictive data analytics (classification) is a:',o:['supervised machine learning technique used to predict labels or categories','unsupervised machine learning technique used for grouping data into clusters','method for normalizing attributes before predicting labels or categories','visualization technique used to show labels or categories in charts'],a:0,p:0,e:'Classification = supervised لتوقع الفئات.'},
+ {t:'concept',q:'An image recognition system that sorts animal pictures into cat, dog and bird is an example of:',o:['Multiclass classification','Binary classification','Clustering (unsupervised)','Regression analysis'],a:0,p:1,e:'ثلاث فئات = أكثر من فئتين = multiclass.'},
  {t:'concept',q:'Classifying emails into spam or not spam is:',o:['Binary classification','Multiclass classification','Hierarchical clustering','Frequent itemset mining'],a:0,p:1,e:'فئتين فقط = binary.'},
  {t:'mcq',q:'Which of the following is NOT listed among the famous predictive analytics techniques?',o:['Apriori','Decision Tree','Support Vector Machine','Neural Networks'],a:0,p:2,e:'Apriori لتنقيب المجموعات المتكررة مو للتنبؤ.'},
  {t:'tf',q:'In classification, the model is trained on labeled data and then predicts the class of new, unseen samples.',o:['True','False'],a:0,p:0,e:'صحيح.'}
@@ -1917,7 +1917,7 @@ sum:{rel:`نبدأ بـ **correlation** (هل فيه علاقة وقد إيش ق
  diff:['**correlation** = قوة العلاقة فقط · **regression** = معادلة للتوقع.','**linear** خط · **curvilinear** منحنى · **strong** ملتصقة · **weak** متبعثرة.'],
  exam:['تعريف correlation analysis بعبارة only concerned with strength.','أنماط الـ scatter plot.']},
 qs:[
- {t:'def',q:'Correlation analysis is used to measure:',o:['the strength of the association (linear relationship) between two variables','the predicted value of a dependent variable','the number of clusters','the support of an itemset'],a:0,p:1,e:'الارتباط يقيس قوة العلاقة الخطية.'},
+ {t:'def',q:'Correlation analysis is used to measure:',o:['the strength of the association (linear relationship) between two variables','the predicted value of a dependent variable based on an independent variable','the number of clusters formed between the values of two variables','the support of an itemset (the number of transactions that contain it)'],a:0,p:1,e:'الارتباط يقيس قوة العلاقة الخطية.'},
  {t:'mcq',q:'Which chart is used to show the relationship between two variables?',o:['Scatter plot','Box plot','Dendrogram','Histogram'],a:0,p:1,e:'السلايد: A scatter plot is used to show the relationship.'},
  {t:'concept',q:'Points tightly arranged around a straight line show a:',o:['strong linear relationship','weak curvilinear relationship','no relationship','negative support'],a:0,p:2,e:'ملتصقة بخط مستقيم = linear وقوية.'},
  {t:'tf',q:'Correlation analysis is only concerned with the strength of the relationship.',o:['True','False'],a:0,p:1,e:'صحيح.'},
@@ -1954,7 +1954,7 @@ sum:{rel:`الـ regression يربط **Y (dependent)** بـ **X (independent)** 
 qs:[
  {t:'def',q:'The variable we wish to predict or explain is the:',o:['dependent variable','independent variable','random error','intercept'],a:0,p:0,e:'التابع = اللي نبي نتوقعه.'},
  {t:'concept',q:'Predicting house price with respect to house size: the independent variable is:',o:['house size','house price','the error term','the slope'],a:0,p:1,e:'المساحة نستخدمها للتوقع = independent.',w:{1:'السعر هو المتغير التابع اللي نتوقعه.'}},
- {t:'mcq',q:'Regression analysis predicts the value of a dependent variable based on:',o:['at least one independent variable','only categorical labels','the number of clusters','the support threshold'],a:0,p:0,e:'التعريف: based on the value of at least one independent variable.'},
+ {t:'mcq',q:'Regression analysis predicts the value of a dependent variable based on:',o:['at least one independent variable','only categorical labels of the samples','the number of clusters in the data','the support threshold of the itemsets'],a:0,p:0,e:'التعريف: based on the value of at least one independent variable.'},
  {t:'concept',q:'Predicting blood sugar level from body mass index: blood sugar is the:',o:['dependent variable','independent variable','intercept','outlier'],a:0,p:1,e:'نتوقعه = dependent.'},
  {t:'tf',q:'The independent variable is the variable used to predict or explain the dependent variable.',o:['True','False'],a:0,p:0,e:'صحيح.'}
 ]},
@@ -2005,7 +2005,7 @@ sum:{rel:`معادلة **المجتمع** Y = β0 + β1X + ε ← ما نعرف�
  exam:['أجزاء المعادلتين ومعنى كل رمز.','افتراضات simple linear regression.']},
 qs:[
  {t:'mcq',q:'In Yi = β0 + β1Xi + εi, εi is the:',o:['random error term','population slope','population intercept','independent variable'],a:0,p:1,e:'ε = random error.'},
- {t:'def',q:'In the prediction line Ŷi = b0 + b1Xi, b0 is the:',o:['estimate of the regression intercept','estimate of the slope','random error','observed value of Y'],a:0,p:2,e:'b0 تقدير نقطة التقاطع.'},
+ {t:'def',q:'In the prediction line Ŷi = b0 + b1Xi, b0 is the:',o:['estimate of the regression intercept','estimate of the regression slope','random error of the prediction','observed value of Y for each Xi'],a:0,p:2,e:'b0 تقدير نقطة التقاطع.'},
  {t:'mcq',q:'Simple linear regression has:',o:['only one independent variable','two or more dependent variables','no independent variable','only categorical variables'],a:0,p:0,e:'Simple = متغير مستقل واحد.'},
  {t:'tf',q:'The simple linear regression equation provides an estimate of the population regression line.',o:['True','False'],a:0,p:2,e:'صحيح.'},
  {t:'concept',q:'The difference between the observed value of Y and the predicted value of Y for the same Xi is the:',o:['random error','slope','intercept','correlation'],a:0,p:1,e:'هذا الفرق هو الخطأ العشوائي.'}
@@ -2121,7 +2121,7 @@ sum:{rel:`بعد ما نبني المعادلة ونتوقع، نقيس جودت
 qs:[
  {t:'mcq',q:'In the slide example, the sum of squared errors is 2.4 and n = 5. The RMSE is approximately:',o:['0.692','0.48','2.4','1.549'],a:0,p:0,e:'√(2.4 / 5) = √0.48 ≈ 0.692.',w:{1:'0.48 قبل أخذ الجذر.'}},
  {t:'def',q:'In RMSE = sqrt(Σ(pi − yi)² / n), pi represents the:',o:['predicted value','actual value','number of predictions','intercept'],a:0,p:0,e:'p = predicted، y = actual.'},
- {t:'concept',q:'Why are the errors squared before summing in RMSE?',o:['So positive and negative errors do not cancel each other out','To make the errors smaller','To compute the slope','Because n is squared'],a:0,p:0,e:'التربيع يخلي كل الأخطاء موجبة.'},
+ {t:'concept',q:'Why are the errors squared before summing in RMSE?',o:['So positive and negative errors do not cancel each other out','To make the errors smaller than the observed values of Y','To compute the slope of the regression line from the errors','Because n is squared in the denominator of the RMSE formula'],a:0,p:0,e:'التربيع يخلي كل الأخطاء موجبة.'},
  {t:'tf',q:'A lower RMSE means the predictions are, on average, closer to the actual values.',o:['True','False'],a:0,p:0,e:'صحيح.'},
  {t:'mcq',q:'For prediction 1.2 and actual value 1, the squared error is:',o:['0.04','0.2','0.4','1.44'],a:0,p:0,e:'(1.2 − 1)² = 0.2² = 0.04.'}
 ]},
@@ -2224,7 +2224,7 @@ qs:[
  {t:'mcq',q:'With k = 3, the predicted Health Insurance class for F is:',o:['Yes','No','Cannot be decided','Both'],a:0,p:0,e:'B = Yes، A = No، E = Yes ← الأغلبية Yes.'},
  {t:'def',q:'kNN classifiers are called lazy learners because they:',o:['do not build models explicitly','never compute distances','always use k = 1','build a tree before prediction'],a:0,p:1,e:'ما يبني نموذج صريح.'},
  {t:'tf',q:'Classifying unknown records with kNN is relatively expensive.',o:['True','False'],a:0,p:1,e:'صحيح، لازم يقارن مع كل العينات.'},
- {t:'concept',q:'In the example, why are customers C and D so far from F?',o:['Because the income attribute has a much larger range and dominates the distance','Because their age is missing','Because they have no class label','Because k is too small'],a:0,p:0,e:'فروق الدخل كبيرة جدًا، وهذا سبب أهمية normalization.'}
+ {t:'concept',q:'In the example, why are customers C and D so far from F?',o:['Because the income attribute has a much larger range and dominates the distance','Because their age is missing, so the distance is computed from income only','Because they have no class label, so they cannot be compared with customer F','Because k is too small and the nearest neighbors of C and D are chosen wrongly'],a:0,p:0,e:'فروق الدخل كبيرة جدًا، وهذا سبب أهمية normalization.'}
 ]}
 ]});
 
@@ -2278,9 +2278,9 @@ sum:{rel:`الشجرة = جذر + عقد داخلية + أوراق. نبنيها
 qs:[
  {t:'mcq',q:'In the weather decision tree, which outlook value leads directly to Play?',o:['overcast','sunny','rain','none'],a:0,p:0,e:'فرع overcast نقي: كله Play.'},
  {t:'concept',q:'Using the slide tree, classify a day with outlook = rain and windy = true:',o:["Don't",'Play','Cannot classify','Play only if humidity <= 75'],a:0,p:0,e:'rain ← windy = true ← Don\'t.'},
- {t:'mcq',q:'After choosing the root attribute, the next step in building a decision tree is to:',o:['partition the samples according to the values of the root node','delete all attributes','compute RMSE','choose k neighbors'],a:0,p:1,e:'نقسم العينات حسب قيم الجذر.'},
+ {t:'mcq',q:'After choosing the root attribute, the next step in building a decision tree is to:',o:['partition the samples according to the values of the root node','delete all attributes except the root node from the samples','compute RMSE between the samples and the values of the root node','choose k neighbors for each sample according to the root node'],a:0,p:1,e:'نقسم العينات حسب قيم الجذر.'},
  {t:'tf',q:'For each child node, the best attribute is selected from the remaining attributes.',o:['True','False'],a:0,p:1,e:'صحيح.'},
- {t:'concept',q:'Why is Outlook a better split than Temperature in the example?',o:['Outlook produces a pure branch (overcast), while temperature produces mixed branches','Outlook has more values to store','Temperature is categorical','Outlook appears first in the table'],a:0,p:2,e:'الفروع الأنقى = تقسيم أفضل.'}
+ {t:'concept',q:'Why is Outlook a better split than Temperature in the example?',o:['Outlook produces a pure branch (overcast), while temperature produces mixed branches','Outlook has more values to store, while temperature has fewer values in the table','Temperature is categorical, while Outlook is numeric and cannot be split into branches','Outlook appears first in the table, while temperature appears after it in the columns'],a:0,p:2,e:'الفروع الأنقى = تقسيم أفضل.'}
 ]},
 
 /* ---------------------------------------------------------------- 2 */
@@ -2323,7 +2323,7 @@ qs:[
  {t:'mcq',q:'A group in which all examples belong to the same class has entropy equal to:',o:['0','1','0.5','0.9911'],a:0,p:1,e:'النقي تمامًا entropy = 0.'},
  {t:'mcq',q:'Which attribute should be selected for a split?',o:['The attribute with the largest information gain','The attribute with the smallest information gain','The attribute with the most values','The last attribute in the table'],a:0,p:2,e:'أكبر gain = أكبر انخفاض في الـ entropy.'},
  {t:'def',q:'Information Gain is computed as:',o:['Entropy(parent) − weighted Entropy(children)','Entropy(children) − Entropy(parent)','Precision × Recall','Support / number of transactions'],a:0,p:2,e:'IG = entropy الأب − المتوسط الموزون للأبناء.'},
- {t:'concept',q:'For two classes, entropy is maximum (1) when:',o:['the classes are split half and half','all examples are one class','there are no examples','the gain is 1'],a:0,p:1,e:'أقصى خلط = نص ونص.'},
+ {t:'concept',q:'For two classes, entropy is maximum (1) when:',o:['the classes are split half and half','all examples are one class only','there are no examples in the node','the gain is 1 for the split attribute'],a:0,p:1,e:'أقصى خلط = نص ونص.'},
  {t:'tf',q:'Information gain measures the level of purity achieved in a group of examples.',o:['True','False'],a:0,p:0,e:'صحيح.'}
 ]},
 
@@ -2378,7 +2378,7 @@ sum:{rel:`entropy الأب ← نجرب كل خاصية ونحسب gain ← نخ
 qs:[
  {t:'mcq',q:'In the example, which split has the largest information gain?',o:['Weight <= 160 (0.5900)','Hair Length <= 5 (0.0911)','Age <= 40 (0.0183)','All are equal'],a:0,p:1,e:'أكبر gain = 0.59 للوزن.'},
  {t:'mcq',q:'Using the rules, a new person with Weight = 290 is classified as:',o:['Male','Female','Unknown','Both'],a:0,p:2,e:'Weight > 160 ← Male.'},
- {t:'concept',q:'Why did Weight <= 160 give a high gain?',o:['Its "> 160" branch is pure (all males), with entropy 0','It has the most distinct values','It is the first column','Its entropy is 1'],a:0,p:1,e:'الفرع النقي entropy = 0 فيرفع الـ gain.'},
+ {t:'concept',q:'Why did Weight <= 160 give a high gain?',o:['Its "> 160" branch is pure (all males), with entropy 0','It has the most distinct values of all the attributes','It is the first column in the table, so it is checked first','Its entropy is 1, which means both branches are fully mixed'],a:0,p:1,e:'الفرع النقي entropy = 0 فيرفع الـ gain.'},
  {t:'tf',q:'After building a decision tree we must keep all training data to classify new records.',o:['True','False'],a:1,p:2,e:'خطأ. نحتفظ بشروط الاختبار فقط.'},
  {t:'mcq',q:'For a person with Weight = 150 and Hair Length = 1, the rules give:',o:['Male','Female','Unknown','Re-split needed'],a:0,p:2,e:'Weight ≤ 160 ← Hair ≤ 2 ← Male.'}
 ]},
@@ -2570,7 +2570,7 @@ sum:{rel:`**Training phase**: نبني بالـ **training set** ونقيّم ب
 qs:[
  {t:'def',q:'Which set is used for checking the accuracy of a decision tree?',o:['Test set','Training set','New set','Item set'],a:0,p:0,e:'Testing Set: used for checking the accuracy.'},
  {t:'def',q:'Which set is used for building the classification model?',o:['Training set','Test set','New set','Prediction set'],a:0,p:0,e:'Training Set: used for building the model.'},
- {t:'mcq',q:'The new set in the prediction phase is used for:',o:['predicting the labels of the target attribute','measuring training accuracy','computing entropy','choosing k'],a:0,p:2,e:'New set لتوقع الفئات المجهولة.'},
+ {t:'mcq',q:'The new set in the prediction phase is used for:',o:['predicting the labels of the target attribute','measuring training accuracy of the learned model','computing entropy of the target attribute','choosing k for the nearest neighbors algorithm'],a:0,p:2,e:'New set لتوقع الفئات المجهولة.'},
  {t:'concept',q:'Using the slide tree, a person with Child = no and Income = high is predicted to have Insurance:',o:['Yes','No','Unknown','Depends on age'],a:0,p:2,e:'child = no ← income = high ← Yes.'},
  {t:'tf',q:'It is expected that accuracy on the test set may be lower than accuracy on the training set.',o:['True','False'],a:0,p:1,e:'صحيح، مثل 100% مقابل 95% في السلايدات.'}
 ]}
@@ -2630,9 +2630,9 @@ sum:{rel:`الدماغ ← **Neurons** تجمع الإشارات وتطلق إش
 qs:[
  {t:'mcq',q:'Neural networks are inspired from:',o:['the working of the brain','the structure of a decision tree','the Apriori algorithm','relational databases'],a:0,p:0,e:'الشبكات العصبية مستوحاة من طريقة شغل الدماغ والخلايا العصبية.',w:{1:'Decision tree طريقة تصنيف ثانية، مو مصدر الإلهام.',2:'Apriori لاستخراج العناصر المتكررة.',3:'قواعد البيانات ما لها علاقة بفكرة الـ Neural Network.'}},
  {t:'def',q:'When the summed incoming signals cross a certain threshold, the cell body emits a signal. This is called:',o:['firing of the neuron','a synaptic junction','the bias gain','an epoch'],a:0,p:1,e:'لما المجموع يتعدى الـ threshold تنطلق الإشارة: firing of the neuron.',w:{1:'Synaptic junction نقطة الاتصال بين الخلايا.',2:'Bias gain وزن المدخل الثابت +1 في النموذج الرياضي.',3:'Epoch دورة تدريب كاملة على كل البيانات.'}},
- {t:'mcq',q:'What is the correct order of what a neuron does?',o:['collects incoming signals → sums them in the cell body → fires if the sum crosses a threshold','fires → sums → collects','sums the weights only → outputs the largest input','stores the output → collects signals → stops'],a:0,p:1,e:'يجمع الإشارات، يجمعها رقميًا في cell body، ولو تعدّت الحد يطلق إشارة.',w:{1:'الترتيب معكوس: الإطلاق آخر خطوة.',2:'ما ياخذ أكبر مدخل، يجمع كل الإشارات.',3:'هذا مو ترتيب الخلية العصبية.'}},
+ {t:'mcq',q:'What is the correct order of what a neuron does?',o:['collects incoming signals → sums them in the cell body → fires if the sum crosses a threshold','fires a signal → sums the signals in the cell body → collects incoming signals','sums the weights only in the cell body → outputs the largest of the incoming inputs','stores the output in the cell body → collects incoming signals → stops at the threshold'],a:0,p:1,e:'يجمع الإشارات، يجمعها رقميًا في cell body، ولو تعدّت الحد يطلق إشارة.',w:{1:'الترتيب معكوس: الإطلاق آخر خطوة.',2:'ما ياخذ أكبر مدخل، يجمع كل الإشارات.',3:'هذا مو ترتيب الخلية العصبية.'}},
  {t:'tf',q:'In the mathematical model of a typical neuron, the gains (weights) are fixed and cannot be adjusted.',o:['True','False'],a:1,p:2,e:'خطأ. السلايد يقول Gains are adjustable، والتعلم أصلًا هو تعديل الأوزان.'},
- {t:'concept',q:'In the mathematical neuron model, what is the bias gain?',o:['the weight of an extra input whose value is always +1','the threshold of the step function','the number of input lines','the output of the step function'],a:0,p:2,e:'الـ bias وزن على مدخل ثابت قيمته +1، فيضيف قيمة ثابتة للمجموع.',w:{1:'الـ threshold حد دالة التفعيل، مو وزن.',2:'عدد المدخلات n، مو bias.',3:'ناتج الـ step يكون +1 أو −1.'}}
+ {t:'concept',q:'In the mathematical neuron model, what is the bias gain?',o:['the weight of an extra input whose value is always +1','the threshold of the step function that decides the output','the number of input lines that enter the neuron model','the output of the step function when the sum is positive'],a:0,p:2,e:'الـ bias وزن على مدخل ثابت قيمته +1، فيضيف قيمة ثابتة للمجموع.',w:{1:'الـ threshold حد دالة التفعيل، مو وزن.',2:'عدد المدخلات n، مو bias.',3:'ناتج الـ step يكون +1 أو −1.'}}
 ]},
 
 /* ---------------------------------------------------------------- 2 */
@@ -2686,8 +2686,8 @@ sum:{rel:`المدخلات × الأوزان + **bias** = **y_in** ← **Activat
  exam:['حساب y_in = b + Σ xw.','تطبيق f(x) مع θ لإيجاد الناتج.','معنى الصفر: not decisive.']},
 qs:[
  {t:'mcq',q:'In a single layer network with b = −4, w₁ = 2, w₂ = 3, what is the net input y_in for x₁ = 1, x₂ = 0?',o:['−2','1','5','−4'],a:0,p:0,e:'y_in = b + x1·w1 + x2·w2 = −4 + 2 + 0 = −2.',w:{1:'1 هو y_in لما x1 = 1 و x2 = 1.',2:'نسيت تضيف الـ bias (−4).',3:'−4 هو y_in لما المدخلين صفر.'}},
- {t:'def',q:'A function that classifies the summed score of the output unit into different decisions (classes) is the:',o:['activation function','learning rate','bias','training pair'],a:0,p:1,e:'Activation function (threshold) تحوّل المجموع لقرار.',w:{1:'Learning rate α يتحكم في حجم تعديل الأوزان.',2:'Bias وزن على مدخل ثابت 1.',3:'Training pair هو s:t، مدخل مع الهدف حقه.'}},
- {t:'concept',q:'With θ = 0.2, what does the classification network output for y_in = 0?',o:['0, which means it is not decisive','+1','−1','0.2'],a:0,p:2,e:'0 يقع بين −0.2 و 0.2، فالناتج 0، يعني الشبكة مو متأكدة.',w:{1:'+1 لازم y_in > 0.2.',2:'−1 لازم y_in < −0.2.',3:'الناتج دايمًا +1 أو 0 أو −1، مو θ نفسها.'}},
+ {t:'def',q:'A function that classifies the summed score of the output unit into different decisions (classes) is the:',o:['activation function','learning rate α','bias gain weight','training pair (s, t)'],a:0,p:1,e:'Activation function (threshold) تحوّل المجموع لقرار.',w:{1:'Learning rate α يتحكم في حجم تعديل الأوزان.',2:'Bias وزن على مدخل ثابت 1.',3:'Training pair هو s:t، مدخل مع الهدف حقه.'}},
+ {t:'concept',q:'With θ = 0.2, what does the classification network output for y_in = 0?',o:['0, which means it is not decisive','+1, which means the class is positive','−1, which means the class is negative','0.2, which is the value of θ'],a:0,p:2,e:'0 يقع بين −0.2 و 0.2، فالناتج 0، يعني الشبكة مو متأكدة.',w:{1:'+1 لازم y_in > 0.2.',2:'−1 لازم y_in < −0.2.',3:'الناتج دايمًا +1 أو 0 أو −1، مو θ نفسها.'}},
  {t:'tf',q:'In the step function φ(v), the output is a if v < c and b if v > c, where c is the threshold.',o:['True','False'],a:0,p:1,e:'صحيح، هذا تعريف الـ step function في السلايد.'},
  {t:'mcq',q:'In the simple NN for classification, the predicted classes are:',o:['+1 and −1','0 and 1 only','any real number','a, b and c'],a:0,p:2,e:'الفئات +1 و −1، والصفر يعني مو متأكدة.',w:{1:'0 مو class هنا، معناه not decisive.',2:'الناتج يمر على دالة threshold فما يكون أي رقم.',3:'a و b قيم الـ step function العامة، و c الحد.'}}
 ]},
@@ -2741,7 +2741,7 @@ qs:[
  {t:'mcq',q:'If y ≠ t, the weight update rule is:',o:['wᵢ(new) = wᵢ(old) + α·xᵢ·t','wᵢ(new) = wᵢ(old) − α·t','wᵢ(new) = α·xᵢ','wᵢ(new) = wᵢ(old) + θ'],a:0,p:1,e:'نضيف α × المدخل × الهدف للوزن القديم.',w:{1:'هذي قريبة من تحديث الـ bias (b + α·t)، والوزن يحتاج xᵢ.',2:'لازم نضيف للوزن القديم، ما نستبدله.',3:'θ ما تدخل في قاعدة التحديث.'}},
  {t:'concept',q:'w₁ = 0, w₂ = 0, b = 0, α = 1. Input (1, 0) with target t = −1 gives a wrong output. What are the new weights?',o:['w₁ = −1, w₂ = 0, b = −1','w₁ = −1, w₂ = −1, b = −1','w₁ = 1, w₂ = 0, b = 1','w₁ = 0, w₂ = 0, b = −1'],a:0,p:1,e:'w1 = 0 + 1·1·(−1) = −1، و w2 = 0 + 1·0·(−1) = 0 لأن x2 = 0، و b = 0 + 1·(−1) = −1.',w:{1:'x2 = 0 فوزنه ما يتغير.',2:'الهدف −1، فالتعديل بالسالب.',3:'x1 = 1 فوزنه لازم يتغير.'}},
  {t:'tf',q:'If the output y equals the target t, the weights and bias are not changed.',o:['True','False'],a:0,p:1,e:'صحيح، التعديل بس لما يصير خطأ.'},
- {t:'def',q:'The perceptron training stops when:',o:['no weight changed during a pass over the training data','the first weight change happens','θ becomes zero','α becomes 1'],a:0,p:2,e:'شرط التوقف: epoch كامل بدون أي تغيير في الأوزان.',w:{1:'تغيير الأوزان معناه إن فيه أخطاء، فنكمل.',2:'θ ثابتة ما تتغير أثناء التدريب.',3:'α ثابتة يحددونها في البداية.'}}
+ {t:'def',q:'The perceptron training stops when:',o:['no weight changed during a pass over the training data','the first weight change happens during the training pass','θ becomes zero after a pass over the training data','α becomes 1 at the end of a pass over the training data'],a:0,p:2,e:'شرط التوقف: epoch كامل بدون أي تغيير في الأوزان.',w:{1:'تغيير الأوزان معناه إن فيه أخطاء، فنكمل.',2:'θ ثابتة ما تتغير أثناء التدريب.',3:'α ثابتة يحددونها في البداية.'}}
 ]},
 
 /* ---------------------------------------------------------------- 4 */
@@ -2963,8 +2963,8 @@ sum:{rel:`الأنواع **3**: collaborative و content-based و hybrid. الـ
  exam:['الأنواع الثلاثة لأنظمة التوصية.','تعريف user-based collaborative filtering.','قانون cosine similarity.','عيوب الـ user-based الأربعة، وحل مشكلة المقاييس المختلفة.']},
 qs:[
  {t:'mcq',q:'Which of the following is NOT one of the three types of recommendation systems?',o:['Association filtering','Collaborative filtering','Content-based filtering','Hybrid recommendation systems'],a:0,p:0,e:'الأنواع: collaborative و content-based و hybrid.',w:{1:'من الأنواع.',2:'من الأنواع.',3:'من الأنواع.'}},
- {t:'def',q:'Methods that collect and analyze a large amount of information on users\' behaviors and predict what users will like based on their similarity to other users are:',o:['user-based collaborative filtering','content-based filtering','MapReduce','data stream mining'],a:0,p:1,e:'هذا تعريف الـ collaborative filtering.',w:{1:'الـ content-based يعتمد على وصف العنصر.',2:'MapReduce إطار معالجة.',3:'Data streams شابتر ثاني.'}},
- {t:'concept',q:'A possible solution when different users use different rating scales is:',o:['weighted ratings (deviations from the average rating)','deleting the users with low ratings','using only new users','giving every item the same rating'],a:0,p:2,e:'الحل في السلايد: weighted ratings يعني الفرق عن متوسط التقييم.',w:{1:'نخسر بيانات ولا نحل المشكلة.',2:'المستخدم الجديد نفسه مشكلة.',3:'يضيّع الفرق بين العناصر.'}},
+ {t:'def',q:'Methods that collect and analyze a large amount of information on users\' behaviors and predict what users will like based on their similarity to other users are:',o:['user-based collaborative filtering','content-based filtering of items','MapReduce batch processing','data stream mining of users'],a:0,p:1,e:'هذا تعريف الـ collaborative filtering.',w:{1:'الـ content-based يعتمد على وصف العنصر.',2:'MapReduce إطار معالجة.',3:'Data streams شابتر ثاني.'}},
+ {t:'concept',q:'A possible solution when different users use different rating scales is:',o:['weighted ratings (deviations from the average rating)','deleting the users with low ratings from the rating table','using only new users who have not rated any items yet','giving every item the same rating for all of the users'],a:0,p:2,e:'الحل في السلايد: weighted ratings يعني الفرق عن متوسط التقييم.',w:{1:'نخسر بيانات ولا نحل المشكلة.',2:'المستخدم الجديد نفسه مشكلة.',3:'يضيّع الفرق بين العناصر.'}},
  {t:'mcq',q:'In user-based filtering, a new item is a problem because:',o:['no ratings are available for it','it has no description','it is too similar to other items','the user has no history'],a:0,p:2,e:'New item: No ratings available.',w:{1:'الوصف يهم الـ content-based.',2:'هذا من عيوب الـ content-based.',3:'هذي مشكلة المستخدم الجديد.'}},
  {t:'tf',q:'In cosine similarity, cos(θ) = A·B / (‖A‖ ‖B‖).',o:['True','False'],a:0,p:1,e:'صحيح، هذا القانون في السلايد.'}
 ]},
@@ -3075,7 +3075,7 @@ sum:{rel:`الـ collaborative filtering **يلقى ناس ذوقهم يشبه �
  diff:['**Euclidean**: المسافة الأقل = أشبه · **Cosine**: القيمة الأقرب لـ 1 = أشبه.'],
  exam:['فكرة خوارزمية الـ collaborative filtering.','معنى C[i, j] = null.','أشهر طريقتين للتشابه.','حساب Euclidean distance بين شخصين.']},
 qs:[
- {t:'mcq',q:'The two most common approaches to the similarity problem in user-based collaborative filtering are:',o:['Euclidean distance and Pearson correlation coefficient','Manhattan distance and Jaccard index','K-Means and DBSCAN','map and reduce'],a:0,p:0,e:'السلايد: Euclidean Distance و Pearson Correlation Coefficient.',w:{1:'مو المذكورين في السلايد.',2:'خوارزميات clustering.',3:'مراحل MapReduce.'}},
+ {t:'mcq',q:'The two most common approaches to the similarity problem in user-based collaborative filtering are:',o:['Euclidean distance and Pearson correlation coefficient','Manhattan distance and Jaccard similarity index','K-Means clustering and DBSCAN density clustering','map and reduce functions of the MapReduce model'],a:0,p:0,e:'السلايد: Euclidean Distance و Pearson Correlation Coefficient.',w:{1:'مو المذكورين في السلايد.',2:'خوارزميات clustering.',3:'مراحل MapReduce.'}},
  {t:'concept',q:'In the ratings table, C[i, j] is null when:',o:['person i has never ranked item j','person i gave item j the rating 0','item j has the highest rating','person i is the target user'],a:0,p:0,e:'If a person has never ranked the item, C[i, j] is null.',w:{1:'التقييم 0 قيمة موجودة، مو null.',2:'ما له علاقة.',3:'ما له علاقة.'}},
  {t:'mcq',q:'Using the slide data (x = Systems programming, y = Programming language theory), Donald Knuth is (3.57, 4.33) and John Backus is (4.43, 4.58). Their Euclidean distance is about:',o:['0.90','0.80','1.40','0.25'],a:0,p:1,e:'√((3.57 − 4.43)² + (4.33 − 4.58)²) = √(0.7396 + 0.0625) = √0.8021 ≈ 0.90.',w:{1:'0.80 هو ما تحت الجذر تقريبًا، لازم ناخذ الجذر.',2:'هذي المسافة بين Knuth و Floyd.',3:'هذا فرق y بس.'}},
  {t:'tf',q:'With Euclidean distance, a larger distance between two people means they are more similar.',o:['True','False'],a:1,p:1,e:'خطأ: المسافة الأقل تعني تشابه أكثر.'},
@@ -3130,7 +3130,7 @@ qs:[
  {t:'mcq',q:'ETL stands for:',o:['Extract, Transform, and Load','Evaluate, Train, and Learn','Edit, Test, and Link','Extract, Train, and Label'],a:0,p:0,e:'ETL = Extract, Transform, and Load.',w:{1:'ما لها علاقة بالتعلم.',2:'هذي مو مذكورة في السلايد.',3:'Train و Label مصطلحات تعلّم آلة.'}},
  {t:'mcq',q:'Which processing framework does Hadoop use for processing?',o:['MapReduce','OLAP','Decision tree','Perceptron'],a:0,p:0,e:'Hadoop يعالج البيانات بإطار MapReduce.',w:{1:'OLAP نوع استعلامات تحليلية.',2:'Decision tree نموذج تصنيف.',3:'Perceptron شبكة عصبية.'}},
  {t:'tf',q:'A processing workload is the amount of data processed within a certain amount of time.',o:['True','False'],a:0,p:1,e:'صحيح، هذا تعريف السلايد.'},
- {t:'concept',q:'The two types of processing workloads are:',o:['batch (offline) and transactional (online)','map and reduce','OLAP and ETL','supervised and unsupervised'],a:0,p:1,e:'Batch processing (offline) و Transactional processing (online).',w:{1:'Map و Reduce مراحل في MapReduce.',2:'ETL عملية نقل بيانات، مو نوع workload.',3:'هذي أنواع تعلّم آلة.'}}
+ {t:'concept',q:'The two types of processing workloads are:',o:['batch (offline) and transactional (online)','map (offline) and reduce (online) stages','OLAP (analytical) and ETL (loading)','supervised and unsupervised learning'],a:0,p:1,e:'Batch processing (offline) و Transactional processing (online).',w:{1:'Map و Reduce مراحل في MapReduce.',2:'ETL عملية نقل بيانات، مو نوع workload.',3:'هذي أنواع تعلّم آلة.'}}
 ]},
 
 /* ---------------------------------------------------------------- 2 */
@@ -3193,7 +3193,7 @@ sum:{rel:`**Batch** (offline، بيانات كبيرة، تأخير، استعل
 qs:[
  {t:'mcq',q:'Which of the following is an example of OLTP?',o:['Booking an airline ticket','A quarterly sales report by region','GROUP BY CUBE over the sales table','Analytical calculations for budget planning'],a:0,p:1,e:'حجز تذكرة معاملة صغيرة وفورية (insert/update)، فهو OLTP.',w:{1:'التقرير تحليلي، فهو OLAP.',2:'هذا استعلام OLAP تجميعي.',3:'الحسابات التحليلية OLAP.'}},
  {t:'def',q:'Processing data in groups, usually with delays, with large data and complex queries involving multiple joins, is:',o:['batch processing','transactional processing','OLTP','partitioning'],a:0,p:0,e:'هذا وصف batch processing (offline).',w:{1:'Transactional فوري وبيانات صغيرة.',2:'OLTP للمعاملات الصغيرة.',3:'Partitioning مرحلة في MapReduce.'}},
- {t:'concept',q:'Transactional (online) processing usually involves:',o:['small amounts of data with random reads/writes and a quick response','large quantities of data with sequential reads/writes','complex queries with many joins','processing data in groups with delays'],a:0,p:1,e:'Transactional: بيانات صغيرة، قراءة وكتابة عشوائية، ورد سريع.',w:{1:'هذا batch processing.',2:'الـ joins الكثيرة في batch، و transactional joins أقل.',3:'التأخير والدفعات صفة batch.'}},
+ {t:'concept',q:'Transactional (online) processing usually involves:',o:['small amounts of data with random reads/writes and a quick response','large quantities of data with sequential reads/writes and a delayed response','complex queries with many joins over large amounts of historical data','processing data in groups with delays and no need for a quick response'],a:0,p:1,e:'Transactional: بيانات صغيرة، قراءة وكتابة عشوائية، ورد سريع.',w:{1:'هذا batch processing.',2:'الـ joins الكثيرة في batch، و transactional joins أقل.',3:'التأخير والدفعات صفة batch.'}},
  {t:'tf',q:'OLAP performs queries for data discovery, report viewing and analytical calculations.',o:['True','False'],a:0,p:0,e:'صحيح، OLAP = Online Analytical Processing.'},
  {t:'mcq',q:'GROUP BY CUBE (QUARTER, REGION) with SUM(SALES) is an example of:',o:['an OLAP query','an OLTP insert operation','a MapReduce combiner','a delete operation'],a:0,p:2,e:'استعلام تجميعي تحليلي = OLAP.',w:{1:'ما فيه insert، هو يقرأ ويجمع.',2:'هذا SQL، مو مرحلة في MapReduce.',3:'ما يحذف شي.'}}
 ]},
@@ -3268,10 +3268,10 @@ sum:{rel:`**MapReduce** (divide-and-conquer ومتوازي): **Map** (تقسيم
  exam:['ترتيب المراحل الخمس.','عدد الـ partitions = عدد الـ reducers.','ليش نحتاج combiner.','في الـ Map: key = موقع السجل و value = البيانات.']},
 qs:[
  {t:'mcq',q:'MapReduce is based on which algorithm design approach?',o:['divide-and-conquer','greedy search','brute force','gradient descent'],a:0,p:0,e:'MapReduce يقسم المشكلة الكبيرة لمشاكل صغيرة: divide-and-conquer.',w:{1:'مو مذكور في السلايد.',2:'Brute force يجرب كل الاحتمالات.',3:'مو مذكور في السلايد.'}},
- {t:'mcq',q:'In the Map stage, each split is a record as a key-value pair where:',o:['the key is the position of the record and the value is the actual data portion','the key is the reducer number and the value is the file name','the key is the data and the value is its position','the key is always 1'],a:0,p:1,e:'Key = موقع السجل، Value = البيانات نفسها.',w:{1:'رقم الـ reducer يتحدد في الـ partition.',2:'معكوسة.',3:'في WordCount القيمة 1 بعد الـ map، والـ key هو الكلمة.'}},
+ {t:'mcq',q:'In the Map stage, each split is a record as a key-value pair where:',o:['the key is the position of the record and the value is the actual data portion','the key is the reducer number and the value is the file name of the split','the key is the actual data portion and the value is the position of the record','the key is always 1 and the value is the number of records in the split'],a:0,p:1,e:'Key = موقع السجل، Value = البيانات نفسها.',w:{1:'رقم الـ reducer يتحدد في الـ partition.',2:'معكوسة.',3:'في WordCount القيمة 1 بعد الـ map، والـ key هو الكلمة.'}},
  {t:'def',q:'The function that summarizes a mapper\'s output before it gets processed by the reducer is the:',o:['combiner','partitioner','shuffler','reducer'],a:0,p:2,e:'الـ combiner يلخص محليًا عشان يقلل البيانات المنقولة.',w:{1:'الـ partitioner يوزّع على الـ reducers.',2:'الـ shuffle ينسخ البيانات.',3:'الـ reducer يشتغل بعد النقل.'}},
  {t:'tf',q:'In MapReduce, the number of partitions is equal to the number of reducers.',o:['True','False'],a:0,p:2,e:'صحيح: Number of partitions == the number of reducers.'},
- {t:'concept',q:'Why is a combine step used in MapReduce?',o:['because moving data between map and reduce takes more time than the processing itself','because reducers cannot add numbers','to increase the number of partitions','to sort the input file before the map'],a:0,p:2,e:'النقل مكلف، فالـ combiner يقلل حجم البيانات قبل النقل.',w:{1:'الـ reducers تقدر تجمع، والـ combiner بس يخفف الحمل.',2:'عدد الـ partitions يعتمد على عدد الـ reducers.',3:'الترتيب في مرحلة shuffle & sort.'}}
+ {t:'concept',q:'Why is a combine step used in MapReduce?',o:['because moving data between map and reduce takes more time than the processing itself','because reducers cannot add numbers, so the combiner adds them before the reduce','to increase the number of partitions that are moved between map and reduce','to sort the input file before the map stage so the processing takes less time'],a:0,p:2,e:'النقل مكلف، فالـ combiner يقلل حجم البيانات قبل النقل.',w:{1:'الـ reducers تقدر تجمع، والـ combiner بس يخفف الحمل.',2:'عدد الـ partitions يعتمد على عدد الـ reducers.',3:'الترتيب في مرحلة shuffle & sort.'}}
 ]},
 
 /* ---------------------------------------------------------------- 4 */
@@ -3427,9 +3427,9 @@ sum:{rel:`**Data stream** بيانات ضخمة ما تنخزن، نعالج م�
 qs:[
  {t:'def',q:'A massive amount of data that cannot be stored is called:',o:['Data stream','Data warehouse','Metadata','Data mart'],a:0,p:0,e:'Data stream = بيانات ضخمة ما نقدر نخزنها.',w:{1:'Data warehouse مستودع يخزن البيانات.',2:'Metadata بيانات عن البيانات.',3:'Data mart جزء من مستودع البيانات.'}},
  {t:'tf',q:'In streaming, we have the full dataset available before processing.',o:['True','False'],a:1,p:0,e:'خطأ: في الـ streaming عندنا بس جزء من البيانات اللحظية.'},
- {t:'mcq',q:'In a data stream, the input data can be accessed:',o:['only sequentially (one after the other)','randomly in any order','all at once','only after it is fully stored'],a:0,p:1,e:'من خصائص الـ stream إن الوصول متسلسل.',w:{1:'الوصول العشوائي يحتاج البيانات مخزنة.',2:'ما عندنا البيانات كلها مرة وحدة.',3:'الـ stream ما ينخزن كامل.'}},
+ {t:'mcq',q:'In a data stream, the input data can be accessed:',o:['only sequentially (one after the other)','randomly in any order (like a stored file)','all at once (the whole stream together)','only after it is fully stored on the disk'],a:0,p:1,e:'من خصائص الـ stream إن الوصول متسلسل.',w:{1:'الوصول العشوائي يحتاج البيانات مخزنة.',2:'ما عندنا البيانات كلها مرة وحدة.',3:'الـ stream ما ينخزن كامل.'}},
  {t:'mcq',q:'Which of the following is NOT listed as a sample of data streams?',o:['A printed textbook','ATM transactions','Sensor data','Web searches'],a:0,p:1,e:'الأمثلة: network traffic و phone conversations و ATM و web searches و sensor data.',w:{1:'ATM transactions من الأمثلة.',2:'Sensor data من الأمثلة.',3:'Web searches من الأمثلة.'}},
- {t:'concept',q:'The working memory in data streaming is:',o:['much smaller than the size of the full input stream','larger than the full stream','equal to the stream size','not needed'],a:0,p:1,e:'الذاكرة الشغالة أصغر بكثير من الـ stream كامل.',w:{1:'لو كانت أكبر كان خزنا الـ stream.',2:'مو متساوية.',3:'الذاكرة لازمة بس صغيرة.'}}
+ {t:'concept',q:'The working memory in data streaming is:',o:['much smaller than the size of the full input stream','larger than the full stream so it can be stored','equal to the stream size of all the input packets','not needed since the stream is never processed in memory'],a:0,p:1,e:'الذاكرة الشغالة أصغر بكثير من الـ stream كامل.',w:{1:'لو كانت أكبر كان خزنا الـ stream.',2:'مو متساوية.',3:'الذاكرة لازمة بس صغيرة.'}}
 ]},
 
 /* ---------------------------------------------------------------- 2 */
@@ -3482,11 +3482,11 @@ sum:{rel:`**Continuous operator**: تأخير أقل، بس العطل يرجّ�
  diff:['**Continuous operator** = لا تأخير تواصل + snapshots · **Micro-batch** = الأجهزة تتواصل + DAG + driver مركزي.'],
  exam:['مميزات وعيوب Continuous operator.','معنى low latency.','خطوات الـ micro-batch (source ← DAG ← sink).','تعريف DAG.','الخوارزمية النموذجية (update و decide).','أسماء حلول المعالجة.']},
 qs:[
- {t:'mcq',q:'Which is a disadvantage of continuous operator streaming systems?',o:['All nodes are reverted to the last checkpoint, increasing latency in case of failures','Communication delays between nodes','No data snapshots','High latency during normal operation'],a:0,p:0,e:'العيب: الرجوع لآخر checkpoint يزيد التأخير وقت الأعطال.',w:{1:'ما فيه تأخير تواصل في continuous operator.',2:'يسوي snapshots بشكل دوري.',3:'وقت التشغيل العادي التأخير قليل.'}},
+ {t:'mcq',q:'Which is a disadvantage of continuous operator streaming systems?',o:['All nodes are reverted to the last checkpoint, increasing latency in case of failures','Communication delays between nodes because every record is sent to all operators','No data snapshots are taken, so the lost data can never be recovered after a failure','High latency during normal operation because records are processed in large batches'],a:0,p:0,e:'العيب: الرجوع لآخر checkpoint يزيد التأخير وقت الأعطال.',w:{1:'ما فيه تأخير تواصل في continuous operator.',2:'يسوي snapshots بشكل دوري.',3:'وقت التشغيل العادي التأخير قليل.'}},
  {t:'def',q:'Where an optimized network processes a massive data volume with a minimum delay is called:',o:['Low latency','High throughput','Checkpointing','Batching'],a:0,p:0,e:'هذا تعريف low latency في السلايد.',w:{1:'Throughput كمية، مو تعريف السلايد.',2:'Checkpoint نقطة حفظ.',3:'Batching تجميع على دفعات.'}},
- {t:'mcq',q:'In micro-batch systems, computations are performed similar to a:',o:['directed-acyclic graph (DAG)','circular linked list','binary search tree','hash table'],a:0,p:1,e:'الحسابات في micro-batch تمشي بشكل DAG.',w:{1:'الـ DAG بدون دوائر.',2:'مو شجرة بحث.',3:'مو جدول hash.'}},
+ {t:'mcq',q:'In micro-batch systems, computations are performed similar to a:',o:['directed-acyclic graph (DAG)','circular linked list (queue)','binary search tree (BST)','hash table (key-value map)'],a:0,p:1,e:'الحسابات في micro-batch تمشي بشكل DAG.',w:{1:'الـ DAG بدون دوائر.',2:'مو شجرة بحث.',3:'مو جدول hash.'}},
  {t:'tf',q:'Micro-batch systems use a centralized driver to schedule tasks.',o:['True','False'],a:0,p:1,e:'صحيح: driver مركزي يجدول المهام.'},
- {t:'concept',q:'In the typical streaming algorithm, for each packet p the algorithm:',o:['updates the state s = update(s, p) and outputs d = decide(s)','stores all packets and decides at the end','sorts packets before processing','drops every packet'],a:0,p:1,e:'لكل packet: نحدث الحالة ثم نقرر.',w:{1:'الـ stream ما ينخزن كامل.',2:'ما فيه ترتيب.',3:'الـ drop قرار من القرارات بس.'}}
+ {t:'concept',q:'In the typical streaming algorithm, for each packet p the algorithm:',o:['updates the state s = update(s, p) and outputs d = decide(s)','stores all packets in memory and decides at the end of the stream','sorts packets before processing them and outputs a sorted stream','drops every packet and outputs d = decide(s) without updating s'],a:0,p:1,e:'لكل packet: نحدث الحالة ثم نقرر.',w:{1:'الـ stream ما ينخزن كامل.',2:'ما فيه ترتيب.',3:'الـ drop قرار من القرارات بس.'}}
 ]},
 
 /* ---------------------------------------------------------------- 3 */
@@ -3530,7 +3530,7 @@ sum:{rel:`نقيس خوارزميات البث بالـ **time** (الأهم) و
  diff:['**Time** = وقت · **Space** = ذاكرة (ثانوي).','O(5N) = O(N) لأننا نتجاهل الثوابت.'],
  exam:['تعريف time و space complexity.','ليش الـ space ثانوي.','Big O وتجاهل الثوابت.','k*n + c = O(n).','ترتيب التعقيدات من الأفضل للأسوأ.']},
 qs:[
- {t:'mcq',q:'Why is space complexity the secondary concern in streaming algorithms analysis?',o:['Storage devices are large and inexpensive','Memory is always unlimited','Time is not important','Streams are small'],a:0,p:0,e:'لأن أجهزة التخزين كبيرة ورخيصة.',w:{1:'الذاكرة مو غير محدودة.',2:'الوقت هو الأهم.',3:'الـ streams ضخمة.'}},
+ {t:'mcq',q:'Why is space complexity the secondary concern in streaming algorithms analysis?',o:['Storage devices are large and inexpensive','Memory is always unlimited in streaming systems','Time is not important in streaming algorithms','Streams are small and fit in working memory'],a:0,p:0,e:'لأن أجهزة التخزين كبيرة ورخيصة.',w:{1:'الذاكرة مو غير محدودة.',2:'الوقت هو الأهم.',3:'الـ streams ضخمة.'}},
  {t:'def',q:'The amount of memory required to execute an algorithm is:',o:['Space complexity','Time complexity','Big O','Latency'],a:0,p:0,e:'Space complexity = الذاكرة اللازمة.',w:{1:'Time complexity للوقت.',2:'Big O طريقة كتابة.',3:'Latency تأخير.'}},
  {t:'mcq',q:'Using Big O notation, O(5N) equals:',o:['O(N)','O(5)','O(N²)','O(5N²)'],a:0,p:0,e:'نتجاهل الثوابت: O(5N) = O(N).',w:{1:'نتجاهل الثابت مو n.',2:'ما فيه تربيع.',3:'ما فيه تربيع.'}},
  {t:'concept',q:'The loop "for (i = 0, j = 1; i < n; i++) { j = j * i; }" takes time k*n + c, so its complexity is:',o:['O(n)','O(1)','O(n²)','O(log n)'],a:0,p:1,e:'k*n + c خطي في n، يعني O(n).',w:{1:'الوقت يزيد مع n.',2:'ما فيه حلقة داخل حلقة.',3:'ما فيه تقسيم على 2 كل مرة.'}},
@@ -3650,9 +3650,9 @@ sum:{rel:`**Counter-based**: لكل عنصر: موجود ← **+1**، مو مو�
  exam:['مواصفات counter-based.','الخطوات الأربع.','تطبيق المثال (+1 و −1 والحذف).','نقاط الملخص.']},
 qs:[
  {t:'mcq',q:'In the counter-based algorithm, when a new item is already on the list:',o:['its count is incremented by 1','all counters are decremented','it is deleted','it is saved with count 1'],a:0,p:0,e:'العنصر الموجود نزيد عداده.',w:{1:'الإنقاص للكل لما القائمة مليانة والعنصر جديد.',2:'الحذف لما العداد يصير 0.',3:'الحفظ بـ 1 للعنصر الجديد لو فيه مكان.'}},
- {t:'concept',q:'A new item arrives that is not on the list, and the number of saved items is less than k. The algorithm:',o:['saves the new item with count 1','decrements all counters','deletes the oldest item','ignores the item'],a:0,p:0,e:'لو فيه مكان (أقل من k) نحفظه بعداد 1.',w:{1:'الإنقاص لما القائمة مليانة.',2:'ما فيه حذف للأقدم.',3:'ما نتجاهله لأن فيه مكان.'}},
+ {t:'concept',q:'A new item arrives that is not on the list, and the number of saved items is less than k. The algorithm:',o:['saves the new item with count 1','decrements all counters by 1','deletes the oldest item in the list','ignores the item and keeps counters'],a:0,p:0,e:'لو فيه مكان (أقل من k) نحفظه بعداد 1.',w:{1:'الإنقاص لما القائمة مليانة.',2:'ما فيه حذف للأقدم.',3:'ما نتجاهله لأن فيه مكان.'}},
  {t:'tf',q:'In the counter-based algorithm, if an item count equals 0, the item is deleted.',o:['True','False'],a:0,p:0,e:'صحيح: العداد صفر = حذف العنصر.'},
- {t:'mcq',q:'Counters are 3, 6, 1 and 2 with a full list (k = 4). A new item arrives that is not on the list. The counters become:',o:['2, 5, 0, 1 and the item with 0 is deleted','4, 7, 2, 3','3, 6, 1, 2, 1','0, 0, 0, 0'],a:0,p:1,e:'القائمة مليانة فننقص الكل واحد: 2 و 5 و 0 و 1، واللي صار 0 ينحذف.',w:{1:'هذا زيادة، والمطلوب إنقاص.',2:'ما فيه مكان نضيف فيه.',3:'ننقص واحد بس، مو نصفر الكل.'}},
+ {t:'mcq',q:'Counters are 3, 6, 1 and 2 with a full list (k = 4). A new item arrives that is not on the list. The counters become:',o:['2, 5, 0, 1 and the item with 0 is deleted','4, 7, 2, 3 and the new item is added with 1','3, 6, 1, 2, 1 and the list grows to five items','0, 0, 0, 0 and all the items are deleted'],a:0,p:1,e:'القائمة مليانة فننقص الكل واحد: 2 و 5 و 0 و 1، واللي صار 0 ينحذف.',w:{1:'هذا زيادة، والمطلوب إنقاص.',2:'ما فيه مكان نضيف فيه.',3:'ننقص واحد بس، مو نصفر الكل.'}},
  {t:'mcq',q:'According to the summary, which structure is useful to evaluate streaming patterns?',o:['Tree structure','Hash table','Stack','Linked list'],a:0,p:1,e:'Tree structure is useful to evaluate streaming patterns.',w:{1:'مو مذكور.',2:'مو مذكور.',3:'مو مذكور.'}}
 ]}
 ]});
@@ -3675,7 +3675,7 @@ qs:[
       w: { 0: 'Pie chart يعرض نسب أجزاء من كل، ما يعرض توزيع القيم.', 2: 'Scatter plot يعرض العلاقة بين متغيرين.', 3: 'Parallel coordinates يعرض بيانات متعددة الأبعاد، كل عينة خط متعرج.' } },
     { id: 'past:mid26:q2', at: [5, 2], drop: 0, t: 'mcq', p: 0,
       q: 'Which of the following statements about partitional clustering is TRUE?',
-      o: ['Data objects can belong to multiple clusters.', 'Clusters are organized into a hierarchical tree structure.', 'Data objects are divided into non-overlapping clusters, where each object belongs to exactly one cluster.', 'All data objects must belong to a single cluster.'], a: 2,
+      o: ['Data objects can belong to multiple clusters at the same time, so the clusters are overlapping.', 'Clusters are organized into a hierarchical tree structure, where small clusters are nested in larger ones.', 'Data objects are divided into non-overlapping clusters, where each object belongs to exactly one cluster.', 'All data objects must belong to a single cluster that contains the whole dataset without any division.'], a: 2,
       e: 'Partitional clustering يقسم البيانات لمجموعات ما تتداخل، وكل عنصر في كلستر واحد بالضبط.',
       w: { 0: 'في Partitional ما يقدر العنصر يكون في أكثر من كلستر.', 1: 'الشجرة هي Hierarchical clustering مو Partitional.', 3: 'مو كل البيانات في كلستر واحد، هي مقسمة على أكثر من كلستر.' } },
     { id: 'past:mid26:q3', at: [5, 4], drop: 4, t: 'mcq', p: 1,
@@ -3691,13 +3691,13 @@ qs:[
       w: { 0: 'Linear تكون النقاط على امتداد خط مستقيم، وهنا النقاط تطلع وتنزل.', 2: 'Strong و Weak تصف قوة العلاقة. المطلوب هنا نوع الشكل، والشكل قوس.', 3: 'Strong و Weak تصف قوة العلاقة. المطلوب هنا نوع الشكل، والشكل قوس.' } },
     { id: 'past:mid26:q5', at: [6, 7], drop: 1, t: 'mcq', p: 1,
       q: 'Which of the following best describes k-Nearest Neighbour (kNN)?',
-      o: ['It builds a model during training.', 'It uses probabilities to classify data.', 'It stores training data and classifies based on nearest neighbors.', 'It creates decision rules.'], a: 2,
+      o: ['It builds a model during training and uses it to classify new data.', 'It uses probabilities of each class to classify the new data samples.', 'It stores training data and classifies based on nearest neighbors.', 'It creates decision rules from the training data in the form of a tree.'], a: 2,
       e: 'kNN lazy learner: ما يبني نموذج، يحفظ بيانات التدريب، ووقت التوقع يدور أقرب k جيران وياخذ الفئة الأكثر.',
       w: { 0: 'kNN ما يبني نموذج صريح، ولهذا يسمونه lazy learner.', 1: 'kNN يعتمد على المسافة والتصويت، مو على الاحتمالات.', 3: 'القواعد (rules) تطلع من Decision tree مو من kNN.' } },
     /* Question 2 · Fill the blanks (as one question per statement) */
     { id: 'past:mid26:b1', at: [3, 4], drop: 1, t: 'def', p: 0,
       q: 'Fill the blank: In ___ visualization, N attributes are placed parallel on the X-axis, and each data sample is represented as a polygonal line.',
-      o: ['Parallel Coordinates', 'Correlation', 'Hierarchical', 'Partitional'], a: 0,
+      o: ['Parallel Coordinates', 'Correlation Matrix', 'Hierarchical Tree', 'Partitional Clustering'], a: 0,
       e: 'Parallel coordinates: الخصائص محاور متوازية، وكل عينة خط متعرج يمر عليها.',
       w: { 1: 'Correlation نوع تحليل، مو تقنية visualization.', 2: 'Hierarchical نوع clustering.', 3: 'Partitional نوع clustering.' } },
     { id: 'past:mid26:b2', at: [5, 2], drop: 1, t: 'def', p: 1,

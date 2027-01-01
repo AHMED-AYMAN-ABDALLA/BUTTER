@@ -2053,13 +2053,13 @@ const L=[
  exam:["Accounting equation", "Transaction analysis", "Equity components", "Financial statements"],
  quiz:[
   ["Assets are 120,000 and liabilities are 45,000. Equity equals:",["75,000", "165,000", "45,000", "120,000"],0,"",'sl'],
-  ["Paying cash dividends will:",["Decrease assets and decrease equity", "Increase expenses", "Decrease liabilities", "Have no effect on equity"],0,"",'sl'],
-  ["Purchasing supplies on account will:",["Increase assets and increase liabilities", "Decrease assets", "Increase equity", "Decrease liabilities"],0,"",'sl'],
+  ["Paying cash dividends will:",["Decrease assets and decrease equity", "Increase expenses and decrease assets", "Decrease liabilities and increase equity", "Have no effect on equity or on assets"],0,"",'sl'],
+  ["Purchasing supplies on account will:",["Increase assets and increase liabilities", "Decrease assets and increase liabilities", "Increase equity and increase assets", "Decrease liabilities and decrease assets"],0,"",'sl'],
   ["Revenues 60,000, expenses 42,000, dividends 5,000. Net income is:",["18,000", "13,000", "23,000", "60,000"],0,"",'sl'],
   ["Beginning retained earnings 30,000, net income 18,000, dividends 5,000. Ending retained earnings:",["43,000", "48,000", "53,000", "25,000"],0,"",'sl'],
   ["Which statement reports assets, liabilities and equity at a specific date?",["Statement of financial position", "Income statement", "Retained earnings statement", "Cash flow statement"],0,"",'sl'],
   ["Buying equipment for cash:",["Does not change total assets", "Increases total assets", "Decreases total assets", "Increases liabilities"],0,"",'sl'],
-  ["Performing services on account:",["Increases accounts receivable and revenue", "Increases cash and liabilities", "Decreases assets", "Increases liabilities"],0,"",'sl'],
+  ["Performing services on account:",["Increases accounts receivable and revenue", "Increases cash and increases liabilities", "Decreases assets and increases expenses", "Increases liabilities and decreases revenue"],0,"",'sl'],
   ["Which of the following increases equity?",["Revenues", "Expenses", "Dividends", "Paying accounts payable"],0,"",'sl'],
   ["Dividends are reported as an expense in the income statement.",TF,1,"ليست مصروفًا؛ تخفض الأرباح المحتجزة.",'sl'],
   ["The accounting equation must always balance.",TF,0,"",'sl'],
@@ -2070,8 +2070,8 @@ const L=[
  task:{kind:'self',prompt:"Analyze: issued shares 50,000 cash; bought equipment 20,000 cash; earned revenue 15,000 cash; paid expenses 6,000. Find total assets and equity.",sol:"Cash = 50,000 − 20,000 + 15,000 − 6,000 = 39,000; Equipment 20,000; Total assets 59,000 = Equity (50,000 + 9,000 net income).",solNote:''}}
 ];
 const TEST={mc:[
- ["Retained earnings decrease with:",["Net loss and dividends", "Revenues", "Share issue", "Borrowing"],0,""],
- ["Liabilities are:",["Creditors claims on assets", "Owners claims", "Revenues", "Expenses"],0,""],
+ ["Retained earnings decrease with:",["Net loss and dividends", "Revenues and net income", "Share issue for cash", "Borrowing from banks"],0,""],
+ ["Liabilities are:",["Creditors claims on assets", "Owners claims on assets", "Revenues earned from customers", "Expenses incurred in operations"],0,""],
  ["Assets = Liabilities − Equity.",TF,1,""],
  ["Expenses decrease equity.",TF,0,""],
  ["Share capital is part of equity.",TF,0,""],
@@ -2148,12 +2148,12 @@ const L=[
  quiz:[
   ["Supplies at beginning 1,000, purchased 3,000, on hand at end 1,500. Supplies expense:",["2,500", "4,000", "1,500", "3,500"],0,"",'sl'],
   ["Unearned revenue is classified as:",["A liability", "An asset", "A revenue", "An expense"],0,"",'sl'],
-  ["Salaries earned but not paid at year end require:",["Dr Salaries expense, Cr Salaries payable", "Dr Salaries payable, Cr Cash", "Dr Cash, Cr Salaries expense", "No entry"],0,"",'sl'],
+  ["Salaries earned but not paid at year end require:",["Dr Salaries expense, Cr Salaries payable", "Dr Salaries payable, Cr Cash at year end", "Dr Cash, Cr Salaries expense at year end", "No entry until the salaries are paid"],0,"",'sl'],
   ["Equipment cost 24,000, useful life 4 years, no residual. Monthly depreciation:",["500", "6,000", "2,000", "1,000"],0,"",'sl'],
   ["Adjusting entries never involve:",["Cash", "Revenue", "Expense", "Liabilities"],0,"",'sl'],
   ["A 12,000 one-year insurance policy paid on 1 October. Insurance expense for the year ending 31 December:",["3,000", "12,000", "9,000", "1,000"],0,"",'sl'],
-  ["Services performed but not yet billed require:",["Dr Accounts receivable, Cr Service revenue", "Dr Unearned revenue, Cr Cash", "Dr Cash, Cr Revenue", "Dr Revenue, Cr Receivable"],0,"",'sl'],
-  ["Accumulated depreciation is:",["A contra asset account", "An expense", "A liability", "Equity"],0,"",'sl'],
+  ["Services performed but not yet billed require:",["Dr Accounts receivable, Cr Service revenue", "Dr Unearned revenue, Cr Cash for services", "Dr Cash, Cr Service revenue at year end", "Dr Service revenue, Cr Accounts receivable"],0,"",'sl'],
+  ["Accumulated depreciation is:",["A contra asset account", "An expense account", "A liability account", "A long-term liability"],0,"",'sl'],
   ["Note payable 10,000 at 6% issued 1 November. Accrued interest at 31 December:",["100", "600", "50", "300"],0,"",'sl'],
   ["Under the accrual basis revenue is recognized when earned.",TF,0,"",'sl'],
   ["Unearned revenue is reported as a revenue in the income statement.",TF,1,"التزام حتى يكتسب.",'sl'],
@@ -2165,7 +2165,7 @@ const L=[
 ];
 const TEST={mc:[
  ["Prepaid rent is:",["An asset", "A liability", "A revenue", "Equity"],0,""],
- ["Interest = ",["Principal × Rate × Time", "Principal ÷ Rate", "Rate × Time", "Principal − Rate"],0,""],
+ ["Interest = ",["Principal × Rate × Time", "Principal ÷ Rate × Time", "Rate × Time ÷ Principal", "Principal − Rate × Time"],0,""],
  ["Accrued revenues increase assets and revenues.",TF,0,""],
  ["Cash basis is required by IFRS.",TF,1,""],
  ["Book value = Cost − Accumulated depreciation.",TF,0,""],
@@ -2198,10 +2198,10 @@ const L=[
   ["Which is an investing activity?",["Purchase of equipment", "Issuing shares", "Paying salaries", "Paying dividends"],0,"",'sl'],
   ["Cash received from customers is classified as:",["Operating", "Investing", "Financing", "Non-cash"],0,"",'sl'],
   ["Net income 50,000, depreciation 10,000, increase in accounts receivable 4,000, increase in accounts payable 3,000. Operating cash flow (indirect):",["59,000", "57,000", "61,000", "67,000"],0,"",'sl'],
-  ["Issuing shares to acquire land is reported as:",["A significant non-cash activity", "An investing inflow", "A financing outflow", "An operating activity"],0,"",'sl'],
+  ["Issuing shares to acquire land is reported as:",["A significant non-cash activity", "An investing inflow of cash", "A financing outflow of cash", "An operating activity cash flow"],0,"",'sl'],
   ["Repayment of a bank loan is:",["A financing outflow", "An investing outflow", "An operating outflow", "Non-cash"],0,"",'sl'],
   ["Under the indirect method, a gain on sale of equipment is:",["Deducted from net income", "Added to net income", "Ignored", "Reported as financing"],0,"",'sl'],
-  ["The cash flow statement is prepared from which of the following? (Collections)",["Comparative statements of financial position, the income statement and additional information", "The trial balance only", "The journal only", "The budget"],0,"",'sl'],
+  ["The cash flow statement is prepared from which of the following? (Collections)",["Comparative statements of financial position, the income statement and additional information", "The trial balance only, without the comparative statements or any additional information", "The journal only, recording each cash transaction of the company during the current period", "The budget for the next period and the planned statement of financial position of the company"],0,"",'sl'],
   ["Paying dividends is an operating activity.",TF,1,"نشاط تمويلي.",'sl'],
   ["Depreciation is added back under the indirect method.",TF,0,"",'sl'],
   ["Purchase of long-term investments is an investing activity.",TF,0,"",'sl'],
@@ -2246,7 +2246,7 @@ const L=[
   ["Net income 30,000 and net sales 300,000. Profit margin:",["10%", "30%", "3%", "1%"],0,"",'sl'],
   ["Which ratio measures solvency?",["Debt to assets", "Current ratio", "Inventory turnover", "Profit margin"],0,"",'sl'],
   ["Cost of goods sold 120,000 and average inventory 30,000. Inventory turnover:",["4 times", "3 times", "0.25 times", "90 times"],0,"",'sl'],
-  ["The Z-score is used to:",["Predict the probability of bankruptcy", "Measure inventory", "Compute depreciation", "Prepare budgets"],0,"",'sl'],
+  ["The Z-score is used to:",["Predict the probability of bankruptcy", "Measure the inventory balance at year end", "Compute depreciation of long-term assets", "Prepare budgets for the coming period"],0,"",'sl'],
   ["Total liabilities 400,000 and total assets 1,000,000. Debt to assets:",["40%", "60%", "2.5", "25%"],0,"",'sl'],
   ["Horizontal analysis evaluates a series of data over a period of time.",TF,0,"",'sl'],
   ["The acid-test ratio includes inventory.",TF,1,"يستبعد المخزون.",'sl'],
@@ -2257,7 +2257,7 @@ const L=[
  task:{kind:'self',prompt:"Compute: current ratio, acid-test ratio and debt to assets. Cash 40,000; receivables 60,000; inventory 100,000; current liabilities 80,000; total liabilities 200,000; total assets 500,000.",sol:"Current = 200,000 ÷ 80,000 = 2.5; Acid-test = 100,000 ÷ 80,000 = 1.25; Debt to assets = 40%.",solNote:''}}
 ];
 const TEST={mc:[
- ["Receivables turnover = ",["Net credit sales ÷ Average receivables", "COGS ÷ Inventory", "Net income ÷ Sales", "CA ÷ CL"],0,""],
+ ["Receivables turnover = ",["Net credit sales ÷ Average receivables", "Cost of goods sold ÷ Average inventory", "Net income ÷ Net sales for the period", "Current assets ÷ Current liabilities"],0,""],
  ["Times interest earned measures:",["Ability to pay interest", "Liquidity of inventory", "Profit margin", "Asset turnover"],0,""],
  ["Return on assets is a profitability ratio.",TF,0,""],
  ["Horizontal analysis uses one year only.",TF,1,""],
@@ -2303,8 +2303,8 @@ const L=[
  task:{kind:'self',prompt:"Explain the 5 Cs of credit used by banks to evaluate a borrower.",sol:"Character (reputation and history), Capacity (ability to repay from cash flows), Capital (owner investment), Collateral (pledged assets), Conditions (loan purpose and economic conditions).",solNote:''}}
 ];
 const TEST={mc:[
- ["Main source of funds for commercial banks:",["Customer deposits", "Loans", "Equipment", "Investments"],0,""],
- ["Main use of bank funds:",["Loans and investments", "Deposits", "Share capital", "Borrowings"],0,""],
+ ["Main source of funds for commercial banks:",["Customer deposits", "Loans to customers", "Equipment and premises", "Investments in securities"],0,""],
+ ["Main use of bank funds:",["Loans and investments", "Deposits from customers", "Share capital issued", "Borrowings from other banks"],0,""],
  ["Banks act as financial intermediaries.",TF,0,""],
  ["Capacity relates to cash flows available to repay.",TF,0,""],
  ["Deposits are reported as bank assets.",TF,1,""]],

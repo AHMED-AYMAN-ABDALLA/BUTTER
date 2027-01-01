@@ -1298,8 +1298,8 @@ ZB.chapters.push({
      "q": "Which data model is used mainly for database design?",
      "o": [
       "Entity-Relationship model",
-      "Hierarchical model",
-      "Network model"
+      "Hierarchical data model",
+      "Network database model"
      ],
      "a": 0,
      "p": 1,
@@ -4522,8 +4522,8 @@ ZB.chapters.push({
      "q": "The from clause corresponds to...",
      "o": [
       "The Cartesian product",
-      "The projection",
-      "The union"
+      "The projection operation",
+      "The union of the tables"
      ],
      "a": 0,
      "p": 1,
@@ -4794,8 +4794,8 @@ ZB.chapters.push({
      "q": "In like, the underscore _ matches...",
      "o": [
       "Any single character",
-      "Any substring",
-      "Only spaces"
+      "Any substring of text",
+      "Only space characters"
      ],
      "a": 0,
      "p": 0,
@@ -8809,8 +8809,8 @@ ZB.chapters.push({
      "q": "Mapping cardinalities are most useful in describing...",
      "o": [
       "Binary relationship sets",
-      "Attribute domains",
-      "Derived attributes"
+      "Attribute value domains",
+      "Derived attribute values"
      ],
      "a": 0,
      "p": 0,
@@ -9753,8 +9753,8 @@ ZB.chapters.push({
      "q": "Specialization is depicted by...",
      "o": [
       "A triangle labeled ISA",
-      "A double diamond",
-      "A dashed ellipse"
+      "A double-lined diamond",
+      "A dashed-line ellipse"
      ],
      "a": 0,
      "p": 0,
@@ -12734,8 +12734,8 @@ ZB.examSets = [
         "q": "In like, the underscore _ matches...",
         "o": [
          "Any single character",
-         "Any substring",
-         "Only spaces"
+         "Any substring of text",
+         "Only space characters"
         ],
         "a": 0,
         "e": "_ في like يطابق حرف واحد بالضبط. % هو اللي يطابق أي نص."

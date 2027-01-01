@@ -3157,7 +3157,7 @@ public class Shop {
   ['A final instance variable can be initialized:',['at its declaration or in every constructor','only in a set method of the same class','anywhere in the class, any number of times','only in the main method of the program'],0,A('مرة وحدة.','Once.'),'sl'],
   ['What happens?\nclass X { private final int N; X() { N = 1; } void f() { N = 2; } }',['Compilation error','N becomes 2','Runtime error','N stays 1 silently'],0,A('final ما يتعيّن مرتين.','A final cannot be assigned twice.'),'nt'],
   ['What is printed?\nString s = "oop";\ns.toUpperCase();\ns.concat("!");\nSystem.out.println(s);',['oop','OOP','OOP!','oop!'],0,A('String immutable.','Strings are immutable.'),'nt'],
-  ['An object becomes eligible for garbage collection when:',['no references to it remain','its method returns','it is declared final','main ends a loop'],0,A('ما له مرجع.','No reference is left.'),'sl'],
+  ['An object becomes eligible for garbage collection when:',['no references to it remain','one of its methods returns','it is declared as final','main ends a loop that used it'],0,A('ما له مرجع.','No reference is left.'),'sl'],
   ['The statement import static java.lang.Math.*; lets you write:',['sqrt(9.0)','Math.sqrt(9.0) only','java.sqrt(9.0)','static.sqrt(9.0)'],0,A('بدون اسم الكلاس.','Without the class name.'),'sl'],
   ['The principle of least privilege says code should get:',['only the access it needs','public access everywhere','static access only','no access to private data of its own class'],0,A('أقل صلاحية.','Minimum access.'),'sl'],
   ['What is printed?\nclass D { static final int MAX = 3; }\nint total = 0;\nfor (int i = 0; i < D.MAX; i++) total += D.MAX;\nSystem.out.println(total);',['9','3','6','0'],0,A('3 × 3.','3 × 3.'),'nt'],
@@ -5064,7 +5064,7 @@ public class LayoutDemo extends JFrame {
  quiz:[
   ['Which Swing class provides the main window of a GUI application?',['JFrame','JPanel','JButton','JLabel'],0,A('top-level container.','The top-level container.'),'sl'],
   ['Which layout arranges components left-to-right and starts a new row when one is full?',['FlowLayout','GridLayout','BorderLayout','CardLayout'],0,A('Flow.','Flow.'),'sl'],
-  ['new GridLayout(3, 2) creates:',['3 rows and 2 columns of equal cells','3 columns and 2 rows','a 3-pixel gap and 2 columns','5 zones'],0,A('rows ثم cols.','rows, then cols.'),'sl'],
+  ['new GridLayout(3, 2) creates:',['3 rows and 2 columns of equal cells','3 columns and 2 rows of equal cells','a 3-pixel gap and 2 columns of cells','5 border zones, as in BorderLayout'],0,A('rows ثم cols.','rows, then cols.'),'sl'],
   ['Which is NOT a BorderLayout zone?',['TOP','NORTH','CENTER','WEST'],0,A('NORTH SOUTH EAST WEST CENTER.','NORTH SOUTH EAST WEST CENTER.'),'sl'],
   ['Which statement places button b at the bottom of a frame that uses BorderLayout?',['add(b, BorderLayout.SOUTH);','add(b, BorderLayout.BOTTOM);','add(BorderLayout.SOUTH);','b.setLayout(SOUTH);'],0,A('SOUTH.','SOUTH.'),'sl'],
   ['The default alignment and gaps of FlowLayout are:',['CENTER, hgap 5, vgap 5','LEFT, hgap 0, vgap 0','RIGHT, hgap 5, vgap 5','CENTER, hgap 0, vgap 0'],0,A('CENTER و 5.','CENTER and 5.'),'sl'],
@@ -5211,7 +5211,7 @@ public class CalcNetSal extends JFrame implements ActionListener {
   ['Which import is needed for ActionListener and ActionEvent?',['java.awt.event.*','javax.swing.event.*','java.util.*','java.io.*'],0,A('java.awt.event.','java.awt.event.'),'sl'],
   ['Inside actionPerformed, how do you get the number typed in JTextField tf1?',['Double.parseDouble(tf1.getText())','tf1.getDouble(tf1.getText())','(double) tf1.getText().length()','tf1.getText() * 1.0 + 0.0'],0,A('getText يرجع String.','getText returns a String.'),'sl'],
   ['What does this compute for base = 1000, commission = 200, tax = 0.1?\nnet = (base + commission) * (1 - tax);',['1080.0','1100.0','1200.0','980.0'],0,A('1200 × 0.9.','1200 × 0.9.'),'ex'],
-  ['ActionListener is a functional interface because it has:',['exactly one abstract method','no methods','only default methods','a constructor'],0,A('دالة مجردة وحدة.','One abstract method.'),'sl'],
+  ['ActionListener is a functional interface because it has:',['exactly one abstract method','no methods, only constants','only default methods with bodies','a single public constructor'],0,A('دالة مجردة وحدة.','One abstract method.'),'sl'],
   ['If one listener handles two buttons, which call tells which button was pressed?',['e.getSource()','e.getButton()','e.which()','this.getText()'],0,A('getSource.','getSource.'),'sl'],
   ['In event-driven programming, the program runs its statements top to bottom once and exits.',TF,1,A('ينتظر الأحداث.','It waits for events.'),'sl']],
  task:{kind:'self',prompt:A('من فاينل 2024 (bonus): اكتب actionPerformed لزر Convert: يقرأ الباوند من <code>tfPounds</code> ويكتب الكيلو في <code>tfKilograms</code> بالمعادلة kilograms = pounds × 0.454. واكتب سطر التسجيل في المُنشئ.','From the 2024 final (bonus): write actionPerformed for the Convert button: read pounds from <code>tfPounds</code> and write kilograms into <code>tfKilograms</code> using kilograms = pounds × 0.454. Also write the registration line in the constructor.'),
@@ -5237,7 +5237,7 @@ const TEST={mc:[
  ['In GridLayout, components are added:',['left to right, then top to bottom','top to bottom, then left to right','in random cells','only to the center'],0,''],
  ['The JFrame content pane uses BorderLayout by default.',TF,0,''],
  ['Which method changes the text shown on a JLabel lbl?',['lbl.setText("Hi")','lbl.text = "Hi"','lbl.write("Hi")','lbl.getText("Hi")'],0,''],
- ['A class that implements ActionListener but does not write actionPerformed:',['does not compile (unless declared abstract)','compiles and ignores clicks','throws at run time','gets a default method'],0,'']],
+ ['A class that implements ActionListener but does not write actionPerformed:',['does not compile (unless declared abstract)','compiles and ignores all button clicks silently','throws an exception at run time when clicked','gets a default empty actionPerformed method'],0,'']],
  written:[
  {kind:'self',head:A('فاينل 2025 (الفصل الأول 2025/2026) · سؤال 3 (GUI)','2025 final (first semester 2025/2026) · question 3 (GUI)'),marks:10,src:'ex',freq:1,prompt:A('أكمل الهيكل عشان يطلع نفس النافذة (Border Layout للإطار، Grid Layout لـ p1 فيه 3 labels و 3 حقول، Flow Layout لـ p2 فيه الزر وحقل النتيجة، 350 × 200) ونفّذ actionPerformed: Net Salary = (base salary + commission) × (1 − tax percentage).','Complete the skeleton to reproduce the window (Border Layout for the frame, Grid Layout for p1 with 3 labels and 3 fields, Flow Layout for p2 with the button and the result field, 350 × 200) and implement actionPerformed: Net Salary = (base salary + commission) × (1 − tax percentage).'),code:`public class CalcNetSal extends JFrame implements ActionListener {
     // Creating 3 labels ()
@@ -8880,7 +8880,7 @@ public class Shop {
   ['A final instance variable can be initialized:',['at its declaration or in every constructor','only in a set method of the same class','anywhere in the class, any number of times','only in the main method of the program'],0,A('مرة وحدة.','Once.'),'sl'],
   ['What happens?\nclass X { private final int N; X() { N = 1; } void f() { N = 2; } }',['Compilation error','N becomes 2','Runtime error','N stays 1 silently'],0,A('final ما يتعيّن مرتين.','A final cannot be assigned twice.'),'nt'],
   ['What is printed?\nString s = "oop";\ns.toUpperCase();\ns.concat("!");\nSystem.out.println(s);',['oop','OOP','OOP!','oop!'],0,A('String immutable.','Strings are immutable.'),'nt'],
-  ['An object becomes eligible for garbage collection when:',['no references to it remain','its method returns','it is declared final','main ends a loop'],0,A('ما له مرجع.','No reference is left.'),'sl'],
+  ['An object becomes eligible for garbage collection when:',['no references to it remain','one of its methods returns','it is declared as final','main ends a loop that used it'],0,A('ما له مرجع.','No reference is left.'),'sl'],
   ['The statement import static java.lang.Math.*; lets you write:',['sqrt(9.0)','Math.sqrt(9.0) only','java.sqrt(9.0)','static.sqrt(9.0)'],0,A('بدون اسم الكلاس.','Without the class name.'),'sl'],
   ['The principle of least privilege says code should get:',['only the access it needs','public access everywhere','static access only','no access to private data of its own class'],0,A('أقل صلاحية.','Minimum access.'),'sl'],
   ['What is printed?\nclass D { static final int MAX = 3; }\nint total = 0;\nfor (int i = 0; i < D.MAX; i++) total += D.MAX;\nSystem.out.println(total);',['9','3','6','0'],0,A('3 × 3.','3 × 3.'),'nt'],
@@ -10787,7 +10787,7 @@ public class LayoutDemo extends JFrame {
  quiz:[
   ['Which Swing class provides the main window of a GUI application?',['JFrame','JPanel','JButton','JLabel'],0,A('top-level container.','The top-level container.'),'sl'],
   ['Which layout arranges components left-to-right and starts a new row when one is full?',['FlowLayout','GridLayout','BorderLayout','CardLayout'],0,A('Flow.','Flow.'),'sl'],
-  ['new GridLayout(3, 2) creates:',['3 rows and 2 columns of equal cells','3 columns and 2 rows','a 3-pixel gap and 2 columns','5 zones'],0,A('rows ثم cols.','rows, then cols.'),'sl'],
+  ['new GridLayout(3, 2) creates:',['3 rows and 2 columns of equal cells','3 columns and 2 rows of equal cells','a 3-pixel gap and 2 columns of cells','5 border zones, as in BorderLayout'],0,A('rows ثم cols.','rows, then cols.'),'sl'],
   ['Which is NOT a BorderLayout zone?',['TOP','NORTH','CENTER','WEST'],0,A('NORTH SOUTH EAST WEST CENTER.','NORTH SOUTH EAST WEST CENTER.'),'sl'],
   ['Which statement places button b at the bottom of a frame that uses BorderLayout?',['add(b, BorderLayout.SOUTH);','add(b, BorderLayout.BOTTOM);','add(BorderLayout.SOUTH);','b.setLayout(SOUTH);'],0,A('SOUTH.','SOUTH.'),'sl'],
   ['The default alignment and gaps of FlowLayout are:',['CENTER, hgap 5, vgap 5','LEFT, hgap 0, vgap 0','RIGHT, hgap 5, vgap 5','CENTER, hgap 0, vgap 0'],0,A('CENTER و 5.','CENTER and 5.'),'sl'],
@@ -10934,7 +10934,7 @@ public class CalcNetSal extends JFrame implements ActionListener {
   ['Which import is needed for ActionListener and ActionEvent?',['java.awt.event.*','javax.swing.event.*','java.util.*','java.io.*'],0,A('java.awt.event.','java.awt.event.'),'sl'],
   ['Inside actionPerformed, how do you get the number typed in JTextField tf1?',['Double.parseDouble(tf1.getText())','tf1.getDouble(tf1.getText())','(double) tf1.getText().length()','tf1.getText() * 1.0 + 0.0'],0,A('getText يرجع String.','getText returns a String.'),'sl'],
   ['What does this compute for base = 1000, commission = 200, tax = 0.1?\nnet = (base + commission) * (1 - tax);',['1080.0','1100.0','1200.0','980.0'],0,A('1200 × 0.9.','1200 × 0.9.'),'ex'],
-  ['ActionListener is a functional interface because it has:',['exactly one abstract method','no methods','only default methods','a constructor'],0,A('دالة مجردة وحدة.','One abstract method.'),'sl'],
+  ['ActionListener is a functional interface because it has:',['exactly one abstract method','no methods, only constants','only default methods with bodies','a single public constructor'],0,A('دالة مجردة وحدة.','One abstract method.'),'sl'],
   ['If one listener handles two buttons, which call tells which button was pressed?',['e.getSource()','e.getButton()','e.which()','this.getText()'],0,A('getSource.','getSource.'),'sl'],
   ['In event-driven programming, the program runs its statements top to bottom once and exits.',TF,1,A('ينتظر الأحداث.','It waits for events.'),'sl']],
  task:{kind:'self',prompt:A('من فاينل 2024 (bonus): اكتب actionPerformed لزر Convert: يقرأ الباوند من <code>tfPounds</code> ويكتب الكيلو في <code>tfKilograms</code> بالمعادلة kilograms = pounds × 0.454. واكتب سطر التسجيل في المُنشئ.','From the 2024 final (bonus): write actionPerformed for the Convert button: read pounds from <code>tfPounds</code> and write kilograms into <code>tfKilograms</code> using kilograms = pounds × 0.454. Also write the registration line in the constructor.'),
@@ -10960,7 +10960,7 @@ const TEST={mc:[
  ['In GridLayout, components are added:',['left to right, then top to bottom','top to bottom, then left to right','in random cells','only to the center'],0,''],
  ['The JFrame content pane uses BorderLayout by default.',TF,0,''],
  ['Which method changes the text shown on a JLabel lbl?',['lbl.setText("Hi")','lbl.text = "Hi"','lbl.write("Hi")','lbl.getText("Hi")'],0,''],
- ['A class that implements ActionListener but does not write actionPerformed:',['does not compile (unless declared abstract)','compiles and ignores clicks','throws at run time','gets a default method'],0,'']],
+ ['A class that implements ActionListener but does not write actionPerformed:',['does not compile (unless declared abstract)','compiles and ignores all button clicks silently','throws an exception at run time when clicked','gets a default empty actionPerformed method'],0,'']],
  written:[
  {kind:'self',head:A('فاينل 2025 (الفصل الأول 2025/2026) · سؤال 3 (GUI)','2025 final (first semester 2025/2026) · question 3 (GUI)'),marks:10,src:'ex',freq:1,prompt:A('أكمل الهيكل عشان يطلع نفس النافذة (Border Layout للإطار، Grid Layout لـ p1 فيه 3 labels و 3 حقول، Flow Layout لـ p2 فيه الزر وحقل النتيجة، 350 × 200) ونفّذ actionPerformed: Net Salary = (base salary + commission) × (1 − tax percentage).','Complete the skeleton to reproduce the window (Border Layout for the frame, Grid Layout for p1 with 3 labels and 3 fields, Flow Layout for p2 with the button and the result field, 350 × 200) and implement actionPerformed: Net Salary = (base salary + commission) × (1 − tax percentage).'),code:`public class CalcNetSal extends JFrame implements ActionListener {
     // Creating 3 labels ()

@@ -3487,7 +3487,7 @@ rows in a truth table with n variables = 2^n   (3 variables → 8 rows)`,
   ['If p is true and q is true, then p ⊕ q is:',['False','True','Unknown','Both'],0,A('XOR يبي وحدة بس.','XOR needs exactly one true.'),'sl'],
   ['How many rows does the truth table of a compound proposition with 3 variables have?',['8','6','9','3'],0,A('2³.','2³.'),'sl'],
   ['Let p: "4 + 3 = 7" and q: "5 is not prime". The value of p ⊕ q is:',['True','False','Cannot be determined','Not a proposition'],0,A('T ⊕ F.','T ⊕ F.'),'ex'],
-  ['The negation of "Today is Friday" is:',['It is not the case that today is Friday.','Today is Saturday.','Today is not Friday or Saturday.','Tomorrow is Friday.'],0,A('النفي يقلب القيمة بس.','Negation only flips the value.'),'sl'],
+  ['The negation of "Today is Friday" is:',['It is not the case that today is Friday.','It is the case that today is Saturday.','It is not true that today is Friday or Saturday.','It is the case that tomorrow is Friday.'],0,A('النفي يقلب القيمة بس.','Negation only flips the value.'),'sl'],
   ['"x + 2 = 5" is a proposition.',TF,1,A('قيمتها تعتمد على x.','Its value depends on x.'),'sl'],
   ['If p is false, then ¬p ∨ q is true whatever q is.',TF,0,A('¬p = T.','¬p = T.'),'nt']],
  task:{kind:'output',prompt:A('لو p = T و q = F، اكتب قيمة كل وحدة (T أو F) سطر بسطر:\n1) ¬p\n2) p ∧ q\n3) p ∨ q\n4) p ⊕ q\n5) ¬p ∨ ¬q','With p = T and q = F, write the value of each (T or F), one per line:\n1) ¬p\n2) p ∧ q\n3) p ∨ q\n4) p ⊕ q\n5) ¬p ∨ ¬q'),answer:'F\nF\nT\nT\nT',sol:'F\nF\nT\nT\nT'}},
@@ -3525,10 +3525,10 @@ p → q is false only for p = T, q = F.`,
   ['p → q is false exactly when:',['p is true and q is false','p is false and q is true','both are false','both are true'],0,A('الحالة الوحيدة.','The only case.'),'sl'],
   ['The converse of "If I study hard tonight, then I will pass the exam tomorrow" is:',['If I pass the exam tomorrow, then I studied hard tonight.','If I do not pass the exam tomorrow, then I did not study hard tonight.','If I do not study hard tonight, then I will not pass the exam tomorrow.','If I will not pass the exam tomorrow, then I studied hard tonight.'],0,A('بدّل الطرفين.','Swap the two sides.'),'ex'],
   ['The contrapositive of p → q is:',['¬q → ¬p','q → p','¬p → ¬q','¬p → q'],0,A('اقلب وانفِ.','Swap and negate.'),'sl'],
-  ['Which form is logically equivalent to p → q?',['its contrapositive','its converse','its inverse','none of them'],0,A('contrapositive.','The contrapositive.'),'sl'],
+  ['Which form is logically equivalent to p → q?',['its contrapositive','its converse (q → p)','its inverse (¬p → ¬q)','none of these forms'],0,A('contrapositive.','The contrapositive.'),'sl'],
   ['"The lights are off whenever the store is closed." Its contrapositive is:',['If the lights are on, then the store is open.','If the store is open, then the lights are on.','If the lights are off, then the store is closed.','If the store is closed, then the lights are on.'],0,A('الأصل: closed → off.','Original: closed → off.'),'ex'],
   ['"p only if q" means:',['p → q','q → p','p ↔ q','¬p → q'],0,A('only if تجيب النتيجة.','"only if" introduces the conclusion.'),'sl'],
-  ['p ↔ q is true when:',['p and q have the same truth value','p is true','q is true','exactly one of p, q is true'],0,A('نفس القيمة.','Same value.'),'sl'],
+  ['p ↔ q is true when:',['p and q have the same truth value','p is true, whatever the value of q','q is true, whatever the value of p','exactly one of p, q is true'],0,A('نفس القيمة.','Same value.'),'sl'],
   ['The truth value of "If 2 + 2 = 5, then the moon is made of cheese" is:',['True','False','Unknown','Not a proposition'],0,A('الفرض غلط.','The hypothesis is false.'),'nt'],
   ['The converse of (p ∧ q) → r is:',['r → (p ∧ q)','¬r → ¬(p ∧ q)','¬(p ∧ q) → ¬r','r → p ∨ q'],0,A('بدّل الطرفين.','Swap the sides.'),'ex'],
   ['The inverse of p → q is equivalent to its converse.',TF,0,A('الاثنين contrapositive لبعض.','They are contrapositives of each other.'),'nt']],
@@ -4059,7 +4059,7 @@ const TEST={mc:[
  ['Which set has no least element?',['the integers','the natural numbers','the positive integers','{5, 7, 9}'],0,''],
  ['f(a) = f(b) ⇒ a = b defines a function that is:',['one-to-one','onto','constant','not a function'],0,''],
  ['A function from A to B is injective, A and B finite, |A| = 5. Then |B| is at least:',['5','4','6','1'],0,''],
- ['The relation x = 2y on ℝ is:',['antisymmetric only (of the four properties)','reflexive','symmetric','transitive'],0,''],
+ ['The relation x = 2y on ℝ is:',['antisymmetric only (of the four properties)','reflexive only (of the four properties)','symmetric only (of the four properties)','transitive only (of the four properties)'],0,''],
  ['A = {x | x ∈ ℝ and 0 < x < 1} is:',['an infinite set','the empty set','a singleton set','none of the above'],0,'']],
  written:[
  {kind:'output',head:A('ميد 2 · الفصل الثاني 2025/2026 · سؤال 2C','Second-semester 2025/2026 midterm 2 · question 2C'),marks:3,src:'ex',freq:1,prompt:A('لكل دالة على ℝ → ℝ اكتب Yes أو No للثلاث: injective ثم surjective ثم bijective، كل دالة في سطر بالشكل Yes Yes Yes.\n1) f(x) = −3x + 4\n2) f(x) = −3x² + 7','For each function ℝ → ℝ write Yes or No for injective, surjective, bijective, one function per line in the form Yes Yes Yes.\n1) f(x) = −3x + 4\n2) f(x) = −3x² + 7'),answer:'Yes Yes Yes\nNo No No',sol:'Yes Yes Yes\nNo No No'},
@@ -4313,7 +4313,7 @@ const TEST={mc:[
  ['An indirect proof of p → q is equivalent to a direct proof of:',['¬q → ¬p','¬p → q','p → ¬q','¬p → ¬q'],0,''],
  ['f(0) = 3, f(n + 1) = 2f(n) + 3. f(2) =',['21','9','45','12'],0,''],
  ['Which can only be used to disprove a statement?',['Counterexample','Vacuous proof','Direct proof','Contraposition'],0,''],
- ['To prove "√3 is irrational" we assume √3 is rational. This is:',['proof by contradiction','direct proof','vacuous proof','trivial proof'],0,'']],
+ ['To prove "√3 is irrational" we assume √3 is rational. This is:',['proof by contradiction','direct proof of p → q','vacuous proof (p false)','trivial proof (q true)'],0,'']],
  written:[
  {kind:'self',head:A('فاينل الفصل الثاني 2025/2026 · سؤال 3D','Second-semester 2025/2026 final · question 3D'),marks:4,src:'ex',freq:1,prompt:A('أثبت بالاستقراء: 3¹ + 3² + … + 3ⁿ = (3ⁿ⁺¹ − 3)/2 لكل n ≥ 1.','Prove by induction: 3¹ + 3² + … + 3ⁿ = (3ⁿ⁺¹ − 3)/2 for all n ≥ 1.'),
   sol:`Basis n = 1: 3 = (9 − 3)/2 = 3 ✓
@@ -4996,7 +4996,7 @@ const F23=MAKE('fin',2,A('فاينل · صيف 2024','Final · summer 2024'),A('
 
 const UND=[
  Q('h = g ∘ f, where g is bijective. Which is FALSE?',['If f is one-to-one, then h is one-to-one and onto.','If f is a bijection, then h is a bijection.','If h is one-to-one, then f is one-to-one.','If f is onto, then h is onto.'],0,A('f ممكن تكون مو onto.','f need not be onto.'),'ex',1,'2'),
- Q('f: ℤ → ℤ, f(x) = x² is:',['one-to-one','onto','neither one-to-one nor onto','a bijection'],2,'','ex',1,'2'),
+ Q('f: ℤ → ℤ, f(x) = x² is:',['one-to-one but not onto','onto but not one-to-one','neither one-to-one nor onto','a bijection (both properties)'],2,'','ex',1,'2'),
  Q('Which is NOT an equivalence relation on the integers?',['x R y iff x − y is even','x R y iff x + y is even','x R y iff x = y','x R y iff x ≤ y'],3,'','ex',1,'2'),
  Q('A = {a, b, c}. Which relation on A is reflexive?',['{(a,a), (c,c), (a,b)}','{(a,a), (a,b), (b,c), (b,b)}','{(b,b), (c,c), (c,b)}','None of them'],3,A('كل وحدة ناقصها زوج (x, x).','Each misses a pair (x, x).'),'ex',1,'2')];
 const PF=(no,seed,extra)=>{const s=split([...(extra||[]),...CH.flatMap(c=>take(c,c.num==='4'||c.num==='5'?3:2,1,seed,'f'))]);return MAKE('fin',no,A(`فاينل · تدريب ${no-2}`,`Final · practice ${no-2}`),A(`نموذج تدريبي ${no-2} للفاينل (المنهج كامل)`,`Final practice model ${no-2} (whole course)`),s.mc,s.tf,[],no===3?A('أول 4 أسئلة من صفحة فاينل سابقة ما عليها سنة.','The first 4 questions come from an undated page of a past final.'):'')};
@@ -5732,7 +5732,7 @@ rows in a truth table with n variables = 2^n   (3 variables → 8 rows)`,
   ['If p is true and q is true, then p ⊕ q is:',['False','True','Unknown','Both'],0,A('XOR يبي وحدة بس.','XOR needs exactly one true.'),'sl'],
   ['How many rows does the truth table of a compound proposition with 3 variables have?',['8','6','9','3'],0,A('2³.','2³.'),'sl'],
   ['Let p: "4 + 3 = 7" and q: "5 is not prime". The value of p ⊕ q is:',['True','False','Cannot be determined','Not a proposition'],0,A('T ⊕ F.','T ⊕ F.'),'ex'],
-  ['The negation of "Today is Friday" is:',['It is not the case that today is Friday.','Today is Saturday.','Today is not Friday or Saturday.','Tomorrow is Friday.'],0,A('النفي يقلب القيمة بس.','Negation only flips the value.'),'sl'],
+  ['The negation of "Today is Friday" is:',['It is not the case that today is Friday.','It is the case that today is Saturday.','It is not true that today is Friday or Saturday.','It is the case that tomorrow is Friday.'],0,A('النفي يقلب القيمة بس.','Negation only flips the value.'),'sl'],
   ['"x + 2 = 5" is a proposition.',TF,1,A('قيمتها تعتمد على x.','Its value depends on x.'),'sl'],
   ['If p is false, then ¬p ∨ q is true whatever q is.',TF,0,A('¬p = T.','¬p = T.'),'nt']],
  task:{kind:'output',prompt:A('لو p = T و q = F، اكتب قيمة كل وحدة (T أو F) سطر بسطر:\n1) ¬p\n2) p ∧ q\n3) p ∨ q\n4) p ⊕ q\n5) ¬p ∨ ¬q','With p = T and q = F, write the value of each (T or F), one per line:\n1) ¬p\n2) p ∧ q\n3) p ∨ q\n4) p ⊕ q\n5) ¬p ∨ ¬q'),answer:'F\nF\nT\nT\nT',sol:'F\nF\nT\nT\nT'}},
@@ -5770,10 +5770,10 @@ p → q is false only for p = T, q = F.`,
   ['p → q is false exactly when:',['p is true and q is false','p is false and q is true','both are false','both are true'],0,A('الحالة الوحيدة.','The only case.'),'sl'],
   ['The converse of "If I study hard tonight, then I will pass the exam tomorrow" is:',['If I pass the exam tomorrow, then I studied hard tonight.','If I do not pass the exam tomorrow, then I did not study hard tonight.','If I do not study hard tonight, then I will not pass the exam tomorrow.','If I will not pass the exam tomorrow, then I studied hard tonight.'],0,A('بدّل الطرفين.','Swap the two sides.'),'ex'],
   ['The contrapositive of p → q is:',['¬q → ¬p','q → p','¬p → ¬q','¬p → q'],0,A('اقلب وانفِ.','Swap and negate.'),'sl'],
-  ['Which form is logically equivalent to p → q?',['its contrapositive','its converse','its inverse','none of them'],0,A('contrapositive.','The contrapositive.'),'sl'],
+  ['Which form is logically equivalent to p → q?',['its contrapositive','its converse (q → p)','its inverse (¬p → ¬q)','none of these forms'],0,A('contrapositive.','The contrapositive.'),'sl'],
   ['"The lights are off whenever the store is closed." Its contrapositive is:',['If the lights are on, then the store is open.','If the store is open, then the lights are on.','If the lights are off, then the store is closed.','If the store is closed, then the lights are on.'],0,A('الأصل: closed → off.','Original: closed → off.'),'ex'],
   ['"p only if q" means:',['p → q','q → p','p ↔ q','¬p → q'],0,A('only if تجيب النتيجة.','"only if" introduces the conclusion.'),'sl'],
-  ['p ↔ q is true when:',['p and q have the same truth value','p is true','q is true','exactly one of p, q is true'],0,A('نفس القيمة.','Same value.'),'sl'],
+  ['p ↔ q is true when:',['p and q have the same truth value','p is true, whatever the value of q','q is true, whatever the value of p','exactly one of p, q is true'],0,A('نفس القيمة.','Same value.'),'sl'],
   ['The truth value of "If 2 + 2 = 5, then the moon is made of cheese" is:',['True','False','Unknown','Not a proposition'],0,A('الفرض غلط.','The hypothesis is false.'),'nt'],
   ['The converse of (p ∧ q) → r is:',['r → (p ∧ q)','¬r → ¬(p ∧ q)','¬(p ∧ q) → ¬r','r → p ∨ q'],0,A('بدّل الطرفين.','Swap the sides.'),'ex'],
   ['The inverse of p → q is equivalent to its converse.',TF,0,A('الاثنين contrapositive لبعض.','They are contrapositives of each other.'),'nt']],
@@ -6304,7 +6304,7 @@ const TEST={mc:[
  ['Which set has no least element?',['the integers','the natural numbers','the positive integers','{5, 7, 9}'],0,''],
  ['f(a) = f(b) ⇒ a = b defines a function that is:',['one-to-one','onto','constant','not a function'],0,''],
  ['A function from A to B is injective, A and B finite, |A| = 5. Then |B| is at least:',['5','4','6','1'],0,''],
- ['The relation x = 2y on ℝ is:',['antisymmetric only (of the four properties)','reflexive','symmetric','transitive'],0,''],
+ ['The relation x = 2y on ℝ is:',['antisymmetric only (of the four properties)','reflexive only (of the four properties)','symmetric only (of the four properties)','transitive only (of the four properties)'],0,''],
  ['A = {x | x ∈ ℝ and 0 < x < 1} is:',['an infinite set','the empty set','a singleton set','none of the above'],0,'']],
  written:[
  {kind:'output',head:A('ميد 2 · الفصل الثاني 2025/2026 · سؤال 2C','Second-semester 2025/2026 midterm 2 · question 2C'),marks:3,src:'ex',freq:1,prompt:A('لكل دالة على ℝ → ℝ اكتب Yes أو No للثلاث: injective ثم surjective ثم bijective، كل دالة في سطر بالشكل Yes Yes Yes.\n1) f(x) = −3x + 4\n2) f(x) = −3x² + 7','For each function ℝ → ℝ write Yes or No for injective, surjective, bijective, one function per line in the form Yes Yes Yes.\n1) f(x) = −3x + 4\n2) f(x) = −3x² + 7'),answer:'Yes Yes Yes\nNo No No',sol:'Yes Yes Yes\nNo No No'},
@@ -6558,7 +6558,7 @@ const TEST={mc:[
  ['An indirect proof of p → q is equivalent to a direct proof of:',['¬q → ¬p','¬p → q','p → ¬q','¬p → ¬q'],0,''],
  ['f(0) = 3, f(n + 1) = 2f(n) + 3. f(2) =',['21','9','45','12'],0,''],
  ['Which can only be used to disprove a statement?',['Counterexample','Vacuous proof','Direct proof','Contraposition'],0,''],
- ['To prove "√3 is irrational" we assume √3 is rational. This is:',['proof by contradiction','direct proof','vacuous proof','trivial proof'],0,'']],
+ ['To prove "√3 is irrational" we assume √3 is rational. This is:',['proof by contradiction','direct proof of p → q','vacuous proof (p false)','trivial proof (q true)'],0,'']],
  written:[
  {kind:'self',head:A('فاينل الفصل الثاني 2025/2026 · سؤال 3D','Second-semester 2025/2026 final · question 3D'),marks:4,src:'ex',freq:1,prompt:A('أثبت بالاستقراء: 3¹ + 3² + … + 3ⁿ = (3ⁿ⁺¹ − 3)/2 لكل n ≥ 1.','Prove by induction: 3¹ + 3² + … + 3ⁿ = (3ⁿ⁺¹ − 3)/2 for all n ≥ 1.'),
   sol:`Basis n = 1: 3 = (9 − 3)/2 = 3 ✓
@@ -7241,7 +7241,7 @@ const F23=MAKE('fin',2,A('فاينل · صيف 2024','Final · summer 2024'),A('
 
 const UND=[
  Q('h = g ∘ f, where g is bijective. Which is FALSE?',['If f is one-to-one, then h is one-to-one and onto.','If f is a bijection, then h is a bijection.','If h is one-to-one, then f is one-to-one.','If f is onto, then h is onto.'],0,A('f ممكن تكون مو onto.','f need not be onto.'),'ex',1,'2'),
- Q('f: ℤ → ℤ, f(x) = x² is:',['one-to-one','onto','neither one-to-one nor onto','a bijection'],2,'','ex',1,'2'),
+ Q('f: ℤ → ℤ, f(x) = x² is:',['one-to-one but not onto','onto but not one-to-one','neither one-to-one nor onto','a bijection (both properties)'],2,'','ex',1,'2'),
  Q('Which is NOT an equivalence relation on the integers?',['x R y iff x − y is even','x R y iff x + y is even','x R y iff x = y','x R y iff x ≤ y'],3,'','ex',1,'2'),
  Q('A = {a, b, c}. Which relation on A is reflexive?',['{(a,a), (c,c), (a,b)}','{(a,a), (a,b), (b,c), (b,b)}','{(b,b), (c,c), (c,b)}','None of them'],3,A('كل وحدة ناقصها زوج (x, x).','Each misses a pair (x, x).'),'ex',1,'2')];
 const PF=(no,seed,extra)=>{const s=split([...(extra||[]),...CH.flatMap(c=>take(c,c.num==='4'||c.num==='5'?3:2,1,seed,'f'))]);return MAKE('fin',no,A(`فاينل · تدريب ${no-2}`,`Final · practice ${no-2}`),A(`نموذج تدريبي ${no-2} للفاينل (المنهج كامل)`,`Final practice model ${no-2} (whole course)`),s.mc,s.tf,[],no===3?A('أول 4 أسئلة من صفحة فاينل سابقة ما عليها سنة.','The first 4 questions come from an undated page of a past final.'):'')};

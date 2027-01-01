@@ -728,9 +728,9 @@ ZB.chapters.push({
      "q": "The three major issues of concern in HCI goals are the people, the computer and:",
      "o": [
       "the tasks that are performed",
-      "the price",
-      "the network",
-      "the programming language"
+      "the price of the hardware",
+      "the network between the devices",
+      "the programming language used"
      ],
      "a": 0,
      "p": 2,
@@ -1499,9 +1499,9 @@ ZB.chapters.push({
    "q": "Non-speech sounds are used for:",
    "o": [
     "status information, confirmation and navigation",
-    "long explanations",
-    "translation",
-    "reading text aloud"
+    "long explanations of complex system procedures",
+    "translation between different spoken languages",
+    "reading long passages of text aloud to users"
    ],
    "a": 0,
    "e": ""
@@ -1802,9 +1802,9 @@ ZB.chapters.push({
      "q": "Speech recognition is most successful with:",
      "o": [
       "a single user and a limited vocabulary",
-      "many speakers and a large vocabulary",
-      "background noise",
-      "strong accents"
+      "many different speakers and a large vocabulary",
+      "a lot of background noise in the room",
+      "speakers with strong regional accents"
      ],
      "a": 0,
      "p": 4,
@@ -2049,9 +2049,9 @@ ZB.chapters.push({
      "q": "The most common cursor-key layout is:",
      "o": [
       "an inverted “T”",
-      "a circle",
-      "a line",
-      "a square"
+      "a full circle",
+      "a straight line",
+      "a square block"
      ],
      "a": 0,
      "p": 1,
@@ -3738,9 +3738,9 @@ ZB.chapters.push({
    "q": "Abowd and Beale’s framework has:",
    "o": [
     "4 parts each with its own language",
-    "3 parts",
-    "7 stages",
-    "2 gulfs only"
+    "3 parts sharing one common language",
+    "7 stages of action and evaluation",
+    "2 gulfs only, execution and evaluation"
    ],
    "a": 0,
    "e": ""
@@ -4348,9 +4348,9 @@ ZB.chapters.push({
    "q": "Multimodal systems use:",
    "o": [
     "multiple human communication channels",
-    "one channel",
-    "one medium",
-    "no input"
+    "one channel of human communication",
+    "one medium for all input and output",
+    "no direct input from the human user at all"
    ],
    "a": 0,
    "e": ""
@@ -6394,9 +6394,9 @@ ZB.chapters.push({
    "q": "A prototype is:",
    "o": [
     "a limited representation users can interact with",
-    "the final product",
-    "a requirements list",
-    "a questionnaire"
+    "the final product delivered to all of the users",
+    "a requirements list written by the designers",
+    "a questionnaire given to users after release"
    ],
    "a": 0,
    "e": ""
@@ -8389,9 +8389,9 @@ ZB.chapters.push({
    "q": "Hierarchical models deal with:",
    "o": [
     "formulation of goals and tasks",
-    "motor timing",
-    "grammar only",
-    "screen layout"
+    "motor timing of user actions",
+    "grammar of the dialogue only",
+    "screen layout and visual design"
    ],
    "a": 0,
    "e": ""
@@ -9136,9 +9136,9 @@ ZB.examSets = [
         "q": "Speech recognition is most successful with:",
         "o": [
          "a single user and a limited vocabulary",
-         "many speakers and a large vocabulary",
-         "background noise",
-         "strong accents"
+         "many different speakers and a large vocabulary",
+         "a lot of background noise in the room",
+         "speakers with strong regional accents"
         ],
         "a": 0,
         "e": "From the slides."
@@ -9401,9 +9401,9 @@ ZB.examSets = [
         "q": "The three major issues of concern in HCI goals are the people, the computer and:",
         "o": [
          "the tasks that are performed",
-         "the price",
-         "the network",
-         "the programming language"
+         "the price of the hardware",
+         "the network between the devices",
+         "the programming language used"
         ],
         "a": 0,
         "e": "PEOPLE use COMPUTER to accomplish WORK."
@@ -9451,9 +9451,9 @@ ZB.examSets = [
         "q": "The most common cursor-key layout is:",
         "o": [
          "an inverted “T”",
-         "a circle",
-         "a line",
-         "a square"
+         "a full circle",
+         "a straight line",
+         "a square block"
         ],
         "a": 0,
         "e": "From the slides."
@@ -11205,9 +11205,9 @@ ZB.examSets = [
         "q": "The most common cursor-key layout is:",
         "o": [
          "an inverted “T”",
-         "a circle",
-         "a line",
-         "a square"
+         "a full circle",
+         "a straight line",
+         "a square block"
         ],
         "a": 0,
         "e": "From the slides."

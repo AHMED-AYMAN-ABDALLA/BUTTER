@@ -622,8 +622,8 @@ ZB.chapters.push({
      "o": [
       "left out",
       "added at length",
-      "put in the subject",
-      "attached as a file"
+      "in the subject",
+      "attached"
      ],
      "a": 0,
      "p": 0,
@@ -793,8 +793,8 @@ ZB.chapters.push({
      "q": "Which is NOT acceptable in a formal salutation?",
      "o": [
       "Hey Ahmed,",
-      "Dear Dr. [Last name],",
-      "سعادة الدكتور/ [الاسم]",
+      "Dear Dr. Ali,",
+      "سعادة د. [الاسم]",
       "Dear Prof. Smith,"
      ],
      "a": 0,
@@ -860,8 +860,8 @@ ZB.chapters.push({
      "q": "When writing an email to connect with faculty, the email should be:",
      "o": [
       "no more than 2–3 short paragraphs",
-      "at least 6 paragraphs",
-      "one word",
+      "at least 6 detailed paragraphs",
+      "one word only, with no greeting",
       "a full CV pasted in the body"
      ],
      "a": 0,
@@ -1024,9 +1024,9 @@ ZB.chapters.push({
    "q": "Which should you avoid in an academic email?",
    "o": [
     "abbreviations, emoticons and text shortcuts",
-    "a clear subject",
-    "a closing",
-    "a polite request"
+    "a clear subject that states the purpose",
+    "a closing with your name and details",
+    "a polite request with a short thank-you"
    ],
    "a": 0,
    "e": "Slide 9."
@@ -1189,9 +1189,9 @@ ZB.chapters.push({
      "q": "Which source has the latest work?",
      "o": [
       "major conferences",
-      "journals",
-      "textbooks",
-      "newspapers"
+      "peer-reviewed journals",
+      "published textbooks",
+      "daily newspapers"
      ],
      "a": 0,
      "p": 0,
@@ -1217,9 +1217,9 @@ ZB.chapters.push({
      "q": "ACM Computing Surveys and IEEE Spectrum are examples of:",
      "o": [
       "survey / overview papers",
-      "technical reports",
-      "patents and claims",
-      "master’s theses"
+      "internal technical reports",
+      "patents and their claims",
+      "master’s and PhD theses"
      ],
      "a": 0,
      "p": 0,
@@ -1597,9 +1597,9 @@ ZB.chapters.push({
      "q": "In the three-pass approach, at the end of the first pass you should answer:",
      "o": [
       "the five Cs",
-      "the IMRAD questions",
+      "the IMRAD parts",
       "the impact factor",
-      "the reference style"
+      "the citation style"
      ],
      "a": 0,
      "p": 0,
@@ -1690,9 +1690,9 @@ ZB.chapters.push({
      "q": "For papers you may want to improve on, you should:",
      "o": [
       "read the entire paper carefully",
-      "read the title only",
-      "skip the method",
-      "read the references only"
+      "read the title and abstract only",
+      "skip the method and results",
+      "read the references list only"
      ],
      "a": 0,
      "p": 0,
@@ -2090,9 +2090,9 @@ ZB.chapters.push({
    "q": "Which source has the latest work?",
    "o": [
     "major conferences",
-    "journals",
-    "textbooks",
-    "newspapers"
+    "peer-reviewed journals",
+    "published textbooks",
+    "daily newspapers"
    ],
    "a": 0,
    "e": ""
@@ -2675,9 +2675,9 @@ ZB.chapters.push({
    "q": "A direct quotation citation in Harvard includes:",
    "o": [
     "author, year and page number",
-    "only the title",
-    "only the year",
-    "the publisher only"
+    "only the title of the book",
+    "only the year of publication",
+    "the publisher and city only"
    ],
    "a": 0,
    "e": ""
@@ -3251,9 +3251,9 @@ ZB.chapters.push({
      "q": "Quotations should be used:",
      "o": [
       "sparingly",
-      "in every paragraph",
+      "in each section",
       "without citation",
-      "instead of paraphrases always"
+      "frequently"
      ],
      "a": 0,
      "p": 0,
@@ -6180,9 +6180,9 @@ ZB.chapters.push({
    "q": "E-posters are also named:",
    "o": [
     "Digital Interactive Poster Presentation (DIIP)",
-    "Digital Image Poster Panel (DIPP)",
-    "Electronic Paper Board (EPB)",
-    "Interactive Oral Presentation (IOP)"
+    "Digital Image Poster Panel Display (DIPPD)",
+    "Electronic Paper Board Presentation (EPBP)",
+    "Interactive Oral Poster Presentation (IOPP)"
    ],
    "a": 0,
    "e": ""
@@ -6192,9 +6192,9 @@ ZB.chapters.push({
    "q": "In an E-poster, the task of the author is to:",
    "o": [
     "answer questions from visitors and provide further details on request",
-    "read the poster aloud to everyone",
-    "stay away from the poster",
-    "print copies for visitors"
+    "read the poster text aloud to every visitor who stops at the screen",
+    "stay away from the poster so that visitors can read it on their own",
+    "print paper copies of the poster for visitors to take home with them"
    ],
    "a": 0,
    "e": ""
@@ -6228,9 +6228,9 @@ ZB.chapters.push({
    "q": "Which is NOT one of the standard poster ideas that still apply to e-posters?",
    "o": [
     "Use as many colours and effects as possible",
-    "Large clear font",
-    "Choose colors carefully",
-    "Logical flow"
+    "Large clear font readable from a distance",
+    "Choose colors carefully and keep them consistent",
+    "Logical flow of content from start to end"
    ],
    "a": 0,
    "e": ""
@@ -7949,9 +7949,9 @@ ZB.chapters.push({
    "q": "The content font should be no less than:",
    "o": [
     "18–30 points, depending on font type",
-    "8–10 points",
-    "60 points",
-    "5 points"
+    "8–10 points, the same as in a document",
+    "60 points, the same size as the title",
+    "5 points, to fit more text on screen"
    ],
    "a": 0,
    "e": ""
@@ -9041,9 +9041,9 @@ ZB.examSets = [
         "q": "Quotations should be used:",
         "o": [
          "sparingly",
-         "in every paragraph",
+         "in each section",
          "without citation",
-         "instead of paraphrases always"
+         "frequently"
         ],
         "a": 0,
         "e": "Slide 18."

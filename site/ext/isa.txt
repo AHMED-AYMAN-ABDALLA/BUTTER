@@ -627,9 +627,9 @@ ZB.chapters.push({
      "q": "The key challenge of integration is:",
      "o": [
       "compatibility and interoperability",
-      "cost and budget planning",
-      "user interface design",
-      "hardware speed and memory"
+      "cost and budget planning for the system",
+      "user interface design and layout",
+      "hardware speed and memory size"
      ],
      "a": 0,
      "p": 4,
@@ -677,9 +677,9 @@ ZB.chapters.push({
      "q": "Which of the following describes modern systems according to the slides?",
      "o": [
       "Distributed, data-driven and real-time",
-      "Standalone and offline only",
-      "Single-user, on one device",
-      "Hardware-only, no software"
+      "Standalone and offline only, with no network",
+      "Single-user, running on one local device",
+      "Hardware-only, with no software layer"
      ],
      "a": 0,
      "p": 1,
@@ -1093,8 +1093,8 @@ ZB.chapters.push({
    "o": [
     "communication mechanism",
     "communication standard",
-    "accelerator",
-    "sensor"
+    "processing accelerator",
+    "sensor component"
    ],
    "a": 0,
    "e": "Mechanisms: buses, interrupts, DMA, shared memory, interconnects."
@@ -1741,9 +1741,9 @@ ZB.chapters.push({
    "q": "In a layered architecture, when a layer interface changes:",
    "o": [
     "only the adjacent layer is affected",
-    "all layers must change",
-    "the database must change",
-    "nothing works"
+    "all layers in the system must change",
+    "the database schema must change too",
+    "nothing works until it is rebuilt"
    ],
    "a": 0,
    "e": ""
@@ -3018,9 +3018,9 @@ ZB.chapters.push({
    "q": "Running DLLs under COM+ on a separate computer helps to:",
    "o": [
     "distribute the workload and increase simultaneous users",
-    "remove the database",
-    "avoid all overhead",
-    "replace the UI"
+    "remove the need for a database in the data layer",
+    "avoid all overhead of remote calls between computers",
+    "replace the UI with COM+ components on the server"
    ],
    "a": 0,
    "e": ""
@@ -3519,9 +3519,9 @@ ZB.chapters.push({
      "q": "Which pattern is recommended when building an application with Silverlight?",
      "o": [
       "Presentation Model (MVVM)",
-      "Pipe and filter",
-      "Singleton pattern",
-      "Repository pattern"
+      "Pipe and filter pattern",
+      "Singleton object pattern",
+      "Repository pattern for data"
      ],
      "a": 0,
      "p": 0,
@@ -3670,9 +3670,9 @@ ZB.chapters.push({
    "q": "Which guideline belongs to navigation?",
    "o": [
     "Use wizards to navigate between forms in a predictable way",
-    "Use salted hashes",
-    "Use stored procedures",
-    "Use TCP"
+    "Use salted hashes to store user passwords in a safe way",
+    "Use stored procedures to access data in the database layer",
+    "Use TCP for communication between the layers of the app"
    ],
    "a": 0,
    "e": ""
@@ -3856,9 +3856,9 @@ ZB.chapters.push({
      "q": "Business entities are used to:",
      "o": [
       "pass data between components",
-      "draw the UI",
-      "store logs",
-      "route network packets"
+      "draw the UI of the application",
+      "store logs of user actions",
+      "route network packets between layers"
      ],
      "a": 0,
      "p": 0,
@@ -4081,9 +4081,9 @@ ZB.chapters.push({
      "q": "Kerberos is an example of an:",
      "o": [
       "authentication mechanism",
-      "authorization role",
-      "cache",
-      "workflow"
+      "authorization role for users",
+      "cache for session data",
+      "workflow of business tasks"
      ],
      "a": 0,
      "p": 0,
@@ -4286,9 +4286,9 @@ ZB.chapters.push({
    "q": "Which is a common business entities mistake?",
    "o": [
     "Choosing incorrect data formats for your business entities",
-    "Using custom classes",
-    "Passing data between components",
-    "Representing products and orders"
+    "Using custom classes to represent business entities",
+    "Passing data between components of different layers",
+    "Representing products and orders as business entities"
    ],
    "a": 0,
    "e": ""
@@ -4960,9 +4960,9 @@ ZB.chapters.push({
    "q": "Using optimistic concurrency with nonvolatile data helps to:",
    "o": [
     "avoid the overhead of locking database rows",
-    "increase locks",
-    "disable pooling",
-    "store BLOBs"
+    "increase the number of locks on database rows",
+    "disable connection pooling for the database",
+    "store large BLOBs directly in database tables"
    ],
    "a": 0,
    "e": ""
@@ -5119,9 +5119,9 @@ ZB.chapters.push({
      "q": "A service should never expose:",
      "o": [
       "internal entities used by the business layer",
-      "its public service interface",
-      "its published data contracts",
-      "its endpoint address and port"
+      "its public service interface for consumers",
+      "its published data contracts for clients",
+      "its endpoint address and port to consumers"
      ],
      "a": 0,
      "p": 2,
@@ -5416,9 +5416,9 @@ ZB.chapters.push({
      "q": "SOAP is much better suited to implementing:",
      "o": [
       "an interface between layers of an application",
-      "public services for unknown consumers",
-      "static web pages",
-      "file storage"
+      "public services for unknown external consumers",
+      "static web pages shown to users in a browser",
+      "file storage on the application server"
      ],
      "a": 0,
      "p": 0,
@@ -5553,9 +5553,9 @@ ZB.chapters.push({
    "q": "Within the service layer, which components translate data formats between business entities and data contracts?",
    "o": [
     "Translator components",
-    "UI components",
-    "Service agents",
-    "Data classes"
+    "UI process components",
+    "Service agent components",
+    "Data access components"
    ],
    "a": 0,
    "e": ""
@@ -5597,9 +5597,9 @@ ZB.chapters.push({
    "q": "The service layer resides:",
    "o": [
     "below the presentation layer and above the domain layer",
-    "below the data layer",
-    "above the presentation layer",
-    "inside the database"
+    "below the data layer and the business domain layer",
+    "above the presentation layer and the user interface",
+    "inside the database together with the stored procedures"
    ],
    "a": 0,
    "e": ""
@@ -5701,9 +5701,9 @@ ZB.chapters.push({
      "q": "With RPC, the caller and the called procedure behave as if they are on the same machine. This is called:",
      "o": [
       "location transparency",
-      "load balancing",
-      "idempotency",
-      "pooling"
+      "load balancing of calls",
+      "idempotency of operations",
+      "connection pooling"
      ],
      "a": 0,
      "p": 0,
@@ -6206,9 +6206,9 @@ ZB.chapters.push({
    "q": "Higher-level communication technologies simplify communication by:",
    "o": [
     "abstracting low-level networking details such as sockets",
-    "removing the network",
-    "using only sockets",
-    "avoiding protocols"
+    "removing the network completely from the system design",
+    "using only raw sockets for every message between systems",
+    "avoiding protocols such as TCP and HTTP in the application"
    ],
    "a": 0,
    "e": ""
@@ -6797,9 +6797,9 @@ ZB.chapters.push({
    "q": "Which is the correct chain from architecture to implementation?",
    "o": [
     "Web services define, middleware manages, integrative coding implements",
-    "Middleware defines, web services implement, coding manages",
-    "Coding defines, middleware implements, web services manage",
-    "None of these"
+    "Middleware defines, web services implement, integrative coding manages",
+    "Integrative coding defines, middleware implements, web services manage",
+    "None of these, because architecture and implementation are one step"
    ],
    "a": 0,
    "e": ""
@@ -7256,9 +7256,9 @@ ZB.chapters.push({
      "q": "Before external systems accept XML, the receiver validates required elements, order and:",
      "o": [
       "required attributes",
-      "font sizes",
-      "network speed",
-      "passwords"
+      "font sizes of the text",
+      "the network speed",
+      "user login passwords"
      ],
      "a": 0,
      "p": 0,
@@ -7528,9 +7528,9 @@ ZB.examSets = [
         "q": "The key challenge of integration is:",
         "o": [
          "compatibility and interoperability",
-         "cost and budget planning",
-         "user interface design",
-         "hardware speed and memory"
+         "cost and budget planning for the system",
+         "user interface design and layout",
+         "hardware speed and memory size"
         ],
         "a": 0,
         "e": "“Integration key challenge: compatibility and interoperability.”"
@@ -7540,9 +7540,9 @@ ZB.examSets = [
         "q": "Which of the following describes modern systems according to the slides?",
         "o": [
          "Distributed, data-driven and real-time",
-         "Standalone and offline only",
-         "Single-user, on one device",
-         "Hardware-only, no software"
+         "Standalone and offline only, with no network",
+         "Single-user, running on one local device",
+         "Hardware-only, with no software layer"
         ],
         "a": 0,
         "e": "Distributed, data-driven, cloud-connected, heterogeneous, real-time."
@@ -8881,9 +8881,9 @@ ZB.examSets = [
         "q": "A service should never expose:",
         "o": [
          "internal entities used by the business layer",
-         "its public service interface",
-         "its published data contracts",
-         "its endpoint address and port"
+         "its public service interface for consumers",
+         "its published data contracts for clients",
+         "its endpoint address and port to consumers"
         ],
         "a": 0,
         "e": "Slide 4."
@@ -8917,9 +8917,9 @@ ZB.examSets = [
         "q": "Before external systems accept XML, the receiver validates required elements, order and:",
         "o": [
          "required attributes",
-         "font sizes",
-         "network speed",
-         "passwords"
+         "font sizes of the text",
+         "the network speed",
+         "user login passwords"
         ],
         "a": 0,
         "e": "XML validation with DTD."
@@ -9060,9 +9060,9 @@ ZB.examSets = [
         "q": "The key challenge of integration is:",
         "o": [
          "compatibility and interoperability",
-         "cost and budget planning",
-         "user interface design",
-         "hardware speed and memory"
+         "cost and budget planning for the system",
+         "user interface design and layout",
+         "hardware speed and memory size"
         ],
         "a": 0,
         "e": "“Integration key challenge: compatibility and interoperability.”"

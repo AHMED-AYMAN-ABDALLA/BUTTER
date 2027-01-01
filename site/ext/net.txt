@@ -3470,9 +3470,9 @@ ZB.chapters.push({
    "q": "Which statement is true about SSL?",
    "o": [
     "It provides an encrypted TCP connection at the application layer",
-    "It is a network-layer protocol",
-    "It replaces IP",
-    "It is used only with UDP"
+    "It is a network-layer protocol that encrypts every IP datagram",
+    "It replaces IP as the main addressing protocol of the Internet",
+    "It is used only with UDP to provide fast encrypted datagrams"
    ],
    "a": 0,
    "e": ""
@@ -6675,9 +6675,9 @@ ZB.chapters.push({
    "q": "Which statement is true about NAT?",
    "o": [
     "Devices inside are not explicitly addressable from outside",
-    "It needs a new public IP per device",
-    "It works only with UDP",
-    "It removes the need for ports"
+    "It needs a new public IP address for every device in the network",
+    "It works only with UDP traffic and cannot translate TCP ports",
+    "It removes the need for port numbers in transport segments"
    ],
    "a": 0,
    "e": ""
@@ -6731,9 +6731,9 @@ ZB.chapters.push({
    "q": "In ICMP, type 3 code 3 means:",
    "o": [
     "Destination port unreachable",
-    "Echo request",
-    "TTL expired",
-    "Bad IP header"
+    "Echo request sent by ping",
+    "TTL expired at a router",
+    "Bad IP header in the datagram"
    ],
    "a": 0,
    "e": ""
@@ -8173,9 +8173,9 @@ ZB.chapters.push({
      "q": "Trudy faking the source address in a packet is called:",
      "o": [
       "Impersonation (spoofing)",
-      "Hijacking",
-      "Eavesdropping",
-      "Denial of service"
+      "Hijacking (taking over)",
+      "Eavesdropping (sniffing)",
+      "Denial of service (DoS)"
      ],
      "a": 0,
      "p": 0,
@@ -8541,9 +8541,9 @@ ZB.chapters.push({
    "q": "Which IPsec service prevents an attacker from resending captured packets?",
    "o": [
     "Replay attack prevention",
-    "Confidentiality",
-    "Fragmentation",
-    "Routing"
+    "Confidentiality of data",
+    "Datagram fragmentation",
+    "Secure routing of packets"
    ],
    "a": 0,
    "e": ""
@@ -8587,9 +8587,9 @@ ZB.chapters.push({
    "q": "In SSL, why are the last two handshake messages encrypted MACs?",
    "o": [
     "To detect tampering with the handshake",
-    "To speed up the connection",
-    "To pick the TCP port",
-    "To compress data"
+    "To speed up the TCP connection setup",
+    "To pick the TCP port for the session",
+    "To compress data before it is sent"
    ],
    "a": 0,
    "e": ""
@@ -8946,9 +8946,9 @@ ZB.chapters.push({
    "q": "The SNMP mode in which the manager asks and the agent replies is:",
    "o": [
     "Request/response",
-    "Trap",
-    "Flooding",
-    "Broadcast"
+    "Trap messages",
+    "Flooding mode",
+    "Broadcast mode"
    ],
    "a": 0,
    "e": ""
@@ -10132,9 +10132,9 @@ ZB.examSets = [
         "q": "Which of the following is a proper description of rdt2.2?",
         "o": [
          "A NAK-free protocol that ACKs the last packet received OK",
-         "A protocol with a countdown timer for loss",
-         "A protocol for a perfectly reliable channel",
-         "A pipelined protocol with cumulative ACKs"
+         "A protocol that adds a countdown timer for packet loss",
+         "A protocol for a perfectly reliable underlying channel",
+         "A pipelined protocol with cumulative ACKs (Go-Back-N)"
         ],
         "a": 0,
         "e": "Chapter 3 slides."
@@ -10144,9 +10144,9 @@ ZB.examSets = [
         "q": "A UDP socket at the destination is identified by:",
         "o": [
          "The destination port number only",
-         "The 4-tuple",
-         "The source IP only",
-         "The checksum"
+         "The 4-tuple of IPs and port numbers",
+         "The source IP address and port",
+         "The checksum in the UDP header"
         ],
         "a": 0,
         "e": "Chapter 3 slides."
@@ -10216,9 +10216,9 @@ ZB.examSets = [
         "q": "A TCP sender receives three duplicate ACKs for the same data. It:",
         "o": [
          "Resends the smallest unACKed segment without waiting for the timeout",
-         "Closes the connection",
-         "Doubles cwnd",
-         "Waits for the timeout"
+         "Closes the connection and starts a new three-way handshake with the receiver",
+         "Doubles cwnd immediately and keeps sending new segments",
+         "Waits for the timeout before resending any unACKed segment"
         ],
         "a": 0,
         "e": "Chapter 3 slides."
@@ -12008,9 +12008,9 @@ ZB.examSets = [
         "q": "A switch receives a frame whose destination MAC is not in its table. It:",
         "o": [
          "Floods it on all interfaces except the arriving one",
-         "Drops it",
-         "Sends it to the router",
-         "Sends an ICMP error"
+         "Drops it and waits for the sender to resend the frame",
+         "Sends it to the router to look up the destination IP",
+         "Sends an ICMP error message back to the source host"
         ],
         "a": 0,
         "e": "Chapter 5 slides."

@@ -405,9 +405,9 @@ const CHAPTERS = [
       "q": "Internet security is mainly concerned with...",
       "o": [
        "Protecting information during transmission across networks",
-       "Protecting files stored on a single disk only",
-       "Designing faster networks",
-       "Choosing passwords"
+       "Protecting files stored on a single disk only, inside the device",
+       "Designing faster networks with a higher bandwidth for the users",
+       "Choosing passwords that are easy for the users to remember"
       ],
       "a": 0,
       "e": "أمن الإنترنت يتعلق بحماية المعلومات أثناء نقلها عبر الشبكات، أما حماية الملفات داخل الجهاز فهي أمن الحاسب.",
@@ -1506,8 +1506,8 @@ const CHAPTERS = [
       "q": "What is ciphertext?",
       "o": [
        "The message after encryption",
-       "The key",
-       "The original message",
+       "The key used to encrypt it",
+       "The original message itself",
        "The decryption algorithm"
       ],
       "a": 0,
@@ -2136,8 +2136,8 @@ const CHAPTERS = [
       "q": "Which are the two important requirements of random numbers?",
       "o": [
        "Randomness and unpredictability",
-       "Speed and size",
-       "Length and color",
+       "Speed and size of the numbers",
+       "Length and color of the output",
        "Encryption and decryption"
       ],
       "a": 0,
@@ -2452,9 +2452,9 @@ const CHAPTERS = [
       "q": "In ECB mode, what happens when the same plaintext block appears twice?",
       "o": [
        "It produces the same ciphertext block both times",
-       "It produces a different block each time",
-       "It is skipped",
-       "It is encrypted with a new key"
+       "It produces a different ciphertext block each time",
+       "It is skipped and not encrypted the second time",
+       "It is encrypted with a new key the second time"
       ],
       "a": 0,
       "e": "لأن كل كتلة تُشفَّر بنفس المفتاح بشكل مستقل، تتكرر النتيجة نفسها."
@@ -2475,8 +2475,8 @@ const CHAPTERS = [
       "o": [
        "Long or highly structured messages",
        "Very short random messages only",
-       "No messages",
-       "Only audio"
+       "No messages at all, in any case",
+       "Only audio and video messages"
       ],
       "a": 0,
       "e": "لا يناسب الرسائل الطويلة أو التي تحتوي على أنماط وتكرارات كثيرة."
@@ -2684,9 +2684,9 @@ const CHAPTERS = [
       "q": "In CFB, what is fed back into the shift register?",
       "o": [
        "The resulting ciphertext",
-       "The key",
+       "The secret key itself",
        "The plaintext only",
-       "A random number"
+       "A random number each time"
       ],
       "a": 0,
       "e": "النص المشفر الناتج يُعاد إلى مسجل الإزاحة."
@@ -3149,8 +3149,8 @@ const CHAPTERS = [
       "o": [
        "A fixed-size message digest",
        "A variable-size ciphertext",
-       "A secret key",
-       "A public key"
+       "A secret key for the sender",
+       "A public key for the receiver"
       ],
       "a": 0,
       "e": "مهما كان حجم الرسالة، يكون الناتج ملخصًا ثابت الحجم."
@@ -3397,9 +3397,9 @@ const CHAPTERS = [
       "q": "What replaced SHA-1?",
       "o": [
        "The stronger SHA-2 algorithms",
-       "The older MD5 hash",
-       "The DES block cipher",
-       "The RSA public keys"
+       "The older MD5 hash function",
+       "The DES block cipher standard",
+       "The RSA public key algorithm"
       ],
       "a": 0,
       "e": "تم الانتقال إلى SHA-2 الأكثر أمانًا."
@@ -3419,9 +3419,9 @@ const CHAPTERS = [
       "q": "SHA-3 should replace SHA-2...",
       "o": [
        "Easily, without changing the application",
-       "Only after rewriting applications",
-       "Only for small files",
-       "Only with a secret key"
+       "Only after rewriting all the applications",
+       "Only for small files and short messages",
+       "Only with a secret key shared by the users"
       ],
       "a": 0,
       "e": "من المتطلبات أن تكون بديلة بسهولة دون تغيير التطبيقات."
@@ -3607,9 +3607,9 @@ const CHAPTERS = [
       "q": "What does CCM provide?",
       "o": [
        "Confidentiality and authenticity at the same time",
-       "Only authentication of the sender",
-       "Only confidentiality of the data sent",
-       "Only key exchange between the users"
+       "Only authentication of the sender of the message",
+       "Only confidentiality of the data sent over the network",
+       "Only key exchange between the two users"
       ],
       "a": 0,
       "e": "CCM نمط تشفير موثق: سرية وتحقق من الصحة معًا."
@@ -3881,9 +3881,9 @@ const CHAPTERS = [
       "q": "Which are the three main applications?",
       "o": [
        "Encryption/decryption, digital signature, key exchange",
-       "Hashing, compression and network routing",
-       "Substitution, transposition and stream",
-       "DES, AES and Triple DES (3DES) ciphers"
+       "Hashing, compression and network routing of packets",
+       "Substitution, transposition and stream ciphers",
+       "DES, AES and Triple DES (3DES) block ciphers"
       ],
       "a": 0,
       "e": "الفئات الثلاث الرئيسية: التشفير وفك التشفير، التوقيع الرقمي، تبادل المفاتيح."
@@ -4066,9 +4066,9 @@ const CHAPTERS = [
       "q": "What does a digital signature verify?",
       "o": [
        "Origin, integrity, and non-repudiation",
-       "Only the size of the file",
-       "Only the length of the key",
-       "Only the availability of data"
+       "Only the size of the signed file",
+       "Only the length of the private key",
+       "Only the availability of the data sent"
       ],
       "a": 0,
       "e": "يتحقق من مصدر البيانات وسلامتها وعدم إنكار الموقّع."
@@ -4091,9 +4091,9 @@ const CHAPTERS = [
       "q": "Which algorithm does DSS introduce?",
       "o": [
        "Digital Signature Algorithm (DSA)",
-       "Advanced Encryption Standard",
-       "Diffie-Hellman",
-       "HMAC"
+       "Advanced Encryption Standard (AES)",
+       "Diffie-Hellman key exchange",
+       "Hash-based MAC function (HMAC)"
       ],
       "a": 0,
       "e": "يقدم DSS خوارزمية التوقيع الرقمي DSA."
@@ -4560,9 +4560,9 @@ const CHAPTERS = [
       "q": "In the NIST model, what does the system try to build after the user presents an identity?",
       "o": [
        "Confidence that the identity actually belongs to the person using it",
-       "A new encryption key for the session of the user",
-       "A list of all the other users who use the system",
-       "A plaintext copy of the password of the user"
+       "A new encryption key for the session of the user who logged in",
+       "A list of all the other users who use the system at the same time",
+       "A plaintext copy of the password of the user, stored on the server"
       ],
       "a": 0,
       "e": "النظام يحاول بناء الثقة بأن هذه الهوية تعود فعلًا إلى الشخص الذي يستخدمها، وهذا هو جوهر المصادقة."
@@ -4609,9 +4609,9 @@ const CHAPTERS = [
       "q": "Which of these describes where authentication can take place?",
       "o": [
        "Open networks like the Internet and local networks like a university network",
-       "Only on the Internet, never on any of the local networks",
-       "Only inside a company network, never on the open Internet",
-       "Only at physical doors and gates that have card readers"
+       "Only on the Internet, never on any of the local networks like a company network",
+       "Only inside a company network, never on the open Internet or a university network",
+       "Only at physical doors and gates that have card readers, never on networks"
       ],
       "a": 0,
       "e": "المصادقة تتم عبر الشبكات المفتوحة (الإنترنت) وعبر الشبكات المحلية (جامعة أو شركة).",
@@ -4834,9 +4834,9 @@ const CHAPTERS = [
       "q": "Which role issues the credential (for example a key or an encrypted password) that proves identity?",
       "o": [
        "Credential Service Provider",
-       "Registration Authority",
-       "Verifier",
-       "Relying Party"
+       "Registration Authority (RA)",
+       "Verifier of the identity",
+       "Relying Party (RP)"
       ],
       "a": 0,
       "e": "مزوّد بيانات الاعتماد (Credential Service Provider) هو من يصدر وسيلة الإثبات للشخص بعد أن تؤكد جهة التسجيل هويته.",
@@ -5744,9 +5744,9 @@ const CHAPTERS = [
       "q": "What does the user do with the ticket?",
       "o": [
        "Uses it to request access to other services from the Ticket Granting Server",
-       "Sends it to the attacker so the attacker can get access",
-       "Uses it to encrypt the password again before sending it",
-       "Throws it away right after the first login is complete"
+       "Sends it to the attacker so the attacker can get access to the services",
+       "Uses it to encrypt the password again before sending it to the server",
+       "Throws it away right after the first login to the system is complete"
       ],
       "a": 0,
       "e": "يستخدم المستخدم التذكرة لطلب الوصول إلى الخدمات الأخرى من خادم منح التذاكر."
@@ -5875,9 +5875,9 @@ const CHAPTERS = [
       "q": "What does the symbol || represent?",
       "o": [
        "Concatenation: placing items one after another",
-       "Encryption with a secret key",
-       "A field holding the server name",
-       "A time limit on the tickets"
+       "Encryption of the items with a secret key",
+       "A field holding the name of the server",
+       "A time limit on the tickets that are issued"
       ],
       "a": 0,
       "e": "الرمز || يعني الضم، أي وضع العناصر وراء بعض مثل IDc || TS."
@@ -5911,9 +5911,9 @@ const CHAPTERS = [
       "q": "What is a timestamp (TS) used for?",
       "o": [
        "To show a message is recent and not an old message replayed",
-       "To give the name of the user who sent it",
-       "To store the session key safely in the ticket",
-       "To list the tickets that have been revoked"
+       "To give the name of the user who sent the message to the server",
+       "To store the session key safely inside the ticket for later use",
+       "To list the tickets that have been revoked by the server"
       ],
       "a": 0,
       "e": "الطابع الزمني يساعد على معرفة أن الرسالة حديثة وليست رسالة قديمة أعاد المهاجم إرسالها."
@@ -6479,9 +6479,9 @@ const CHAPTERS = [
       "q": "Which is an environmental shortcoming of Kerberos v4?",
       "o": [
        "Dependence on a specific encryption system",
-       "Password guessing attacks",
-       "Double encryption of tickets",
-       "PCBC encryption mode"
+       "Password guessing attacks on the user accounts",
+       "Double encryption of the tickets issued",
+       "PCBC encryption mode used for messages"
       ],
       "a": 0,
       "e": "الاعتماد على نظام تشفير محدد (DES) من القصور البيئي. أما التشفير المزدوج وPCBC وهجمات كلمات المرور ومفاتيح الجلسات فهي من العيوب التقنية.",
@@ -6787,9 +6787,9 @@ const CHAPTERS = [
       "q": "What solves the public key forgery problem?",
       "o": [
        "The public-key certificate",
-       "A longer password",
-       "A new session key",
-       "A fresh timestamp"
+       "A longer password for users",
+       "A new session key each time",
+       "A fresh timestamp in messages"
       ],
       "a": 0,
       "e": "شهادة المفتاح العام تربط المفتاح بهوية صاحبه وتوقعها جهة موثوقة، فيصعب التزوير."
@@ -7128,9 +7128,9 @@ const CHAPTERS = [
       "q": "What does the Signature field cover?",
       "o": [
        "All the other fields of the certificate",
-       "Only the serial number field",
-       "Only the public key field",
-       "Only the validity period dates"
+       "Only the serial number field of it",
+       "Only the public key field of the certificate user",
+       "Only the validity period dates of it"
       ],
       "a": 0,
       "e": "التوقيع يغطي كل حقول الشهادة الأخرى، ويثبت أنها أصلية ولم يُعبث بها."
@@ -7371,9 +7371,9 @@ const CHAPTERS = [
       "q": "Which is a valid reason to revoke a certificate before it expires?",
       "o": [
        "The user private key is believed to be compromised",
-       "The certificate is about to expire normally",
-       "The user logged in twice",
-       "The directory is full"
+       "The certificate is about to expire normally soon",
+       "The user logged in twice on the same day",
+       "The directory is full and has no more space left"
       ],
       "a": 0,
       "e": "الاشتباه في اختراق المفتاح السري للمستخدم سبب مباشر للإلغاء المبكر، مع سببين آخرين: لم يعد معتمدًا، أو اختراق مفتاح الـ CA."
@@ -8602,9 +8602,9 @@ const CHAPTERS = [
       "q": "What is the Server Write MAC Secret used for?",
       "o": [
        "MAC operations on data sent by the server",
-       "Encrypting data sent by the client",
-       "Identifying the session",
-       "Compressing data"
+       "Encrypting data sent by the client to the server",
+       "Identifying the session between the two sides",
+       "Compressing data before it is sent"
       ],
       "a": 0,
       "e": "مفتاح سري يستخدم للتحقق من سلامة البيانات التي يرسلها الخادم."
@@ -8814,9 +8814,9 @@ const CHAPTERS = [
       "q": "What happens first to the data we want to send?",
       "o": [
        "It is divided into small parts",
-       "It is encrypted first",
-       "A header is added first",
-       "A MAC is added first"
+       "It is encrypted first with the key",
+       "A header is added first to the data",
+       "A MAC is added first to the data"
       ],
       "a": 0,
       "e": "أول خطوة تقسيم البيانات إلى أجزاء صغيرة لتسهيل التعامل معها."
@@ -9092,9 +9092,9 @@ const CHAPTERS = [
       "q": "What does the server do in server_hello with the options sent by the client?",
       "o": [
        "Picks one of each: one version, one encryption method, one compression method",
-       "Accepts all of them and uses them together in the session",
-       "Rejects all of them and closes the connection with an alert",
-       "Sends them back to the client without choosing any of them"
+       "Accepts all of them and uses them together in the same session with the client",
+       "Rejects all of them and closes the connection with an alert sent to the client",
+       "Sends them back to the client without choosing any of them for the session"
       ],
       "a": 0,
       "e": "السيرفر يرد بنفس الأشياء بس يختار منها واحد واحد."
@@ -9255,8 +9255,8 @@ const CHAPTERS = [
       "q": "In Phase 3, when does the client send its certificate?",
       "o": [
        "If it was requested",
-       "Always",
-       "Never",
+       "Always, in every session",
+       "Never, in any session",
        "Only in Phase 4"
       ],
       "a": 0,
@@ -9515,9 +9515,9 @@ const CHAPTERS = [
       "q": "What is an example of the seed?",
       "o": [
        "The random numbers exchanged during the handshake",
-       "The master secret itself",
-       "The server's private key",
-       "The user's own password"
+       "The master secret itself, after it is computed",
+       "The server's private key from its certificate",
+       "The user's own password typed at the login"
       ],
       "a": 0,
       "e": "البذرة بيانات معروفة زي الأرقام العشوائية اللي تبادلوها وقت المصافحة.",
@@ -9529,9 +9529,9 @@ const CHAPTERS = [
       "q": "What do the three dots in the figure mean?",
       "o": [
        "The process continues as needed",
-       "The process stops here",
-       "An error has occurred",
-       "The key is now complete"
+       "The process stops here completely",
+       "An error has occurred in the process",
+       "The key is now complete and final"
       ],
       "a": 0,
       "e": "النقاط الثلاث في الصورة تعني إنها تكمل على حسب الحاجة."
@@ -9743,9 +9743,9 @@ const CHAPTERS = [
       "q": "When can the client send the first HTTP request?",
       "o": [
        "After the TLS handshake is completed",
-       "Before connecting to the port",
-       "Before the ClientHello",
-       "During Phase 1"
+       "Before connecting to the port 443",
+       "Before the ClientHello message is sent",
+       "During Phase 1 of the handshake"
       ],
       "a": 0,
       "e": "بعد انتهاء المصافحة يمكن للعميل إرسال أول طلب لصفحة الويب."
@@ -10065,9 +10065,9 @@ const CHAPTERS = [
       "q": "SSH has become the preferred way to...",
       "o": [
        "Log in to devices remotely",
-       "Issue certificates",
-       "Route IP packets",
-       "Compress files only"
+       "Issue certificates to the users",
+       "Route IP packets between hosts",
+       "Compress and store files only"
       ],
       "a": 0,
       "e": "صار الطريقة المفضلة للدخول على الأجهزة عن بعد ولنقل التطبيقات الرسومية بشكل آمن."
@@ -10076,9 +10076,9 @@ const CHAPTERS = [
       "q": "What did the first version of SSH replace?",
       "o": [
        "TELNET and other old methods that sent data openly",
-       "TLS and SSL protocols used for the web",
-       "HTTPS connections to web servers",
-       "Kerberos for authenticating users"
+       "TLS and SSL protocols that are used for secure web pages",
+       "HTTPS connections to web servers on the Internet",
+       "Kerberos for authenticating the users on a network"
       ],
       "a": 0,
       "e": "الإصدار الأول انعمل عشان يكون بديل لبرنامج تلنت والطرق القديمة اللي كانت ترسل البيانات مكشوفة."
@@ -10646,9 +10646,9 @@ const CHAPTERS = [
       "q": "Why is extra data added?",
       "o": [
        "To complete the packet size",
-       "To hide the sender",
-       "To verify integrity",
-       "To choose the cipher"
+       "To hide the sender of the packet",
+       "To verify integrity of the data",
+       "To choose the cipher for the session"
       ],
       "a": 0,
       "e": "تضاف بيانات إضافية لاستكمال حجم الحزمة."
@@ -10747,9 +10747,9 @@ const CHAPTERS = [
       "q": "In public key authentication, what does the client send with its public key?",
       "o": [
        "A signature created using the client's private key",
-       "Its password, typed in by the user",
-       "The public key of the server",
-       "A certificate request for the CA"
+       "Its password, typed in by the user at the login prompt",
+       "The public key of the server that it connects to",
+       "A certificate request for the CA to sign and return"
       ],
       "a": 0,
       "e": "يرسل العميل مفتاحه العام مع توقيع تم إنشاؤه باستخدام مفتاحه الخاص."
@@ -10860,9 +10860,9 @@ const CHAPTERS = [
       "q": "The Connection Protocol operates on top of...",
       "o": [
        "The SSH Transport Layer Protocol",
-       "The HTTP web protocol",
-       "The TLS Alert Protocol",
-       "The TLS Record Protocol"
+       "The HTTP web protocol for pages",
+       "The TLS Alert Protocol messages",
+       "The TLS Record Protocol layer"
       ],
       "a": 0,
       "e": "يعمل فوق طبقة النقل الآمن ويستخدم الاتصال الآمن الذي تم إنشاؤه."
@@ -10871,9 +10871,9 @@ const CHAPTERS = [
       "q": "What does this protocol allow?",
       "o": [
        "Dividing a single connection into multiple logical channels",
-       "Replacing TCP with a new transport protocol",
-       "Issuing certificates to all of the users",
-       "Choosing the cipher to use for the session"
+       "Replacing TCP with a new transport protocol for the connection",
+       "Issuing certificates to all of the users of the SSH server",
+       "Choosing the cipher to use for the session with the server"
       ],
       "a": 0,
       "e": "يسمح بتقسيم الاتصال الواحد إلى عدة قنوات منطقية."
@@ -10904,9 +10904,9 @@ const CHAPTERS = [
       "q": "What are the three stages of each channel?",
       "o": [
        "Opening the channel, transferring data, closing the channel",
-       "Handshake, record exchange, then the alert",
-       "Compress, encrypt, then send the data",
-       "Request, verify, then allow the access"
+       "Handshake, record exchange, then the alert message to close it",
+       "Compress, encrypt, then send the data over the network link",
+       "Request, verify, then allow the access to the remote server"
       ],
       "a": 0,
       "e": "تمر كل قناة بثلاث مراحل: فتح القناة ثم نقل البيانات ثم إغلاق القناة."

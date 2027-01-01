@@ -1186,9 +1186,9 @@ ZB.chapters.push({
      "q": "Most iterations last about:",
      "o": [
       "2 to 4 weeks",
-      "6 days",
-      "1 year",
-      "1 hour"
+      "only 6 days",
+      "one full year",
+      "a single hour"
      ],
      "a": 0,
      "p": 1,
@@ -1344,9 +1344,9 @@ ZB.chapters.push({
    "q": "Which activity belongs to Core Process 5?",
    "o": [
     "Build, test, and integrate system components",
-    "Obtain approval",
-    "Plan and monitor the project",
-    "Deploy the solution"
+    "Identify the problem and obtain approval",
+    "Plan and monitor the project and its schedule",
+    "Complete system tests and deploy the solution"
    ],
    "a": 0,
    "e": ""
@@ -2089,9 +2089,9 @@ ZB.chapters.push({
      "q": "Which is an executive and internal stakeholder?",
      "o": [
       "Board of directors",
-      "Customers",
-      "Bookkeepers",
-      "Regulators"
+      "External customers",
+      "Company bookkeepers",
+      "Government regulators"
      ],
      "a": 0,
      "p": 0,
@@ -2533,9 +2533,9 @@ ZB.chapters.push({
    "q": "Which is an example of a design constraint?",
    "o": [
     "Specific restrictions for hardware and software",
-    "Ease of use",
-    "Response time",
-    "Business rules"
+    "Ease of use and learnability for end users",
+    "Response time and throughput of the system",
+    "Business rules that the system must enforce"
    ],
    "a": 0,
    "e": ""
@@ -2928,9 +2928,9 @@ ZB.chapters.push({
      "q": "In the user goal technique, users are classified by functional role and by:",
      "o": [
       "organizational level",
-      "salary",
-      "age",
-      "location only"
+      "salary and pay grade",
+      "age and experience",
+      "office location only"
      ],
      "a": 0,
      "p": 0,
@@ -3604,9 +3604,9 @@ ZB.chapters.push({
    "q": "Which is an example of a state event?",
    "o": [
     "Reorder point is reached for an inventory item",
-    "Customer buys a product",
-    "End of month statements",
-    "Customer changes address"
+    "Customer buys a product from the online store",
+    "End of month statements are sent to customers",
+    "Customer changes address in the account profile"
    ],
    "a": 0,
    "e": ""
@@ -3680,9 +3680,9 @@ ZB.chapters.push({
    "q": "Use cases are identified using the user goal technique and the:",
    "o": [
     "Event decomposition technique",
-    "Noun technique",
-    "CRUD technique",
-    "Normalization technique"
+    "Noun technique for classes",
+    "CRUD analysis technique",
+    "Table normalization technique"
    ],
    "a": 0,
    "e": ""
@@ -5072,9 +5072,9 @@ ZB.chapters.push({
    "q": "Which relationship is shown with a hollow triangle pointing to the superclass?",
    "o": [
     "Generalization/specialization",
-    "Aggregation",
-    "Composition",
-    "Association class"
+    "Aggregation (whole-part)",
+    "Composition (strong whole-part)",
+    "Association class relationship"
    ],
    "a": 0,
    "e": ""
@@ -5116,9 +5116,9 @@ ZB.chapters.push({
    "q": "Which are the three types of relationships in class diagrams?",
    "o": [
     "Association, whole-part, generalization/specialization",
-    "Include, extend, use",
-    "Origin, destination, guard",
-    "Binary, unary, ternary"
+    "Include, extend and use relationships between use cases",
+    "Origin state, destination state and guard condition",
+    "Binary, unary and ternary associations between classes"
    ],
    "a": 0,
    "e": ""
@@ -5932,9 +5932,9 @@ ZB.chapters.push({
    "q": "Which models describe use cases in detail?",
    "o": [
     "Use case description, activity diagram and SSD",
-    "ERD only",
-    "State machine diagram only",
-    "Deployment diagram"
+    "An ERD only, showing entities and their keys",
+    "State machine diagram only, for one object",
+    "Deployment diagram of nodes and network links"
    ],
    "a": 0,
    "e": ""
@@ -6083,9 +6083,9 @@ ZB.chapters.push({
      "q": "“Build or buy” is an issue when designing:",
      "o": [
       "the application components",
-      "the database tables",
-      "the user interface",
-      "the environment"
+      "the database tables and keys",
+      "the user interface screens",
+      "the deployment environment"
      ],
      "a": 0,
      "p": 0,
@@ -9145,8 +9145,8 @@ ZB.chapters.push({
      "q": "The first step in designing a relational database from the domain model is to:",
      "o": [
       "Create a table for each class",
-      "Choose data types",
-      "Normalize",
+      "Choose data types for attributes",
+      "Normalize all the tables",
       "Define referential integrity"
      ],
      "a": 0,
@@ -9975,9 +9975,9 @@ ZB.chapters.push({
      "q": "A system test performed to determine whether the system fulfils user requirements is:",
      "o": [
       "User Acceptance Test (UAT)",
-      "Stress test",
-      "Unit test",
-      "Integration test"
+      "Stress test for performance",
+      "Unit test of each module",
+      "Integration test of modules"
      ],
      "a": 0,
      "p": 3,
@@ -10241,9 +10241,9 @@ ZB.chapters.push({
      "q": "An automated tool for tracking source code files and controlling changes to those files is:",
      "o": [
       "Source code control system (SCCS)",
-      "Test case tracking list",
-      "DBMS",
-      "Deployment diagram"
+      "Test case tracking list for testers",
+      "DBMS (database management system)",
+      "Deployment diagram of the system"
      ],
      "a": 0,
      "p": 1,
@@ -10280,9 +10280,9 @@ ZB.chapters.push({
      "q": "A development order that implements input modules first, process modules next and output modules last is:",
      "o": [
       "Input, process, output",
-      "Top-down",
-      "Bottom-up",
-      "Use-case driven"
+      "Top-down development",
+      "Use-case driven development",
+      "Bottom-up development"
      ],
      "a": 0,
      "p": 0,
@@ -10430,9 +10430,9 @@ ZB.chapters.push({
    "q": "Response time and throughput are measured in:",
    "o": [
     "Performance (stress) tests",
-    "Unit tests",
-    "Alpha versions",
-    "Source control"
+    "Unit tests of each module",
+    "Alpha versions of the system",
+    "Source control systems"
    ],
    "a": 0,
    "e": ""

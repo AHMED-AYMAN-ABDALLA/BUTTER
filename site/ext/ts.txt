@@ -5781,9 +5781,9 @@ ZB.chapters.push({
      "q": "IPv4 addresses are made of:",
      "o": [
       "32 bits divided into 4 octets",
-      "128 bits in hexadecimal",
-      "48-bit MAC",
-      "64 bits"
+      "128 bits written in hexadecimal",
+      "48 bits like a MAC address",
+      "64 bits divided into 8 octets"
      ],
      "a": 0,
      "p": 2,
@@ -8588,9 +8588,9 @@ ZB.examSets = [
         "q": "Which skill includes Bash and Csh scripts?",
         "o": [
          "System level programming",
-         "Hardware",
-         "Troubleshooting",
-         "Security"
+         "Hardware configuration",
+         "Troubleshooting problems",
+         "System security policies"
         ],
         "a": 0,
         "e": ""
@@ -8612,9 +8612,9 @@ ZB.examSets = [
         "q": "CPU1: 2.5 GHz with 20 cycles per instruction; CPU2: 1 GHz with 8 cycles. Which is faster?",
         "o": [
          "They are the same (8 ns each)",
-         "CPU1",
-         "CPU2",
-         "Cannot be compared"
+         "CPU1, because 2.5 GHz is higher",
+         "CPU2, because it needs fewer cycles",
+         "Cannot be compared from this data"
         ],
         "a": 0,
         "e": ""
@@ -8672,9 +8672,9 @@ ZB.examSets = [
         "q": "Which is a disadvantage of data mining?",
         "o": [
          "It is computationally challenging",
-         "Data is readily available",
-         "It helps decisions",
-         "It finds new information"
+         "Data is readily available for it",
+         "It helps in making decisions",
+         "It finds new and useful information"
         ],
         "a": 0,
         "e": ""

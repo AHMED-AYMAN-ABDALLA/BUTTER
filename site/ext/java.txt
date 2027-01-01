@@ -4690,7 +4690,7 @@ public class ReadClients {
   ['Reading past the end of a file with nextInt() causes:',['NoSuchElementException','null','0','an empty string'],0,A('ما فيه بيانات.','No data left.'),'sl'],
   ['Reading the token "abc" with nextInt() causes:',['InputMismatchException','NumberFormatException','0','ArithmeticException'],0,A('النوع ما يطابق.','The type does not match.'),'sl'],
   ['Which loop reads every number until end of file?',['while (in.hasNext()) n = in.nextInt();','while (in.nextInt()) n = in.next();','for (;;) in.close();','while (in != null) in.nextInt();'],0,A('hasNext.','hasNext.'),'sl'],
-  ['printf("%10s", "Bob") prints Bob:',['right-aligned in 10 positions','left-aligned in 10 positions','10 times','with 10 decimals'],0,A('عرض 10 يمين.','Width 10, right.'),'sl'],
+  ['printf("%10s", "Bob") prints Bob:',['right-aligned in 10 positions','left-aligned in 10 positions','10 times on the same line','with 10 decimal places shown'],0,A('عرض 10 يمين.','Width 10, right.'),'sl'],
   ['You should call input.close() after reading because:',['it releases the file','it saves the file','it deletes the file','Java requires it to compile'],0,A('يحرر الملف.','It releases the file.'),'sl']],
  task:{kind:'java',prompt:A('الملف scores.txt فيه درجات (أرقام صحيحة). اقرأها كلها واطبع عددها ومتوسطها بخانتين:\nCount = 5, Average = 76.40','The file scores.txt holds integer scores. Read them all and print the count and average with 2 decimals:\nCount = 5, Average = 76.40'),
   starter:`import java.nio.file.Paths;
@@ -9012,7 +9012,7 @@ public class ReadClients {
   ['Reading past the end of a file with nextInt() causes:',['NoSuchElementException','null','0','an empty string'],0,A('ما فيه بيانات.','No data left.'),'sl'],
   ['Reading the token "abc" with nextInt() causes:',['InputMismatchException','NumberFormatException','0','ArithmeticException'],0,A('النوع ما يطابق.','The type does not match.'),'sl'],
   ['Which loop reads every number until end of file?',['while (in.hasNext()) n = in.nextInt();','while (in.nextInt()) n = in.next();','for (;;) in.close();','while (in != null) in.nextInt();'],0,A('hasNext.','hasNext.'),'sl'],
-  ['printf("%10s", "Bob") prints Bob:',['right-aligned in 10 positions','left-aligned in 10 positions','10 times','with 10 decimals'],0,A('عرض 10 يمين.','Width 10, right.'),'sl'],
+  ['printf("%10s", "Bob") prints Bob:',['right-aligned in 10 positions','left-aligned in 10 positions','10 times on the same line','with 10 decimal places shown'],0,A('عرض 10 يمين.','Width 10, right.'),'sl'],
   ['You should call input.close() after reading because:',['it releases the file','it saves the file','it deletes the file','Java requires it to compile'],0,A('يحرر الملف.','It releases the file.'),'sl']],
  task:{kind:'java',prompt:A('الملف scores.txt فيه درجات (أرقام صحيحة). اقرأها كلها واطبع عددها ومتوسطها بخانتين:\nCount = 5, Average = 76.40','The file scores.txt holds integer scores. Read them all and print the count and average with 2 decimals:\nCount = 5, Average = 76.40'),
   starter:`import java.nio.file.Paths;

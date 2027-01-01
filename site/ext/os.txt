@@ -4128,8 +4128,8 @@ ZB.chapters.push({
      "o": [
       "distributed processing",
       "multiprogramming",
-      "paging",
-      "caching"
+      "virtual memory paging",
+      "disk block caching"
      ],
      "a": 0,
      "p": 0,
@@ -4356,9 +4356,9 @@ ZB.chapters.push({
      "q": "Processes that know each other's IDs and communicate are ______.",
      "o": [
       "directly aware of each other",
-      "unaware of each other",
-      "indirectly aware",
-      "independent"
+      "completely unaware of each other",
+      "indirectly aware of each other",
+      "independent of each other"
      ],
      "a": 0,
      "p": 0,
@@ -4539,9 +4539,9 @@ ZB.chapters.push({
      "q": "The compare&swap instruction is also called ______.",
      "o": [
       "compare and exchange",
-      "test and print",
-      "swap and wait",
-      "exchange only"
+      "test and print only",
+      "swap and wait loop",
+      "exchange only once"
      ],
      "a": 0,
      "p": 0,
@@ -5376,9 +5376,9 @@ ZB.chapters.push({
      "q": "In the producer/consumer problem, ______ may access the buffer at any one time.",
      "o": [
       "only one producer or consumer",
-      "all producers",
-      "all consumers",
-      "any number of processes"
+      "all producers at the same time",
+      "all consumers at the same time",
+      "any number of processes together"
      ],
      "a": 0,
      "p": 0,
@@ -8100,9 +8100,9 @@ ZB.chapters.push({
      "q": "A drawback of ordinary page tables is that their size is proportional to ______.",
      "o": [
       "the virtual address space",
-      "the number of frames",
-      "the disk size",
-      "the TLB size"
+      "the number of physical frames",
+      "the size of the swap disk",
+      "the number of TLB entries"
      ],
      "a": 0,
      "p": 0,
@@ -8504,9 +8504,9 @@ ZB.chapters.push({
      "q": "Segmentation simplifies the handling of ______.",
      "o": [
       "growing data structures",
-      "fixed arrays only",
-      "disk sectors",
-      "interrupts"
+      "fixed-size arrays only",
+      "disk sectors and tracks",
+      "hardware interrupts"
      ],
      "a": 0,
      "p": 0,
@@ -9603,9 +9603,9 @@ ZB.chapters.push({
      "q": "Transfer time is ______.",
      "o": [
       "the time taken to transfer the data",
-      "the arm movement time",
-      "the waiting in the ready queue",
-      "the boot time"
+      "the arm movement time to the track",
+      "the waiting time in the ready queue",
+      "the boot time of the operating system"
      ],
      "a": 0,
      "p": 0,
@@ -13992,8 +13992,8 @@ ZB.chapters.push({
      "o": [
       "lines that do not match",
       "only the first match",
-      "line numbers",
-      "nothing"
+      "line numbers of matches",
+      "nothing on the screen"
      ],
      "a": 0,
      "p": 0,
@@ -17204,9 +17204,9 @@ ZB.examSets = [
         "q": "command > out.txt ______.",
         "o": [
          "overwrites out.txt with the output",
-         "appends to out.txt",
-         "reads input from out.txt",
-         "deletes out.txt"
+         "appends the output to out.txt",
+         "reads the command input from out.txt",
+         "deletes out.txt before the command runs"
         ],
         "a": 0,
         "e": "> overwrite, >> append."
@@ -17216,9 +17216,9 @@ ZB.examSets = [
         "q": "command >> out.txt ______.",
         "o": [
          "appends the output to out.txt",
-         "overwrites out.txt",
-         "sends errors only",
-         "pipes to out.txt"
+         "overwrites out.txt with the output",
+         "sends only the errors to out.txt",
+         "pipes the output to out.txt as input"
         ],
         "a": 0,
         "e": ">> append."
@@ -17228,9 +17228,9 @@ ZB.examSets = [
         "q": "The pipe | ______.",
         "o": [
          "sends the output of one command as input to the next",
-         "runs commands in background",
-         "redirects to a file",
-         "comments a line"
+         "runs the commands in the background one after another",
+         "redirects the output of a command to a file on disk",
+         "comments out the rest of the line in a script"
         ],
         "a": 0,
         "e": "cmd1 | cmd2."
@@ -17240,9 +17240,9 @@ ZB.examSets = [
         "q": "ls | wc -l prints ______.",
         "o": [
          "the number of entries listed by ls",
-         "the size of the directory",
-         "the longest file name",
-         "nothing"
+         "the total size of the directory",
+         "the longest file name in the list",
+         "nothing, since wc needs a file"
         ],
         "a": 0,
         "e": "One line per entry."
@@ -17264,9 +17264,9 @@ ZB.examSets = [
         "q": "kill 1234 ______.",
         "o": [
          "sends a terminate signal to process 1234",
-         "deletes file 1234",
-         "creates process 1234",
-         "lists process 1234"
+         "deletes the file named 1234 from the disk",
+         "creates a new process with ID 1234",
+         "lists the details of process 1234"
         ],
         "a": 0,
         "e": "kill PID."
@@ -17412,9 +17412,9 @@ ZB.examSets = [
         "q": "Adding & at the end of a command ______.",
         "o": [
          "runs it in the background",
-         "runs it twice",
-         "makes it executable",
-         "comments it out"
+         "runs it twice in a row",
+         "makes the file executable",
+         "comments it out of the script"
         ],
         "a": 0,
         "e": "Background job."
@@ -17472,9 +17472,9 @@ ZB.examSets = [
         "q": "[ -f data.txt ] is true when ______.",
         "o": [
          "data.txt exists and is a regular file",
-         "data.txt is a directory",
-         "data.txt is empty",
-         "data.txt is executable only"
+         "data.txt exists and is a directory",
+         "data.txt is empty, whatever its type",
+         "data.txt is executable by the user only"
         ],
         "a": 0,
         "e": "-f regular file, -d directory, -e exists."
@@ -17728,9 +17728,9 @@ ZB.examSets = [
         "q": "touch new.txt ______.",
         "o": [
          "creates an empty file (or updates its time)",
-         "deletes new.txt",
-         "opens an editor",
-         "prints new.txt"
+         "deletes new.txt from the current directory",
+         "opens new.txt in a text editor for writing",
+         "prints the contents of new.txt to the screen"
         ],
         "a": 0,
         "e": "touch."
@@ -17752,9 +17752,9 @@ ZB.examSets = [
         "q": "sort names.txt ______.",
         "o": [
          "prints the lines of names.txt in sorted order",
-         "deletes duplicate files",
-         "renames the file",
-         "counts the lines"
+         "deletes duplicate files from the directory",
+         "renames the files of the folder alphabetically",
+         "counts the lines, words and characters in names.txt"
         ],
         "a": 0,
         "e": "sort orders lines (alphabetically by default)."
@@ -17800,9 +17800,9 @@ ZB.examSets = [
         "q": "echo $HOME prints ______.",
         "o": [
          "the path of your home directory",
-         "the word HOME",
-         "the current directory",
-         "the user name"
+         "the word HOME as plain text",
+         "the path of the current directory",
+         "the user name of the account"
         ],
         "a": 0,
         "e": "HOME is an environment variable."
@@ -19754,9 +19754,9 @@ ZB.examSets = [
         "q": "Transfer time is ______.",
         "o": [
          "the time taken to transfer the data",
-         "the arm movement time",
-         "the waiting in the ready queue",
-         "the boot time"
+         "the arm movement time to the track",
+         "the waiting time in the ready queue",
+         "the boot time of the operating system"
         ],
         "a": 0,
         "e": "Slide 4."

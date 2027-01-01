@@ -1025,9 +1025,9 @@ ZB.chapters.push({
    "q": "Which is an example of an indirect attack?",
    "o": [
     "One computer causes another computer to launch an attack",
-    "One computer attacks another",
-    "A user guesses a password",
-    "A virus deletes a file"
+    "One computer attacks another computer directly over the network",
+    "A user guesses a password to log into an account",
+    "A virus deletes a file stored on the local computer"
    ],
    "a": 0,
    "e": ""
@@ -1079,9 +1079,9 @@ ZB.chapters.push({
    "q": "Which publication is known as the Orange Book (1985)?",
    "o": [
     "Trusted Computer System Evaluation Criteria",
-    "Common Criteria",
+    "Common Criteria for security evaluation (1994)",
     "National Strategy to Secure Cyberspace",
-    "RAND report"
+    "RAND report on computer security (1970)"
    ],
    "a": 0,
    "e": ""
@@ -3374,9 +3374,9 @@ ZB.chapters.push({
    "q": "Which levels does the US DoD use?",
    "o": [
     "Top secret, secret, confidential, unclassified",
-    "High, medium, low",
-    "Admin, user, guest",
-    "Public, private"
+    "Very high, high, medium, low and none",
+    "Administrator, power user, standard user, guest",
+    "Public, internal use, private, restricted"
    ],
    "a": 0,
    "e": ""
@@ -4547,9 +4547,9 @@ ZB.chapters.push({
      "q": "Smishing uses ______.",
      "o": [
       "SMS text messages",
-      "Voice calls",
-      "Email",
-      "Websites"
+      "Voice phone calls",
+      "Email attachments",
+      "Fake login websites"
      ],
      "a": 0,
      "p": 0,
@@ -4700,9 +4700,9 @@ ZB.chapters.push({
    "q": "Vishing uses ______.",
    "o": [
     "Telephone calls",
-    "SMS",
-    "Email",
-    "QR codes"
+    "SMS text messages",
+    "Email messages",
+    "Printed QR codes"
    ],
    "a": 0,
    "e": ""
@@ -5275,9 +5275,9 @@ ZB.chapters.push({
    "q": "A Trojan horse usually enters through:",
    "o": [
     "Social engineering tactics",
-    "Hardware failure",
-    "Power outage",
-    "DNS caching"
+    "Hardware failure in the PC",
+    "Power outage and surges",
+    "DNS caching on the router"
    ],
    "a": 0,
    "e": ""
@@ -5287,9 +5287,9 @@ ZB.chapters.push({
    "q": "Which is a rootkit symptom?",
    "o": [
     "Modified date and time of the computer",
-    "Faster boot",
-    "Fewer pop-ups",
-    "More free disk space"
+    "Faster boot time of the operating system",
+    "Fewer pop-ups while browsing the web",
+    "More free disk space on the hard drive"
    ],
    "a": 0,
    "e": ""
@@ -5913,9 +5913,9 @@ ZB.chapters.push({
    "q": "Spyware that records keystrokes sends them to the ______.",
    "o": [
     "Command and control center",
-    "Firewall",
-    "Antivirus vendor",
-    "DNS server"
+    "Firewall of the network",
+    "Antivirus vendor server",
+    "Local DNS server cache"
    ],
    "a": 0,
    "e": ""
@@ -6295,9 +6295,9 @@ ZB.chapters.push({
      "q": "Which is a mobile security threat listed in the slides?",
      "o": [
       "Crypto-mining malware",
-      "Compartments",
-      "Covert channels",
-      "Hash functions"
+      "Security compartments",
+      "Covert timing channels",
+      "Cryptographic hash functions"
      ],
      "a": 0,
      "p": 1,
@@ -7470,8 +7470,8 @@ ZB.chapters.push({
      "o": [
       "Continual monitoring and reviewing of risks",
       "Implementation of the risk treatment plan",
-      "Context establishment",
-      "Risk acceptance"
+      "Context establishment and scope definition",
+      "Risk acceptance and risk communication"
      ],
      "a": 0,
      "p": 2,
@@ -10216,9 +10216,9 @@ ZB.examSets = [
         "q": "Smishing uses:",
         "o": [
          "SMS text messages",
-         "Voice calls",
-         "Emails",
-         "USB drives"
+         "Voice phone calls",
+         "Email messages",
+         "USB flash drives"
         ],
         "a": 0,
         "e": "Chapter 5."
@@ -11582,9 +11582,9 @@ ZB.examSets = [
         "q": "In ISO 27001 PDCA, “Act” corresponds to:",
         "o": [
          "Maintain and improve the IS risk management process",
-         "Context establishment",
-         "Implementation of the risk treatment plan",
-         "Continual monitoring"
+         "Context establishment and definition of the scope",
+         "Implementation of the risk treatment plan and controls",
+         "Continual monitoring and reviewing of the risks"
         ],
         "a": 0,
         "e": "Chapter 10."
@@ -11618,9 +11618,9 @@ ZB.examSets = [
         "q": "Which is one of the cyberattack prediction algorithms?",
         "o": [
          "Genetic algorithms",
-         "Firewalls",
-         "CAPTCHA",
-         "Hashing"
+         "Network firewalls",
+         "CAPTCHA challenges",
+         "Password hashing"
         ],
         "a": 0,
         "e": "Chapter 8."
@@ -11666,9 +11666,9 @@ ZB.examSets = [
         "q": "SQL injection mainly exploits:",
         "o": [
          "Traditional ASP and PHP websites generating dynamic SQL",
-         "Firewalls",
-         "Biometric readers",
-         "Email clients"
+         "Firewalls filtering incoming network traffic on the ports",
+         "Biometric readers scanning fingerprints at the entrance",
+         "Email clients downloading attachments from the mail server"
         ],
         "a": 0,
         "e": "Chapter 5."
@@ -11690,9 +11690,9 @@ ZB.examSets = [
         "q": "The iris code is produced by:",
         "o": [
          "A 2-D wavelet transform on polar coordinates",
-         "A hash of the password",
-         "The ACL",
-         "Hand geometry"
+         "A hash of the password stored in the database",
+         "The access control list (ACL) of the system",
+         "Hand geometry measurements of the finger lengths"
         ],
         "a": 0,
         "e": "Chapter 3."

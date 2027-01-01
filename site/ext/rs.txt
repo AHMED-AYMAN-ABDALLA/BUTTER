@@ -1152,9 +1152,9 @@ ZB.chapters.push({
      "q": "The first 24 bits of a MAC address identify the:",
      "o": [
       "manufacturer (OUI)",
-      "network part",
-      "VLAN number",
-      "router port"
+      "network part of the LAN",
+      "VLAN number (VID)",
+      "router port number"
      ],
      "a": 0,
      "p": 1,
@@ -1557,9 +1557,9 @@ ZB.chapters.push({
    "q": "CSMA/CD is used by:",
    "o": [
     "legacy shared Ethernet",
-    "802.11 Wi-Fi",
-    "Token Ring",
-    "MPLS"
+    "802.11 wireless Wi-Fi",
+    "legacy Token Ring LANs",
+    "MPLS provider networks"
    ],
    "a": 0,
    "e": ""
@@ -2054,9 +2054,9 @@ ZB.chapters.push({
      "q": "Which information is added at the transport layer?",
      "o": [
       "source and destination ports",
-      "source and destination MACs",
-      "TTL",
-      "FCS"
+      "source and destination MAC addresses",
+      "TTL (time to live) value",
+      "FCS (frame check sequence)"
      ],
      "a": 0,
      "p": 0,
@@ -3339,9 +3339,9 @@ ZB.chapters.push({
    "q": "ICMP Type 3 means:",
    "o": [
     "Destination Unreachable",
-    "Echo Reply",
-    "Time Exceeded",
-    "Echo Request"
+    "Echo Reply message",
+    "Time Exceeded message",
+    "Echo Request message"
    ],
    "a": 0,
    "e": ""
@@ -3767,9 +3767,9 @@ ZB.chapters.push({
      "q": "What does the IPv6 Payload Length count?",
      "o": [
       "the data after the 40-byte header",
-      "the header and data",
-      "the header only",
-      "the extension headers only"
+      "the 40-byte header and the data",
+      "the 40-byte fixed header only",
+      "the extension headers only, no data"
      ],
      "a": 0,
      "p": 0,
@@ -4813,9 +4813,9 @@ ZB.chapters.push({
    "q": "The best-practice native VLAN is:",
    "o": [
     "an unused VLAN such as 99",
-    "VLAN 1",
-    "VLAN 1002",
-    "VLAN 4095"
+    "VLAN 1, the default VLAN",
+    "VLAN 1002, a reserved VLAN",
+    "VLAN 4095, the last VLAN ID"
    ],
    "a": 0,
    "e": ""
@@ -5638,8 +5638,8 @@ ZB.chapters.push({
      "o": [
       "hardware (ASIC) at wire speed",
       "software on the CPU only",
-      "the CAM table",
-      "NVRAM"
+      "the CAM table of the Layer 2 switch",
+      "NVRAM configuration memory"
      ],
      "a": 0,
      "p": 1,
@@ -6155,8 +6155,8 @@ ZB.chapters.push({
      "o": [
       "a higher AD than the primary route",
       "a lower AD than the primary route",
-      "AD 0",
-      "the permanent keyword only"
+      "AD 0 like a directly connected route",
+      "the permanent keyword only, no AD"
      ],
      "a": 0,
      "p": 0,
@@ -6379,9 +6379,9 @@ ZB.chapters.push({
    "q": "The router ID is chosen first from:",
    "o": [
     "a manually configured router-id",
-    "the highest loopback",
-    "the lowest interface IP",
-    "the MAC address"
+    "the highest loopback address",
+    "the lowest active physical interface IP",
+    "the MAC address of the router"
    ],
    "a": 0,
    "e": ""
@@ -6403,9 +6403,9 @@ ZB.chapters.push({
    "q": "A backup static route with AD 10 behind a primary static with AD 1 is a:",
    "o": [
     "floating static route",
-    "summary route",
-    "host route",
-    "permanent route"
+    "summary static route",
+    "host static route",
+    "permanent static route"
    ],
    "a": 0,
    "e": ""
@@ -7799,8 +7799,8 @@ ZB.chapters.push({
      "o": [
       "not a feasible successor",
       "a feasible successor",
-      "the successor",
-      "a DR"
+      "the current successor route",
+      "a DR for the segment"
      ],
      "a": 0,
      "p": 1,
@@ -8060,8 +8060,8 @@ ZB.chapters.push({
      "o": [
       "outbound path selection within an AS; higher is preferred",
       "inbound traffic from other ISPs; lower is preferred",
-      "the OSPF cost",
-      "the STP root"
+      "the OSPF cost of each link inside the AS",
+      "the STP root bridge election inside the AS"
      ],
      "a": 0,
      "p": 0,
@@ -8189,9 +8189,9 @@ ZB.chapters.push({
    "q": "Split horizon prevents:",
    "o": [
     "advertising a route back to the neighbour it came from",
-    "routes with more than 15 hops",
-    "LSA flooding",
-    "DR elections"
+    "routes with more than 15 hops from being advertised",
+    "LSA flooding to every router in the OSPF area",
+    "DR and BDR elections on multiaccess networks"
    ],
    "a": 0,
    "e": ""
@@ -8507,9 +8507,9 @@ ZB.examSets = [
         "q": "What does the IPv6 Payload Length count?",
         "o": [
          "the data after the 40-byte header",
-         "the header and data",
-         "the header only",
-         "the extension headers only"
+         "the 40-byte header and the data",
+         "the 40-byte fixed header only",
+         "the extension headers only, no data"
         ],
         "a": 0,
         "e": "The header is excluded."
@@ -9032,9 +9032,9 @@ ZB.examSets = [
         "q": "Which information is added at the transport layer?",
         "o": [
          "source and destination ports",
-         "source and destination MACs",
-         "TTL",
-         "FCS"
+         "source and destination MAC addresses",
+         "TTL (time to live) value",
+         "FCS (frame check sequence)"
         ],
         "a": 0,
         "e": "Ports."
@@ -9842,8 +9842,8 @@ ZB.examSets = [
         "o": [
          "outbound path selection within an AS; higher is preferred",
          "inbound traffic from other ISPs; lower is preferred",
-         "the OSPF cost",
-         "the STP root"
+         "the OSPF cost of each link inside the AS",
+         "the STP root bridge election inside the AS"
         ],
         "a": 0,
         "e": "iBGP."
@@ -10172,8 +10172,8 @@ ZB.examSets = [
         "o": [
          "not a feasible successor",
          "a feasible successor",
-         "the successor",
-         "a DR"
+         "the current successor route",
+         "a DR for the segment"
         ],
         "a": 0,
         "e": "It must be strictly less."

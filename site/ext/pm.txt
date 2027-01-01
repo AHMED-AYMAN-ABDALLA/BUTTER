@@ -7676,8 +7676,8 @@ ZB.chapters.push({
      "o": [
       "Early start and early finish dates",
       "Late start and late finish dates",
-      "Total budget",
-      "Resource histogram"
+      "Total budget and cost baseline",
+      "Resource histogram of the project"
      ],
      "a": 0,
      "p": 2,

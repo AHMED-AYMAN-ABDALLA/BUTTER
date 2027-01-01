@@ -2053,14 +2053,14 @@ const L=[
  exam:["Definition of entrepreneurial finance", "Entrepreneur vs shareholder value", "Equity vs debt financing", "Agency problems and information asymmetry", "Startup stages", "Funding sources by stage"],
  quiz:[
   ["Entrepreneurial finance is the study of value and resource allocation, applied to: (Final 1445 T2)",["New ventures", "Established corporations", "All the above", "Governments"],0,"",'sl'],
-  ["The main difference between equity and debt financing: (Final 1445 T2)",["In equity financing, investors are actively involved in a new venture", "In debt financing, banks are actively involved", "All the above", "None"],0,"",'sl'],
+  ["The main difference between equity and debt financing: (Final 1445 T2)",["In equity financing, investors are actively involved in a new venture", "In debt financing, banks are actively involved in managing the venture", "All the above (both investors and banks are actively involved)", "None: there is no real difference between equity and debt"],0,"",'sl'],
   ["In debt funding for new ventures, ...: (Final 1445 T2)",["No sharing of profits with entrepreneur", "Entrepreneurs lose control of the venture", "Sharing of risks with entrepreneur", "All of these"],0,"",'sl'],
   ["In entrepreneurial finance, maximizing value for the entrepreneur is...: (Final 1445 T2)",["Different from maximizing shareholder value", "Not different from maximizing shareholder value", "All the above", "Irrelevant"],0,"",'sl'],
-  ["Which business activity can be covered by pre-seed stage funding? (Final 1445 T2)",["Developing a business concept", "Fundraising", "Writing a business plan", "IPO preparation"],0,"",'sl'],
+  ["Which business activity can be covered by pre-seed stage funding? (Final 1445 T2)",["Developing a business concept", "Fundraising for later growth rounds", "Writing a detailed business plan", "IPO preparation and listing"],0,"",'sl'],
   ["During the early stage of startup growth, ventures start to have positive...: (Mid 1445 T3)",["Revenue", "Profitability", "Cash flow", "All of these"],0,"",'sl'],
   ["During which stage does the venture aim for healthy growth and expanding the team? (Final 1445 T2)",["Growth stage", "Expansion stage", "Early stage", "Pre-seed"],0,"",'sl'],
   ["In which stage does the rate of growth decline? (Final 1445 T3)",["Exit stage", "Pre-seed stage", "Seed stage", "Growth stage"],0,"",'sl'],
-  ["External financing is required in: (Mid 1445 T3)",["Growth stage and expansion stage", "Pre-seed and seed stage", "Exit stage only", "None"],0,"",'sl'],
+  ["External financing is required in: (Mid 1445 T3)",["Growth stage and expansion stage", "Pre-seed stage and seed stage", "Exit stage only, before the IPO or sale", "None of the venture stages"],0,"",'sl'],
   ["In entrepreneurial finance, investment and financing decisions are:",["Interdependent", "Independent", "Dependent only on banks", "Irrelevant"],0,"",'sl'],
   ["During the early stage of startup growth, ventures start to have positive cash flow. (Final 1445 T2)",TF,1,"Only revenue is positive; NI and CF are negative.",'sl'],
   ["Debt funding has a higher cost than equity funding for new ventures. (Mid 1445 T3)",TF,1,"Equity is more costly for new ventures.",'sl'],
@@ -2071,8 +2071,8 @@ const L=[
  task:{kind:'self',prompt:"List the startup stages and describe what characterizes each one.",sol:"Pre-seed: developing the concept, market testing (3F). Seed: product development (angels, accelerators). Early: revenue positive, NI and CF negative. Growth: healthy growth, expanding the team (VC Series B). Expansion: CF exceeds zero, scaling. Exit: growth declines; harvest via IPO or M&A.",solNote:''}}
 ];
 const TEST={mc:[
- ["Angel investors are individuals usually interested in: (Final 1445 T2)",["All the above (seed and early-stage ventures)", "Only established firms", "Only IPOs", "Only bank loans"],0,""],
- ["Venture capital funding for new ventures involves:",["Sharing of profits and risks with entrepreneur", "Full control for entrepreneur", "No investor skills", "No risk sharing"],0,""],
+ ["Angel investors are individuals usually interested in: (Final 1445 T2)",["All the above (seed and early-stage ventures)", "Only established firms with stable profits", "Only IPOs of large public companies", "Only bank loans to small businesses"],0,""],
+ ["Venture capital funding for new ventures involves:",["Sharing of profits and risks with entrepreneur", "Full control for entrepreneur over the venture", "No investor skills or management support", "No risk sharing between investor and founder"],0,""],
  ["Venture capital is a category of private equity.",TF,0,""],
  ["Growth stage firms never need external financing.",TF,1,""],
  ["Expansion stage is when cash flow exceeds zero.",TF,0,""],
@@ -2149,7 +2149,7 @@ const L=[
  quiz:[
   ["Assets: IP $500,000, physical $200,000, brand $100,000. Total value by the cost approach: (Mid 1445 T3)",["$800,000", "$500,000", "$700,000", "$600,000"],0,"",'sl'],
   ["If investors exclude intangible assets such as brand, the valuation will be: (Mid 1445 T3)",["$700,000", "$400,000", "$600,000", "$500,000"],0,"",'sl'],
-  ["Among the disadvantages of the cost approach method is that: (Mid 1445 T3)",["It excludes some intangible assets", "Subjectivity", "Complexity", "Limited application"],0,"",'sl'],
+  ["Among the disadvantages of the cost approach method is that: (Mid 1445 T3)",["It excludes some intangible assets", "Subjectivity in choosing the inputs", "Complexity of the calculations", "Limited application to few firms"],0,"",'sl'],
   ["Scorecard: total adjusted weight 1.01 and industry average pre-money $3,000,000. Pre-money valuation: (Mid 1445 T3)",["$3,030,000", "$3,180,000", "$1,940,000", "$1,020,000"],0,"",'sl'],
   ["FCF of $3m, $3.5m, $4m; WACC 15% + risk 5%. The NPV is closest to: (Final 1445 T2)",["$7,245,370", "$7,885,263", "$7,618,382", "$10,500,000"],0,"",'sl'],
   ["Same data with g = 2%: the terminal value is closest to: (Final 1445 T2)",["$22,666,667", "$22,231,674", "$31,384,615", "$4,080,000"],0,"",'sl'],
@@ -2203,7 +2203,7 @@ const L=[
   ["Same RAK case (funding $60,000): pre-money valuation: (Mid 1445 T3)",["$240,000", "$200,000", "$140,000", "$300,000"],0,"",'sl'],
   ["RAK: founder shares 75,000, f = 20%. VC fund number of shares post-investment: (Mid 1445 T3)",["18,750 shares", "17,750 shares", "18,000 shares", "18,550 shares"],0,"",'sl'],
   ["RAK with a 20% stock option pool: VC shares become: (Mid 1445 T3)",["25,000 shares", "15,000 shares", "20,000 shares", "30,000 shares"],0,"",'sl'],
-  ["The venture capital method is used in the stages: (Mid 1445 T3)",["Early growth and expansion", "Idea/seed and startup", "Growth only", "Exit only"],0,"",'sl'],
+  ["The venture capital method is used in the stages: (Mid 1445 T3)",["Early growth and expansion", "Idea/seed and startup stages", "Late growth stage only", "Exit and harvest only"],0,"",'sl'],
   ["Among the advantages of the VC method is the focus on the investor's perspective. (Mid 1445 T3)",TF,0,"",'sl'],
   ["The post-money valuation equals the investment amount plus the pre-money valuation.",TF,0,"",'sl'],
   ["The VC method combines elements of DCF and the relative value method.",TF,0,"",'sl'],
@@ -2213,7 +2213,7 @@ const L=[
  task:{kind:'self',prompt:"RAK: terminal value $10,000,000 after 7 years, ROI 20x, funding $100,000, founders 80,000 shares. Compute post, pre, f, VC shares, price per share, and VC shares with a 20% option pool.",sol:"Post = 10,000,000/20 = $500,000; pre = $400,000; f = 20%. VC shares = 80,000 × 0.2/0.8 = 20,000; price = 100,000/20,000 = $5. With a 20% pool: total = 80,000/0.6 ≈ 133,333; VC shares ≈ 26,667; price ≈ 100,000/26,667 ≈ $3.75.",solNote:''}}
 ];
 const TEST={mc:[
- ["The post-money valuation is: (Mid 1445 T3)",["Investment amount + pre-money valuation", "Investment − pre-money", "Pre-money − investment", "Investment amount"],0,""],
+ ["The post-money valuation is: (Mid 1445 T3)",["Investment amount + pre-money valuation", "Investment amount − pre-money valuation", "Pre-money valuation − investment amount", "Investment amount only, without pre-money"],0,""],
  ["f in the VC method:",["Investment ÷ post-money", "Pre-money ÷ post-money", "ROI ÷ TV", "Shares ÷ price"],0,""],
  ["Post-money = exit value ÷ ROI.",TF,0,""],
  ["An option pool increases the founders' ownership.",TF,1,""],
@@ -2242,12 +2242,12 @@ const L=[
  errs:[["Accelerators are a main source in Series B", "They fund seed/early stages"], ["In recourse factoring the factor bears the risk", "The seller bears it, so fees are lower"], ["CVC aims mainly at financial returns from exits", "It aims at strategic value creation"]],
  exam:["3F and angels", "Accelerators", "VC and CVC", "Private equity", "Grants", "Factoring", "Mezzanine and bank loans"],
  quiz:[
-  ["In corporate venture capital (CVC) the main funding goal is to achieve: (Final 1445 T2)",["Value creation for companies through innovation and sharing resources", "Financial returns from favorable exits", "Social responsibility", "Tax savings"],0,"",'sl'],
-  ["A small team inside a big company that works as an independent arm investing for strategic reasons is: (Final 1445 T3)",["Corporate Venture Capital", "Private Equity", "Hedge Funds", "Angels"],0,"",'sl'],
-  ["Which is true for Venture Capital but not for Corporate Venture Capital? (Final 1445 T3)",["The main goal is to push for exits to generate returns for LPs", "The main goal is value creation, not financial returns", "The main goal is innovation", "None"],0,"",'sl'],
-  ["In evaluating grants as a source of funding, which is considered a CON? (Final 1445 T3)",["Difficulty/timing", "Cost", "Collaterals", "Dilution"],0,"",'sl'],
+  ["In corporate venture capital (CVC) the main funding goal is to achieve: (Final 1445 T2)",["Value creation for companies through innovation and sharing resources", "Financial returns from favorable exits for the limited partners", "Social responsibility and community support programs of the company", "Tax savings for the parent company and its subsidiaries"],0,"",'sl'],
+  ["A small team inside a big company that works as an independent arm investing for strategic reasons is: (Final 1445 T3)",["Corporate Venture Capital", "Private Equity Firms", "Hedge Fund Managers", "Business Angel Investor Groups"],0,"",'sl'],
+  ["Which is true for Venture Capital but not for Corporate Venture Capital? (Final 1445 T3)",["The main goal is to push for exits to generate returns for LPs", "The main goal is value creation, not financial returns", "The main goal is innovation and sharing of resources", "None: both share exactly the same main goals"],0,"",'sl'],
+  ["In evaluating grants as a source of funding, which is considered a CON? (Final 1445 T3)",["Difficulty/timing", "Cost of funding", "Collaterals required", "Dilution of ownership"],0,"",'sl'],
   ["In recourse factoring: (Mid 1445 T3)",["The seller bears the risk and the fees are typically lower", "The seller bears the risk and fees are higher", "The factor pays for the trouble and fees are higher", "The factor bears all risk"],0,"",'sl'],
-  ["To raise mezzanine finance, a company must have: (Final 1445 T2)",["All the above (credible track record and consistent profitability)", "Only a track record", "Only profitability", "No history"],0,"",'sl'],
+  ["To raise mezzanine finance, a company must have: (Final 1445 T2)",["All the above (credible track record and consistent profitability)", "Only a credible track record, without consistent profitability", "Only consistent profitability, without a credible track record", "No operating history and no record of profitability"],0,"",'sl'],
   ["The sources of financing that bring expertise for the startup are: (Final 1445 T3)",["BA and VC", "3F", "Banks", "Government"],0,"",'sl'],
   ["In private equity, the ownership profile is majority ownership (more than 50%) and mostly 100%. (Final 1445 T3)",TF,0,"",'sl'],
   ["Accelerators are one of the main funding sources during the Series B funding stage. (Final 1445 T2)",TF,1,"Series B is mainly VCs.",'sl'],
@@ -2258,7 +2258,7 @@ const L=[
  task:{kind:'self',prompt:"Compare VC and CVC, and state the main con of grants and the feature of recourse factoring.",sol:"VC: independent fund seeking financial returns, pushing for exits for LPs. CVC: arm of a large company investing for strategic reasons (innovation, sharing resources). Grants: difficulty and timing. Recourse factoring: the seller bears the risk, so fees are lower.",solNote:''}}
 ];
 const TEST={mc:[
- ["Private equity ownership is typically:",["Majority, often 100%", "A small minority", "None", "Debt only"],0,""],
+ ["Private equity ownership is typically:",["Majority, often 100%", "A small minority stake", "No ownership at all", "Debt only, no equity"],0,""],
  ["Main source in Series B:",["Venture capital", "3F", "Accelerators", "Grants"],0,""],
  ["Grants are non-dilutive but hard to obtain on time.",TF,0,""],
  ["Mezzanine finance needs no track record.",TF,1,""],
@@ -2303,7 +2303,7 @@ const L=[
 ];
 const TEST={mc:[
  ["NightHawk: MVIC 386,698,137, sales 166,752,000 → MVIC/Sales ≈",["2.32", "2.73", "15.58", "0.43"],0,""],
- ["First Chicago value is:",["Probability-weighted average of scenario values", "Best case only", "Median scenario", "Sum of scenarios"],0,""],
+ ["First Chicago value is:",["Probability-weighted average of scenario values", "The value of the best case scenario only", "The value of the median (base case) scenario only", "Simple sum of the three scenario values"],0,""],
  ["Multiples are applied to the venture's own metric.",TF,0,""],
  ["First Chicago ignores probabilities.",TF,1,""],
  ["EV/EBIT average for comparables can be used to value a startup.",TF,0,""],
@@ -2333,10 +2333,10 @@ const L=[
  quiz:[
   ["In the IPO process, the venture is characterized by: (Mid 1445 T3)",["Loss of owner control but less cost of capital", "Loss of owner control and more cost of capital", "The owner keeps control, long expensive process", "The owner keeps control, short cheap process"],0,"",'sl'],
   ["MBOs are usually financed with:",["Debt and equity", "Debt only", "Equity only", "Grants"],0,"",'sl'],
-  ["Among the reasons firms go public:",["Raising capital and signaling stability", "Reducing disclosure", "Avoiding regulation", "Keeping full control"],0,"",'sl'],
-  ["The green shoe option relates to:",["Over-allotment of additional shares when demand is exceptional", "Bank loan covenants", "Factoring receivables", "Founder vesting"],0,"",'sl'],
-  ["Equity or assets-for-stock acquisitions require due diligence on:",["Both the acquirer and the acquired", "Only the acquirer", "Only the acquired", "Neither"],0,"",'sl'],
-  ["A disadvantage of an IPO:",["High transaction cost and time consumption", "Access to capital", "Liquidity", "Signaling"],0,"",'sl'],
+  ["Among the reasons firms go public:",["Raising capital and signaling stability", "Reducing disclosure requirements", "Avoiding regulation by the market", "Keeping full control of the firm"],0,"",'sl'],
+  ["The green shoe option relates to:",["Over-allotment of additional shares when demand is exceptional", "Bank loan covenants that restrict additional borrowing", "Factoring receivables to raise cash before the offering", "Founder vesting schedules for the shares granted to company founders"],0,"",'sl'],
+  ["Equity or assets-for-stock acquisitions require due diligence on:",["Both the acquirer and the acquired", "Only the acquirer, not the target company", "Only the acquired, not the buyer", "Neither of the two companies"],0,"",'sl'],
+  ["A disadvantage of an IPO:",["High transaction cost and time consumption", "Access to capital from public investors", "Liquidity for existing shareholders", "Signaling stability to the market"],0,"",'sl'],
   ["Direct Public Offering is when a firm issues equity to a small number of sophisticated investors through a formal public offering process. (Final 1445 T2)",TF,1,"That describes a private placement.",'sl'],
   ["IPOs have high transaction cost and are extremely time consuming.",TF,0,"",'sl'],
   ["Raising capital and signaling stability are among the reasons firms go public.",TF,0,"",'sl'],
@@ -2346,8 +2346,8 @@ const L=[
  task:{kind:'self',prompt:"List the advantages and disadvantages of going public through an IPO.",sol:"Advantages: raising capital, signaling stability, liquidity, lower cost of capital. Disadvantages: high transaction costs, time consuming, loss of owner control and more disclosure.",solNote:''}}
 ];
 const TEST={mc:[
- ["Exit stage funding/harvest typically via:",["IPO or acquisition", "3F", "Grants", "Accelerators"],0,""],
- ["Green shoe allows:",["Selling additional shares on strong demand", "Delaying the IPO", "Canceling shares", "Avoiding underwriters"],0,""],
+ ["Exit stage funding/harvest typically via:",["IPO or acquisition", "3F (family, friends, fools)", "Government grant programs", "Accelerator programs"],0,""],
+ ["Green shoe allows:",["Selling additional shares on strong demand", "Delaying the IPO until demand improves", "Canceling shares that were not sold", "Avoiding underwriters in the offering"],0,""],
  ["IPOs lower the cost of capital.",TF,0,""],
  ["DPOs always use underwriters.",TF,1,""],
  ["Acquisitions may be paid in cash or stock.",TF,0,""],
@@ -2391,7 +2391,7 @@ const L=[
 ];
 const TEST={mc:[
  ["Runway with net burn $1.2m and cash $3.6m:",["36 months", "12 months", "3 months", "30 months"],0,""],
- ["A low churn rate indicates:",["Good customer retention", "Losing customers", "High CAC", "Low revenue"],0,""],
+ ["A low churn rate indicates:",["Good customer retention", "Losing many customers", "High CAC per customer", "Low revenue growth"],0,""],
  ["CAC uses sales and marketing spend.",TF,0,""],
  ["Net burn ignores cash build.",TF,1,""],
  ["CLV can be estimated as lifetime value × profit margin.",TF,0,""],

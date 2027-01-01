@@ -1426,10 +1426,10 @@ ZB.chapters.push({
      "t": "mcq",
      "q": "Expressing problems in terms of step-by-step procedures to solve them is:",
      "o": [
-      "representation",
+      "data representation",
       "algorithmic thinking",
-      "design",
-      "programming"
+      "user interface design",
+      "computer programming"
      ],
      "a": 1,
      "p": 1,
@@ -2659,8 +2659,8 @@ ZB.chapters.push({
      "o": [
       "the first 32 control characters",
       "the extended ASCII character set",
-      "Huffman codes",
-      "keyword symbols"
+      "Huffman codes used for compression",
+      "the keyword encoding symbols"
      ],
      "a": 1,
      "p": 0,
@@ -2670,10 +2670,10 @@ ZB.chapters.push({
      "t": "mcq",
      "q": "The first 32 characters in the ASCII chart are reserved for special purposes such as:",
      "o": [
-      "digits",
+      "the decimal digits 0 to 9",
       "carriage return and tab",
-      "uppercase letters",
-      "Arabic letters"
+      "uppercase letters A to Z",
+      "Arabic letters and accents"
      ],
      "a": 1,
      "p": 0,
@@ -2683,10 +2683,10 @@ ZB.chapters.push({
      "t": "mcq",
      "q": "The compression ratio is:",
      "o": [
-      "the size of the original data divided by the compressed data",
+      "the size of the original data divided by the size of the compressed data",
       "the size of the compressed data divided by the size of the original data",
-      "the number of characters saved",
-      "always greater than 1"
+      "the number of characters saved after the original data is compressed",
+      "always greater than 1, whatever compression technique is used"
      ],
      "a": 1,
      "p": 1,
@@ -3107,9 +3107,9 @@ ZB.chapters.push({
      "q": "An RGB value of (255, 255, 0) results in:",
      "o": [
       "bright yellow",
-      "white",
-      "cyan",
-      "magenta"
+      "bright white",
+      "bright cyan",
+      "dark magenta"
      ],
      "a": 0,
      "p": 1,
@@ -4471,10 +4471,10 @@ ZB.chapters.push({
      "t": "mcq",
      "q": "Which is an example of an embedded system?",
      "o": [
-      "a desktop PC",
+      "a desktop PC at home",
       "a computer inside a car",
       "a cloud data center",
-      "a laptop"
+      "a laptop for students"
      ],
      "a": 1,
      "p": 1,
@@ -4970,10 +4970,10 @@ ZB.chapters.push({
      "t": "mcq",
      "q": "The first operating system was:",
      "o": [
-      "UNIX, written at Bell Labs in C",
+      "UNIX, written at Bell Labs in the C language",
       "a human operator organizing jobs into batches",
-      "Windows, released by Microsoft",
-      "a device driver for the printer"
+      "Windows, released by Microsoft for home PCs",
+      "a device driver program controlling the printer"
      ],
      "a": 1,
      "p": 3,
@@ -7127,10 +7127,10 @@ ZB.chapters.push({
      "t": "def",
      "q": "The last section of a domain name that specifies the type of organization or its country of origin is the:",
      "o": [
-      "hostname",
+      "local hostname",
       "top-level domain",
-      "IP address",
-      "URL"
+      "numeric IP address",
+      "full URL path"
      ],
      "a": 1,
      "p": 1,
@@ -8237,8 +8237,8 @@ ZB.chapters.push({
      "t": "mcq",
      "q": "The first phase of computer problem-solving is:",
      "o": [
-      "implementation",
-      "maintenance",
+      "implementation and coding",
+      "maintenance and updating",
       "analysis and specification",
       "algorithm development"
      ],
@@ -12395,10 +12395,10 @@ ZB.chapters.push({
      "t": "mcq",
      "q": "Explainable AI (XAI) aims to:",
      "o": [
-      "make models larger",
+      "make models larger and deeper",
       "improve interpretability",
-      "hide decisions",
-      "remove data"
+      "hide model decisions",
+      "remove training data"
      ],
      "a": 1,
      "p": 4,
@@ -12677,10 +12677,10 @@ ZB.chapters.push({
      "t": "mcq",
      "q": "ChatGPT, Gemini and LLaMA are examples of:",
      "o": [
-      "expert systems",
+      "rule-based expert systems",
       "large language models",
-      "firewalls",
-      "DRM"
+      "network firewalls",
+      "DRM protection tools"
      ],
      "a": 1,
      "p": 2,
@@ -15094,10 +15094,10 @@ ZB.examSets = [
         "t": "mcq",
         "q": "Explainable AI (XAI) aims to:",
         "o": [
-         "make models larger",
+         "make models larger and deeper",
          "improve interpretability",
-         "hide decisions",
-         "remove data"
+         "hide model decisions",
+         "remove training data"
         ],
         "a": 1,
         "e": "From the slides."
@@ -17077,10 +17077,10 @@ ZB.examSets = [
         "t": "mcq",
         "q": "ChatGPT, Gemini and LLaMA are examples of:",
         "o": [
-         "expert systems",
+         "rule-based expert systems",
          "large language models",
-         "firewalls",
-         "DRM"
+         "network firewalls",
+         "DRM protection tools"
         ],
         "a": 1,
         "e": "From the slides."

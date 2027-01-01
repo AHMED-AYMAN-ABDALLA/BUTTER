@@ -527,9 +527,9 @@ ZB.chapters.push({
      "q": "Cloud computing relies on ______ rather than local servers or personal devices.",
      "o": [
       "shared computing resources",
-      "paper records",
-      "dedicated home PCs",
-      "offline storage only"
+      "paper records and local files",
+      "dedicated home PCs only",
+      "offline storage devices only"
      ],
      "a": 0,
      "p": 0,
@@ -930,9 +930,9 @@ ZB.chapters.push({
    "q": "Computing infrastructure, applications and storage in the cloud are accessed:",
    "o": [
     "via the Web wherever and whenever needed",
-    "only inside the office",
-    "only on weekends",
-    "only through paper requests"
+    "only inside the company office network",
+    "only on weekends during off-peak hours",
+    "only through paper requests to IT staff"
    ],
    "a": 0,
    "e": ""
@@ -1693,9 +1693,9 @@ ZB.chapters.push({
    "q": "Which characteristic lets IT resources be dynamically assigned and reassigned according to consumer demand?",
    "o": [
     "Multitenancy and resource pooling",
-    "On-premise hosting",
-    "Single tenancy",
-    "Manual provisioning"
+    "On-premise hosting and dedicated servers",
+    "Single tenancy and isolated hardware",
+    "Manual provisioning by administrators"
    ],
    "a": 0,
    "e": ""
@@ -2485,9 +2485,9 @@ ZB.chapters.push({
    "q": "Which stage of the life cycle includes migrating or archiving data and shutting down unused resources?",
    "o": [
     "Retirement / decommissioning",
-    "Development",
-    "Testing",
-    "Design"
+    "Development / implementation",
+    "Testing / quality assurance",
+    "Design / architecture planning"
    ],
    "a": 0,
    "e": ""
@@ -3341,9 +3341,9 @@ ZB.chapters.push({
    "q": "Cloud enabling technologies make cloud computing:",
    "o": [
     "scalable, elastic, secure and service-oriented",
-    "slower and offline",
-    "single-tenant only",
-    "hardware-only"
+    "slower, offline, isolated and hardware-dependent",
+    "single-tenant only, fixed in size and manual",
+    "hardware-only, static and limited to one site"
    ],
    "a": 0,
    "e": ""
@@ -3385,9 +3385,9 @@ ZB.chapters.push({
    "q": "Service technology includes web services, REST services, service agents and:",
    "o": [
     "service middleware",
-    "UPS units",
-    "LAN cables",
-    "JPG images"
+    "UPS power units",
+    "LAN network cables",
+    "JPG image files"
    ],
    "a": 0,
    "e": ""
@@ -5450,9 +5450,9 @@ ZB.chapters.push({
    "q": "A scaling listener triggers scale-out when CPU usage exceeds 75% for 5 minutes. This is an example of:",
    "o": [
     "event-driven architecture with threshold-based triggers",
-    "static provisioning model",
-    "manual scaling strategy",
-    "batch processing system"
+    "static provisioning model with fixed resource allocation",
+    "manual scaling strategy performed by the administrator",
+    "batch processing system with scheduled nightly jobs"
    ],
    "a": 0,
    "e": ""
@@ -5853,9 +5853,9 @@ ZB.chapters.push({
      "q": "Which is NOT one of the pricing models mentioned?",
      "o": [
       "Pay-per-click advertising",
-      "Pay-per-use",
-      "Flat-rate",
-      "Pay-per-allocation"
+      "Pay-per-use of resources",
+      "Flat-rate subscription",
+      "Pay-per-allocation model"
      ],
      "a": 0,
      "p": 1,
@@ -6011,9 +6011,9 @@ ZB.chapters.push({
    "q": "Monitoring QoS and SLA fulfillment can be done through the:",
    "o": [
     "remote administration console",
-    "storage gateway",
-    "DNS",
-    "registry"
+    "cloud storage gateway device",
+    "DNS name resolution service",
+    "the registry of resources"
    ],
    "a": 0,
    "e": ""
@@ -6043,9 +6043,9 @@ ZB.chapters.push({
    "q": "The output of the SLA management system is mainly:",
    "o": [
     "SLA compliance reports",
-    "invoices",
-    "VM images",
-    "VLANs"
+    "customer billing invoices",
+    "VM image templates",
+    "VLAN configurations"
    ],
    "a": 0,
    "e": ""
@@ -6346,9 +6346,9 @@ ZB.chapters.push({
      "q": "Amazon CloudFront is a:",
      "o": [
       "content delivery network (CDN)",
-      "NoSQL database",
-      "text-to-speech service",
-      "batch computing service"
+      "managed NoSQL database service",
+      "text-to-speech service (Polly)",
+      "batch computing service on EC2"
      ],
      "a": 0,
      "p": 0,
@@ -6574,9 +6574,9 @@ ZB.chapters.push({
      "q": "Data sovereignty laws relate to the challenge of:",
      "o": [
       "compliance and legal issues",
-      "performance and speed",
-      "media services",
-      "virtual labs"
+      "performance and network speed",
+      "media services and streaming",
+      "virtual labs and training"
      ],
      "a": 0,
      "p": 0,
@@ -6748,9 +6748,9 @@ ZB.chapters.push({
    "q": "Which benefit lets companies deploy applications faster with rapid development and CI/CD?",
    "o": [
     "Faster time-to-market",
-    "Vendor lock-in",
-    "Limited control",
-    "Data loss"
+    "Vendor lock-in risk",
+    "Limited customer control",
+    "Data loss and downtime"
    ],
    "a": 0,
    "e": ""
@@ -6792,9 +6792,9 @@ ZB.chapters.push({
    "q": "Precision farming analyzes data from:",
    "o": [
     "soil sensors, weather stations and GPS devices",
-    "only paper reports",
-    "only social media",
-    "only invoices"
+    "only paper reports filled in by the farm workers",
+    "only social media posts shared by other farmers",
+    "only invoices and receipts from crop suppliers"
    ],
    "a": 0,
    "e": ""
@@ -8548,9 +8548,9 @@ ZB.examSets = [
         "q": "Cloud computing relies on ______ rather than local servers or personal devices.",
         "o": [
          "shared computing resources",
-         "paper records",
-         "dedicated home PCs",
-         "offline storage only"
+         "paper records and local files",
+         "dedicated home PCs only",
+         "offline storage devices only"
         ],
         "a": 0,
         "e": "Chapter 1 definition."

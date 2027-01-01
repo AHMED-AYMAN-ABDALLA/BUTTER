@@ -2125,8 +2125,8 @@ const L=[
  errs:[['Interpret the model right after estimating it','First check if it is statistically adequate (step 4); interpret only if yes'],['If the model is not adequate, stop','Reformulate the model and go through the steps again'],['Data collection comes before the theory','Theory and an estimable model come first (1a, 1b), then data']],
  exam:['The steps of formulating an econometric model (flowchart)','What happens when the model is not statistically adequate','Positive, negative and absence of correlation','Linear vs nonlinear relationships'],
  quiz:[
-  ['The first step in formulating an econometric model is:',['economic or financial theory (previous studies)','collection of data','model estimation','interpreting the model'],0,'','sl'],
-  ['Step 1b is:',['formulation of an estimable theoretical model','collection of data','model estimation','reformulating the model'],0,'','sl'],
+  ['The first step in formulating an econometric model is:',['economic or financial theory (previous studies)','collection of data from the relevant sources','model estimation with an appropriate estimation technique','interpreting the model and using it for policy'],0,'','sl'],
+  ['Step 1b is:',['formulation of an estimable theoretical model','collection of data from the relevant sources','model estimation with an appropriate technique','reformulating the model after diagnostic tests'],0,'','sl'],
   ['If the model is NOT statistically adequate, the next action is to:',['reformulate the model','interpret the model','publish the results','stop collecting data'],0,'','sl'],
   ['The step that comes right after collection of data is:',['model estimation','interpreting the model','theory','checking adequacy'],0,'','sl'],
   ['The last step of the flowchart is:',['interpret the model','model estimation','collection of data','reformulate the model'],0,'','sl'],
@@ -2138,8 +2138,8 @@ const L=[
  task:{kind:'self',prompt:'Draw the flowchart of the steps involved in formulating an econometric model, and explain what happens at step 4.',sol:'1a. Economic or financial theory (previous studies)\n1b. Formulation of an estimable theoretical model\n2. Collection of data\n3. Model estimation\n4. Is the model statistically adequate?\n   No → reformulate the model (go back and repeat)\n   Yes → 5. Interpret the model'}}
 ];
 const TEST={mc:[
-  ['Which step comes first?',['Economic or financial theory','Model estimation','Collection of data','Interpret the model'],0,''],
-  ['After model estimation, we ask:',['is the model statistically adequate?','which software to use?','how many graphs?','is the theory new?'],0,''],
+  ['Which step comes first?',['Economic or financial theory','Model estimation and testing','Collection of relevant data','Interpret the estimated model'],0,''],
+  ['After model estimation, we ask:',['is the model statistically adequate?','which software to use for estimation?','how many graphs should be drawn?','is the theory new to the literature?'],0,''],
   ['When the answer at step 4 is “No”:',['reformulate the model','interpret the model','end the study','change the software'],0,''],
   ['Graph 5 in both rows shows:',['absence of correlation','positive correlation','negative correlation','a nonlinear relationship'],0,''],
   ['Model estimation comes before collection of data.',TF,1,'Data are collected (step 2) before estimation (step 3).'],
@@ -2165,10 +2165,10 @@ const L=[
  errs:[['EViews opens only Excel files','It opens many formats: Excel, HTML, CSV, ASCII, RATS, Stata, SPSS, SAS…'],['Program files are typed one by one in the command window','Single commands are typed there; program files are scripts run in batch mode'],['You must tell EViews the structure of the file','EViews automatically recognizes the format and structure']],
  exam:['Definition of EViews','The three ways to work in EViews','Parts of the EViews desktop and the status line','Formats and ways of creating a workfile from foreign data'],
  quiz:[
-  ['EViews is best described as:',['a statistical, econometric and economic modeling package','a spreadsheet program only','a database server','a word processor'],0,'','sl'],
+  ['EViews is best described as:',['a statistical, econometric and economic modeling package','a spreadsheet program only, similar to Excel worksheets and charts','a database server for storing large financial files','a word processor for writing econometric reports'],0,'','sl'],
   ['Commands assembled in a script and executed in batch mode are:',['program files','single commands','the graphical user interface','the status line'],0,'','sl'],
   ['Single commands are typed in the:',['command window','status line','object window','Excel Read dialog'],0,'','sl'],
-  ['The easiest method to create a workfile from a file is to:',['drag/drop the file in the main EViews window','retype the data','use a program file','use the Help menu'],0,'','sl'],
+  ['The easiest method to create a workfile from a file is to:',['drag/drop the file in the main EViews window','retype the data manually in a new workfile','use a program file with import commands','use the Help menu to open the Excel file'],0,'','sl'],
   ['The status line of the EViews desktop shows:',['Path, Database and Workfile','Mean, Median and Mode','R-squared and F-statistic','Command and Capture'],0,'','sl'],
   ['Which is NOT one of the ways to open a foreign file listed in the slides?',['Window → Tile','File → Open → Foreign Data as Workfile','Drag/drop the file','Copy/Paste as New Workfile'],0,'','sl'],
   ['Path, database and workfile on the status line can be changed by double-clicking on each.',TF,0,'','sl'],
@@ -2191,7 +2191,7 @@ const L=[
  exam:['The five kinds of workfile in the examples and how each is opened','The identifier of each kind','Paste as New Workfile for panel data','Read series by row (transpose)'],
  quiz:[
   ['In Example 1 (cross-section) the workfile is indexed by:',['idcode','date','country','year'],0,'','sl'],
-  ['Example 1 gives an undated workfile because:',['there were no date columns in Excel','the file was too large','it was pasted','it was transposed'],0,'','sl'],
+  ['Example 1 gives an undated workfile because:',['there were no date columns in Excel','the file was too large to be dated','it was pasted instead of imported','it was transposed from rows to columns'],0,'','sl'],
   ['In the panel example, the cross-section id and date id are:',['country and year','idcode and age','date and RGDP','year and GDP'],0,'','sl'],
   ['To bring variables that are in rows into columns, check:',['Read series by row (transpose incoming data)','Paste as New Workfile','Skip Row','Show Cumulatives'],0,'','sl'],
   ['The panel example 2000–2010 with 11 cross-sections has:',['121 observations','11 observations','110 observations','55 observations'],0,'11 years × 11 cross-sections = 121.','sl'],
@@ -2223,8 +2223,8 @@ const L=[
   ['The command that sets the sample to all observations is:',['smpl @all','series all','genr @all','sample *'],0,'','sl'],
   ['In the TASI tabulation, the cumulative percent of the bin [12000, 13000) is:',['91.67','20.83','70.83','100.00'],0,'25.00 + 45.83 + 20.83 = 91.67.','sl'],
   ['The percent of the bin [11000, 12000) (11 of 24 months) is:',['45.83','11.00','70.83','25.00'],0,'11/24 × 100 = 45.83.','sl'],
-  ['The advantage of the Stats Table format is that it is:',['easier to copy and paste into a word processor or spreadsheet','more accurate','the only place for skewness','faster to estimate a regression'],0,'','sl'],
-  ['Which is a Series Proc listed in the slides?',['seasonal adjustment','Jarque-Bera','correlogram','Wald test'],0,'Series Proc: generate series, resample, seasonal adjustment.','sl'],
+  ['The advantage of the Stats Table format is that it is:',['easier to copy and paste into a word processor or spreadsheet','more accurate than the statistics shown with the histogram','the only place where skewness and kurtosis are reported','faster to estimate a regression from the same series'],0,'','sl'],
+  ['Which is a Series Proc listed in the slides?',['seasonal adjustment','Jarque-Bera normality test','correlogram of the series','Wald coefficient test'],0,'Series Proc: generate series, resample, seasonal adjustment.','sl'],
   ['The bottom of the histogram statistics panel shows the Jarque-Bera statistic and its probability.',TF,0,'','sl'],
   ['The TASI sample has 24 monthly observations from 2021M09 to 2023M08.',TF,0,'','sl'],
   ['In the TASI data the mean (11611.24) is smaller than the median (11477.37).',TF,1,'The mean 11611.24 is larger than the median 11477.37.','sl'],
@@ -2259,10 +2259,10 @@ const L=[
  task:{kind:'self',prompt:'The TASI series has skewness 0.587145, kurtosis 2.932649 and Jarque-Bera probability 0.500701. Describe its shape and say whether it is normally distributed.',sol:'Skewness 0.587 is between 0.5 and 1 → slightly positive skewed.\nKurtosis 2.93 < 3 → platykurtic (excess kurtosis = 2.932649 − 3 = −0.067).\nJB prob. 0.50 > 0.05 → accept the null hypothesis of normality.'}}
 ];
 const TEST={mc:[
-  ['Program files in EViews are:',['commands assembled in a script executed in batch mode','menus and dialogs','one command at a time','Excel files'],0,''],
-  ['The panel example identifies observations by:',['country and year','idcode','date only','GDP'],0,''],
+  ['Program files in EViews are:',['commands assembled in a script executed in batch mode','menus and dialogs used interactively with the mouse, step by step','one command at a time typed in the command window','Excel files imported into a new EViews workfile'],0,''],
+  ['The panel example identifies observations by:',['country and year','idcode only','the date only','GDP values'],0,''],
   ['The TASI cumulative percent after the first two bins is:',['70.83','45.83','25.00','91.67'],0,''],
-  ['Skewness lower than −1 means:',['extremely (negative) skewed','nearly symmetrical','slightly skewed','mesokurtic'],0,''],
+  ['Skewness lower than −1 means:',['extremely (negative) skewed','nearly symmetrical distribution','slightly (negative) skewed','mesokurtic distribution'],0,''],
   ['Kurtosis lower than 3 is platykurtic.',TF,0,''],
   ['A JB probability of 0.000 leads us to accept normality.',TF,1,'prob. < 0.05 → reject normality.']],
  written:[{kind:'self',head:'Essay question',marks:4,src:'nt',freq:0,prompt:'Explain skewness, kurtosis and the Jarque-Bera test, with the rule of thumb for each.',sol:'Skewness: asymmetry; −0.5 to 0.5 nearly symmetrical; −1 to −0.5 or 0.5 to 1 slightly skewed; < −1 or > 1 extremely skewed.\nKurtosis: tails and peakedness vs normal; excess = Kurt − 3; > 3 leptokurtic, < 3 platykurtic, = 3 mesokurtic.\nJarque-Bera: LM-type test for normality; prob. > 0.05 → accept H0 of normality.',solNote:''}]};
@@ -2290,8 +2290,8 @@ const L=[
  errs:[['Use the levels of spot and futures in the regression','The slides transform them into percentage returns with 100*dlog(·)'],['Returns keep 135 observations','Computing returns reduces them to 134'],['The residual is the fitted value','The residual is the actual value minus the fitted value']],
  exam:['Learning outcomes of the CLRM chapter','Fitted value and residual','Importing the spot/futures data','Why and how the data are transformed into returns','Group descriptive statistics and the drop from 135 to 134 observations'],
  quiz:[
-  ['The aim of regression is to find the line that:',['best fits the data, placed closest to all data points','passes through the first and last points','has a slope of 1','has no intercept'],0,'','sl'],
-  ['The residual is:',['the actual value minus the fitted value','the fitted value','the intercept','the slope'],0,'','sl'],
+  ['The aim of regression is to find the line that:',['best fits the data, placed closest to all data points','passes exactly through the first and last data points','has a slope of exactly 1 for every data set','has no intercept and passes through the origin'],0,'','sl'],
+  ['The residual is:',['the actual value minus the fitted value','the fitted value from the regression line','the intercept of the estimated equation','the slope of the regression line'],0,'','sl'],
   ['The EViews command that creates percentage spot returns is:',['series dspot=100*dlog(spot)','series dspot=spot/100','genr spot=dlog(100)','smpl @all'],0,'','sl'],
   ['The slides prefer to use:',['continuously compounded returns','simple returns','price levels','log prices without differencing'],0,'','sl'],
   ['After computing returns, the number of observations becomes:',['134','135','133','136'],0,'','sl'],
@@ -2317,9 +2317,9 @@ const L=[
  errs:[['Put the constant c before the dependent variable','The dependent variable comes first: dspot c dfutures'],['A large p-value means the coefficient is significant','p > 0.05 means we cannot reject H0 (not significant)'],['Compare t (with its sign) with 1.98','Compare the absolute value |t| with 1.98']],
  exam:['Estimating an equation in EViews','What the t-Statistic column tests','The two rules of the significance test','Significance of β0 and β1 in the hedge regression','F-statistic from R² and its link to t²'],
  quiz:[
-  ['In Quick → Estimate Equation, the variables are listed as:',['dependent variable first, then c, then the regressors','c first, then the dependent variable','regressors first, dependent last','only the regressors'],0,'','sl'],
+  ['In Quick → Estimate Equation, the variables are listed as:',['dependent variable first, then c, then the regressors','c first, then the dependent variable, then the regressors','regressors first, then c, with the dependent variable last','only the regressors, without c or the dependent variable'],0,'','sl'],
   ['The t-statistic of β0 in the slides is 0.00064 / 0.026625 =',['0.024','1.98','0.98','171.73'],0,'','sl'],
-  ['With |t| = 0.024 < 1.98, for the intercept we:',['cannot reject H0: it is not significant at 5%','reject H0: it is significant','accept H1','need an F-test'],0,'','sl'],
+  ['With |t| = 0.024 < 1.98, for the intercept we:',['cannot reject H0: it is not significant at 5%','reject H0: it is significant at the 5% level of significance','accept H1: the intercept differs from zero','need an F-test before making any decision'],0,'','sl'],
   ['β1 = 1.007291 with SE 0.005865 gives a t-statistic of about:',['171.7','1.007','0.0059','5.9'],0,'1.007291 / 0.005865 ≈ 171.7.','sl'],
   ['The critical value used at the 5% level is:',['1.98','1.65','2.58','0.05'],0,'t0.025,132 = 1.98.','sl'],
   ['With R² = 0.995544, k = 1 and T = 134, the F-statistic is about:',['29492.6','0.9955','171.73','132'],0,'','sl'],
@@ -2383,7 +2383,7 @@ const L=[
 ];
 const TEST={mc:[
   ['The dependent variable in Quick → Estimate Equation is written:',['first','last','after c','not at all'],0,''],
-  ['|t| = 171.73 > 1.98 means β1 is:',['statistically significant at 5%','not significant','equal to 1','equal to 0'],0,''],
+  ['|t| = 171.73 > 1.98 means β1 is:',['statistically significant at 5%','not statistically significant at 5%','equal to 1 at the 5% level','equal to 0 at the 5% level'],0,''],
   ['To test β1 = 1 the restriction typed is:',['C(2)=1','C(1)=1','C(2)=0','C(3)=1'],0,''],
   ['In Excel, beta is estimated with:',['SLOPE','INTERCEPT','STEYX','NORM.S.DIST'],0,''],
   ['Returns are computed as 100*dlog of the price levels.',TF,0,''],
@@ -2413,8 +2413,8 @@ const L=[
  errs:[['DINFLATION is significant at 5% (p = 0.0834)','0.0834 > 0.05 → not significant at 5%'],['R² = 0.345 means 3.45% is explained','It means about 34.5% of the variation is explained'],['Count the constant in k','k = 7 regressors; the constant is the extra “1” in T − k − 1']],
  exam:['Learning outcomes of multiple regression','Creating a dated monthly workfile','Estimating msoftreg','Reading coefficients, t-ratios and p-values','R², adjusted R² and the F-statistic'],
  quiz:[
-  ['A multiple regression model has:',['more than one explanatory variable','only one explanatory variable','no constant','no dependent variable'],0,'','sl'],
-  ['The workfile 1986M03–2018M03 is created as:',['Dated – regular frequency, Monthly','Unstructured/undated','Panel','Quarterly'],0,'','sl'],
+  ['A multiple regression model has:',['more than one explanatory variable','only one explanatory variable','no constant term in the regression equation','no dependent variable at all'],0,'','sl'],
+  ['The workfile 1986M03–2018M03 is created as:',['Dated – regular frequency, Monthly','Unstructured/undated, no frequency','Panel – regular frequency, Annual','Dated – regular frequency, Quarterly'],0,'','sl'],
   ['Which regressors are significant at 5% in msoftreg (besides the constant)?',['ERSANDP and RTERM','DPROD and DCREDIT','DMONEY and DSPREAD','DINFLATION and DPROD'],0,'','sl'],
   ['The t-statistic of ERSANDP is 1.280799 / 0.094354 ≈',['13.57','1.28','0.094','2.79'],0,'','sl'],
   ['With R² = 0.345206, k = 7 and T = 383, the F-statistic is about:',['28.24','0.345','65.75','7.84'],0,'','sl'],
@@ -2445,7 +2445,7 @@ const L=[
  exam:['Writing several restrictions in the Wald test','Which coefficient is which C(i)','Decision of the joint F-test','F.DIST.RT in Excel','Comparing the unrestricted and restricted regressions'],
  quiz:[
   ['To test that DPROD, DCREDIT, DMONEY and DSPREAD are jointly zero you type:',['C(3)=0, C(4)=0, C(6)=0, C(7)=0','C(2)=0, C(3)=0, C(4)=0, C(5)=0','C(1)=0, C(8)=0','C(3)=1, C(4)=1, C(6)=1, C(7)=1'],0,'','sl'],
-  ['The joint test gives F = 0.413879 with p = 0.7986. We:',['cannot reject H0: the four variables are jointly not significant','reject H0','reject the whole model','must add more variables'],0,'','sl'],
+  ['The joint test gives F = 0.413879 with p = 0.7986. We:',['cannot reject H0: the four variables are jointly not significant','reject H0: the four variables are jointly significant at 5%','reject the whole model because the F value is small','must add more variables before running the joint test'],0,'','sl'],
   ['The degrees of freedom of that F-test are:',['(4, 375)','(7, 383)','(1, 133)','(4, 383)'],0,'','sl'],
   ['The Excel function giving the right-tail probability of F is:',['F.DIST.RT(x, deg_freedom1, deg_freedom2)','NORM.S.DIST','STEYX','SLOPE'],0,'','sl'],
   ['The restricted regression keeps:',['c, ersandp, dinflation, rterm','c, dprod, dcredit, dmoney','all seven regressors','only ersandp'],0,'','sl'],
@@ -2460,7 +2460,7 @@ const TEST={mc:[
   ['How many regressors (excluding the constant) are in msoftreg?',['7','8','3','4'],0,''],
   ['Which variable is NOT significant at 5% in msoftreg?',['DSPREAD','ERSANDP','RTERM','C'],0,''],
   ['The joint Wald test p-value 0.7986 means the four variables are:',['jointly not significant','jointly significant','perfectly correlated','equal to one'],0,''],
-  ['F.DIST.RT(x, df1, df2) returns:',['the right-tail probability of an F value','the F critical value','the t-statistic','the R-squared'],0,''],
+  ['F.DIST.RT(x, df1, df2) returns:',['the right-tail probability of an F value','the F critical value for the joint test','the t-statistic of a single coefficient','the R-squared of the regression'],0,''],
   ['The workfile range 1986M03–2018M03 has 385 observations.',TF,0,''],
   ['The restricted regression keeps DMONEY and DSPREAD.',TF,1,'It keeps c, ersandp, dinflation and rterm.']],
  written:[{kind:'self',head:'Essay question',marks:4,src:'nt',freq:0,prompt:'Explain how to test several restrictions at once in EViews and how to form a restricted regression, using the msoftreg example.',sol:'In the equation window: View → Coefficient Diagnostics → Wald Test – Coefficient Restrictions; type C(3)=0, C(4)=0, C(6)=0, C(7)=0 (DPROD, DCREDIT, DMONEY, DSPREAD).\nResult: F = 0.413879 (4, 375), p = 0.7986 > 0.05 → cannot reject H0; the four are jointly not significant.\nRestricted regression: ermsoft c ersandp dinflation rterm (R² 0.342314, adjusted R² 0.337109, F 65.75).',solNote:''}]};
