@@ -763,6 +763,7 @@ window.__whyFill=function(w,ok,none,q,fb){var t=window.__WHY[String(q).trim()],e
     if (h && !sec.hasAttribute('data-lxtitle')) sec.setAttribute('data-lxtitle', h.textContent);
     var t = sec.getAttribute('data-lxtitle') || '';
     // a practice model («نموذج تدريبي») with no exam name or year is generated, even with a few past questions in it
+    if (sec.hasAttribute('data-lxname')) return { n: items.length, past: 0, gen: n, ex: 0, names: [], freq: 0, practice: true, fixed: sec.getAttribute('data-lxname') };
     if (/نموذج (?:[ء-ي]+ )?تدريبي|practice (?:model|exam|paper)/i.test(t) && !/\b(?:20|14)\d\d\b/.test(t)) return { n: items.length, past: 0, gen: n, ex: 0, names: [], freq: 0, practice: true, hasPast: past > 0 };
     // past questions tagged only «اختبار سابق»: the paper's name and year come from the model's title
     if (names.past && Object.keys(names).length === 1) { var ti = srcInfo(t), nk = ti && ti.kind === 'past' ? (ti.type + ' ' + ti.year).trim() : ''; if (nk) { names[nk] = names.past; delete names.past; } }
@@ -783,7 +784,7 @@ window.__whyFill=function(w,ok,none,q,fb){var t=window.__WHY[String(q).trim()],e
     var lead = v.querySelector('.chead .lead'), sc = (SCOPE[CID] || {})[id];
     if (lead && !lead.hasAttribute('data-lxlead')) { lead.setAttribute('data-lxlead', ''); if (sc) lead.textContent = sc[EN ? 1 : 0]; else lead.remove(); }
     if (!KIND[id] || !secs.length) return;
-    v.querySelectorAll('.pnote').forEach(function (n) { n.remove(); });   // side notes under each model
+    v.querySelectorAll('.pnote:not([data-keep])').forEach(function (n) { n.remove(); });   // side notes under each model
     var info = secs.map(about);
     // several past exams with no single year: rank by how often its questions came up
     var named = info.map(function (x) {
@@ -796,7 +797,8 @@ window.__whyFill=function(w,ok,none,q,fb){var t=window.__WHY[String(q).trim()],e
     var byFreq = multi.slice().sort(function (a, b) { return info[b].freq - info[a].freq || a - b; });
     info.forEach(function (x, k) {
       var label;
-      if (x.practice) label = T('نموذج تدريبي', 'Practice model') + (x.hasPast ? T(' · أسئلة الأكواد من اختبارات سابقة', ' · code questions from past exams') : '');
+      if (x.fixed) label = x.fixed;
+      else if (x.practice) label = T('نموذج تدريبي', 'Practice model') + (x.hasPast ? T(' · أسئلة الأكواد من اختبارات سابقة', ' · code questions from past exams') : '');
       else if (!x.past && !x.ex) label = T('مولّد', 'Generated');
       else if (!x.past) label = T('تمرين', 'Exercises');
       else {
@@ -3490,6 +3492,55 @@ window.__WX=(function(){
   (document.head||document.documentElement).appendChild(st);
   return {prompt:prompt,rows:rows,alab:alab,acc:acc,sim:sim,grow:grow};
 })();
+</script>
+<script>/* «نموذج فاينل تدريبي» (added 2027-01-01): past-final multiple choice and true/false (chapters 2-5 all, 6-9 only repeated ones,
+   10-11 only what the current chapter content covers), then every PHP and JavaScript written/code question of the past exams */
+window.__WEBPF=function(H){
+ var TF=H.TF,EN=!!H.en,M=window.__lxChMap||{},MIDS=H.mids||[],CHS=H.chapters||[];
+ var zk=function(t){return String(t||'').toLowerCase().replace(/<[^>]+>/g,' ').replace(/[^a-z0-9]/g,'').slice(0,160)};
+ var STOP=/^(the|and|which|following|for|what|are|that|with|this|from|used|will|can|its|all|not|true|false|correct)$/;
+ var tok=function(t){var s=new Set();String(t||'').toLowerCase().replace(/<[^>]+>/g,' ').split(/[^a-z0-9$_]+/).forEach(function(w){if(w.length>2&&!STOP.test(w))s.add(w)});return s};
+ var jac=function(a,b){var i=0;a.forEach(function(x){if(b.has(x))i++});return i/((a.size+b.size-i)||1)};
+ /* chapter of the past-final questions the chapter map does not know */
+ var FIX={inhtmlthevoidelementsareelementsthat:'2',whattypeofcssisthefollowingcodesnippetablueheading:'4',whichofthefollowingisnotavalidjavascriptvariable:'7',
+  whichofthefollowingisthecorrectsyntaxtodefineaconstantinphp:'6',whichcsspropertyisusedtocreateashadowaroundanelement:'5',whichpropertyisusedtoaddspaceoutsideanelementsborder:'4',
+  whichloopexecutesatleastonceregardlessofthecondition:'9',whichjavascriptfunctionisusedtoconvertitsstringargumentintoaninteger:'7',
+  whichjavascriptoperatorisusedtocheckiftwovaluesareequalinvaluewithoutcomparingtheirdatatypes:'7',javascriptvariablenamesarecaseinsensitivemeaningnameisthesameasname:'7',
+  cookieisaphpsuperglobalarraythatholdsdatacontainedincookiesontheclientscomputer:'6',fontweightboldisthecorrectcsssyntaxtomakeatextboldincss:'4',
+  thewbrelementhighlightsthetextthatsenclosedintheelement:'3',inhtmlautofocusallowstoplaceatemporarytextinthetextfield:'3',
+  phpcodesareembeddeddirectlyintotextbaseddocumentandareinterpretedbyaclient:'6',exitstatementscommonlyusedtoescapeearlyfromaloop:'9',
+  embeddedstylesheetisdefinedintheheadportionofwebpage:'4',inphpfunctionstrcmpcomparestwostrings:'6',
+  sentinelcontrolledrepetitionisaprogrammingloopthatcontinuesindefinitelyuntilaspecificsentinelvalueisentered:'8'};
+ var all=[],push=function(x,loc){if(x&&x[4])all.push({x:x,k:zk(x[0]),t:tok(x[0]),src:x[4],loc:loc})};
+ MIDS.forEach(function(m){(m.mc||[]).concat(m.tf||[]).forEach(function(x){push(x,'')})});
+ CHS.forEach(function(c){((c.test&&c.test.mc)||[]).forEach(function(x){push(x,String(c.num))});(c.lessons||[]).forEach(function(l){(l.quiz||[]).forEach(function(x){push(x,String(c.num))})})});
+ /* what the current chapters 10 and 11 cover (the summary while it is the scope) */
+ var cov=new Set();CHS.forEach(function(c){if(+c.num>=10){var qs=((c.test&&c.test.mc)||[]).slice();(c.lessons||[]).forEach(function(l){qs.push.apply(qs,l.quiz||[])});qs.forEach(function(x){cov.add(zk(x[0]))})}});
+ var kept=[],seen=new Set();
+ all.forEach(function(a){
+  if(!/^f/.test(a.src)||seen.has(a.k))return;seen.add(a.k);
+  if(kept.some(function(b){return jac(a.t,b.t)>=0.8&&(a.x[1]===TF)===(b.x[1]===TF)}))return;
+  var ch=String(a.x[6]||M[a.k]||FIX[a.k]||a.loc||'');var n=+ch;if(!n)return;
+  var srcs=new Set();all.forEach(function(b){if(b.k===a.k||jac(a.t,b.t)>=0.6)srcs.add(b.src)});
+  var rep=srcs.size;
+  var ok=(n>=2&&n<=5)||(n>=6&&n<=9&&rep>=2)||(n>=10&&n<=11&&cov.has(a.k));
+  if(!ok)return;a.ch=ch;a.rep=rep;kept.push(a)});
+ kept.sort(function(a,b){return (+a.ch)-(+b.ch)});
+ var item=function(a){var x=a.x;return [x[0],x[1],x[2],x[3],x[4],Math.min(a.rep,3),a.ch]};
+ var mc=kept.filter(function(a){return a.x[1]!==TF}).map(item),tf=kept.filter(function(a){return a.x[1]===TF}).map(item);
+ /* written: every PHP and JavaScript question of the past papers */
+ var wch=function(w){if(/php/i.test(w.part))return '6';var t=String(w.title||'');if(/alert|prompt|write vs|precedence/i.test(t))return '7';if(/statements|c\+\+|if \/ else|write javascript/i.test(t))return '8';return '9'};
+ var written=[],ws=new Set();
+ MIDS.forEach(function(m){if(!/^(Final|Quiz 2|Midterm)/.test(m.title))return;(m.written||[]).forEach(function(w){
+  if(!/^(php|javascript)$/i.test(String(w.part||'')))return;var k=zk(String(w.prompt||'')+String(w.code||'')+String(w.sol||''));if(ws.has(k))return;ws.add(k);
+  var c=wch(w);written.push({w:w,c:c,from:m.title})})});
+ written.sort(function(a,b){return (+a.c)-(+b.c)});
+ written=written.map(function(o){return Object.assign({},o.w,{ch:o.c})});
+ return {lxname:EN?'Practice final model':'نموذج فاينل تدريبي',tag:EN?'Practice model · past finals':'نموذج تدريبي · من الفاينلات السابقة',title:EN?'Practice final model':'نموذج فاينل تدريبي',
+  note:EN?'Every multiple-choice and true/false question that came in the past finals: all of chapters 2 to 5, only the repeated ones of chapters 6 to 9, and chapters 10 and 11 as in the current chapter content. Then every PHP and JavaScript code question of the past exams. The chapter is written above each question.'
+         :'كل أسئلة الاختيار والصح والخطأ اللي طلعت في الفاينلات السابقة: الفصول 2 إلى 5 كلها، والفصول 6 إلى 9 المتكررة بس، والفصل 10 و11 حسب محتوى الفصل الحالي. وبعدها كل أسئلة أكواد PHP و JavaScript من الاختبارات السابقة. فوق كل سؤال رقم فصله.',
+  mc:mc,tf:tf,written:written};
+};
 </script>
 <script>
 if(window.__LANG!=="en")(function(){
@@ -6311,7 +6362,7 @@ const CHAPTERS=[CH1,CH2,CH3,CH4,CH5,CH6,CH7,CH8,CH9,...(__SCOPE3?[CH10S,CH11S]:[
  CHAPTERS.forEach(ch=>{if(!ch.test)return;ch.test.mc=ch.test.mc||[];ch.test.written=ch.test.written||[];const have=new Set(ch.test.mc.map(k));(ch.lessons||[]).forEach(l=>(l.quiz||[]).forEach(q=>{if(NEW.test(q[4])&&!have.has(k(q))){have.add(k(q));ch.test.mc.push(q)}}))});
  const W={'Q3 A1. The action attribute':2,'Q3 A2. Move an element to one side':4,'Q3 A3. Mouse over pseudo-class':4,'Q3 A4. write vs writeln':7,'Q3 B1. Table output':2,'Q3 B2. Multicolumn output':5,'Q3 B3. continue output':9,'Q4 A1. Loosely typed':6,'Q4 A2. Current type':6,'Q4 A3. settype':6,'Q4 B. Friends array':6,'Q2.2 A. Headings style':4,'Q2.2 B. Link mystyle.css':4,'Q2.2 C. photoImage margins':4,'Q3 A. break output':9,'Q3 A. continue output':9,'Q3 A. c and d':8,'Q3 A. c++':8,'Q3 B. JavaScript statements':8};
  MIDTERMS.filter(m=>m.title==='Final 2025'||m.title==='Final · past exams file').forEach(m=>m.written.forEach(w=>{const ch=CHAPTERS.find(c=>c.num===W[w.title]);if(ch&&ch.test&&!ch.test.written.includes(w))ch.test.written.push(w)}))}
-const FIN=window.__WEBFIN({TF:TF,runJS:runJS,en:false,chapters:CHAPTERS,mids:MIDTERMS}),FINALS=FIN.models.slice(0,1),FN=41;
+const FIN=window.__WEBFIN({TF:TF,runJS:runJS,en:false,chapters:CHAPTERS,mids:MIDTERMS}),FINALS=FIN.models.slice(0,1).concat(window.__WEBPF?[window.__WEBPF({TF:TF,en:false,chapters:CHAPTERS,mids:MIDTERMS})]:[]),FN=41;
 const lessonKey=(c,i)=>c+'-'+i;
 const done=(c,i)=>{const k=lessonKey(c,i);return !!(state.code[k]||state.quiz[k]||state.read[k])};
 
@@ -6409,6 +6460,7 @@ function chapterHTML(ch){
      ${ch.test.written.length?`<h3 class="parth">الأسئلة الكتابية</h3><div id="ew${c}" class="ew"></div>`:''}</div>
    </section>
    ${ch.ref?`<section class="lesson ref" id="ref${c}"><div class="lh"><span class="num">≡</span><div><p class="eyebrow">مراجعة سريعة</p><h2>جدول المراجعة للفصل ${c}</h2></div></div><div class="lbody">${ch.ref}</div></section>`:''}
+   ${ch.lessons.some(l=>(l.exam||[]).length)?`<section class="lesson ref" id="sum${c}"><div class="lh"><span class="num">★</span><div><p class="eyebrow">من «احفظ للميد» في كل درس</p><h2>ملخص الفصل ${c}</h2></div></div><div class="lbody">${ch.lessons.map(l=>(l.exam||[]).length?`<h3>${esc(l.title)}${l.slide?` <small style="font-weight:400;opacity:.7">· ${esc(l.slide)}</small>`:''}</h3><div class="exam"><ol>${l.exam.map(x=>`<li>${exFmt(x)}</li>`).join('')}</ol></div>`:'').join('')}</div></section>`:''}
   </div>`;
 }
 
@@ -6513,11 +6565,11 @@ function revHTML(){
 function midHTML(m,n){
   const q=(x,k,sec)=>{const lt=x[1]!==TF;return `<li class="mq" data-sec="${sec}" data-k="${k}"><div class="mqh">${freqTag(x[5])}${x[4]?`<span class="src">${esc(SRC[x[4]]||x[4])}</span>`:''}</div>${stemHTML(x[0])}
     <div class="opts">${x[1].map((o,j)=>`<button type="button" class="opt${isCode(o)?' code':''}" data-j="${j}">${lt?'abcd'[j]+') ':''}${esc(o)}</button>`).join('')}</div><p class="why" hidden></p></li>`};
-  return `<section class="lesson mid" id="mid${n}">
+  return `<section class="lesson mid" id="mid${n}"${m.lxname?` data-lxname="${esc(m.lxname)}"`:''}>
    <div class="lh"><span class="num">${n}</span><div><p class="eyebrow">${m.tag}</p><h2>${m.title}</h2></div><span class="badge"></span></div>
    <div class="lbody" dir="ltr" lang="en">
     <div class="paper">
-     <p class="pnote" dir="rtl">${m.note}</p>
+     <p class="pnote" dir="rtl"${m.lxname?' data-keep':''}>${m.note}</p>
      <div class="qhead"><h3>Question 1: Multiple choice</h3><span>[ ${m.mc.length} Marks ]</span></div><p class="qinst">Question: Choose the correct answer:</p>
      <ol class="mqs">${m.mc.map((x,k)=>q(x,k,'mc')).join('')}</ol>
      <div class="qhead"><h3>Question 2: True or False</h3><span>[ ${m.tf.length} Marks ]</span></div><p class="qinst">Question: Which of the following sentences is True or False?</p>
@@ -9192,7 +9244,7 @@ const CHAPTERS=[CH1,CH2,CH3,CH4,CH5,CH6,CH7,CH8,CH9,...(__SCOPE3?[CH10S,CH11S]:[
  CHAPTERS.forEach(ch=>{if(!ch.test)return;ch.test.mc=ch.test.mc||[];ch.test.written=ch.test.written||[];const have=new Set(ch.test.mc.map(k));(ch.lessons||[]).forEach(l=>(l.quiz||[]).forEach(q=>{if(NEW.test(q[4])&&!have.has(k(q))){have.add(k(q));ch.test.mc.push(q)}}))});
  const W={'Q3 A1. The action attribute':2,'Q3 A2. Move an element to one side':4,'Q3 A3. Mouse over pseudo-class':4,'Q3 A4. write vs writeln':7,'Q3 B1. Table output':2,'Q3 B2. Multicolumn output':5,'Q3 B3. continue output':9,'Q4 A1. Loosely typed':6,'Q4 A2. Current type':6,'Q4 A3. settype':6,'Q4 B. Friends array':6,'Q2.2 A. Headings style':4,'Q2.2 B. Link mystyle.css':4,'Q2.2 C. photoImage margins':4,'Q3 A. break output':9,'Q3 A. continue output':9,'Q3 A. c and d':8,'Q3 A. c++':8,'Q3 B. JavaScript statements':8};
  MIDTERMS.filter(m=>m.title==='Final 2025'||m.title==='Final · past exams file').forEach(m=>m.written.forEach(w=>{const ch=CHAPTERS.find(c=>c.num===W[w.title]);if(ch&&ch.test&&!ch.test.written.includes(w))ch.test.written.push(w)}))}
-const FIN=window.__WEBFIN({TF:TF,runJS:runJS,en:true,chapters:CHAPTERS,mids:MIDTERMS}),FINALS=FIN.models.slice(0,1),FN=41;
+const FIN=window.__WEBFIN({TF:TF,runJS:runJS,en:true,chapters:CHAPTERS,mids:MIDTERMS}),FINALS=FIN.models.slice(0,1).concat(window.__WEBPF?[window.__WEBPF({TF:TF,en:true,chapters:CHAPTERS,mids:MIDTERMS})]:[]),FN=41;
 const lessonKey=(c,i)=>c+'-'+i;
 const done=(c,i)=>{const k=lessonKey(c,i);return !!(state.code[k]||state.quiz[k]||state.read[k])};
 
@@ -9290,6 +9342,7 @@ function chapterHTML(ch){
      ${ch.test.written.length?`<h3 class="parth">Written questions</h3><div id="ew${c}" class="ew"></div>`:''}</div>
    </section>
    ${ch.ref?`<section class="lesson ref" id="ref${c}"><div class="lh"><span class="num">≡</span><div><p class="eyebrow">Quick review</p><h2>Chapter ${c} review table</h2></div></div><div class="lbody">${ch.ref}</div></section>`:''}
+   ${ch.lessons.some(l=>(l.exam||[]).length)?`<section class="lesson ref" id="sum${c}"><div class="lh"><span class="num">★</span><div><p class="eyebrow">From «Remember for the exam» in every lesson</p><h2>Chapter ${c} summary</h2></div></div><div class="lbody">${ch.lessons.map(l=>(l.exam||[]).length?`<h3>${esc(l.title)}${l.slide?` <small style="font-weight:400;opacity:.7">· ${esc(l.slide)}</small>`:''}</h3><div class="exam"><ol>${l.exam.map(x=>`<li>${exFmt(x)}</li>`).join('')}</ol></div>`:'').join('')}</div></section>`:''}
   </div>`;
 }
 
@@ -9394,11 +9447,11 @@ function revHTML(){
 function midHTML(m,n){
   const q=(x,k,sec)=>{const lt=x[1]!==TF;return `<li class="mq" data-sec="${sec}" data-k="${k}"><div class="mqh">${freqTag(x[5])}${x[4]?`<span class="src">${esc(SRC[x[4]]||x[4])}</span>`:''}</div>${stemHTML(x[0])}
     <div class="opts">${x[1].map((o,j)=>`<button type="button" class="opt${isCode(o)?' code':''}" data-j="${j}">${lt?'abcd'[j]+') ':''}${esc(o)}</button>`).join('')}</div><p class="why" hidden></p></li>`};
-  return `<section class="lesson mid" id="mid${n}">
+  return `<section class="lesson mid" id="mid${n}"${m.lxname?` data-lxname="${esc(m.lxname)}"`:''}>
    <div class="lh"><span class="num">${n}</span><div><p class="eyebrow">${m.tag}</p><h2>${m.title}</h2></div><span class="badge"></span></div>
    <div class="lbody" dir="ltr" lang="en">
     <div class="paper">
-     <p class="pnote" dir="rtl">${m.note}</p>
+     <p class="pnote" dir="rtl"${m.lxname?' data-keep':''}>${m.note}</p>
      <div class="qhead"><h3>Question 1: Multiple choice</h3><span>[ ${m.mc.length} Marks ]</span></div><p class="qinst">Question: Choose the correct answer:</p>
      <ol class="mqs">${m.mc.map((x,k)=>q(x,k,'mc')).join('')}</ol>
      <div class="qhead"><h3>Question 2: True or False</h3><span>[ ${m.tf.length} Marks ]</span></div><p class="qinst">Question: Which of the following sentences is True or False?</p>
