@@ -1396,6 +1396,7 @@ function questionHTML(run) {
   return `<div class="qmeta"><span>${T(`سؤال ${run.i + 1} من ${n}`, `Question ${run.i + 1} of ${n}`)}</span>${tag}</div>
     <div class="track" aria-hidden="true"><i id="qfill" style="width:${pct}%"></i></div>
     <div class="qtext">${esc(q.q)}</div>
+    ${q.hn && !answered ? `<div class="hintw"><button type="button" class="hintbtn" aria-expanded="false" onclick="const h=this.nextElementSibling;h.hidden=!h.hidden;this.setAttribute('aria-expanded',!h.hidden)">💡 ${T('تلميح', 'Hint')}</button><div class="hint" dir="rtl" lang="ar" hidden>${esc(q.hn)}</div></div>` : ''}
     <div class="opts" role="group" aria-label="${T('الخيارات', 'Answer options')}">${opts}</div>
     <div id="fb">${answered ? feedbackHTML(run) : ''}</div>`;
 }
