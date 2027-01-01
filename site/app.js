@@ -852,14 +852,13 @@ function teamHTML() {
 const NewCourses = (() => {
   const KEY = 'study-known-courses-v1', DAYS = 14;
   const fresh = m => !!m.added && Date.now() - Date.parse(m.added + 'T00:00:00+03:00') < DAYS * 864e5;
-  // each college hears only about its own courses: a business student about the courses of their major's plan and the
-  // shared general courses, a computing student about everything except the business courses
+  // each student hears only about the courses of their own major's plan (levels and tracks), the shared general
+  // courses and the free electives open to everyone (a free course tied to one college: that college only)
   function forMe(m) {
     if (!getMajor()) return false;
     const P = curMajor(), fr = FREE.find(x => x.id === m.id);
-    if (fr && fr.col) return fr.col === P.col.id;   // a free course tied to one college
-    if (P.id === 'it') return !/^[bs]-/.test(m.id);
-    const ids = new Set([...P.levels.flatMap(L => L.plan.map(x => x.id)), ...P.tracks.flatMap(t => t.courses.map(x => x.id)), ...GENERAL.map(x => x.id)]);
+    if (fr) return fr.col ? fr.col === P.col.id : true;
+    const ids = new Set([...(P.levels || []).flatMap(L => L.plan.map(x => x.id)), ...(P.tracks || []).flatMap(t => (t.courses || []).map(x => x.id)), ...GENERAL.map(x => x.id)]);
     return ids.has(m.id);
   }
   const shown = () => COURSE_META.filter(m => !m.parent && !m.soon && forMe(m));
