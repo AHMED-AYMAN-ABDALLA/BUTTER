@@ -1180,7 +1180,9 @@ document.addEventListener('change', e => {
    achievements card. Each student publishes only their own total seconds under a hashed key (the real id stays private),
    at study/hrs/<key> = {s, t}; the rank is 1 + the number of students with more seconds. ===== */
 const StudyRank = (() => {
-  let key = null, all = null, askedAt = 0, sentAt = 0, sentSec = -1, busy = false, redraw = null;
+  let key = null, all = null, askedAt = 0, sentAt = 0, sentSec = -1, busy = false, redraw = null, failed = false;
+  const LAST = 'study-rank-last-v1';   // the last rank shown, so the card has it at once on the next visit
+  const lastRank = () => { try { const o = JSON.parse(localStorage.getItem(LAST) || 'null'); return o && o.rank ? o : null; } catch (e) { return null; } };
   const SALT = 'zbd-hrs-v1:';
   async function myKey() {
     if (key) return key;
@@ -1205,8 +1207,10 @@ const StudyRank = (() => {
     try {
       const r = await fetch(`${STATS_DB}/hrs.json`, { cache: 'no-store' });
       const o = r.ok ? await r.json() : null;
-      if (o && typeof o === 'object') { const m = {}; Object.keys(o).forEach(k => { const v = o[k]; const s = v && typeof v.s === 'number' ? v.s : 0; if (s > 0) m[k] = s; }); all = m; if (redraw) redraw(); }
-    } catch (e) {}
+      if (!r.ok) { if (!failed) { failed = true; if (redraw) redraw(); } }
+      else if (o === null) { all = {}; failed = false; if (redraw) redraw(); }
+      if (o && typeof o === 'object') { failed = false; const m = {}; Object.keys(o).forEach(k => { const v = o[k]; const s = v && typeof v.s === 'number' ? v.s : 0; if (s > 0) m[k] = s; }); all = m; if (redraw) redraw(); }
+    } catch (e) { if (!failed) { failed = true; if (redraw) redraw(); } }
     busy = false;
   }
   /* { sec, rank, total } — rank is null until the list has loaded */
@@ -1214,10 +1218,12 @@ const StudyRank = (() => {
     redraw = onChange || redraw;
     const sec = Stats.studySec(() => { publish(Stats.studySec()); if (redraw) redraw(); });
     publish(sec); load();
-    if (!all || !key) { myKey().then(() => { if (all && redraw) redraw(); }); return { sec, rank: null, total: 0 }; }
+    if (!all || !key) { myKey().then(() => { if (all && redraw) redraw(); }); const L = lastRank(); return L ? { sec, rank: L.rank, total: L.total } : { sec, rank: null, total: 0, failed }; }
     const mine = Math.max(sec, all[key] || 0); let above = 0, total = 0;
     Object.keys(all).forEach(k => { if (k === key) return; total++; if (all[k] > mine) above++; });
-    return { sec, rank: mine > 0 ? above + 1 : null, total: total + (mine > 0 ? 1 : 0) };
+    const out = { sec, rank: mine > 0 ? above + 1 : null, total: total + (mine > 0 ? 1 : 0) };
+    if (out.rank) try { localStorage.setItem(LAST, JSON.stringify({ rank: out.rank, total: out.total })); } catch (e) {}
+    return out;
   }
   return { info };
 })();
@@ -1232,7 +1238,7 @@ function badgesHTML() {
   const r = StudyRank.info(() => { const old = document.querySelector('.bwrap'); if (old && badgesOn()) old.outerHTML = badgesHTML(); });
   if (!r.sec) return '';
   const top = r.rank === 1;
-  const rankLine = r.rank == null ? T('جاري حساب ترتيبك…', 'Working out your rank…')
+  const rankLine = r.rank == null ? (r.failed ? T('الترتيب يطلع هنا قريب.', 'Your rank will show here soon.') : T('جاري حساب ترتيبك…', 'Working out your rank…'))
     : top ? T('أنت الأول في المنصة بساعات الدراسة 🏆', 'You are first on the platform in study hours 🏆')
     : T(`ترتيبك في المنصة: ${r.rank} من ${r.total >= 3 && r.total <= 10 ? r.total + ' طلاب' : r.total + ' طالب'}`, `Your rank on the platform: ${r.rank} of ${r.total} students`);
   return `<section class="bwrap" dir="${DIR()}">
