@@ -1241,6 +1241,8 @@ const fmtHours = sec => {
   const H = arCount(hh, 'ساعة', 'ساعتين', 'ساعات', 'ساعة'), M = arCount(mm, 'دقيقة', 'دقيقتين', 'دقائق', 'دقيقة');
   return !hh ? T(mm ? M : 'أقل من دقيقة', `${mm} min`) : !mm ? T(H, `${hh} h`) : T(`${H} و${M}`, `${hh} h ${mm} min`);
 };
+/* the number of students stays private until after Tuesday 5 Jan 2027: from Wednesday 00:00 Riyadh the card shows «N من M طالب» */
+const SHOW_TOTAL_AT = Date.UTC(2027, 0, 5, 21, 0);
 function badgesHTML() {
   if (!Stats.name() || Stats.banned()) return '';
   const r = StudyRank.info(() => { const old = document.querySelector('.bwrap'); if (old && badgesOn()) old.outerHTML = badgesHTML(); });
@@ -1248,6 +1250,7 @@ function badgesHTML() {
   const top = r.rank === 1;
   const rankLine = r.rank == null ? (r.failed ? T('الترتيب يطلع هنا قريب.', 'Your rank will show here soon.') : T('جاري حساب ترتيبك…', 'Working out your rank…'))
     : top ? T('أنت الأول في المنصة بساعات الدراسة 🏆', 'You are first on the platform in study hours 🏆')
+    : Date.now() < SHOW_TOTAL_AT ? T(`ترتيبك على مستوى المنصة: ${r.rank}`, `Your rank on the platform: ${r.rank}`)
     : T(`ترتيبك في المنصة: ${r.rank} من ${r.total >= 3 && r.total <= 10 ? r.total + ' طلاب' : r.total + ' طالب'}`, `Your rank on the platform: ${r.rank} of ${r.total} students`);
   return `<section class="bwrap" dir="${DIR()}">
     <div class="bbox"><div class="bhead"><h2>${T('ساعات دراستك', 'Your study hours')}</h2><span class="bpts"><b>${r.rank == null ? '—' : '#' + r.rank}</b> ${T('ترتيبك', 'rank')}</span></div>
