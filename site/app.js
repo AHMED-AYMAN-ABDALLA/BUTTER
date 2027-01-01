@@ -1273,6 +1273,7 @@ function slideHTML() {
     ${sl.explore ? `<section class="explore" id="explore"><h3>${esc(sl.explore.title)}</h3>
       <p class="sub">${sl.explore.mode === 'steps' ? T('اضغط على خطوة، أو استخدم الخطوة التالية.', 'Tap a step, or use Next step.') : T('اضغط على خيار عشان تستكشفه.', 'Tap an option to explore it.')}</p>
       <div id="exbox"></div></section>` : ''}
+    ${sl.viz ? `<section class="vz" aria-label="${T('الفكرة بصورة', 'The idea in a picture')}">${sl.viz.h}</section>` : ''}
     <section class="check" id="check"><h3>${T('اختبر فهمك', 'Check your understanding')}</h3>
       <p class="sub">${T(`${PER_SLIDE} أسئلة على هالسلايد`, `${PER_SLIDE} questions on this slide`)}</p><div id="qbox"></div></section>
     <div class="row-btns" style="margin-top:2.1rem;gap:1.4rem">
