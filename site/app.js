@@ -1180,7 +1180,7 @@ document.addEventListener('change', e => {
    achievements card. Each student publishes only their own total seconds under a hashed key (the real id stays private),
    at study/hrs/<key> = {s, t}; the rank is 1 + the number of students with more seconds. ===== */
 const StudyRank = (() => {
-  let key = null, all = null, askedAt = 0, sentAt = 0, sentSec = -1, busy = false, redraw = null, failed = false;
+  let key = null, all = null, dup = {}, askedAt = 0, sentAt = 0, sentSec = -1, busy = false, redraw = null, failed = false;
   const LAST = 'study-rank-last-v1';   // the last rank shown, so the card has it at once on the next visit
   const lastRank = () => { try { const o = JSON.parse(localStorage.getItem(LAST) || 'null'); return o && o.rank ? o : null; } catch (e) { return null; } };
   const SALT = 'zbd-hrs-v1:';
@@ -1209,7 +1209,12 @@ const StudyRank = (() => {
       const o = r.ok ? await r.json() : null;
       if (!r.ok) { if (!failed) { failed = true; if (redraw) redraw(); } }
       else if (o === null) { all = {}; failed = false; if (redraw) redraw(); }
-      if (o && typeof o === 'object') { failed = false; const m = {}; Object.keys(o).forEach(k => { const v = o[k]; const s = v && typeof v.s === 'number' ? v.s : 0; if (s > 0) m[k] = s; }); all = m; if (redraw) redraw(); }
+      if (o && typeof o === 'object') { failed = false; const m = {};
+        /* _d: the admin page's list of extra devices of one person (extra key -> main key), so one person counts once */
+        dup = o._d && typeof o._d === 'object' ? o._d : {};
+        Object.keys(o).forEach(k => { if (!/^[A-Za-z0-9_-]{22}$/.test(k)) return; const v = o[k]; const s = v && typeof v.s === 'number' ? v.s : 0; if (s <= 0) return;
+          const to = typeof dup[k] === 'string' && dup[k] !== k ? dup[k] : k; m[to] = Math.max(m[to] || 0, s); });
+        all = m; if (redraw) redraw(); }
     } catch (e) { if (!failed) { failed = true; if (redraw) redraw(); } }
     busy = false;
   }
@@ -1219,12 +1224,15 @@ const StudyRank = (() => {
     const sec = Stats.studySec(() => { publish(Stats.studySec()); if (redraw) redraw(); });
     publish(sec); load();
     if (!all || !key) { myKey().then(() => { if (all && redraw) redraw(); }); const L = lastRank(); return L ? { sec, rank: L.rank, total: L.total } : { sec, rank: null, total: 0, failed }; }
-    const mine = Math.max(sec, all[key] || 0); let above = 0, total = 0;
-    Object.keys(all).forEach(k => { if (k === key) return; total++; if (all[k] > mine) above++; });
-    const out = { sec, rank: mine > 0 ? above + 1 : null, total: total + (mine > 0 ? 1 : 0) };
+    const me = typeof dup[key] === 'string' ? dup[key] : key;   // another device of this person may be the main key
+    const mine = Math.max(sec, all[me] || 0); let above = 0, total = 0;
+    Object.keys(all).forEach(k => { if (k === me) return; total++; if (all[k] > mine) above++; });
+    const out = { sec: mine, rank: mine > 0 ? above + 1 : null, total: total + (mine > 0 ? 1 : 0) };
     if (out.rank) try { localStorage.setItem(LAST, JSON.stringify({ rank: out.rank, total: out.total })); } catch (e) {}
     return out;
   }
+  /* called after each saved batch of study time, so the rank list stays current even for students who never open the home page */
+  window.__rankPub = () => { try { publish(Stats.studySec()); } catch (e) {} };
   return { info };
 })();
 const arCount = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : n >= 3 && n <= 10 ? `${n} ${few}` : `${n} ${many}`;
@@ -2055,7 +2063,7 @@ const Stats = (() => {
     });
     if (Object.keys(u).length && st.name && !st.banned) {
       // a failed save puts the seconds back so they are sent with the next batch instead of being lost
-      const job = async () => { if (await send(u) === 'error') Object.keys(back).forEach(k => { pend[k] = (pend[k] || 0) + back[k]; }); };
+      const job = async () => { if (await send(u) === 'error') Object.keys(back).forEach(k => { pend[k] = (pend[k] || 0) + back[k]; }); else if (window.__rankPub) window.__rankPub(); };
       if (now === true) job(); else queue(job);   // leaving the page: send at once, don't wait behind the queue
     }
   }
