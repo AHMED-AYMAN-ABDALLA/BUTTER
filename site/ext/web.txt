@@ -3168,7 +3168,7 @@ REVIEW.cards.forEach(c=>{const h=HARD[c.num];c.traps=(c.traps||[]).concat(h||[])
 /* ===== final scope for 3 days (added 2027-01-01, until 2027-01-04 07:00): a short summary:
    Chapter 10 slides 7, 8 and 9, and Chapter 11 slides 6, 7 and 8. Afterwards CH10 and CH11 come back whole. ===== */
 const S10L=[
-{slide:A('سلايد 7 و 8 و 9 · الملخص','Slides 7, 8 and 9 · Summary'),title:A('معمارية تطبيق Android: الـ Activities والـ View files والـ Intents','The architecture of Android applications: activities, view files and intents'),lang:'html',
+{slide:A('الملخص','Summary'),title:A('معمارية تطبيق Android: الـ Activities والـ View files والـ Intents','The architecture of Android applications: activities, view files and intents'),lang:'html',
  idea:A('تطبيق Android يتكون من أجزاء، والفصل يركز على ثلاثة: <b>Activity</b> (صفحة وحدة من التطبيق)، و<b>View file</b> (شكل الصفحة، زي الفورم)، و<b>Intent</b> (الوسيلة اللي تنقلك بين الصفحات وتنقل البيانات).','An Android application has several parts, and the chapter focuses on three: the <b>activity</b> (one page of the app), the <b>view file</b> (the page\'s look, like a form) and the <b>intent</b> (the way to move between pages and pass data).'),
  what:A(`<h4>1) Activities (سلايد 7)</h4><ul>
   <li>من <b>الأجزاء الأساسية</b> في تطبيق Android، وهي <b>مرتبطة بالـ servlets</b> (تشبهها).</li>
@@ -3234,7 +3234,7 @@ const S10L=[
  task:{kind:'self',prompt:A('عرّف الـ Activity والـ View file والـ Intent في تطبيق Android.','Define the activity, the view file and the intent in an Android application.'),sol:A('Activity: نسخة من class بـ Java لها view markup file، تدير صفحة عرض وحدة، ومرتبطة بالـ servlets. التطبيق فيه وحدة أو أكثر.\nView file: يقابل الـ form في تطبيق الويب، ومكوناته تشبه مكونات الفورم، ولكل Activity واحد.\nIntent: نسخة من class بـ Java، وسيلة تواصل داخل التطبيق وبين التطبيقات، يشغّل ويوقف الـ Activities، وينقل التحكم والبيانات بينها.','Activity: a Java class instance with an associated view markup file that manages one page of display; related to servlets; an app has one or more.\nView file: corresponds to a form in a Web application; its components are similar to form components; each activity has one.\nIntent: an instance of a Java class; a means of communication within and among applications; starts and stops activities and moves control and data among them.')}}
 ];
 const S11L=[
-{slide:A('سلايد 6 و 7 و 8 · الملخص','Slides 6, 7 and 8 · Summary'),title:A('الأثر المحلي لأنظمة الويب: الفردي والمجتمعي والبيئي','The local impact of web systems: individual, societal and environmental'),lang:'html',
+{slide:A('الملخص','Summary'),title:A('الأثر المحلي لأنظمة الويب: الفردي والمجتمعي والبيئي','The local impact of web systems: individual, societal and environmental'),lang:'html',
  idea:A('أنظمة الويب خلت الخدمات الحكومية أونلاين (مثل أبشر)، وأسرع وأرخص من الورق، وتقلل <b>الورق</b> و<b>التنقل</b> فيقل <b>التلوث</b>.','Web systems put government services online (like Absher), are faster and cheaper than paper, and cut <b>paper</b> and <b>travel</b>, so <b>pollution</b> goes down.'),
  what:A(`<h4>الأثر المحلي: الفردي والمجتمعي (سلايد 6)</h4><ul>
   <li>تطوير أنظمة وتطبيقات الويب خلّى كثير من <b>الخدمات الحكومية سلسة وأونلاين</b>.</li>
@@ -3293,9 +3293,9 @@ const S11L=[
   ['The Web System course is vital towards building young software professionals who could help the progress of KSA in the IT field.',TF,0,A('صح، سلايد 6.','True, slide 6.')]],
  task:{kind:'self',prompt:A('اشرح الأثر المحلي لأنظمة الويب: الفردي والمجتمعي (3 نقاط مع مثال) والبيئي (نقطتين).','Explain the local impact of web systems: individual and societal (3 points with an example) and environmental (2 points).'),sol:A('الفردي والمجتمعي: 1) خلت الخدمات الحكومية سلسة وأونلاين، مثل moi.gov.sa وأبشر من البيت. 2) تسهّل خدمات المواطن والصحة والدفاع. 3) أسرع وأرخص من الأنظمة الورقية، وركيزة للرقمنة.\nالبيئي: 1) تخزين البيانات في قواعد البيانات يقلل الورق، وهذا أهم في المملكة بسبب مصادره (الخشب والقطن وقش الرز والقمح). 2) تقل زيارات المكاتب فتقل انبعاثات الكربون من السيارات.','Individual and societal: 1) government services became seamless and online, e.g. moi.gov.sa and Absher from home. 2) They facilitate citizen-centric, health and defense services. 3) Faster and cheaper than paper systems, and a pillar of digitization.\nEnvironmental: 1) storing data in databases reduces paper, which matters more in KSA because of its sources (wood, cotton, rice or wheat straw). 2) Fewer office visits mean less vehicle carbon.')}}
 ];
-const CH10S={...CH10,sub:A('الملخص: سلايد 7 و 8 و 9 بس (Activities و View files و Intents). بعد 3 أيام يرجع الفصل كامل.','Summary: slides 7, 8 and 9 only (activities, view files, intents). The whole chapter comes back in 3 days.'),lessons:S10L,
+const CH10S={...CH10,sub:A('الملخص','Summary'),lessons:S10L,
  test:{mc:[],written:[{kind:'self',part:'Theory',title:A('سؤال مقالي','Essay question'),prompt:A('عرّف الـ Activity والـ View file والـ Intent في تطبيق Android، واذكر استخدامين للـ Intent.','Define the activity, the view file and the intent in an Android application, and give two uses of an intent.'),sol:S10L[0].task.sol}]}};
-const CH11S={...CH11,sub:A('الملخص: سلايد 6 و 7 و 8 بس (الأثر المحلي: الفردي والمجتمعي والبيئي). بعد 3 أيام يرجع الفصل كامل.','Summary: slides 6, 7 and 8 only (local impact: individual, societal and environmental). The whole chapter comes back in 3 days.'),lessons:S11L,
+const CH11S={...CH11,sub:A('الملخص','Summary'),lessons:S11L,
  test:{mc:[],written:[{kind:'self',part:'Theory',title:A('سؤال مقالي','Essay question'),prompt:S11L[0].task.prompt,sol:S11L[0].task.sol}]}};
 return {CH1,CH2,CH8,CH9,CH10,CH11,CH10S,CH11S,REVIEW};
 };
