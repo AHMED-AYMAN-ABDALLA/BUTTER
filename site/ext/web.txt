@@ -6679,14 +6679,17 @@ const CXMERGE=(G,SRCL,isFin)=>{
   G[g]=keep.sort((a,b)=>a.k0-b.k0).map(it=>{const labs=[...new Set(it.from.map(f=>f.lab))];
     return {w:labs.length>1?{...it.w,freq:undefined}:it.w,from:it.from[0].lab,k0:it.k0,labs,reps:labs.length,fin:it.from.some(f=>isFin(f.src))}});
  });return G};
+/* 2027-01-01: theory (essay) questions live only in «Practice Questions», code and output questions only here */
+const ESSAY=w=>/^\s*(\d+\.\s*)?(What is the purpose|What is the property|What is the pseudo|What is the difference|Why |What is the function in php|What is Settype)/i.test(String(w.prompt||''))||/^b\) In 2.3 sentences, explain/i.test(String(w.prompt||''));
 const CODEX=(()=>{const seen=new Set(),G={html:[],css:[],js:[],php:[]},F=[];
  const langOf=w=>{const k=w.kind,s=(w.code||'')+'\n'+(w.sol||'');
   if(k==='css')return 'css';if(k==='js')return 'js';if(k==='php')return 'php';
   if(w.lang==='php'||/<\?php|\$_(POST|GET|COOKIE)/.test(s))return 'php';
   if(w.lang==='js'||/\x3cscript|document\.write|Math\.pow|\bvar\s|\+\+|%=/.test(s))return 'js';
   if(w.lang==='css'||(/[\w.#:\s,-]+\{[^}]*:[^}]*\}/.test(w.sol||'')&&!/</.test(w.sol||'')))return 'css';
-  if(!k||k==='html'||w.lang==='html'||/<[a-z!]/i.test(s))return 'html';return null};
- const add=(w,from)=>{const lg=langOf(w);if(!lg)return;const key=String(w.prompt||'')+'|'+String(w.code||'')+'|'+String(w.sol||'');if(seen.has(key))return;seen.add(key);G[lg].push({w,from})};
+  if(!k||k==='html'||w.lang==='html'||/<[a-z!]/i.test(s))return 'html';
+  if(/&&|\|\|/.test(String(w.prompt||'')+s))return 'js';return null};
+ const add=(w,from)=>{if(ESSAY(w))return;const lg=langOf(w);if(!lg)return;const key=String(w.prompt||'')+'|'+String(w.code||'')+'|'+String(w.sol||'');if(seen.has(key))return;seen.add(key);G[lg].push({w,from})};
  CHAPTERS.forEach(ch=>ch.test.written.filter(w=>w.src).forEach(w=>add(w,'الفصل '+ch.num)));
  MIDTERMS.forEach(m=>(m.written||[]).filter(w=>w.src).forEach(w=>add(w,m.title)));
  FINALS.forEach(m=>m.written.forEach((w,k)=>{if(w.src)add(w,m.title);else F.push({w,from:m.title})}));
@@ -6723,22 +6726,24 @@ const PQ=(()=>{const seen=new Set(),L=[];
  CHAPTERS.forEach(ch=>ch.test.written.forEach(w=>add(w,'ch'+ch.num)));
  [6,7].forEach(c=>QUIZ2[c].forEach(m=>m.written.forEach(w=>add(w,'q2'))));
  const rank=s=>/^f/.test(s)?0:/^m|^cust$|^q$/.test(s)?1:2,yr=s=>{const m=String(SRC[s]).match(/20\d\d/);return m?+m[0]:0};
- const G={};L.forEach(it=>(G[it.src]=G[it.src]||[]).push(it));
+ /* each question keeps its first index k (its saved progress key); only the theory questions stay, codes are in «الأكواد» */
+ const G={};L.forEach(it=>{const g=(G[it.src]=G[it.src]||[]);it.k=g.length;g.push(it)});Object.keys(G).forEach(s=>{G[s]=G[s].filter(it=>ESSAY(it.w));if(!G[s].length)delete G[s]});
+ const E=[].concat(...Object.values(G));
  const keys=Object.keys(G).sort((a,b)=>rank(a)-rank(b)||yr(b)-yr(a)||a.localeCompare(b));
- return {G,keys,n:{all:L.length,fin:L.filter(x=>x.fin).length}}})();
+ return {G,keys,n:{all:E.length,fin:E.filter(x=>x.fin).length}}})();
 let PQMODE=null;
 function pqHTML(){
- return `<div class="view" id="v-pq" hidden><header class="chead"><p class="course">IT1390 · Practice Questions</p><h1>Practice Questions</h1><p class="lead">${QA('كل الأسئلة المقالية والأكواد اللي جت في الاختبارات السابقة، مرتبة حسب الاختبار. اكتب جوابك، وصحّحه، وشوف نسبة دقته.','Every written and code question from the past exams, grouped by paper. Write your answer, check it and see its accuracy.')}</p>
+ return `<div class="view" id="v-pq" hidden><header class="chead"><p class="course">IT1390 · Practice Questions</p><h1>Practice Questions</h1><p class="lead">${QA('الأسئلة المقالية (النظرية) اللي جت في الاختبارات السابقة، مرتبة حسب الاختبار. أسئلة الأكواد والناتج تلقاها في «الأكواد». اكتب جوابك، وصحّحه، وشوف نسبة دقته.','The theory (essay) questions from the past exams, grouped by paper. Code and output questions are in Codes. Write your answer, check it and see its accuracy.')}</p>
   <div class="pqask" id="pqask"><p class="cxq pqq"><b>${QA('وش تبي تحل؟','What do you want to practise?')}</b></p><div class="cxopts"><button type="button" class="btn" data-pq="all"><b>${QA('كل الأسئلة المقالية السابقة','All past written questions')}</b><small>${QA('ميد وكويز وفاينل','Midterms, quizzes and finals')} · ${PQ.n.all} ${QA('سؤال','questions')}</small></button><button type="button" class="btn" data-pq="fin"><b>${QA('أسئلة الفاينل بس','Final questions only')}</b><small>${QA('اللي جت في الفاينلات السابقة','From past finals')} · ${PQ.n.fin} ${QA('سؤال','questions')}</small></button></div><p class="cxnow pqnow" hidden></p></div></header>
   ${PQ.keys.map((s,i)=>`<section class="lesson ref rev pqsec" id="pqs-${s}" data-fin="${/^f/.test(s)?1:0}"><div class="lh"><span class="num">${i+1}</span><div><p class="eyebrow">${QA('اختبار سابق','Past exam')}</p><h2>${esc(SRC[s])} · ${PQ.G[s].length} ${QA('سؤال','questions')}</h2></div><span class="badge"></span></div>
-   <div class="lbody">${PQ.G[s].map((_,k)=>`<div class="box task" id="pq-${s}-${k}"></div>`).join('')}</div></section>`).join('')}
+   <div class="lbody">${PQ.G[s].map(it=>`<div class="box task" id="pq-${s}-${it.k}"></div>`).join('')}</div></section>`).join('')}
  </div>`}
 function pqApply(){const v=document.getElementById('v-pq');if(!v)return;const ask=document.getElementById('pqask');
  ask.querySelector('.cxopts').style.display=PQMODE?'none':'';ask.querySelector('.pqq').style.display=PQMODE?'none':'';
  const now=ask.querySelector('.pqnow');now.hidden=!PQMODE;
  if(PQMODE)now.innerHTML=`${QA('تعرض','Showing')}: <b>${PQMODE==='fin'?QA('أسئلة الفاينل بس','final questions only'):QA('كل الأسئلة المقالية السابقة','all past written questions')}</b> · ${PQ.n[PQMODE]} ${QA('سؤال','questions')} <button type="button" class="btn ghost sm" data-pqre="1">${QA('غيّر','Change')}</button>`;
  v.querySelectorAll('.pqsec').forEach(sec=>{sec.style.display=PQMODE&&(PQMODE==='all'||sec.dataset.fin==='1')?'':'none'});}
-function pqInit(){PQ.keys.forEach(s=>PQ.G[s].forEach((it,k)=>{const el=document.getElementById(`pq-${s}-${k}`);if(el)taskBox(el,it.w,`pqa-${s}-${k}`,()=>!!state.ex['pq'+s+'-'+k],()=>{state.ex['pq'+s+'-'+k]=1;save();refresh()},`${QA('سؤال','Question')} ${k+1}${it.w.part?' · '+esc(it.w.part):''}`)}));
+function pqInit(){PQ.keys.forEach(s=>PQ.G[s].forEach((it,i)=>{const k=it.k;const el=document.getElementById(`pq-${s}-${k}`);if(el)taskBox(el,it.w,`pqa-${s}-${k}`,()=>!!state.ex['pq'+s+'-'+k],()=>{state.ex['pq'+s+'-'+k]=1;save();refresh()},`${QA('سؤال','Question')} ${i+1}${it.w.part?' · '+esc(it.w.part):''}`)}));
  const ask=document.getElementById('pqask');if(ask&&!ask.dataset.on){ask.dataset.on=1;ask.addEventListener('click',e=>{const b=e.target.closest('[data-pq]');if(b){PQMODE=b.dataset.pq;pqApply();}else if(e.target.closest('[data-pqre]')){PQMODE=null;pqApply();}})}
  document.querySelectorAll('#v-pq .pqsec').forEach(sec=>{if(!sec.dataset.w){sec.dataset.w=1;wireLesson(sec)}})}
 const app=document.getElementById('app');
@@ -9561,14 +9566,17 @@ const CXMERGE=(G,SRCL,isFin)=>{
   G[g]=keep.sort((a,b)=>a.k0-b.k0).map(it=>{const labs=[...new Set(it.from.map(f=>f.lab))];
     return {w:labs.length>1?{...it.w,freq:undefined}:it.w,from:it.from[0].lab,k0:it.k0,labs,reps:labs.length,fin:it.from.some(f=>isFin(f.src))}});
  });return G};
+/* 2027-01-01: theory (essay) questions live only in «Practice Questions», code and output questions only here */
+const ESSAY=w=>/^\s*(\d+\.\s*)?(What is the purpose|What is the property|What is the pseudo|What is the difference|Why |What is the function in php|What is Settype)/i.test(String(w.prompt||''))||/^b\) In 2.3 sentences, explain/i.test(String(w.prompt||''));
 const CODEX=(()=>{const seen=new Set(),G={html:[],css:[],js:[],php:[]},F=[];
  const langOf=w=>{const k=w.kind,s=(w.code||'')+'\n'+(w.sol||'');
   if(k==='css')return 'css';if(k==='js')return 'js';if(k==='php')return 'php';
   if(w.lang==='php'||/<\?php|\$_(POST|GET|COOKIE)/.test(s))return 'php';
   if(w.lang==='js'||/\x3cscript|document\.write|Math\.pow|\bvar\s|\+\+|%=/.test(s))return 'js';
   if(w.lang==='css'||(/[\w.#:\s,-]+\{[^}]*:[^}]*\}/.test(w.sol||'')&&!/</.test(w.sol||'')))return 'css';
-  if(!k||k==='html'||w.lang==='html'||/<[a-z!]/i.test(s))return 'html';return null};
- const add=(w,from)=>{const lg=langOf(w);if(!lg)return;const key=String(w.prompt||'')+'|'+String(w.code||'')+'|'+String(w.sol||'');if(seen.has(key))return;seen.add(key);G[lg].push({w,from})};
+  if(!k||k==='html'||w.lang==='html'||/<[a-z!]/i.test(s))return 'html';
+  if(/&&|\|\|/.test(String(w.prompt||'')+s))return 'js';return null};
+ const add=(w,from)=>{if(ESSAY(w))return;const lg=langOf(w);if(!lg)return;const key=String(w.prompt||'')+'|'+String(w.code||'')+'|'+String(w.sol||'');if(seen.has(key))return;seen.add(key);G[lg].push({w,from})};
  CHAPTERS.forEach(ch=>ch.test.written.filter(w=>w.src).forEach(w=>add(w,'Chapter '+ch.num)));
  MIDTERMS.forEach(m=>(m.written||[]).filter(w=>w.src).forEach(w=>add(w,m.title)));
  FINALS.forEach(m=>m.written.forEach((w,k)=>{if(w.src)add(w,m.title);else F.push({w,from:m.title})}));
@@ -9605,22 +9613,24 @@ const PQ=(()=>{const seen=new Set(),L=[];
  CHAPTERS.forEach(ch=>ch.test.written.forEach(w=>add(w,'ch'+ch.num)));
  [6,7].forEach(c=>QUIZ2[c].forEach(m=>m.written.forEach(w=>add(w,'q2'))));
  const rank=s=>/^f/.test(s)?0:/^m|^cust$|^q$/.test(s)?1:2,yr=s=>{const m=String(SRC[s]).match(/20\d\d/);return m?+m[0]:0};
- const G={};L.forEach(it=>(G[it.src]=G[it.src]||[]).push(it));
+ /* each question keeps its first index k (its saved progress key); only the theory questions stay, codes are in «الأكواد» */
+ const G={};L.forEach(it=>{const g=(G[it.src]=G[it.src]||[]);it.k=g.length;g.push(it)});Object.keys(G).forEach(s=>{G[s]=G[s].filter(it=>ESSAY(it.w));if(!G[s].length)delete G[s]});
+ const E=[].concat(...Object.values(G));
  const keys=Object.keys(G).sort((a,b)=>rank(a)-rank(b)||yr(b)-yr(a)||a.localeCompare(b));
- return {G,keys,n:{all:L.length,fin:L.filter(x=>x.fin).length}}})();
+ return {G,keys,n:{all:E.length,fin:E.filter(x=>x.fin).length}}})();
 let PQMODE=null;
 function pqHTML(){
- return `<div class="view" id="v-pq" hidden><header class="chead"><p class="course">IT1390 · Practice Questions</p><h1>Practice Questions</h1><p class="lead">${QA('كل الأسئلة المقالية والأكواد اللي جت في الاختبارات السابقة، مرتبة حسب الاختبار. اكتب جوابك، وصحّحه، وشوف نسبة دقته.','Every written and code question from the past exams, grouped by paper. Write your answer, check it and see its accuracy.')}</p>
+ return `<div class="view" id="v-pq" hidden><header class="chead"><p class="course">IT1390 · Practice Questions</p><h1>Practice Questions</h1><p class="lead">${QA('الأسئلة المقالية (النظرية) اللي جت في الاختبارات السابقة، مرتبة حسب الاختبار. أسئلة الأكواد والناتج تلقاها في «الأكواد». اكتب جوابك، وصحّحه، وشوف نسبة دقته.','The theory (essay) questions from the past exams, grouped by paper. Code and output questions are in Codes. Write your answer, check it and see its accuracy.')}</p>
   <div class="pqask" id="pqask"><p class="cxq pqq"><b>${QA('وش تبي تحل؟','What do you want to practise?')}</b></p><div class="cxopts"><button type="button" class="btn" data-pq="all"><b>${QA('كل الأسئلة المقالية السابقة','All past written questions')}</b><small>${QA('ميد وكويز وفاينل','Midterms, quizzes and finals')} · ${PQ.n.all} ${QA('سؤال','questions')}</small></button><button type="button" class="btn" data-pq="fin"><b>${QA('أسئلة الفاينل بس','Final questions only')}</b><small>${QA('اللي جت في الفاينلات السابقة','From past finals')} · ${PQ.n.fin} ${QA('سؤال','questions')}</small></button></div><p class="cxnow pqnow" hidden></p></div></header>
   ${PQ.keys.map((s,i)=>`<section class="lesson ref rev pqsec" id="pqs-${s}" data-fin="${/^f/.test(s)?1:0}"><div class="lh"><span class="num">${i+1}</span><div><p class="eyebrow">${QA('اختبار سابق','Past exam')}</p><h2>${esc(SRC[s])} · ${PQ.G[s].length} ${QA('سؤال','questions')}</h2></div><span class="badge"></span></div>
-   <div class="lbody">${PQ.G[s].map((_,k)=>`<div class="box task" id="pq-${s}-${k}"></div>`).join('')}</div></section>`).join('')}
+   <div class="lbody">${PQ.G[s].map(it=>`<div class="box task" id="pq-${s}-${it.k}"></div>`).join('')}</div></section>`).join('')}
  </div>`}
 function pqApply(){const v=document.getElementById('v-pq');if(!v)return;const ask=document.getElementById('pqask');
  ask.querySelector('.cxopts').style.display=PQMODE?'none':'';ask.querySelector('.pqq').style.display=PQMODE?'none':'';
  const now=ask.querySelector('.pqnow');now.hidden=!PQMODE;
  if(PQMODE)now.innerHTML=`${QA('تعرض','Showing')}: <b>${PQMODE==='fin'?QA('أسئلة الفاينل بس','final questions only'):QA('كل الأسئلة المقالية السابقة','all past written questions')}</b> · ${PQ.n[PQMODE]} ${QA('سؤال','questions')} <button type="button" class="btn ghost sm" data-pqre="1">${QA('غيّر','Change')}</button>`;
  v.querySelectorAll('.pqsec').forEach(sec=>{sec.style.display=PQMODE&&(PQMODE==='all'||sec.dataset.fin==='1')?'':'none'});}
-function pqInit(){PQ.keys.forEach(s=>PQ.G[s].forEach((it,k)=>{const el=document.getElementById(`pq-${s}-${k}`);if(el)taskBox(el,it.w,`pqa-${s}-${k}`,()=>!!state.ex['pq'+s+'-'+k],()=>{state.ex['pq'+s+'-'+k]=1;save();refresh()},`${QA('سؤال','Question')} ${k+1}${it.w.part?' · '+esc(it.w.part):''}`)}));
+function pqInit(){PQ.keys.forEach(s=>PQ.G[s].forEach((it,i)=>{const k=it.k;const el=document.getElementById(`pq-${s}-${k}`);if(el)taskBox(el,it.w,`pqa-${s}-${k}`,()=>!!state.ex['pq'+s+'-'+k],()=>{state.ex['pq'+s+'-'+k]=1;save();refresh()},`${QA('سؤال','Question')} ${i+1}${it.w.part?' · '+esc(it.w.part):''}`)}));
  const ask=document.getElementById('pqask');if(ask&&!ask.dataset.on){ask.dataset.on=1;ask.addEventListener('click',e=>{const b=e.target.closest('[data-pq]');if(b){PQMODE=b.dataset.pq;pqApply();}else if(e.target.closest('[data-pqre]')){PQMODE=null;pqApply();}})}
  document.querySelectorAll('#v-pq .pqsec').forEach(sec=>{if(!sec.dataset.w){sec.dataset.w=1;wireLesson(sec)}})}
 const app=document.getElementById('app');
