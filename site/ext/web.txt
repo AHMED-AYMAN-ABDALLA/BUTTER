@@ -9797,9 +9797,9 @@ show(/^#(c(?:[1-9]|11)|rev|code|fin|mid|pq)$/.test(location.hash)?location.hash.
     bar.querySelector('span').textContent=n?T('عندك '+n+' سؤال بالمفضلة','You have '+n+' saved'):T('اضغط ☆ على أي سؤال عشان تحفظه','Tap ☆ on any question to save it');
     var t=bar.querySelector('.zonly');t.classList.toggle('on',only);t.textContent=only?T('اعرض كل الأسئلة','Show all questions'):T('⭐ المفضلة بس','⭐ Saved only');
     var a=bar.querySelector('.zauto');a.classList.toggle('on',auto);a.textContent=(auto?'✓ ':'')+T('انتقل للسؤال اللي بعده تلقائياً','Move to the next question automatically')}
-  function favBtn(k,els,sec){var b=document.createElement('button');b.type='button';b.className='zfav'+(fav[k]?' on':'');b.textContent=star(fav[k]);
+  function favBtn(k,els,sec){var b=document.createElement('button');b.type='button';b.className='zfav'+(fav[k]?' on':'');b.textContent=star(fav[k]);b.dataset.zk=k;els.forEach(function(x){x.dataset.zfk=k});
     var tg=function(){els.forEach(function(x){x.classList.toggle('zisfav',!!fav[k])});els.forEach(function(x){var p=x.nextElementSibling;if(x.classList.contains('zhint')&&p&&p.classList.contains('zhtxt'))p.classList.toggle('zisfav',!!fav[k])})};tg();
-    b.onclick=function(e){e.stopPropagation();if(fav[k])delete fav[k];else fav[k]=1;saveFav();b.classList.toggle('on',!!fav[k]);b.textContent=star(fav[k]);tg();bars(sec)};return b}
+    b.onclick=function(e){e.stopPropagation();if(fav[k])delete fav[k];else fav[k]=1;saveFav();b.classList.toggle('on',!!fav[k]);b.textContent=star(fav[k]);tg();bars(sec);favSec(sec)};return b}
   function hintBtn(txt,cls){var hb=document.createElement('button');hb.type='button';hb.className='zhint'+(cls||'');hb.dir='rtl';hb.textContent='💡 '+T('تلميح','Hint');
     hb.onclick=function(e){e.stopPropagation();var p=hb.nextElementSibling;if(p&&p.classList.contains('zhtxt')){p.remove();return}p=document.createElement('p');p.className='zhtxt'+(cls||'');if(hb.classList.contains('zisfav'))p.classList.add('zisfav');p.textContent=txt;hb.after(p)};return hb}
   function deco(sec){
@@ -9817,8 +9817,48 @@ show(/^#(c(?:[1-9]|11)|rev|code|fin|mid|pq)$/.test(location.hash)?location.hash.
       var n=+box.id.split('-')[1];g.forEach(function(x){x.classList.add('zwq')});
       var wt=D.w[n];if(wt){var hb=hintBtn(wt,' zwq');g.push(hb);box.before(hb)}
       var h3=q.querySelector('h3');if(h3)h3.after(favBtn('42:w:'+n,g,sec))});
+    sec.querySelectorAll('.zfav[data-zk]').forEach(function(b){var k=b.dataset.zk,on=!!fav[k];b.classList.toggle('on',on);b.textContent=star(on)});
+    sec.querySelectorAll('[data-zfk]').forEach(function(x){x.classList.toggle('zisfav',!!fav[x.dataset.zfk])});
     sec.classList.toggle('zfonly',only);bars(sec)}
-  function all(){var s=document.getElementById(PAPER);if(s)deco(s)}
+  /* «الأسئلة المفضلة» card under the paper: the saved questions in one place. Choice questions are answered right there
+     (same instant check); code questions open in the paper. Rebuilt each time a star changes. */
+  function favSec(sec){
+    var box=document.getElementById('zfavsec');
+    if(!box){box=document.createElement('section');box.className='lesson mid shut';box.id='zfavsec';box.setAttribute('data-lxname',T('الأسئلة المفضلة','Saved questions'));
+      box.innerHTML='<div class="lh" role="button" tabindex="0" aria-expanded="false"><span class="num">★</span><div><p class="eyebrow">'+T('الفاينل · مفضلتك','Final · your saved questions')+'</p><h2>'+T('الأسئلة المفضلة','Saved questions')+'</h2></div><span class="badge"></span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="lbody" dir="ltr" lang="en"><div class="paper"></div></div>';
+      var h=box.querySelector('.lh'),tg=function(){var on=box.classList.contains('shut');box.classList.toggle('shut',!on);h.setAttribute('aria-expanded',on)};
+      h.onclick=tg;h.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}};
+      sec.after(box)}
+    var S=(window.__lxScope||[])[0];if(!S||!S.ZREG||!S.ZREG[42])return;var m=S.zSc(S.ZREG[42]),pp=box.querySelector('.paper'),out=[],ks=Object.keys(fav).filter(function(k){return k.indexOf('42:')===0});
+    var sig=ks.slice().sort().join('|');if(box.__sig===sig)return;box.__sig=sig;
+    box.querySelector('.badge').textContent=ks.length?String(ks.length):'';
+    if(!ks.length){pp.innerHTML='<p class="pnote" dir="rtl" data-keep>'+T('ما عندك أسئلة مفضلة للحين. اضغط ☆ مفضلة على أي سؤال في «نموذج فاينل تدريبي» ويطلع هنا.','No saved questions yet. Tap ☆ on any question in the practice final and it shows here.')+'</p>';return}
+    pp.innerHTML='<p class="pnote" dir="rtl" data-keep>'+T('أسئلتك المفضلة من «نموذج فاينل تدريبي». جاوب هنا، وأسئلة الأكواد افتحها في النموذج.','Your saved questions from the practice final. Answer here; code questions open in the paper.')+'</p>';
+    var ol=document.createElement('ol');ol.className='mqs';
+    ['mc','tf'].forEach(function(sc){sec.querySelectorAll('.mq[data-sec="'+sc+'"]').forEach(function(li){var x=item(li);if(!x||!fav['42:'+sc+':'+zk(x[0])])return;
+      var c=li.cloneNode(true);c.className='mq';c.removeAttribute('id');c.querySelectorAll('.zfav,.zhint,.zhtxt').forEach(function(e){e.remove()});
+      c.querySelectorAll('.opt').forEach(function(o){o.classList.remove('right','wrong','sel','on','picked');o.removeAttribute('aria-pressed')});
+      var w=c.querySelector('.why');if(w){w.hidden=true;w.textContent=''}
+      var un=document.createElement('button');un.type='button';un.className='zfav on';un.textContent='★ '+T('شيلها من المفضلة','Remove');
+      un.onclick=function(){delete fav['42:'+sc+':'+zk(x[0])];saveFav();all()};var hh=c.querySelector('.mqh');if(hh)hh.appendChild(un);
+      var ht=D.h[zk(x[0])];if(ht){var o=c.querySelector('.opts');if(o)o.before(hintBtn(ht))}
+      c.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.opt');if(!b||c.classList.contains('zdone'))return;
+        var j=+b.dataset.j,R=function(k){return Array.isArray(x[2])?x[2].indexOf(k)>=0:k===x[2]},ok=R(j);c.classList.add('zdone');
+        c.querySelectorAll('.opt').forEach(function(o){var k=+o.dataset.j;if(R(k))o.classList.add('right');else if(k===j)o.classList.add('wrong')});
+        var w=c.querySelector('.why');if(w){w.hidden=false;w.className='why '+(ok?'ok':'bad');w.dir='rtl';w.textContent=(ok?T('صح ✓ ','Correct. '):T('خطأ ✗ ','Wrong. '))+(x[3]||'')}});
+      ol.appendChild(c)})});
+    if(ol.children.length)pp.appendChild(ol);
+    ks.filter(function(k){return k.indexOf('42:w:')===0}).map(function(k){return +k.slice(5)}).sort(function(a,b){return a-b}).forEach(function(n){
+      var bx=document.getElementById('mw42-'+n);if(!bx)return;var q=bx.previousElementSibling;while(q&&!q.classList.contains('qhead'))q=q.previousElementSibling;
+      var d=document.createElement('div');d.className='box task';d.dir='rtl';var h3=q&&q.querySelector('h3'),pr=bx.querySelector('.boxh h3');
+      d.innerHTML='<div class="boxh"><h3></h3></div><p class="src"></p><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"></div>';
+      d.querySelector('h3').textContent=(h3?h3.textContent:'')+(pr?' · '+pr.textContent:'');
+      var ps=bx.querySelector('.src'),pq=ps&&ps.nextElementSibling;d.querySelector('.src').textContent=(ps?ps.textContent:'')+(pq&&pq.tagName==='P'?' — '+pq.textContent:'');
+      var go=document.createElement('button');go.type='button';go.className='btn';go.textContent=T('افتح السؤال في النموذج','Open in the paper');
+      go.onclick=function(){if(sec.classList.contains('shut'))sec.querySelector('.lh').click();setTimeout(function(){(q||bx).scrollIntoView({behavior:'smooth',block:'start'})},60)};
+      var un=document.createElement('button');un.type='button';un.className='zfav on';un.textContent='★ '+T('شيلها من المفضلة','Remove');un.onclick=function(){delete fav['42:w:'+n];saveFav();all()};
+      d.querySelector('.row').append(go,un);var wt=D.w[n];if(wt)d.querySelector('.row').after(hintBtn(wt));pp.appendChild(d)})}
+  function all(){var s=document.getElementById(PAPER);if(s){deco(s);favSec(s)}}
   var t=0;function soon(){clearTimeout(t);t=setTimeout(all,80)}
   function start(){all();new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
