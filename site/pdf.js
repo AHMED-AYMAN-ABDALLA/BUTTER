@@ -136,7 +136,7 @@
       '.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff;border-bottom:1px solid ' + LINE + ';font-size:10pt}' +
       '.bar button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 16px;color:#fff;background:' + BRAND + ';cursor:pointer}' +
       '.wrap{max-width:820px;margin:0 auto;padding:16px}@media print{.bar{display:none}.wrap{padding:0;max-width:none}}' +
-      'body.dl .bar{display:none}body.dl .wrap{width:718px;max-width:none;padding:0;margin:0}body.dl .lesson.brk{break-before:auto}body.dl .wrap>div>.lesson{margin-top:18px}';
+      'html:has(body.dl){overflow:hidden}body.dl{margin:0;overflow:hidden}body.dl .bar{display:none}body.dl .wrap{width:auto;max-width:none;padding:0;margin:0}body.dl .lesson.brk{break-before:auto}body.dl .wrap>div>.lesson{margin-top:18px}';
   }
   function docHTML(M, idx) {
     var c = M.course, isCh = idx === undefined || idx === null;
@@ -183,6 +183,7 @@
     } catch (e) {}
   }
   function isIOS() { return /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+  function isSafari() { var u = navigator.userAgent; return isIOS() || (/Safari\//.test(u) && !/Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS|SamsungBrowser/.test(u)); }
   function inApp() { return /Instagram|FBAN|FBAV|Snapchat|TikTok|Line\/|Twitter/i.test(navigator.userAgent); }
   /* the file is drawn in a hidden frame and saved straight away as a PDF (vendor/html2pdf, drawn lesson by lesson
      so a long chapter never needs one huge picture). If that can't run, the print dialog opens instead. */
@@ -190,7 +191,7 @@
   function frame(html, wide) {
     var f = document.createElement('iframe');
     f.setAttribute('aria-hidden', 'true'); f.title = 'pdf'; f.tabIndex = -1;
-    f.style.cssText = wide ? 'position:fixed;left:-12000px;top:0;width:760px;height:1100px;border:0;pointer-events:none' : 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none';
+    f.style.cssText = wide ? 'position:fixed;left:-12000px;top:0;width:718px;height:1100px;border:0;pointer-events:none' : 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none';
     document.body.appendChild(f);
     var d = f.contentWindow.document; d.open(); d.write(html); d.close();
     return f;
@@ -220,9 +221,9 @@
     }).then(function () { return ready(d); }).then(function () {
       var H = w.html2pdf; if (!H) throw new Error('nolib');
       var scale = Math.min(2, Math.max(1.4, (window.devicePixelRatio || 1))) * ((navigator.deviceMemory || 4) < 4 ? 0.8 : 1);
-      var opt = { margin: [12, 10, 14, 10], filename: name + '.pdf', image: { type: 'jpeg', quality: 0.93 },
-        html2canvas: { scale: scale, useCORS: true, backgroundColor: '#ffffff', logging: false, windowWidth: 760 },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait', compress: true },
+      var opt = { margin: [45, 38, 53, 38], filename: name + '.pdf', image: { type: 'jpeg', quality: 0.93 },
+        html2canvas: { scale: scale, useCORS: true, backgroundColor: '#ffffff', logging: false, windowWidth: 718, foreignObjectRendering: true, scrollX: 0, scrollY: 0, x: 0 },
+        jsPDF: { unit: 'px', format: [794, 1123], orientation: 'portrait', compress: true, hotfixes: ['px_scaling'] },
         pagebreak: { mode: ['css'], avoid: ['.item', '.qs > ol > li', 'figure', '.take', '.lhead', 'tr', '.idea', '.trap', 'pre'] } };
       var blocks = [].slice.call(d.querySelectorAll('.wrap > .cover, .wrap > .lesson'));
       var first = d.createElement('div'); first.appendChild(blocks[0]); var tocEl = d.querySelector('.wrap > .toc'); if (tocEl) first.appendChild(tocEl);
@@ -235,7 +236,7 @@
       rest.forEach(function (el) { job = job.get('pdf').then(function (pdf) { pdf.addPage(); }).from(el).toContainer().toCanvas().toPdf(); });
       return job.get('pdf').then(function (pdf) {
         var n = pdf.internal.getNumberOfPages();
-        for (var i = 1; i <= n; i++) { pdf.setPage(i); pdf.setFontSize(8); pdf.setTextColor(120, 126, 160); pdf.text('Zubdah  ·  ' + i + ' / ' + n, 105, 292, { align: 'center' }); }
+        for (var i = 1; i <= n; i++) { pdf.setPage(i); pdf.setFontSize(10); pdf.setTextColor(120, 126, 160); pdf.text('Zubdah  ·  ' + i + ' / ' + n, 397, 1100, { align: 'center' }); }
       }).save();
     }).then(function () { setTimeout(function () { f.remove(); }, 1500); }, function (e) { f.remove(); throw e; });
   }
@@ -246,6 +247,8 @@
     track(idx === undefined || idx === null ? 'c' : 'l');
     var name = ((/<title>([^<]*)<\/title>/.exec(html) || [])[1] || 'zubdah').replace(/&amp;/g, '&').replace(/[\\/:*?"<>|]+/g, ' ').trim();
     toast(idx === undefined || idx === null ? 'جاري تجهيز ملف الفصل… ممكن ياخذ دقيقة، خل الصفحة مفتوحة.' : 'جاري تجهيز الملف…');
+    /* Safari can't draw the page into a picture the way Chrome does (Arabic letters would break), so there the save dialog opens */
+    if (isSafari()) { busy = false; toast('بتفتح لك نافذة الحفظ: اختر «حفظ كـ PDF» أو «مشاركة ← حفظ في الملفات».'); printIt(html); return; }
     saveIt(html, name).then(function () { busy = false; toast('تم تحميل الملف ✓'); }, function (e) {
       try { console.warn('[zpdf]', e && (e.stack || e.message || e)); } catch (x) {}
       busy = false;
