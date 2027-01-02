@@ -2293,6 +2293,43 @@ html[data-theme="dark"] .zteam .zbadge{background:rgba(20,18,15,.78);color:#ECC3
   .homehub .mjcta{flex-wrap:wrap}
   .homehub .togrow{width:100%;justify-content:center}
 }
+
+/* ---------- slick pfp dropdown menu + hover flyouts ---------- */
+.morewrap .menu.pfmenu{width:min(15.2rem,calc(100vw - 1.5rem));padding:.38rem;border-radius:13px;border:1px solid color-mix(in srgb,var(--ink) 12%,var(--line));background:color-mix(in srgb,var(--bg) 96%,var(--desk));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 16px 42px -12px rgba(0,0,0,.55);overflow:visible;display:flex;flex-direction:column;gap:.08rem}
+.pfm-head{display:flex;align-items:center;gap:.65rem;padding:.45rem .55rem .5rem}
+.pfm-av{flex:none;width:2.15rem;height:2.15rem;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.92rem;color:#fff;background:var(--btn-pri,var(--accent))}
+.pfm-info{min-width:0;display:flex;flex-direction:column;gap:.04rem}
+.pfm-info b{font-size:.88rem;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfm-info small{font-size:.73rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfm-sep{height:1px;margin:.28rem -.38rem;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.pfm-has{position:relative}
+.pfm-row{display:flex;align-items:center;gap:.6rem;width:100%;padding:.48rem .6rem;border-radius:8px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:.84rem;font-weight:500;text-align:start;cursor:pointer;transition:background-color .14s}
+.pfm-row:hover,.pfm-has.open>.pfm-row{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.pfm-row>svg:first-child{width:1.05rem;height:1.05rem;flex:none;color:var(--muted)}
+.pfm-row span{flex:1;min-width:0}
+.pfm-chev{width:.88rem;height:.88rem;flex:none;margin-inline-start:auto;color:var(--muted);transition:transform .16s ease}
+.pfm-has[data-side="right"] .pfm-chev{transform:rotate(180deg)}
+.pfm-fly{opacity:0;pointer-events:none;visibility:hidden;position:absolute;top:-.38rem;z-index:48;width:11.6rem;padding:.38rem;border-radius:13px;border:1px solid color-mix(in srgb,var(--ink) 12%,var(--line));background:color-mix(in srgb,var(--bg) 96%,var(--desk));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 16px 42px -12px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:.08rem;transition:opacity .14s ease,transform .14s ease,visibility .14s}
+.pfm-fly[data-side="left"]{right:calc(100% + .5rem);left:auto;transform:translateX(5px)}
+.pfm-fly[data-side="right"],.pfm-fly:not([data-side]){left:calc(100% + .5rem);right:auto;transform:translateX(-5px)}
+.pfm-has.open>.pfm-fly{opacity:1;pointer-events:auto;visibility:visible;transform:translateX(0)}
+.pfm-fly::before{content:"";position:absolute;top:0;bottom:0;width:.75rem}
+.pfm-fly[data-side="left"]::before{left:100%}
+.pfm-fly[data-side="right"]::before,.pfm-fly:not([data-side])::before{right:100%}
+.pfm-lbl{padding:.26rem .55rem .14rem;font-size:.7rem;font-weight:700;color:var(--muted)}
+.pfm-opt{display:flex;align-items:center;gap:.55rem;width:100%;padding:.45rem .55rem;border-radius:8px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:.82rem;font-weight:500;text-align:start;cursor:pointer;transition:background-color .14s}
+.pfm-opt:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.pfm-opt.on{background:color-mix(in srgb,var(--ink) 10%,transparent);font-weight:600}
+.pfm-opt>svg:first-child{width:1rem;height:1rem;flex:none;color:var(--muted)}
+.pfm-opt span{flex:1;min-width:0}
+.pfm-chk{margin-inline-start:auto;display:grid;place-items:center;color:var(--ink)}
+.pfm-chk svg{width:.88rem;height:.88rem;color:var(--ink);stroke-width:2}
+@media (max-width:560px){
+  .pfm-fly{display:none;position:static;opacity:1;visibility:visible;pointer-events:auto;transform:none!important;width:auto;margin:.2rem .3rem .35rem;box-shadow:none;background:var(--surface)}
+  .pfm-has.open>.pfm-fly{display:flex}
+  .pfm-fly::before{display:none}
+  .pfm-has .pfm-chev{transform:rotate(-90deg)}
+}
 </style>
 </head>
 
