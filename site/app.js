@@ -128,13 +128,13 @@ const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const modeBtn = () => { const day = PREFS.theme === 'light', t = day ? T('الوضع الليلي', 'Night mode') : T('الوضع النهاري', 'Day mode'); return `<button class="gear mode" data-act="mode" aria-label="${t}" title="${t}">${day ? MOON : SUN}</button>`; };
 const LANG_SHORT = { both: 'ع + EN', ar: 'عربي', en: 'EN' };
 const langBtn = () => `<span class="langwrap"><button class="gear lang" data-act="langmenu" aria-expanded="${!!S.lmenu}" aria-label="${T('لغة الشرح', 'Language')}" title="${T('لغة الشرح', 'Language')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>${LANG_SHORT[PREFS.lang]}</span></button>${S.lmenu ? `<div class="menu lmenu" role="menu" dir="${DIR()}">${OPTIONS.lang.map(([v, t]) => `<button role="menuitemradio" aria-checked="${PREFS.lang === v}" class="${PREFS.lang === v ? 'on' : ''}" data-set="lang:${v}">${t}<small>${{ both: T('الشرح بالعربي والإنجليزي', 'Arabic and English explanations'), ar: T('الشرح بالعربي فقط', 'Arabic explanations only'), en: T('English explanations and interface', 'English explanations and interface') }[v]}</small></button>`).join('')}</div>` : ''}</span>`;
-const barHTML = left => `<div class="bar">${left}<span class="bartools">${careerBtn()}${coopBtn()}${jobsBtn()}<span class="menuwrap morewrap"><button class="gear more" data-act="menu" aria-expanded="${S.menu}" aria-haspopup="true" aria-label="${T('المزيد: التواصل واللغة والمظهر', 'More: contact, language and theme')}" title="${T('المزيد', 'More')}">${DOTS}</button>${S.menu ? moreHTML() : ''}</span>${profileBtn()}</span></div>`;
+const barHTML = left => `<div class="bar">${left}<span class="bartools">${careerBtn()}${coopBtn()}${jobsBtn()}<span class="menuwrap morewrap"><button type="button" class="gear pfbtn" data-act="menu" aria-expanded="${S.menu}" aria-haspopup="true" aria-label="${T('ملفي والإعدادات', 'My profile and settings')}" title="${T('ملفي', 'My profile')}">${esc(Profile.initial())}</button>${S.menu ? moreHTML() : ''}</span></span></div>`;
 function applySetting(key, val) {
   PREFS[key] = val;
   savePrefs(); applyPrefs();
   document.querySelectorAll('#menu [data-set]').forEach(b => { const [k, v] = b.dataset.set.split(':'); if (k === key) { b.classList.toggle('on', v === val); b.setAttribute('aria-pressed', v === val); } });
   if (key === 'lang') S.lmenu = false;
-  if (key === 'lang' || key === 'theme') render(true);   // keep scroll and the open menu
+  if (key === 'lang' || key === 'theme' || key === 'size') render(true);   // keep scroll and the open menu
 }
 
 /* ---------- 3.5 Screens ---------- */
@@ -150,6 +150,7 @@ function render(keep) {
   if (S.screen === 'summary' && finishedReading()) { if (SLIDES[S.slide].explore) buildExplore(); if (!S.runs[S.slide]) S.runs[S.slide] = newRun(SLIDES[S.slide].qs); renderQuiz(); }
   if (S.screen === 'special') renderQuiz();
   if (keep) window.scrollTo({ top: y, behavior: 'instant' });
+  if (S.menu && window.__pfPlace) window.__pfPlace();
 }
 function enter() { const a = $('#app'); a.classList.remove('enter'); void a.offsetWidth; a.classList.add('enter'); }
 
@@ -876,7 +877,7 @@ const NewCourses = (() => {
     return `<section class="newc" role="status" dir="${DIR()}"><span class="newci" aria-hidden="true">🎉</span>
       <div class="newcb"><b>${one ? T('نزلت مادة جديدة في زبدة', 'A new course is on Zubda') : T(l.length === 2 ? 'نزلت مادتين جديدتين في زبدة' : l.length <= 10 ? `نزلت ${l.length} مواد جديدة في زبدة` : `نزلت ${l.length} مادة جديدة في زبدة`, `${l.length} new courses are on Zubda`)}</b>
       <div class="newcl">${l.slice(0, 6).map(m => `<button type="button" class="newcc" data-course="${m.id}">${esc(T(m.ar, m.en))} ←</button>`).join('')}</div></div>
-      <button type="button" class="text newcx" data-act="newseen" aria-label="${T('إغلاق التنبيه', 'Close the alert')}">✕</button></section>`;
+      <button type="button" class="newcx" data-act="newseen" aria-label="${T('إغلاق التنبيه', 'Close the alert')}" title="${T('إغلاق', 'Close')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></section>`;
   }
   return { html, seen, isNew: m => forMe(m) && (fresh(m) || list().some(x => x.id === m.id)) };
 })();
@@ -1011,7 +1012,7 @@ const CourseUpdates = (() => {
       return `<section class="newc updc" role="status" dir="${DIR()}"><span class="newci" aria-hidden="true">📢</span>
       <div class="newcb"><b>${T('تحديث في مادة ' + m.ar, 'Update in ' + m.en)}</b><p class="updt">${esc(T(u.ar, u.en))}</p>
       <div class="newcl"><button type="button" class="newcc" data-course="${m.id}" data-upd="${u.id}">${T('افتح المادة', 'Open the course')} ←</button></div></div>
-      <button type="button" class="text newcx" data-act="updseen" data-upd="${u.id}" aria-label="${T('إغلاق التنبيه', 'Close the alert')}">✕</button></section>`;
+      <button type="button" class="newcx" data-act="updseen" data-upd="${u.id}" aria-label="${T('إغلاق التنبيه', 'Close the alert')}" title="${T('إغلاق', 'Close')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></section>`;
     }).join('');
   }
   return { html, seen };
@@ -1039,7 +1040,7 @@ const CareerNews = (() => {
     return list().map(u => `<section class="newc updc" role="status" dir="${DIR()}"><span class="newci" aria-hidden="true">🧭</span>
       <div class="newcb"><b>${T('جديد: مساري المهني لتخصصك', 'New: a career path for your major')}</b><p class="updt">${esc(T(u.ar, u.en))}</p>
       <div class="newcl"><button type="button" class="newcc" data-act="caropen" data-upd="${u.id}" data-page="${u.page}">${T('افتح مساري المهني', 'Open my career path')} ←</button></div></div>
-      <button type="button" class="text newcx" data-act="carseen" data-upd="${u.id}" aria-label="${T('إغلاق التنبيه', 'Close the alert')}">✕</button></section>`).join('');
+      <button type="button" class="newcx" data-act="carseen" data-upd="${u.id}" aria-label="${T('إغلاق التنبيه', 'Close the alert')}" title="${T('إغلاق', 'Close')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></section>`).join('');
   }
   return { html, seen };
 })();
@@ -1137,12 +1138,21 @@ function landingHTML() {
     const r = on.getBoundingClientRect(), n = nav.getBoundingClientRect(); nav.scrollLeft += (r.left + r.width / 2) - (n.left + n.width / 2); }, 0);
   return `${barHTML('<span class="crumb zlogo" role="img" aria-label="زبدة"></span>')}
     
-    <h1 dir="${DIR()}">${T('أهلًا', 'Hi,')} ${esc(Stats.name())}</h1>${starsHTML()}
-    <p class="lead" dir="${DIR()}">${T('وش تبي تذاكر اليوم؟', 'What would you like to study today?')}</p>
-    ${NewCourses.html()}${CourseUpdates.html()}${CareerNews.html()}${Replies.cardHTML()}${badgesOn() ? badgesHTML() : ''}
-    <div class="togrow">${badgesToggleHTML()}${Dates.toggleHTML()}</div>${Dates.cardHTML()}
-    ${planCardHTML()}${Majors.cardHTML()}${CSearch.html()}
-    <div class="mjnow" dir="${DIR()}"><span class="mjgi">${MJ_IC[P.col.ic]}</span><span><small>${T('تخصصك', 'Your major')}</small><b>${esc(T(P.ar, P.en))}</b><i>${esc(T(P.col.full[0], P.col.full[1]))}</i></span><button type="button" class="btn pri mjchg" data-act="mjchange">${T('تغيير التخصص', 'Change major')}</button></div>
+    <h1 class="home-h1" dir="${DIR()}">${T('أهلًا', 'Hi,')} ${esc(Stats.name())}</h1>${starsHTML()}
+    <p class="lead home-lead" dir="${DIR()}">${T('وش تبي تذاكر اليوم؟', 'What would you like to study today?')}</p>
+    <section class="homehub" dir="${DIR()}">
+      ${NewCourses.html()}${CourseUpdates.html()}${CareerNews.html()}${Replies.cardHTML()}
+      <div class="hub-grid" id="hubgrid">${badgesOn() ? badgesHTML() : ''}${Dates.cardHTML()}</div>
+      <div class="hub-major">
+        <div class="mjnow" dir="${DIR()}"><span class="mjgi">${MJ_IC[P.col.ic]}</span><span><small>${T('تخصصك', 'Your major')}</small><b>${esc(T(P.ar, P.en))}</b><i>${esc(T(P.col.full[0], P.col.full[1]))}</i></span><button type="button" class="btn sm pri mjchg" data-act="mjchange">${T('تغيير التخصص', 'Change major')}</button></div>
+        ${Majors.cardHTML()}
+      </div>
+      ${planCardHTML()}
+      <div class="hub-foot">
+        ${CSearch.html()}
+        <div class="togrow">${badgesToggleHTML()}${Dates.toggleHTML()}</div>
+      </div>
+    </section>
     <div class="levels" dir="${DIR()}" lang="${UI_EN() ? 'en' : 'ar'}">${chips}${body}</div>${teamHTML()}`;
 }
 /* achievements the admin gave: a congratulation card for new ones, then the full collection */
@@ -1174,7 +1184,9 @@ document.addEventListener('change', e => {
   if (!e.target.dataset || e.target.dataset.bdh !== 'home') return;
   const on = e.target.checked; try { if (on) localStorage.removeItem(BADGES_HIDE_KEY); else localStorage.setItem(BADGES_HIDE_KEY, '1'); } catch (err) {}
   const old = document.querySelector('.bwrap'); if (old) old.remove();
-  const row = e.target.closest('.togrow'); if (on && row) row.insertAdjacentHTML('beforebegin', badgesHTML());
+  const grid = document.getElementById('hubgrid');
+  if (on && grid) grid.insertAdjacentHTML('afterbegin', badgesHTML());
+  else { const row = e.target.closest('.togrow'); if (on && row) row.insertAdjacentHTML('beforebegin', badgesHTML()); }
 });
 /* ===== study hours and the student's rank on the platform (added 2027-01-01), shown on the home page instead of the
    achievements card. Each student publishes only their own total seconds under a hashed key (the real id stays private),
@@ -1254,9 +1266,9 @@ function badgesHTML() {
     : T(`ترتيبك في المنصة: ${r.rank} من ${r.total >= 3 && r.total <= 10 ? r.total + ' طلاب' : r.total + ' طالب'}`, `Your rank on the platform: ${r.rank} of ${r.total} students`);
   return `<section class="bwrap" dir="${DIR()}">
     <div class="bbox"><div class="bhead"><h2>${T('ساعات دراستك', 'Your study hours')}</h2><span class="bpts"><b>${r.rank == null ? '—' : '#' + r.rank}</b> ${T('ترتيبك', 'rank')}</span></div>
-    <p style="font-size:1.6rem;font-weight:800;margin:.2rem 0 .3rem">${fmtHours(r.sec)}</p>
-    <p class="bnote" style="margin-top:0${top ? ';font-weight:700' : ''}">${rankLine}</p>
-    <p class="bnote">${T('الترتيب حسب ساعات الدراسة على المنصة، ويتحدث تلقائيًا. إذا أحد تجاوزك ينزل ترتيبك، وإذا ذاكرت أكثر يطلع.', 'The rank is by study hours on the platform and updates by itself: if someone passes you, your rank drops; study more and it goes up.')}</p></div></section>`;
+    <p class="bval">${fmtHours(r.sec)}</p>
+    <p class="bnote bsub${top ? ' btop' : ''}">${rankLine}</p>
+    <p class="bnote bdesc">${T('الترتيب حسب ساعات الدراسة على المنصة، ويتحدث تلقائيًا. إذا أحد تجاوزك ينزل ترتيبك، وإذا ذاكرت أكثر يطلع.', 'The rank is by study hours on the platform and updates by itself: if someone passes you, your rank drops; study more and it goes up.')}</p></div></section>`;
 }
 
 function selectCourse(cid, fromHash, view) {
@@ -1563,7 +1575,7 @@ function resetProgress() {
   if (!S.resetArm) { S.resetArm = true; render(true); setTimeout(() => { if (S.resetArm) { S.resetArm = false; if (S.screen === 'home') render(true); } }, 3500); return; }
   P = { best: {}, wrong: {}, reveal: {} }; save(); S.runs = {}; S.reveal = {}; S.view = {}; S.ex = {}; S.resetArm = false; render();
 }
-function closeMenu() { if (S.menu) { S.menu = false; render(true); } }
+function closeMenu() { if (S.menu) { S.menu = false; S.msub = ''; render(true); } }
 
 let COURSE = null;
 /* ---------- Study tracking (Firebase Realtime Database, REST) ----------
@@ -2215,7 +2227,8 @@ document.addEventListener('click', e => {
     case 'final': return startSpecial('full');
     case 'scope': return openEngineScope();
     case 'review': return startSpecial('review');
-    case 'menu': S.menu = !S.menu; S.lmenu = false; return render(true);
+    case 'menu': S.menu = !S.menu; if (!S.menu) S.msub = ''; S.lmenu = false; return render(true);
+    case 'msub': S.msub = S.msub === d.sub ? '' : d.sub; return render(true);
     case 'reset': return resetProgress();
     case 'editname': S.nameEdit = true; render(); { const i = $('#nm'); if (i) i.focus(); } return;
     case 'cancelname': S.nameEdit = false; return render();
@@ -2312,7 +2325,7 @@ function openExt(view) {
     w = document.createElement('div'); w.id = 'extwrap';
     const m = COURSE_META.find(x => x.id === COURSE);
     const par = EXT[COURSE].parent, pm = par && COURSE_META.find(x => x.id === par);
-    w.innerHTML = `<div class="extbar"><button class="text" type="button" data-extback>&larr; ${pm ? esc(T(pm.ar, pm.en)) : T('الرئيسية', 'Home')}</button><span class="extname">${esc(T(m.ar, m.en))} · <span dir="ltr">${esc(m.title)}</span></span><button type="button" class="zs-btn" id="extscope">🎯 <span>${T('تحديد الاختبار', 'Exam scope')}</span></button><span id="extplan"></span><span class="extuser">${esc(Stats.name())}</span></div>`;
+    w.innerHTML = `<div class="extbar"><button class="text" type="button" data-extback>${pm ? esc(T(pm.ar, pm.en)) : T('الرئيسية', 'Home')}</button><span class="extsep" aria-hidden="true">/</span><span class="extname">${esc(T(m.ar, m.en))}<span class="extsep" aria-hidden="true">/</span><span dir="ltr">${esc(m.title)}</span></span><button type="button" class="zs-btn" id="extscope">🎯 <span>${T('تحديد الاختبار', 'Exam scope')}</span></button><span id="extplan"></span><span class="extuser">${esc(Stats.name())}</span></div>`;
     const f = document.createElement('iframe'); f.id = 'extframe'; f.title = m.en;
     w.appendChild(f); document.body.appendChild(w); Finals.paint();
     f.addEventListener('load', () => XS.attach(COURSE, f));
@@ -2483,16 +2496,17 @@ function extMatchTheme(f, w) {
   if (!d || !d.documentElement) return;
   const paint = () => {
     const cs = getComputedStyle(d.documentElement), v = n => cs.getPropertyValue(n).trim();
-    const bg = getComputedStyle(d.body).backgroundColor || v('--bg');
+    const bg = v('--bg') || getComputedStyle(d.body).backgroundColor;
     w.style.setProperty('--ext-bg', bg);
     w.style.setProperty('--ext-ink', v('--ink') || getComputedStyle(d.body).color);
     w.style.setProperty('--ext-muted', v('--muted') || 'inherit');
     w.style.setProperty('--ext-line', v('--line') || 'transparent');
     w.style.setProperty('--ext-accent', v('--accent') || 'inherit');
   };
-  paint();
-  try { new f.contentWindow.MutationObserver(paint).observe(d.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] }); } catch (e) {}
-  try { f.contentWindow.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint); } catch (e) {}
+  const sync = () => { paint(); setTimeout(paint, 360); };
+  sync();
+  try { new f.contentWindow.MutationObserver(sync).observe(d.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] }); } catch (e) {}
+  try { f.contentWindow.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync); } catch (e) {}
 }
 function extKeys(cid) {
   const m = /LK='([^']+)',TK='([^']+)'/.exec((window.__EXT_SRC || {})[cid] || ''); return m ? { lk: m[1], tk: m[2] } : null;
@@ -4853,7 +4867,9 @@ const Dates = (() => {
   });
   document.addEventListener('change', e => { if (e.target.id === 'dtpc' && e.target.value) { keepForm(); setMy([...new Set([...getMy(), e.target.value])]); if (!FORM.cid && !FORM.cname) FORM.cid = e.target.value; render(true); }
     if (e.target.dataset && e.target.dataset.dth === 'home') { D.hide = !e.target.checked; save();
-      const w0 = e.target.closest('.dttogw'), w = w0 && (w0.closest('.togrow') || w0); if (w) { const c = document.querySelector('.dtcard,.dtcta'); if (c) c.remove(); if (!D.hide) w.insertAdjacentHTML('afterend', cardHTML()); } }
+      const grid = document.getElementById('hubgrid');
+      if (grid) { const c = document.querySelector('.dtcard,.dtcta'); if (c) c.remove(); if (!D.hide) grid.insertAdjacentHTML('beforeend', cardHTML()); }
+      else { const w0 = e.target.closest('.dttogw'), w = w0 && (w0.closest('.togrow') || w0); if (w) { const c = document.querySelector('.dtcard,.dtcta'); if (c) c.remove(); if (!D.hide) w.insertAdjacentHTML('afterend', cardHTML()); } } }
     if (e.target.dataset && e.target.dataset.dth === 'alert') { D.quiet = !e.target.checked; save(); } });
   /* ---------- the reminder when the site opens: this week's dates, nearest first ---------- */
   function alertHTML(list) {
@@ -5256,7 +5272,7 @@ const Majors = (() => {
   /* the home card can be closed with X (remembered on this device); the «⋯» menu keeps a way to ask */
   const HIDE = 'study-major-card-off-v1';
   const off = () => { try { return localStorage.getItem(HIDE) === '1'; } catch (e) { return false; } };
-  const cardHTML = () => off() ? '' : `<section class="mjcta" dir="${DIR()}"><button type="button" class="mjx" data-mj="hidecard" aria-label="${T('إخفاء خانة طلب التخصص', 'Hide the major request card')}" title="${T('إخفاء', 'Hide')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><span class="mjctai">${IC.cap}</span><div><b>${T('طلب تخصص جديد', 'Request a new major')}</b><p>${T('من تخصص ثاني؟ اختر كليتك وتخصصك (بكالوريوس أو دبلوم أو ماجستير) واطلب موادك تنضاف للمنصة.', 'From another major? Pick your college and major (bachelor, diploma or master) and ask for your courses.')}</p></div><button type="button" class="btn pri" data-mj="open">${T('اطلب تخصصك', 'Request your major')}</button></section>`;
+  const cardHTML = () => off() ? '' : `<section class="mjcta" dir="${DIR()}"><button type="button" class="mjx" data-mj="hidecard" aria-label="${T('إخفاء خانة طلب التخصص', 'Hide the major request card')}" title="${T('إخفاء', 'Hide')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><span class="mjctai">${IC.cap}</span><div><b>${T('طلب تخصص جديد', 'Request a new major')}</b><p>${T('من تخصص ثاني؟ اختر كليتك وتخصصك (بكالوريوس أو دبلوم أو ماجستير) واطلب موادك تنضاف للمنصة.', 'From another major? Pick your college and major (bachelor, diploma or master) and ask for your courses.')}</p></div><button type="button" class="btn sm pri" data-mj="open">${T('اطلب تخصصك', 'Request your major')}</button></section>`;
   return { open, close, cardHTML, off };
 })();
 
@@ -5313,24 +5329,142 @@ const CSearch = (() => {
 /* ---------- the «⋯» menu: contact, appearance, language, text size ---------- */
 const DOTS = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
 function moreHTML() {
-  const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const TH = { light: ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
-    dark: ic('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'), warm: ic('<path d="M12 3l2.4 5.6L20 9.3l-4.3 3.9 1.3 5.8L12 16l-5 3 1.3-5.8L4 9.3l5.6-.7z"/>') };
-  const seg = (key, label) => `<div class="mrow"><span>${label}</span><div class="seg" role="group" aria-label="${label}">${
-    OPTIONS[key].map(([v, t]) => `<button data-set="${key}:${v}" class="${PREFS[key] === v ? 'on' : ''}" aria-pressed="${PREFS[key] === v}">${t}</button>`).join('')}</div></div>`;
-  return `<div class="menu more" id="menu" role="dialog" aria-label="${T('المزيد', 'More')}" dir="${DIR()}">
-    <button type="button" class="mitem" data-ct="contact" onclick="closeMenu()"><span class="mic">${ic('<path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4.5"/>')}</span><span><b>${T('تواصل معي', 'Contact me')}</b><small>${T('اقتراح، مشكلة، أو طلب مادة', 'A suggestion, a problem or a course request')}</small></span><i aria-hidden="true">${UI_EN() ? '›' : '‹'}</i></button>
-    ${typeof Majors !== 'undefined' && Majors.off() ? `<button type="button" class="mitem mitem2" data-mj="open"><span class="mic">${ic('<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.5 3.5 2.2 5.5 2.2s4-.7 5.5-2.2V11"/>')}</span><span><b>${T('طلب تخصص جديد', 'Request a new major')}</b><small>${T('اطلب مواد تخصصك تنضاف للمنصة', 'Ask for your major\'s courses')}</small></span><i aria-hidden="true">${UI_EN() ? '›' : '‹'}</i></button>` : ''}
-    <button type="button" class="mitem mitem2" data-pl="toplan" onclick="closeMenu()"><span class="mic">${ic('<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14l2 2 4-4"/>')}</span><span><b>${T('خطتي', 'My plan')}</b><small>${T('جدول مذاكرتك يوم بيوم', 'Your study, day by day')}</small></span><i aria-hidden="true">${UI_EN() ? '›' : '‹'}</i></button>
-    <button type="button" class="mitem mitem2" onclick="closeMenu();Dates.go()"><span class="mic">${ic('<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="15.5" cy="15.5" r="2.6"/><path d="M15.5 14.4v1.2l.8.6"/>')}</span><span><b>${T('مواعيدي', 'My dates')}</b><small>${T('اختباراتك وتسليماتك القادمة', 'Your coming exams and due dates')}</small></span><i aria-hidden="true">${UI_EN() ? '›' : '‹'}</i></button>
-    <div class="mhead">${T('المظهر', 'Appearance')}</div>
-    <div class="mtheme" role="group" aria-label="${T('المظهر', 'Appearance')}">${OPTIONS.theme.map(([v, t]) => `<button data-set="theme:${v}" class="${PREFS.theme === v ? 'on' : ''}" aria-pressed="${PREFS.theme === v}">${TH[v] || ''}<span>${t}</span></button>`).join('')}</div>
-    <div class="mhead">${T('اللغة', 'Language')}</div>
-    <div class="mlang" role="group" aria-label="${T('اللغة', 'Language')}">${OPTIONS.lang.map(([v, t]) => `<button data-set="lang:${v}" class="${PREFS.lang === v ? 'on' : ''}" aria-pressed="${PREFS.lang === v}">${t}</button>`).join('')}</div>
-    <div class="msep"></div>
-    ${seg('size', T('حجم الخط', 'Text size'))}
-    <p class="mnote">${T('اللغة تنطبق على الصفحات والشرح في كل المواد. الأسئلة تبقى بالإنجليزي مثل الاختبار.', 'The language applies to the pages and explanations in every course. Questions stay in English, as in the exam.')}</p></div>`;
+  const ic = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const TH = {
+    light: ic('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+    dark: ic('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),
+    warm: ic('<path d="M12 3l2.4 5.6L20 9.3l-4.3 3.9 1.3 5.8L12 16l-5 3 1.3-5.8L4 9.3l5.6-.7z"/>')
+  };
+  const CHK = ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>');
+  const CHEV = `<svg class="pfm-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>`;
+  const P = typeof curMajor === 'function' ? curMajor() : null;
+  const thOpen = S.msub === 'theme', lgOpen = S.msub === 'lang';
+  return `<div class="menu more pfmenu" id="menu" role="dialog" aria-label="${T('ملفي والإعدادات', 'My profile and settings')}" dir="${DIR()}">
+    <div class="pfm-head">
+      <span class="pfm-av" aria-hidden="true">${esc(Profile.initial())}</span>
+      <span class="pfm-info"><b>${esc(Stats.name())}</b>${P ? `<small>${esc(T(P.ar, P.en))}</small>` : ''}</span>
+    </div>
+    <div class="pfm-sep"></div>
+    <div class="pfm-has${thOpen ? ' open' : ''}" data-fly="theme">
+      <button type="button" class="pfm-row" data-act="msub" data-sub="theme" aria-expanded="${thOpen}">
+        ${PREFS.theme === 'light' ? TH.light : TH.dark}<span>${T('المظهر', 'Appearance')}</span>${CHEV}
+      </button>
+      <div class="pfm-fly" role="menu" aria-label="${T('المظهر', 'Appearance')}">
+        ${OPTIONS.theme.map(([v, t]) => `<button type="button" class="pfm-opt${PREFS.theme === v ? ' on' : ''}" data-set="theme:${v}" aria-pressed="${PREFS.theme === v}">${TH[v] || ''}<span>${t}</span>${PREFS.theme === v ? `<i class="pfm-chk">${CHK}</i>` : ''}</button>`).join('')}
+      </div>
+    </div>
+    <div class="pfm-has${lgOpen ? ' open' : ''}" data-fly="lang">
+      <button type="button" class="pfm-row" data-act="msub" data-sub="lang" aria-expanded="${lgOpen}">
+        ${ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>')}<span>${T('اللغة وحجم الخط', 'Language & text size')}</span>${CHEV}
+      </button>
+      <div class="pfm-fly" role="menu" aria-label="${T('اللغة وحجم الخط', 'Language & text size')}">
+        <div class="pfm-lbl">${T('اللغة', 'Language')}</div>
+        ${OPTIONS.lang.map(([v, t]) => `<button type="button" class="pfm-opt${PREFS.lang === v ? ' on' : ''}" data-set="lang:${v}" aria-pressed="${PREFS.lang === v}"><span>${t}</span>${PREFS.lang === v ? `<i class="pfm-chk">${CHK}</i>` : ''}</button>`).join('')}
+        <div class="pfm-sep"></div>
+        <div class="pfm-lbl">${T('حجم الخط', 'Text size')}</div>
+        ${OPTIONS.size.map(([v, t]) => `<button type="button" class="pfm-opt${PREFS.size === v ? ' on' : ''}" data-set="size:${v}" aria-pressed="${PREFS.size === v}"><span>${t}</span>${PREFS.size === v ? `<i class="pfm-chk">${CHK}</i>` : ''}</button>`).join('')}
+      </div>
+    </div>
+    <button type="button" class="pfm-row" onclick="closeMenu();Profile.go()">
+      ${ic('<circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c.8-3.6 3.4-5.5 7-5.5s6.2 1.9 7 5.5"/>')}<span>${T('الملف الشخصي', 'Profile')}</span>
+    </button>
+    <div class="pfm-sep"></div>
+    <button type="button" class="pfm-row" data-pl="toplan" onclick="closeMenu()">
+      ${ic('<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14l2 2 4-4"/>')}<span>${T('خطتي', 'My plan')}</span>
+    </button>
+    <button type="button" class="pfm-row" onclick="closeMenu();Dates.go()">
+      ${ic('<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="15.5" cy="15.5" r="2.6"/><path d="M15.5 14.4v1.2l.8.6"/>')}<span>${T('مواعيدي', 'My dates')}</span>
+    </button>
+    ${typeof Majors !== 'undefined' && Majors.off() ? `<button type="button" class="pfm-row" data-mj="open">
+      ${ic('<path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.5 1.5 3.5 2.2 5.5 2.2s4-.7 5.5-2.2V11"/>')}<span>${T('طلب تخصص جديد', 'Request a new major')}</span>
+    </button>` : ''}
+    <div class="pfm-sep"></div>
+    <button type="button" class="pfm-row" data-ct="contact" onclick="closeMenu()">
+      ${ic('<path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4.5"/>')}<span>${T('تواصل معي', 'Contact me')}</span>
+    </button>
+  </div>`;
 }
+/* hover flyout with square-bounds mouse tracking & diagonal safe-zone for .pfmenu */
+(() => {
+  let closeT = null, swT = null, prevX = 0, prevY = 0;
+  const clear = () => { if (closeT) { clearTimeout(closeT); closeT = null; } };
+  const clearSw = () => { if (swT) { clearTimeout(swT); swT = null; } };
+  const sideFor = menu => {
+    const mr = menu.getBoundingClientRect(), fw = 224;
+    const rtl = document.documentElement.getAttribute('data-ui') !== 'en';
+    const wantLeft = rtl ? mr.left >= fw : (window.innerWidth - mr.right) < fw && mr.left >= fw;
+    return wantLeft ? 'left' : 'right';
+  };
+  const placeAll = () => {
+    const menu = document.querySelector('#menu.pfmenu');
+    if (!menu) return;
+    const s = sideFor(menu);
+    menu.querySelectorAll('.pfm-has').forEach(w => {
+      w.dataset.side = s;
+      const fly = w.querySelector('.pfm-fly');
+      if (fly) fly.dataset.side = s;
+    });
+  };
+  const closeAll = except => {
+    document.querySelectorAll('#menu .pfm-has.open').forEach(el => {
+      if (el === except) return;
+      el.classList.remove('open');
+      const b = el.querySelector('.pfm-row'); if (b) b.setAttribute('aria-expanded', 'false');
+    });
+    if (!except) S.msub = '';
+  };
+  const openFly = wrap => {
+    clear(); clearSw();
+    if (!wrap) return;
+    closeAll(wrap);
+    placeAll();
+    wrap.classList.add('open');
+    const b = wrap.querySelector('.pfm-row'); if (b) b.setAttribute('aria-expanded', 'true');
+    S.msub = wrap.dataset.fly || '';
+  };
+  const headingToFly = (open, x, y) => {
+    const fly = open.querySelector('.pfm-fly');
+    if (!fly) return false;
+    const r = fly.getBoundingClientRect(), side = fly.dataset.side;
+    const dx = x - prevX;
+    const toward = side === 'left' ? dx < -1 : dx > 1;
+    return toward && y >= r.top - 16 && y <= r.bottom + 16;
+  };
+  window.__pfPlace = placeAll;
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType === 'touch' || window.innerWidth <= 560) return;
+    const menu = e.target.closest && e.target.closest('#menu.pfmenu');
+    if (!menu) return;
+    const cur = menu.querySelector('.pfm-has.open');
+    const has = e.target.closest('.pfm-has');
+    if (has && has === cur) { clear(); clearSw(); return; }
+    if (cur && headingToFly(cur, e.clientX, e.clientY)) {
+      clearSw();
+      swT = setTimeout(() => { swT = null; if (has) openFly(has); else closeAll(null); }, 160);
+      return;
+    }
+    if (has) { openFly(has); return; }
+    if (e.target.closest('.pfm-row')) { clear(); clearSw(); closeAll(null); }
+  });
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || window.innerWidth <= 560) return;
+    const open = document.querySelector('#menu.pfmenu .pfm-has.open');
+    if (open) {
+      const row = open.querySelector('.pfm-row'), fly = open.querySelector('.pfm-fly');
+      if (row && fly) {
+        const r1 = row.getBoundingClientRect(), r2 = fly.getBoundingClientRect(), pad = 14;
+        const inSquare =
+          e.clientX >= Math.min(r1.left, r2.left) - pad &&
+          e.clientX <= Math.max(r1.right, r2.right) + pad &&
+          e.clientY >= Math.min(r1.top, r2.top) - pad &&
+          e.clientY <= Math.max(r1.bottom, r2.bottom) + pad;
+        if (inSquare) { clear(); }
+        else if (!closeT) { closeT = setTimeout(() => { closeT = null; closeAll(null); }, 110); }
+      }
+    }
+    prevX = e.clientX; prevY = e.clientY;
+  }, { passive: true });
+})();
 /* ---------- 3.11 Init ---------- */
 applyPrefs();
 Stats.onChange(() => render());
