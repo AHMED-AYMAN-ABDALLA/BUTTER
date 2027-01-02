@@ -876,7 +876,7 @@ const NewCourses = (() => {
     return `<section class="newc" role="status" dir="${DIR()}"><span class="newci" aria-hidden="true">🎉</span>
       <div class="newcb"><b>${one ? T('نزلت مادة جديدة في زبدة', 'A new course is on Zubda') : T(l.length === 2 ? 'نزلت مادتين جديدتين في زبدة' : l.length <= 10 ? `نزلت ${l.length} مواد جديدة في زبدة` : `نزلت ${l.length} مادة جديدة في زبدة`, `${l.length} new courses are on Zubda`)}</b>
       <div class="newcl">${l.slice(0, 6).map(m => `<button type="button" class="newcc" data-course="${m.id}">${esc(T(m.ar, m.en))} ←</button>`).join('')}</div></div>
-      <button type="button" class="text newcx" data-act="newseen" aria-label="${T('إغلاق التنبيه', 'Close the alert')}">✕</button></section>`;
+      <button type="button" class="newcx" data-act="newseen" aria-label="${T('إغلاق التنبيه', 'Close the alert')}" title="${T('إغلاق', 'Close')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></section>`;
   }
   return { html, seen, isNew: m => forMe(m) && (fresh(m) || list().some(x => x.id === m.id)) };
 })();
@@ -1011,7 +1011,7 @@ const CourseUpdates = (() => {
       return `<section class="newc updc" role="status" dir="${DIR()}"><span class="newci" aria-hidden="true">📢</span>
       <div class="newcb"><b>${T('تحديث في مادة ' + m.ar, 'Update in ' + m.en)}</b><p class="updt">${esc(T(u.ar, u.en))}</p>
       <div class="newcl"><button type="button" class="newcc" data-course="${m.id}" data-upd="${u.id}">${T('افتح المادة', 'Open the course')} ←</button></div></div>
-      <button type="button" class="text newcx" data-act="updseen" data-upd="${u.id}" aria-label="${T('إغلاق التنبيه', 'Close the alert')}">✕</button></section>`;
+      <button type="button" class="newcx" data-act="updseen" data-upd="${u.id}" aria-label="${T('إغلاق التنبيه', 'Close the alert')}" title="${T('إغلاق', 'Close')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></section>`;
     }).join('');
   }
   return { html, seen };
@@ -1039,7 +1039,7 @@ const CareerNews = (() => {
     return list().map(u => `<section class="newc updc" role="status" dir="${DIR()}"><span class="newci" aria-hidden="true">🧭</span>
       <div class="newcb"><b>${T('جديد: مساري المهني لتخصصك', 'New: a career path for your major')}</b><p class="updt">${esc(T(u.ar, u.en))}</p>
       <div class="newcl"><button type="button" class="newcc" data-act="caropen" data-upd="${u.id}" data-page="${u.page}">${T('افتح مساري المهني', 'Open my career path')} ←</button></div></div>
-      <button type="button" class="text newcx" data-act="carseen" data-upd="${u.id}" aria-label="${T('إغلاق التنبيه', 'Close the alert')}">✕</button></section>`).join('');
+      <button type="button" class="newcx" data-act="carseen" data-upd="${u.id}" aria-label="${T('إغلاق التنبيه', 'Close the alert')}" title="${T('إغلاق', 'Close')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></section>`).join('');
   }
   return { html, seen };
 })();
@@ -1137,12 +1137,21 @@ function landingHTML() {
     const r = on.getBoundingClientRect(), n = nav.getBoundingClientRect(); nav.scrollLeft += (r.left + r.width / 2) - (n.left + n.width / 2); }, 0);
   return `${barHTML('<span class="crumb zlogo" role="img" aria-label="زبدة"></span>')}
     
-    <h1 dir="${DIR()}">${T('أهلًا', 'Hi,')} ${esc(Stats.name())}</h1>${starsHTML()}
-    <p class="lead" dir="${DIR()}">${T('وش تبي تذاكر اليوم؟', 'What would you like to study today?')}</p>
-    ${NewCourses.html()}${CourseUpdates.html()}${CareerNews.html()}${Replies.cardHTML()}${badgesOn() ? badgesHTML() : ''}
-    <div class="togrow">${badgesToggleHTML()}${Dates.toggleHTML()}</div>${Dates.cardHTML()}
-    ${planCardHTML()}${Majors.cardHTML()}${CSearch.html()}
-    <div class="mjnow" dir="${DIR()}"><span class="mjgi">${MJ_IC[P.col.ic]}</span><span><small>${T('تخصصك', 'Your major')}</small><b>${esc(T(P.ar, P.en))}</b><i>${esc(T(P.col.full[0], P.col.full[1]))}</i></span><button type="button" class="btn pri mjchg" data-act="mjchange">${T('تغيير التخصص', 'Change major')}</button></div>
+    <h1 class="home-h1" dir="${DIR()}">${T('أهلًا', 'Hi,')} ${esc(Stats.name())}</h1>${starsHTML()}
+    <p class="lead home-lead" dir="${DIR()}">${T('وش تبي تذاكر اليوم؟', 'What would you like to study today?')}</p>
+    <section class="homehub" dir="${DIR()}">
+      ${NewCourses.html()}${CourseUpdates.html()}${CareerNews.html()}${Replies.cardHTML()}
+      <div class="hub-grid" id="hubgrid">${badgesOn() ? badgesHTML() : ''}${Dates.cardHTML()}</div>
+      <div class="hub-major">
+        <div class="mjnow" dir="${DIR()}"><span class="mjgi">${MJ_IC[P.col.ic]}</span><span><small>${T('تخصصك', 'Your major')}</small><b>${esc(T(P.ar, P.en))}</b><i>${esc(T(P.col.full[0], P.col.full[1]))}</i></span><button type="button" class="btn sm pri mjchg" data-act="mjchange">${T('تغيير التخصص', 'Change major')}</button></div>
+        ${Majors.cardHTML()}
+      </div>
+      ${planCardHTML()}
+      <div class="hub-foot">
+        ${CSearch.html()}
+        <div class="togrow">${badgesToggleHTML()}${Dates.toggleHTML()}</div>
+      </div>
+    </section>
     <div class="levels" dir="${DIR()}" lang="${UI_EN() ? 'en' : 'ar'}">${chips}${body}</div>${teamHTML()}`;
 }
 /* achievements the admin gave: a congratulation card for new ones, then the full collection */
@@ -1174,7 +1183,9 @@ document.addEventListener('change', e => {
   if (!e.target.dataset || e.target.dataset.bdh !== 'home') return;
   const on = e.target.checked; try { if (on) localStorage.removeItem(BADGES_HIDE_KEY); else localStorage.setItem(BADGES_HIDE_KEY, '1'); } catch (err) {}
   const old = document.querySelector('.bwrap'); if (old) old.remove();
-  const row = e.target.closest('.togrow'); if (on && row) row.insertAdjacentHTML('beforebegin', badgesHTML());
+  const grid = document.getElementById('hubgrid');
+  if (on && grid) grid.insertAdjacentHTML('afterbegin', badgesHTML());
+  else { const row = e.target.closest('.togrow'); if (on && row) row.insertAdjacentHTML('beforebegin', badgesHTML()); }
 });
 /* ===== study hours and the student's rank on the platform (added 2027-01-01), shown on the home page instead of the
    achievements card. Each student publishes only their own total seconds under a hashed key (the real id stays private),
@@ -1254,9 +1265,9 @@ function badgesHTML() {
     : T(`ترتيبك في المنصة: ${r.rank} من ${r.total >= 3 && r.total <= 10 ? r.total + ' طلاب' : r.total + ' طالب'}`, `Your rank on the platform: ${r.rank} of ${r.total} students`);
   return `<section class="bwrap" dir="${DIR()}">
     <div class="bbox"><div class="bhead"><h2>${T('ساعات دراستك', 'Your study hours')}</h2><span class="bpts"><b>${r.rank == null ? '—' : '#' + r.rank}</b> ${T('ترتيبك', 'rank')}</span></div>
-    <p style="font-size:1.6rem;font-weight:800;margin:.2rem 0 .3rem">${fmtHours(r.sec)}</p>
-    <p class="bnote" style="margin-top:0${top ? ';font-weight:700' : ''}">${rankLine}</p>
-    <p class="bnote">${T('الترتيب حسب ساعات الدراسة على المنصة، ويتحدث تلقائيًا. إذا أحد تجاوزك ينزل ترتيبك، وإذا ذاكرت أكثر يطلع.', 'The rank is by study hours on the platform and updates by itself: if someone passes you, your rank drops; study more and it goes up.')}</p></div></section>`;
+    <p class="bval">${fmtHours(r.sec)}</p>
+    <p class="bnote bsub${top ? ' btop' : ''}">${rankLine}</p>
+    <p class="bnote bdesc">${T('الترتيب حسب ساعات الدراسة على المنصة، ويتحدث تلقائيًا. إذا أحد تجاوزك ينزل ترتيبك، وإذا ذاكرت أكثر يطلع.', 'The rank is by study hours on the platform and updates by itself: if someone passes you, your rank drops; study more and it goes up.')}</p></div></section>`;
 }
 
 function selectCourse(cid, fromHash, view) {
@@ -4853,7 +4864,9 @@ const Dates = (() => {
   });
   document.addEventListener('change', e => { if (e.target.id === 'dtpc' && e.target.value) { keepForm(); setMy([...new Set([...getMy(), e.target.value])]); if (!FORM.cid && !FORM.cname) FORM.cid = e.target.value; render(true); }
     if (e.target.dataset && e.target.dataset.dth === 'home') { D.hide = !e.target.checked; save();
-      const w0 = e.target.closest('.dttogw'), w = w0 && (w0.closest('.togrow') || w0); if (w) { const c = document.querySelector('.dtcard,.dtcta'); if (c) c.remove(); if (!D.hide) w.insertAdjacentHTML('afterend', cardHTML()); } }
+      const grid = document.getElementById('hubgrid');
+      if (grid) { const c = document.querySelector('.dtcard,.dtcta'); if (c) c.remove(); if (!D.hide) grid.insertAdjacentHTML('beforeend', cardHTML()); }
+      else { const w0 = e.target.closest('.dttogw'), w = w0 && (w0.closest('.togrow') || w0); if (w) { const c = document.querySelector('.dtcard,.dtcta'); if (c) c.remove(); if (!D.hide) w.insertAdjacentHTML('afterend', cardHTML()); } } }
     if (e.target.dataset && e.target.dataset.dth === 'alert') { D.quiet = !e.target.checked; save(); } });
   /* ---------- the reminder when the site opens: this week's dates, nearest first ---------- */
   function alertHTML(list) {
@@ -5256,7 +5269,7 @@ const Majors = (() => {
   /* the home card can be closed with X (remembered on this device); the «⋯» menu keeps a way to ask */
   const HIDE = 'study-major-card-off-v1';
   const off = () => { try { return localStorage.getItem(HIDE) === '1'; } catch (e) { return false; } };
-  const cardHTML = () => off() ? '' : `<section class="mjcta" dir="${DIR()}"><button type="button" class="mjx" data-mj="hidecard" aria-label="${T('إخفاء خانة طلب التخصص', 'Hide the major request card')}" title="${T('إخفاء', 'Hide')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><span class="mjctai">${IC.cap}</span><div><b>${T('طلب تخصص جديد', 'Request a new major')}</b><p>${T('من تخصص ثاني؟ اختر كليتك وتخصصك (بكالوريوس أو دبلوم أو ماجستير) واطلب موادك تنضاف للمنصة.', 'From another major? Pick your college and major (bachelor, diploma or master) and ask for your courses.')}</p></div><button type="button" class="btn pri" data-mj="open">${T('اطلب تخصصك', 'Request your major')}</button></section>`;
+  const cardHTML = () => off() ? '' : `<section class="mjcta" dir="${DIR()}"><button type="button" class="mjx" data-mj="hidecard" aria-label="${T('إخفاء خانة طلب التخصص', 'Hide the major request card')}" title="${T('إخفاء', 'Hide')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><span class="mjctai">${IC.cap}</span><div><b>${T('طلب تخصص جديد', 'Request a new major')}</b><p>${T('من تخصص ثاني؟ اختر كليتك وتخصصك (بكالوريوس أو دبلوم أو ماجستير) واطلب موادك تنضاف للمنصة.', 'From another major? Pick your college and major (bachelor, diploma or master) and ask for your courses.')}</p></div><button type="button" class="btn sm pri" data-mj="open">${T('اطلب تخصصك', 'Request your major')}</button></section>`;
   return { open, close, cardHTML, off };
 })();
 
