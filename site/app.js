@@ -2325,7 +2325,7 @@ function openExt(view) {
     w = document.createElement('div'); w.id = 'extwrap';
     const m = COURSE_META.find(x => x.id === COURSE);
     const par = EXT[COURSE].parent, pm = par && COURSE_META.find(x => x.id === par);
-    w.innerHTML = `<div class="extbar"><button class="text" type="button" data-extback>&larr; ${pm ? esc(T(pm.ar, pm.en)) : T('الرئيسية', 'Home')}</button><span class="extname">${esc(T(m.ar, m.en))} · <span dir="ltr">${esc(m.title)}</span></span><button type="button" class="zs-btn" id="extscope">🎯 <span>${T('تحديد الاختبار', 'Exam scope')}</span></button><span id="extplan"></span><span class="extuser">${esc(Stats.name())}</span></div>`;
+    w.innerHTML = `<div class="extbar"><button class="text" type="button" data-extback>${pm ? esc(T(pm.ar, pm.en)) : T('الرئيسية', 'Home')}</button><span class="extsep" aria-hidden="true">/</span><span class="extname">${esc(T(m.ar, m.en))}<span class="extsep" aria-hidden="true">/</span><span dir="ltr">${esc(m.title)}</span></span><button type="button" class="zs-btn" id="extscope">🎯 <span>${T('تحديد الاختبار', 'Exam scope')}</span></button><span id="extplan"></span><span class="extuser">${esc(Stats.name())}</span></div>`;
     const f = document.createElement('iframe'); f.id = 'extframe'; f.title = m.en;
     w.appendChild(f); document.body.appendChild(w); Finals.paint();
     f.addEventListener('load', () => XS.attach(COURSE, f));
@@ -2496,16 +2496,17 @@ function extMatchTheme(f, w) {
   if (!d || !d.documentElement) return;
   const paint = () => {
     const cs = getComputedStyle(d.documentElement), v = n => cs.getPropertyValue(n).trim();
-    const bg = getComputedStyle(d.body).backgroundColor || v('--bg');
+    const bg = v('--bg') || getComputedStyle(d.body).backgroundColor;
     w.style.setProperty('--ext-bg', bg);
     w.style.setProperty('--ext-ink', v('--ink') || getComputedStyle(d.body).color);
     w.style.setProperty('--ext-muted', v('--muted') || 'inherit');
     w.style.setProperty('--ext-line', v('--line') || 'transparent');
     w.style.setProperty('--ext-accent', v('--accent') || 'inherit');
   };
-  paint();
-  try { new f.contentWindow.MutationObserver(paint).observe(d.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] }); } catch (e) {}
-  try { f.contentWindow.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint); } catch (e) {}
+  const sync = () => { paint(); setTimeout(paint, 360); };
+  sync();
+  try { new f.contentWindow.MutationObserver(sync).observe(d.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] }); } catch (e) {}
+  try { f.contentWindow.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync); } catch (e) {}
 }
 function extKeys(cid) {
   const m = /LK='([^']+)',TK='([^']+)'/.exec((window.__EXT_SRC || {})[cid] || ''); return m ? { lk: m[1], tk: m[2] } : null;
