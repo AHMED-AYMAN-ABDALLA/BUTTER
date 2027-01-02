@@ -3687,7 +3687,7 @@ const L=[
    <li>وقت كتابة الكتاب ما كانت كل المتصفحات تدعم الأنواع الجديدة.</li>
    <li>الفورم نفسه: <code>method="post"</code> طريقة الإرسال، و <code>action</code> العنوان اللي تنرسل له البيانات، و <code>label</code> النص اللي جنب الحقل.</li>
   <li>المدخلات الجديدة <b>self-validating</b>: المتصفح يتحقق منها <b>في جهاز المستخدم (client side)</b> أول ما يضغط Submit (Fig. 3.4). هذا يغنيك عن كود JavaScript معقد، ويقلل البيانات الغلط اللي تنرسل، ويقلل الترافيك بين السيرفر والعميل. بس <b>السيرفر لازم يتحقق</b> من كل المدخلات بعد.</li>
-  <li>لو تبي تتخطى التحقق، ضيف <code>formnovalidate</code> لزر الإرسال: <code>&lt;input type = "submit" value = "Submit" formnovalidate /&gt;</code>. و Fig. 3.5 فيه الصيغة الصحيحة لكل نوع (موجود في جدول المراجعة آخر الفصل).</li></ul>`,
+  <li>لو تبي تتخطى التحقق، ضيف <code>formnovalidate</code> لزر الإرسال: <code>&lt;input type = "submit" value = "Submit" formnovalidate /&gt;</code>. و Fig. 3.5 فيه الصيغة الصحيحة لكل نوع، وتلقاها في خانة «الشكل» تحت كود كل نوع.</li></ul>`,
  code:`<form method="post" action="http://www.deitel.com">
   <label>Color:
     <input type="color" autofocus />
@@ -6505,7 +6505,6 @@ function chapterHTML(ch){
      ${ch.test.mc.length?`<div class="box quiz" id="qf${c}" style="margin-top:14px" dir="ltr" lang="en"></div>`:''}
      ${ch.test.written.length?`<h3 class="parth">الأسئلة الكتابية</h3><div id="ew${c}" class="ew"></div>`:''}</div>
    </section>
-   ${ch.ref?`<section class="lesson ref" id="ref${c}"><div class="lh"><span class="num">≡</span><div><p class="eyebrow">مراجعة سريعة</p><h2>جدول المراجعة للفصل ${c}</h2></div></div><div class="lbody">${ch.ref}</div></section>`:''}
    ${ch.lessons.some(l=>(l.exam||[]).length)?`<section class="lesson ref" id="sum${c}"><div class="lh"><span class="num">★</span><div><p class="eyebrow">من «احفظ للميد» في كل درس</p><h2>ملخص الفصل ${c}</h2></div></div><div class="lbody">${ch.lessons.map(l=>(l.exam||[]).length?`<h3>${esc(l.title)}${l.slide?` <small style="font-weight:400;opacity:.7">· ${esc(l.slide)}</small>`:''}</h3><div class="exam"><ol>${l.exam.map(x=>`<li>${exFmt(x)}</li>`).join('')}</ol></div>`:'').join('')}</div></section>`:''}
   </div>`;
 }
@@ -6516,30 +6515,45 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 const PASTQ=q=>Array.isArray(q)&&!!q[4]&&(typeof GEN!=='undefined'?!GEN[q[4]]:/^([mfq][A-Za-z0-9]{1,6}|e[A-H])$/.test(q[4]));
 const LQ=qs=>{const mix=a=>a.sort(()=>Math.random()-.5),p=mix(qs.filter(PASTQ)),r=mix(qs.filter(q=>!PASTQ(q)));return p.concat(r).slice(0,5)};
 function quiz(box,qs,title,onPass,already){
- let idx=0,right=0,order;
+ /* 2027-01-02: after a round, «أعد الأخطاء» replays only the questions answered wrong, again and again, till every one is
+    answered right. Passing still counts from the full round only. */
+ const ALL=qs,QL=(a,e)=>window.__LANG==='en'?e:a;let idx=0,right=0,order,wrong=[],fix=false;
  const fixed=q=>!!q[4]||q[1]===TF;
- const start=()=>{idx=0;right=0;order=qs.map(q=>fixed(q)?q[1].map((_,k)=>k):shuffle(q[1].map((_,k)=>k)));show()};
- const head=()=>`<div class="boxh"><h3>${title}</h3><span>${Math.min(idx+1,qs.length)} / ${qs.length} · Correct: ${right}</span></div><div class="qbar"><i style="width:${idx/qs.length*100}%"></i></div>`+(idx===0?(()=>{const p=qs.filter(q=>q[4]).length;return `<p class="qmix" dir="rtl">في هذا الاختبار: <b>${p}</b> من اختبارات سابقة، و <b>${qs.length-p}</b> مراجعة عامة.</p>`})():'');
+ const run=list=>{qs=list;idx=0;right=0;wrong=[];order=qs.map(q=>fixed(q)?q[1].map((_,k)=>k):shuffle(q[1].map((_,k)=>k)));show()};
+ const start=()=>{fix=false;run(ALL)};
+ const retry=()=>{const w=wrong.map(i=>qs[i]);fix=true;run(w)};
+ const FX=()=>fix?' · '+QL('<span dir="rtl">إعادة الأخطاء</span>','Retrying mistakes'):'';
+ const head=()=>`<div class="boxh"><h3>${title}${FX()}</h3><span>${Math.min(idx+1,qs.length)} / ${qs.length} · Correct: ${right}</span></div><div class="qbar"><i style="width:${idx/qs.length*100}%"></i></div>`+(idx===0&&!fix?(()=>{const p=qs.filter(q=>q[4]).length;return `<p class="qmix" dir="rtl">في هذا الاختبار: <b>${p}</b> من اختبارات سابقة، و <b>${qs.length-p}</b> مراجعة عامة.</p>`})():'');
  function show(){
   const q=qs[idx],lt=q[4]&&q[1]!==TF;
   box.innerHTML=head()+(q[4]?srcTag(q[4]):'<p class="src gen">General review · مراجعة عامة</p>')+stemHTML(q[0])+`<div class="opts">${order[idx].map((k,n)=>`<button type="button" class="opt${isCode(q[1][k])?' code':''}" data-k="${k}">${lt?'abcd'[n]+') ':''}${esc(q[1][k])}</button>`).join('')}</div><p class="why" hidden></p><div class="row"><button type="button" class="btn nx" hidden>${idx<qs.length-1?'Next question':'See result'}</button></div>`;
   box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-   const k=+b.dataset.k,ok=isRight(q,k);if(ok)right++;
+   const k=+b.dataset.k,ok=isRight(q,k);if(ok)right++;else wrong.push(idx);
    box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(isRight(q,+x.dataset.k))x.classList.add('right')});
    if(!ok)b.classList.add('wrong');
    const w=box.querySelector('.why');w.hidden=false;w.className='why '+(ok?'ok':'bad');__whyFill(w,ok,false,q[0],q[3]);
    box.querySelector('.boxh span').textContent=`${idx+1} / ${qs.length} · Correct: ${right}`;
-   const nx=box.querySelector('.nx');nx.hidden=false;nx.focus({preventScroll:true});if(idx===qs.length-1&&right>=Math.ceil(qs.length*.8))onPass(true)});
+   const nx=box.querySelector('.nx');nx.hidden=false;nx.focus({preventScroll:true});if(!fix&&idx===qs.length-1&&right>=Math.ceil(qs.length*.8))onPass(true)});
   box.querySelector('.nx').onclick=()=>{idx++;idx<qs.length?show():end()};
  }
  function end(){
-  const need=Math.ceil(qs.length*.8),pass=right>=need;
-  box.innerHTML=`<div class="boxh"><h3>${title}</h3><span>Finished</span></div><div class="qbar"><i style="width:100%"></i></div>
-   <p class="result">${right} / ${qs.length}</p>
-   <p class="note">${pass?'Passed. '+(right===qs.length?'Full mark.':'Review the ones you missed before the midterm.'):`You need at least ${need} correct. Review the lesson above and try again.`}</p>
-   <div class="row"><button type="button" class="btn ghost re">Retake quiz</button></div>`;
+  const n=wrong.length,fb=n?`<button type="button" class="btn fx">${QL(`أعد الأخطاء (${n})`,`Retry mistakes (${n})`)}</button>`:'';
+  if(fix){
+   box.innerHTML=`<div class="boxh"><h3>${title}${FX()}</h3><span>Finished</span></div><div class="qbar"><i style="width:100%"></i></div>
+    <p class="result">${right} / ${qs.length}</p>
+    <p class="note" dir="${QL('rtl','ltr')}">${n?QL(`باقي ${n} ${n===1?'سؤال':n===2?'سؤالين':n<=10?'أسئلة':'سؤال'} غلط. أعدها لين تجاوبها كلها صح.`,`${n} still wrong. Retry them till all are right.`):QL('جاوبت كل الأخطاء صح ✓','All your mistakes are now right ✓')}</p>
+    <div class="row">${fb}<button type="button" class="btn ghost re">Retake quiz</button></div>`;
+  }else{
+   const need=Math.ceil(qs.length*.8),pass=right>=need;
+   box.innerHTML=`<div class="boxh"><h3>${title}</h3><span>Finished</span></div><div class="qbar"><i style="width:100%"></i></div>
+    <p class="result">${right} / ${qs.length}</p>
+    <p class="note">${pass?'Passed. '+(right===qs.length?'Full mark.':'Review the ones you missed before the midterm.'):`You need at least ${need} correct. Review the lesson above and try again.`}</p>
+    ${n?`<p class="note" dir="${QL('rtl','ltr')}">${QL('تقدر تعيد الأسئلة اللي غلطت فيها بس، لين تجاوبها كلها صح.','You can retry only the ones you got wrong, till all are right.')}</p>`:''}
+    <div class="row">${fb}<button type="button" class="btn ghost re">Retake quiz</button></div>`;
+   if(pass)onPass(false);
+  }
   box.querySelector('.re').onclick=start;
-  if(pass)onPass(false);
+  const f=box.querySelector('.fx');if(f)f.onclick=retry;
  }
  function passedView(){
   box.innerHTML=`<div class="boxh"><h3>${title}</h3><span>Completed</span></div><p class="note">You passed this quiz.</p><div class="row"><button type="button" class="btn ghost re">Retake for review</button></div>`;
@@ -7012,7 +7026,7 @@ const QEN=[],FINAL=[];
 const L=[
 {slide:'Slides 6 and 7',title:'color and autofocus',
  idea:'A field where you pick a color, and the browser can put the cursor in it automatically and check the value by itself.',
- what:`<ul><li>HTML5 added new <code>input</code> types, and the first one is <code>color</code>.</li>\n   <li><code>color</code> lets the user enter a <b>color</b>, and its value is a <b>hexadecimal</b> code.</li>\n   <li><code>autofocus</code> puts the cursor inside the field <b>as soon as the page loads</b>, so the user can type right away.</li>\n   <li>When the book was written, not all browsers supported the new types.</li>\n   <li>The form itself: <code>method=\"post\"</code> is how the data is sent, <code>action</code> is the address the data is sent to, and <code>label</code> is the text next to the field.</li>\n  <li>The new input types are <b>self-validating</b>: the browser checks them <b>on the client side</b> as soon as the user presses Submit (Fig. 3.4). This removes the need for complicated JavaScript, reduces invalid data submitted, and reduces Internet traffic between the server and the client. But <b>the server should still validate</b> all user input.</li>\n  <li>To bypass validation, add <code>formnovalidate</code> to the submit button: <code>&lt;input type = \"submit\" value = \"Submit\" formnovalidate /&gt;</code>. Fig. 3.5 lists the proper format for each type (it is in the review table at the end of the chapter).</li></ul>`,
+ what:`<ul><li>HTML5 added new <code>input</code> types, and the first one is <code>color</code>.</li>\n   <li><code>color</code> lets the user enter a <b>color</b>, and its value is a <b>hexadecimal</b> code.</li>\n   <li><code>autofocus</code> puts the cursor inside the field <b>as soon as the page loads</b>, so the user can type right away.</li>\n   <li>When the book was written, not all browsers supported the new types.</li>\n   <li>The form itself: <code>method=\"post\"</code> is how the data is sent, <code>action</code> is the address the data is sent to, and <code>label</code> is the text next to the field.</li>\n  <li>The new input types are <b>self-validating</b>: the browser checks them <b>on the client side</b> as soon as the user presses Submit (Fig. 3.4). This removes the need for complicated JavaScript, reduces invalid data submitted, and reduces Internet traffic between the server and the client. But <b>the server should still validate</b> all user input.</li>\n  <li>To bypass validation, add <code>formnovalidate</code> to the submit button: <code>&lt;input type = \"submit\" value = \"Submit\" formnovalidate /&gt;</code>. Fig. 3.5 lists the proper format for each type; you find it in the «format» box under each type's code.</li></ul>`,
  code:`<form method="post" action="http://www.deitel.com">
   <label>Color:
     <input type="color" autofocus />
@@ -9393,7 +9407,6 @@ function chapterHTML(ch){
      ${ch.test.mc.length?`<div class="box quiz" id="qf${c}" style="margin-top:14px" dir="ltr" lang="en"></div>`:''}
      ${ch.test.written.length?`<h3 class="parth">Written questions</h3><div id="ew${c}" class="ew"></div>`:''}</div>
    </section>
-   ${ch.ref?`<section class="lesson ref" id="ref${c}"><div class="lh"><span class="num">≡</span><div><p class="eyebrow">Quick review</p><h2>Chapter ${c} review table</h2></div></div><div class="lbody">${ch.ref}</div></section>`:''}
    ${ch.lessons.some(l=>(l.exam||[]).length)?`<section class="lesson ref" id="sum${c}"><div class="lh"><span class="num">★</span><div><p class="eyebrow">From «Remember for the exam» in every lesson</p><h2>Chapter ${c} summary</h2></div></div><div class="lbody">${ch.lessons.map(l=>(l.exam||[]).length?`<h3>${esc(l.title)}${l.slide?` <small style="font-weight:400;opacity:.7">· ${esc(l.slide)}</small>`:''}</h3><div class="exam"><ol>${l.exam.map(x=>`<li>${exFmt(x)}</li>`).join('')}</ol></div>`:'').join('')}</div></section>`:''}
   </div>`;
 }
@@ -9404,30 +9417,45 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 const PASTQ=q=>Array.isArray(q)&&!!q[4]&&(typeof GEN!=='undefined'?!GEN[q[4]]:/^([mfq][A-Za-z0-9]{1,6}|e[A-H])$/.test(q[4]));
 const LQ=qs=>{const mix=a=>a.sort(()=>Math.random()-.5),p=mix(qs.filter(PASTQ)),r=mix(qs.filter(q=>!PASTQ(q)));return p.concat(r).slice(0,5)};
 function quiz(box,qs,title,onPass,already){
- let idx=0,right=0,order;
+ /* 2027-01-02: after a round, «أعد الأخطاء» replays only the questions answered wrong, again and again, till every one is
+    answered right. Passing still counts from the full round only. */
+ const ALL=qs,QL=(a,e)=>window.__LANG==='en'?e:a;let idx=0,right=0,order,wrong=[],fix=false;
  const fixed=q=>!!q[4]||q[1]===TF;
- const start=()=>{idx=0;right=0;order=qs.map(q=>fixed(q)?q[1].map((_,k)=>k):shuffle(q[1].map((_,k)=>k)));show()};
- const head=()=>`<div class="boxh"><h3>${title}</h3><span>${Math.min(idx+1,qs.length)} / ${qs.length} · Correct: ${right}</span></div><div class="qbar"><i style="width:${idx/qs.length*100}%"></i></div>`+(idx===0?(()=>{const p=qs.filter(q=>q[4]).length;return `<p class="qmix">In this quiz: <b>${p}</b> from past exams and <b>${qs.length-p}</b> general review.</p>`})():'');
+ const run=list=>{qs=list;idx=0;right=0;wrong=[];order=qs.map(q=>fixed(q)?q[1].map((_,k)=>k):shuffle(q[1].map((_,k)=>k)));show()};
+ const start=()=>{fix=false;run(ALL)};
+ const retry=()=>{const w=wrong.map(i=>qs[i]);fix=true;run(w)};
+ const FX=()=>fix?' · '+QL('<span dir="rtl">إعادة الأخطاء</span>','Retrying mistakes'):'';
+ const head=()=>`<div class="boxh"><h3>${title}${FX()}</h3><span>${Math.min(idx+1,qs.length)} / ${qs.length} · Correct: ${right}</span></div><div class="qbar"><i style="width:${idx/qs.length*100}%"></i></div>`+(idx===0&&!fix?(()=>{const p=qs.filter(q=>q[4]).length;return `<p class="qmix">In this quiz: <b>${p}</b> from past exams and <b>${qs.length-p}</b> general review.</p>`})():'');
  function show(){
   const q=qs[idx],lt=q[4]&&q[1]!==TF;
   box.innerHTML=head()+(q[4]?srcTag(q[4]):'<p class="src gen">General review</p>')+stemHTML(q[0])+`<div class="opts">${order[idx].map((k,n)=>`<button type="button" class="opt${isCode(q[1][k])?' code':''}" data-k="${k}">${lt?'abcd'[n]+') ':''}${esc(q[1][k])}</button>`).join('')}</div><p class="why" hidden></p><div class="row"><button type="button" class="btn nx" hidden>${idx<qs.length-1?'Next question':'See result'}</button></div>`;
   box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-   const k=+b.dataset.k,ok=isRight(q,k);if(ok)right++;
+   const k=+b.dataset.k,ok=isRight(q,k);if(ok)right++;else wrong.push(idx);
    box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(isRight(q,+x.dataset.k))x.classList.add('right')});
    if(!ok)b.classList.add('wrong');
    const w=box.querySelector('.why');w.hidden=false;w.className='why '+(ok?'ok':'bad');__whyFill(w,ok,false,q[0],q[3]);
    box.querySelector('.boxh span').textContent=`${idx+1} / ${qs.length} · Correct: ${right}`;
-   const nx=box.querySelector('.nx');nx.hidden=false;nx.focus({preventScroll:true});if(idx===qs.length-1&&right>=Math.ceil(qs.length*.8))onPass(true)});
+   const nx=box.querySelector('.nx');nx.hidden=false;nx.focus({preventScroll:true});if(!fix&&idx===qs.length-1&&right>=Math.ceil(qs.length*.8))onPass(true)});
   box.querySelector('.nx').onclick=()=>{idx++;idx<qs.length?show():end()};
  }
  function end(){
-  const need=Math.ceil(qs.length*.8),pass=right>=need;
-  box.innerHTML=`<div class="boxh"><h3>${title}</h3><span>Finished</span></div><div class="qbar"><i style="width:100%"></i></div>
-   <p class="result">${right} / ${qs.length}</p>
-   <p class="note">${pass?'Passed. '+(right===qs.length?'Full mark.':'Review the ones you missed before the midterm.'):`You need at least ${need} correct. Review the lesson above and try again.`}</p>
-   <div class="row"><button type="button" class="btn ghost re">Retake quiz</button></div>`;
+  const n=wrong.length,fb=n?`<button type="button" class="btn fx">${QL(`أعد الأخطاء (${n})`,`Retry mistakes (${n})`)}</button>`:'';
+  if(fix){
+   box.innerHTML=`<div class="boxh"><h3>${title}${FX()}</h3><span>Finished</span></div><div class="qbar"><i style="width:100%"></i></div>
+    <p class="result">${right} / ${qs.length}</p>
+    <p class="note" dir="${QL('rtl','ltr')}">${n?QL(`باقي ${n} ${n===1?'سؤال':n===2?'سؤالين':n<=10?'أسئلة':'سؤال'} غلط. أعدها لين تجاوبها كلها صح.`,`${n} still wrong. Retry them till all are right.`):QL('جاوبت كل الأخطاء صح ✓','All your mistakes are now right ✓')}</p>
+    <div class="row">${fb}<button type="button" class="btn ghost re">Retake quiz</button></div>`;
+  }else{
+   const need=Math.ceil(qs.length*.8),pass=right>=need;
+   box.innerHTML=`<div class="boxh"><h3>${title}</h3><span>Finished</span></div><div class="qbar"><i style="width:100%"></i></div>
+    <p class="result">${right} / ${qs.length}</p>
+    <p class="note">${pass?'Passed. '+(right===qs.length?'Full mark.':'Review the ones you missed before the midterm.'):`You need at least ${need} correct. Review the lesson above and try again.`}</p>
+    ${n?`<p class="note" dir="${QL('rtl','ltr')}">${QL('تقدر تعيد الأسئلة اللي غلطت فيها بس، لين تجاوبها كلها صح.','You can retry only the ones you got wrong, till all are right.')}</p>`:''}
+    <div class="row">${fb}<button type="button" class="btn ghost re">Retake quiz</button></div>`;
+   if(pass)onPass(false);
+  }
   box.querySelector('.re').onclick=start;
-  if(pass)onPass(false);
+  const f=box.querySelector('.fx');if(f)f.onclick=retry;
  }
  function passedView(){
   box.innerHTML=`<div class="boxh"><h3>${title}</h3><span>Completed</span></div><p class="note">You passed this quiz.</p><div class="row"><button type="button" class="btn ghost re">Retake for review</button></div>`;
