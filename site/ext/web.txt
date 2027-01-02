@@ -6499,13 +6499,13 @@ function chapterHTML(ch){
   return `<div class="view" id="v-c${c}" hidden>
    <header class="chead"><p class="course">IT1390 · Chapter ${c}</p><h1>${ch.title}</h1><p class="lead">${ch.sub}</p></header>
    ${ch.lessons.map((l,k)=>lessonHTML(ch,l,k)).join('')}
+   ${ch.lessons.some(l=>(l.exam||[]).length)?`<section class="lesson ref" id="sum${c}"><div class="lh"><span class="num">★</span><div><p class="eyebrow">من «احفظ للميد» في كل درس</p><h2>ملخص الفصل ${c}</h2></div></div><div class="lbody">${ch.lessons.map(l=>(l.exam||[]).length?`<h3>${esc(l.title)}${l.slide?` <small style="font-weight:400;opacity:.7">· ${esc(l.slide)}</small>`:''}</h3><div class="exam"><ol>${l.exam.map(x=>`<li>${exFmt(x)}</li>`).join('')}</ol></div>`:'').join('')}</div></section>`:''}
    <section class="lesson" id="lf${c}" data-c="${c}">
     <div class="lh"><span class="num">✓</span><div><p class="eyebrow">من الاختبارات السابقة</p><h2>اختبار الفصل ${c}</h2></div><span class="badge"></span></div>
     <div class="lbody"><p class="note">${ch.testNote||`كل أسئلة الفصل ${c} اللي طلعت في الاختبارات السابقة، منسوخة بنفس صياغتها.`}</p>
      ${ch.test.mc.length?`<div class="box quiz" id="qf${c}" style="margin-top:14px" dir="ltr" lang="en"></div>`:''}
      ${ch.test.written.length?`<h3 class="parth">الأسئلة الكتابية</h3><div id="ew${c}" class="ew"></div>`:''}</div>
    </section>
-   ${ch.lessons.some(l=>(l.exam||[]).length)?`<section class="lesson ref" id="sum${c}"><div class="lh"><span class="num">★</span><div><p class="eyebrow">من «احفظ للميد» في كل درس</p><h2>ملخص الفصل ${c}</h2></div></div><div class="lbody">${ch.lessons.map(l=>(l.exam||[]).length?`<h3>${esc(l.title)}${l.slide?` <small style="font-weight:400;opacity:.7">· ${esc(l.slide)}</small>`:''}</h3><div class="exam"><ol>${l.exam.map(x=>`<li>${exFmt(x)}</li>`).join('')}</ol></div>`:'').join('')}</div></section>`:''}
   </div>`;
 }
 
@@ -9401,13 +9401,13 @@ function chapterHTML(ch){
   return `<div class="view" id="v-c${c}" hidden>
    <header class="chead"><p class="course">IT1390 · Chapter ${c}</p><h1>${ch.title}</h1><p class="lead">${ch.sub}</p></header>
    ${ch.lessons.map((l,k)=>lessonHTML(ch,l,k)).join('')}
+   ${ch.lessons.some(l=>(l.exam||[]).length)?`<section class="lesson ref" id="sum${c}"><div class="lh"><span class="num">★</span><div><p class="eyebrow">From «Remember for the exam» in every lesson</p><h2>Chapter ${c} summary</h2></div></div><div class="lbody">${ch.lessons.map(l=>(l.exam||[]).length?`<h3>${esc(l.title)}${l.slide?` <small style="font-weight:400;opacity:.7">· ${esc(l.slide)}</small>`:''}</h3><div class="exam"><ol>${l.exam.map(x=>`<li>${exFmt(x)}</li>`).join('')}</ol></div>`:'').join('')}</div></section>`:''}
    <section class="lesson" id="lf${c}" data-c="${c}">
     <div class="lh"><span class="num">✓</span><div><p class="eyebrow">From past exams</p><h2>Chapter ${c} test</h2></div><span class="badge"></span></div>
     <div class="lbody"><p class="note">${ch.testNote||`All the chapter ${c} questions that appeared in past exams, copied with the same wording.`}</p>
      ${ch.test.mc.length?`<div class="box quiz" id="qf${c}" style="margin-top:14px" dir="ltr" lang="en"></div>`:''}
      ${ch.test.written.length?`<h3 class="parth">Written questions</h3><div id="ew${c}" class="ew"></div>`:''}</div>
    </section>
-   ${ch.lessons.some(l=>(l.exam||[]).length)?`<section class="lesson ref" id="sum${c}"><div class="lh"><span class="num">★</span><div><p class="eyebrow">From «Remember for the exam» in every lesson</p><h2>Chapter ${c} summary</h2></div></div><div class="lbody">${ch.lessons.map(l=>(l.exam||[]).length?`<h3>${esc(l.title)}${l.slide?` <small style="font-weight:400;opacity:.7">· ${esc(l.slide)}</small>`:''}</h3><div class="exam"><ol>${l.exam.map(x=>`<li>${exFmt(x)}</li>`).join('')}</ol></div>`:'').join('')}</div></section>`:''}
   </div>`;
 }
 
